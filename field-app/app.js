@@ -659,6 +659,7 @@ VIEWS.rec = d => {
    <p class="xs mut" style="margin:8px 0 0">Every photo starts private. Release needs a documented scope and an authorized reviewer. Public copies are re-encoded without location metadata. Revoked photos leave later releases.</p></section>
   <section class="card" aria-labelledby="h-gr"><h2 id="h-gr">Generated record</h2><div class="scroll"><table class="t"><thead><tr><th>Entry</th><th>Value</th><th>Evidence</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.entry)}</td><td>${esc(r.value)}${r.status === 'Open item' ? ast() : ''}${r.status === 'Open item' && r.note ? astNote(r.note) : ''}</td><td class="xs">${esc(r.source)}</td><td><span class="pill ${r.status === 'Open item' ? 'open' : r.status === 'Verified' ? 'ok' : 'mut'}">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table></div>
    <p class="xs mut">Linked: ${d.tickets.length} ticket${d.tickets.length === 1 ? '' : 's'}, ${d.labtests.length} lab test${d.labtests.length === 1 ? '' : 's'}, ${d.custody.length} custody entr${d.custody.length === 1 ? 'y' : 'ies'}, ${d.corrections.length} correction${d.corrections.length === 1 ? '' : 's'}.</p></section>
+  ${whereItGoes(d)}
   ${Object.entries(MODULES).map(([k, m]) => moduleCard(k, m, d)).join('')}
   <section class="card" aria-labelledby="h-ex"><h2 id="h-ex">Exports</h2>
    <div class="row"><button class="b sm" type="button" data-act="exportCSV">CSV (measurements)</button><button class="b sm" type="button" data-act="exportJSON" data-scope="internal">JSON, internal</button><button class="b sm" type="button" data-act="exportJSON" data-scope="public">JSON, public preview</button><button class="b sm" type="button" data-act="printReport">Printable report (PDF)</button></div>
@@ -681,6 +682,22 @@ function transitionButtons(st) {
 function defectLine(n, d) {
   const { checks, last } = M.defectStatus(d.notes, n.id);
   return `<br><span class="pill ${!last ? 'open' : last.status === 'worse' ? 'open' : 'mut'}">${last ? esc(M.DEFECT_STATUS[last.status]) + ' · ' + esc(last.checkedOn || '') : 'No follow-up yet'}</span>${checks.length > 1 ? ` <span class="xs mut">${checks.length} follow-ups: ${checks.map(c => esc(M.DEFECT_STATUS[c.status])).join(' → ')}</span>` : ''}${can('note') ? ` <button class="linkbtn" type="button" data-act="defectCheck" data-id="${n.id}">Record follow-up</button>` : ''}`;
+}
+// One entry, many uses: a released record feeds each OpenBatch module from the same data, never retyped.
+function whereItGoes(d) {
+  const P = SITE + 'platform/#', W = SITE + '#/';
+  const rows = [
+    ['Field Results & Lab', P + 'lab', 'Fresh readings, specimens, custody and lab results, with nominal and actual ages'],
+    ['Data Reconciliation', P + 'recon', 'Differing readings, ticketed vs geometric volume and open items, with both values kept'],
+    ['Carbon Accounting', P + 'carbon', 'Verified ticket quantities and binder lots. Held until every lot matches its EPD'],
+    ['Constructability Index', W + 'constructability', 'Independent OB-FCI-001 ratings. Score pending until the rubric is approved'],
+    ['Research Programs', P + 'programs', 'Each figure is tagged with its research question (strength, workability, constructability, volume)'],
+    ['Research Library', P + 'library', 'The released record and its revision become a citable field record'],
+    ['Reports & Downloads', P + 'reports', 'Public JSON and CSV carry status and notes, never names or unreleased photos'],
+  ];
+  return `<section class="card"><h2 id="h-where">Where this record goes</h2><p class="sm">After technical review and release, the same entries feed each OpenBatch module. Nothing is typed twice, and unverified figures keep their asterisk and note everywhere they appear.</p>
+   <div class="pick">${rows.map(([l, h, x]) => `<a class="b q" href="${h}" style="justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;padding:10px 14px"><b>${esc(l)}</b><span class="xs mut" style="font-weight:500">${esc(x)}</span></a>`).join('')}</div>
+   <p class="xs mut">${S.mode === 'demo' ? 'Sample records never enter OpenBatch modules.' : 'Records reach the public platform only through a release that a reviewer approves.'}</p></section>`;
 }
 function moduleCard(k, m, d) {
   const notes = d.notes.filter(n => n.subtype === k);
@@ -705,6 +722,7 @@ function publicDataset(d) {
   const rel = m => m.release && m.release.status === 'released';
   return {
     schema: 'openbatch.field-record.public/1', sample: S.mode === 'demo', rubric: M.RUBRIC, pour: M.redact(strip(d.pour)),
+    figures: M.figures(d), openItems: M.openItems(itemsInput(d)).map(i => ({ severity: i.severity, text: i.text, ref: { tab: i.ref.tab } })),
     entries: [...d.areas, ...d.loads, ...d.eff.map(e => { const x = { ...e }; delete x.corrections; return x; }), ...d.readings, ...d.specimens, ...d.labtests, ...d.tickets.map(x => { const y = { ...x }; delete y.photoBlobId; return y; }), ...d.lots, ...d.notes.filter(n => !(MODULES[n.subtype] || {}).private)]
       .map(e => M.redact(strip(e)))
       .concat(d.ratings.filter(r => r.submittedAt).map(r => ({ kind: 'rating', evaluatorRole: r.role, referenceMix: r.referenceMix, ratings: r.ratings, scoreStatus: M.assessRating(r).scoreStatus })))

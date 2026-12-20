@@ -479,9 +479,38 @@ async function scenario(name, fn) {
     assert.ok(!(await A.p.content()).includes('Pilot test pour'));
   });
 
+  // ---------------------------------------------------------------- emulated devices (--devices)
+  // Chromium with each device's viewport, pixel ratio, touch and user agent. This is NOT Safari/WebKit
+  // and NOT a physical device: iOS Safari storage limits, camera capture and install flow are untested here.
+  if (process.argv.includes('--devices')) {
+    const { devices } = require('playwright');
+    const list = [['iPhone 13', devices['iPhone 13']], ['iPhone SE', devices['iPhone SE']], ['iPad (gen 7)', devices['iPad (gen 7)']], ['iPad landscape', devices['iPad (gen 7) landscape']], ['Pixel 7', devices['Pixel 7']], ['Galaxy S9+', devices['Galaxy S9+']], ['Desktop 1440', { viewport: { width: 1440, height: 900 } }]];
+    for (const [name, dev] of list) {
+      await scenario(`Emulated ${name}: demo loads, five tabs reachable, no overflow, 44 px targets, works offline after first visit`, async () => {
+        const { defaultBrowserType, ...opts } = dev; void defaultBrowserType;
+        const ctx = await browser.newContext(opts); const q = await ctx.newPage(); q.setDefaultTimeout(8000);
+        q.on('pageerror', e => errors.push(name + ': ' + e.message));
+        await q.goto(APP); await q.click('text=Try the sample pour'); await q.waitForSelector('#shell');
+        await q.reload(); await q.waitForSelector('#shell'); await q.waitForTimeout(600);
+        for (const tab of ['clock', 'spec', 'read', 'rate', 'rec']) {
+          await q.goto(APP + '#/' + tab); await q.waitForTimeout(150);
+          const m = await q.evaluate(() => ({ ow: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('.tabs a, main .b')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).length, tabs: document.querySelectorAll('.tabs a').length }));
+          assert.ok(m.ow <= 0, `${tab}: ${m.ow}px horizontal overflow`); assert.equal(m.small, 0, `${tab}: targets under 44 px`); assert.equal(m.tabs, 5);
+        }
+        const man = await (await fetch(APP + 'manifest.webmanifest')).json();
+        assert.equal(man.display, 'standalone'); assert.ok(man.icons.some(i => i.sizes === '512x512'));
+        assert.ok(await q.evaluate(() => !!navigator.serviceWorker.controller), 'service worker controls the page (installable, offline)');
+        await ctx.setOffline(true); await q.reload(); await q.waitForSelector('#shell');
+        assert.match(await q.locator('.top').innerText(), /DEMO/);
+        if (shotsDir) { await ctx.setOffline(false); for (const tab of ['clock', 'read', 'rec']) { await q.goto(APP + '#/' + tab); await q.waitForTimeout(250); await q.screenshot({ path: path.join(shotsDir, `device-${name.replace(/\W+/g, '-')}-${tab}.png`) }); } }
+        await ctx.close();
+      });
+    }
+  }
+
   await A.ctx.close(); await B.ctx.close();
   await browser.close(); srv.close();
-  console.log('\nField Record acceptance (Chromium emulation)');
+  console.log('\nField Record acceptance (Chromium emulation; no physical devices, no WebKit)');
   for (const r of results) console.log(`${r[0]}  ${r[1]}  (${r[2]} ms)${r[3] ? '\n      ' + r[3] : ''}`);
   if (errors.length) console.log('\nPage errors:\n' + errors.join('\n'));
   const fail = results.filter(r => r[0] === 'FAIL').length + (errors.length ? 1 : 0);

@@ -65,7 +65,7 @@ details.card>summary h2{margin:0}
 .b.p{background:var(--forest);color:#fff}
 .b.l{background:var(--lime);border-color:var(--lime);color:var(--graph)}
 .b.w{width:100%}
-.b.sm{min-height:40px;font-size:14px;padding:0 12px;border-radius:10px}
+.b.sm{min-height:44px;font-size:14px;padding:0 12px;border-radius:10px}
 .b.q{border-color:var(--line);color:var(--ink)}
 .b.danger{border-color:var(--bad);color:var(--bad)}
 .b:disabled{opacity:.55;cursor:not-allowed}

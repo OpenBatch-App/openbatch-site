@@ -1,0 +1,29 @@
+name: Field Record tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright with Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Unit and service tests (model, sync rules, permissions, redaction, OCR parser, release converter)
+        run: node --no-warnings --test field-server/test/*.test.mjs
+      - name: Links, routes, service-worker and OCR assets
+        run: node tools/check-links.mjs
+      - name: Platform dataset is current
+        run: node tools/build-dataset.js --check
+      - name: Browser acceptance tests (Chromium emulation, not physical devices)
+        run: node --no-warnings field-server/test/e2e.cjs --devices

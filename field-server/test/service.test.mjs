@@ -145,6 +145,15 @@ test('public export holds no private data; internal export is reviewer-only', as
   const vf = pub.body.figures.find(f => f.id === 'volume-ticketed');
   assert.equal(vf.verified, true); assert.equal(vf.value, 29.32);
   assert.ok(pub.body.figures.every(f => f.verified || f.note), 'every unverified figure has a note');
+  // The released pour converts into Platform records without retyping; sample data is refused.
+  const { convert } = await import('../../tools/field-release-to-platform.mjs');
+  const c = convert(pub.body);
+  assert.deepEqual(c.errs, []);
+  const vm = c.out.measurements.find(m => m.id === 'fr-volume-ticketed');
+  assert.equal(vm.value, 29.32); assert.equal(vm.unit, 'yd³'); assert.equal(typeof vm.value, 'number');
+  assert.ok(c.out.measurements.every(m => m.status === 'verified' || m.note));
+  assert.match(convert({ ...pub.body, sample: true }).errs.join(' '), /Sample/);
+  assert.match(convert({ ...pub.body, entries: [{ createdBy: { name: 'x' } }] }).errs.join(' '), /Private field "createdBy"/);
   assert.equal((await api('GET', P + '/export?scope=internal', null, T.lead)).status, 403);
   assert.equal((await api('GET', P + '/export?scope=internal', null, T.review)).status, 200);
   const csv = await api('GET', P + '/export?scope=internal&format=csv', null, T.review);
