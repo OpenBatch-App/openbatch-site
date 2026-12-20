@@ -1,0 +1,3923 @@
+{
+ "schema": "openbatch-public-dataset/1",
+ "dataset": {
+  "id": "OB-DS-PE1",
+  "revision": "1.5",
+  "date": "2026-12-20",
+  "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
+  "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
+ },
+ "tags": {
+  "prim": [
+   "prim",
+   "Primary report",
+   "Original laboratory record, reviewed"
+  ],
+  "epd": [
+   "epd",
+   "Verified EPD",
+   "Independently verified for the declared product"
+  ],
+  "rep": [
+   "rep",
+   "Reported",
+   "Stated by the project team; original record not yet reviewed here"
+  ],
+  "tp": [
+   "rep",
+   "Third-party test, reported",
+   "Independent laboratory result reported by the project lead; report link to be added"
+  ],
+  "calc": [
+   "calc",
+   "Calculated",
+   "Derived from reported values; formula published"
+  ],
+  "obs": [
+   "obs",
+   "Field observation",
+   "Reported by the crew and contractor; qualitative"
+  ],
+  "open": [
+   "open",
+   "Open item",
+   "Missing or conflicting source data, being reconciled"
+  ],
+  "none": [
+   "calc",
+   "Not rated",
+   "No data of this kind was collected"
+  ]
+ },
+ "cornerstone": [
+  {
+   "name": "GLY Construction",
+   "role": "Placement, finishing and field performance",
+   "short": "Field performance",
+   "logo": "img/partners/gly.jpg",
+   "sq": 1
+  },
+  {
+   "name": "Amrize",
+   "role": "Sulfated Slag cement technology and support",
+   "short": "Sulfated Slag cement technology",
+   "logo": "img/partners/amrize.png"
+  },
+  {
+   "name": "Local 528",
+   "role": "Craftsmanship, training and workforce leadership",
+   "short": "Craftsmanship and training",
+   "logo": "img/partners/local528.png",
+   "sq": 1
+  },
+  {
+   "name": "BlendPlants",
+   "role": "On-site manufacturing and production technology",
+   "short": "On-site manufacturing",
+   "logo": "img/partners/blend.png"
+  }
+ ],
+ "contributors": [
+  [
+   "CalPortland",
+   ""
+  ],
+  [
+   "CKC Engineers",
+   ""
+  ],
+  [
+   "Euclid Chemical",
+   "Synthetic macrofiber reinforcement"
+  ],
+  [
+   "MTC Inc.",
+   "Third-party testing"
+  ],
+  [
+   "Papé",
+   ""
+  ],
+  [
+   "NW EcoBuilding Guild",
+   ""
+  ],
+  [
+   "City of Seattle",
+   "Low-carbon concrete evaluation"
+  ],
+  [
+   "Baton Health",
+   ""
+  ],
+  [
+   "LaRusso Concrete",
+   ""
+  ],
+  [
+   "Salmon Bay Sand & Gravel",
+   ""
+  ],
+  [
+   "Masons Supply",
+   "Technical lead"
+  ],
+  [
+   "PD Equipment",
+   "Phase I participant (OB-TN-001)"
+  ]
+ ],
+ "phase1": {
+  "project": "Point Edwards Place",
+  "phase": "Phase I",
+  "date": "2026-10-02",
+  "location": "Woodway, Washington",
+  "areaFt2": 1860,
+  "volumeYd3": [
+   26,
+   28
+  ],
+  "thicknessIn": 5,
+  "kpis": [
+   {
+    "v": "1,860 ft²",
+    "l": "Pavement",
+    "s": "Reported area, nominal 5 in. thickness",
+    "t": "rep"
+   },
+   {
+    "v": "3,110 psi*|at 28 days\n4,050 psi*|at 59 days",
+    "l": "Compressive strength",
+    "s": "Original cylinder test report pending. Both results are reported for fiber-free cylinders.",
+    "t": "tp",
+    "go": [
+     "#/research/library/MTC-CC-000001-04",
+     "Test record"
+    ]
+   },
+   {
+    "v": "430 psi|at 14 days",
+    "l": "Flexural strength",
+    "s": "One beam. Fiber content* has yet to be confirmed.",
+    "t": "prim"
+   },
+   {
+    "v": "0.022%*|at 56 days",
+    "l": "Linear shrinkage",
+    "s": "Project-reported for fiber-free prisms. Original readings and conditioning details are pending.",
+    "t": "rep"
+   },
+   {
+    "v": "26–28 yd³*",
+    "l": "Production volume, reported",
+    "s": "Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness.",
+    "t": "rep"
+   },
+   {
+    "v": "0*",
+    "l": "Visible cracks reported",
+    "s": "The project team reported no visible cracks. The inspection date and area inspected still need confirmation.",
+    "t": "rep"
+   }
+  ],
+  "results": [
+   {
+    "id": "area",
+    "measure": "Pavement area",
+    "value": 1860,
+    "unit": "ft²",
+    "age_days": null,
+    "status": "reported",
+    "note": "Nominal 5 in. thickness",
+    "source": "Project team, December 2026 presentation"
+   },
+   {
+    "id": "volume",
+    "measure": "Production volume",
+    "value_min": 26,
+    "value_max": 28,
+    "unit": "yd³",
+    "age_days": null,
+    "status": "under review",
+    "note": "Nominal dimensions imply 28.7 yd³; production tickets and actual thickness being checked",
+    "source": "Project team"
+   },
+   {
+    "id": "strength-day-7",
+    "measure": "Compressive strength",
+    "value": 1470,
+    "unit": "psi",
+    "age_days": 7,
+    "status": "reported",
+    "note": "Fiber-free cylinders; original ASTM C39 report pending",
+    "source": "MTC series 8843, as reported by the project lead"
+   },
+   {
+    "id": "strength-day-14-a",
+    "measure": "Compressive strength",
+    "value": 2100,
+    "unit": "psi",
+    "age_days": 14,
+    "status": "under review",
+    "note": "Conflicts with a second report of 2,220 psi; neither used in curves or averages",
+    "source": "Project records"
+   },
+   {
+    "id": "strength-day-14-b",
+    "measure": "Compressive strength",
+    "value": 2220,
+    "unit": "psi",
+    "age_days": 14,
+    "status": "under review",
+    "note": "Conflicts with a second report of 2,100 psi; neither used in curves or averages",
+    "source": "Project records"
+   },
+   {
+    "id": "strength-day-28",
+    "measure": "Compressive strength",
+    "value": 3110,
+    "unit": "psi",
+    "age_days": 28,
+    "status": "under review",
+    "note": "Original cylinder test report pending",
+    "source": "MTC series 8843, as reported by the project lead"
+   },
+   {
+    "id": "strength-day-59",
+    "measure": "Compressive strength",
+    "value": 4050,
+    "unit": "psi",
+    "age_days": 59,
+    "status": "under review",
+    "note": "Original cylinder test report pending; actual break age 59 days",
+    "source": "MTC series 8843, as reported by the project lead"
+   },
+   {
+    "id": "strength-withdrawn-4505",
+    "measure": "Compressive strength (withdrawn)",
+    "value": 4505,
+    "unit": "psi",
+    "age_days": 56,
+    "status": "withdrawn",
+    "note": "Transcription error. Not a current result and not used in any calculation.",
+    "source": "Project lead correction, December 2026"
+   },
+   {
+    "id": "flexural-day-14",
+    "measure": "Flexural strength (ASTM C78)",
+    "value": 430,
+    "unit": "psi",
+    "age_days": 14,
+    "status": "reported",
+    "note": "One beam; fiber content under review",
+    "source": "MTC, specimen 8846"
+   },
+   {
+    "id": "shrinkage",
+    "measure": "Linear shrinkage",
+    "value": 0.022,
+    "unit": "%",
+    "age_days": 56,
+    "status": "under review",
+    "note": "Fiber-free prisms; original readings and conditioning details pending",
+    "source": "Project-reported"
+   },
+   {
+    "id": "slump-summary",
+    "measure": "Fresh slump",
+    "value": 6.25,
+    "unit": "in",
+    "age_days": 0,
+    "status": "under review",
+    "note": "Differs from MTC field sample (7 in); same batch and sampling point being checked",
+    "source": "Project summary"
+   },
+   {
+    "id": "slump-mtc",
+    "measure": "Fresh slump",
+    "value": 7,
+    "unit": "in",
+    "age_days": 0,
+    "status": "under review",
+    "note": "Differs from project summary (6.25 in)",
+    "source": "MTC field sample"
+   },
+   {
+    "id": "air",
+    "measure": "Air content",
+    "value": 1.3,
+    "unit": "%",
+    "age_days": 0,
+    "status": "measured",
+    "note": "Phase I, not air-entrained",
+    "source": "MTC field sample"
+   },
+   {
+    "id": "cracks",
+    "measure": "Visible cracks reported",
+    "value": 0,
+    "unit": "count",
+    "age_days": null,
+    "status": "under review",
+    "note": "Inspection date and area inspected need confirmation",
+    "source": "Project team report"
+   },
+   {
+    "id": "carbon-withdrawn-77-6",
+    "measure": "Carbon reduction (withdrawn estimate)",
+    "value": 77.6,
+    "unit": "%",
+    "age_days": null,
+    "status": "withdrawn",
+    "note": "Earlier model on a 30 yd³ basis; no current reduction established",
+    "source": "Earlier carbon model"
+   }
+  ],
+  "observations": [
+   [
+    "Longer working time",
+    "than typical Type IL concrete, as reported by the project team"
+   ],
+   [
+    "A longer clay-like moldability window",
+    "between initial and final set, as reported"
+   ],
+   [
+    "Familiar finishing characteristics",
+    "with no chemical admixtures in the field mixture"
+   ],
+   [
+    "Good fiber retention",
+    "during finishing of the fiber-reinforced panels"
+   ]
+  ],
+  "record": [
+   [
+    "Pavement area",
+    "1,860 ft²",
+    "rep",
+    "Project team, December 2026 presentation."
+   ],
+   [
+    "Production volume",
+    "26–28 yd³* reported",
+    "rep",
+    "Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness. The 30 yd³ figure was the original carbon model basis, not a measured volume."
+   ],
+   [
+    "Production method",
+    "100% on site",
+    "rep",
+    "BlendPlants mobile plant; supersacks loaded by material handler; buggies to the placement."
+   ],
+   [
+    "Binder",
+    "Amrize Sulfated Slag Cement",
+    "prim",
+    "Final laboratory batch formula: 800 lb/yd³ nominal. Cement factor 93.4 kg CO₂e/t from verified EPD 607 (match to delivered lot to be confirmed)."
+   ],
+   [
+    "Chemical admixtures",
+    "None",
+    "rep",
+    "Phase I field mixture."
+   ],
+   [
+    "Fiber in strength cylinders and shrinkage prisms",
+    "None",
+    "rep",
+    "Clarified by David Landrey, December 2026. Compressive strength and linear shrinkage describe the unreinforced mixture."
+   ],
+   [
+    "Fiber in the pavement",
+    "First panel none; later panels synthetic macrofiber",
+    "rep",
+    "Euclid synthetic macrofiber was added after the first panel was placed. Carbon accounting is to use the actual fiber quantity, not the full placement volume."
+   ],
+   [
+    "Fiber in the ASTM C78 flexural beam",
+    "Awaiting data",
+    "open",
+    "Fiber content of the 14-day beam (430 psi) has not been confirmed."
+   ],
+   [
+    "Field water/cement ratio",
+    "0.34–0.36",
+    "rep",
+    "Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record."
+   ],
+   [
+    "Fresh slump",
+    "6.25 in.* — project summary\n7 in.* — MTC field sample",
+    "rep",
+    "We’re checking whether these readings came from the same batch and sampling point."
+   ],
+   [
+    "Concrete temperature",
+    "64°F* — project summary\n65°F* — MTC field sample",
+    "rep",
+    "The two sources differ by 1°F. We’re checking whether they describe the same batch and sampling point."
+   ],
+   [
+    "Air content",
+    "1.3%",
+    "prim",
+    "MTC field sample. Phase I mixture without air entrainment. Phase II air targets are listed separately in the Phase II plan."
+   ],
+   [
+    "Bleeding duration",
+    "≈90 min",
+    "rep",
+    "Longer than typical; secondary float after bleeding subsided."
+   ],
+   [
+    "Broom finishing",
+    "2:30 to 2:45",
+    "rep",
+    "Began at 2 h 30 min; completed by 2 h 45 min."
+   ],
+   [
+    "Vicat set, initial / final",
+    "2:45 / 4:30",
+    "rep",
+    "Paste set. Not equivalent to concrete penetration resistance or crew finishing times."
+   ],
+   [
+    "Compressive strength, 7 days",
+    "1,470 psi",
+    "tp",
+    "Fiber-free cylinders, reported as MTC series 8843."
+   ],
+   [
+    "Compressive strength, 14 days",
+    "2,100 psi* or 2,220 psi*",
+    "open",
+    "Two reported results differ. The original cylinder test report is needed to resolve them. Neither is used in the strength curve or any average."
+   ],
+   [
+    "Compressive strength, 28 days",
+    "3,110 psi*",
+    "tp",
+    "Original cylinder test report pending. This is 890 psi below the 4,000 psi study target at 28 days; strength continued to develop afterward. No acceptance conclusion is drawn here without the governing project criteria."
+   ],
+   [
+    "Compressive strength, 59 days",
+    "4,050 psi*",
+    "tp",
+    "Actual break age 59 days, kept distinct from a nominal 56-day test. Original cylinder test report pending."
+   ],
+   [
+    "Flexural strength (MOR)",
+    "430 psi at 14 days",
+    "prim",
+    "MTC, ASTM C78, specimen 8846 (5,461 lb, 18 in span). One tested beam; its fiber content is unconfirmed. Publishing the original report needs MTC permission."
+   ],
+   [
+    "Linear shrinkage",
+    "0.022%* (220 µε) at 56 days",
+    "rep",
+    "Fiber-free prisms. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked."
+   ],
+   [
+    "Visible cracks reported",
+    "0*",
+    "rep",
+    "The project team reported no visible cracks. The inspection date and area inspected still need confirmation. This is not a verified crack-free service period."
+   ],
+   [
+    "Working characteristics",
+    "Familiar",
+    "obs",
+    "Longer working time than typical Type IL; longer clay-like moldability window; familiar finishing; good fiber retention."
+   ],
+   [
+    "Constructability index",
+    "Not rated",
+    "none",
+    "Phase I is the descriptive baseline. No retrospective ratings are assigned."
+   ]
+  ],
+  "corrections": [
+   [
+    "Corrected",
+    "Strength: 4,505 psi was a transcription error.",
+    "The earlier figure is withdrawn. It is not a current result and is not used in any calculation. Reported strength: 4,050 psi at 59 days; the original C39 report is pending."
+   ],
+   [
+    "Conflicting reports",
+    "14-day strength reported two ways.",
+    "2,100 and 2,220 psi are both shown until the original record is confirmed. Neither is used as definitive."
+   ],
+   [
+    "Clarified",
+    "Fiber status.",
+    "Strength cylinders, shrinkage prisms and the first pavement panel contained no fibers. Fibers were added to later panels. The fiber content of the ASTM C78 beam is unconfirmed."
+   ],
+   [
+    "Revised",
+    "Production volume 30 → 26–28 yd³.",
+    "1,860 ft² and 26–28 yd³ are the latest reported values. Actual yield, dimensions and fiber quantity are still being reconciled."
+   ],
+   [
+    "Withdrawn estimate",
+    "77.6%* reduction.",
+    "The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established."
+   ],
+   [
+    "Conflicting reports",
+    "Fresh-property records differ between sources.",
+    "The presentation values (6.25 in, 64°F) and the MTC field sample (7 in, 65°F) are shown side by side."
+   ]
+  ],
+  "timeline": [
+   [
+    "Screeding (initial ≤0:15, second ≤1:00)",
+    0,
+    60,
+    "lt"
+   ],
+   [
+    "Visible bleeding",
+    0,
+    90,
+    "lt"
+   ],
+   [
+    "Floating (initial, secondary)",
+    90,
+    120,
+    ""
+   ],
+   [
+    "Edging / Fresno",
+    135,
+    135,
+    "pt"
+   ],
+   [
+    "Broom finishing",
+    150,
+    165,
+    ""
+   ],
+   [
+    "Vicat initial set (paste)",
+    165,
+    165,
+    "vc pt"
+   ],
+   [
+    "Vicat final set (paste)",
+    270,
+    270,
+    "vc pt"
+   ]
+  ]
+ },
+ "carbon": {
+  "method": "Three reporting states: (1) cement, from the actual binder mass and the applicable EPD; (2) mixed concrete, adding aggregate, water, transport and batching inputs; (3) placed pavement, adding the actual fiber quantity and placement and curing inputs.",
+  "status": "Inventory reconciliation in progress. No current carbon reduction is claimed.",
+  "withdrawn": [
+   "77.6%*",
+   "The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established."
+  ],
+  "reconcile": [
+   "Actual yield and dimensions against the reported 26–28 yd³ and 1,860 ft²",
+   "Actual fiber quantity (first panel unreinforced; later panels with fiber)",
+   "Binder identity and EPD applicability to the delivered lot",
+   "System boundary for each state",
+   "Reference equivalence: same function, same reinforcement basis, same assessment period"
+  ],
+  "benchmark": "NRMCA Pacific Northwest 2022 regional benchmark, 4,000 psi: value, citation and boundaries to be attached before any mixed-concrete comparison is published",
+  "notLCA": "The slag cement factor is from an independently verified EPD. The three-state framework is an accounting method, not a completed comparative life-cycle assessment."
+ },
+ "library": [
+  [
+   "OB-TN-001",
+   "Technical Note: Point Edwards Place, Phase I",
+   "Issued as OC-TN-001 · Dec 2026",
+   "David Landrey, Masons Supply",
+   "rev"
+  ],
+  [
+   "OB-PE1-ES",
+   "Phase I executive summary",
+   "Updated · Dec 2026",
+   "David Landrey, Masons Supply",
+   "rev"
+  ],
+  [
+   "OB-DS-PE1",
+   "Phase I dataset and carbon accounting",
+   "Rev 1.3 · 2026-12-03",
+   "OpenBatch (this site)",
+   "pub"
+  ],
+  [
+   "MTC 26B168-MOR",
+   "Modulus of rupture, ASTM C78 (430 psi at 14 days)",
+   "000001-00 · Oct 2026",
+   "MTC Inc.",
+   "res"
+  ],
+  [
+   "MTC CC-000001-04",
+   "Compressive strength series 8843 (reported strength: 4,050 psi at 59 days)",
+   "-04 · 2026",
+   "MTC Inc.",
+   "pen"
+  ],
+  [
+   "PE-LAB-MIX",
+   "Final laboratory batch formula with specific gravities",
+   "Final · 2026",
+   "Masons Supply",
+   "res"
+  ],
+  [
+   "EPD 607",
+   "Slag cement EPD, Lafarge Seattle (93.4 kg CO₂e/t, A1–A3)",
+   "Issued Dec 2023 · valid to Dec 2028",
+   "ASTM International (program operator)",
+   "pub3"
+  ],
+  [
+   "EUC-FIBER",
+   "Euclid reinforcement documentation (synthetic macrofiber)",
+   "To be supplied",
+   "Euclid Chemical",
+   "pen"
+  ],
+  [
+   "NRMCA-PNW-2022",
+   "Regional benchmark, 4,000 psi concrete",
+   "2022",
+   "NRMCA",
+   "pen"
+  ],
+  [
+   "PE1-PHOTO",
+   "Phase I field photographs",
+   "Oct 2, 2026",
+   "Project team",
+   "res"
+  ],
+  [
+   "OB-P2-PROT",
+   "Phase II research protocols (50 / 60 / 70°F curing)",
+   "Dec 2026",
+   "OpenBatch",
+   "rev"
+  ],
+  [
+   "OB-TI-001",
+   "Technical Insights 001: Beyond Compressive Strength",
+   "Dec 2026",
+   "David Landrey, Masons Supply",
+   "rev"
+  ],
+  [
+   "OB-FCI-001",
+   "Field Constructability Index protocol and scorecard",
+   "v0.1 proposed pilot",
+   "OpenBatch, for Local 528 / GLY review",
+   "rev"
+  ]
+ ],
+ "libView": {
+  "OB-TN-001": {
+   "sum": "Technical note on the Phase I trial: site-mixed driveway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant O15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
+   "facts": [
+    [
+     "Author",
+     "David Landrey, CDT, LEED AP, Masons Supply",
+     ""
+    ],
+    [
+     "Issued as",
+     "OC-TN-001; now OB-TN-001",
+     ""
+    ],
+    [
+     "Volume as issued",
+     "≈30 yd³; now reported as 26–28 yd³",
+     "open"
+    ],
+    [
+     "Role of Phase I",
+     "Baseline control for later phases, not a side-by-side trial",
+     ""
+    ]
+   ],
+   "note": "The full note will be posted here once it is released.",
+   "go": [
+    "#/field",
+    "See the Phase I record"
+   ]
+  },
+  "OB-PE1-ES": {
+   "sum": "Partner-facing summary of the Phase I placement, results and next steps, prepared by the technical lead.",
+   "facts": [
+    [
+     "Author",
+     "David Landrey, Masons Supply",
+     ""
+    ],
+    [
+     "Revision",
+     "Updated December 2026",
+     ""
+    ]
+   ],
+   "note": "Contents will be summarized here once released.",
+   "go": [
+    "#/",
+    "Home page summary"
+   ]
+  },
+  "OB-DS-PE1": {
+   "sum": "The single dataset behind every figure on this site: Phase I results with evidence labels, the carbon accounting framework and its reconciliation status, partners, the library and the revision history.",
+   "dataset": true,
+   "note": "Download the full JSON below.",
+   "go": [
+    "#/field",
+    "Where the figures appear"
+   ]
+  },
+  "MTC 26B168-MOR": {
+   "sum": "Third-party flexural strength test of a field-sampled beam, ASTM C78.",
+   "facts": [
+    [
+     "Modulus of rupture",
+     "430 psi at 14 days",
+     "prim"
+    ],
+    [
+     "Specimen",
+     "8846; 6.05 × 6.15 in; 18 in span",
+     ""
+    ],
+    [
+     "Maximum load",
+     "5,461 lb",
+     "prim"
+    ],
+    [
+     "Check",
+     "Recomputed from load and dimensions: 429.58 psi",
+     "calc"
+    ],
+    [
+     "Field sample",
+     "7 in slump · 1.3% air · 65°F concrete",
+     "prim"
+    ]
+   ],
+   "note": "The original report stays private until MTC approves publication. The values above are already published in the Phase I record.",
+   "go": [
+    "#/field",
+    "In the Phase I record"
+   ]
+  },
+  "MTC CC-000001-04": {
+   "sum": "Third-party compressive strength series 8843 for the Phase I concrete.",
+   "facts": [
+    [
+     "7 days",
+     "1,470 psi",
+     "tp"
+    ],
+    [
+     "14 days",
+     "2,100 psi* or 2,220 psi* (two reports differ)",
+     "open"
+    ],
+    [
+     "28 days",
+     "3,110 psi*",
+     "tp"
+    ],
+    [
+     "59 days",
+     "4,050 psi*",
+     "tp"
+    ],
+    [
+     "Specimens",
+     "Fiber-free cylinders",
+     "rep"
+    ]
+   ],
+   "note": "* Under review: as reported by the project lead; the original ASTM C39 report is pending. Corrected: an earlier 4,505 psi figure was a transcription error and is withdrawn.",
+   "go": [
+    "#/field",
+    "In the Phase I record"
+   ]
+  },
+  "PE-LAB-MIX": {
+   "sum": "Final laboratory batch formula, a 0.75 ft³ batch scaled ×36 to a cubic yard, with specific gravities for each ingredient.",
+   "facts": [
+    [
+     "Super Slag cement",
+     "800 lb/yd³ · SG 3.15",
+     "prim"
+    ],
+    [
+     "Sand",
+     "1,392.56 lb/yd³ · SG 2.65",
+     "prim"
+    ],
+    [
+     "3/8 in aggregate",
+     "1,395.12 lb/yd³ · SG 2.76",
+     "prim"
+    ],
+    [
+     "Water",
+     "266.17 lb/yd³",
+     "prim"
+    ],
+    [
+     "Nominal w/c",
+     "0.333",
+     "calc"
+    ],
+    [
+     "Absolute-volume gap",
+     "7.93%, not measured air",
+     "calc"
+    ]
+   ],
+   "note": "The source file stays with Masons Supply. The field w/c (0.34–0.36) is a separate record.",
+   "go": [
+    "#/field",
+    "In the Phase I record"
+   ]
+  },
+  "EPD 607": {
+   "sum": "Independently verified environmental product declaration for NewCem slag cement from the Lafarge Seattle plant, the source of the Phase I cement factor.",
+   "facts": [
+    [
+     "Cement factor",
+     "93.4 kg CO₂e per tonne",
+     "epd"
+    ],
+    [
+     "Scope",
+     "GWP100 (AR5), modules A1–A3",
+     "epd"
+    ],
+    [
+     "Validity",
+     "Issued December 2023; valid to December 2028",
+     ""
+    ],
+    [
+     "Rules",
+     "NSF Slag Cement PCR v2.0; ASTM International program operator",
+     ""
+    ],
+    [
+     "Composition",
+     "90% GGBFS; 10% gypsum, limestone and cement kiln dust",
+     "epd"
+    ],
+    [
+     "Phase I use",
+     "State 1 cement factor. Actual binder mass and delivered-lot match pending",
+     "open"
+    ]
+   ],
+   "note": "Available from the program operator, ASTM International. Matching it to the delivered product lot is still open.",
+   "go": [
+    "#/field",
+    "Carbon accounting"
+   ]
+  },
+  "EUC-FIBER": {
+   "sum": "Documentation for the Euclid synthetic macrofiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The fiber quantity is to be counted as actually used.",
+   "facts": [
+    [
+     "Equivalence",
+     "Confirmed by the project lead",
+     "rep"
+    ]
+   ],
+   "note": "The documentation will be linked when supplied.",
+   "go": [
+    "#/field",
+    "Carbon accounting"
+   ]
+  },
+  "NRMCA-PNW-2022": {
+   "sum": "Regional benchmark for 4,000 psi concrete, to be used for the mixed-concrete comparison.",
+   "facts": [
+    [
+     "Status",
+     "Value, citation and boundaries to be attached",
+     "open"
+    ]
+   ],
+   "note": "The mixed-concrete comparison will not be published until the citation is attached.",
+   "go": [
+    "#/field",
+    "Carbon accounting"
+   ]
+  },
+  "PE1-PHOTO": {
+   "sum": "Project photographs from the October 2, 2026 placement.",
+   "photos": true,
+   "note": "Shown on this site as project photographs. Releases for identifiable people, and for reuse outside this site, are being confirmed.",
+   "go": [
+    "#/field",
+    "On the job"
+   ]
+  },
+  "OB-P2-PROT": {
+   "sum": "Phase II research protocols. Development objectives, not results.",
+   "facts": [
+    [
+     "Curing trials",
+     "50, 60 and 70°F",
+     ""
+    ],
+    [
+     "Planned additions",
+     "BASF HyCon A accelerator; Chryso Daravair air entrainer; curing blankets",
+     ""
+    ],
+    [
+     "Air target",
+     "5.5%",
+     ""
+    ]
+   ],
+   "note": "Phase II plan.",
+   "go": [
+    "#/field/phase2",
+    "Phase II plan"
+   ]
+  },
+  "OB-TI-001": {
+   "sum": "First article in the OpenBatch Technical Insights series. Revision C leads with David Landrey's central argument: concrete should be judged by the construction it becomes, not by the cubic yard. It argues that compressive strength alone does not show whether concrete is good concrete, uses Point Edwards Phase I as the worked example (reported strength: 4,050 psi at 59 days; 430 psi from one 14-day beam; 0.022% shrinkage in fiber-free prisms at 56 days), and introduces the proposed Field Constructability Index.",
+   "facts": [
+    [
+     "Format",
+     "Industry editorial, 4 printed pages",
+     ""
+    ],
+    [
+     "Author",
+     "David Landrey, CDT, LEED AP",
+     ""
+    ],
+    [
+     "Data",
+     "Phase I dataset OB-DS-PE1 rev 1.3; MTC report cited, not yet inspected",
+     "open"
+    ],
+    [
+     "Photograph",
+     "Approved for use",
+     "rep"
+    ]
+   ],
+   "note": "Not yet published or distributed.",
+   "go": [
+    "#/research/insights",
+    "About the series"
+   ]
+  },
+  "OB-FCI-001": {
+   "sum": "Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.",
+   "facts": [
+    [
+     "Final FCI",
+     "All applicable categories rated, at least 6, with a named reference",
+     ""
+    ],
+    [
+     "Not applicable",
+     "Excluded, never imputed",
+     ""
+    ],
+    [
+     "Requirements",
+     "A rating never overrides a failed or pending project requirement",
+     ""
+    ],
+    [
+     "Phase I",
+     "Not rated after the fact",
+     ""
+    ]
+   ],
+   "note": "Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.",
+   "go": [
+    "#/constructability",
+    "Open the field scorecard"
+   ]
+  }
+ },
+ "releases": {
+  "pub": [
+   "pub",
+   "Public · download"
+  ],
+  "pub3": [
+   "pub",
+   "Public · from program operator"
+  ],
+  "rev": [
+   "rev",
+   "Coming soon"
+  ],
+  "res": [
+   "res",
+   "Available on request"
+  ],
+  "pen": [
+   "pen",
+   "Coming soon"
+  ]
+ },
+ "revisions": [
+  [
+   "1.5",
+   "2026-12-20",
+   "Display: figures that need source confirmation now carry an under-review marker and a note beside them. The 28-day result (3,110 psi) is shown with the 59-day result. The withdrawn 77.6% carbon estimate and the 4,505 psi transcription error are shown again, each with an explicit Withdrawn or Corrected label. No measured value changed. Structured results added to the data export.",
+   "Website revision brief"
+  ],
+  [
+   "1.4",
+   "2026-12-06",
+   "Strength: transcription error corrected; now reported as 4,050 psi at 59 days. 14-day value shown as conflicting 2,100 / 2,220 psi until the original C39 record is confirmed.",
+   "Project lead correction"
+  ],
+  [
+   "1.4",
+   "2026-12-06",
+   "Fiber-free baseline: cylinders, shrinkage prisms and the first pavement panel had no fibers; later panels had fiber; C78 beam fiber content unconfirmed.",
+   "Project lead clarification"
+  ],
+  [
+   "1.4",
+   "2026-12-06",
+   "Carbon: the 30 yd³ calculation and its reduction percentage removed from the headline. Replaced by the three-state accounting framework with a reconciliation note.",
+   "Inventory reconciliation"
+  ],
+  [
+   "1.4",
+   "2026-12-06",
+   "Shrinkage comparator added as project-reported: 220 µε vs 650 µε (Type I-L) at 56 days, 66.15% relative difference, with pending verification. Phase II and III plans updated. Public Research Library and 12 graphics added.",
+   "Visual and library update"
+  ],
+  [
+   "1.3",
+   "2026-12-03",
+   "Added the OpenBatch Technical Insights series (OB-TI-001 to 005) to Research & Publications; OB-TI-001 added to the library.",
+   "Editorial plan"
+  ],
+  [
+   "1.3",
+   "2026-12-03",
+   "Brand name standardized as one word: OpenBatch (previously written \"Open Batch\").",
+   "Naming decision"
+  ],
+  [
+   "1.3",
+   "2026-12-03",
+   "Production volume 30 → 26–28 yd³ (reported). Carbon headline now a conditional range until the final inventory is reconciled.",
+   "Project lead, December 2026 presentation"
+  ],
+  [
+   "1.3",
+   "2026-12-03",
+   "Previously circulated 56-day strength figure withdrawn as erroneous. 4,050 psi at 59 days (MTC) stands.",
+   "Project lead confirmation"
+  ],
+  [
+   "1.3",
+   "2026-12-03",
+   "Added flexural strength, fresh properties, field w/c, bleeding, Vicat set and reported working characteristics. Broom finishing: began 2:30, completed 2:45.",
+   "Project lead; MTC"
+  ],
+  [
+   "1.3",
+   "2026-12-03",
+   "Phase II plan: 50 / 60 / 70°F curing, accelerator, air entrainer, curing blankets, 5.5% air target. Removed the reference to a possible Seattle test pour.",
+   "Project lead"
+  ],
+  [
+   "1.2",
+   "2026-12-02",
+   "Adopted EPD 607 cement factor (93.4 kg CO₂e/t), final laboratory batch formula and MTC modulus of rupture.",
+   "Primary evidence update"
+  ]
+ ],
+ "research": {
+  "legend": "* Under review. The note beside each figure explains what we’re checking.",
+  "stages": {
+   "literature": "Literature review",
+   "proposed": "Proposed",
+   "planned": "Planned",
+   "in-progress": "In progress",
+   "field-demonstrated": "Field demonstrated",
+   "monitoring": "Monitoring",
+   "complete": "Complete"
+  },
+  "verification": {
+   "verified": "Verified",
+   "reported": "Reported",
+   "under-review": "Under review*",
+   "conflicting": "Conflicting*",
+   "withdrawn": "Withdrawn",
+   "superseded": "Superseded",
+   "not-applicable": "No result yet"
+  },
+  "evidence": {
+   "primary": "Primary record",
+   "project-reported": "Project reported",
+   "published-research": "Published research",
+   "guidance": "Guidance",
+   "modeled": "Modeled",
+   "proposed": "Proposed"
+  },
+  "projects": {
+   "point-edwards-phase-1": "Point Edwards Phase I",
+   "point-edwards-phase-2": "Point Edwards Phase II (planned)",
+   "program-wide": "Program-wide"
+  },
+  "topics": [
+   [
+    "chem",
+    "Binder chemistry",
+    "What exactly was delivered?",
+    "Product identification, composition, lot records, sulfate and clinker information"
+   ],
+   [
+    "hydration",
+    "Hydration science",
+    "When does strength develop?",
+    "Heat-release curves, actual test ages and curing history"
+   ],
+   [
+    "admix",
+    "Admixture compatibility",
+    "Which combinations change set, air or strength?",
+    "Matched control batches and documented product grades"
+   ],
+   [
+    "cold",
+    "Cold-weather performance",
+    "How does a colder placement change the working window?",
+    "Ambient, mixture and slab temperatures, protection records"
+   ],
+   [
+    "constr",
+    "Constructability",
+    "Can crews place and finish it consistently?",
+    "Discharge, screed, finishing and joint timing, rework and crew notes"
+   ],
+   [
+    "dim",
+    "Dimensional stability",
+    "How much does it change length?",
+    "Matched prisms, conditioning and separate field crack surveys"
+   ],
+   [
+    "dur",
+    "Durability",
+    "How does the surface weather repeated exposure?",
+    "Freeze-thaw, air-void, scaling, abrasion and carbonation records"
+   ],
+   [
+    "mfg",
+    "Manufacturing",
+    "Can different batches reproduce the result?",
+    "Tickets, moisture corrections, effective water, yield, transport and variability"
+   ],
+   [
+    "env",
+    "Environmental performance",
+    "What emissions accompany equivalent work?",
+    "Applicable EPDs, boundaries, quantities, freight and energy"
+   ],
+   [
+    "comm",
+    "Commercial viability",
+    "What does it cost to deliver the required function?",
+    "Installed costs, productivity, protection and service requirements"
+   ]
+  ],
+  "themes": [
+   [
+    "Cold-Weather Performance",
+    [
+     "cold"
+    ],
+    "Winter delivery, finishing windows, protection and early strength."
+   ],
+   [
+    "Constructability & Productivity",
+    [
+     "constr",
+     "mfg"
+    ],
+    "What crews see from discharge to broom finish, and whether batches repeat."
+   ],
+   [
+    "Durability & Service Life",
+    [
+     "dur",
+     "dim"
+    ],
+    "Shrinkage, cracking, scaling and how the pavement ages."
+   ],
+   [
+    "Carbon & Economics",
+    [
+     "env",
+     "comm"
+    ],
+    "Emissions and installed cost for equivalent work."
+   ]
+  ],
+  "programs": [
+   {
+    "id": "alternative-binders",
+    "title": "Alternative Binder Validation",
+    "status": "Proposed research program",
+    "statusNote": "The program scope and lead are pending confirmation. The Point Edwards Phase I placement is complete and has its own status.",
+    "photo": [
+     "img/pe-screeding.jpg",
+     "Cement masons screeding and edging the fresh Phase I pavement beside a hedge",
+     "Point Edwards Place, Woodway, WA · October 2, 2026"
+    ],
+    "short": "How an alternative binder performs from the mixer to the finished pavement, followed question by question.",
+    "intro": "How does an alternative binder perform from the mixer to the finished pavement? OpenBatch connects laboratory observations with production records, crew experience and follow-up inspections. We evaluate constructability, engineering performance, installed cost and carbon separately so readers can see where a mixture works and what still needs testing.",
+    "related": {
+     "binder": "sulfated-slag",
+     "field": [
+      "#/field",
+      "Point Edwards Phase I record"
+     ],
+     "article": "OB-TI-001",
+     "note": "OB-TN-001"
+    },
+    "history": [
+     [
+      "2026-12-20",
+      "Program page created on the site. Figures are drawn from dataset OB-DS-PE1 revision 1.5; no measured value changed.",
+      "Research Programs brief, December 19, 2026"
+     ]
+    ],
+    "reviewed": null
+   }
+  ],
+  "questions": [
+   {
+    "id": "OB-RQ-001",
+    "title": "Can the mixture be produced and placed on site?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-1",
+    "topics": [
+     "mfg",
+     "constr"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "field-demonstrated",
+    "verification": "under-review",
+    "evidence": "project-reported",
+    "display": "Demonstrated at one placement · {volume}",
+    "measurementRefs": [
+     "volume"
+    ],
+    "answer": "Yes, once. On October 2, 2026 the concrete was mixed in a mobile plant beside the pour and placed by the crew. Whether that repeats across batches and sites is a separate question (OB-RQ-011).",
+    "why": "A binder that performs in the laboratory still has to survive batching, moisture corrections, transport and placement by a working crew.",
+    "published": "No comparable study identified in the sources reviewed for this binder with on-site mobile batching (sources reviewed: this site’s library, December 2026).",
+    "observed": "A material handler loaded supersacks into a BlendPlants mobile plant; buggies carried the concrete to the placement. The team reported 1,860 ft² of pavement and 26–28 yd³* of production.",
+    "next": "Record batch tickets, moisture corrections, effective water and actual yield for every load, and compare them with the placed area and measured thickness.",
+    "check": "Check yield and tickets against the nominal geometric estimate of 28.7 yd³.",
+    "limits": "One placement, one crew and one site. Reported volume is a range until tickets and actual thickness are reconciled.",
+    "related": [
+     "PE-P1",
+     "OB-TN-001",
+     "VIS-29R"
+    ],
+    "field": [
+     "#/field/record",
+     "Production record"
+    ]
+   },
+   {
+    "id": "OB-RQ-002",
+    "title": "When did reported strength exceed 4,000 psi?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-1",
+    "topics": [
+     "hydration"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "field-demonstrated",
+    "verification": "under-review",
+    "evidence": "project-reported",
+    "display": "{strength-day-28} and {strength-day-59}",
+    "measurementRefs": [
+     "strength-day-7",
+     "strength-day-28",
+     "strength-day-59"
+    ],
+    "conflictingRefs": [
+     "strength-day-14-a",
+     "strength-day-14-b"
+    ],
+    "chart": true,
+    "answer": "The first reported test above the 4,000 psi study target was at 59 days. The precise day the mix crossed that threshold is unknown.",
+    "why": "Many specifications judge strength at 28 days. A binder that gains strength slowly can look deficient at that age and adequate later, so the actual test ages matter.",
+    "published": "NCSEA’s performance-based specification guidance discusses alternate testing ages. That discussion does not alter the Point Edwards project requirements.",
+    "observed": "Fiber-free cylinders were reported at 7, 28 and 59 days. Two 14-day results were reported and differ; they are listed separately and are not averaged or plotted.",
+    "next": "Confirm the original report, specimen IDs and curing history. For future trials, separate independent batches from replicate cylinders and identify actual break dates.",
+    "check": "Original cylinder report pending. No interpolation of the crossing date.",
+    "limits": "A later break does not establish acceptance at an earlier age. No acceptance conclusion is drawn without the governing project criteria.",
+    "related": [
+     "VIS-27R",
+     "MTC-CC-000001-04",
+     "OB-DS-PE1",
+     "EXT-NCSEA"
+    ],
+    "field": [
+     "#/field/specimens",
+     "Strength on the Field page"
+    ]
+   },
+   {
+    "id": "OB-RQ-003",
+    "title": "Can Phase II reach its proposed strength objective?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-2",
+    "topics": [
+     "hydration",
+     "cold",
+     "admix"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "proposed",
+    "verification": "under-review",
+    "evidence": "proposed",
+    "display": "Proposed 5,000 psi* objective",
+    "answer": "Not yet known. Phase II has not been placed. The 5,000 psi objective is proposed, and its test age and acceptance basis are still to be confirmed.",
+    "why": "Phase II adds ready-mix delivery, colder weather, an accelerator and air entrainment. Each can change strength gain.",
+    "published": "Laboratory studies of supersulfated cements report accelerators that raise early strength under controlled curing (see the related source). Those binders and conditions differ from Point Edwards.",
+    "observed": "Phase I reported 4,050 psi* at 59 days without admixtures. That is a different mixture and is not a prediction for Phase II.",
+    "next": "Fix the objective, the test age and the acceptance basis before the placement, then report every break with its actual age.",
+    "check": "Confirm objective, test age and acceptance basis. Do not assume 28 days.",
+    "limits": "No Phase II results exist. Targets may change before they are published as definitive.",
+    "related": [
+     "PE-P2",
+     "OB-P2-PROT",
+     "EXT-SSC-ALK"
+    ],
+    "field": [
+     "#/field/phase2",
+     "Phase II plan"
+    ]
+   },
+   {
+    "id": "OB-RQ-004",
+    "title": "Can crews finish it in colder conditions?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-2",
+    "topics": [
+     "cold",
+     "constr"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "planned",
+    "verification": "not-applicable",
+    "evidence": "proposed",
+    "display": "Phase II planned",
+    "answer": "Not yet known. Phase II is planned for about 30 yd³ by ready-mix at an anticipated 40–50°F ambient, with curing protection.",
+    "why": "Cold slows hydration and stretches the finishing window. Crews need to know how long they will wait between placement and broom finish.",
+    "published": "Laboratory curing trials at 50, 60 and 70°F are planned as part of the Phase II protocol.",
+    "observed": "In Phase I, at about 64–65°F* concrete temperature, broom finishing began at 2 h 30 min and was complete by 2 h 45 min, as reported.",
+    "next": "Log ambient, mixture and slab temperatures with the clock times for discharge, screeding, floating, edging and broom finish, alongside crew ratings.",
+    "check": "Distinguish ambient conditions, lab cure settings and actual slab temperatures.",
+    "limits": "Laboratory cure temperatures are not slab temperatures. Phase I timing came from warmer conditions.",
+    "related": [
+     "PE-P2",
+     "OB-P2-PROT",
+     "OB-FCI-001"
+    ],
+    "field": [
+     "#/field/worktime",
+     "Phase I working window"
+    ]
+   },
+   {
+    "id": "OB-RQ-005",
+    "title": "Can an accelerator improve early strength?",
+    "program": "alternative-binders",
+    "project": "program-wide",
+    "topics": [
+     "admix",
+     "hydration",
+     "cold"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "literature",
+    "verification": "not-applicable",
+    "evidence": "published-research",
+    "display": "Literature review",
+    "answer": "Published laboratory work suggests some accelerators raise early strength in supersulfated cements. Compatibility with the Point Edwards binder has not been tested.",
+    "why": "Slower early strength is the main practical drawback reported for slag-rich binders, and it matters most in cold weather.",
+    "published": "Zhou et al. (2024) tested three alkanolamines in a laboratory supersulfated cement (80% slag, 15% desulfurization gypsum, 5% clinker) cured at 20°C, and reported higher 3- and 28-day paste strength with two of them.",
+    "observed": "Phase I used no chemical admixtures. Phase II plans an accelerator (BASF HyCon A, as planned).",
+    "next": "Run matched control and accelerated batches with the actual binder, at the planned curing temperatures, before any field use.",
+    "check": "Establish compatibility with the actual binder. A published dosage is not a field instruction.",
+    "limits": "The published binder, paste specimens and 20°C curing differ from Point Edwards concrete in winter. No dosage on this site is a field instruction.",
+    "related": [
+     "EXT-SSC-ALK",
+     "EXT-EN15743",
+     "OB-P2-PROT"
+    ],
+    "field": [
+     "#/field/phase2",
+     "Phase II plan"
+    ]
+   },
+   {
+    "id": "OB-RQ-006",
+    "title": "Can air remain stable through delivery?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-2",
+    "topics": [
+     "admix",
+     "dur",
+     "cold"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "proposed",
+    "verification": "under-review",
+    "evidence": "proposed",
+    "display": "Trial proposed · target 5.5%*",
+    "answer": "Not yet known. Phase I was not air-entrained (1.3% air measured). Phase II proposes a 5.5%* air target.",
+    "why": "Entrained air protects pavement against freeze-thaw, but delivery time, temperature and other admixtures can change it.",
+    "published": "No comparable study identified in the sources reviewed (this site’s library, December 2026).",
+    "observed": "MTC measured 1.3% air in the Phase I field sample, without air entrainment.",
+    "next": "Sample air at the plant and at discharge, record elapsed time and temperature, and confirm the product and permitted range first.",
+    "check": "Confirm the target, permitted range, sampling locations and product before displaying criteria.",
+    "limits": "The air entrainer has been named two ways in project records. Whether 5.5% is a single target or the middle of a range is being confirmed.",
+    "related": [
+     "OB-P2-PROT",
+     "PE-P2"
+    ],
+    "field": [
+     "#/field/phase2",
+     "Phase II plan"
+    ]
+   },
+   {
+    "id": "OB-RQ-007",
+    "title": "How does the pavement resist deicer scaling?",
+    "program": "alternative-binders",
+    "project": "program-wide",
+    "topics": [
+     "dur",
+     "cold"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "proposed",
+    "verification": "not-applicable",
+    "evidence": "proposed",
+    "display": "Comparable field evidence sought",
+    "opportunity": "OB-RO-001",
+    "answer": "Not yet known. No scaling or freeze-thaw testing has been done on the Point Edwards concrete.",
+    "why": "Road salt and freeze-thaw cycles attack the finished surface. Slag-rich binders need evidence on the pavement itself, not only in a laboratory prism.",
+    "published": "No comparable study identified in the sources reviewed for this binder in pavement service (this site’s library, December 2026).",
+    "observed": "Not recorded.",
+    "next": "See the proposed study OB-RO-001: separate internal freeze-thaw damage from surface scaling, and document finishing, curing and exposure.",
+    "check": "Distinguish laboratory frost resistance from pavement scaling.",
+    "limits": "Phase I was not air-entrained. Results from another binder do not transfer without matched evidence.",
+    "related": [
+     "EXT-EN15743",
+     "PE-P1"
+    ],
+    "field": [
+     "#/field/monitoring",
+     "Proposed monitoring"
+    ]
+   },
+   {
+    "id": "OB-RQ-008",
+    "title": "What is the carbon impact of equivalent pavement?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-1",
+    "topics": [
+     "env"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "in-progress",
+    "verification": "under-review",
+    "evidence": "modeled",
+    "display": "Inventory under review",
+    "answer": "No current reduction has been established. The earlier 77.6% estimate is withdrawn while quantities, fiber and the benchmark are reconciled.",
+    "why": "A carbon figure only means something for equivalent work: the same function, reinforcement basis and assessment period.",
+    "published": "EPD 607 gives the slag cement factor (93.4 kg CO₂e per tonne, A1–A3). Matching it to the delivered lot is open.",
+    "observed": "Withdrawn estimate: 77.6%*, from an earlier model on a 30 yd³ basis. It is kept in the history only.",
+    "next": "Publish the three-state inventory (cement, mixed concrete, placed pavement) once actual quantities, fiber use and the regional benchmark citation are attached.",
+    "check": "Earlier estimate withdrawn. Link to the dated reconciliation record.",
+    "limits": "The three-state framework is an accounting method, not a completed comparative life-cycle assessment.",
+    "related": [
+     "OB-CARB-FW",
+     "EPD-607",
+     "VIS-14R"
+    ],
+    "field": [
+     "#/field/carbon",
+     "Carbon accounting"
+    ]
+   },
+   {
+    "id": "OB-RQ-009",
+    "title": "How does the pavement perform over time?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-1",
+    "topics": [
+     "dur",
+     "dim"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "monitoring",
+    "verification": "under-review",
+    "evidence": "project-reported",
+    "display": "Follow-up monitoring needed · {cracks}",
+    "measurementRefs": [
+     "cracks"
+    ],
+    "answer": "Too early to say. The team reported no visible cracks, but the inspection date and the area inspected have not been recorded.",
+    "why": "Joints, cracking and surface wear show up over seasons, not days.",
+    "published": "Not applicable yet.",
+    "observed": "0 visible cracks reported*. Inspection date and coverage not recorded. This is not a verified crack-free service period.",
+    "next": "Publish dated observations with the surveyed area, panel map and exposure history, panel by panel.",
+    "check": "Publish dated observations, surveyed area and exposure history.",
+    "limits": "The first panel had no fibers and later panels did; this is not a controlled comparison.",
+    "related": [
+     "VIS-30",
+     "PE-P1"
+    ],
+    "field": [
+     "#/field/monitoring",
+     "The pavement as a research instrument"
+    ]
+   },
+   {
+    "id": "OB-RQ-010",
+    "title": "Does the mixture reduce shrinkage?",
+    "program": "alternative-binders",
+    "project": "point-edwards-phase-1",
+    "topics": [
+     "dim"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "field-demonstrated",
+    "verification": "under-review",
+    "evidence": "project-reported",
+    "display": "{shrinkage} reported at 56 days",
+    "measurementRefs": [
+     "shrinkage"
+    ],
+    "answer": "Fiber-free prisms reported low shrinkage, but the comparison mixture’s data and conditioning details have not been reviewed.",
+    "why": "Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.",
+    "published": "Not yet reviewed for this binder.",
+    "observed": "0.022%* at 56 days in fiber-free prisms, project-reported. The team reported a Type I-L comparator at 0.065% under reportedly similar temperatures.",
+    "next": "Obtain the comparator data, conditioning details and repeat specimens; keep field crack surveys as a separate record.",
+    "check": "Obtain comparator data and conditioning details. Avoid translating prism results into crack reduction.",
+    "limits": "A prism result is not a measured reduction in field cracking.",
+    "related": [
+     "VIS-03AR",
+     "VIS-03BR",
+     "VIS-32"
+    ],
+    "field": [
+     "#/field/specimens",
+     "Fiber-free specimens"
+    ]
+   },
+   {
+    "id": "OB-RQ-011",
+    "title": "Can the process be repeated economically?",
+    "program": "alternative-binders",
+    "project": "program-wide",
+    "topics": [
+     "comm",
+     "mfg"
+    ],
+    "binderIds": [
+     "sulfated-slag"
+    ],
+    "stage": "proposed",
+    "verification": "not-applicable",
+    "evidence": "proposed",
+    "display": "Data collection proposed",
+    "answer": "Not yet known. Installed-cost and productivity data have not been collected.",
+    "why": "Owners pay for finished pavement, not cement. Cost has to include production, protection, labor and service.",
+    "published": "No comparable study identified in the sources reviewed (this site’s library, December 2026).",
+    "observed": "Not recorded. Phase I did not collect installed-cost data.",
+    "next": "Compare actual production rate, labor hours and installed cost on equivalent scopes, using the field scorecard for crew input.",
+    "check": "Compare actual production rate and installed cost on equivalent scopes.",
+    "limits": "No cost figures are published on this site.",
+    "related": [
+     "OB-FCI-001",
+     "VIS-33"
+    ],
+    "field": [
+     "#/constructability",
+     "Methodology"
+    ]
+   }
+  ],
+  "binders": [
+   {
+    "id": "sulfated-slag",
+    "title": "Sulfated slag at Point Edwards",
+    "kind": "Complete binder (as supplied)",
+    "status": "Profile in review",
+    "aliases": [
+     "Amrize Sulfated Slag Cement (supplier designation, project records)",
+     "“Super Slag” cement (final laboratory batch formula)"
+    ],
+    "identity": "The supplier’s designation and the laboratory formula name are recorded here as they appear in project records. This profile does not classify the product as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag; that needs the supplier’s confirmed composition.",
+    "sections": [
+     [
+      "Chemistry",
+      "Generic research term: sulfate-activated slag. Constituent names, mass basis, sulfate source and any clinker content are pending supplier confirmation. Confidential formulations are not published.",
+      "pending"
+     ],
+     [
+      "Production",
+      "Phase I: dry materials in supersacks, mixed in a BlendPlants mobile plant beside the pour. Phase II: planned ready-mix delivery.",
+      "project"
+     ],
+     [
+      "Constituents and ranges",
+      "Proposed Phase II formulation 75/25*. Composition and meaning of the proportions pending supplier confirmation.",
+      "pending"
+     ],
+     [
+      "Applications",
+      "Phase I: site-mixed driveway pavement, nominal 5 in. No structural application is claimed.",
+      "project"
+     ],
+     [
+      "Workability and curing",
+      "Reported in Phase I: longer working time than typical Type IL concrete, familiar finishing, broom finish 2:30–2:45 after placement, no chemical admixtures.",
+      "project"
+     ],
+     [
+      "Strength by actual age",
+      "{strength-day-7}, {strength-day-28}, {strength-day-59}. The two 14-day reports differ and are not used.",
+      "project"
+     ],
+     [
+      "Durability",
+      "Not recorded. Freeze-thaw, scaling, abrasion and carbonation have not been tested (see OB-RQ-007).",
+      "none"
+     ],
+     [
+      "EPDs",
+      "EPD 607 (NewCem slag cement, Lafarge Seattle): 93.4 kg CO₂e per tonne, A1–A3. Its match to the delivered product lot is still open.",
+      "supplier"
+     ],
+     [
+      "Limitations",
+      "One placement. Supplier documents and independent measurements are kept separate below. A paper about a different binder is not direct proof for Point Edwards.",
+      "note"
+     ],
+     [
+      "Standards",
+      "EN 15743:2010+A1:2015 defines supersulfated cement. Conformance has not been assessed; the full standard must be reviewed before any blending or conformance statement.",
+      "ref"
+     ],
+     [
+      "Unanswered questions",
+      "Exact composition and lot match; early strength in cold weather; air stability; deicer scaling; long-term performance.",
+      "pending"
+     ]
+    ],
+    "supplier": [
+     "EPD-607"
+    ],
+    "independent": [
+     "MTC-CC-000001-04",
+     "MTC-26B168-MOR"
+    ],
+    "project": [
+     "PE-P1",
+     "OB-DS-PE1"
+    ],
+    "references": [
+     "EXT-EN15743",
+     "EXT-SSC-ALK"
+    ],
+    "questions": [
+     "OB-RQ-002",
+     "OB-RQ-005",
+     "OB-RQ-007",
+     "OB-RQ-010"
+    ]
+   }
+  ],
+  "binderBacklog": [
+   [
+    "Portland limestone cement",
+    "Reference binder"
+   ],
+   [
+    "GGBFS",
+    "Constituent"
+   ],
+   [
+    "Supersulfated cement",
+    "Related research topic"
+   ],
+   [
+    "Sulfate-activated systems",
+    "Related research topic"
+   ],
+   [
+    "Calcined clay",
+    "Constituent"
+   ],
+   [
+    "LC3 (limestone calcined clay cement)",
+    "Complete binder"
+   ],
+   [
+    "Vaterite-based cement",
+    "Complete binder"
+   ],
+   [
+    "Alkali-activated materials",
+    "Complete binder"
+   ],
+   [
+    "Natural pozzolans",
+    "Constituent"
+   ],
+   [
+    "Recycled cementitious materials",
+    "Constituent"
+   ]
+  ],
+  "opportunities": [
+   {
+    "id": "OB-RO-001",
+    "title": "Freeze-thaw and deicer resistance of sulfated slag pavement",
+    "status": "proposed",
+    "statusLabel": "Proposed",
+    "statusNote": "This study is proposed. The lead and recruiting status are still to be confirmed, so it is not an open call.",
+    "question": "How well does a finished sulfated slag pavement resist surface scaling and freeze-thaw damage under Pacific Northwest winter conditions?",
+    "purpose": "Relate laboratory findings to production, finishing, curing and exposure. Separate internal freeze-thaw damage from surface scaling. Document the binder and the comparator before judging whether results transfer.",
+    "who": [
+     [
+      "Universities and laboratories",
+      "could propose methods and share results."
+     ],
+     [
+      "Agencies",
+      "could identify exposure conditions and accepted procedures."
+     ],
+     [
+      "Producers and suppliers",
+      "could offer traceable batches and material records."
+     ],
+     [
+      "Crews",
+      "could document finishing and curing."
+     ]
+    ],
+    "whoNote": "No organization has committed to this study.",
+    "questions": [
+     "OB-RQ-007",
+     "OB-RQ-006",
+     "OB-RQ-009"
+    ],
+    "sources": [
+     "EXT-EN15743",
+     "PE-P1"
+    ]
+   }
+  ],
+  "editorial": [
+   [
+    "OB-TI-002",
+    "Less Clinker, Better Concrete?",
+    "Binder profile and carbon inventory",
+    [
+     "OB-RQ-008"
+    ],
+    "First three"
+   ],
+   [
+    "OB-TI-004",
+    "Concrete Doesn’t Read the Calendar",
+    "Winter placement and finishing",
+    [
+     "OB-RQ-004"
+    ],
+    "First three"
+   ],
+   [
+    "OB-TI-006",
+    "What Exactly Is Supersulfated Cement?",
+    "Chemistry and binder identity",
+    [],
+    ""
+   ],
+   [
+    "",
+    "The Chemistry Behind Slower Strength Development",
+    "Hydration",
+    [
+     "OB-RQ-002"
+    ],
+    ""
+   ],
+   [
+    "",
+    "Can We Accelerate Low-Carbon Concrete?",
+    "Admixture compatibility",
+    [
+     "OB-RQ-005"
+    ],
+    ""
+   ],
+   [
+    "",
+    "The 28-Day Strength Question",
+    "Actual break ages and NCSEA guidance",
+    [
+     "OB-RQ-002"
+    ],
+    "First three"
+   ],
+   [
+    "",
+    "What Happens When Slag Meets Road Salt?",
+    "Durability",
+    [
+     "OB-RQ-007"
+    ],
+    ""
+   ],
+   [
+    "",
+    "Air Entrainment in Alternative Binder Systems",
+    "Admixture compatibility",
+    [
+     "OB-RQ-006"
+    ],
+    ""
+   ],
+   [
+    "",
+    "Shrinkage, Cracking and the Limits of Compressive Strength",
+    "Dimensional stability and field log",
+    [
+     "OB-RQ-010"
+    ],
+    ""
+   ],
+   [
+    "",
+    "Can Low-Carbon Concrete Survive a Pacific Northwest Winter?",
+    "Cold weather and service life",
+    [
+     "OB-RQ-004",
+     "OB-RQ-009"
+    ],
+    ""
+   ],
+   [
+    "",
+    "From Laboratory Success to Commercial Readiness",
+    "Manufacturing and economics",
+    [
+     "OB-RQ-001",
+     "OB-RQ-011"
+    ],
+    ""
+   ],
+   [
+    "",
+    "The Case for Performance-Based Concrete Specifications",
+    "Foundational References and Guidelines",
+    [
+     "OB-RQ-002"
+    ],
+    ""
+   ]
+  ]
+ },
+ "libraryRecords": [
+  {
+   "id": "PE-P1",
+   "c": "field",
+   "kind": "Results",
+   "t": "Point Edwards Place, Phase I: field baseline",
+   "ph": 0,
+   "au": "Point Edwards Place Collaborative; technical lead David Landrey, CDT, LEED AP, Masons Supply",
+   "d": "2026-10-02 placement · record rev 1.4, 2026-12-06",
+   "v": "1.4",
+   "ev": "reported",
+   "st": "public",
+   "ap": "Public record; individual sources labeled",
+   "ab": "Site-batched driveway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.",
+   "src": [
+    "Phase I record on this site, every value with its evidence label",
+    "MTC field-sample and test records (as listed)"
+   ],
+   "rel": [
+    "OB-DS-PE1",
+    "VIS-27R",
+    "VIS-03AR",
+    "VIS-30",
+    "VIS-14R",
+    "PE-P2"
+   ],
+   "go": [
+    "#/field",
+    "Open the Phase I record"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Fiber-free baseline, strength reported at 59 days, conflicting 14-day values and carbon reconciliation note."
+    ],
+    [
+     "2026-12-03",
+     "Volume 30 → 26–28 yd³; flexural, fresh-property and timing records added."
+    ]
+   ]
+  },
+  {
+   "id": "PE-P2",
+   "c": "field",
+   "kind": "Plan",
+   "t": "Point Edwards Phase II: cold-weather research plan",
+   "ph": 1,
+   "au": "Point Edwards Place Collaborative",
+   "d": "Planned",
+   "v": "Plan",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Plan only; no results",
+   "ab": "Planned: about 30 yd³ delivered by conventional ready-mix trucks at an anticipated 40–50°F ambient, with a 5,000 psi strength objective at an age to be defined, 5.5% target air, acceleration and thermal protection. Not completed.",
+   "src": [
+    "Project lead research design, December 2026"
+   ],
+   "rel": [
+    "OB-P2-PROT",
+    "VIS-29R",
+    "PE-P1"
+   ],
+   "go": [
+    "#/field/phase2",
+    "Phase II on the Field page"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Scope updated: ready-mix delivery, 40–50°F, 5,000 psi objective."
+    ]
+   ]
+  },
+  {
+   "id": "PE-P3",
+   "c": "field",
+   "kind": "Plan",
+   "t": "Point Edwards Phase III: alternative binders and electric drive",
+   "ph": 2,
+   "au": "Point Edwards Place Collaborative",
+   "d": "Planned",
+   "v": "Concept",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Plan only; exact products and split to be confirmed",
+   "ab": "Planned: about 6 yd³, site batching with an alternative electric-powered hydraulic drive, with sulfated slag and vaterite-based cement as proposed complete binders in their respective trials. No electric-drive savings have been measured.",
+   "src": [
+    "Project lead research design, December 2026"
+   ],
+   "rel": [
+    "VIS-29R",
+    "PE-P2"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added as a planned record."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TN-001",
+   "c": "tn",
+   "kind": "Results",
+   "t": "Technical Note: Point Edwards Place, Phase I",
+   "ph": 0,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply",
+   "d": "December 2026",
+   "v": "Issued as OC-TN-001",
+   "ev": "reported",
+   "st": "review",
+   "ap": "Summary available; full note coming soon",
+   "ab": "Formal technical note on the Phase I placement. The full note will be posted once released.",
+   "src": [
+    "Author manuscript"
+   ],
+   "rel": [
+    "PE-P1",
+    "OB-TI-001"
+   ],
+   "hist": [
+    [
+     "2026-12",
+     "Renumbered OB-TN-001."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TI-000",
+   "c": "ti",
+   "kind": "Framework",
+   "t": "OB-TI-000 · From Pilot-Ready to Project-Ready",
+   "ph": 3,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply (proposed)",
+   "d": "Proposed",
+   "v": "Metadata only",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Not written; title proposed",
+   "ab": "Proposed article on how a material moves from laboratory evidence to a specifiable product. Readiness terminology to be attributed to the Lower Carbon Concrete Task Force / SE 2050; no partnership or endorsement implied.",
+   "src": [
+    "Speaking topic 03"
+   ],
+   "rel": [
+    "EXT-LCCTF",
+    "VIS-15R"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Metadata-only entry created."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TI-001",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-001 · Beyond Compressive Strength",
+   "ph": 0,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply",
+   "d": "December 2026",
+   "v": "Revision C",
+   "ev": "reported",
+   "st": "review",
+   "ap": "Summary available; full article coming soon",
+   "ab": "Argues that concrete should be judged by the construction it becomes, not the cubic yard, using Point Edwards Phase I as the worked example: functional equivalence, the five levels of evaluation, and whole-life performance. Not yet published.",
+   "src": [
+    "Author feedback, December 2026"
+   ],
+   "rel": [
+    "VIS-33",
+    "VIS-32",
+    "VIS-03AR",
+    "VIS-03BR",
+    "VIS-09R",
+    "VIS-31",
+    "PE-P1"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Lead reorganized around functional equivalence; graphics 33, 32 and 31 added."
+    ],
+    [
+     "2026-12",
+     "Revision C: fiber clarification, five levels, Pavement A/B example."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TI-002",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-002 · Less Clinker, Better Concrete?",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "Planned",
+   "v": "—",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Planned title",
+   "ab": "Planned article on clinker, cement carbon and sulfate-activated slag systems.",
+   "src": [],
+   "rel": [
+    "EPD-607"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-TI-003",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-003 · Water Starts the Clock",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "Planned",
+   "v": "—",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Planned title",
+   "ab": "Planned article comparing conventional ready-mix and site batching as two legitimate production routes.",
+   "src": [],
+   "rel": [
+    "VIS-29R",
+    "PE-P2",
+    "PE-P3"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-TI-004",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-004 · Concrete Doesn’t Read the Calendar",
+   "ph": 1,
+   "au": "OpenBatch",
+   "d": "Planned",
+   "v": "—",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Planned title",
+   "ab": "Planned article on temperature, hydration and finishing windows, linked to the Phase II cold-weather plan.",
+   "src": [],
+   "rel": [
+    "PE-P2"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-TI-005",
+   "c": "ti",
+   "kind": "Framework",
+   "t": "OB-TI-005 · From Cement to Finished Pavement",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "Planned",
+   "v": "—",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Planned title",
+   "ab": "Planned article on three-state carbon accounting and whole-life comparison. No current verified reduction claim.",
+   "src": [],
+   "rel": [
+    "VIS-14R",
+    "VIS-31",
+    "VIS-09R",
+    "OB-CARB-FW"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-TI-007",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-007 · Contraction joints and cracking",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "Proposed",
+   "v": "Metadata only",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Not written",
+   "ab": "Proposed article on controlled joint activation versus unintended cracking. It will not give design-spacing advice based only on this placement.",
+   "src": [],
+   "rel": [
+    "VIS-30",
+    "VIS-32",
+    "VIS-03BR"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Metadata-only entry created."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TI-008",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-008 · Laboratory to field scale-up",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "Proposed",
+   "v": "Metadata only",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Not written",
+   "ab": "Proposed article on progressive scale-up from laboratory batches to field production.",
+   "src": [],
+   "rel": [
+    "VIS-15R",
+    "PE-P1"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Metadata-only entry created."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TI-009",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-009 · The Missing Voice in Concrete Research: The Cement Mason",
+   "ph": 0,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply (proposed)",
+   "d": "Proposed",
+   "v": "Metadata only",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Not written",
+   "ab": "Proposed article on why the people who place and finish concrete belong in material evaluation, with Local 528 participation central.",
+   "src": [
+    "Speaking topic 06"
+   ],
+   "rel": [
+    "OB-FCI-001",
+    "VIS-15R"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Metadata-only entry created."
+    ]
+   ]
+  },
+  {
+   "id": "OB-TI-010",
+   "c": "ti",
+   "kind": "Editorial",
+   "t": "OB-TI-010 · The Future of Low-Carbon Concrete",
+   "ph": 3,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply (proposed)",
+   "d": "Proposed",
+   "v": "Metadata only",
+   "ev": "proposed",
+   "st": "planned",
+   "ap": "Not written",
+   "ab": "Proposed article on where binders, manufacturing and carbon accounting are heading.",
+   "src": [
+    "Speaking topic 08"
+   ],
+   "rel": [
+    "VIS-34"
+   ],
+   "hist": []
+  },
+  {
+   "id": "EPD-607",
+   "c": "chem",
+   "kind": "Reference",
+   "t": "EPD 607 · Slag cement, Lafarge Seattle (93.4 kg CO₂e/t, A1–A3)",
+   "ph": 3,
+   "au": "ASTM International (program operator)",
+   "d": "Issued Dec 2023 · valid to Dec 2028",
+   "v": "Issued",
+   "ev": "measured",
+   "st": "external",
+   "ap": "Independently verified EPD",
+   "ab": "Environmental product declaration for NewCem slag cement from the Lafarge Seattle plant; source of the cement factor in the State 1 framework. Applicability to the delivered Phase I lot is still being confirmed.",
+   "src": [
+    "Available from the program operator, ASTM International"
+   ],
+   "rel": [
+    "OB-CARB-FW",
+    "VIS-14R"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-FCI-001",
+   "c": "con",
+   "kind": "Method",
+   "t": "Field Constructability Index (OB-FCI-001)",
+   "ph": 1,
+   "au": "OpenBatch, for Local 528 / GLY review",
+   "d": "v0.1",
+   "v": "0.1 proposed pilot",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "Pilot protocol under trade review",
+   "ab": "Experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor. Not an ASTM or ACI standard. Phase I is not rated after the fact.",
+   "src": [
+    "Protocol document"
+   ],
+   "rel": [
+    "OB-TI-009",
+    "PE-P2"
+   ],
+   "go": [
+    "#/constructability",
+    "Open the field scorecard"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-P2-PROT",
+   "c": "meth",
+   "kind": "Method",
+   "t": "Phase II research protocols (50 / 60 / 70°F curing)",
+   "ph": 1,
+   "au": "OpenBatch",
+   "d": "December 2026",
+   "v": "Plan",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "Plan only; no results",
+   "ab": "Laboratory curing at 50, 60 and 70°F, an accelerator, air entrainment to 5.5% and thermal protection. Development objectives, not results.",
+   "src": [],
+   "rel": [
+    "PE-P2"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-METH-LF",
+   "c": "meth",
+   "kind": "Method",
+   "t": "Controlled laboratory experiments and integrated field trials",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "December 2026",
+   "v": "Statement",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "Method statement",
+   "ab": "Laboratory experiments isolate cause and effect; integrated field trials show system behavior. A consistent core crew followed by independent replication is a proposed methodology, not a completed one.",
+   "src": [
+    "Project lead research design"
+   ],
+   "rel": [
+    "VIS-15R",
+    "OB-FCI-001"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-CARB-FW",
+   "c": "env",
+   "kind": "Framework",
+   "t": "Three-state carbon accounting framework",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "Framework; numbers held",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "Framework under review; no current reduction claim",
+   "ab": "Cement, mixed concrete and placed pavement are reported as separate states. The earlier calculation on a 30 yd³ basis is superseded for current reporting and kept only as a private historical record. Binder identity, EPD applicability, system boundary, reference equivalence and the actual inventory must be confirmed first.",
+   "src": [
+    "EPD 607",
+    "Reported quantities, December 2026"
+   ],
+   "rel": [
+    "VIS-14R",
+    "VIS-31",
+    "EPD-607",
+    "OB-TI-005"
+   ],
+   "go": [
+    "#/field",
+    "Carbon accounting on the Field page"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Public reduction percentage withdrawn pending reconciliation."
+    ]
+   ]
+  },
+  {
+   "id": "OB-DS-PE1",
+   "c": "field",
+   "kind": "Results",
+   "t": "Phase I dataset (JSON)",
+   "ph": 0,
+   "au": "OpenBatch (this site)",
+   "d": "2026-12-20",
+   "v": "1.5",
+   "ev": "reported",
+   "st": "public",
+   "ap": "Public",
+   "ab": "The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history.",
+   "src": [
+    "This site"
+   ],
+   "rel": [
+    "PE-P1"
+   ],
+   "go": [
+    "#/research",
+    "Download from Research"
+   ],
+   "hist": [
+    [
+     "2026-12-20",
+     "Revision 1.5: under-review markers, structured results with numeric values, withdrawn and corrected figures labeled."
+    ],
+    [
+     "2026-12-06",
+     "Revision 1.4."
+    ]
+   ]
+  },
+  {
+   "id": "MTC-CC-000001-04",
+   "c": "field",
+   "kind": "Results",
+   "t": "Compressive strength series 8843 (ASTM C39)",
+   "ph": 0,
+   "au": "MTC Inc.",
+   "d": "2026",
+   "v": "-04",
+   "ev": "reported",
+   "st": "hold",
+   "ap": "Original report pending",
+   "ab": "Third-party compressive strength series for the fiber-free Phase I cylinders.",
+   "src": [
+    "Reported by the project lead"
+   ],
+   "rel": [
+    "VIS-27R",
+    "PE-P1"
+   ],
+   "hist": []
+  },
+  {
+   "id": "MTC-26B168-MOR",
+   "c": "field",
+   "kind": "Results",
+   "t": "Modulus of rupture, ASTM C78 (one 14-day beam)",
+   "ph": 0,
+   "au": "MTC Inc.",
+   "d": "Oct 2026",
+   "v": "000001-00",
+   "ev": "measured",
+   "st": "hold",
+   "ap": "Publication permission required from MTC",
+   "ab": "Third-party flexural test of one field-sampled beam. The beam’s fiber content is unconfirmed.",
+   "src": [
+    "MTC report (private)"
+   ],
+   "rel": [
+    "VIS-02R",
+    "PE-P1"
+   ],
+   "hist": []
+  },
+  {
+   "id": "EXT-LCCTF",
+   "c": "meth",
+   "kind": "Reference",
+   "t": "Lower Carbon Concrete Guide, 2025 Edition",
+   "ph": 3,
+   "au": "Lower Carbon Concrete Task Force",
+   "d": "2025",
+   "v": "2025 Edition",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "External publication; citation details to be attached",
+   "ab": "Guidance for specifiers on best practices for lower-carbon concrete through design, specification, procurement and construction. Cited as external reading; no partnership or endorsement implied.",
+   "src": [
+    "Publisher’s edition; link to be attached"
+   ],
+   "rel": [
+    "OB-TI-000"
+   ],
+   "hist": []
+  },
+  {
+   "id": "EXT-NEU",
+   "c": "meth",
+   "kind": "Reference",
+   "t": "Materials guide, Mary Christiansen, Northeastern University",
+   "ph": 3,
+   "au": "Mary Christiansen, Northeastern University",
+   "d": "—",
+   "v": "—",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "External reference",
+   "ab": "University materials-science guidance referenced in graphic 15R. Distinct from the Collaborative’s field approach; no affiliation, authorship or endorsement implied.",
+   "src": [
+    "Webinar summary supplied to OpenBatch"
+   ],
+   "rel": [
+    "VIS-15R"
+   ],
+   "hist": []
+  },
+  {
+   "id": "EXT-NCSEA",
+   "c": "ref",
+   "kind": "Reference",
+   "kd": "External design guidance",
+   "t": "NCSEA — Performance-Based Concrete Specification Guidance: Concrete Class Table",
+   "ph": 3,
+   "au": "NCSEA Sustainable Design Committee, Specification Working Group",
+   "d": "August 2024",
+   "v": "1.0 · 6 pages",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "External publication",
+   "ab": "External design guidance, not an OpenBatch project requirement. OpenBatch application: Use the sample table on page 2 to organize concrete requirements by element. Compare each proposed mix with the specified strength and acceptance age, exposure conditions, and carbon targets. Record the supporting test results and environmental product declaration for each mix. Review guidance: Pages 3–6 explain how to evaluate material restrictions and performance criteria. Treat sample values as examples. Applicable codes and project documents govern acceptance.",
+   "src": [
+    "NCSEA Sustainable Design Committee, Specification Working Group · August 2024 · Version 1.0 · 6 pages"
+   ],
+   "rel": [
+    "EXT-LCCTF"
+   ],
+   "go": [
+    "https://www.ncsea.com/app/uploads/2024/09/NCSEA-Sustainable-Design-Committee-Performance-Based-Concrete_V1.0.pdf",
+    "Open the original PDF"
+   ],
+   "hist": [
+    [
+     "2026-12-19",
+     "Added at David Landrey’s request"
+    ]
+   ]
+  },
+  {
+   "id": "PE-PRES-2612",
+   "c": "edu",
+   "kind": "Presentation",
+   "t": "Point Edwards Place: Phase I results and the Phase II plan (December 2026)",
+   "ph": 0,
+   "au": "David Landrey, Masons Supply; CKC Engineers",
+   "d": "December 2026",
+   "v": "December 2026 update",
+   "ev": "reported",
+   "st": "review",
+   "ap": "Summary available; file coming soon",
+   "ab": "Presentation of the Phase I placement results, the Phase II cold-weather plan and the Phase III preview, as presented in December 2026.",
+   "src": [
+    "Presentation deck, December 2026"
+   ],
+   "rel": [
+    "EXT-NCSEA"
+   ],
+   "hist": [
+    [
+     "2026-12-19",
+     "Listed; file to follow after approval"
+    ]
+   ]
+  },
+  {
+   "id": "PE1-PHOTO",
+   "c": "vis",
+   "kind": "Photographs",
+   "t": "Phase I field photographs",
+   "ph": 0,
+   "au": "Project team",
+   "d": "2026-10-02",
+   "v": "—",
+   "ev": "measured",
+   "st": "review",
+   "ap": "Releases for identifiable people and reuse being confirmed",
+   "ab": "Photographs from the October 2, 2026 placement, shown on this site as project photographs. A library gallery will follow approval.",
+   "src": [],
+   "rel": [
+    "PE-P1"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-SPK",
+   "c": "edu",
+   "kind": "Education",
+   "t": "Speaking & Industry Education: eight proposed talks",
+   "ph": 3,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply",
+   "d": "December 2026",
+   "v": "Review",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "Speaking topics and booking",
+   "ab": "Keynotes, seminars, workshops, conferences, webinars and panels drawing on the Point Edwards record.",
+   "src": [],
+   "rel": [
+    "OB-KIT",
+    "VIS-33",
+    "VIS-29R"
+   ],
+   "go": [
+    "#/speaking",
+    "Speaking & Education"
+   ],
+   "hist": []
+  },
+  {
+   "id": "OB-KIT",
+   "c": "edu",
+   "kind": "Education",
+   "t": "Speaker media kit",
+   "ph": 3,
+   "au": "David Landrey, CDT, LEED AP, Masons Supply",
+   "d": "2026-12-06",
+   "v": "Coming soon",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "Coming soon",
+   "ab": "Biography, presentation topics and a suggested introduction.",
+   "src": [],
+   "rel": [
+    "OB-SPK"
+   ],
+   "go": [
+    "#/speaking/profile",
+    "Speaker profile"
+   ],
+   "hist": []
+  },
+  {
+   "id": "VIS-02R",
+   "c": "vis",
+   "kind": "Visual",
+   "t": "Flexure: an observation worth investigating (graphic 02R)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "02R",
+   "ev": "measured",
+   "st": "hold",
+   "ap": "Held for author approval, the original cylinder record, beam fiber status and MTC permission",
+   "ab": "Graphic held. It is listed here as a title only; the file is not posted.",
+   "src": [],
+   "rel": [
+    "MTC-26B168-MOR",
+    "OB-TI-001"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Replaces earlier graphic 02 once approved."
+    ]
+   ]
+  },
+  {
+   "id": "EXT-SSC-ALK",
+   "c": "chem",
+   "kind": "Reference",
+   "kd": "Published research (laboratory)",
+   "t": "Study on Sustainable Application of Low-Carbon Supersulfated Cement with Alkanolamines",
+   "ph": 3,
+   "au": "Zhou, R.; Jin, B.; Wu, S.; Fan, S.; Hang, F.; Chen, H. (Zhejiang University)",
+   "d": "4 April 2024 · Sustainability 16(7), 3008",
+   "v": "doi:10.3390/su16073008",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "Open-access journal article",
+   "ab": "Laboratory study of three alkanolamines (TEA, DEIPA, TIPA; 0.02–0.08%) in a supersulfated cement paste of 80% slag, 15% desulfurization gypsum and 5% clinker, cured at 20°C. TEA and DEIPA raised 3- and 28-day paste strength. A different binder and curing regime from Point Edwards: background for OB-RQ-005, not proof for the project, and not a field dosage.",
+   "src": [
+    "Publisher record, MDPI (reviewed December 20, 2026: abstract, methods and conclusions)"
+   ],
+   "rel": [
+    "EXT-EN15743",
+    "OB-P2-PROT"
+   ],
+   "go": [
+    "https://www.mdpi.com/2071-1050/16/7/3008",
+    "Open source"
+   ],
+   "hist": [
+    [
+     "2026-12-20",
+     "Added for the Alternative Binder Validation program."
+    ]
+   ]
+  },
+  {
+   "id": "EXT-EN15743",
+   "c": "ref",
+   "also": "chem",
+   "kind": "Reference",
+   "kd": "Standard (preview reviewed)",
+   "t": "EN 15743:2010+A1:2015 — Supersulfated cement: Composition, specifications and conformity criteria",
+   "ph": 3,
+   "au": "CEN/TC 51 “Cement and building limes”",
+   "d": "April 2015 (supersedes EN 15743:2010)",
+   "v": "2010+A1:2015",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "Standard; only the public preview was reviewed",
+   "ab": "European standard that defines supersulfated cement, its constituents and their proportions, and its conformity criteria. Only the national-body preview was reviewed. The full text must be reviewed before any blending or conformance statement; the Point Edwards binder has not been assessed against it.",
+   "src": [
+    "SIST public preview of the identical national adoption (reviewed December 20, 2026: title page, foreword and scope)"
+   ],
+   "rel": [
+    "EXT-SSC-ALK",
+    "EXT-NCSEA"
+   ],
+   "go": [
+    "https://preview.sist.si/sist-preview/59508/8a4adcf985154a6083b4f089f3eeb8f0/SIST-EN-15743-2010-A1-2015.pdf",
+    "Open source"
+   ],
+   "hist": [
+    [
+     "2026-12-20",
+     "Added for the Alternative Binder Validation program."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-30",
+   "c": "vis",
+   "also": "field",
+   "kind": "Visual",
+   "vis": "30",
+   "t": "The pavement is a research instrument (graphic 30)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "30",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "A field observation opportunity created by the reinforcement sequence. Concept only: not a measured site plan, the actual panel count or a randomized comparison. The first panel was placed without fibers and fibers were added after that. Actual panel geometry and locations will be mapped before any analysis.",
+   "src": [
+    "David Landrey’s fiber clarification, December 2026."
+   ],
+   "rel": [
+    "PE-P1",
+    "OB-TI-001",
+    "OB-TI-007"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-31",
+   "c": "vis",
+   "also": "env",
+   "kind": "Visual",
+   "vis": "31",
+   "t": "The complete environmental footprint (graphic 31)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "31",
+   "ev": "illustrative",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Initial embodied carbon is one part of the life-cycle comparison. Conceptual stages, not a proportional emissions chart or a completed Point Edwards life-cycle assessment. Use consistent boundaries, functional equivalence and a common assessment period, and avoid double counting.",
+   "src": [
+    "OpenBatch three-state framework; David Landrey’s editorial feedback."
+   ],
+   "rel": [
+    "OB-TI-005",
+    "OB-TI-001",
+    "VIS-14R"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-32",
+   "c": "vis",
+   "also": "con",
+   "kind": "Visual",
+   "vis": "32",
+   "t": "Stronger concrete or less shrinkage? (graphic 32)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "32",
+   "ev": "illustrative",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Crack resistance depends on stress development as well as resistance. Conceptual mechanics, not a design equation or a quantified prediction of field cracking. Stress depends on restraint, creep, stiffness, thermal history and age; verify with appropriate testing.",
+   "src": [
+    "Reported shrinkage comparison; proposed explanatory framework."
+   ],
+   "rel": [
+    "OB-TI-001",
+    "OB-TI-007",
+    "VIS-03AR"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-33",
+   "c": "vis",
+   "also": "env",
+   "kind": "Visual",
+   "vis": "33",
+   "t": "Total installed construction value (graphic 33)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "33",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Evaluate the delivered function, not only the price or carbon of a cubic yard. Proposed multi-criteria framework. No composite score, cost saving or service-life advantage has been established. Engineering acceptance is a requirement, not something that can be traded away for lower carbon or cost.",
+   "src": [
+    "OpenBatch proposed evaluation framework, from David Landrey’s editorial feedback."
+   ],
+   "rel": [
+    "OB-TI-001",
+    "VIS-34",
+    "VIS-31"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-34",
+   "c": "vis",
+   "also": "edu",
+   "kind": "Visual",
+   "vis": "34",
+   "t": "From better cement to better outcomes (graphic 34)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "34",
+   "ev": "illustrative",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "A unifying editorial framework: the objective is the performance of the construction over time. Conceptual sequence. Each stage needs its own evidence, qualification and engineering acceptance. No measured lifetime benefit or product certification is implied.",
+   "src": [
+    "OpenBatch editorial synthesis of David Landrey’s feedback."
+   ],
+   "rel": [
+    "VIS-33",
+    "OB-TI-001"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-03AR",
+   "c": "vis",
+   "also": "con",
+   "kind": "Visual",
+   "vis": "03AR",
+   "t": "Dimensional stability without fibers (graphic 03AR)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "03AR",
+   "ev": "reported",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Reported 56-day prism comparison. The Point Edwards prisms were unreinforced. Comparator records, conditioning, reinforcement status and replication require verification. Lower measured free shrinkage is not an equivalent reduction in field cracking.",
+   "src": [
+    "Project-reported shrinkage comparison; fiber clarification, December 2026."
+   ],
+   "rel": [
+    "PE-P1",
+    "OB-TI-001",
+    "VIS-03BR"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-03BR",
+   "c": "vis",
+   "also": "con",
+   "kind": "Visual",
+   "vis": "03BR",
+   "t": "What free shrinkage means over 11 feet (graphic 03BR)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "03BR",
+   "ev": "calculated",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Calculated example, not a measured panel displacement. Free contraction = length × strain (132 in × reported strain). The graphic exaggerates movement and does not show field crack width. Restraint, temperature, creep, joints and tensile capacity govern field response.",
+   "src": [
+    "Calculation from the reported 650 and 220 µε values."
+   ],
+   "rel": [
+    "VIS-03AR",
+    "OB-TI-001",
+    "OB-TI-007"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-09R",
+   "c": "vis",
+   "also": "env",
+   "kind": "Visual",
+   "vis": "09R",
+   "t": "Initial carbon is not whole-life carbon (graphic 09R)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "09R",
+   "ev": "illustrative",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Hypothetical, functionally equivalent pavements. Not Point Edwards results. This simple division is not a comparative LCA; the service lives are assumptions, not measured results. Compare equal function over a common period, including maintenance, replacement and end of life.",
+   "src": [
+    "Illustrative values, not field data."
+   ],
+   "rel": [
+    "OB-TI-001",
+    "OB-TI-005",
+    "VIS-31"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-14R",
+   "c": "vis",
+   "also": "env",
+   "kind": "Visual",
+   "vis": "14R",
+   "t": "From cement to placed pavement (graphic 14R)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "14R",
+   "ev": "proposed",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Three reporting states. The numerical inventory is under reconciliation. An accounting framework, not a completed comparative LCA or a verified reduction claim. Reference equivalence, yield, the applicable EPD and system boundaries must be verified before any comparison is reported.",
+   "src": [
+    "Corrected quantities and first-panel fiber clarification, December 2026."
+   ],
+   "rel": [
+    "OB-TI-005",
+    "PE-P1",
+    "VIS-31"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-15R",
+   "c": "vis",
+   "also": "meth",
+   "kind": "Visual",
+   "vis": "15R",
+   "t": "Materials science meets field practice (graphic 15R)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "15R",
+   "ev": "illustrative",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Complementary knowledge, independently developed and responsibly shared. A conceptual synthesis of a university materials guide (Mary Christiansen, Northeastern University) and the Point Edwards field-research approach. No affiliation, authorship, collaboration or endorsement by Mary Christiansen, ACI or Northeastern University is implied.",
+   "src": [
+    "Webinar summary and David Landrey’s research preamble."
+   ],
+   "rel": [
+    "OB-TI-000",
+    "EXT-NEU",
+    "OB-TI-009"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-27R",
+   "c": "vis",
+   "also": "field",
+   "kind": "Visual",
+   "vis": "27R",
+   "t": "Phase I strength development (graphic 27R)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "27R",
+   "ev": "reported",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Project-reported results from fiber-free cylinders. Under review: 3,110 psi at 28 days and 4,050 psi at 59 days are reported; the original C39 report is pending. Corrected: an earlier 4,505 psi figure was a transcription error. The two 14-day reports (2,100 and 2,220 psi) differ, so no 14-day point is plotted.",
+   "src": [
+    "Project lead correction and fiber clarification; Phase I records as supplied."
+   ],
+   "rel": [
+    "PE-P1",
+    "MTC-CC-000001-04",
+    "OB-TI-001"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  },
+  {
+   "id": "VIS-29R",
+   "c": "vis",
+   "also": "mfg",
+   "kind": "Visual",
+   "vis": "29R",
+   "t": "Water starts the clock (graphic 29R)",
+   "ph": 3,
+   "au": "OpenBatch",
+   "d": "2026-12-06",
+   "v": "29R",
+   "ev": "illustrative",
+   "st": "review",
+   "ap": "OpenBatch graphic",
+   "ab": "Two legitimate production routes: evaluate the application, not a preferred technology. Simplified sequence; actual batching practice and water introduction vary. Phase II uses conventional ready-mix. Dry site batching is not inherently lower-carbon or cheaper; materials, logistics and manufacturing performance must be verified.",
+   "src": [
+    "Three-phase research design, December 2026."
+   ],
+   "rel": [
+    "OB-TI-003",
+    "PE-P2",
+    "PE-P3"
+   ],
+   "hist": [
+    [
+     "2026-12-06",
+     "Added from the December 6, 2026 visual update."
+    ]
+   ]
+  }
+ ],
+ "platform": {
+  "revision": "1.0",
+  "date": "2026-12-20",
+  "note": "Platform records that extend the site dataset. Measurements that the website already publishes are not repeated here: the platform reads them from phase1.results by id. Numbers stay numeric; status, note, source and revision are separate fields.",
+  "measurements": [
+   {
+    "id": "temp-summary",
+    "measure": "Concrete temperature",
+    "value": 64,
+    "unit": "°F",
+    "age_days": 0,
+    "status": "under review",
+    "note": "Differs from the MTC field sample (65°F) by 1°F; same batch and sampling point being checked",
+    "source": "Project summary"
+   },
+   {
+    "id": "temp-mtc",
+    "measure": "Concrete temperature",
+    "value": 65,
+    "unit": "°F",
+    "age_days": 0,
+    "status": "under review",
+    "note": "Differs from the project summary (64°F)",
+    "source": "MTC field sample"
+   },
+   {
+    "id": "vicat-initial",
+    "measure": "Vicat initial set (paste)",
+    "value": 165,
+    "unit": "min",
+    "age_days": 0,
+    "status": "reported",
+    "note": "Paste set. Not concrete penetration resistance and not a crew finishing time",
+    "source": "Project summary"
+   },
+   {
+    "id": "vicat-final",
+    "measure": "Vicat final set (paste)",
+    "value": 270,
+    "unit": "min",
+    "age_days": 0,
+    "status": "reported",
+    "note": "Paste set. Not concrete penetration resistance",
+    "source": "Project summary"
+   },
+   {
+    "id": "broom-start",
+    "measure": "Broom finishing began",
+    "value": 150,
+    "unit": "min elapsed",
+    "age_days": 0,
+    "status": "reported",
+    "note": "Elapsed time after placement began, as reported by the crew; not a time of day",
+    "source": "Project team, crew-reported"
+   },
+   {
+    "id": "broom-end",
+    "measure": "Broom finishing complete",
+    "value": 165,
+    "unit": "min elapsed",
+    "age_days": 0,
+    "status": "reported",
+    "note": "Elapsed time after placement began (2 h 45 min), as reported by the crew. It coincides with the reported Vicat initial set but is a separate observation",
+    "source": "Project team, crew-reported"
+   },
+   {
+    "id": "bleeding",
+    "measure": "Bleeding duration",
+    "value": 90,
+    "unit": "min",
+    "age_days": 0,
+    "status": "reported",
+    "note": "Approximate; secondary float after bleeding subsided",
+    "source": "Project team, crew-reported"
+   },
+   {
+    "id": "volume-geometry",
+    "measure": "Production volume, nominal geometry check",
+    "value": 28.7,
+    "unit": "yd³",
+    "age_days": null,
+    "status": "calculated",
+    "note": "1,860 ft² × 5 in nominal thickness ÷ 324. Not a measured volume",
+    "source": "Calculated from reported area and nominal thickness"
+   },
+   {
+    "id": "shrinkage-comparator",
+    "measure": "Linear shrinkage, Type I-L comparator",
+    "value": 0.065,
+    "unit": "%",
+    "age_days": 56,
+    "status": "under review",
+    "note": "Provisional project-reported comparator. Records, conditioning, reinforcement status and repeatability pending",
+    "source": "Project-reported"
+   }
+  ],
+  "meta": {
+   "area": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-12",
+    "review": null
+   },
+   "volume": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-12",
+    "review": "RV-06"
+   },
+   "volume-geometry": {
+    "evidence": "calculated",
+    "sourceId": "OB-DS-PE1",
+    "date": "2026-12-20",
+    "review": "RV-06"
+   },
+   "strength-day-7": {
+    "evidence": "third-party, reported",
+    "sourceId": "MTC-CC-000001-04",
+    "date": "2026-10-09",
+    "review": "RV-04",
+    "specimen": "Fiber-free cylinders, series 8843",
+    "curing": "To be confirmed from the original report",
+    "access": "Original report pending"
+   },
+   "strength-day-14-a": {
+    "evidence": "conflicting reports",
+    "sourceId": "MTC-CC-000001-04",
+    "date": "2026-10-16",
+    "review": "RV-03",
+    "specimen": "Fiber-free cylinders",
+    "curing": "To be confirmed",
+    "access": "Original report pending"
+   },
+   "strength-day-14-b": {
+    "evidence": "conflicting reports",
+    "sourceId": "MTC-CC-000001-04",
+    "date": "2026-10-16",
+    "review": "RV-03",
+    "specimen": "Fiber-free cylinders, series 8843",
+    "curing": "To be confirmed",
+    "access": "Original report pending"
+   },
+   "strength-day-28": {
+    "evidence": "third-party, reported",
+    "sourceId": "MTC-CC-000001-04",
+    "date": "2026-10-30",
+    "review": "RV-04",
+    "specimen": "Fiber-free cylinders, series 8843",
+    "curing": "To be confirmed from the original report",
+    "access": "Original report pending"
+   },
+   "strength-day-59": {
+    "evidence": "third-party, reported",
+    "sourceId": "MTC-CC-000001-04",
+    "date": "2026-11-30",
+    "review": "RV-04",
+    "specimen": "Fiber-free cylinders, series 8843",
+    "curing": "To be confirmed from the original report",
+    "access": "Original report pending"
+   },
+   "strength-withdrawn-4505": {
+    "evidence": "withdrawn",
+    "sourceId": "OB-DS-PE1",
+    "date": "2026-12-03",
+    "review": "RV-05"
+   },
+   "flexural-day-14": {
+    "evidence": "primary report",
+    "sourceId": "MTC-26B168-MOR",
+    "date": "2026-10-16",
+    "review": "RV-08",
+    "specimen": "Beam 8846, 6.05 × 6.15 in, 18 in span; fiber status unconfirmed",
+    "curing": "Per MTC report",
+    "access": "Report private until MTC approves publication"
+   },
+   "shrinkage": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-11-27",
+    "review": "RV-10",
+    "specimen": "Fiber-free prisms",
+    "curing": "Conditioning details pending",
+    "access": "Signed record to be linked"
+   },
+   "shrinkage-comparator": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-12",
+    "review": "RV-10"
+   },
+   "slump-summary": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": "RV-07"
+   },
+   "slump-mtc": {
+    "evidence": "primary report",
+    "sourceId": "MTC-26B168-MOR",
+    "date": "2026-10-02",
+    "review": "RV-07"
+   },
+   "temp-summary": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": "RV-07"
+   },
+   "temp-mtc": {
+    "evidence": "primary report",
+    "sourceId": "MTC-26B168-MOR",
+    "date": "2026-10-02",
+    "review": "RV-07"
+   },
+   "air": {
+    "evidence": "primary report",
+    "sourceId": "MTC-26B168-MOR",
+    "date": "2026-10-02",
+    "review": null
+   },
+   "cracks": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-12",
+    "review": "RV-09"
+   },
+   "vicat-initial": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": "RV-11"
+   },
+   "vicat-final": {
+    "evidence": "reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": "RV-11"
+   },
+   "broom-start": {
+    "evidence": "crew-reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": "RV-11"
+   },
+   "broom-end": {
+    "evidence": "crew-reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": "RV-11"
+   },
+   "bleeding": {
+    "evidence": "crew-reported",
+    "sourceId": "PE-PRES-2612",
+    "date": "2026-10-02",
+    "review": null
+   },
+   "carbon-withdrawn-77-6": {
+    "evidence": "withdrawn",
+    "sourceId": "OB-CARB-FW",
+    "date": "2026-12-06",
+    "review": "RV-01"
+   }
+  },
+  "carbonModel": {
+   "id": "OB-CARB-MODEL-2026-12",
+   "label": "December 2026 carbon model inventory (30 yd³ basis)",
+   "status": "under review",
+   "basisNote": "The December model was built on a 30 yd³ basis at 800 lb/yd³ nominal cement content and 1,800 ft². The latest reported values are 26–28 yd³ and 1,860 ft². Every input below is retained as recorded and is being reconciled. No current reduction is set.",
+   "basis": {
+    "volumeYd3": 30,
+    "areaFt2": 1800,
+    "cementLbYd3": 800
+   },
+   "items": [
+    {
+     "id": "cement",
+     "label": "Cement contribution",
+     "state": 1,
+     "lca": "A1–A3 (cement product, EPD 607)",
+     "value": 1016.77,
+     "unit": "kg CO₂e",
+     "evidence": "calculated",
+     "source": "EPD 607 factor 93.4 kg CO₂e/t × 800 lb/yd³ × 30 yd³ = 10.886 t → 1,016.77 kg (arithmetic reproduced)",
+     "sourceIds": [
+      "EPD-607"
+     ],
+     "open": "Delivered binder matched to the EPD product; actual binder mass (RV-02, RV-15)"
+    },
+    {
+     "id": "mixed",
+     "label": "Mixed concrete subtotal (includes cement)",
+     "state": 2,
+     "lca": "A1–A3 + inbound material transport + batching",
+     "value": 1532.21,
+     "unit": "kg CO₂e",
+     "evidence": "calculated",
+     "source": "Preliminary Phase I carbon worksheet",
+     "sourceIds": [
+      "OB-CARB-FW"
+     ],
+     "open": "Aggregate and transport factors are generic; volume basis (RV-02)"
+    },
+    {
+     "id": "buggy",
+     "label": "Buggy placement",
+     "state": 3,
+     "lca": "A5 (installation)",
+     "value": 58.67,
+     "unit": "kg CO₂e",
+     "evidence": "calculated",
+     "source": "Preliminary worksheet: equipment fuel × emission factor",
+     "sourceIds": [
+      "OB-CARB-FW"
+     ],
+     "open": "Fuel use estimated"
+    },
+    {
+     "id": "fiber",
+     "label": "Synthetic macrofiber reinforcement",
+     "state": 3,
+     "lca": "A1–A3 of fiber product, reported with installed system",
+     "value": 185,
+     "alt": 176,
+     "unit": "kg CO₂e",
+     "evidence": "conflicting",
+     "source": "Two values are on record: 185 kg CO₂e (worksheet on a different concrete volume) and 176 kg CO₂e. The first panel had no fiber; the actual fiber quantity is to be used",
+     "sourceIds": [
+      "OB-CARB-FW",
+      "EUC-FIBER"
+     ],
+     "open": "176 vs 185 kg CO₂e; actual fiber quantity (RV-02)"
+    },
+    {
+     "id": "blanket",
+     "label": "Wet curing blanket",
+     "state": 3,
+     "lca": "A1–A3 of blanket (allocated) / A5",
+     "value": 33,
+     "unit": "kg CO₂e",
+     "evidence": "calculated",
+     "source": "Preliminary worksheet, 1,800 ft² coverage",
+     "sourceIds": [
+      "OB-CARB-FW"
+     ],
+     "open": "Reuse allocation not documented; area now reported as 1,860 ft²"
+    },
+    {
+     "id": "conv",
+     "label": "Conventional reference system",
+     "state": 0,
+     "lca": "Boundary to be confirmed equal to Phase I",
+     "value": 8071.17,
+     "alt": 8065,
+     "unit": "kg CO₂e",
+     "evidence": "conflicting",
+     "source": "Two baseline values are on record: 8,071.17 and 8,065 kg CO₂e. The production benchmark (7,247.98 kg in the 8,071.17 figure) needs its citation; the site lists NRMCA Pacific Northwest 2022 as the intended benchmark",
+     "sourceIds": [
+      "NRMCA-PNW-2022",
+      "OB-CARB-FW"
+     ],
+     "open": "8,065 vs 8,071 kg CO₂e; benchmark citation; boundaries; reinforcement equivalence (RV-02, RV-16)"
+    }
+   ],
+   "withdrawn": [
+    {
+     "id": "W-77-6",
+     "label": "77.6% (77.59%) reduction estimate",
+     "basis": "30 yd³ model basis, December 2 inventory, 1,808.89 kg placed vs 8,071.17 kg reference",
+     "status": "Withdrawn",
+     "date": "2026-12-06",
+     "why": "The 30 yd³ basis is not a measured volume. Quantities, fiber use and the benchmark are being reconciled."
+    },
+    {
+     "id": "W-77-1",
+     "label": "77.1–77.4% conditional range",
+     "basis": "Same inventory rescaled to the 26–28 yd³ reported production range; used as the platform headline on Dec 3 (≈77%)",
+     "status": "Withdrawn",
+     "date": "2026-12-06",
+     "why": "A rescaled scenario, not a reconciled inventory. It carried the same unresolved inputs."
+    }
+   ]
+  },
+  "phase2": {
+   "status": "planned",
+   "summary": "Cold-weather program planned around conventional ready-mix delivery at an anticipated 40–50°F ambient. Nothing below is an approved formulation.",
+   "items": [
+    [
+     "Delivery",
+     "Conventional ready-mix trucks, about 30 yd³",
+     "planned"
+    ],
+    [
+     "Binder designation",
+     "75/25*. Composition and meaning of the proportions pending supplier confirmation",
+     "under review"
+    ],
+    [
+     "Water and yield",
+     "Not yet supplied",
+     "awaiting data"
+    ],
+    [
+     "Admixtures",
+     "Accelerator BASF HyCon A (as planned); air entrainer Daravair*; product identities to be confirmed",
+     "under review"
+    ],
+    [
+     "Air criterion",
+     "5.5%* target on the website; a 5.5–7.0% range is also on record. To be confirmed",
+     "under review"
+    ],
+    [
+     "Strength objective",
+     "5,000 psi*. Test age and purpose still to be confirmed",
+     "under review"
+    ],
+    [
+     "Curing trials",
+     "50, 60 and 70°F",
+     "planned"
+    ]
+   ]
+  },
+  "reviews": [
+   {
+    "id": "RV-01",
+    "sev": "high",
+    "status": "Withdrawn",
+    "area": "carbon",
+    "t": "Carbon headline withdrawn: no current reduction is claimed",
+    "d": "The approximately 77% banner, the 77.1–77.4% conditional range and the earlier 77.6% (77.59%) estimate are withdrawn. Each is kept in the carbon module's withdrawal history with its own assumptions. They are never combined.",
+    "a": "77.6% · 30 yd³ basis (withdrawn)",
+    "b": "77.1–77.4% · 26–28 yd³ rescaled (withdrawn)",
+    "refs": [
+     "carbon-withdrawn-77-6"
+    ],
+    "formerly": [
+     "REC-9"
+    ],
+    "date": "2026-12-06",
+    "rq": "OB-RQ-008"
+   },
+   {
+    "id": "RV-02",
+    "sev": "high",
+    "status": "Under review",
+    "area": "carbon",
+    "t": "Carbon inputs being reconciled",
+    "d": "Actual placement (26–28 yd³ reported) versus the 30 yd³ model basis; 8,065 versus 8,071 kg CO₂e baseline; 176 versus 185 kg CO₂e fiber contribution; delivered binder versus the EPD product; reinforcement equivalence; matched boundaries. The current reduction stays unset until these are resolved.",
+    "a": "Model: 30 yd³ · 8,071.17 kg · 185 kg fiber",
+    "b": "On record: 26–28 yd³ · 8,065 kg · 176 kg fiber",
+    "refs": [
+     "volume",
+     "volume-geometry"
+    ],
+    "formerly": [
+     "REC-3",
+     "REC-5",
+     "REC-7",
+     "REC-8"
+    ],
+    "date": "2026-12-20",
+    "rq": "OB-RQ-008"
+   },
+   {
+    "id": "RV-03",
+    "sev": "high",
+    "status": "Conflicting",
+    "area": "strength",
+    "t": "14-day compressive strength reported two ways",
+    "d": "2,100 psi and 2,220 psi are both on record. They are shown side by side and are not averaged, plotted as one value or used to estimate when 4,000 psi was reached.",
+    "a": "2,100 psi* (project records)",
+    "b": "2,220 psi* (series 8843)",
+    "refs": [
+     "strength-day-14-a",
+     "strength-day-14-b"
+    ],
+    "formerly": [
+     "REC-15"
+    ],
+    "date": "2026-12-06",
+    "rq": "OB-RQ-002"
+   },
+   {
+    "id": "RV-04",
+    "sev": "high",
+    "status": "Under review",
+    "area": "strength",
+    "t": "Original cylinder report pending for the 7-, 28- and 59-day results",
+    "d": "1,470 psi at 7 days, 3,110 psi at 28 days and 4,050 psi at 59 days are reported by the project lead as MTC series 8843 on fiber-free cylinders. They are kept as reported until the original ASTM C39 report is reviewed.",
+    "a": "3,110 psi* at 28 d · 4,050 psi* at 59 d",
+    "b": "Original ASTM C39 report: pending",
+    "refs": [
+     "strength-day-7",
+     "strength-day-28",
+     "strength-day-59"
+    ],
+    "formerly": [
+     "REC-1"
+    ],
+    "date": "2026-12-06",
+    "rq": "OB-RQ-002"
+   },
+   {
+    "id": "RV-05",
+    "sev": "low",
+    "status": "Corrected",
+    "area": "strength",
+    "t": "4,505 psi was a transcription error",
+    "d": "A previously circulated 4,505 psi at 56 days was a transcription error. It is withdrawn, is not a current result and is not used in any calculation. It appears only in the correction history.",
+    "a": "4,505 psi at 56 d (withdrawn)",
+    "b": "4,050 psi* at 59 d (reported)",
+    "refs": [
+     "strength-withdrawn-4505",
+     "strength-day-59"
+    ],
+    "formerly": [
+     "REC-1"
+    ],
+    "date": "2026-12-03",
+    "rq": "OB-RQ-002"
+   },
+   {
+    "id": "RV-06",
+    "sev": "med",
+    "status": "Under review",
+    "area": "volume",
+    "t": "Production volume: 26–28 yd³ reported vs 28.7 yd³ nominal geometry",
+    "d": "The latest reported production volume is 26–28 yd³. Reported area (1,860 ft²) and nominal 5 in thickness imply 28.7 yd³. Production tickets and actual thickness are being checked. The 30 yd³ figure was the original carbon model basis, not a measured volume.",
+    "a": "26–28 yd³* reported",
+    "b": "28.7 yd³ nominal geometry (calculated)",
+    "refs": [
+     "volume",
+     "volume-geometry",
+     "area"
+    ],
+    "formerly": [
+     "REC-5"
+    ],
+    "date": "2026-12-06"
+   },
+   {
+    "id": "RV-07",
+    "sev": "med",
+    "status": "Conflicting",
+    "area": "fresh",
+    "t": "Fresh properties differ between sources",
+    "d": "Project summary: 6.25 in slump and 64°F. MTC field sample: 7 in slump and 65°F. Both are kept. Sampling locations and times are being confirmed.",
+    "a": "6.25 in* · 64°F* (project summary)",
+    "b": "7 in* · 65°F* (MTC field sample)",
+    "refs": [
+     "slump-summary",
+     "slump-mtc",
+     "temp-summary",
+     "temp-mtc"
+    ],
+    "formerly": [],
+    "date": "2026-12-06",
+    "rq": "OB-RQ-004"
+   },
+   {
+    "id": "RV-08",
+    "sev": "med",
+    "status": "Under review",
+    "area": "flexural",
+    "t": "Flexural beam: fiber status and publication permission",
+    "d": "The 430 psi at 14 days came from one beam (specimen 8846). Whether that beam contained fiber is unconfirmed. The original report stays private until MTC approves publication.",
+    "a": "430 psi at 14 d, one beam",
+    "b": "Fiber status: awaiting data · publication: pending",
+    "refs": [
+     "flexural-day-14"
+    ],
+    "formerly": [
+     "REC-14"
+    ],
+    "date": "2026-12-06"
+   },
+   {
+    "id": "RV-09",
+    "sev": "med",
+    "status": "Under review",
+    "area": "cracking",
+    "t": "Visible cracks: inspection date and coverage outstanding",
+    "d": "The project team reported no visible cracks. The inspection date and the area inspected still need to be recorded. This is not a verified crack-free service period.",
+    "a": "0 visible cracks reported*",
+    "b": "Inspection date and coverage: pending",
+    "refs": [
+     "cracks"
+    ],
+    "formerly": [],
+    "date": "2026-12-20",
+    "rq": "OB-RQ-009"
+   },
+   {
+    "id": "RV-10",
+    "sev": "med",
+    "status": "Under review",
+    "area": "shrinkage",
+    "t": "Shrinkage comparator is provisional",
+    "d": "0.022% at 56 days is reported prism shrinkage on fiber-free prisms. The 0.065% Type I-L comparator is provisional: records, conditioning and repeatability are pending. Lower free shrinkage is not a measured reduction in field cracking.",
+    "a": "0.022%* at 56 d (Phase I prisms)",
+    "b": "0.065%* (provisional comparator)",
+    "refs": [
+     "shrinkage",
+     "shrinkage-comparator"
+    ],
+    "formerly": [],
+    "date": "2026-12-06",
+    "rq": "OB-RQ-010"
+   },
+   {
+    "id": "RV-11",
+    "sev": "low",
+    "status": "Clarified",
+    "area": "finishing",
+    "t": "Finishing times are crew-reported elapsed times, separate from set",
+    "d": "Broom finishing began 2 h 30 min and was complete by 2 h 45 min after placement began, as reported by the crew. These are elapsed times, not times of day. The Vicat initial set of 2 h 45 min is a paste test; it is not the concrete's set and not a finishing time.",
+    "a": "Broom finish complete: 2 h 45 min elapsed (crew)",
+    "b": "Vicat initial set (paste): 2 h 45 min",
+    "refs": [
+     "broom-start",
+     "broom-end",
+     "vicat-initial",
+     "vicat-final"
+    ],
+    "formerly": [],
+    "date": "2026-12-20",
+    "rq": "OB-RQ-004"
+   },
+   {
+    "id": "RV-12",
+    "sev": "med",
+    "status": "Under review",
+    "area": "phase2",
+    "t": "Phase II formulation is proposed, not approved",
+    "d": "Still to confirm: the 75/25 designation, water, yield, admixture identities, the proposed 5,000 psi objective's test age and purpose, and whether the air criterion is 5.5% or 5.5–7.0%.",
+    "a": "Proposed: 75/25* · 5,000 psi* · 5.5%* air",
+    "b": "Approved formulation: none yet",
+    "refs": [],
+    "formerly": [],
+    "date": "2026-12-20",
+    "rq": "OB-RQ-006"
+   },
+   {
+    "id": "RV-13",
+    "sev": "low",
+    "status": "Revised",
+    "area": "area",
+    "t": "Pavement area 1,800 → 1,860 ft²",
+    "d": "The December 3 platform and carbon model used 1,800 ft². The latest reported area is 1,860 ft². Model inputs keep their original basis and say so.",
+    "a": "1,800 ft² (December model basis)",
+    "b": "1,860 ft² (latest reported)",
+    "refs": [
+     "area"
+    ],
+    "formerly": [],
+    "date": "2026-12-06"
+   },
+   {
+    "id": "RV-14",
+    "sev": "low",
+    "status": "Under review",
+    "area": "mix",
+    "t": "Laboratory batch: yield, moisture basis and air",
+    "d": "The 0.75 ft³ laboratory batch's absolute volumes leave a 7.93% gap that is not measured air. Laboratory yield, aggregate moisture basis and air are unconfirmed, so per-yd³ values computed from it are trial calculations.",
+    "a": "Nominal ×36 scale-up (800 lb/yd³)",
+    "b": "Lab yield, moisture basis, air: unconfirmed",
+    "refs": [],
+    "formerly": [
+     "REC-12",
+     "REC-13"
+    ],
+    "date": "2026-12-02"
+   },
+   {
+    "id": "RV-15",
+    "sev": "med",
+    "status": "Under review",
+    "area": "binder",
+    "t": "Delivered binder matched to the EPD 607 product",
+    "d": "EPD 607 (independently verified, valid to December 2028) declares 93.4 kg CO₂e/t for NewCem slag cement. A delivery ticket, certificate or supplier confirmation that the delivered product is the declared product is still needed.",
+    "a": "93.4 kg CO₂e/t (EPD 607)",
+    "b": "Delivered-lot match: pending",
+    "refs": [],
+    "formerly": [
+     "REC-6",
+     "REC-10"
+    ],
+    "date": "2026-12-02",
+    "rq": "OB-RQ-008"
+   },
+   {
+    "id": "RV-16",
+    "sev": "med",
+    "status": "Under review",
+    "area": "carbon",
+    "t": "Benchmark and study-target citations",
+    "d": "The reference system's production benchmark and the 4,000 psi study target need citations attached before any comparison is published. The site lists the NRMCA Pacific Northwest 2022 regional benchmark as the intended source.",
+    "a": "Benchmark: citation pending",
+    "b": "4,000 psi study target: citation pending",
+    "refs": [],
+    "formerly": [
+     "REC-16"
+    ],
+    "date": "2026-12-06",
+    "rq": "OB-RQ-008"
+   }
+  ],
+  "history": [
+   {
+    "v": "P1.0",
+    "date": "2026-12-20",
+    "change": "Public platform build. Opening screen replaced with Project Overview; carbon headline retired; 28- and 59-day strength shown with equal weight; both 14-day results shown; figures needing verification carry an asterisk and a note. Figures now read from the shared OB-DS-PE1 dataset. Internal strategy, economics, fleet, advisor and risk content removed from the public build.",
+    "retained": "Withdrawn carbon figures kept in the carbon withdrawal history; 4,505 psi kept only as a correction"
+   },
+   {
+    "v": "1.3",
+    "date": "2026-12-03",
+    "change": "Claude prototype: 4,505 psi withdrawn; carbon headline changed from 77.59% to ≈77% (77.1–77.4% conditional on 26–28 yd³). Both headlines are now withdrawn.",
+    "retained": "Kept in the withdrawal history"
+   },
+   {
+    "v": "1.2",
+    "date": "2026-12-03",
+    "change": "Working brand renamed OpenConcrete → OpenBatch; earlier record IDs kept for traceability",
+    "retained": "Former names cross-referenced"
+   },
+   {
+    "v": "1.1",
+    "date": "2026-12-02",
+    "change": "EPD 607 cement factor, final laboratory batch formula and MTC modulus of rupture added",
+    "retained": "—"
+   },
+   {
+    "v": "1.0",
+    "date": "2026-12-02",
+    "change": "Initial prototype",
+    "retained": "—"
+   }
+  ],
+  "rqLinks": [
+   {
+    "rq": "OB-RQ-002",
+    "label": "Strength",
+    "module": "lab",
+    "refs": [
+     "strength-day-7",
+     "strength-day-28",
+     "strength-day-59"
+    ]
+   },
+   {
+    "rq": "OB-RQ-004",
+    "label": "Winter workability",
+    "module": "lab",
+    "refs": [
+     "broom-end",
+     "bleeding",
+     "vicat-initial"
+    ]
+   },
+   {
+    "rq": "OB-RQ-006",
+    "label": "Air stability",
+    "module": "lab",
+    "refs": [
+     "air"
+    ]
+   },
+   {
+    "rq": "OB-RQ-007",
+    "label": "Deicer scaling",
+    "module": "lab",
+    "refs": []
+   },
+   {
+    "rq": "OB-RQ-008",
+    "label": "Carbon",
+    "module": "carbon",
+    "refs": [
+     "carbon-withdrawn-77-6"
+    ]
+   }
+  ]
+ },
+ "build": {
+  "siteDataset": "OB-DS-PE1",
+  "siteRevision": "1.5",
+  "platformRevision": "1.0",
+  "revision": "1.5+p1.0",
+  "siteHash": "5e537fef33e6f60e",
+  "platformHash": "f0b7aeee30360757"
+ }
+}

@@ -9,3 +9,19 @@ Static website for OpenBatch. No build step and no backend: the site is plain HT
 To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
 The Join and Speaking forms open the visitor's email app with a message to the general inquiries inbox. Contact addresses are assembled in the browser only when a visitor clicks an email button, so they never appear in the page source. There is no server-side form handling.
+
+## OpenBatch Platform (`/platform/`)
+
+`platform/index.html` is the public build of the OpenBatch Platform, served at https://openbatch.app/platform/. It runs entirely from this repository: React 18 and React DOM (MIT), htm (Apache-2.0) and qrcode-generator (MIT) are vendored in `platform/vendor/`, and there is no build step, backend or Claude dependency. Its own routes use the hash (`/platform/#lab`, `/platform/#recon/RV-03`) and are independent of the site's `#/` routes.
+
+Every figure the platform shows is read from `data/ob-ds-pe1.json`. If that file fails to load, the platform shows an error and no figures; there is no sample fallback. Drafts typed into the platform (bench trials, mix comparisons, contribution drafts) stay in the visitor's browser and are never sent anywhere.
+
+The JSON is generated, not hand-edited:
+
+- `index.html` (the `OB` and `OBLIB` objects) holds the website's records.
+- `data/src/platform-records.json` holds the platform-only records: extra measurements, source and specimen details, review items, the December carbon model inputs and the history.
+- `node tools/build-dataset.js` loads the site in a headless browser, merges both, validates the references and writes `data/ob-ds-pe1.json`. `node tools/build-dataset.js --check` fails if the file is out of date. Run it after any change to the site's data or to `platform-records.json`.
+
+Internal strategy, economics, fleet, advisor and risk modules are not part of this build and must not be added to it: anything in these files is public, whatever the page hides.
+
+To remove the platform, delete `platform/`, `data/` and `tools/`, and the `platform/` links in `index.html` (desktop nav, mobile drawer, the homepage "Work with the Phase I data" band and the buttons on the Field Research and Research pages).

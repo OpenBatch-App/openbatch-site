@@ -1,0 +1,754 @@
+/* OpenBatch Platform · public build P1.0
+   Self-hosted at openbatch.app/platform/. No provider runtime, no live external connections.
+   Every figure is read from ../data/ob-ds-pe1.json (OB-DS-PE1), the dataset the website also publishes.
+   Internal strategy, economics, fleet, advisor and risk content are not part of this build. */
+(function(){
+'use strict';
+const {useState,useMemo,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const BUILD='P1.0';
+const DATA_URL='../data/ob-ds-pe1.json';
+const SITE='../';
+
+/* =====================================================================
+   LAYER 1 — CONSTANTS, UNITS, FORMATTING (pure)
+   ===================================================================== */
+const YD3_M3=0.764555,FT2_M2=0.09290304,LB_KG=0.45359237,PSI_MPA=0.00689476,FT3_YD3=27,WATER_PCF=62.4;
+const f=(n,d=0)=>(n==null||!isFinite(n))?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=1)=>(n==null||!isFinite(n))?'—':f(n*100,d)+'%';
+const UN={
+ vol:(v,m)=>m?{v:v*YD3_M3,u:'m³',d:2}:{v,u:'yd³',d:2},
+ str:(v,m)=>m?{v:v*PSI_MPA,u:'MPa',d:1}:{v,u:'psi',d:0},
+ tF:(v,m)=>m?{v:(v-32)*5/9,u:'°C',d:1}:{v,u:'°F',d:0},
+ len:(v,m)=>m?{v:v*25.4,u:'mm',d:0}:{v,u:'in',d:2},
+ mass:(v,m)=>m?{v:v*LB_KG,u:'kg',d:1}:{v,u:'lb',d:1},
+ area:(v,m)=>m?{v:v*FT2_M2,u:'m²',d:0}:{v,u:'ft²',d:0},
+ lbyd:(v,m)=>m?{v:v*0.593276,u:'kg/m³',d:0}:{v,u:'lb/yd³',d:0},
+ dens:(v,m)=>m?{v:v*16.0185,u:'kg/m³',d:0}:{v,u:'lb/ft³',d:1}};
+const uf=(o,d)=>f(o.v,d??o.d)+' '+o.u;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem('obp.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('obp.'+k,JSON.stringify(v))}catch(e){}}};
+function useLS(k,d){const [v,setV]=useState(()=>ls.get(k,d));useEffect(()=>ls.set(k,v),[k,v]);return [v,setV]}
+const toCSV=rows=>{if(!rows.length)return '';const ks=Object.keys(rows[0]);const q=x=>{const s=x==null?'':typeof x==='object'?JSON.stringify(x):String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [ks.join(','),...rows.map(r=>ks.map(k=>q(r[k])).join(','))].join('\n')};
+const parseCSV=t=>{const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){cur+='"';i++}else if(c==='"')q=false;else cur+=c}else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}const h=rows.shift()||[];return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),r[i]])))};
+function download(name,text,type){try{const b=new Blob([text],{type:type||'text/plain'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},500);return true}catch(e){return false}}
+
+/* =====================================================================
+   LAYER 2 — DATASET MODEL (built once from OB-DS-PE1; nothing hard-coded)
+   ===================================================================== */
+/* status → badge class and label. Status is the verification state; evidence is the kind of source. */
+const STATUS={'reported':['reported','Reported'],'measured':['primary','Measured'],'calculated':['calculated','Calculated'],'under review':['review','Under review'],'withdrawn':['withdrawn','Withdrawn'],'conflicting':['conflict','Conflicting'],'planned':['planned','Planned'],'awaiting data':['pending','Awaiting data']};
+const EVID={'primary report':'primary','third-party, reported':'reported','reported':'reported','crew-reported':'observation','calculated':'calculated','withdrawn':'withdrawn','conflicting reports':'conflict','conflicting':'conflict'};
+const PROV={primary:'Primary report',epd:'Verified EPD (declared product)',reported:'Reported',calculated:'Calculated',estimated:'Estimated',simulated:'Simulated',observation:'Crew or contractor observation',sample:'Illustrative sample',pending:'No data yet',review:'Under review',withdrawn:'Withdrawn',conflict:'Conflicting',planned:'Planned',proposed:'Proposed'};
+const UR_NOTE='Under review';
+
+function buildModel(ds){
+ if(!ds||!ds.phase1||!Array.isArray(ds.phase1.results)||!ds.platform)throw new Error('The dataset file is missing required sections.');
+ const P=ds.platform;
+ const all=[...ds.phase1.results.map(r=>({...r,origin:'site'})),...(P.measurements||[]).map(r=>({...r,origin:'platform'}))];
+ const M={};all.forEach(r=>{M[r.id]={...r,...(P.meta[r.id]||{})}});
+ const lib={};(ds.libraryRecords||[]).forEach(r=>lib[r.id]=r);
+ const reviews=(P.reviews||[]).map(r=>({...r}));
+ const counts={};reviews.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+ const open=reviews.filter(r=>['Under review','Conflicting'].includes(r.status));
+ const rq={};((ds.research||{}).questions||[]).forEach(q=>rq[q.id]=q);
+ return {ds,P,M,all,lib,reviews,counts,open,rq,rev:ds.build&&ds.build.revision||ds.dataset.revision,cm:P.carbonModel};
+}
+/* a measurement must exist; a missing one is shown as missing, never replaced by a sample number */
+function mget(D,id){return D.M[id]||{id,missing:true,measure:id,value:null,unit:'',status:'awaiting data',note:'Record not found in the dataset'}}
+const needsMark=m=>m&&(m.status==='under review'||m.status==='conflicting');
+function mval(m,metric,d){
+ if(!m||m.missing)return '—';
+ if(m.value_min!=null&&m.value_max!=null){const a=conv(m.value_min,m.unit,metric),b=conv(m.value_max,m.unit,metric);return f(a.v,d??a.d)+'–'+f(b.v,d??b.d)+' '+a.u}
+ if(m.value==null)return '—';
+ const c=conv(m.value,m.unit,metric);return f(c.v,d??c.d)+(c.u?' '+c.u:'');
+}
+function conv(v,u,metric){
+ if(u==='psi')return UN.str(v,metric);
+ if(u==='in')return UN.len(v,metric);
+ if(u==='°F')return UN.tF(v,metric);
+ if(u==='ft²')return {...UN.area(v,metric),d:0};
+ if(u==='yd³')return {...UN.vol(v,metric),d:metric?1:(Number.isInteger(v)?0:1)};
+ if(u==='%')return {v,u:'%',d:v<0.1?3:1};
+ if(u==='count')return {v,u:'',d:0};
+ if(u==='min'||u==='min elapsed')return {v,u:'min',d:0};
+ return {v,u,d:0};
+}
+const hm=mins=>Math.floor(mins/60)+' h '+String(mins%60).padStart(2,'0')+' min';
+
+/* carbon engine (unchanged arithmetic from the prototype; inputs come from the dataset model) */
+function carbonCalc(items,basis){
+ const g=id=>+((items.find(e=>e.id===id)||{}).value)||0;
+ const s1=g('cement'),s2=g('mixed'),place=g('buggy'),fib=g('fiber'),cur=g('blanket'),conv=g('conv');
+ const other=s2-s1, s3=s2+place+fib+cur;
+ const vM=basis.volumeYd3*YD3_M3, aM=basis.areaFt2*FT2_M2;
+ const warn=[];
+ if(other<0)warn.push('Mixed-concrete subtotal is smaller than the cement contribution. State 2 must include State 1; check for omission.');
+ const per=x=>({yd3:x/basis.volumeYd3,m3:x/vM,ft2:x/basis.areaFt2,m2:x/aM});
+ return {s1,s2,s3,other,place,fib,cur,conv,red:conv>0?1-s3/conv:NaN,avoided:conv-s3,p1:per(s1),p2:per(s2),p3:per(s3),pc:per(conv),warn,cementMassT:basis.cementLbYd3*basis.volumeYd3*LB_KG/1000};
+}
+function epdSensitivity(c,mults){return mults.map(k=>{const t=c.s3-c.s1+c.s1*k;return {k,total:t,red:1-t/c.conv}})}
+function breakEvenEPD(c,target){return ((1-target)*c.conv-(c.s3-c.s1))/c.s1}
+
+/* Mix design: trial calculations only. Unit costs were removed from the public build. */
+const MIXK=[['opc','Portland cement'],['ssc','Super Slag (slag cement)'],['slag','Slag cement (GGBFS)'],['fa','Fly ash / other SCM']];
+const MIX_OLD={name:'Illustrative SSC pavement mix (v1.0)',basis:'illustrative',binder:658,opc:0,ssc:100,slag:0,fa:0,coarse:1780,fine:1360,mcC:1.5,absC:1.0,mcF:5.0,absF:1.2,wcm:0.35,fiber:5.2,air:2.0,admix:0,vol:28,
+ sg:{opc:3.15,ssc:3.15,slag:2.90,fa:2.30,coarse:2.65,fine:2.62,fiber:0.91,admix:1.10},
+ ef:{opc:0.92,ssc:0.0934,slag:0.10,fa:0.01,coarse:0.0045,fine:0.0040,water:0.0003,fiber:2.6,admix:1.5},
+ clk:{opc:0.92,ssc:null,slag:0,fa:0}};
+const MIX0={...MIX_OLD,name:'Point Edwards final laboratory batch (nominal ×36)',basis:'lab',binder:800,coarse:1395.12,fine:1392.56,mcC:0,absC:0,mcF:0,absF:0,wcm:0.3327,fiber:0,air:0,
+ sg:{...MIX_OLD.sg,ssc:3.15,coarse:2.76,fine:2.65}};
+const MIXREF={...MIX_OLD,name:'Conventional OPC reference (illustrative)',basis:'illustrative',binder:564,opc:100,ssc:0,wcm:0.45,coarse:1800,fine:1400,fiber:0,air:2.0,sg:{...MIX_OLD.sg,coarse:2.65,fine:2.62}};
+function calcMix(m){
+ const tot=(m.opc+m.ssc+m.slag+m.fa)||1, B={};
+ MIXK.forEach(([k])=>B[k]=m.binder*m[k]/tot);
+ const water=m.wcm*m.binder;
+ const wetC=m.coarse*(1+m.mcC/100)/(1+m.absC/100), wetF=m.fine*(1+m.mcF/100)/(1+m.absF/100);
+ const freeC=wetC-m.coarse, freeF=wetF-m.fine, batchW=water-freeC-freeF;
+ const admixLb=m.admix*m.binder/100*0.0651*m.sg.admix;
+ const vv=(lb,sg)=>lb/(sg*WATER_PCF);
+ let solid=water/WATER_PCF+vv(m.coarse,m.sg.coarse)+vv(m.fine,m.sg.fine)+vv(m.fiber,m.sg.fiber)+vv(admixLb,m.sg.admix);
+ MIXK.forEach(([k])=>solid+=vv(B[k],m.sg[k]));
+ const yieldFt3=solid/(1-m.air/100), mass=m.binder+water+m.coarse+m.fine+m.fiber+admixLb, density=mass/yieldFt3, s=FT3_YD3/yieldFt3;
+ const items=[...MIXK.map(([k,l])=>({k,l,lb:B[k]})),{k:'water',l:'Water (free, SSD basis)',lb:water},{k:'coarse',l:'Coarse aggregate (SSD)',lb:m.coarse},{k:'fine',l:'Sand (SSD)',lb:m.fine},{k:'fiber',l:'Synthetic macrofiber',lb:m.fiber},{k:'admix',l:'Admixture',lb:admixLb}].filter(i=>i.lb>0);
+ items.forEach(i=>{i.perYd=i.lb*s;i.co2=i.perYd*LB_KG*(m.ef[i.k]||0);i.proj=i.perYd*m.vol});
+ const co2Yd=items.reduce((a,i)=>a+i.co2,0);
+ const clinker=MIXK.reduce((a,[k])=>a+B[k]*(m.clk[k]||0),0), clinkerRef=m.binder*m.clk.opc, clkUnknown=MIXK.some(([k])=>B[k]>0&&m.clk[k]==null);
+ const batch=[...MIXK.map(([k,l])=>({l,lb:B[k]*s})).filter(x=>x.lb>0),{l:'Batch water (moisture-corrected)',lb:batchW*s},{l:'Coarse aggregate (wet, as batched)',lb:wetC*s},{l:'Sand (wet, as batched)',lb:wetF*s},...(m.fiber?[{l:'Synthetic macrofiber',lb:m.fiber*s}]:[]),...(admixLb?[{l:'Admixture',lb:admixLb*s}]:[])];
+ const effW=water+0; /* design free water on SSD basis */
+ const missing=[];
+ if(m.basis==='lab'){missing.push('Laboratory yield','Aggregate moisture basis','Measured air content','Admixture identities and dosage')}
+ if(!m.mcC&&!m.mcF)missing.push('Field aggregate moisture (set to 0 here)');
+ if(!m.air)missing.push('Design air content (0% assumed)');
+ return {B,water,effW,wetC,wetF,freeC,freeF,batchW,effUncorr:(water+freeC+freeF)/m.binder,yieldFt3,relYield:yieldFt3/FT3_YD3,density,mass,items,batch,co2Yd,co2M3:co2Yd/YD3_M3,co2Proj:co2Yd*m.vol,pcRed:clkUnknown?NaN:clinkerRef>0?1-clinker/clinkerRef:0,clkUnknown,missing};
+}
+
+/* =====================================================================
+   LAYER 3 — UI PRIMITIVES
+   ===================================================================== */
+const Ctx=React.createContext(null);
+const useD=()=>React.useContext(Ctx);
+const Badge=({p,children})=>html`<span className=${'bdg b-'+p} title=${PROV[p]||p}>${children||PROV[p]||p}</span>`;
+const StBadge=({s})=>{const x=STATUS[s]||['pending',s];return html`<${Badge} p=${x[0]}>${x[1]}</${Badge}>`};
+const EvBadge=({e})=>e?html`<${Badge} p=${EVID[e]||'reported'}>${e.charAt(0).toUpperCase()+e.slice(1)}</${Badge}>`:null;
+/* asterisk survives screen readers and print: visible star plus hidden words; the note sits beside the figure */
+const UR=()=>html`<span className="ur" aria-hidden="true">*</span><span className="vh"> (under review)</span>`;
+const URLegend=()=>html`<span className="urleg"><span className="ur" aria-hidden="true">*</span> Under review. The note beside each figure says what is being checked.</span>`;
+const go_=p=>{location.hash=p};
+const RevLink=({id,children})=>id?html`<a className="bdg b-flag" style=${{textDecoration:'none'}} href=${'#recon/'+id} title="Open this review item">⚑ ${children||id}</a>`:null;
+const SiteLink=({to,children,cls})=>html`<a className=${cls||''} href=${SITE+to}>${children}</a>`;
+const LibLink=({id,children})=>{const D=useD();const r=D&&D.lib[id];return r?html`<a href=${SITE+'#/research/library/'+encodeURIComponent(id)} title=${r.t}>${children||id}</a>`:html`<span className="mono" title="Not yet listed in the Research Library">${children||id}</span>`};
+/* A measured figure with its asterisk (when under review) and its note directly beneath */
+function Fig({id,metric,d,note=true,big}){
+ const D=useD();const m=mget(D,id);
+ return html`<span className="figv"><span className=${big?'tn':'tn'}>${mval(m,metric,d)}</span>${needsMark(m)?html`<${UR}/>`:null}${note&&m.note?html`<div className="urnote">${needsMark(m)?html`<b>* </b>`:null}${m.missing?html`<b>Missing: </b>`:null}${m.note}</div>`:null}</span>`;
+}
+function KPI({label,value,unit,p,lead,lead2,children}){return html`<div className=${'kpi'+(lead?' lead':'')+(lead2?' lead2':'')}><div className="l">${label}</div><div className="v">${value}${unit?html`<small>${unit}</small>`:null}</div><div className="kf">${p?[].concat(p).map(x=>html`<${Badge} key=${x} p=${x}/>`):null}${children}</div></div>`}
+/* KPI built from a measurement id */
+function MKPI({id,label,metric,lead,lead2,extra}){
+ const D=useD();const m=mget(D,id);
+ return html`<div className=${'kpi'+(lead?' lead':'')+(lead2?' lead2':'')}><div className="l">${label||m.measure}${m.age_days?' · '+m.age_days+' days':''}</div>
+  <div className="v">${mval(m,metric)}${needsMark(m)?html`<${UR}/>`:null}</div>
+  <div className="urnote">${needsMark(m)?html`<b>* </b>`:null}${m.note}</div>
+  <div className="kf"><${StBadge} s=${m.status}/>${m.review?html`<${RevLink} id=${m.review}/>`:null}${extra}</div></div>`}
+function Num({label,value,onChange,unit,step=1,min,max,id}){return html`<div className="fld"><label htmlFor=${id}>${label}</label><div className="inp"><input id=${id} type="number" inputMode="decimal" value=${value} step=${step} min=${min} max=${max} onChange=${e=>onChange(e.target.value===''?0:+e.target.value)}/>${unit?html`<span>${unit}</span>`:null}</div></div>`}
+function Seg({opts,v,set,label}){return html`<div className="seg" role="group" aria-label=${label}>${opts.map(([k,l])=>html`<button key=${String(k)} className=${v===k?'on':''} aria-pressed=${v===k} onClick=${()=>set(k)}>${l}</button>`)}</div>`}
+function Card({title,sub,right,children,style,cls,id}){return html`<section className=${'card'+(cls?' '+cls:'')} style=${style} id=${id}>${title||right?html`<div className="ch"><div>${title?html`<h3>${title}</h3>`:null}${sub?html`<div className="sm mut">${sub}</div>`:null}</div>${right}</div>`:null}${children}</section>`}
+function Head({title,lede,right,h1id}){return html`<div className="head"><div><h1 tabIndex="-1" id=${h1id||'pageh'}>${title}</h1>${lede?html`<p className="mut">${lede}</p>`:null}</div>${right}</div>`}
+function useSize(){const r=useRef(null);const [s,setS]=useState({w:600,h:280});useEffect(()=>{if(!r.current)return;const ro=new ResizeObserver(es=>{const c=es[0].contentRect;setS({w:Math.max(220,c.width),h:Math.max(160,c.height)})});ro.observe(r.current);return()=>ro.disconnect()},[]);return [r,s]}
+function Copy({text,label='Copy'}){const [m,setM]=useState('');return html`<button className="btn sec sm" onClick=${async()=>{try{await navigator.clipboard.writeText(text);setM('Copied')}catch(e){setM('Select the text and copy manually')}setTimeout(()=>setM(''),2200)}}>${m||label}</button>`}
+function DL({name,text,type,label}){const [m,setM]=useState('');return html`<button className="btn sm" onClick=${()=>{setM(download(name,text,type)?'Downloaded':'Download blocked; use Copy');setTimeout(()=>setM(''),2400)}}>${m||label||'Download'}</button>`}
+const Legend=()=>html`<div className="legend">${['primary','epd','reported','calculated','observation','review','conflict','withdrawn','simulated','sample'].map(p=>html`<${Badge} key=${p} p=${p}/>`)}</div>`;
+const StChip=({s})=>html`<span className=${'st-chip st-'+String(s).replace(/\s+/g,'-')}>${s}</span>`;
+
+/* =====================================================================
+   LAYER 4 — CHARTS
+   ===================================================================== */
+const STRENGTH_TARGET=4000; /* study target as stated on the website; citation pending (RV-16) */
+function strengthPoints(D){
+ return D.all.map(r=>D.M[r.id]).filter(m=>/^Compressive strength$/.test(m.measure)&&m.status!=='withdrawn'&&isFinite(m.value)&&m.age_days>0);
+}
+function StrengthChart({metric}){
+ const D=useD();
+ const [ref,{w,h}]=useSize();
+ const pts=strengthPoints(D);
+ const solid=pts.filter(p=>p.evidence!=='conflicting reports'), conflict=pts.filter(p=>p.evidence==='conflicting reports');
+ const maxA=Math.max(70,...pts.map(p=>p.age_days))+5;
+ const L=56,R=18,T=18,B=34,X=a=>L+a/maxA*(w-L-R),Y=v=>T+(5000-v)/5000*(h-T-B);
+ const cv=v=>metric?f(v*PSI_MPA,1):f(v);
+ const label=solid.map(p=>f(p.value)+' psi at '+p.age_days+' days').join(', ');
+ return html`<div className="fig" ref=${ref} style=${{minHeight:320}}><svg role="img" aria-label=${'Reported compressive strength of fiber-free cylinders: '+label+'. At 14 days two reports differ ('+conflict.map(p=>f(p.value)+' psi').join(' and ')+'); they are listed in the table and are not plotted. Dashed line: 4,000 psi study target. Points are not joined.'}>
+  ${[0,1000,2000,3000,4000,5000].map(v=>html`<g key=${v}><line x1=${L} x2=${w-R} y1=${Y(v)} y2=${Y(v)} stroke="var(--line)"/><text x=${L-6} y=${Y(v)+4} textAnchor="end">${cv(v)}</text></g>`)}
+  ${[0,7,14,28,56].filter(a=>a<maxA).map(a=>html`<text key=${a} x=${X(a)} y=${h-B+18} textAnchor="middle">${a} d</text>`)}
+  <text x=${L} y=${h-3} textAnchor="start">${metric?'MPa':'psi'} · actual test age in days</text>
+  <line x1=${L} x2=${w-R} y1=${Y(STRENGTH_TARGET)} y2=${Y(STRENGTH_TARGET)} stroke="var(--gr)" strokeDasharray="6 4"/>
+  <text x=${L+6} y=${Y(STRENGTH_TARGET)+16}>Study target ${metric?'27.6 MPa':'4,000 psi'}</text>
+  ${conflict.length?html`<text x=${X(14)} y=${Y(600)} textAnchor="middle" style=${{fill:'var(--warn)'}}>14 d: two reports differ* (see table)</text>`:null}
+  ${solid.map(p=>html`<g key=${p.id}><circle cx=${X(p.age_days)} cy=${Y(p.value)} r="7" fill="var(--sf)" stroke="var(--blue)" strokeWidth="3"/><text x=${X(p.age_days)+(p.age_days>45?-10:10)} y=${Y(p.value)-12} textAnchor=${p.age_days>45?'end':'start'} style=${{fontWeight:600,fill:'var(--ink)'}}>${cv(p.value)}${needsMark(p)?'*':''} @ ${p.age_days} d</text></g>`)}
+ </svg></div>`}
+function StrengthTable({metric,compact}){
+ const D=useD();const pts=strengthPoints(D).sort((a,b)=>a.age_days-b.age_days||a.value-b.value);
+ return html`<div className="scroll"><table><caption className="vh">Reported compressive strength by actual test age</caption><thead><tr><th>Age</th><th className="r">Reported</th><th>Status</th>${compact?null:html`<th>Specimens</th><th>Source</th>`}</tr></thead><tbody>${pts.map(p=>html`<tr key=${p.id}><td className="nw">${p.age_days} days</td><td className="r"><b>${mval(p,metric)}</b>${needsMark(p)?html`<${UR}/>`:null}</td><td><${StBadge} s=${p.status}/> <${RevLink} id=${p.review}/></td>${compact?null:html`<td className="sm">${p.specimen||'—'}</td><td className="sm"><${LibLink} id=${p.sourceId}/></td>`}</tr>`)}</tbody></table></div>`}
+
+/* Finishing sequence: elapsed minutes after placement began, from the site's timeline */
+function FinishTimeline(){
+ const D=useD();const tl=D.ds.phase1.timeline||[];
+ const [ref,{w,h}]=useSize();
+ const end=300,L=16,R=16,X=t=>L+t/end*(w-L-R),y=h/2+14;
+ const vic=tl.filter(t=>/vc/.test(t[3]||'')),bars=tl.filter(t=>!/vc/.test(t[3]||''));
+ return html`<div className="fig" ref=${ref} style=${{minHeight:Math.max(170,bars.length*16+120)}}><svg role="img" aria-label=${'Crew-reported finishing sequence in elapsed minutes after placement began: '+bars.map(t=>t[0]+' '+(t[1]===t[2]?t[1]:t[1]+'–'+t[2])+' min').join('; ')+'. Vicat paste set: '+vic.map(t=>t[0]+' '+t[1]+' min').join(', ')+'.'}>
+  <line x1=${X(0)} x2=${X(end)} y1=${h-30} y2=${h-30} stroke="var(--gr)" strokeWidth="1.5"/>
+  ${[0,60,120,180,240,300].map(t=>html`<g key=${t}><line x1=${X(t)} x2=${X(t)} y1=${h-34} y2=${h-26} stroke="var(--gr)"/><text x=${X(t)} y=${h-10} textAnchor=${t===0?'start':t===end?'end':'middle'}>${t/60}:00</text></g>`)}
+  ${bars.map((t,i)=>{const yy=14+i*16;return html`<g key=${i}>${t[1]===t[2]?html`<circle cx=${X(t[1])} cy=${yy} r="5" fill="var(--em)"/>`:html`<rect x=${X(t[1])} y=${yy-5} width=${Math.max(4,X(t[2])-X(t[1]))} height="10" rx="5" fill=${/lt/.test(t[3])?'var(--con)':'var(--em)'}/>`}<text x=${X(Math.max(t[2],t[1]))+8} y=${yy+4} style=${{fontSize:11.5}}>${t[0]}</text></g>`})}
+  ${vic.map((t,i)=>html`<g key=${'v'+i}><line x1=${X(t[1])} x2=${X(t[1])} y1=${10} y2=${h-30} stroke="var(--bad)" strokeDasharray="4 3"/></g>`)}
+ </svg></div>`}
+
+/* =====================================================================
+   LAYER 5 — MODULES
+   ===================================================================== */
+function Overview({metric}){
+ const D=useD();const R=D.reviews;
+ const phases=[{k:'Phase I',t:'Field baseline placed October 2, 2026: on-site batching, placement and finishing',st:'now'},{k:'Phase II · planned',t:'Cold-weather program around conventional ready-mix delivery, placement, finishing and protected curing. Formulation proposed, not approved',st:'next'},{k:'Phase III · planned',t:'Alternative binders in separate trials. The strength objective (4,000 or 5,000 psi) and exact products are to be confirmed',st:''}];
+ const qs=(D.P.rqLinks||[]).map(l=>({...l,q:D.rq[l.rq]})).filter(x=>x.q);
+ const s28=mget(D,'strength-day-28'),s59=mget(D,'strength-day-59');
+ return html`<div className="grid">
+  <div className="hero2">
+   <div>
+    <div className="row" style=${{gap:6,marginBottom:8}}><${Badge} p="reported">Phase I · field results</${Badge}><span className="sm mut">Dataset ${D.ds.dataset.id} · revision ${D.rev}</span></div>
+    <h1 tabIndex="-1" id="pageh">Point Edwards Place | Phase I field results</h1>
+    <p className="mut" style=${{marginTop:6}}>Woodway, Washington · October 2, 2026 · On-site batching and placement</p>
+    <p className="summary" style=${{marginTop:14}}>Crews mixed, placed and finished the pavement on site. Reported compressive strength was <b>${mval(s28,metric)}${needsMark(s28)?html`<${UR}/>`:null}</b> at 28 days and <b>${mval(s59,metric)}${needsMark(s59)?html`<${UR}/>`:null}</b> at 59 days against a ${metric?'27.6 MPa (4,000 psi)':'4,000 psi'} study target. The carbon comparison remains under review.</p>
+    <p className="urnote" style=${{fontSize:13.5}}><b>*</b> The original cylinder report is pending. The reported tests used fiber-free cylinders.</p>
+    <div className="actions"><a className="btn lg" href="#lab">Explore field results</a><a className="btn sec lg" href="#recon">See what’s under review</a></div>
+   </div>
+   <figure><img src=${SITE+'img/pe-completed.jpg'} alt="The Phase I driveway at Point Edwards Place, placed and covered with white curing blankets, running between a hedge and a fence toward the mobile plant" width="675" height="900"/><figcaption>Phase I pavement under curing blankets, Point Edwards Place · project photograph</figcaption></figure>
+  </div>
+  <div className="kpis" style=${{gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))'}}>
+   <${MKPI} id="strength-day-28" label="Compressive strength" metric=${metric} lead2/>
+   <${MKPI} id="strength-day-59" label="Compressive strength" metric=${metric} lead2/>
+  </div>
+  <div className="grid g21">
+   <${Card} title="Reported compressive strength by actual test age" sub="Fiber-free cylinders, reported as MTC series 8843. Points are not joined into a curve, and no crossing date is estimated. The two differing 14-day reports are listed in the table, not plotted." right=${html`<a className="btn sec sm" href="#lab">Field results</a>`}>
+    <${StrengthChart} metric=${metric}/>
+   </${Card}>
+   <${Card} title="Readable table" sub="Same values as the chart">
+    <${StrengthTable} metric=${metric} compact/>
+    <p className="sm mut" style=${{marginTop:8}}>An earlier 4,505 psi figure was a transcription error and is withdrawn. It appears only in the <a href="#recon/RV-05">correction history</a>.</p>
+   </${Card}>
+  </div>
+  <div className="kpis">
+   <${MKPI} id="strength-day-7" label="Compressive strength" metric=${metric}/>
+   <${MKPI} id="flexural-day-14" label="Flexural strength (ASTM C78)" metric=${metric}/>
+   <${MKPI} id="shrinkage" label="Linear shrinkage" metric=${metric}/>
+   <${MKPI} id="cracks" label="Visible cracks reported" metric=${metric}/>
+   <${MKPI} id="volume" label="Production volume, reported" metric=${metric}/>
+  </div>
+  <div className="grid g2">
+<div className="grid" style=${{alignContent:'start'}}>
+   <${Card} title=${D.open.length+' items under review · '+R.length+' tracked in total'} sub="Counted from the current records" right=${html`<a className="btn sm" href="#recon">See what’s under review</a>`}>
+    <div className="row" style=${{gap:6,marginBottom:8}}>${Object.entries(D.counts).map(([s,n])=>html`<span key=${s} className="row" style=${{gap:4}}><${StChip} s=${s}/><span className="sm tn">${n}</span></span>`)}</div>
+    <ul className="sm" style=${{paddingLeft:18,margin:'4px 0'}}>${R.filter(r=>r.sev==='high').map(r=>html`<li key=${r.id}><a href=${'#recon/'+r.id}><b>${r.id}</b></a> ${r.t}</li>`)}</ul>
+   </${Card}>
+   <${Card} title="Phase I placement record" sub="Fresh properties and set times as recorded. Figures with an asterisk are being checked." right=${html`<a className="btn sec sm" href="#lab/fresh">Fresh & finishing</a>`}>
+    <div className="scroll"><table><caption className="vh">Phase I placement record</caption><tbody>${[['area','Pavement area'],['volume','Production volume'],['slump-summary','Slump, project summary'],['slump-mtc','Slump, MTC field sample'],['temp-summary','Concrete temperature, summary'],['temp-mtc','Concrete temperature, MTC'],['air','Air content'],['vicat-initial','Initial set, paste (Vicat)'],['vicat-final','Final set, paste (Vicat)']].map(([id,l])=>{const m=mget(D,id);return html`<tr key=${id}><td className="sm" style=${{width:'52%'}}>${l}</td><td className="r nw"><b>${/vicat/.test(id)&&!m.missing?hm(m.value):mval(m,metric)}</b>${needsMark(m)?html`<${UR}/>`:null}${/vicat/.test(id)&&!m.missing?html`<div className="sm mut">after placement began</div>`:null}</td><td>${m.review?html`<${RevLink} id=${m.review}/>`:html`<${StBadge} s=${m.status}/>`}</td></tr>`})}
+     <tr><td className="sm">Production</td><td className="sm" colSpan="2">100% on site, mobile plant; no chemical admixtures in the field mixture</td></tr></tbody></table></div>
+   </${Card}>
+   </div>
+   <${Card} title="Next questions" sub="Research questions on the website that these records inform">
+    <div className="qlist">${qs.map(x=>html`<div key=${x.rq} className="qrow"><div><b className="sm">${x.label}</b><div>${x.q.title}</div><div className="sm mut">${x.rq} · ${((D.ds.research.stages||{})[x.q.stage])||x.q.stage}</div></div><div className="row" style=${{gap:6}}><a className="btn sec sm" href=${'#'+x.module}>View data</a><a className="btn sec sm" href=${SITE+'#/research/questions/'+x.rq}>Question</a></div></div>`)}</div>
+    <div className="row" style=${{marginTop:12,gap:8}}><a className="btn sm" href="#programs">All ${((D.ds.research||{}).questions||[]).length} research questions</a><a className="btn sec sm" href=${SITE+'#/research/programs'}>Research Programs on the website</a></div>
+    <p className="sm mut" style=${{marginTop:10}}>Each question shows its stage, what Phase I recorded and what still needs testing. Deicer scaling has no Phase I data yet; it is a proposed study.</p>
+   </${Card}>
+  </div>
+  <${Card} title="Research development pathway" sub="Phase I conditions were selected deliberately to establish a baseline for later phases; it is not a head-to-head trial.">
+   <div className="path" style=${{marginTop:12,gridTemplateColumns:'repeat(3,minmax(0,1fr))'}}>${phases.map(p=>html`<div key=${p.k} className=${'ph '+(p.st==='now'?'done now':p.st==='next'?'next':'')}><span className="dot"/><b>${p.k}</b><div className="sm">${p.t}</div></div>`)}</div>
+  </${Card}>
+  <${Card} title="How to read this platform"><div className="grid" style=${{gap:8}}><${URLegend}/><${Legend}/><p className="sm mut" style=${{margin:0}}>Simulated features and illustrative samples are labeled before you use them. Drafts you enter are saved on this device only and are never sent to OpenBatch.</p></div></${Card}>
+ </div>`}
+
+/* ---------- Field Results & Lab ---------- */
+const ROADMAP=[
+ [1,'Supplied binder and lot characterization','Actual slag, clinker and sulfate ratios, phases, glass content and fineness explain Phase I behavior and lot-to-lot drift','Lot and supplier records → oxides, sulfur, phases, fineness, reactivity; control: Phase I lot','C114, C204, C109, C191, C1702; XRF, XRD/TGA, laser diffraction','Confirms the delivered binder before mix changes'],
+ [2,'Premix and supersack moisture and storage stability','Moisture near the bottom of a bag reflects migration, condensation or residual moisture that shifts w/c','Package type, sample depth, storage age → moisture, discharge, set, strength','C566, C387, C109/C39; fresh to 365 d','Full premix vs binder-only with local aggregate'],
+ [3,'Shrinkage and dimensional stability reproduction','Low shrinkage reflects low autogenous and drying contraction, early ettringite, or both','Binder, w/c, curing, fiber → length change, restrained cracking, mass loss','C157, C1581; 28, 56, 90+ d','Tests the shrinkage observation with matched prisms'],
+ [4,'Cold-weather and accelerator screening','A compatible accelerator raises early strength without hurting set or shrinkage','40, 50, 60, 73°F × accelerator type and dose; control: no admixture','C191, C1702, C109 → C403, C39 at 1–90 d','Cold-weather placement window'],
+ [5,'Fiber residual flexural performance','Macrofiber with low shrinkage improves post-crack capacity','Fiber type and dose → first-peak and residual flexural strength','C78, C1609, C143, C138, C232','Pavement design inputs'],
+ [6,'Freeze-thaw, scaling and durability','Low w/c and slag pore refinement help; air, carbonation and scaling need verification','Air, w/c, curing → durability factor, scaling, resistivity','C666, C672, C1876','Exterior exposure in Pacific Northwest winters'],
+ [7,'Alternative SCM and multi-binder screening','Calcined clay, natural pozzolans or limestone can supplement slag','Replacement type and level, activator and sulfate balance','C114, C204, C109, C191, C157, C39','Supply and regional scalability']];
+const TRIAL_COLS=[['id','Batch ID'],['date','Date'],['binder','Binder'],['wcm','w/cm'],['slump','Slump (in)'],['air','Air (%)'],['temp','Concrete temp (°F)'],['s7','7 d (psi)'],['s28','28 d (psi)'],['notes','Notes']];
+
+function MeasureTable({metric,filter}){
+ const D=useD();
+ const rows=D.all.map(r=>D.M[r.id]).filter(filter||(()=>true));
+ return html`<div className="scroll"><table><caption className="vh">Phase I measurements with status, specimen and source</caption><thead><tr><th>Measurement</th><th className="r">Value</th><th>Age</th><th>Status</th><th>Evidence</th><th>Specimen · curing</th><th>Source · access</th></tr></thead><tbody>${rows.map(m=>html`<tr key=${m.id} id=${'m-'+m.id}>
+  <td><b>${m.measure}</b><div className="sm mut mono">${m.id}</div></td>
+  <td className="r nw"><b>${mval(m,metric)}</b>${needsMark(m)?html`<${UR}/>`:null}${m.note?html`<div className="urnote" style=${{textAlign:'left',minWidth:160}}>${needsMark(m)?html`<b>* </b>`:null}${m.note}</div>`:null}</td>
+  <td className="nw sm">${m.age_days==null?'—':m.age_days===0?'Fresh':m.age_days+' d'}</td>
+  <td><${StBadge} s=${m.status}/>${m.review?html`<div style=${{marginTop:4}}><${RevLink} id=${m.review}/></div>`:null}</td>
+  <td><${EvBadge} e=${m.evidence}/></td>
+  <td className="sm" style=${{minWidth:150}}>${m.specimen||'—'}${m.curing?html`<div className="mut">Curing: ${m.curing}</div>`:null}</td>
+  <td className="sm" style=${{minWidth:150}}>${m.source}${m.sourceId?html`<div><${LibLink} id=${m.sourceId}/></div>`:null}${m.access?html`<div className="mut">${m.access}</div>`:null}</td>
+ </tr>`)}</tbody></table></div>`}
+
+function ShrinkCalc({metric}){
+ const D=useD();const sh=mget(D,'shrinkage'),cmp=mget(D,'shrinkage-comparator');
+ const [st,setSt]=useState(sh.value||0.022),[L,setL]=useState(40);
+ const rows=[[5,''],[12.5,'About 30 × slab thickness, a common joint-spacing rule for 5 in slabs'],[20,''],[50,''],[L,'Custom']];
+ return html`<${Card} title=${f(st,3)+'% shrinkage is '+f(st*1e4)+' µε: about '+f(20*12*st/100,3)+' in over a 20 ft length if unrestrained'} sub="Contraction = length × strain. A calculation, not a field crack prediction: restrained slab behavior differs and is evaluated with ASTM C157 and C1581." right=${html`<${Badge} p="calculated"/>`}>
+  <div className="note sm">Reported value: <b>${mval(sh,metric)}</b>${needsMark(sh)?html`<${UR}/>`:null} (${sh.note}). A ${mval(cmp,metric)}${needsMark(cmp)?html`<${UR}/>`:null} comparator is provisional: ${cmp.note||'its source and test conditions are not matched'}. The two are not presented as a field crack reduction.</div>
+  <div className="grid g2" style=${{marginTop:10}}><div className="fgrid" style=${{alignContent:'start'}}><${Num} id="sh-s" label="Linear shrinkage" value=${st} onChange=${setSt} unit="%" step="0.001"/><${Num} id="sh-l" label="Custom length" value=${L} onChange=${setL} unit="ft"/></div>
+  <div className="scroll"><table><thead><tr><th className="r">Length</th><th className="r">Contraction</th><th>Note</th></tr></thead><tbody>${rows.map(([l,n],i)=>{const inch=l*12*st/100;return html`<tr key=${i}><td className="r">${metric?f(l*0.3048,2)+' m':f(l,1)+' ft'}</td><td className="r">${metric?f(inch*25.4,2)+' mm':f(inch,4)+' in'}</td><td className="sm mut">${n}</td></tr>`})}</tbody></table></div></div>
+ </${Card}>`}
+
+function QCTools(){
+ const [mw,setMw]=useState({agg:2787.68,binder:800,wc:0.333});
+ const ms=[0,0.5,1,2,3,5].map(M=>{const w=mw.agg*M/100;return {M,w,gal:w/8.34,eff:mw.wc+w/mw.binder}});
+ const mx=Math.max(...ms.map(x=>x.eff));
+ return html`<${Card} title=${'Each 1% of uncorrected aggregate moisture adds '+f(mw.agg/100/mw.binder,3)+' to w/c'} sub="Extra water = aggregate × moisture; effective w/c = base + extra ÷ binder. Illustrative mass balance." right=${html`<${Badge} p="calculated"/>`}>
+  <div className="fgrid"><${Num} id="qw-a" label="Aggregate" value=${mw.agg} onChange=${v=>setMw({...mw,agg:v})} unit="lb" step="50"/><${Num} id="qw-b" label="Binder" value=${mw.binder} onChange=${v=>setMw({...mw,binder:v||1})} unit="lb" step="10"/><${Num} id="qw-w" label="Base w/c" value=${mw.wc} onChange=${v=>setMw({...mw,wc:v})} step="0.01"/></div>
+  <div className="scroll" style=${{marginTop:8}}><table><thead><tr><th className="r">Moisture</th><th className="r">Added water</th><th>Effective w/c</th></tr></thead><tbody>${ms.map(x=>html`<tr key=${x.M}><td className="r">${f(x.M,1)}%</td><td className="r">${f(x.w,1)} lb · ${f(x.gal,2)} gal</td><td style=${{minWidth:150}}><div className="row" style=${{gap:8,flexWrap:'nowrap'}}><div style=${{flex:1}}><div className="bar" style=${{width:(x.eff/mx*100)+'%',height:10,background:x.eff-mw.wc>0.03?'var(--bad)':'var(--em)'}}/></div><b className="tn">${f(x.eff,3)}</b></div></td></tr>`)}</tbody></table></div>
+  <p className="sm mut">Defaults use the nominal laboratory batch basis. Field moisture corrections for Phase I are not on record (RV-14).</p>
+ </${Card}>`}
+
+function TrialLog(){
+ const [rows,setRows]=useLS('trials',[]);
+ const blank=Object.fromEntries(TRIAL_COLS.map(([k])=>[k,'']));
+ const [fm,setFm]=useState(blank);const [msg,setMsg]=useState('');
+ const add=e=>{e.preventDefault();if(!fm.id.trim()){setMsg('A batch ID is required.');return}setRows([{...fm,src:'Entered on this device',verified:false},...rows]);setFm(blank);setMsg('Draft saved on this device.')};
+ const imp=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const t=parseCSV(String(rd.result));setRows([...t.map(r=>({...blank,...r,src:'Imported file: '+fl.name,verified:false})),...rows]);setMsg(t.length+' rows imported as unverified drafts.')};rd.readAsText(fl);e.target.value=''};
+ return html`<div className="grid">
+  <div className="note sm"><b>Save draft on this device.</b> Bench-trial entries stay in this browser. They are not sent to OpenBatch, are not reviewed, and never appear in the public dataset. Imported rows are marked unverified.</div>
+  <${Card} title="Add a bench trial draft">
+   <form onSubmit=${add}><div className="fgrid">${TRIAL_COLS.map(([k,l])=>html`<div key=${k} className="fld"><label htmlFor=${'tr-'+k}>${l}</label><input id=${'tr-'+k} type="text" value=${fm[k]} onChange=${e=>setFm({...fm,[k]:e.target.value})}/></div>`)}</div>
+   <div className="row" style=${{marginTop:10}}><button className="btn" type="submit">Save draft on this device</button><label className="btn sec sm" htmlFor="tr-imp">Import CSV</label><input id="tr-imp" type="file" accept=".csv,text/csv" className="vh" onChange=${imp}/>${rows.length?html`<${DL} name="openbatch-trial-drafts.csv" text=${toCSV(rows)} type="text/csv" label="Export drafts"/><button type="button" className="btn sec sm" onClick=${()=>{setRows([]);setMsg('Drafts cleared from this device.')}}>Clear drafts</button>`:null}<span className="sm mut" role="status">${msg}</span></div></form>
+  </${Card}>
+  <${Card} title=${rows.length+' draft'+(rows.length===1?'':'s')+' on this device'}>${rows.length?html`<div className="scroll"><table><thead><tr>${TRIAL_COLS.map(([k,l])=>html`<th key=${k}>${l}</th>`)}<th>Status</th></tr></thead><tbody>${rows.map((r,i)=>html`<tr key=${i}>${TRIAL_COLS.map(([k])=>html`<td key=${k} className="sm">${r[k]}</td>`)}<td><${Badge} p="pending">Unverified</${Badge}><div className="sm mut">${r.src}</div></td></tr>`)}</tbody></table></div>`:html`<p className="sm mut">No drafts yet.</p>`}</${Card}>
+ </div>`}
+
+function Lab({metric,sub}){
+ const D=useD();const tabs=[['results','Results'],['strength','Strength'],['fresh','Fresh & finishing'],['hardened','Flexural & shrinkage'],['obs','Field observations'],['phase2','Phase II plan'],['testing','Proposed testing'],['trials','Bench trial drafts']];
+ const tab=tabs.some(t=>t[0]===sub)?sub:'results';
+ const P2=D.P.phase2||{items:[]};
+ const qs=(D.P.rqLinks||[]).filter(l=>l.module==='lab').map(l=>({...l,q:D.rq[l.rq]})).filter(x=>x.q);
+ return html`<div className="grid">
+  <${Head} title="Field Results & Lab" lede="Phase I test results with actual test age, specimen, fiber status, curing and report access. Every figure comes from the shared dataset; items under review link to the reconciliation record." right=${html`<${URLegend}/>`}/>
+  <div className="tabs" role="tablist" aria-label="Field results sections">${tabs.map(([k,l])=>html`<a key=${k} role="tab" aria-selected=${tab===k} className=${tab===k?'on':''} href=${'#lab/'+k}>${l}</a>`)}</div>
+  ${tab==='results'?html`<${Card} title="All Phase I measurements" sub=${'Dataset '+D.ds.dataset.id+' · revision '+D.rev+' · '+D.all.length+' records'} right=${html`<a className="btn sec sm" href="#reports">Download data</a>`}><${MeasureTable} metric=${metric}/></${Card}>
+   <${Card} title="Research questions these results inform"><div className="qlist">${qs.map(x=>html`<div key=${x.rq} className="qrow"><div><b className="sm">${x.label}</b><div>${x.q.title}</div><div className="sm mut">${x.rq}${x.refs.length?'':' · no Phase I data yet'}</div></div><a className="btn sec sm" href=${SITE+'#/research/questions/'+x.rq}>Open question</a></div>`)}</div></${Card}>`:null}
+  ${tab==='strength'?html`<div className="grid g21"><${Card} title="Reported compressive strength by actual test age" sub="Fiber-free cylinders. The two 14-day reports differ; they are listed below, not plotted, and not averaged. No curve is fitted and no crossing date is estimated."><${StrengthChart} metric=${metric}/></${Card}><${Card} title="Readable table"><${StrengthTable} metric=${metric}/><p className="sm mut" style=${{marginTop:8}}>4,505 psi at 56 days was a transcription error and appears only in the <a href="#recon/RV-05">correction history</a>.</p></${Card}></div>
+   <${Card} title="14-day results: two reports differ" sub="Both values stay visible until the original record is confirmed"><div className="kpis"><${MKPI} id="strength-day-14-a" label="Compressive strength, report A" metric=${metric}/><${MKPI} id="strength-day-14-b" label="Compressive strength, report B" metric=${metric}/></div></${Card}>`:null}
+  ${tab==='fresh'?html`<div className="kpis"><${MKPI} id="slump-summary" label="Slump, project summary" metric=${metric}/><${MKPI} id="slump-mtc" label="Slump, MTC field sample" metric=${metric}/><${MKPI} id="temp-summary" label="Concrete temperature, summary" metric=${metric}/><${MKPI} id="temp-mtc" label="Concrete temperature, MTC" metric=${metric}/><${MKPI} id="air" label="Air content" metric=${metric}/></div>
+   <${Card} title="Crew-reported finishing sequence and laboratory paste set" sub="Times are elapsed from the start of placement (h:mm), not time of day. Finishing times are crew reports; the dashed lines are Vicat set on paste, a different measurement that does not describe the slab surface."><${FinishTimeline}/>
+    <div className="scroll" style=${{marginTop:10}}><table><thead><tr><th>Step</th><th>Elapsed from start of placement</th><th>Kind</th></tr></thead><tbody>${(D.ds.phase1.timeline||[]).map((t,i)=>html`<tr key=${i}><td>${t[0]}</td><td className="tn">${t[1]===t[2]?hm(t[1]):hm(t[1])+' – '+hm(t[2])}</td><td className="sm">${/vc/.test(t[3])?'Laboratory paste set (Vicat)':'Crew-reported'}</td></tr>`)}</tbody></table></div>
+    <p className="sm mut">The 2:45 entry is elapsed time (2 h 45 min after placement began), not 2:45 pm. See <a href="#recon/RV-11">RV-11</a>.</p></${Card}>`:null}
+  ${tab==='hardened'?html`<div className="kpis"><${MKPI} id="flexural-day-14" label="Flexural strength" metric=${metric}/><${MKPI} id="shrinkage" label="Linear shrinkage" metric=${metric}/><${MKPI} id="cracks" label="Visible cracks reported" metric=${metric}/></div>
+   <div className="note sm">The flexural result is one beam; its fiber content is unconfirmed and the full report is not published until the laboratory approves. The visible-crack count is a team report; the inspection date and area covered are outstanding. Neither figure implies a field crack reduction.</div>
+   <${ShrinkCalc} metric=${metric}/><${QCTools}/>`:null}
+  ${tab==='obs'?html`<${Card} title="Field observations" sub="Reported by the project team. Observations, not test results."><ul>${(D.ds.phase1.observations||[]).map((o,i)=>html`<li key=${i}><b>${o[0]}</b> ${o[1]} <${Badge} p="observation"/></li>`)}</ul></${Card}>`:null}
+  ${tab==='phase2'?html`<${Card} title="Phase II plan" sub=${P2.summary} right=${html`<${Badge} p="planned">Planned · not approved</${Badge}>`}><div className="scroll"><table><tbody>${P2.items.map(([k,v,s])=>html`<tr key=${k}><td className="mut" style=${{width:'28%'}}>${k}</td><td>${String(v).split('*').map((p,i,a)=>html`<span key=${i}>${p}${i<a.length-1?html`<${UR}/>`:null}</span>`)}</td><td><${StBadge} s=${s}/></td></tr>`)}</tbody></table></div><p className="sm mut" style=${{marginTop:8}}>Open items are tracked in <a href="#recon/RV-12">RV-12</a>.</p></${Card}>`:null}
+  ${tab==='testing'?html`<${Card} title="Proposed testing for Phase II and III" sub="Hypotheses with no data yet. Results will be published in the Research Library whatever the outcome." right=${html`<${Badge} p="proposed"/>`}><div className="scroll"><table><thead><tr><th className="r">#</th><th>Workstream</th><th>Hypothesis</th><th>Variables · control</th><th>Standards and ages</th><th>Decision it informs</th></tr></thead><tbody>${ROADMAP.map(r=>html`<tr key=${r[0]}><td className="r"><b>${r[0]}</b></td><td style=${{minWidth:160}}><b>${r[1]}</b></td><td className="sm" style=${{minWidth:200}}>${r[2]}</td><td className="sm" style=${{minWidth:170}}>${r[3]}</td><td className="sm" style=${{minWidth:150}}>${r[4]}</td><td className="sm" style=${{minWidth:150}}>${r[5]}</td></tr>`)}</tbody></table></div></${Card}>`:null}
+  ${tab==='trials'?html`<${TrialLog}/>`:null}
+ </div>`}
+
+/* ---------- Carbon ---------- */
+function CumulBars({c,metric}){
+ const k=metric?'m3':'yd3';
+ const rows=[['State 1 · Cement',c.p1[k]],['State 2 · Mixed concrete',c.p2[k]],['State 3 · Placed pavement',c.p3[k]]];
+ const max=Math.max(...rows.map(r=>r[1]));
+ return html`<div>${rows.map(([l,v],i)=>html`<div key=${l} className="hbar"><span style=${{fontWeight:i===2?600:400}}>${l}</span><div className="track"><div style=${{position:'absolute',left:0,top:2,bottom:2,width:(v/max*100)+'%',background:i===2?'var(--em)':'var(--em2)',borderRadius:2}}/></div><b className="tn nw">${f(v,1)}</b></div>`)}
+  <p className="sm mut" style=${{marginTop:6}}>kg CO₂e per ${metric?'m³':'yd³'} on the model basis. Each state includes the one before it. No reference is drawn here, because the reference value and its boundary are under review.</p></div>`}
+
+function Carbon({metric,sub}){
+ const D=useD();const cm=D.cm;
+ const tabs=[['project','Project inventory'],['inputs','Inputs & conflicts'],['units','Per-unit intensity'],['scenario','Scenario explorer'],['epd607','Cement EPD 607'],['lca','LCA module mapping'],['history','Withdrawal history']];
+ const tab=tabs.some(t=>t[0]===sub)?sub:'project';
+ const items=cm.items;const c=carbonCalc(items,cm.basis);
+ const [sc,setSc]=useState({vol:cm.basis.volumeYd3,area:cm.basis.areaFt2,cem:cm.basis.cementLbYd3,fiberAlt:false,convAlt:false,k:1});
+ const scItems=items.map(e=>e.id==='fiber'&&sc.fiberAlt?{...e,value:e.alt}:e.id==='conv'&&sc.convAlt?{...e,value:e.alt}:e);
+ const scC=carbonCalc(scItems,{volumeYd3:sc.vol||1,areaFt2:sc.area||1,cementLbYd3:sc.cem||1});
+ const scS3=scC.s3-scC.s1+scC.s1*sc.k;
+ const wf=[['Cement',c.s1,0,'var(--em2)'],['Aggregates, sand, water, transport, batching',c.other,c.s1,'var(--em)'],['State 2 · mixed concrete',c.s2,0,'var(--gr)',1],['Buggy placement',c.place,c.s2,'var(--con)'],['Fiber reinforcement*',c.fib,c.s2+c.place,'var(--blue)'],['Curing blanket',c.cur,c.s2+c.place+c.fib,'var(--con)'],['State 3 · placed pavement',c.s3,0,'var(--ink)',1]];
+ const unitRows=[['Metric tonne of cement',c.s1/c.cementMassT,'kg CO₂e/t cement','State 1 only'],['Cubic yard of concrete',c.p3.yd3,'kg CO₂e/yd³','State 3'],['Cubic meter of concrete',c.p3.m3,'kg CO₂e/m³','State 3'],['Square foot of pavement',c.p3.ft2,'kg CO₂e/ft²','State 3'],['Square meter of pavement',c.p3.m2,'kg CO₂e/m²','State 3']];
+ const CB=D.ds.carbon||{};
+ return html`<div className="grid">
+  <${Head} title="Carbon Accounting" lede="Three cumulative reporting states: State 2 contains State 1; State 3 contains State 2. The states are a reporting structure, not EN 15804 or ISO 21930 modules, and not a completed comparative life-cycle assessment." right=${html`<${Badge} p="review">Inventory under review</${Badge}>`}/>
+  <div className="kpis">
+   <div className="kpi lead"><div className="l">Current carbon reduction</div><div className="v">Not set</div><div className="urnote">${CB.status||'Inventory reconciliation in progress. No current carbon reduction is claimed.'}</div><div className="kf"><${RevLink} id="RV-01"/><${RevLink} id="RV-02"/></div></div>
+   <${KPI} label="State 1 · Cement (model)" value=${f(c.s1,1)} unit="kg CO₂e" p="calculated"/>
+   <${KPI} label="State 2 · Mixed concrete (model)" value=${f(c.s2,1)} unit="kg CO₂e" p="calculated"/>
+   <${KPI} label="State 3 · Placed pavement (model)" value=${html`${f(c.s3,1)}<${UR}/>`} unit="kg CO₂e" p="review"/>
+  </div>
+  <div className="note sm"><b>*</b> ${cm.basisNote}</div>
+  <div className="tabs" role="tablist" aria-label="Carbon sections">${tabs.map(([k,l])=>html`<a key=${k} role="tab" aria-selected=${tab===k} className=${tab===k?'on':''} href=${'#carbon/'+k}>${l}</a>`)}</div>
+  ${tab==='project'?html`<div className="grid g21">
+   <${Card} title="How the December model inventory builds up" sub="kg CO₂e, whole project, December model basis. Totals are drawn from zero; components float at their cumulative position.">
+    ${wf.map(([l,v,off,col,tot])=>html`<div key=${l} className="hbar"><span style=${{fontWeight:tot?600:400}}>${l}</span><div className="track"><div style=${{position:'absolute',left:(off/c.s3*100)+'%',width:Math.max(0.4,v/c.s3*100)+'%',top:3,bottom:3,background:col,borderRadius:2}}/></div><span className="tn nw" style=${{fontWeight:tot?600:400}}>${f(v,1)}</span></div>`)}
+    <p className="sm mut">* Two fiber values are on record (${f(items.find(e=>e.id==='fiber').value)} and ${f(items.find(e=>e.id==='fiber').alt)} kg CO₂e). The model value is shown; the actual fiber quantity is being reconciled.</p>
+   </${Card}>
+   <${Card} title="Three reporting states" sub="Graphic 14R from the website">
+    <figure className="gfx"><img src=${SITE+'media/graphics/2026-12-06/14R_Three_State_Carbon_Accounting.png'} alt="Three-state carbon accounting diagram: State 1 cement, State 2 mixed concrete including State 1, State 3 placed pavement including State 2" loading="lazy" style=${{width:'100%',height:'auto'}}/></figure>
+    <p className="sm">${CB.method}</p>
+   </${Card}>
+  </div>
+  <${Card} title="Still being reconciled"><ul className="sm">${(CB.reconcile||[]).map((r,i)=>html`<li key=${i}>${r}</li>`)}</ul><p className="sm mut">${CB.notLCA}</p></${Card}>`:null}
+  ${tab==='inputs'?html`<${Card} title="Model inputs as recorded" sub=${cm.label+' · every value retained; conflicting values shown side by side'}>
+   <div className="scroll"><table><thead><tr><th>Input</th><th>State · module</th><th className="r">Model value</th><th className="r">Other value on record</th><th>Evidence</th><th>Source</th><th>Open question</th></tr></thead><tbody>${items.map(e=>html`<tr key=${e.id}><td><b>${e.label}</b></td><td className="sm">${e.state?'State '+e.state:'Reference'}<div className="mut">${e.lca}</div></td><td className="r tn nw">${f(e.value,2)}${e.alt!=null?html`<${UR}/>`:null}</td><td className="r tn nw">${e.alt!=null?f(e.alt,2):'—'}</td><td><${EvBadge} e=${e.evidence}/></td><td className="sm" style=${{minWidth:200}}>${e.source}<div>${(e.sourceIds||[]).map(s=>html`<span key=${s} style=${{marginRight:6}}><${LibLink} id=${s}/></span>`)}</div></td><td className="sm" style=${{minWidth:160}}>${e.open}</td></tr>`)}</tbody></table></div>
+   <p className="sm mut">Benchmark: ${CB.benchmark}</p>
+  </${Card}>`:null}
+  ${tab==='units'?html`<div className="grid g21"><${Card} title="Emission intensity by functional unit" sub=${'December model basis: '+f(cm.basis.volumeYd3)+' yd³ · '+f(cm.basis.areaFt2)+' ft². Per-unit values are kept apart from project totals.'}>
+   <div className="scroll"><table><thead><tr><th>Per</th><th className="r">Phase I model</th><th>Unit</th><th>Scope</th></tr></thead><tbody>${unitRows.map(([l,v,u,s])=>html`<tr key=${l}><td>${l}</td><td className="r">${f(v,v<10?3:1)}<${UR}/></td><td className="mut">${u}</td><td className="mut">${s}</td></tr>`)}</tbody></table></div>
+   <p className="sm"><b>*</b> On the 30 yd³ and 1,800 ft² model basis. The latest reported values are 26–28 yd³ and 1,860 ft²; see <a href="#recon/RV-02">RV-02</a>.</p></${Card}>
+   <${Card} title="Per-unit intensity by state"><${CumulBars} c=${c} metric=${metric}/></${Card}></div>`:null}
+  ${tab==='scenario'?html`<div className="grid g21"><${Card} cls="scen" title="Scenario explorer" sub="Change the basis or choose the other value on record to see how the model responds. Scenario outputs are hypothetical, are not results, and are never shown as the project figure." right=${html`<${Badge} p="simulated">Scenario</${Badge}>`}>
+   <div className="fgrid">
+    <${Num} id="sc-vol" label="Volume basis" value=${sc.vol} onChange=${v=>setSc({...sc,vol:v})} unit="yd³" step="0.5"/>
+    <${Num} id="sc-area" label="Pavement area" value=${sc.area} onChange=${v=>setSc({...sc,area:v})} unit="ft²" step="10"/>
+    <${Num} id="sc-cem" label="Cement content" value=${sc.cem} onChange=${v=>setSc({...sc,cem:v})} unit="lb/yd³" step="10"/>
+    <${Num} id="sc-k" label="Cement factor multiplier" value=${sc.k} onChange=${v=>setSc({...sc,k:v})} step="0.05"/>
+   </div>
+   <div className="row" style=${{marginTop:10}}>
+    <label className="row sm" style=${{gap:6}}><input type="checkbox" checked=${sc.fiberAlt} onChange=${e=>setSc({...sc,fiberAlt:e.target.checked})}/> Use ${f(items.find(e=>e.id==='fiber').alt)} kg fiber value</label>
+    <label className="row sm" style=${{gap:6}}><input type="checkbox" checked=${sc.convAlt} onChange=${e=>setSc({...sc,convAlt:e.target.checked})}/> Use ${f(items.find(e=>e.id==='conv').alt)} kg reference value</label>
+   </div>
+   <div className="row" style=${{marginTop:8}}><button className="btn sec sm" onClick=${()=>setSc({...sc,vol:26})}>26 yd³</button><button className="btn sec sm" onClick=${()=>setSc({...sc,vol:28})}>28 yd³</button><button className="btn sec sm" onClick=${()=>setSc({...sc,vol:28.7})}>28.7 yd³ nominal</button><button className="btn sec sm" onClick=${()=>setSc({vol:cm.basis.volumeYd3,area:cm.basis.areaFt2,cem:cm.basis.cementLbYd3,fiberAlt:false,convAlt:false,k:1})}>Reset</button></div>
+   <p className="sm mut">Only the per-unit values respond to volume and area: the recorded inventory totals do not rescale, because rescaling a total is not a reconciliation. Cement content and the factor multiplier change State 1.</p>
+  </${Card}>
+  <${Card} cls="scen" title="Scenario output (hypothetical)" right=${html`<${Badge} p="simulated">Scenario</${Badge}>`}>
+   <div className="rgrid">
+    <div className="res"><div className="l">State 3 total</div><div className="v">${f(scS3,1)} kg</div></div>
+    <div className="res"><div className="l">Per ${metric?'m³':'yd³'}</div><div className="v">${f(metric?scS3/(sc.vol*YD3_M3):scS3/sc.vol,1)} kg</div></div>
+    <div className="res"><div className="l">Per ${metric?'m²':'ft²'}</div><div className="v">${f(metric?scS3/(sc.area*FT2_M2):scS3/sc.area,3)} kg</div></div>
+    <div className="res"><div className="l">Reference value selected</div><div className="v">${f(scC.conv,1)} kg</div></div>
+   </div>
+   <p className="sm mut" style=${{marginTop:8}}>No percentage reduction is calculated here. A comparison needs a reconciled inventory, a cited reference with the same boundary and equivalent reinforcement (<a href="#recon/RV-02">RV-02</a>, <a href="#recon/RV-16">RV-16</a>).</p>
+  </${Card}></div>`:null}
+  ${tab==='epd607'?html`<div className="grid g21"><${Card} title="EPD 607 and the State 1 cement contribution" sub="NewCem slag cement · Lafarge Seattle cement plant" right=${html`<${Badge} p="epd"/>`}>
+   <dl className="kv"><dt>Declared product</dt><dd>NewCem slag cement</dd><dt>Declared unit</dt><dd>1 metric tonne; modules A1–A3</dd><dt>Data / issue / validity</dt><dd>2022 inventory data · issued Dec 2023 · valid to Dec 2028</dd><dt>Verification</dt><dd>Independently verified to ISO 14025:2006, LCA to ISO 14044, ASTM International program operator</dd><dt>PCR</dt><dd>ISO 21930:2017; NSF PCR for Slag Cement v2.0</dd><dt>GWP100 (AR5)</dt><dd><b>93.4 kg CO₂e/t</b></dd><dt>Composition</dt><dd>90% granulated blast-furnace slag; 10% combined gypsum, limestone and cement kiln dust</dd></dl>
+   <p className="sm mut" style=${{marginTop:8}}>Source: <${LibLink} id="EPD-607"/></p>
+  </${Card}><${Card} title="Reproduction">
+   <div className="res"><div className="l">Cement mass (model basis)</div><div className="v">${f(cm.basis.cementLbYd3)} × ${f(cm.basis.volumeYd3)} × 0.45359 / 1000 = ${f(c.cementMassT,3)} t</div></div>
+   <div className="res" style=${{marginTop:8}}><div className="l">State 1</div><div className="v">${f(c.cementMassT,3)} t × 93.4 = ${f(c.s1,2)} kg</div></div>
+   <h4 style=${{margin:'12px 0 4px'}}>Not established</h4><ul className="sm" style=${{paddingLeft:18,margin:0}}><li>That the delivered binder lot matches the EPD product (<a href="#recon/RV-15">RV-15</a>)</li><li>The field binder mass and actual volume (<a href="#recon/RV-02">RV-02</a>)</li><li>Verification of any comparison</li></ul>
+  </${Card}></div>`:null}
+  ${tab==='lca'?html`<${Card} title="Inventory items mapped to life-cycle modules" sub="Indicative mapping, to be confirmed against the product category rules used.">
+   <div className="scroll"><table><thead><tr><th>Inventory item</th><th>Reporting state</th><th>Indicative module</th><th className="r">kg CO₂e (model)</th></tr></thead><tbody>${items.filter(e=>e.state).map(e=>html`<tr key=${e.id}><td>${e.label}</td><td>State ${e.state}</td><td className="sm">${e.lca}</td><td className="r">${f(e.value,2)}${e.alt!=null?html`<${UR}/>`:null}</td></tr>`)}<tr><td>Delivery of finished concrete to site</td><td>—</td><td className="sm">A4 (about zero: produced on site)</td><td className="r">0.00</td></tr></tbody></table></div>
+   <p className="sm mut">State 2 includes the cement row; do not add them together.</p>
+  </${Card}>`:null}
+  ${tab==='history'?html`<${Card} title="Withdrawal history" sub="Each withdrawn figure is kept with its own basis. They are never combined or averaged, and none is a current result." right=${html`<${Badge} p="withdrawn"/>`}>
+   <div className="scroll"><table><thead><tr><th>Figure</th><th>Basis</th><th>Status</th><th>Date</th><th>Why withdrawn</th></tr></thead><tbody>${(cm.withdrawn||[]).map(w=>html`<tr key=${w.id}><td><s>${w.label}</s><div className="sm mut mono">${w.id}</div></td><td className="sm">${w.basis}</td><td><${Badge} p="withdrawn">${w.status}</${Badge}></td><td className="nw sm">${w.date}</td><td className="sm">${w.why}</td></tr>`)}<tr><td><s>About 77% banner</s></td><td className="sm">Rounded headline derived from the conditional range above</td><td><${Badge} p="withdrawn">Withdrawn</${Badge}></td><td className="nw sm">2026-12-06</td><td className="sm">Retired with the range it summarized. No savings claim is made.</td></tr></tbody></table></div>
+   <p className="sm mut">See <a href="#recon/RV-01">RV-01</a>.</p>
+  </${Card}>`:null}
+ </div>`}
+
+/* ---------- Research Library (same records and IDs as the website library) ---------- */
+const LCOLS=[['field','Field projects and case studies'],['tn','Technical Notes'],['ti','Technical Insights'],['chem','Material chemistry and binders'],['con','Constructability, field observation and skilled trades'],['mfg','Manufacturing, process control and QA'],['env','Environmental accounting and whole-life performance'],['ref','Foundational References and Guidelines'],['meth','Research methods, standards and external reading'],['vis','Visual resources and photographs'],['edu','Education, presentations and workshops']];
+const LPH=['Point Edwards Phase I','Point Edwards Phase II (planned)','Point Edwards Phase III (planned)','Program-wide'];
+const LEV={measured:['primary','Measured'],reported:['reported','Project-reported'],calculated:['calculated','Calculated'],illustrative:['sample','Illustrative'],proposed:['proposed','Proposed']};
+/* what a visitor can open; mirrors the website's access labels */
+function access(r){
+ if(r.id==='OB-DS-PE1')return ['dl','Public · download JSON'];
+ if(r.vis)return ['view','View graphic on the website'];
+ if(r.go&&/^https?:/.test(r.go[0]))return ['dl','External · open source'];
+ if(r.st==='external')return ['view','External reference · citation'];
+ if(r.st==='public')return ['view','Public · view on the website'];
+ if(r.st==='restricted')return ['req','Available on request'];
+ if(r.st==='planned')return ['plan','Planned title · not written yet'];
+ return ['soon',r.ap||'Coming soon'];
+}
+function Library({sub}){
+ const D=useD();const L=D.ds.libraryRecords||[];
+ const [q,setQ]=useState('');const [col,setCol]=useState('');const [ph,setPh]=useState('');const [ev,setEv]=useState('');
+ const sel=sub&&D.lib[decodeURIComponent(sub)];
+ const ql=q.trim().toLowerCase();
+ const rows=L.filter(r=>(access(r)[0]!=='plan'||ql)&&(!col||r.c===col||r.also===col)&&(ph===''||String(r.ph)===ph)&&(!ev||r.ev===ev)&&(!ql||[r.id,r.t,r.ab,r.au].join(' ').toLowerCase().includes(ql)));
+ const hidden=L.filter(r=>access(r)[0]==='plan').length;
+ const exportRows=rows.map(r=>({id:r.id,title:r.t,kind:r.kind,author:r.au,date:r.d,version:r.v,evidence:r.ev,access:access(r)[1],website:'https://openbatch.app/#/research/library/'+encodeURIComponent(r.id)}));
+ if(sel){const r=sel;const a=access(r);return html`<div className="grid">
+  <a className="back" href="#library">← All library records</a>
+  <${Head} title=${r.t} lede=${r.id+' · '+(r.kd||r.kind)+' · '+(LPH[r.ph]||'')}/>
+  <div className="grid g21"><${Card} title="Abstract"><p>${a[0]==='plan'?'Planned title. No content has been written yet.':r.ab}</p>
+   ${r.src&&r.src.length?html`<h4>Sources</h4><ul className="sm">${r.src.map((s,i)=>html`<li key=${i}>${s}</li>`)}</ul>`:null}
+   ${r.hist&&r.hist.length?html`<h4>History</h4><ul className="sm">${r.hist.map((h,i)=>html`<li key=${i}><b>${h[0]}</b> ${h[1]}</li>`)}</ul>`:null}</${Card}>
+  <${Card} title="Record"><dl className="kv"><dt>Author</dt><dd>${r.au}</dd><dt>Date</dt><dd>${r.d}</dd><dt>Version</dt><dd>${r.v}</dd><dt>Evidence</dt><dd><${Badge} p=${(LEV[r.ev]||['reported'])[0]}>${(LEV[r.ev]||[0,r.ev])[1]}</${Badge}></dd><dt>Access</dt><dd>${a[1]}</dd><dt>Use</dt><dd>${r.ap||'—'}</dd></dl>
+   <p className="sm mut">Reuse terms are set per record. No blanket license applies to the library.</p>
+   <div className="row" style=${{marginTop:10}}><a className="btn sm" href=${SITE+'#/research/library/'+encodeURIComponent(r.id)}>Open on the website</a>${r.go&&/^https?:/.test(r.go[0])?html`<a className="btn sec sm" href=${r.go[0]} rel="noopener">${r.go[1]}</a>`:null}</div>
+   ${r.rel&&r.rel.length?html`<h4 style=${{marginTop:12}}>Related</h4><div className="row" style=${{gap:6}}>${r.rel.map(id=>D.lib[id]?html`<a key=${id} className="chip" href=${'#library/'+encodeURIComponent(id)}>${id}</a>`:html`<span key=${id} className="chip">${id}</span>`)}</div>`:null}
+  </${Card}></div></div>`}
+ return html`<div className="grid">
+  <${Head} title="Research Library" lede=${'The same '+L.length+' records and IDs as the website library. Access is shown for each record; held reports are listed by title only.'} right=${html`<div className="row"><${DL} name="openbatch-library-records.csv" text=${toCSV(exportRows)} type="text/csv" label="Export list (CSV)"/><a className="btn sec sm" href=${SITE+'#/research/library'}>Library on the website</a></div>`}/>
+  <${Card}>
+   <div className="fgrid">
+    <div className="fld"><label htmlFor="lb-q">Search</label><input id="lb-q" type="search" value=${q} onChange=${e=>setQ(e.target.value)} placeholder="ID, title, author"/></div>
+    <div className="fld"><label htmlFor="lb-c">Collection</label><select id="lb-c" value=${col} onChange=${e=>setCol(e.target.value)}><option value="">All collections</option>${LCOLS.map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select></div>
+    <div className="fld"><label htmlFor="lb-p">Project</label><select id="lb-p" value=${ph} onChange=${e=>setPh(e.target.value)}><option value="">All</option>${LPH.map((p,i)=>html`<option key=${i} value=${String(i)}>${p}</option>`)}</select></div>
+    <div className="fld"><label htmlFor="lb-e">Evidence</label><select id="lb-e" value=${ev} onChange=${e=>setEv(e.target.value)}><option value="">All</option>${Object.entries(LEV).map(([k,v])=>html`<option key=${k} value=${k}>${v[1]}</option>`)}</select></div>
+   </div>
+   <p className="sm mut" role="status" style=${{marginTop:8}}>${rows.length} record${rows.length===1?'':'s'} shown${!ql&&hidden?' · '+hidden+' planned titles appear when you search':''}</p>
+  </${Card}>
+  <div className="grid g3">${rows.map(r=>{const a=access(r);return html`<a key=${r.id} className="item" href=${'#library/'+encodeURIComponent(r.id)}><span className="sm mut mono">${r.id} · ${r.kd||r.kind}</span><b>${r.t}</b><p className="sm mut">${a[0]==='plan'?'Planned title. No content has been written yet.':(r.ab.length>140?r.ab.slice(0,140).replace(/\s+\S*$/,'')+'…':r.ab)}</p><span className="row" style=${{gap:6}}><span className="sm">${a[1]}</span><${Badge} p=${(LEV[r.ev]||['reported'])[0]}>${(LEV[r.ev]||[0,r.ev])[1]}</${Badge}></span></a>`})}</div>
+ </div>`}
+
+/* ---------- Research Programs (entry to the website's program directory) ---------- */
+function fillDisplay(D,t,metric){return String(t||'').split(/(\{[^}]+\})/).map((p,i)=>{const m=/^\{(.+)\}$/.exec(p);if(!m)return p;const r=mget(D,m[1]);return html`<b key=${i}>${mval(r,metric)}${needsMark(r)?html`<${UR}/>`:null}</b>`})}
+function Programs({metric}){
+ const D=useD();const R=D.ds.research||{};const S=R.stages||{},V=R.verification||{};
+ const qs=R.questions||[];const progs=R.programs||[];
+ const toModule=id=>{const l=(D.P.rqLinks||[]).find(x=>x.rq===id);return l?l.module:null};
+ return html`<div className="grid">
+  <${Head} title="Research Programs" lede="Research questions, their stage and what the Phase I records show so far. The full program directory lives on the website." right=${html`<a className="btn sm" href=${SITE+'#/research/programs'}>Program directory on the website</a>`}/>
+  ${progs.map(p=>html`<${Card} key=${p.id} title=${p.title} sub=${p.status} right=${html`<a className="btn sec sm" href=${SITE+'#/research/programs/'+p.id}>Open program</a>`}><p>${p.short}</p><p className="sm mut">${p.statusNote}</p></${Card}>`)}
+  <${Card} title=${qs.length+' research questions'} sub="Stage and verification as published on the website. Figures come from the shared dataset.">
+   <div className="qlist">${qs.map(q=>{const mod=toModule(q.id);return html`<div key=${q.id} className="qrow"><div><span className="sm mut mono">${q.id}</span><div><b>${q.title}</b></div><div className="sm">${fillDisplay(D,q.display,metric)}</div><div className="row" style=${{gap:6,marginTop:4}}><span className="chip">${S[q.stage]||q.stage}</span><span className="chip">${V[q.verification]||q.verification}</span></div></div><div className="row" style=${{gap:6}}>${mod?html`<a className="btn sec sm" href=${'#'+mod}>View data</a>`:null}<a className="btn sec sm" href=${SITE+'#/research/questions/'+q.id}>Question</a></div></div>`})}</div>
+  </${Card}>
+ </div>`}
+
+/* ---------- Mix Design Studio: trial calculations only ---------- */
+function MixStudio({metric}){
+ const [m,setMix]=useLS('mix',MIX0);
+ const [saved,setSaved]=useLS('mixes',[]);
+ const r=useMemo(()=>calcMix(m),[m]);
+ const set=k=>v=>setMix({...m,[k]:v}), setSub=(g,k)=>v=>setMix({...m,[g]:{...m[g],[k]:v}});
+ const tot=m.opc+m.ssc+m.slag+m.fa;
+ const facK=[['opc','Portland cement'],['ssc','Super Slag'],['slag','GGBFS'],['fa','Fly ash/SCM'],['coarse','Coarse agg.'],['fine','Sand'],['water','Water'],['fiber','Fiber'],['admix','Admixture']];
+ const basisLabel={lab:'Laboratory batch basis (nominal ×36)',illustrative:'Illustrative inputs',user:'Your inputs'}[m.basis]||'Your inputs';
+ const cmp=[MIXREF,m,...saved].map(x=>({x,r:calcMix(x)}));
+ return html`<div className="grid">
+  <${Head} title="Mix Design Studio" lede="Absolute-volume trial calculations with moisture correction and embodied carbon. A calculated mix is not an approved formulation and is not a strength, durability or structural qualification." right=${html`<div className="row"><button className="btn sec sm" onClick=${()=>setMix(MIX0)}>Reset to lab batch</button><button className="btn sec sm" onClick=${()=>setMix({...MIX_OLD})}>Load illustrative mix</button><button className="btn sec sm" onClick=${()=>setMix({...MIXREF})}>Load OPC reference</button><button className="btn sm" onClick=${()=>setSaved([...saved.slice(-3),{...m,name:m.name+' · v'+(saved.length+1)}])}>Save draft on this device</button></div>`}/>
+  <div className="note sm"><b>Trial calculation · not approved.</b> Batch basis: ${basisLabel}. The default is the Point Edwards final laboratory batch scaled nominally ×36 (800 lb/yd³ binder, w/c 0.333, no fiber row). Its absolute volumes leave a gap that is not measured air, so per-yd³ values here differ from the nominal figures until laboratory yield and air are confirmed (<a href="#recon/RV-14">RV-14</a>). Material factors are editable estimates except the Super Slag factor from EPD 607.</div>
+  ${r.missing.length?html`<div className="note bad sm"><b>Missing inputs:</b> ${r.missing.join(' · ')}.</div>`:null}
+  <div className="grid g21">
+   <div className="grid">
+    <${Card} title="Binder" sub=${'Proportions normalize to 100% (currently '+f(tot)+'%)'}>
+     <div className="fgrid">
+      <${Num} id="m-binder" label="Total cementitious" value=${m.binder} onChange=${v=>setMix({...m,binder:v,basis:'user'})} unit="lb/yd³" step="5"/>
+      ${MIXK.map(([k,l])=>html`<${Num} key=${k} id=${'m-'+k} label=${l} value=${m[k]} onChange=${v=>setMix({...m,[k]:v,basis:'user'})} unit="%" step="5"/>`)}
+      <${Num} id="m-wcm" label="w/cm (design, SSD)" value=${m.wcm} onChange=${v=>setMix({...m,wcm:v,basis:'user'})} step="0.01"/>
+     </div>
+    </${Card}>
+    <${Card} title="Aggregates and moisture">
+     <div className="fgrid">
+      <${Num} id="m-coarse" label="Coarse aggregate (SSD)" value=${m.coarse} onChange=${set('coarse')} unit="lb/yd³" step="10"/>
+      <${Num} id="m-mcC" label="Coarse moisture" value=${m.mcC} onChange=${set('mcC')} unit="%" step="0.1"/>
+      <${Num} id="m-absC" label="Coarse absorption" value=${m.absC} onChange=${set('absC')} unit="%" step="0.1"/>
+      <${Num} id="m-fine" label="Sand (SSD)" value=${m.fine} onChange=${set('fine')} unit="lb/yd³" step="10"/>
+      <${Num} id="m-mcF" label="Sand moisture" value=${m.mcF} onChange=${set('mcF')} unit="%" step="0.1"/>
+      <${Num} id="m-absF" label="Sand absorption" value=${m.absF} onChange=${set('absF')} unit="%" step="0.1"/>
+     </div>
+    </${Card}>
+    <${Card} title="Fiber, air, admixture, production">
+     <div className="fgrid">
+      <${Num} id="m-fiber" label="Synthetic fiber" value=${m.fiber} onChange=${set('fiber')} unit="lb/yd³" step="0.1"/>
+      <${Num} id="m-air" label="Air content" value=${m.air} onChange=${set('air')} unit="%" step="0.5"/>
+      <${Num} id="m-admix" label="Admixture" value=${m.admix} onChange=${set('admix')} unit="fl oz/cwt" step="0.5"/>
+      <${Num} id="m-vol" label="Concrete volume" value=${m.vol} onChange=${set('vol')} unit="yd³" step="1"/>
+      <div className="fld"><label htmlFor="m-name">Formulation name</label><input id="m-name" type="text" value=${m.name} onChange=${e=>setMix({...m,name:e.target.value})}/></div>
+     </div>
+    </${Card}>
+    <${Card} title="Material factors" sub="Specific gravity (lab sheet where recorded) · emission factor (kg CO₂e/kg; Super Slag from EPD 607, others estimates) · clinker fraction">
+     <div className="scroll"><table><thead><tr><th>Material</th><th className="r">SG</th><th className="r">kg CO₂e/kg</th><th className="r">Clinker frac.</th></tr></thead><tbody>${facK.map(([k,l])=>html`<tr key=${k}><td>${l}</td>
+      <td className="r">${m.sg[k]!=null?html`<input aria-label=${l+' specific gravity'} type="number" step="0.01" value=${m.sg[k]} onChange=${e=>setSub('sg',k)(+e.target.value||0.01)} style=${{width:70}}/>`:'1.00'}</td>
+      <td className="r"><input aria-label=${l+' emission factor'} type="number" step="0.001" value=${m.ef[k]} onChange=${e=>setSub('ef',k)(+e.target.value)} style=${{width:80}}/></td><td className="r">${['opc','ssc','slag','fa'].includes(k)?html`<input aria-label=${l+' clinker fraction'} type="number" step="0.01" placeholder="n/d" value=${m.clk[k]??''} onChange=${e=>setSub('clk',k)(e.target.value===''?null:+e.target.value)} style=${{width:70}}/>`:'—'}</td></tr>`)}</tbody></table></div>
+    </${Card}>
+   </div>
+   <div className="grid" style=${{alignContent:'start'}}>
+    <${Card} title="Trial calculation per cubic yard" sub="Scaled to the computed absolute-volume yield" right=${html`<${Badge} p="calculated">Trial calculation</${Badge}>`}>
+     <div className="rgrid">
+      <div className="res"><div className="l">Absolute-volume yield</div><div className="v">${f(r.yieldFt3,2)} ft³ <span className="sm mut">(${f(r.relYield,3)})</span></div></div>
+      <div className="res"><div className="l">Fresh density</div><div className="v">${uf(UN.dens(r.density,metric))}</div></div>
+      <div className="res"><div className="l">Design w/cm (SSD)</div><div className="v">${f(m.wcm,3)}</div></div>
+      <div className="res"><div className="l">Effective w/cm if moisture is not corrected</div><div className="v">${f(r.effUncorr,3)}</div></div>
+      <div className="res"><div className="l">Air (input)</div><div className="v">${f(m.air,1)}%</div></div>
+      <div className="res"><div className="l">Embodied carbon</div><div className="v">${f(metric?r.co2M3:r.co2Yd,1)} kg CO₂e<span className="sm mut">/${metric?'m³':'yd³'}</span></div></div>
+      <div className="res"><div className="l">Portland cement reduction</div><div className="v">${r.clkUnknown?'Not documented':pct(r.pcRed,0)}</div></div>
+     </div>
+     <h4 style=${{margin:'12px 0 4px'}}>Batch weights, moisture-corrected (per yd³)</h4>
+     <div className="scroll"><table><tbody>${r.batch.map(b=>html`<tr key=${b.l}><td className="sm">${b.l}</td><td className="r tn">${uf(UN.mass(b.lb,metric))}</td></tr>`)}</tbody></table></div>
+     <p className="sm mut">Free water from aggregate moisture: ${f(r.freeC+r.freeF,1)} lb. Batch water = design water − free water.</p>
+    </${Card}>
+    <${Card} title="Compare trial calculations" sub="Reference and saved drafts on this device">
+     <div className="scroll"><table><thead><tr><th>Mix</th><th className="r">Binder</th><th className="r">w/cm</th><th className="r">kg CO₂e/yd³</th></tr></thead><tbody>${cmp.map((c,i)=>html`<tr key=${i}><td className="sm">${c.x.name}</td><td className="r">${f(c.x.binder)}</td><td className="r">${f(c.x.wcm,2)}</td><td className="r">${f(c.r.co2Yd,0)}</td></tr>`)}</tbody></table></div>
+     ${saved.length?html`<button className="btn sec sm" onClick=${()=>setSaved([])}>Clear saved drafts</button>`:null}
+    </${Card}>
+   </div>
+  </div>
+ </div>`}
+
+/* ---------- Technology Profiles (was Product Marketplace): no ordering, no pricing ---------- */
+const PROFILES=[
+ {id:'PAIL',size:'65 lb',name:'Pre-proportioned dry mix in a reusable pail',pack:'65 lb dry pre-proportioned concrete in a sealed, reusable pail',use:'Smaller projects, specialty contractors and repairs, subject to application-specific qualification',yield:'About 0.49 ft³ per pail (theoretical, assumes about 145 lb/ft³ fresh density)',ret:'Proposed deposit-return: pail scanned at return, inspected, cleaned and refilled'},
+ {id:'SACK',size:'3,000 lb',name:'Pre-proportioned dry mix in a supersack',pack:'3,000 lb dry pre-proportioned concrete in a bulk bag for on-site mixing',use:'Slabs, pavements and site work using mobile batching. Phase I used binder supersacks with local aggregate, not a full premix',yield:'About 22.6 ft³ (0.84 yd³) per supersack (theoretical)',ret:'Proposed: reusable bags returned on the delivery backhaul, with an inspection log'},
+ {id:'BULK',size:'Bulk',name:'Mobile batching with bulk materials',pack:'Binder in bulk or supersacks, qualified local aggregates, mobile batching equipment',use:'Larger projects and remote sites. This is the method used at Point Edwards Phase I',yield:'Per project mix design and batch records',ret:'Binder bags and containers on project return logistics'}];
+function Market(){
+ const D=useD();const [sel,setSel]=useState('BULK');const p=PROFILES.find(x=>x.id===sel);
+ const s59=mget(D,'strength-day-59');
+ const batch='OB-'+p.id+'-20261002-DEMO-0001', url='https://openbatch.app/platform/#lab';
+ const rows=[['Method status',p.id==='BULK'?'Used at Point Edwards Phase I (October 2, 2026)':'Proposed method, not tested','x'],['Packaging',p.pack,'proposed'],['Intended applications',p.use,'proposed'],['Validated water addition','Not yet validated','pending'],['Yield',p.yield+'. Verified yield not established.','estimated'],['Strength data',p.id==='BULK'?'Phase I field mix: '+mval(s59)+' at 59 days, reported; original report pending':'No test data for this format. Phase I results are not transferable to it.','pending'],['Shelf life and storage','Not established; requires a storage study','pending'],['Carbon footprint','Not declared. Requires a product-specific assessment or EPD.','pending'],['Data sheets','Technical and safety data sheets not issued','pending'],['Batch traceability','Proposed: batch ID and QR code linking to production, materials, QC and carbon records','proposed'],['Reusable packaging',p.ret,'proposed'],['Availability','Not offered for sale. Development stage.','pending']];
+ return html`<div className="grid">
+  <${Head} title="Technology Profiles" lede="Three delivery formats under study. Nothing here is a commercial product or an offer: performance, shelf life and certifications are not claimed, and there is no ordering or pricing." right=${html`<${Badge} p="planned">Development stage</${Badge}>`}/>
+  <div className="grid g3">${PROFILES.map(x=>html`<button key=${x.id} className=${'item'+(x.id===sel?' on':'')} aria-pressed=${x.id===sel} onClick=${()=>setSel(x.id)}><div className="big" style=${{fontSize:28}}>${x.size}</div><b>${x.name}</b><p className="sm mut">${x.id==='BULK'?'Method used in Phase I':'Proposed method, not tested'}</p></button>`)}</div>
+  <div className="grid g21">
+   <${Card} title=${p.name} sub="Technology profile">
+    <div className="scroll"><table><tbody>${rows.map(([k,v,pv])=>html`<tr key=${k}><td className="mut" style=${{width:'28%'}}>${k}</td><td>${v}</td><td>${pv==='x'?(p.id==='BULK'?html`<${Badge} p="reported">Tested once</${Badge}>`:html`<${Badge} p="proposed"/>`):html`<${Badge} p=${pv}/>`}</td></tr>`)}</tbody></table></div>
+   </${Card}>
+   <${Card} title="Batch traceability (simulated)" sub="A demonstration code. It opens this platform, not a live batch record." right=${html`<${Badge} p="simulated">Simulated</${Badge}>`}>
+    <div className="row" style=${{alignItems:'flex-start'}}><${QR} text=${url}/><div style=${{flex:'1 1 160px'}}><div className="mono" style=${{overflowWrap:'anywhere'}}>${batch}</div><p className="sm">A live code would resolve to production date, plant, binder lot, aggregate source, moisture corrections, QC cylinders, carbon record and return status. None of that is connected here.</p></div></div>
+    <h4 style=${{marginTop:12}}>Proposed batch ID pattern</h4><p className="mono" style=${{overflowWrap:'anywhere'}}>OB-{FORMAT}-{YYYYMMDD}-{PLANT}-{SEQ}</p>
+   </${Card}>
+  </div>
+ </div>`}
+function QR({text}){
+ const svg=useMemo(()=>{try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c},${r}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`}catch(e){return '<svg viewBox="0 0 10 10" aria-hidden="true"><text x="1" y="6" font-size="2">QR unavailable</text></svg>'}},[text]);
+ return html`<div className="qr" dangerouslySetInnerHTML=${{__html:svg}} role="img" aria-label=${'Demonstration QR code that opens '+text}/>`}
+
+/* ---------- Research Network: drafts on this device; participation goes through the website ---------- */
+function Network(){
+ const [subs,setSubs]=useLS('drafts',[]);const [fm,setFm]=useState({type:'Field observations',title:'',by:'',body:''});const [err,setErr]=useState('');const [ok,setOk]=useState('');
+ const save=e=>{e.preventDefault();const probs=[];if(fm.title.trim().length<8)probs.push('Title needs at least 8 characters.');if(/\$\s?\d|price|invoice|customer/i.test(fm.body))probs.push('Leave pricing and customer details out of research drafts.');if(probs.length){setErr(probs.join(' '));setOk('');return}setErr('');setSubs([{id:'DRAFT-'+String(subs.length+1).padStart(3,'0'),...fm,date:new Date().toISOString().slice(0,10)},...subs]);setFm({...fm,title:'',body:''});setOk('Draft saved on this device. It has not been sent.')};
+ const text=s=>`${s.type}: ${s.title}\nContributor: ${s.by||'—'}\nDate: ${s.date}\n\n${s.body}`;
+ return html`<div className="grid">
+  <${Head} title="Research Network" lede="Contractors, engineers, scientists, manufacturers and cement masons can take part with attribution and review. To get involved, use the website's participation page." right=${html`<a className="btn sm" href=${SITE+'#/partners/join'}>Get involved</a>`}/>
+  <div className="note sm"><b>Save draft on this device.</b> This page does not send anything to OpenBatch. Drafts stay in this browser until you clear them. To share one, copy it and use <a href=${SITE+'#/partners/join'}>Get involved</a> on the website.</div>
+  <div className="grid g12">
+   <${Card} title="Prepare a contribution draft">
+    <form onSubmit=${save} className="grid" style=${{gap:10}}>
+     <div className="fld"><label htmlFor="n-type">Type</label><select id="n-type" value=${fm.type} onChange=${e=>setFm({...fm,type:e.target.value})}>${['Field observations','Laboratory test results','Mix designs','Material properties','Production information','Research questions','Proposed experiments'].map(t=>html`<option key=${t}>${t}</option>`)}</select></div>
+     <div className="fld"><label htmlFor="n-title">Title</label><input id="n-title" type="text" value=${fm.title} onChange=${e=>setFm({...fm,title:e.target.value})}/></div>
+     <div className="fld"><label htmlFor="n-by">Contributor (for attribution)</label><input id="n-by" type="text" value=${fm.by} onChange=${e=>setFm({...fm,by:e.target.value})}/></div>
+     <div className="fld"><label htmlFor="n-body">Data, method, conditions</label><textarea id="n-body" style=${{minHeight:90,fontFamily:'inherit',fontSize:14}} value=${fm.body} onChange=${e=>setFm({...fm,body:e.target.value})}/></div>
+     ${err?html`<div className="note bad sm" role="alert">${err}</div>`:null}${ok?html`<div className="sm" role="status">${ok}</div>`:null}
+     <div className="row"><button className="btn" type="submit">Save draft on this device</button></div>
+    </form>
+   </${Card}>
+   <div className="grid" style=${{alignContent:'start'}}>
+    <${Card} title="How contributions are reviewed" sub="Proposed process"><div className="path" style=${{marginTop:10}}>${['Shared through Get involved','Attribution and schema check','Domain review and provenance','Published with a version'].map((s,i)=>html`<div key=${s} className="ph"><span className="dot"/><b>${s}</b></div>`)}</div></${Card}>
+    <${Card} title=${'Drafts on this device ('+subs.length+')'} right=${subs.length?html`<button className="btn sec sm" onClick=${()=>setSubs([])}>Clear drafts</button>`:null}>${subs.length?html`<div className="scroll"><table><thead><tr><th>Draft</th><th>Type</th><th></th></tr></thead><tbody>${subs.map(s=>html`<tr key=${s.id}><td>${s.title}<div className="sm mut">${s.date} · ${s.id} · not sent</div></td><td className="sm">${s.type}</td><td className="nw"><${Copy} text=${text(s)} label="Copy text"/></td></tr>`)}</tbody></table></div>`:html`<p className="sm mut">No drafts on this device.</p>`}</${Card}>
+    <div className="note sm">Reuse terms are agreed with each contributor. Private commercial data are not published.</div>
+   </div>
+  </div>
+ </div>`}
+
+/* ---------- Reports: only cleared files, each with version, age, units, status and limitations ---------- */
+function Reports(){
+ const D=useD();const ds=D.ds;const rev=D.rev;const today=ds.build&&ds.build.date||ds.dataset.date||'';
+ const hdr=(title,status,limits)=>`# OpenBatch ${title}\n# Dataset ${ds.dataset.id} revision ${rev} · platform build ${BUILD}\n# Status: ${status}\n# Limitations: ${limits}\n`;
+ const meas=D.all.map(r=>D.M[r.id]).map(m=>({id:m.id,measure:m.measure,value:m.value??'',value_min:m.value_min??'',value_max:m.value_max??'',unit:m.unit,age_days:m.age_days??'',status:m.status,under_review:needsMark(m)?'yes':'no',evidence:m.evidence||'',specimen:m.specimen||'',source:m.source||'',source_id:m.sourceId||'',review:m.review||'',note:m.note||''}));
+ const revs=D.reviews.map(r=>({id:r.id,status:r.status,area:r.area,title:r.t,detail:r.d,value_a:r.a||'',value_b:r.b||'',measurements:(r.refs||[]).join(' '),research_question:r.rq||'',date:r.date}));
+ const carb=D.cm.items.map(e=>({id:e.id,label:e.label,state:e.state||'reference',module:e.lca,value_kg_co2e:e.value,other_value_on_record:e.alt??'',evidence:e.evidence,source:e.source,open_question:e.open}));
+ const hist=[...D.P.history.map(h=>({scope:'platform',version:h.v,date:h.date,change:h.change,retained:h.retained||''})),...(ds.revisions||[]).map(h=>({scope:'dataset',version:h[0],date:h[1],change:h[2],retained:h[3]||''}))];
+ const files=[
+  ['openbatch-'+ds.dataset.id.toLowerCase()+'-'+rev+'.json','Complete dataset (JSON)','The same file the website and platform read. Includes evidence labels, notes and revision history.',JSON.stringify(ds,null,1),'application/json','json'],
+  ['openbatch-phase1-measurements-'+rev+'.csv','Phase I measurements (CSV)','Values in US units with the unit column; age in days; status and under-review flag per row.',hdr('Phase I measurements','Reported values; rows flagged under_review=yes need source confirmation','Not an acceptance report. Original laboratory reports are pending for several rows.')+toCSV(meas),'text/csv','csv'],
+  ['openbatch-review-items-'+rev+'.csv','Review and reconciliation items (CSV)','Every open, corrected and withdrawn item with both values on record.',hdr('Review items','Tracking list; statuses as of the revision above','Items under review are not resolved; withdrawn values are not results.')+toCSV(revs),'text/csv','csv'],
+  ['openbatch-carbon-model-inputs-'+rev+'.csv','December carbon model inputs (CSV)','kg CO₂e on the 30 yd³ model basis, with the other value on record where two exist.',hdr('Carbon model inputs','Under review; no current reduction is set','Model basis differs from the latest reported quantities. Not a comparative LCA.')+toCSV(carb),'text/csv','csv'],
+  ['openbatch-revision-history-'+rev+'.csv','Revision history (CSV)','Dataset and platform changes, including withdrawn and corrected figures.',hdr('Revision history','Complete as of the revision above','—')+toCSV(hist),'text/csv','csv']];
+ return html`<div className="grid">
+  <${Head} title="Reports & Downloads" lede="Only cleared files are offered. Each download states its dataset revision, units, status and limitations. Held reports are listed in the Research Library by title only."/>
+  <div className="grid g2">${files.map(([n,t,d,txt,type])=>html`<${Card} key=${n} title=${t} sub=${d} right=${html`<${Badge} p="reported">Rev ${rev}</${Badge}>`}><div className="sm mono mut" style=${{overflowWrap:'anywhere'}}>${n}</div><div className="row" style=${{marginTop:10}}><${DL} name=${n} text=${txt} type=${type}/><${Copy} text=${txt} label="Copy"/></div></${Card}>`)}</div>
+  <${Card} title="Not available here" sub="Listed so the gaps are visible"><ul className="sm"><li>Original compressive strength report (MTC series 8843): pending.</li><li>Flexural report (MTC, beam 8846): private until the laboratory approves publication.</li><li>Comparative carbon report: not issued; inventory under review.</li></ul></${Card}>
+  <div className="grid g3">
+   <${Card} title="Formulas"><div className="sm" dangerouslySetInnerHTML=${{__html:DOCS_FORMULAS}}/></${Card}>
+   <${Card} title="Provenance rules"><div className="sm" dangerouslySetInnerHTML=${{__html:DOCS_ATTRIB}}/></${Card}>
+   <${Card} title="Standards referenced"><div className="sm" dangerouslySetInnerHTML=${{__html:DOCS_STD}}/></${Card}>
+  </div>
+ </div>`}
+const DOCS_FORMULAS=`<ul><li>State 2 = State 1 + other mixed-concrete inputs (cement counted once). State 3 = State 2 + placement + reinforcement + curing.</li><li>Intensity per yd³ = total / basis volume; per m³ = per yd³ / 0.764555; per ft² = total / area; per m² = per ft² / 0.0929.</li><li>Cement factor (kg/t) = State 1 / (cement lb/yd³ × yd³ × 0.4536 / 1000).</li><li>Aggregate wet mass = SSD × (1 + MC)/(1 + Abs); free water = wet − SSD; batch water = w/cm · binder − Σ free water.</li><li>Absolute volume = Σ mass/(SG · 62.4) ÷ (1 − air). Yield scale = 27 / volume.</li><li>Unrestrained contraction = length × strain.</li></ul>`;
+const DOCS_ATTRIB=`<ol><li>Every value carries its status (reported, measured, calculated, under review, conflicting, withdrawn) and the kind of source.</li><li>Every record cites a source, organization, date and method where known, and keeps a version history.</li><li>Conflicts stay in the reconciliation list; both values remain visible until the original record is confirmed.</li><li>Withdrawn and corrected figures appear only in correction history, with a label.</li><li>Derived values link to their formula and inputs.</li></ol>`;
+const DOCS_STD=`<ul><li><b>Binders</b>: ASTM C1157, C595, C989; EN 15743 (reference only)</li><li><b>Testing</b>: ASTM C39, C78, C143, C138, C231, C157, C191, C1581, C666, C672</li><li><b>Environmental</b>: ISO 14025, ISO 14040/14044, ISO 21930:2017, NSF PCR for Slag Cement v2.0</li></ul><p>Verify current editions before submittals.</p>`;
+
+/* ---------- Data Reconciliation: public summaries and history, no editing ---------- */
+function Recon({sub}){
+ const D=useD();const R=D.reviews;const [st,setSt]=useState('');
+ const sel=sub&&R.find(r=>r.id===sub);
+ const statuses=Object.keys(D.counts);
+ if(sel){const r=sel;return html`<div className="grid">
+  <a className="back" href="#recon">← All review items</a>
+  <${Head} title=${r.id+' · '+r.t} lede=${r.area.charAt(0).toUpperCase()+r.area.slice(1)+' · last updated '+r.date} right=${html`<${StChip} s=${r.status}/>`}/>
+  <div className="grid g21">
+   <${Card} title="What is being checked"><p>${r.d}</p>
+    ${r.a||r.b?html`<div className="grid g2" style=${{marginTop:10}}><div className="res"><div className="l">Value on record A</div><div className="v sm">${r.a||'—'}</div></div><div className="res"><div className="l">Value on record B</div><div className="v sm">${r.b||'—'}</div></div></div>`:null}
+    ${(r.refs||[]).length?html`<h4 style=${{marginTop:14}}>Affected measurements</h4><${MeasureTable} filter=${m=>(r.refs||[]).includes(m.id)||m.review===r.id}/>`:null}
+   </${Card}>
+   <${Card} title="Trace">
+    <dl className="kv"><dt>Status</dt><dd>${r.status}</dd><dt>Severity</dt><dd>${r.sev}</dd>${r.rq?html`<dt>Research question</dt><dd><a href=${SITE+'#/research/questions/'+r.rq}>${r.rq}${D.rq[r.rq]?': '+D.rq[r.rq].title:''}</a></dd>`:null}${(r.formerly||[]).length?html`<dt>Earlier IDs</dt><dd className="mono">${r.formerly.join(', ')}</dd>`:null}</dl>
+    <h4 style=${{marginTop:12}}>Sources</h4><ul className="sm">${[...new Set((r.refs||[]).map(id=>D.M[id]&&D.M[id].sourceId).filter(Boolean))].map(s=>html`<li key=${s}><${LibLink} id=${s}/></li>`)}<li><a href=${SITE+'#/field/record'}>Phase I field record on the website</a></li></ul>
+    <p className="sm mut">Corrections are made in the dataset and published with a new revision. This page cannot edit records.</p>
+   </${Card}>
+  </div>
+ </div>`}
+ const rows=R.filter(r=>!st||r.status===st);
+ const corr=D.ds.phase1.corrections||[];
+ return html`<div className="grid">
+  <${Head} title="Data Reconciliation" lede=${R.length+' items tracked: '+statuses.map(s=>D.counts[s]+' '+s.toLowerCase()).join(', ')+'. Counts are computed from the current records.'}/>
+  <div className="row" role="group" aria-label="Filter by status"><button className=${'chip'+(st===''?' on':'')} aria-pressed=${st===''} onClick=${()=>setSt('')}>All (${R.length})</button>${statuses.map(s=>html`<button key=${s} className=${'chip'+(st===s?' on':'')} aria-pressed=${st===s} onClick=${()=>setSt(s)}>${s} (${D.counts[s]})</button>`)}</div>
+  <${Card}><div className="scroll"><table><thead><tr><th>ID</th><th>Item</th><th>Area</th><th>Status</th><th>Updated</th></tr></thead><tbody>${rows.map(r=>html`<tr key=${r.id}><td className="mono"><a href=${'#recon/'+r.id}>${r.id}</a></td><td><a href=${'#recon/'+r.id}>${r.t}</a><div className="sm mut">${r.d.length>150?r.d.slice(0,150).replace(/\s+\S*$/,'')+'…':r.d}</div></td><td className="sm">${r.area}</td><td><${StChip} s=${r.status}/></td><td className="sm nw">${r.date}</td></tr>`)}</tbody></table></div></${Card}>
+  <div className="grid g2">
+   <${Card} title="Corrections published on the website"><ul className="sm">${corr.map((c,i)=>html`<li key=${i}><b>${c[0]}.</b> ${c[1]} ${c[2]}</li>`)}</ul></${Card}>
+   <${Card} title="Revision history"><ul className="sm">${D.P.history.map(h=>html`<li key=${'p'+h.v}><b>Platform ${h.v} · ${h.date}.</b> ${h.change}</li>`)}${(D.ds.revisions||[]).map(h=>html`<li key=${'d'+h[0]}><b>Dataset ${h[0]} · ${h[1]}.</b> ${h[2]}</li>`)}</ul></${Card}>
+  </div>
+ </div>`}
+
+/* ---------- Modules kept out of the public build ---------- */
+function NotPublic({name}){return html`<div className="grid"><${Head} title=${name}/><div className="lock"><div><p><b>${name} is not part of the public platform.</b></p><p className="sm mut">This module holds internal or commercial material and is kept out of the public build. No data for it is shipped to this page.</p><a className="btn sm" href="#exec">Back to Project Overview</a></div></div></div>`}
+function Hyper(){return html`<div className="grid"><${Head} title="Large-site use case (illustrative)" lede="An illustrative description of how the same field-record approach could apply to large sites. No quantities, prices or schedules are modeled here."/><${Card} right=${html`<${Badge} p="sample">Illustrative</${Badge}>`}><p>Large sites place many slabs and pavements over long schedules. The approach demonstrated at Point Edwards (batch records, crew observations, test results at actual ages and a three-state carbon inventory) would need to be repeated across batches and crews before any large-site claim is made. See <a href=${SITE+'#/research/questions/OB-RQ-011'}>OB-RQ-011</a>.</p></${Card}></div>`}
+
+/* ---------- App shell ---------- */
+const NAV=[['exec','Project Overview','01'],['library','Research Library','02'],['programs','Research Programs','03'],['mix','Mix Design Studio','04'],['carbon','Carbon Accounting','05'],['lab','Field Results & Lab','06'],['market','Technology Profiles','07'],['network','Research Network','08'],['reports','Reports & Downloads','09'],['recon','Data Reconciliation','10']];
+const HIDDEN={fleet:'Fleet Operations',econ:'Economics',advisor:'Advisor',strategy:'Strategy',risks:'Risk Register',partners:'Partner materials'};
+const SYMB=html`<svg viewBox="0 0 124 116" aria-hidden="true" className="symb"><g transform="translate(12 8)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#fff" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#fff" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g></svg>`;
+function parseHash(){const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));const [m,...rest]=h.split('/');return {mod:m||'exec',sub:rest.join('/')}}
+function App({D}){
+ const [route,setRoute]=useState(parseHash());
+ const [metric,setMetric]=useLS('metric',false);
+ const [theme,setTheme]=useLS('theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{const on=()=>{setRoute(parseHash());setOpen(false)};addEventListener('hashchange',on);return()=>removeEventListener('hashchange',on)},[]);
+ useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);
+ const first=useRef(true);
+ useEffect(()=>{const n=NAV.find(x=>x[0]===route.mod);document.title=(n?n[1]:HIDDEN[route.mod]||'OpenBatch Platform')+' · OpenBatch Platform';if(first.current){first.current=false;return}const h=document.getElementById('pageh');if(h)h.focus({preventScroll:false});window.scrollTo(0,0)},[route.mod,route.sub]);
+ const {mod,sub}=route;
+ let body;
+ if(mod==='exec')body=html`<${Overview} metric=${metric}/>`;
+ else if(mod==='library')body=html`<${Library} sub=${sub}/>`;
+ else if(mod==='programs')body=html`<${Programs} metric=${metric}/>`;
+ else if(mod==='mix')body=html`<${MixStudio} metric=${metric}/>`;
+ else if(mod==='carbon')body=html`<${Carbon} metric=${metric} sub=${sub}/>`;
+ else if(mod==='lab')body=html`<${Lab} metric=${metric} sub=${sub}/>`;
+ else if(mod==='market')body=html`<${Market}/>`;
+ else if(mod==='network')body=html`<${Network}/>`;
+ else if(mod==='reports')body=html`<${Reports}/>`;
+ else if(mod==='recon')body=html`<${Recon} sub=${sub}/>`;
+ else if(mod==='hyper')body=html`<${Hyper}/>`;
+ else if(HIDDEN[mod])body=html`<${NotPublic} name=${HIDDEN[mod]}/>`;
+ else body=html`<div className="grid"><${Head} title="Page not found"/><p>There is no platform page at this address. <a href="#exec">Go to Project Overview</a>.</p></div>`;
+ const cur=NAV.find(x=>x[0]===mod);
+ return html`<${Ctx.Provider} value=${D}><div className="app">
+  <a className="vh skipl" href="#main" onClick=${e=>{e.preventDefault();const h=document.getElementById('pageh');h&&h.focus()}}>Skip to content</a>
+  <aside className=${'side'+(open?' open':'')} aria-label="Platform navigation">
+   <div className="brand"><a href="#exec" className="lockup" style=${{textDecoration:'none'}} aria-label="OpenBatch Platform, Project Overview">${SYMB}<span>OpenBatch</span></a><small>Platform · public build ${BUILD}</small></div>
+   <nav className="sitelinks" aria-label="OpenBatch website">
+    <a href=${SITE+'#/'}><span className="n" aria-hidden="true">←</span><span className="t">Back to OpenBatch</span></a>
+    <a href=${SITE+'#/field/record'}><span className="n" aria-hidden="true">▤</span><span className="t">Field record</span></a>
+    <a href=${SITE+'#/research/library'}><span className="n" aria-hidden="true">▦</span><span className="t">Research Library</span></a>
+    <a href=${SITE+'#/partners/join'}><span className="n" aria-hidden="true">+</span><span className="t">Get involved</span></a>
+   </nav>
+   <ul className="nav">${NAV.map(([k,l,n])=>html`<li key=${k}><button className=${mod===k?'on':''} aria-current=${mod===k?'page':null} onClick=${()=>{location.hash=k}}><span className="n">${n}</span><span className="t">${l}</span>${k==='recon'&&D.open.length?html`<span className="ct" aria-label=${D.open.length+' open'}>${D.open.length}</span>`:null}</button></li>`)}</ul>
+   <div className="sidefoot"><b>Dataset ${D.ds.dataset.id}</b>Revision ${D.rev}<br/>Self-hosted on openbatch.app. Drafts stay on your device.</div>
+  </aside>
+  <div className=${'scrim'+(open?' on':'')} onClick=${()=>setOpen(false)}/>
+  <div className="main">
+   <header className="top">
+    <button className="btn sec sm menu" aria-label="Open navigation" aria-expanded=${open} onClick=${()=>setOpen(!open)}>☰</button>
+    <span className="ttl">${cur?cur[1]:HIDDEN[mod]||'OpenBatch Platform'}</span>
+    <${Seg} label="Units" opts=${[[false,'US'],[true,'Metric']]} v=${metric} set=${setMetric}/>
+    <${Seg} label="Theme" opts=${[['light','Light'],['dark','Dark']]} v=${theme} set=${setTheme}/>
+   </header>
+   <main className="wrap" id="main">${body}</main>
+   <footer className="foot">OpenBatch Platform public build ${BUILD} · dataset ${D.ds.dataset.id} revision ${D.rev}. <span className="ur" aria-hidden="true">*</span> Under review: the note beside each figure says what is being checked. Simulated features are labeled. <a href=${SITE+'#/'}>Back to OpenBatch</a></footer>
+  </div>
+ </div></${Ctx.Provider}>`}
+
+function Fail({msg}){return html`<div className="err" role="alert"><h1>The platform data could not be loaded</h1><p>${msg}</p><p>No sample or cached figures are shown in its place. Try reloading the page. The same records are on the website's <a href=${SITE+'#/field/record'}>Phase I field record</a>.</p><p><button className="btn sm" onClick=${()=>location.reload()}>Reload</button></p></div>`}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+fetch(DATA_URL,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('The dataset file returned HTTP '+r.status+'.');return r.json()}).then(ds=>{const D=buildModel(ds);window.__OBP={rev:D.rev,ok:true};root.render(html`<${App} D=${D}/>`)}).catch(e=>{window.__OBP={ok:false,error:String(e&&e.message||e)};root.render(html`<${Fail} msg=${String(e&&e.message||e)}/>`)});
+})();
