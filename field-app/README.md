@@ -127,12 +127,12 @@ To turn on crew sign-in, after approval:
 
 ## Phase II field deployment checklist
 
-1. Kevin approves the host, DNS record, sign-in method, backup location and release rules (see `BACKEND.md`).
+1. The project owner approves the host, DNS record, sign-in method, backup location and release rules (see `BACKEND.md`).
 2. Provision the host. Install Node 22 and a TLS proxy, open only 443, and set `FIELD_DB`, `FIELD_FILES` and `FIELD_ALLOWED_ORIGINS=https://openbatch.app`.
 3. Add the `field.openbatch.app` record at GoDaddy, leaving the mail records unchanged. Confirm HTTPS works.
 4. Create real users, the project and memberships, with each person's role taken from the crew list.
 5. Schedule nightly `backup` to the off-site bucket. Restore one backup into a scratch database and compare counts.
-6. Change `config.json` `apiBase`, preview it on the branch, then merge with Kevin's approval.
+6. Change `config.json` `apiBase`, preview it on the branch, then merge with the project owner's approval.
 7. Run a dry run on each crew phone (iPhone and Android) with a test pour. Install from the browser, go offline, record and restart the phone, scan a real ticket in site light, try glove mode, then sync and check that nothing is duplicated.
 8. Brief the crew (crew quick-start), the lab (custody and break entry) and the reviewer (verification, conflicts, release).
 9. On pour day: one person confirms water contact for each load. Verify volume before submitting. The reviewer handles open items before release.

@@ -33,7 +33,7 @@ Prices were checked on December 20, 2026, on the vendors' pages or on recent sum
 
 Firebase isn't recommended, for three reasons. Its document model and last-write-wins sync would mean rebuilding the conflict and revision rules. Photos now force the pay-as-you-go plan. It's also the hardest of the four to leave.
 
-## What needs Kevin's approval before any of this
+## What needs the project owner's approval before any of this
 
 1. Choosing the host and adding a payment method. For the recommendation above, that is about $6 to $8 a month.
 2. A DNS record for `field.openbatch.app`. It is added at GoDaddy; mail records are not touched.
