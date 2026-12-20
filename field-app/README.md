@@ -1,6 +1,6 @@
 # OpenBatch Field Record (`/field-app/`)
 
-An installable, offline-capable field app served at https://openbatch.app/field-app/. Plain HTML, CSS and ES modules: no build step and no third-party runtime code except qrcode-generator (MIT, `vendor/qrcode.js`, the same file the platform uses).
+An installable, offline-capable field app served at https://openbatch.app/field-app/. Plain HTML, CSS and ES modules: no build step and the only third-party runtime code is qrcode-generator (MIT, `vendor/qrcode.js`, the same file the platform uses) and Tesseract.js 7 for on-device ticket reading (Apache-2.0, `vendor/tesseract/`, about 15 MB, loaded only when someone taps **Scan ticket**).
 
 It has two separate experiences:
 
@@ -15,9 +15,9 @@ Five bottom tabs, in order: **Clock, Specimens, Readings, Rate, Record**. The he
 
 - **Clock.** One clock per load (truck trip or batch) from confirmed water contact, calculated from stored timestamps. Ticket, batch, truck and trip IDs are separate; a returning truck gets a new trip. Load events (arrival, discharge, placement) and area finishing events (screeding, bleeding ends, floating, edging, troweling, broom, joints, curing, protection). An in-transit load cannot stamp finishing. Out-of-sequence entries need a reason and are flagged; late entries (more than 10 minutes after the event) need a reason. Undo and time corrections are linked correction entries; the original stays.
 - **Specimens.** Cylinders, beams and prisms with immutable opaque IDs, readable labels, QR labels (print or scan, with manual entry), explicit fiber choice (no fiber, fiber, or unknown, which blocks verification), custody from casting to disposition, duplicate-scan detection, lab tests with actual test time ("Nominal 56 d · Tested at 59 d") and repeated prism readings.
-- **Readings.** Fresh properties with unit beside every input, source, method, sampling point and time. Differing values are kept and flagged, never averaged. Weather and evaporation (Uno 1998 / ACI 305R, only with valid inputs). Tickets with private photos (quantities stay "unchecked" until compared with the photo), material lots and EPD matching, volume reconciliation (ft² × in ÷ 324) and the carbon hold.
+- **Readings.** Fresh properties with unit beside every input, source, method, sampling point and time. Differing values are kept and flagged, never averaged. Weather and evaporation (Uno 1998 / ACI 305R, only with valid inputs). **Scan ticket** reads a photographed batch ticket on the device: producer, plant, truck, ticket number, mix ID, batch date and time, cementitious materials, aggregates, mixing water, admixtures and dosages, fiber, batch volume and water added at the jobsite. Each proposed value shows the ticket line it came from (low-confidence lines are marked). The user corrects anything wrong and accepts. The original photo, the raw text, what was read and every correction are all kept. A hand-typed ticket stays "unchecked" until someone compares it with the photo. Also on this tab: material lots and EPD matching, and volume reconciliation (ft² × in ÷ 324). Reconciliation is shown only when every ticket and area is complete; a blank stays "not recorded", never zero. A figure needing verification carries an asterisk with the reason beside it, and quantities must be verified by a crew lead or reviewer before release. Then the carbon hold. Environment readings repeat through the day, each with its own evaporation rate.
 - **Rate.** OB-FCI-001 v0.1 categories and rules from the website scorecard. "Rate the material, never the crew." The score stays **pending** because v0.1 is a proposed pilot; see `RUBRIC` in `core/model.js`.
-- **Record.** Review status (Draft → Submitted → Technical review → Approved → Released), open items by severity that open their source entry, photos (private by default; release needs scope, consent and a reviewer; public copies are re-encoded without metadata; revocation), the generated record, curing, productivity (private), defect mapping, joints, inspection and follow-up modules, and exports: CSV, internal JSON, public JSON preview and a printable PDF report.
+- **Record.** Review status (Draft → Submitted → Technical review → Approved → Released), open items by severity that open their source entry, photos (private by default; release needs scope, consent and a reviewer; public copies are re-encoded without metadata; revocation), the generated record, **Where this record goes** (links into the Platform modules), the curing log (method, start and end, minimum and maximum temperature), productivity (private), defect mapping with follow-up inspections (no change, worse, improved, repaired, not found; the original observation is never edited), joints, inspection and follow-up modules, revision history for any entry, and exports: CSV, internal JSON, public JSON preview and a printable PDF report.
 
 ## Files
 
@@ -28,6 +28,9 @@ Five bottom tabs, in order: **Clock, Specimens, Readings, Rate, Record**. The he
 | `core/store.js` | IndexedDB: entries, sync queue, photo blobs and settings, one database per mode and user |
 | `core/sync.js` | Pilot sync: idempotent operations, acknowledgements, conflicts, pull |
 | `core/sample.js` | Fictional demo records |
+| `core/ticket.js` | Batch-ticket text parser (pure, unit-tested) and correction tracking |
+| `vendor/tesseract/` | On-device OCR engine and English model, unmodified |
+| `BACKEND.md` | Backend comparison, costs and recommendation |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Install and offline support, scoped to `/field-app/` |
 | `config.json` | `apiBase` of the field service (`null` on the public site) |
 
@@ -47,11 +50,35 @@ Open http://127.0.0.1:8787/field-app/ and sign in as `lead@pilot.test`, `tech@pi
 ## Tests
 
 ```
-node --no-warnings --test field-server/test/*.test.mjs   # rules and service: 21 tests
-node --no-warnings field-server/test/e2e.cjs --shots out # browser acceptance: 15 scenarios, Chromium emulation
+node --no-warnings --test field-server/test/*.test.mjs             # rules, service, OCR parser, converter: 30 tests
+node tools/check-links.mjs                                         # links, routes, service-worker and OCR files
+node --no-warnings field-server/test/e2e.cjs --devices --shots out # browser acceptance: 26 scenarios
 ```
 
-The browser run covers the T1/T2/T3 scenario, draft binding, shared area finishing, new trips, out-of-sequence and undo, fiber unknown and late breaks, differing readings and volume, blind ratings, the public preview, demo reset, 320 px layout and touch targets, website integration and service-worker scope, pilot sign-in, offline close and reopen with exactly-once sync, two-device conflicts and reviewer resolution, and project isolation.
+GitHub Actions runs all of these on every pull request (`.github/workflows/field-record.yml`), together with `tools/build-dataset.js --check`.
+
+**What the device tests are.** `--devices` repeats the demo on Playwright's Chromium using the viewport, pixel ratio, touch and user agent of an iPhone 13, iPhone SE, iPad (portrait and landscape), Pixel 7, Galaxy S9+ and a 1440 px desktop. It checks for overflow, 44 px targets, five tabs, an installable manifest, service-worker control and an offline reload. **This is emulation, not a physical device, and not Safari/WebKit.** Things still to test on real phones before Phase II: iOS Safari storage eviction, camera capture and ticket reading under site light, glare, gloves, Add to Home Screen, and a real restart.
+
+The browser run also covers ticket scanning with a real OCR pass on a generated ticket image, incomplete volume, verification and the release gate, the curing log, defect follow-ups, glove and sunlight mode, a sync whose reply is lost (retried with no duplicate), and a full browser restart while offline. It also covers the T1/T2/T3 scenario, draft binding, shared area finishing, new trips, out-of-sequence and undo, fiber unknown and late breaks, differing readings and volume, blind ratings, the public preview, demo reset, 320 px layout and touch targets, website integration and service-worker scope, pilot sign-in, offline close and reopen with exactly-once sync, two-device conflicts and reviewer resolution, and project isolation.
+
+## Glove and sunlight mode
+
+Menu → **Glove and sunlight mode** switches to a forced light, high-contrast scheme with 18 px type and targets of 56 px or more. The setting is remembered on the device.
+
+## Integration with OpenBatch
+
+One entry is made once in the field and used everywhere else:
+
+| Module | What it receives |
+|---|---|
+| Platform · Field Results & Lab | Fresh readings, specimens, custody and lab results, with nominal and actual ages |
+| Platform · Data Reconciliation | Differing readings, ticketed vs geometric volume and open items, with both values kept |
+| Platform · Carbon Accounting | Verified ticket quantities and binder lots; held until every lot matches its EPD |
+| Website · Constructability Index | OB-FCI-001 ratings; the score stays pending until the rubric is approved |
+| Platform · Research Programs | Figures tagged with research questions (`RQ_LINKS`) |
+| Platform · Research Library and Reports | The released record, its version and the public JSON and CSV |
+
+The path is: a reviewer releases the pour on the service, which produces `GET /api/projects/:id/export?scope=public`. Then `node tools/field-release-to-platform.mjs release.json --write` turns it into `data/src/field-releases/<pour>-v<n>.json`, in the same shape as `platform-records.json`. The converter refuses demo data, unreleased records and any private field. Adding that file to `data/ob-ds-pe1.json` (in `tools/build-dataset.js`) and publishing it is a separate step that needs approval. It has not been done, so the live dataset is unchanged.
 
 ## Install on a phone
 
@@ -98,12 +125,36 @@ To turn on crew sign-in, after approval:
 3. Schedule `backup` to private off-site storage, and test `restore` into a separate database before real field use.
 4. Change `config.json` to `{"mode":"pilot","apiBase":"https://field.openbatch.app/api","offlineAuthHours":72}`.
 
+## Phase II field deployment checklist
+
+1. Kevin approves the host, DNS record, sign-in method, backup location and release rules (see `BACKEND.md`).
+2. Provision the host. Install Node 22 and a TLS proxy, open only 443, and set `FIELD_DB`, `FIELD_FILES` and `FIELD_ALLOWED_ORIGINS=https://openbatch.app`.
+3. Add the `field.openbatch.app` record at GoDaddy, leaving the mail records unchanged. Confirm HTTPS works.
+4. Create real users, the project and memberships, with each person's role taken from the crew list.
+5. Schedule nightly `backup` to the off-site bucket. Restore one backup into a scratch database and compare counts.
+6. Change `config.json` `apiBase`, preview it on the branch, then merge with Kevin's approval.
+7. Run a dry run on each crew phone (iPhone and Android) with a test pour. Install from the browser, go offline, record and restart the phone, scan a real ticket in site light, try glove mode, then sync and check that nothing is duplicated.
+8. Brief the crew (crew quick-start), the lab (custody and break entry) and the reviewer (verification, conflicts, release).
+9. On pour day: one person confirms water contact for each load. Verify volume before submitting. The reviewer handles open items before release.
+10. After the pour, release it, run the converter, and review the Platform import before it goes onto the site.
+
+## Remaining requirements
+
+- Real-device testing on iOS Safari and Android Chrome. Nothing has been run on a physical device.
+- A production host, DNS, accounts and backups. All need approval and have not been started.
+- Microsoft 365 / Entra sign-in, if chosen.
+- Production OB-FCI-001 rubric approval. Until then the score stays pending.
+- OCR accuracy on real tickets. Producer layouts vary, so the parser rules should be tuned on 10 to 20 real ticket photos (kept private).
+- Wiring released field records into `data/ob-ds-pe1.json`, with approval.
+- Push notifications and maturity calculation: not built. Maturity needs a mix-specific calibration.
+
 ## Rollback
 
+- OCR only: remove the **Scan ticket** button (`data-act="scanTicket"`) or delete `vendor/tesseract/`. Typed tickets keep working, and tickets already scanned keep their photo and values.
 - App: revert the merge commit on `main`. Installed copies pick up the previous shell on the next online open; unsynced entries stay in IndexedDB, which the shell never deletes.
 - Pilot only: set `apiBase` back to `null`. Devices keep their unsynced entries and sync when it returns.
 - Service: stop it, restore the last backup into a new database with `restore`, check counts, then point the service at it. Never restore over the live file.
-- Removing Field Record entirely: delete `field-app/` and `field-server/`, and the `field-app/` links in `index.html` (mobile menu, homepage `#field-record-entry` band, Field Research hero button, Phase II paragraph) and the **Open Field Record** button in `platform/app.js`.
+- Removing Field Record entirely: delete `field-app/` and `field-server/`, and the `field-app/` links in `index.html` (mobile menu, homepage `#field-record-entry` band, Field Research hero button, Phase II paragraph) the **Open Field Record** button in `platform/app.js`, `.github/workflows/field-record.yml`, `tools/check-links.mjs` and `tools/field-release-to-platform.mjs`.
 
 ## Status
 
@@ -111,8 +162,11 @@ To turn on crew sign-in, after approval:
 |---|---|
 | Demo, all five tabs, exports, QR labels, install and offline shell | Verified in Chromium emulation |
 | Durable device storage, queue, exactly-once sync, conflicts, roles, blind ratings, review workflow, public redaction, backup and restore | Verified against the local pilot service |
-| Real phones (iOS Safari, Android Chrome), glare, gloves, camera scanning | Not yet tested on real devices |
+| Ticket OCR on device, review before accept, photo and corrections kept | Verified in Chromium with a generated ticket image; not yet on real tickets or real phones |
+| Data integrity: blank vs zero, incomplete volume, verification, asterisks, history, release gate | Verified (unit, service and browser) |
+| Emulated iPhone, iPad, Android and desktop | Verified in Chromium emulation only |
+| Real phones (iOS Safari, Android Chrome), glare, gloves, camera capture, real tickets | Not yet tested on real devices |
 | Production field service, accounts, HTTPS host, off-site backups | Blocked: needs approval and provisioning |
-| Ticket OCR | Not built: quantities are typed and marked unchecked until compared with the photo |
 | Production FCI rubric and score | Blocked: OB-FCI-001 v0.1 is a proposed pilot, so scores stay pending |
-| Publishing released data to the site or platform | Not automatic: the service stores versioned releases; adding them to the site is a separate reviewed step |
+| Publishing released data to the site or platform | Converter built and tested; adding a release to the public dataset is a separate approved step |
+| Backend for Phase II | Recommended in `BACKEND.md` (about $6 to $8 a month); nothing purchased |
