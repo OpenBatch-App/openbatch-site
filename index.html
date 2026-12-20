@@ -543,17 +543,85 @@ section[id],[id=join]{scroll-margin-top:72px}
 @media(max-width:1100px){.links>a,.links>.dd>a{padding:0 9px}.nav .logo .obwm{width:146px}.nav .ncta{padding:0 13px 0 15px}}
 @media(max-width:1080px){.links{display:none}.nav .ncta{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}.nav .in{grid-template-columns:minmax(0,1fr) auto}.nav .logo .obwm{width:168px}}
 @media(prefers-reduced-motion:reduce){.nav,.nav .in,.links a,.nav .ncta,.nav .ncta svg,.ddc{transition:none}}
+/* ---- revision brief, Dec 20 2026 ---- */
+.chip{min-height:44px}
+@media(max-width:400px){.tl .row em{font-size:11.5px}.tl .row{height:28px}.panel:has(>.tl){overflow:hidden}}
+.lsearch{display:grid;gap:6px;font-weight:700;font-size:15px;max-width:720px}
+.lsearch input{min-height:48px;font-size:17px}
+.lfilt .lbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.lfilt .lbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.lfilt .lbar{grid-template-columns:minmax(0,1fr)}}
+footer .flink{display:block;background:none;border:0;padding:3px 0;color:#C9D3CF;font:inherit;cursor:pointer;text-align:left;text-decoration:underline;min-height:32px}
+footer .flink:hover{color:var(--lime)}
+.hgrid .hlink-m{display:none}
+@media(max-width:1000px){.hgrid .hlink-d{display:none}.hgrid .hlink-m{display:block;margin-top:0}}
+.fl{font-size:.6em;vertical-align:super;line-height:0;margin-left:1px;font-weight:800}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.flegend{font-size:14px;color:var(--mut);margin:0 0 14px}
+.flegend .fl{font-size:.9em;vertical-align:baseline;margin-right:4px;color:var(--em)}
+.kpi b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:6px;color:var(--mut)}
+.kpi b+b{margin-top:8px}
+.wd{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--amb);color:#fff;border-radius:4px;padding:2px 7px;margin-right:8px;vertical-align:1px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.q4 .qc{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:20px 20px 22px}
+.q4 .qc .n{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.q4 .qc h3{margin:6px 0 8px;font-size:21px}
+.q4 .qc .qq{font-weight:700;color:var(--em);font-size:16.5px;line-height:1.35}
+.q4 .qc p{font-size:15px;margin:10px 0 0;color:var(--mut)}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+a.rcard{display:flex;flex-direction:column;gap:8px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink)}
+a.rcard:hover{border-color:var(--forest)}
+a.rcard .li{font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.03em}
+a.rcard h3{margin:0;font-size:19px;color:var(--em)}
+a.rcard p{margin:0;font-size:15px}
+a.rcard .rmeta{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--em)}
+.tlink{margin:18px 0 0;font-weight:700}
+.tlink a{color:inherit}
+.strsum{font-size:19px;max-width:62ch;margin:0 0 18px}
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;padding:0;margin:0;list-style:none}
+.learn li{border-left:4px solid var(--lime);padding:4px 0 4px 16px;font-size:16px}
+.learn li b{display:block;font-size:17px;margin-bottom:4px}
+.who{list-style:none;padding:0;margin:18px 0;display:grid;gap:6px;font-size:15.5px}
+.who b{display:inline-block;min-width:14ch}
+.mailbox{display:grid;gap:10px;margin-top:18px;font-size:15.5px}
+.mailbox div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.mailbox .addr{font-weight:700;user-select:all;-webkit-user-select:all}
+.formnote{margin:0;padding:12px 14px;border-radius:8px;background:var(--sf2);font-weight:600}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ferr{color:var(--amb);font-weight:700;font-size:13.5px}
+.ferr:empty{display:none}
+.copybox{width:100%;min-height:140px;margin-top:10px;font:13px/1.45 "Noto Sans Mono",monospace}
+.out-msg{background:var(--sf2);color:var(--ink);border-left:4px solid var(--forest);border-radius:0 8px 8px 0;padding:12px 16px;font-weight:600}
+.out-msg.err{border-left-color:var(--amb)}
+.flog td.blank{min-width:14ch;border-bottom:1.5px solid var(--line)}
+.tstat .panel h3{margin:8px 0 8px}
+.tstat .panel p{font-size:15.5px;margin:0}
+.lshort{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+details.lfilt{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:0 14px}
+details.lfilt summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.lfilt .lbar{padding:4px 0 14px}
+.lsub{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 14px}
+.lfeat h3,.lrecent h3{font-size:17px;margin:18px 0 10px}
+.lrecent ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px;font-size:15px}
+.lacc{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sf2);color:var(--em)}
+.lacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+details.cite{margin-top:12px;font-size:15px}
+details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:1000px){.q4{grid-template-columns:repeat(2,minmax(0,1fr))}.learn{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.res3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.q4{grid-template-columns:minmax(0,1fr)}.who b{display:block}}
+@media(max-width:1280px) and (min-width:1001px){.links>a[href="#/"]{display:none}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
  <div class="in">
   <a class="logo" href="#/" aria-label="OpenBatch home"><svg class="obwm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.9 115" aria-hidden="true"><g transform="translate(8 7) scale(.9)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g><path fill="#FFFFFF" transform="translate(111.000 72.000) scale(0.0312500 -0.0312500)" d="M765 -24C1166 -24 1468 270 1468 744C1468 1219 1166 1514 765 1514C364 1514 63 1219 63 744C63 272 364 -24 765 -24ZM765 248C535 248 373 428 373 744C373 1062 535 1242 765 1242C995 1242 1158 1062 1158 744C1158 428 995 248 765 248Z"/><path fill="#FFFFFF" transform="translate(158.194 72.000) scale(0.0312500 -0.0312500)" d="M104 -418H399V158H402C463 39 570 -22 709 -22C985 -22 1166 198 1166 529C1166 853 981 1078 711 1078C574 1078 463 1023 398 913H395V1056H104ZM633 218C484 218 385 340 385 529C385 717 484 840 633 840C776 840 869 727 869 529C869 331 776 218 633 218Z"/><path fill="#FFFFFF" transform="translate(195.794 72.000) scale(0.0312500 -0.0312500)" d="M586 -24C842 -24 1046 122 1085 332H816C789 250 710 197 595 197C440 197 350 298 345 454H1096V533C1096 855 887 1080 576 1080C273 1080 58 849 58 527C58 206 266 -24 586 -24ZM347 642C363 774 450 856 582 856C715 856 803 774 818 642Z"/><path fill="#FFFFFF" transform="translate(231.081 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C572 1078 465 1010 394 890V1056H104V0H399Z"/><path fill="#FFFFFF" transform="translate(267.900 72.000) scale(0.0312500 -0.0312500)" d="M111 0H742C1081 0 1264 171 1264 420C1264 632 1124 760 942 777V779C1106 820 1209 935 1209 1107C1209 1336 1029 1490 708 1490H111ZM412 242V639H704C859 639 950 561 950 437C950 313 857 242 699 242ZM412 871V1248H685C820 1248 903 1175 903 1059C903 944 820 871 685 871Z"/><path fill="#FFFFFF" transform="translate(308.500 72.000) scale(0.0312500 -0.0312500)" d="M427 -18C589 -18 680 46 736 149H740V0H1028V716C1028 942 862 1078 573 1078C283 1078 111 940 98 722H375C382 803 454 859 564 859C672 859 737 805 737 727V720C737 652 669 643 476 624C256 604 64 536 64 298C64 87 216 -18 427 -18ZM509 187C410 187 346 231 346 306C346 390 426 429 527 444C622 459 705 473 739 492V386C739 272 651 187 509 187Z"/><path fill="#FFFFFF" transform="translate(343.225 72.000) scale(0.0312500 -0.0312500)" d="M711 1056H495V1344H200V1056H18V825H200V280C200 88 307 0 539 0H711V231H598C518 231 495 254 495 326V825H711Z"/><path fill="#FFFFFF" transform="translate(366.169 72.000) scale(0.0312500 -0.0312500)" d="M588 -24C869 -24 1071 153 1084 397H797C778 286 711 214 592 214C444 214 355 335 355 527C355 720 443 842 592 842C710 842 784 769 799 661H1084C1065 907 866 1080 588 1080C271 1080 58 854 58 527C58 200 270 -24 588 -24Z"/><path fill="#FFFFFF" transform="translate(401.050 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/></svg></a>
-  <nav class="links" aria-label="Main"><a href="#/">Home</a><a href="#/field">Field Projects</a><a href="#/research">Research</a><a href="#/constructability">Constructability</a><a href="#/products">Products</a><a href="#/partners">Partners</a><div class="dd"><a href="#/speaking">Speaking<span class="ddx">&nbsp;&amp; Education</span><svg class="ddc" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><div class="ddm" aria-label="Speaking and Education"><a href="#/speaking/profile">Speaker profile</a><a href="#/speaking/topics">Presentation topics</a><a class="btn lime" href="#/speaking/invite">Invite David to Speak</a></div></div></nav>
-  <a class="btn lime ncta" href="#/partners/join">Join Phase II<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  <nav class="links" aria-label="Main"><a href="#/">Home</a><a href="#/field">Field Research</a><a href="#/research/library">Research Library</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><div class="dd"><a href="#/speaking">Education<svg class="ddc" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><div class="ddm" aria-label="Education"><a href="#/speaking/profile">Speaker profile</a><a href="#/speaking/topics">Presentation topics</a><a class="btn lime" href="#/speaking/invite">Invite David to Speak</a></div></div></nav>
+  <a class="btn lime ncta" href="#/partners/join">Get Involved<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
  </div>
- <div class="drawer" id="drawer"><a href="#/">Home</a><a href="#/field">Field Projects</a><a href="#/research">Research &amp; Publications</a><a href="#/constructability">Constructability</a><a href="#/products">Products &amp; Manufacturing</a><a href="#/partners">Partners</a><a href="#/speaking">Speaking &amp; Education</a><a class="dr-inv" href="#/speaking/invite">Invite David to Speak</a><a href="#/partners/join">Join Phase II</a><a class="dr-inv" href="mailto:build@openbatch.app">build@openbatch.app</a><a class="dr-inv" href="mailto:technical@openbatch.app">technical@openbatch.app</a></div>
+ <div class="drawer" id="drawer"><a href="#/">Home</a><a href="#/field">Field Research</a><a href="#/research/library">Research Library</a><a href="#/research">Research overview</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><a href="#/speaking">Education</a><a class="dr-inv" href="#/speaking/invite">Invite David to Speak</a><a href="#/partners/join">Get Involved</a><a class="dr-inv" href="mailto:build@openbatch.app">build@openbatch.app</a><a class="dr-inv" href="mailto:technical@openbatch.app">technical@openbatch.app</a></div>
 </header>
 
 <div class="devprev" id="devPrev" hidden role="dialog" aria-modal="true" aria-label="Device preview">
@@ -567,13 +635,15 @@ section[id],[id=join]{scroll-margin-top:72px}
 <section class="hero" aria-labelledby="h-home">
  <div class="pad"><div class="in hgrid">
   <div>
-   <div class="eyebrow">Phase I complete · Point Edwards Place, Woodway, WA</div>
-   <h1 id="h-home" tabindex="-1" style="margin-top:12px;max-width:21ch;font-size:clamp(36px,3.7vw,52px)">Low-carbon concrete, mixed at the pour and tested by the crews who place it.</h1>
+   <div class="eyebrow">OpenBatch · Field research</div>
+   <h1 id="h-home" tabindex="-1" style="margin-top:12px;max-width:15ch;font-size:clamp(38px,4.2vw,58px)">Better concrete. Tested in the field.</h1>
    <p class="pos">Open science. Batch concrete anywhere.</p>
-   <p class="lede">OpenBatch ships dry materials to the job and mixes them beside the pour. In Phase I, contractors, cement masons, a cement producer and an equipment maker placed it on a real driveway and documented every result.</p>
-   <div class="cta"><a class="btn lime" href="#/partners/join">Join Phase II</a><a class="btn line" href="#/field">See the Phase I results</a></div>
+   <p class="lede">OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites. We publish what worked, what fell short and what still needs testing.</p>
+   <div class="cta"><a class="btn lime" href="#/research/library">Explore the research</a><a class="btn line" href="#/partners/join">Become a partner</a></div>
+   <p class="tlink hlink-d"><a href="#/field">See the Point Edwards results →</a></p>
   </div>
   <figure class="photo tall"><img src="img/pe-screeding.jpg" alt="Cement masons in high-visibility vests screeding and edging a freshly placed concrete driveway beside a hedge, with supersacks of dry material in the background" width="1333" height="1000" fetchpriority="high"><figcaption>Point Edwards Place, Woodway, WA · October 2, 2026 · project photograph</figcaption></figure>
+  <p class="tlink hlink-m"><a href="#/field">See the Point Edwards results →</a></p>
  </div></div>
  <div class="cornerstone" aria-labelledby="h-cs">
   <div class="cs-label" id="h-cs">Cornerstone organizations</div>
@@ -581,31 +651,39 @@ section[id],[id=join]{scroll-margin-top:72px}
  </div>
 </section>
 
-<section class="band" aria-labelledby="h-p1">
- <div class="in">
-  <div class="head"><div><div class="eyebrow">Point Edwards Place · Phase I</div><h2 id="h-p1" style="margin-top:8px">Phase I results</h2></div><p class="lede">One sulfated slag cement. No chemical admixtures. Mixed beside the pour, placed and finished by a union crew. Every number shows its source.</p></div>
-  <div class="kpis" id="homeKpis"></div>
-  <div class="reported" id="reportedObs"></div>
-  <p class="xs mut" style="margin-top:14px">Field observations, not ratings. Constructability scoring starts in Phase II. <a href="#/field">Full record and sources</a></p>
+<section class="band" aria-labelledby="h-what">
+ <div class="in two">
+  <div><div class="eyebrow">About OpenBatch</div><h2 id="h-what" style="margin-top:8px">What is OpenBatch?</h2></div>
+  <div><p class="lede" style="margin-top:0">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="#/partners/about">About OpenBatch and our partners →</a></p></div>
  </div>
 </section>
 
 <section class="band" style="background:var(--sf2)" aria-labelledby="h-4m">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">How we judge it</div><h2 id="h-4m" style="margin-top:8px">Every pour is judged four ways</h2></div><p class="lede">Constructability, performance, economics and carbon. We never combine them into one score, so a weak result can't hide behind a strong one.</p></div>
-  <div class="measures" id="measuresHome"></div>
+  <div class="head"><div><div class="eyebrow">How we evaluate</div><h2 id="h-4m" style="margin-top:8px">Four questions we ask on every project</h2></div><p class="lede">We report each result separately. A lower cost or carbon footprint cannot make up for a missed engineering requirement.</p></div>
+  <div class="q4" id="q4Home"></div>
+  <p class="sm mut" style="margin-top:16px">Phase I is a descriptive baseline. Crew observations were recorded, but formal crew scores and installed-cost data have not been collected yet. <a href="#/constructability">How the methodology works</a></p>
  </div>
 </section>
 
-<section class="band" aria-labelledby="h-cy">
- <div class="in libentry">
-  <div>
-   <div class="eyebrow">The central question</div>
-   <h2 id="h-cy" style="margin-top:8px;max-width:20ch">We don't build cubic yards. We build structures.</h2>
-   <p class="lede">Concrete should be judged by the pavement, floor or structure it becomes. That means comparing functionally equivalent constructions over the same assessment period, while still meeting compressive strength and every other engineering requirement of the application. Environmental and economic benefits have to be demonstrated, not assumed.</p>
-   <div class="cta"><a class="btn dark" href="#/research/library/OB-TI-001">About OB-TI-001</a><a class="btn line" href="#/research/library">Open the Research Library</a></div>
-  </div>
-  <div data-vis="33"></div>
+<section class="band" aria-labelledby="h-p1">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow">Featured field project · Phase I</div><h2 id="h-p1" style="margin-top:8px">Point Edwards Place · Woodway, Washington</h2></div><p class="lede">On October 2, 2026, the team mixed concrete beside the pour and placed 1,860 square feet of driveway pavement. The project established a baseline for studying production, finishing and strength development.</p></div>
+  <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
+  <p class="strsum">The reported compressive strength was <b>3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 28 days and <b>4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 59 days. The study target was 4,000 psi. The original cylinder report is still being confirmed. <a href="#/research/library/MTC-CC-000001-04">Test record</a></p>
+  <div class="kpis" id="homeKpis"></div>
+  <div class="reported" id="reportedObs"></div>
+  <p class="xs mut" style="margin-top:14px">Field observations reported by the project team, not ratings. Constructability scoring is proposed for Phase II.</p>
+  <div class="cta"><a class="btn dark" href="#/field">View the measurements and sources</a></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-ev">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow">Research Library</div><h2 id="h-ev" style="margin-top:8px">Check the evidence</h2></div><p class="lede">Explore project measurements, test methods and design guidance. Each record explains where the information came from and what remains uncertain.</p></div>
+  <div class="res3" id="featHome"></div>
+  <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn dark" href="#/research/library">Browse the Research Library</a><button class="btn line" type="button" data-print-ovw>Print / Save as PDF</button></div>
+  <p class="xs mut" style="margin-top:8px">Print / Save as PDF opens your browser’s print dialog with a one-page OpenBatch overview.</p>
  </div>
 </section>
 
@@ -617,38 +695,35 @@ section[id],[id=join]{scroll-margin-top:72px}
     <figure class="photo"><img src="img/pe-finished.jpg" alt="The finished broom-textured concrete driveway running into the distance between a hedge and a fence" width="562" height="750" loading="lazy"><figcaption>Finished pavement, broom texture</figcaption></figure>
    </div>
    <div>
-    <div class="eyebrow">No ready-mix trucks in Phase I</div>
-    <h2 id="h-real" style="margin-top:8px">Ship dry materials. Mix at the pour.</h2>
-    <p class="lede">Every yard of Phase I concrete was mixed on site. Water went in beside the pour, so the working clock started where the crew was standing.</p>
-    <a class="btn dark" href="#/products">See how on-site mixing works</a>
+    <div class="eyebrow">Technology</div>
+    <h2 id="h-real" style="margin-top:8px">How the concrete gets to the crew</h2>
+    <p class="lede">At Point Edwards, the team delivered dry materials and mixed concrete on site. The next phase is planned around ready-mix delivery. We’ll document how each approach affects timing, field work and production.</p>
+    <a class="btn dark" href="#/products">How each production method works</a>
+    <div class="corr" style="margin-top:28px"><b>Carbon</b> We’re checking the quantities, material records and comparison basis for Phase I. We’ll publish a reduction figure when those checks are complete. <a href="#/field/carbon">Carbon accounting</a></div>
    </div>
-  </div>
- </div>
-</section>
-
-<section class="band" style="padding-top:0" aria-labelledby="h-cm">
- <div class="in">
-  <div class="head"><h2 id="h-cm">Carbon claims you can check</h2><p class="lede">Four rules for every number we publish.</p></div>
-  <div class="commit">
-   <div><b>Cut emissions at the source</b><p>In the materials, the manufacturing and the construction.</p></div>
-   <div><b>No offsets</b><p>We report the footprint as calculated.</p></div>
-   <div><b>Show the work</b><p>Sources, calculations, boundaries and revisions are open for review. No credit for future carbonation.</p></div>
-   <div><b>Test it on real jobs</b><p>With the people who place and finish it.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band join" aria-labelledby="h-next">
  <div class="in two">
-  <div><div class="eyebrow" style="color:var(--forest)">Phase II · development objectives</div><h2 id="h-next" style="margin-top:8px">The same concrete in colder weather. Join us.</h2></div>
-  <div><p style="font-size:19px">Laboratory curing at 50, 60 and 70°F; an accelerator, air entrainment to a 5.5% target and curing blankets; and the production, cost and quality records an owner needs to specify it. We're looking for contractors, cement masons, engineers, owners and suppliers to take part.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn dark" href="#/partners/join">Join Phase II</a><a class="btn line" href="#/field/phase2">Read the Phase II plan</a></div></div>
+  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px">Help test concrete in cold weather</h2></div>
+  <div><p style="font-size:19px">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
  </div>
 </section>
 
 <section class="band spk-teaser" aria-labelledby="h-spk-home">
  <div class="in">
-  <div><div class="eyebrow">Speaking &amp; Industry Education</div><h2 id="h-spk-home" style="margin-top:8px;max-width:20ch">Let's Talk About the Future of Concrete.</h2><p class="lede" style="margin-top:12px">Connecting materials science, construction experience and environmental responsibility.</p></div>
-  <div><p style="font-size:18px">David Landrey, CDT, LEED AP, Technical Manager at Masons Supply, is available for keynotes, technical seminars, workshops, conferences, webinars and panel discussions. Every talk draws on the Point Edwards Place record.</p><div class="cta"><a class="btn lime spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/topics">See the topics</a></div></div>
+  <div><div class="eyebrow">Education</div><h2 id="h-spk-home" style="margin-top:8px;max-width:22ch">Bring the Point Edwards findings to your audience</h2></div>
+  <div><p style="font-size:18px">David Landrey, CDT, LEED AP, Technical Manager at Masons Supply, presents keynotes, seminars, workshops and webinars drawn from the Point Edwards record.</p><div class="cta"><a class="btn dark spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/topics">See the topics</a></div></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-gi-home">
+ <div class="in" style="text-align:center">
+  <h2 id="h-gi-home">Ready to take part?</h2>
+  <p class="lede" style="margin:10px auto 20px;max-width:52ch">Propose a placement, share research, help evaluate constructability or invite a speaker.</p>
+  <a class="btn lime" href="#/partners/join">Get Involved</a>
  </div>
 </section>
 </div>
@@ -659,7 +734,7 @@ section[id],[id=join]{scroll-margin-top:72px}
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
   <div class="fhero">
    <div>
-    <div class="eyebrow">Field Projects</div>
+    <div class="eyebrow">Field Research</div>
     <h1 id="h-field" tabindex="-1" style="margin-top:12px;max-width:18ch">Point Edwards Place, Phase I</h1>
     <p class="lede">October 2, 2026 · Woodway, WA. Site-mixed driveway pavement, nominal 5 in. It's our baseline for every later phase, not a head-to-head trial against conventional concrete.</p>
    </div>
@@ -668,9 +743,24 @@ section[id],[id=join]{scroll-margin-top:72px}
  </div></div>
 </section>
 
-<section class="band" aria-labelledby="h-rec">
+<section class="band" aria-labelledby="h-learn">
+ <div class="in">
+  <div class="eyebrow">Point Edwards Place · Phase I summary</div>
+  <h2 id="h-learn" style="margin:8px 0 16px">What we learned</h2>
+  <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
+  <ul class="learn">
+   <li><b>Crews placed and finished it with familiar methods.</b>The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures in the field mixture.</li>
+   <li><b>Strength started slowly, then passed the study target.</b>Reported strength was 1,470 psi at 7 days, 3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 28 days and 4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 59 days, against a 4,000 psi study target. The original cylinder test report is pending.</li>
+   <li><b>Free shrinkage was low in fiber-free prisms.</b>0.022%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 56 days, project-reported. That is a laboratory result, not a measured reduction in field cracking.</li>
+   <li><b>Several records are still being checked.</b>The original cylinder report, the two 14-day results, production tickets and the carbon inventory are being confirmed. Each is marked where it appears below.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="record" aria-labelledby="h-rec">
  <div class="in">
   <div class="head"><h2 id="h-rec">The Phase I record</h2><p class="lede">Lab results, field reports and calculations are labeled separately. When two sources disagree, we show both.</p></div>
+  <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <div class="scroll"><table class="rtable" id="recTable"><thead><tr><th>Measure</th><th>Result</th><th>Evidence</th><th>Source and notes</th></tr></thead><tbody></tbody></table></div>
   <div id="corrections"></div>
  </div>
@@ -713,10 +803,11 @@ section[id],[id=join]{scroll-margin-top:72px}
  </div>
 </section>
 
-<section class="band" style="background:var(--sf2)" aria-labelledby="h-carb">
+<section class="band" id="carbon" style="background:var(--sf2)" aria-labelledby="h-carb">
  <div class="in split">
   <div>
    <h2 id="h-carb">Carbon accounting: under reconciliation</h2>
+   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
    <p class="lede">We will report carbon in three states you can check: the cement, the mixed concrete and the placed pavement. The earlier calculated reduction has been withdrawn while the inventory is reconciled.</p>
    <div id="carbonHead"></div>
   </div>
@@ -726,16 +817,17 @@ section[id],[id=join]{scroll-margin-top:72px}
 
 <section class="band" id="phase2" aria-labelledby="h-p2">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">Phase II · development objectives, not results</div><h2 id="h-p2" style="margin-top:8px">Phase II: same performance, colder weather</h2></div><p class="lede">Phase I is the control. Phase II changes as little as possible, measures every change, and keeps what worked.</p></div>
+  <div class="head"><div><div class="eyebrow">Phase II · planned, not results</div><h2 id="h-p2" style="margin-top:8px">Phase II: a planned cold-weather trial</h2></div><p class="lede">Phase I is the baseline. Phase II changes how the concrete is delivered and protected, measures each change, and keeps what worked. The criteria below are proposed and will be confirmed before they are published as definitive.</p></div>
+  <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <div class="phase2">
    <div class="panel"><h3>Laboratory curing trials</h3><ul><li>50°F</li><li>60°F</li><li>70°F</li></ul><p class="sm mut">Practical cold-weather cure and strength curves.</p></div>
-   <div class="panel"><h3>Planned additions</h3><ul><li>Accelerator: BASF HyCon A</li><li>Air entrainer: Chryso Daravair</li><li>Curing blankets</li></ul></div>
-   <div class="panel"><h3>Objectives</h3><ul><li>Keep the Phase I working characteristics</li><li>Reduce slump variation</li><li>Target air content of 5.5%</li><li>Comparable performance at substantially cooler temperatures</li><li>About 30 yd³ by conventional ready-mix trucks, at an anticipated 40–50°F ambient</li><li>5,000 psi strength objective, at an age to be defined</li><li>Document production rates, raw material inputs and QA procedures</li></ul></div>
+   <div class="panel"><h3>Planned changes</h3><ul><li>Delivery by conventional ready-mix trucks</li><li>Air entrainment</li><li>Accelerator (BASF HyCon A, as planned)</li><li>Curing protection with blankets</li></ul><p class="sm mut">Air entrainer product: Daravair<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. The supplier has been named two ways in project records. Binder and admixture details will be confirmed before criteria are published.</p></div>
+   <div class="panel"><h3>Objectives</h3><ul><li>Keep the Phase I working characteristics</li><li>Reduce slump variation</li><li>Target: air content 5.5%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. Whether this is a single target or the middle of a range is being confirmed. Phase I measured 1.3% without air entrainment.</li><li>Comparable performance at substantially cooler temperatures</li><li>About 30 yd³ by conventional ready-mix trucks, at an anticipated 40–50°F ambient</li><li>Target: 5,000 psi strength<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. The proposed objective and its test age are still to be confirmed.</li><li>Document production rates, raw material inputs and QA procedures</li></ul></div>
   </div>
   <div class="phases" style="margin-top:40px">
    <div class="ph done"><div class="when">October 2026 · complete</div><h3>Phase I</h3><p>Field baseline: no admixtures, on-site production, documented placement, strength, shrinkage and carbon.</p></div>
    <div class="ph next"><div class="when">Next</div><h3>Phase II</h3><p>Planned: about 30 yd³ by conventional ready-mix at 40–50°F, with acceleration, 5.5% target air and thermal protection. Constructability scoring and production records.</p></div>
-   <div class="ph"><div class="when">After Phase II</div><h3>Phase III</h3><p>Planned: about 6 yd³, site batching with an alternative electric-powered hydraulic drive. Sulfated slag and a vaterite-based cement as proposed complete binders in separate trials; exact products and split to be confirmed.</p></div>
+   <div class="ph"><div class="when">After Phase II</div><h3>Phase III</h3><p>Concept: about 6 yd³, site batching with an alternative electric-powered hydraulic drive. Sulfated slag and a vaterite-based cement as proposed complete binders in separate trials. The strength objective (4,000 or 5,000 psi), binder suitability and exact products are to be confirmed. Any carbon comparison would be modeled, not measured.</p></div>
    <div class="ph"><div class="when">City of Seattle</div><h3>Lower-temperature confirmation</h3><p>Additional testing to confirm results at lower temperatures, in the City's ongoing evaluation of low-carbon concrete.</p></div>
   </div>
  </div>
@@ -757,12 +849,12 @@ section[id],[id=join]{scroll-margin-top:72px}
    <div>
     <div class="eyebrow">OpenBatch Science</div>
     <h1 id="h-res" tabindex="-1" style="margin-top:12px;max-width:18ch">Research &amp; Publications</h1>
-    <p class="lede">Every Phase I record, with its source, revision and release status. Download the public records. Everything here is open. Some records are still curing.</p>
+    <p class="lede">Every Phase I record, with its source, revision and release status. Browse the evidence and see which records are available to download.</p>
    </div>
    <figure class="rchart"><div class="rchart-h"><b>Phase I compressive strength</b><span>Point Edwards Place · psi by age</span></div><svg viewBox="0 0 520 290" role="img" aria-labelledby="rchT rchD"><title id="rchT">Phase I compressive strength gain</title><desc id="rchD">Compressive strength of fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi at 28 days and a reported 4,050 psi at 59 days. The 14-day value is reported as both 2,100 and 2,220 psi and is shown as an unresolved range.</desc>
 <g font-family="Noto Sans,Arial,sans-serif" font-size="12" fill="#9FB5AD"><path d="M56 250.0H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="254.0" text-anchor="end">0</text><path d="M56 201.1H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="205.1" text-anchor="end">1,000</text><path d="M56 152.2H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="156.2" text-anchor="end">2,000</text><path d="M56 103.3H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="107.3" text-anchor="end">3,000</text><path d="M56 54.4H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="58.4" text-anchor="end">4,000</text><text x="107.3" y="270" text-anchor="middle">7</text><text x="158.7" y="270" text-anchor="middle">14</text><text x="261.3" y="270" text-anchor="middle">28</text><text x="488.7" y="270" text-anchor="middle">59</text><text x="276" y="288" text-anchor="middle">Age, days</text><text x="12" y="20">psi</text></g>
 <path d="M107.3 178.1 L261.3 98.0 L488.7 52.0 L488.7 250 L107.3 250 Z" fill="#BDEB73" fill-opacity=".12"/><path d="M107.3 178.1 L261.3 98.0 L488.7 52.0" fill="none" stroke="#BDEB73" stroke-width="3" stroke-linejoin="round"/>
-<g font-family="Noto Sans,Arial,sans-serif" font-size="14" font-weight="700" fill="#F7F7F2"><circle cx="107.3" cy="178.1" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="107.3" y="166.1" text-anchor="middle" class="v">1,470</text><path d="M158.7 147.3V141.5" stroke="#F7F7F2" stroke-width="2"/><circle cx="158.7" cy="147.3" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><circle cx="158.7" cy="141.5" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><text x="166" y="170" text-anchor="start" font-size="12" font-weight="600">2,100 or 2,220?</text><circle cx="261.3" cy="98.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="261.3" y="86.0" text-anchor="middle" class="v">3,110</text><circle cx="488.7" cy="52.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="476.7" y="40.0" text-anchor="end" class="v">4,050</text></g></svg><figcaption>Fiber-free cylinders. Reported as MTC series 8843; original C39 report pending. Reported strength: 4,050 psi at 59 days. Hollow markers: two conflicting 14-day reports, neither used. Straight lines imply no values between tests.</figcaption></figure>
+<g font-family="Noto Sans,Arial,sans-serif" font-size="14" font-weight="700" fill="#F7F7F2"><circle cx="107.3" cy="178.1" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="107.3" y="166.1" text-anchor="middle" class="v">1,470</text><path d="M158.7 147.3V141.5" stroke="#F7F7F2" stroke-width="2"/><circle cx="158.7" cy="147.3" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><circle cx="158.7" cy="141.5" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><text x="166" y="170" text-anchor="start" font-size="12" font-weight="600">2,100 or 2,220?</text><circle cx="261.3" cy="98.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="261.3" y="86.0" text-anchor="middle" class="v">3,110</text><circle cx="488.7" cy="52.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="476.7" y="40.0" text-anchor="end" class="v">4,050</text></g></svg><figcaption>Fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days. * Under review: the original C39 report is pending for the 28- and 59-day results. Hollow markers: the 14-day results, reported as 2,100 psi* and 2,220 psi*, differ and are not part of the curve. Straight lines imply no values between tests.</figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -813,7 +905,7 @@ section[id],[id=join]{scroll-margin-top:72px}
   <div data-vis="15R"></div>
  </div>
 </section>
-<section class="band" aria-labelledby="h-ds">
+<section class="band" id="labels" aria-labelledby="h-ds">
  <div class="in two">
   <div>
    <h2 id="h-ds">One dataset behind every number</h2>
@@ -827,7 +919,7 @@ section[id],[id=join]{scroll-margin-top:72px}
   </div>
  </div>
 </section>
-<section class="band" aria-labelledby="h-rev">
+<section class="band" id="revisions" aria-labelledby="h-rev">
  <div class="in">
   <h2 id="h-rev" style="margin-bottom:18px">Revision history</h2>
   <div class="scroll"><table class="rtable" id="revTable"><thead><tr><th>Revision</th><th>Date</th><th>Change</th><th>Reason</th></tr></thead><tbody></tbody></table></div>
@@ -841,14 +933,33 @@ section[id],[id=join]{scroll-margin-top:72px}
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
   <div class="fhero">
    <div>
-    <div class="eyebrow">Rated by the trades</div>
-    <h1 id="h-con" tabindex="-1" style="margin-top:12px;max-width:18ch">Constructability</h1>
-    <p class="lede">The people who place and finish concrete help decide when it's ready. Our Field Constructability Index (OB-FCI-001) records their independent ratings against a named reference mix, alongside the clock, the test results and the labor hours.</p>
+    <div class="eyebrow">Methodology</div>
+    <h1 id="h-con" tabindex="-1" style="margin-top:12px;max-width:18ch">How we evaluate concrete in the field</h1>
+    <p class="lede">Every project is judged on four questions: constructability, performance, economics and carbon. The people who place and finish concrete help decide when it's ready. Our proposed Field Constructability Index (OB-FCI-001) would record their ratings alongside the clock, the test results and the labor hours.</p>
    </div>
    <figure class="fhero-ph"><img src="img/pe-screeding.jpg" alt="Cement masons in hi-vis vests screeding and edging the fresh Phase I pavement, with supersacks of dry material and the mobile plant in the background" width="1333" height="1000" style="object-position:50% 55%"><figcaption>Masons screeding and edging the fresh pavement, Point Edwards Place, Phase I</figcaption></figure>
   </div>
  </div></div>
 </section>
+<section class="band" aria-labelledby="h-q4c">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow">The evaluation framework</div><h2 id="h-q4c" style="margin-top:8px">Four questions we ask on every project</h2></div><p class="lede">We report each result separately. A lower cost or carbon footprint cannot make up for a missed engineering requirement.</p></div>
+  <div class="q4" id="q4Con"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" id="recording" aria-labelledby="h-who">
+ <div class="in two">
+  <div><h2 id="h-who">Who records what, and how conflicts are handled</h2><p class="lede">Phase I observations and proposed Phase II scoring are kept apart.</p></div>
+  <div>
+   <p><b>Who records each observation.</b> In Phase I, MTC Inc. tested the strength and flexural specimens, and the technical lead reported the results. Placement and finishing times and working characteristics were reported by the project team and the crew. These are descriptive field observations, not scores.</p>
+   <p><b>When sources disagree.</b> We publish both values with their sources and mark them under review. Neither value is used in a chart, curve or calculation until the original record resolves it.</p>
+   <p><b>How revisions are published.</b> Each change to a published figure is recorded with its date, the earlier value and the reason, in the <a href="#/research/revisions">revision history</a>. Withdrawn figures stay on the record with an explicit label.</p>
+   <p><b>Phase II scoring is proposed.</b> The Field Constructability Index is a proposed pilot for Phase II. Phase I is not scored after the fact.</p>
+  </div>
+ </div>
+</section>
+
 <section class="band" aria-labelledby="h-dc">
  <div class="in libentry">
   <div>
@@ -862,7 +973,8 @@ section[id],[id=join]{scroll-margin-top:72px}
 </section>
 <section class="band" style="background:var(--sf2)" aria-labelledby="h-4m2">
  <div class="in">
-  <h2 id="h-4m2" style="margin-bottom:24px">Four measures, never one score</h2>
+  <h2 id="h-4m2" style="margin-bottom:16px">Where Phase I stands on each question</h2>
+  <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <div class="measures" id="measuresCon"></div>
  </div>
 </section>
@@ -873,6 +985,21 @@ section[id],[id=join]{scroll-margin-top:72px}
   <p class="xs mut" style="margin-top:12px">Pilot protocol, OB-FCI-001 v0.1. Not an ASTM or ACI standard. A constructability rating never overrides a failed or pending project acceptance requirement. Phase I is not rated after the fact.</p>
  </div>
 </section>
+<section class="band" style="background:var(--sf2)" id="fieldlog" aria-labelledby="h-flog">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow">Proposed template · no data</div><h2 id="h-flog" style="margin-top:8px">Example field log</h2></div><p class="lede">A proposed record sheet for each batch in Phase II. The entries are blank on purpose: this is a template, not a measurement.</p></div>
+  <div class="scroll"><table class="rtable flog"><thead><tr><th>Field</th><th>Entry</th><th>How it’s recorded</th></tr></thead><tbody>
+   <tr><td>Batch ID</td><td class="blank"><span class="sr">blank</span></td><td>Ticket or plant batch number</td></tr>
+   <tr><td>Arrival time</td><td class="blank"><span class="sr">blank</span></td><td>Clock time the load reaches the pour</td></tr>
+   <tr><td>Discharge start and end</td><td class="blank"><span class="sr">blank</span></td><td>Clock times</td></tr>
+   <tr><td>Finishing window</td><td class="blank"><span class="sr">blank</span></td><td>Elapsed time from placement to final finishing</td></tr>
+   <tr><td>Joint timing</td><td class="blank"><span class="sr">blank</span></td><td>Tooled or sawn, and elapsed time</td></tr>
+   <tr><td>Rework</td><td class="blank"><span class="sr">blank</span></td><td>What was redone, and why</td></tr>
+   <tr><td>Ambient and concrete temperatures</td><td class="blank"><span class="sr">blank</span></td><td>°F, with time of reading</td></tr>
+   <tr><td>Crew comments</td><td class="blank"><span class="sr">blank</span></td><td>In the crew’s own words</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
 </div>
 
 <!-- ======================= PRODUCTS & MANUFACTURING ======================= -->
@@ -881,9 +1008,9 @@ section[id],[id=join]{scroll-margin-top:72px}
  <div class="pad"><div class="in" style="padding-bottom:28px">
   <div class="fhero">
    <div>
-    <div class="eyebrow">Products &amp; Manufacturing</div>
-    <h1 id="h-pm" tabindex="-1" style="margin-top:12px;max-width:20ch">Ship dry materials. Make concrete at the pour.</h1>
-    <p class="lede">Ready-mix has to arrive before it starts to set. OpenBatch removes that deadline: the dry materials travel and wait as inventory, and the concrete is mixed beside the slab.</p>
+    <div class="eyebrow">Technology</div>
+    <h1 id="h-pm" tabindex="-1" style="margin-top:12px;max-width:20ch">How the concrete gets to the crew</h1>
+    <p class="lede">At Point Edwards, dry materials were delivered and mixed beside the pour. Phase II is planned with ready-mix delivery. We document how each method affects timing, field work and production, and we describe commercial availability only where it’s confirmed.</p>
    </div>
    <figure class="fhero-ph"><img src="img/pe-blendplant.jpg" alt="A material handler lifts a white supersack of dry material, numbered by hand, into the hopper of a BlendPlants E015 mobile batch plant, which discharges into a tracked Canycom buggy" width="1600" height="1205" style="object-position:62% 0%"><figcaption>A hand-numbered supersack of dry material going into the mobile plant, Point Edwards Place, Phase I</figcaption></figure>
   </div>
@@ -901,6 +1028,17 @@ section[id],[id=join]{scroll-margin-top:72px}
   <button type="button" data-st="1"><b>Made at the point of use</b>Mobile batching beside the pour</button>
   <button type="button" data-st="2"><b>Water starts the clock</b>Hydration begins where the concrete is placed</button>
   <button type="button" data-st="3"><b>Placed by the trades</b>Masons' feedback shapes every formulation</button>
+ </div>
+</section>
+<section class="band" id="status" aria-labelledby="h-tstat">
+ <div class="in">
+  <h2 id="h-tstat" style="margin-bottom:20px">What’s demonstrated, planned and possible</h2>
+  <div class="res3 tstat">
+   <div class="panel"><div class="eyebrow">Demonstrated at Point Edwards</div><h3>Portable batching and dry-material handling</h3><p>In Phase I, a material handler loaded supersacks of dry material into a BlendPlants mobile plant. The concrete was mixed beside the pour and carried to the placement in buggies. Water was added at the plant beside the slab, so the working clock started at the pour. Finishing times were recorded as elapsed time from placement.</p></div>
+   <div class="panel"><div class="eyebrow">Planned trials</div><h3>Ready-mix delivery in colder weather</h3><p>Phase II is planned with conventional ready-mix trucks, an accelerator, air entrainment and curing protection. Water is added at the batch plant, so the working window includes transit. Batch, arrival and discharge times will be logged to measure it.</p></div>
+   <div class="panel"><div class="eyebrow">Future opportunities</div><h3>Packaged materials and dedicated capacity</h3><p>Pre-proportioned packaged concrete and dedicated on-site capacity are concepts. None is for sale, and no availability date has been set.</p></div>
+  </div>
+  <p class="sm" style="margin-top:18px">Have a production method or technology you’d like evaluated in the field? <a href="#/partners/join/technology">Propose a technology for evaluation</a></p>
  </div>
 </section>
 <section class="band" aria-labelledby="h-how">
@@ -991,13 +1129,14 @@ section[id],[id=join]{scroll-margin-top:72px}
 
 <!-- ======================= PARTNERS ======================= -->
 <div data-page="partners">
-<section class="hero" aria-labelledby="h-par">
+<section class="hero" id="about" aria-labelledby="h-par">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
   <div class="fhero">
    <div>
     <div class="eyebrow">Industry-led. Labor-informed. Science-backed.</div>
-    <h1 id="h-par" tabindex="-1" style="margin-top:12px;max-width:18ch">Built by four partners. Open to more.</h1>
-    <p class="lede">Amrize develops the cement technology, BlendPlants makes the concrete on site, GLY places it, and Local 528 finishes it. Independent laboratories and engineers check the results. Phase II needs more hands.</p>
+    <h1 id="h-par" tabindex="-1" style="margin-top:12px;max-width:18ch">About OpenBatch</h1>
+    <p class="lede">OpenBatch brings the people who develop concrete materials together with the people who produce, place, finish and evaluate them. Our field studies document practical construction questions alongside laboratory measurements.</p>
+    <p style="font-size:17px;margin-top:14px">In Phase I at Point Edwards, Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it. MTC Inc. performed third-party testing, and Masons Supply led the technical work.</p>
    </div>
    <figure class="pchain" aria-label="How the Phase I partners fit together"><ol><li><div class="lt"><img src="img/partners/amrize.png" alt="Amrize"></div><b>Develop</b><small>Sulfated Slag cement technology</small></li><li><div class="lt"><img src="img/partners/blend.png" alt="BlendPlants"></div><b>Make</b><small>On-site manufacturing</small></li><li><div class="lt sq"><img src="img/partners/gly.jpg" alt="GLY Construction"></div><b>Place</b><small>Placement and field performance</small></li><li><div class="lt sq"><img src="img/partners/local528.png" alt="Local 528"></div><b>Finish</b><small>Craftsmanship and training</small></li></ol></figure>
   </div>
@@ -1018,6 +1157,16 @@ section[id],[id=join]{scroll-margin-top:72px}
   <div class="author"><div class="ini" aria-hidden="true">DL</div><div><b style="font-size:20px">David Landrey, CDT, LEED AP</b><div>Technical Manager, Masons Supply</div><div class="sm mut">Author, OpenBatch Technical Note OB-TN-001 and the Phase I executive summary</div><div class="author-cta"><a class="btn lime spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/profile" style="min-height:48px">Speaker profile</a></div></div></div>
  </div>
 </section>
+<section class="band" id="review" aria-labelledby="h-rvw">
+ <div class="in two">
+  <div><h2 id="h-rvw">How research is reviewed</h2><p class="lede">What we publish, and how we label it.</p></div>
+  <div>
+   <p>Each figure carries an evidence label that says where it came from: a primary laboratory report, a third-party result reported by the project lead, a project-team report, a calculation or a field observation. <a href="#/research/labels">Evidence labels</a></p>
+   <p>When sources disagree, both values are shown with their sources. Figures still being checked carry an asterisk and a note. Corrections and withdrawn figures stay on the record with their reason and date. <a href="#/research/revisions">Revision history</a></p>
+   <p>The technical lead, David Landrey of Masons Supply, compiles the Phase I data and decides when a record is ready for release.</p>
+  </div>
+ </div>
+</section>
 <section class="band" aria-labelledby="h-sup">
  <div class="in">
   <div class="head"><h2 id="h-sup">Supporting contributors</h2><p class="lede">Listed with each participant's written approval. A listing is recognition, not an endorsement, and doesn't grant permission to use a logo.</p></div>
@@ -1027,19 +1176,34 @@ section[id],[id=join]{scroll-margin-top:72px}
 <section class="band join" id="join" aria-labelledby="h-join">
  <div class="in two">
   <div>
-   <h2 id="h-join">Join Phase II</h2>
-   <p style="font-size:19px;max-width:48ch">We're looking for contractors, cement masons, engineers, owners and material suppliers. Take part in the Phase II cold-weather work, share data, or plan a placement of your own.</p>
-   <p class="sm"><b>General:</b> <a href="mailto:build@openbatch.app">build@openbatch.app</a><br><b>Technical:</b> <a href="mailto:technical@openbatch.app">technical@openbatch.app</a></p>
+   <div class="eyebrow" style="color:var(--forest)">Get Involved</div>
+   <h2 id="h-join" style="margin-top:8px">How would you like to participate?</h2>
+   <p style="font-size:19px;max-width:48ch">Tell us what you’d like to test, contribute or learn. You can propose a placement, share research, help evaluate constructability or invite a speaker.</p>
+   <ul class="who" aria-label="Ways to take part">
+    <li><b>Contractor or owner</b> <a href="#/partners/join/placement" data-cat="placement">Propose a field placement</a></li>
+    <li><b>Finisher or trainer</b> <a href="#/partners/join/constructability" data-cat="constructability">Join a constructability evaluation</a></li>
+    <li><b>Producer or supplier</b> <a href="#/partners/join/phase2" data-cat="phase2">Participate in Phase II</a></li>
+    <li><b>Engineer, researcher or laboratory</b> <a href="#/partners/join/data" data-cat="data">Contribute data or testing</a></li>
+    <li><b>Manufacturer</b> <a href="#/partners/join/technology" data-cat="technology">Propose a technology for evaluation</a></li>
+    <li><b>Association or event organizer</b> <a href="#/speaking/invite">Invite a speaker</a></li>
+    <li><b>Other visitor</b> <a href="#/partners/join/general" data-cat="general">Ask a general question</a></li>
+   </ul>
+   <div class="mailbox" aria-label="Project contacts">
+    <div><b>General</b> <span class="addr">build@openbatch.app</span> <button class="sbtn" type="button" data-copy="build@openbatch.app">Copy email address</button></div>
+    <div><b>Technical</b> <span class="addr">technical@openbatch.app</span> <button class="sbtn" type="button" data-copy="technical@openbatch.app">Copy email address</button></div>
+    <div class="sm" id="copyMsg" role="status" aria-live="polite"></div>
+   </div>
   </div>
   <div>
    <form class="form" id="joinForm" novalidate>
+    <label class="full">What would you like to do?<select id="f-cat" name="category" required><option value="">Choose one</option><option value="placement">Propose a field placement</option><option value="constructability">Join a constructability evaluation</option><option value="phase2">Participate in Phase II</option><option value="data">Contribute data or testing</option><option value="technology">Propose a technology for evaluation</option><option value="speaker">Invite a speaker</option><option value="general">Ask a general question</option></select></label>
     <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
-    <label>Organization<input id="f-org" name="org" autocomplete="organization"></label>
-    <label class="full">Work email<input id="f-email" name="email" type="email" autocomplete="work email" inputmode="email" required aria-describedby="f-email-hint"><span class="sm" id="f-email-hint" style="font-weight:400">Use your organization's address. Personal addresses (Gmail, Yahoo, Outlook.com, iCloud and similar) aren't accepted.</span></label>
-    <label class="full">I'm interested in<select id="f-int" name="interest"><option>Phase II participation</option><option>A future field placement</option><option>Contributing research data</option><option>Constructability evaluation and training</option><option>On-site production for a project</option></select></label>
-    <label class="full">Message<textarea id="f-msg" name="message"></textarea></label>
-    <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn dark" type="submit">Send my interest</button><span class="sm">Opens your email app with your message to build@openbatch.app.</span></div>
-    <div class="full" id="formOut" aria-live="polite"></div>
+    <label>Organization (optional)<input id="f-org" name="organization" autocomplete="organization"></label>
+    <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <label class="full">Message<textarea id="f-msg" name="message" required rows="5"></textarea><span class="sm" style="font-weight:400">Please don’t include confidential mix designs or sensitive personal information.</span></label>
+    <p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>
+    <div class="full btnrow"><button class="btn dark" type="submit">Open email draft</button><button class="btn line" type="button" id="joinCopy">Copy inquiry</button></div>
+    <div class="full" id="formOut" role="status" aria-live="polite"></div>
    </form>
   </div>
  </div>
@@ -1052,14 +1216,14 @@ section[id],[id=join]{scroll-margin-top:72px}
  <div class="pad"><div class="in" style="padding-bottom:clamp(36px,4.5vw,60px)">
   <div class="fhero">
    <div>
-    <div class="eyebrow">Speaking &amp; Industry Education</div>
+    <div class="eyebrow">Education · Speaking</div>
     <h1 id="h-spk" tabindex="-1" style="margin-top:12px;max-width:15ch">Let's Talk About the Future of Concrete.</h1>
     <p class="lede">Connecting materials science, construction experience and environmental responsibility.</p>
     <p class="spk-name"><b>David Landrey, CDT, LEED AP</b> · Technical Manager, Masons Supply</p>
     <ul class="fmts" aria-label="Available formats"><li>Keynote presentations</li><li>Technical seminars</li><li>Educational workshops</li><li>Industry conferences</li><li>Webinars</li><li>Panel discussions</li></ul>
     <div class="cta"><a class="btn lime spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/topics">See the eight topics</a></div>
    </div>
-   <figure class="spk-por" id="spkPortrait"><div><div class="mono" aria-hidden="true">DL</div><figcaption>David Landrey, CDT, LEED AP<br><span class="open">Approved portrait to come</span></figcaption></div></figure>
+   <figure class="spk-por" id="spkPortrait"><div><div class="mono" aria-hidden="true">DL</div><figcaption>David Landrey, CDT, LEED AP</figcaption></div></figure>
   </div>
  </div></div>
 </section>
@@ -1139,22 +1303,23 @@ section[id],[id=join]{scroll-margin-top:72px}
   <div>
    <div class="eyebrow" style="color:var(--forest)">Speaking inquiry</div>
    <h2 id="h-inv" style="margin-top:8px">Invite David to Speak</h2>
-   <p style="font-size:19px;max-width:46ch">Tell us about your event. Inquiries go to David Landrey at Masons Supply. Every engagement is subject to his availability and approval.</p>
+   <p style="font-size:19px;max-width:46ch">Tell us about your event. Speaking inquiries go to build@openbatch.app. Every engagement is subject to David’s availability and approval.</p>
    <p class="sm"><b>What helps:</b> the audience, the format and the time available. If you're not sure which topic fits, say so and David will suggest one.</p>
   </div>
   <div>
    <form class="form" id="spkForm" novalidate>
     <label>Organizer name<input id="s-name" name="name" autocomplete="name" required></label>
-    <label>Organization<input id="s-org" name="org" autocomplete="organization" required></label>
-    <label class="full">Work email<input id="s-email" name="email" type="email" autocomplete="work email" inputmode="email" required aria-describedby="s-email-hint"><span class="sm" id="s-email-hint" style="font-weight:400">Use your organization's address. Personal addresses (Gmail, Yahoo, Outlook.com, iCloud and similar) aren't accepted.</span></label>
+    <label>Organization (optional)<input id="s-org" name="organization" autocomplete="organization"></label>
+    <label class="full">Email<input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
     <label>Event date<input id="s-date" name="date" type="date"></label>
     <label>Location<input id="s-loc" name="location" placeholder="City and venue, or virtual"></label>
     <label>Audience size<select id="s-size" name="audience"><option value="">Select</option><option>Fewer than 25</option><option>25–100</option><option>100–250</option><option>250–500</option><option>More than 500</option><option>Not sure yet</option></select></label>
     <label>Presentation format<select id="s-fmt" name="format"><option value="">Select</option><option>Keynote presentation</option><option>Technical seminar</option><option>Educational workshop</option><option>Industry conference session</option><option>Webinar</option><option>Panel discussion</option><option>Other</option></select></label>
     <label class="full">Preferred topic<select id="s-topic" name="topic"><option value="">Select</option><option value="1">Beyond Compressive Strength: Are We Measuring What Really Matters?</option><option value="2">Less Clinker, Better Concrete?</option><option value="3">From Pilot-Ready to Project-Ready</option><option value="4">Water Starts the Clock</option><option value="5">Concrete Doesn't Read the Calendar</option><option value="6">The Missing Voice in Concrete Research: The Cement Mason</option><option value="7">Lessons from the Point Edwards Place Collaborative</option><option value="8">The Future of Low-Carbon Concrete</option><option value="0">Not sure yet: suggest one</option></select></label>
-    <label class="full">Additional details<textarea id="s-msg" name="details" placeholder="Audience, session length, theme of the event, anything else David should know"></textarea></label>
-    <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn dark" type="submit">Send speaking inquiry</button><span class="sm">Opens your email app with your inquiry to build@openbatch.app.</span></div>
-    <div class="full" id="spkOut" aria-live="polite"></div>
+    <label class="full">Message<textarea id="s-msg" name="message" required rows="5" placeholder="Audience, session length, theme of the event, anything else David should know"></textarea></label>
+    <p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>
+    <div class="full btnrow"><button class="btn dark" type="submit">Open email draft</button><button class="btn line" type="button" id="spkCopy">Copy inquiry</button></div>
+    <div class="full" id="spkOut" role="status" aria-live="polite"></div>
    </form>
   </div>
  </div>
@@ -1173,15 +1338,24 @@ section[id],[id=join]{scroll-margin-top:72px}
 <section class="band" aria-labelledby="h-lib-find" id="libFind">
  <div class="in">
   <h2 id="h-lib-find" class="vh">Find a record</h2>
-  <div class="lbar">
-   <label>Search<input type="search" id="lbQ" placeholder="Title, ID, topic or author" autocomplete="off"></label>
-   <label>Evidence type<select id="lbEv"><option value="">All evidence types</option></select></label>
-   <label>Project or phase<select id="lbPh"><option value="">All projects</option></select></label>
+  <label class="lsearch">Search the library<input type="search" id="lbQ" placeholder="Title, ID, topic or author" autocomplete="off"></label>
+  <div class="lshort" role="group" aria-label="Browse by collection" id="lbShort"></div>
+  <details class="lfilt" id="lbFilt"><summary id="lbFiltS">Filters</summary>
+   <div class="lbar">
+    <label>Collection<select id="lbCol"><option value="">All collections</option></select></label>
+    <label>Evidence type<select id="lbEv"><option value="">All evidence types</option></select></label>
+    <label>Project or phase<select id="lbPh"><option value="">All projects</option></select></label>
+    <label>Availability<select id="lbAv"><option value="">Any availability</option><option value="dl">Download or open a file</option><option value="view">View on this site</option><option value="soon">Coming soon</option><option value="req">Available on request</option><option value="plan">Planned titles</option></select></label>
+   </div>
+  </details>
+  <div class="lsub"><span id="lbCount" class="mut" role="status" aria-live="polite"></span><button class="sbtn" type="button" id="lbClear" hidden>Clear filters</button></div>
+  <div id="lbIntro">
+   <div class="lfeat"><h3>Featured resources</h3><div class="res3" id="lbFeat"></div></div>
+   <div class="lrecent"><h3>Recently updated</h3><ul id="lbRecent"></ul></div>
+   <h3 style="font-size:17px;margin:22px 0 10px">All records</h3>
   </div>
-  <div class="lcols" role="group" aria-label="Collection" id="lbCols"></div>
-  <div class="lsub"><input type="checkbox" id="lbAll" hidden><span id="lbCount" class="mut" role="status" aria-live="polite"></span></div>
   <div class="lgrid" id="lbGrid"></div>
-  <p class="sm mut" style="margin-top:20px">The library lists public records. Methods and results are kept as separate records. Contact details here are limited to approved public contacts.</p>
+  <p class="sm mut" style="margin-top:20px">Methods and results are kept as separate records. Each record shows its source type and, separately, whether a file is available. A primary laboratory report can exist without permission to redistribute it. Contact details here are limited to approved public contacts.</p>
  </div>
 </section>
 <section class="band" id="libDet" hidden aria-labelledby="ldTitle"><div class="in" id="libDetIn"></div></section>
@@ -1193,9 +1367,9 @@ section[id],[id=join]{scroll-margin-top:72px}
   <div class="fcontact" id="contact"><h4>Contact OpenBatch</h4><div><a href="mailto:build@openbatch.app">build@openbatch.app</a><span>General inquiries, Phase II and speaking</span></div><div><a href="mailto:technical@openbatch.app">technical@openbatch.app</a><span>Technical questions, with David Landrey</span></div></div>
   <div class="fgrid">
    <div><a class="logo flogo" href="#/" aria-label="OpenBatch, Open science. Batch concrete anywhere.. Home"><svg class="oblk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451.8 115" role="img" aria-label="OpenBatch: Open science. Batch concrete anywhere."><g transform="translate(8 7) scale(.9)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g><path fill="#FFFFFF" transform="translate(111.000 72.000) scale(0.0312500 -0.0312500)" d="M765 -24C1166 -24 1468 270 1468 744C1468 1219 1166 1514 765 1514C364 1514 63 1219 63 744C63 272 364 -24 765 -24ZM765 248C535 248 373 428 373 744C373 1062 535 1242 765 1242C995 1242 1158 1062 1158 744C1158 428 995 248 765 248Z"/><path fill="#FFFFFF" transform="translate(158.194 72.000) scale(0.0312500 -0.0312500)" d="M104 -418H399V158H402C463 39 570 -22 709 -22C985 -22 1166 198 1166 529C1166 853 981 1078 711 1078C574 1078 463 1023 398 913H395V1056H104ZM633 218C484 218 385 340 385 529C385 717 484 840 633 840C776 840 869 727 869 529C869 331 776 218 633 218Z"/><path fill="#FFFFFF" transform="translate(195.794 72.000) scale(0.0312500 -0.0312500)" d="M586 -24C842 -24 1046 122 1085 332H816C789 250 710 197 595 197C440 197 350 298 345 454H1096V533C1096 855 887 1080 576 1080C273 1080 58 849 58 527C58 206 266 -24 586 -24ZM347 642C363 774 450 856 582 856C715 856 803 774 818 642Z"/><path fill="#FFFFFF" transform="translate(231.081 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C572 1078 465 1010 394 890V1056H104V0H399Z"/><path fill="#FFFFFF" transform="translate(267.900 72.000) scale(0.0312500 -0.0312500)" d="M111 0H742C1081 0 1264 171 1264 420C1264 632 1124 760 942 777V779C1106 820 1209 935 1209 1107C1209 1336 1029 1490 708 1490H111ZM412 242V639H704C859 639 950 561 950 437C950 313 857 242 699 242ZM412 871V1248H685C820 1248 903 1175 903 1059C903 944 820 871 685 871Z"/><path fill="#FFFFFF" transform="translate(308.500 72.000) scale(0.0312500 -0.0312500)" d="M427 -18C589 -18 680 46 736 149H740V0H1028V716C1028 942 862 1078 573 1078C283 1078 111 940 98 722H375C382 803 454 859 564 859C672 859 737 805 737 727V720C737 652 669 643 476 624C256 604 64 536 64 298C64 87 216 -18 427 -18ZM509 187C410 187 346 231 346 306C346 390 426 429 527 444C622 459 705 473 739 492V386C739 272 651 187 509 187Z"/><path fill="#FFFFFF" transform="translate(343.225 72.000) scale(0.0312500 -0.0312500)" d="M711 1056H495V1344H200V1056H18V825H200V280C200 88 307 0 539 0H711V231H598C518 231 495 254 495 326V825H711Z"/><path fill="#FFFFFF" transform="translate(366.169 72.000) scale(0.0312500 -0.0312500)" d="M588 -24C869 -24 1071 153 1084 397H797C778 286 711 214 592 214C444 214 355 335 355 527C355 720 443 842 592 842C710 842 784 769 799 661H1084C1065 907 866 1080 588 1080C271 1080 58 854 58 527C58 200 270 -24 588 -24Z"/><path fill="#FFFFFF" transform="translate(401.050 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/><path fill="#BDEB73" transform="translate(113.000 101.000) scale(0.0170000 -0.0170000)" d="M725 358Q725 247 688.0 164.5Q651 82 577.0 36.0Q503 -10 393 -10Q280 -10 206.0 36.0Q132 82 96.0 165.0Q60 248 60 359Q60 469 96.5 551.0Q133 633 207.0 679.0Q281 725 394 725Q504 725 577.5 679.5Q651 634 688.0 551.5Q725 469 725 358ZM174 358Q174 230 227.0 156.0Q280 82 393 82Q507 82 559.0 156.0Q611 230 611 358Q611 486 559.5 559.0Q508 632 394 632Q280 632 227.0 559.0Q174 486 174 358Z"/><path fill="#BDEB73" transform="translate(126.345 101.000) scale(0.0170000 -0.0170000)" d="M352 549Q449 549 508.5 479.0Q568 409 568 270Q568 133 508.0 61.5Q448 -10 351 -10Q289 -10 250.5 12.5Q212 35 189 66H182Q185 48 187.0 23.5Q189 -1 189 -20V-240H83V539H169L184 467H189Q212 501 250.5 525.0Q289 549 352 549ZM327 462Q252 462 221.0 418.5Q190 375 189 287V271Q189 178 219.0 127.5Q249 77 329 77Q395 77 427.0 131.0Q459 185 459 272Q459 360 427.0 411.0Q395 462 327 462Z"/><path fill="#BDEB73" transform="translate(136.885 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(146.609 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(161.739 101.000) scale(0.0170000 -0.0170000)" d="M441 152Q441 73 383.0 31.5Q325 -10 222 -10Q165 -10 124.5 -1.5Q84 7 50 23V116Q85 99 132.5 85.5Q180 72 225 72Q285 72 311.5 91.0Q338 110 338 142Q338 160 328.0 174.5Q318 189 290.5 204.5Q263 220 210 240Q158 261 122.5 281.5Q87 302 68.0 330.5Q49 359 49 404Q49 474 105.5 511.5Q162 549 255 549Q304 549 347.5 539.0Q391 529 432 511L397 430Q362 445 325.0 455.5Q288 466 250 466Q202 466 177.0 451.0Q152 436 152 409Q152 390 164.0 376.0Q176 362 204.5 348.0Q233 334 283 314Q333 295 368.5 275.0Q404 255 422.5 226.0Q441 197 441 152Z"/><path fill="#BDEB73" transform="translate(169.967 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(178.297 101.000) scale(0.0170000 -0.0170000)" d="M137 744Q161 744 179.0 730.0Q197 716 197 683Q197 651 179.0 636.5Q161 622 137 622Q111 622 93.5 636.5Q76 651 76 683Q76 716 93.5 730.0Q111 744 137 744ZM189 539V0H83V539Z"/><path fill="#BDEB73" transform="translate(182.921 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(192.645 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(203.355 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(211.685 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(221.409 101.000) scale(0.0170000 -0.0170000)" d="M68 59Q68 98 87.5 114.0Q107 130 136 130Q164 130 184.5 114.0Q205 98 205 59Q205 20 184.5 3.0Q164 -14 136 -14Q107 -14 87.5 3.0Q68 20 68 59Z"/><path fill="#BDEB73" transform="translate(230.470 101.000) scale(0.0170000 -0.0170000)" d="M304 714Q440 714 510.5 674.0Q581 634 581 536Q581 473 547.5 431.5Q514 390 452 379V374Q494 367 528.5 348.0Q563 329 583.0 294.5Q603 260 603 204Q603 107 535.0 53.5Q467 0 351 0H95V714ZM322 416Q406 416 437.5 443.0Q469 470 469 523Q469 576 431.0 599.5Q393 623 310 623H203V416ZM203 328V90H334Q420 90 454.5 124.0Q489 158 489 214Q489 265 453.5 296.5Q418 328 327 328Z"/><path fill="#BDEB73" transform="translate(241.622 101.000) scale(0.0170000 -0.0170000)" d="M292 549Q393 549 443.5 504.5Q494 460 494 365V0H419L398 75H394Q359 31 320.5 10.5Q282 -10 214 -10Q141 -10 93.0 29.5Q45 69 45 153Q45 235 107.0 278.0Q169 321 298 325L390 328V358Q390 417 363.0 441.5Q336 466 287 466Q246 466 208.0 454.0Q170 442 135 425L101 502Q139 522 188.5 535.5Q238 549 292 549ZM317 257Q225 253 189.5 226.5Q154 200 154 152Q154 110 179.0 91.0Q204 72 244 72Q306 72 347.5 107.0Q389 142 389 212V259Z"/><path fill="#BDEB73" transform="translate(251.380 101.000) scale(0.0170000 -0.0170000)" d="M277 76Q298 76 320.0 79.5Q342 83 358 89V9Q340 1 311.5 -4.5Q283 -10 254 -10Q210 -10 173.0 5.0Q136 20 114.5 57.0Q93 94 93 160V458H18V506L97 546L134 660H199V539H353V458H199V162Q199 118 220.5 97.0Q242 76 277 76Z"/><path fill="#BDEB73" transform="translate(257.891 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(266.221 101.000) scale(0.0170000 -0.0170000)" d="M189 557Q189 531 187.0 506.5Q185 482 183 466H190Q216 508 259.5 528.0Q303 548 354 548Q449 548 499.5 501.0Q550 454 550 351V0H445V336Q445 462 334 462Q251 462 220.0 412.5Q189 363 189 271V0H83V760H189Z"/><path fill="#BDEB73" transform="translate(281.351 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(289.681 101.000) scale(0.0170000 -0.0170000)" d="M558 270Q558 136 489.0 63.0Q420 -10 303 -10Q230 -10 173.5 23.0Q117 56 84.5 118.5Q52 181 52 270Q52 404 120.0 476.5Q188 549 306 549Q380 549 436.5 516.5Q493 484 525.5 422.0Q558 360 558 270ZM161 270Q161 179 195.5 128.0Q230 77 305 77Q380 77 414.5 128.0Q449 179 449 270Q449 362 414.0 411.5Q379 461 304 461Q229 461 195.0 411.5Q161 362 161 270Z"/><path fill="#BDEB73" transform="translate(300.034 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(310.744 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(319.074 101.000) scale(0.0170000 -0.0170000)" d="M349 549Q363 549 379.5 547.5Q396 546 408 544L397 445Q371 452 343 452Q303 452 267.5 432.0Q232 412 210.5 374.5Q189 337 189 284V0H83V539H167L181 443H185Q211 486 252.0 517.5Q293 549 349 549Z"/><path fill="#BDEB73" transform="translate(326.299 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(336.023 101.000) scale(0.0170000 -0.0170000)" d="M277 76Q298 76 320.0 79.5Q342 83 358 89V9Q340 1 311.5 -4.5Q283 -10 254 -10Q210 -10 173.0 5.0Q136 20 114.5 57.0Q93 94 93 160V458H18V506L97 546L134 660H199V539H353V458H199V162Q199 118 220.5 97.0Q242 76 277 76Z"/><path fill="#BDEB73" transform="translate(342.534 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(356.678 101.000) scale(0.0170000 -0.0170000)" d="M292 549Q393 549 443.5 504.5Q494 460 494 365V0H419L398 75H394Q359 31 320.5 10.5Q282 -10 214 -10Q141 -10 93.0 29.5Q45 69 45 153Q45 235 107.0 278.0Q169 321 298 325L390 328V358Q390 417 363.0 441.5Q336 466 287 466Q246 466 208.0 454.0Q170 442 135 425L101 502Q139 522 188.5 535.5Q238 549 292 549ZM317 257Q225 253 189.5 226.5Q154 200 154 152Q154 110 179.0 91.0Q204 72 244 72Q306 72 347.5 107.0Q389 142 389 212V259Z"/><path fill="#BDEB73" transform="translate(366.436 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(377.146 101.000) scale(0.0170000 -0.0170000)" d="M1 539H115L227 233Q240 198 249.5 165.5Q259 133 264 102H268Q273 128 283.5 163.0Q294 198 307 234L413 539H527L296 -73Q267 -151 218.5 -195.5Q170 -240 92 -240Q67 -240 49.0 -237.5Q31 -235 18 -232V-148Q28 -150 44.0 -152.0Q60 -154 77 -154Q123 -154 151.0 -127.5Q179 -101 195 -58L217 0Z"/><path fill="#BDEB73" transform="translate(386.105 101.000) scale(0.0170000 -0.0170000)" d="M447 270Q439 296 430.5 330.0Q422 364 415.0 394.5Q408 425 404 441H400Q397 425 390.0 394.0Q383 363 374.5 329.0Q366 295 358 269L278 1H160L11 540H119L189 267Q200 225 209.5 177.5Q219 130 223 101H227Q230 118 235.5 146.0Q241 174 247.5 202.5Q254 231 260 249L346 540H462L546 249Q552 229 559.0 201.5Q566 174 571.5 147.5Q577 121 579 102H583Q585 118 590.0 146.0Q595 174 602.5 206.0Q610 238 617 267L689 540H796L645 1H524Z"/><path fill="#BDEB73" transform="translate(399.824 101.000) scale(0.0170000 -0.0170000)" d="M189 557Q189 531 187.0 506.5Q185 482 183 466H190Q216 508 259.5 528.0Q303 548 354 548Q449 548 499.5 501.0Q550 454 550 351V0H445V336Q445 462 334 462Q251 462 220.0 412.5Q189 363 189 271V0H83V760H189Z"/><path fill="#BDEB73" transform="translate(410.534 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(420.258 101.000) scale(0.0170000 -0.0170000)" d="M349 549Q363 549 379.5 547.5Q396 546 408 544L397 445Q371 452 343 452Q303 452 267.5 432.0Q232 412 210.5 374.5Q189 337 189 284V0H83V539H167L181 443H185Q211 486 252.0 517.5Q293 549 349 549Z"/><path fill="#BDEB73" transform="translate(427.483 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(437.207 101.000) scale(0.0170000 -0.0170000)" d="M68 59Q68 98 87.5 114.0Q107 130 136 130Q164 130 184.5 114.0Q205 98 205 59Q205 20 184.5 3.0Q164 -14 136 -14Q107 -14 87.5 3.0Q68 20 68 59Z"/></svg><svg class="obwm nar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.9 115" aria-hidden="true"><g transform="translate(8 7) scale(.9)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g><path fill="#FFFFFF" transform="translate(111.000 72.000) scale(0.0312500 -0.0312500)" d="M765 -24C1166 -24 1468 270 1468 744C1468 1219 1166 1514 765 1514C364 1514 63 1219 63 744C63 272 364 -24 765 -24ZM765 248C535 248 373 428 373 744C373 1062 535 1242 765 1242C995 1242 1158 1062 1158 744C1158 428 995 248 765 248Z"/><path fill="#FFFFFF" transform="translate(158.194 72.000) scale(0.0312500 -0.0312500)" d="M104 -418H399V158H402C463 39 570 -22 709 -22C985 -22 1166 198 1166 529C1166 853 981 1078 711 1078C574 1078 463 1023 398 913H395V1056H104ZM633 218C484 218 385 340 385 529C385 717 484 840 633 840C776 840 869 727 869 529C869 331 776 218 633 218Z"/><path fill="#FFFFFF" transform="translate(195.794 72.000) scale(0.0312500 -0.0312500)" d="M586 -24C842 -24 1046 122 1085 332H816C789 250 710 197 595 197C440 197 350 298 345 454H1096V533C1096 855 887 1080 576 1080C273 1080 58 849 58 527C58 206 266 -24 586 -24ZM347 642C363 774 450 856 582 856C715 856 803 774 818 642Z"/><path fill="#FFFFFF" transform="translate(231.081 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C572 1078 465 1010 394 890V1056H104V0H399Z"/><path fill="#FFFFFF" transform="translate(267.900 72.000) scale(0.0312500 -0.0312500)" d="M111 0H742C1081 0 1264 171 1264 420C1264 632 1124 760 942 777V779C1106 820 1209 935 1209 1107C1209 1336 1029 1490 708 1490H111ZM412 242V639H704C859 639 950 561 950 437C950 313 857 242 699 242ZM412 871V1248H685C820 1248 903 1175 903 1059C903 944 820 871 685 871Z"/><path fill="#FFFFFF" transform="translate(308.500 72.000) scale(0.0312500 -0.0312500)" d="M427 -18C589 -18 680 46 736 149H740V0H1028V716C1028 942 862 1078 573 1078C283 1078 111 940 98 722H375C382 803 454 859 564 859C672 859 737 805 737 727V720C737 652 669 643 476 624C256 604 64 536 64 298C64 87 216 -18 427 -18ZM509 187C410 187 346 231 346 306C346 390 426 429 527 444C622 459 705 473 739 492V386C739 272 651 187 509 187Z"/><path fill="#FFFFFF" transform="translate(343.225 72.000) scale(0.0312500 -0.0312500)" d="M711 1056H495V1344H200V1056H18V825H200V280C200 88 307 0 539 0H711V231H598C518 231 495 254 495 326V825H711Z"/><path fill="#FFFFFF" transform="translate(366.169 72.000) scale(0.0312500 -0.0312500)" d="M588 -24C869 -24 1071 153 1084 397H797C778 286 711 214 592 214C444 214 355 335 355 527C355 720 443 842 592 842C710 842 784 769 799 661H1084C1065 907 866 1080 588 1080C271 1080 58 854 58 527C58 200 270 -24 588 -24Z"/><path fill="#FFFFFF" transform="translate(401.050 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/></svg></a><p style="margin-top:12px;max-width:36ch">Industry-led. Labor-informed. Science-backed. The people are the headline. The field performance is the proof. The science supports the work.</p></div>
-   <div><h4>Work</h4><a href="#/field">Field Projects</a><a href="#/field/phase2">Phase II plan</a><a href="#/constructability">Constructability</a><a href="#/products">Products &amp; Manufacturing</a></div>
-   <div><h4>Evidence</h4><a href="#/research">Research &amp; Publications</a><a href="#/research">Dataset and revisions</a><a href="#/field">Carbon accounting</a></div>
-   <div><h4>People</h4><a href="#/partners">Partners</a><a href="#/partners/join">Join Phase II</a><a href="#/speaking">Speaking &amp; Education</a><a href="#/speaking/invite">Invite David to Speak</a></div>
+   <div><h4>Work</h4><a href="#/field">Field Research</a><a href="#/field/phase2">Phase II plan</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a></div>
+   <div><h4>Evidence</h4><a href="#/research">Research overview</a><a href="#/research/library">Research Library</a><a href="#/field/record">Field results</a><a href="#/field/carbon">Carbon methodology</a><a href="#/research/revisions">Revision history</a></div>
+   <div><h4>People</h4><a href="#/partners/about">About &amp; Partners</a><a href="#/partners/join">Get Involved</a><a href="#/speaking">Education</a><a href="#/speaking/invite">Invite David to Speak</a><button class="flink" type="button" data-print-ovw>Print / Save as PDF</button></div>
   </div>
   <div class="legal" id="legal">© 2026 OpenBatch. Partner names and logos indicate project participation only; logos are trademarks of their respective owners and do not imply endorsement of OpenBatch. Products shown are concepts and are not for sale.</div>
  </div>
@@ -1203,6 +1377,12 @@ section[id],[id=join]{scroll-margin-top:72px}
 <dialog class="figdlg" id="figDlg" aria-labelledby="figDlgT"><div class="in"><button class="qv-x" id="figDlgX" type="button" aria-label="Close full-size view">×</button><img id="figDlgImg" alt=""><div class="cap" id="figDlgCap"></div></div></dialog>
 <dialog class="qv" id="qv" aria-labelledby="qvTitle"><div class="qv-in"><button class="qv-x" id="qvX" type="button" aria-label="Close quick view">×</button><div id="qvBody"></div><div class="qv-acts" id="qvActs"></div></div></dialog>
 <div id="printArea" aria-hidden="true"></div>
+<template id="ovwTpl"><div class="povw"><h1 style="font-size:20pt;margin:0 0 4pt">OpenBatch</h1><p style="margin:0 0 10pt"><b>Open science. Batch concrete anywhere.</b> · openbatch.app</p>
+<p>OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites. We publish what worked, what fell short and what still needs testing.</p>
+<h2 style="font-size:13pt;margin:12pt 0 4pt">Four questions we ask on every project</h2><table><tr><th>Constructability</th><td>Can crews place and finish it consistently?</td></tr><tr><th>Performance</th><td>Does it meet the project requirements?</td></tr><tr><th>Economics</th><td>What does it cost to install?</td></tr><tr><th>Carbon</th><td>What emissions are associated with the completed work?</td></tr></table>
+<h2 style="font-size:13pt;margin:12pt 0 4pt">Point Edwards Place, Phase I · Woodway, Washington</h2><p>On October 2, 2026, the team mixed concrete beside the pour and placed 1,860 ft² of driveway pavement, nominal 5 in. Reported compressive strength: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days, against a 4,000 psi study target. Flexural strength: 430 psi at 14 days, one beam. Linear shrinkage: 0.022%* at 56 days, fiber-free prisms. Visible cracks reported: 0*.</p>
+<h2 style="font-size:13pt;margin:12pt 0 4pt">Evidence limits</h2><p>* Under review. The original cylinder test report is pending; two 14-day results (2,100 and 2,220 psi) differ; shrinkage readings and conditioning details are pending; the inspection date and area for the crack observation need confirmation. Withdrawn estimate: a 77.6% carbon reduction from an earlier 30 yd³ model; no current reduction has been established. Corrected: an earlier 4,505 psi figure was a transcription error.</p>
+<h2 style="font-size:13pt;margin:12pt 0 4pt">Contact</h2><p>General: build@openbatch.app · Technical: technical@openbatch.app</p></div></template>
 
 <script>
 /* =====================================================================
@@ -1210,7 +1390,7 @@ section[id],[id=join]{scroll-margin-top:72px}
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.4',date:'2026-12-06',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.5',date:'2026-12-20',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -1225,12 +1405,29 @@ const OB={
  contributors:[['CalPortland',''],['CKC Engineers',''],['Euclid Chemical','Synthetic macrofiber reinforcement'],['MTC Inc.','Third-party testing'],['Papé',''],['NW EcoBuilding Guild',''],['City of Seattle','Low-carbon concrete evaluation'],['Baton Health',''],['LaRusso Concrete',''],['Salmon Bay Sand & Gravel',''],['Masons Supply','Technical lead'],['PD Equipment','Phase I participant (OB-TN-001)']],
  phase1:{project:'Point Edwards Place',phase:'Phase I',date:'2026-10-02',location:'Woodway, Washington',areaFt2:1860,volumeYd3:[26,28],thicknessIn:5,
   kpis:[
-   {v:'1,860 ft²',l:'Pavement placement',s:'Driveway pavement, nominal 5 in',t:'rep'},
-   {v:'4,050 psi',l:'Reported strength at 59 days',s:'Reported strength: 4,050 psi at 59 days; fiber-free cylinders; original report pending',t:'tp'},
-   {v:'0.022%',l:'Linear shrinkage at 56 days',s:'Fiber-free prisms; project-reported',t:'rep'},
-   {v:'430 psi',l:'Flexural strength at 14 days',s:'MTC, ASTM C78; one tested beam, fiber content unconfirmed',t:'prim'},
-   {v:'26–28 yd³',l:'Reported production volume',s:'All mixed on site; no ready-mix deliveries',t:'rep'},
-   {v:'Zero',l:'Reported visible cracks',s:'Inspection date and area to be recorded',t:'rep'}],
+   {v:'1,860 ft²',l:'Pavement',s:'Reported area, nominal 5 in. thickness',t:'rep'},
+   {v:'3,110 psi*|at 28 days\n4,050 psi*|at 59 days',l:'Compressive strength',s:'Original cylinder test report pending. Both results are reported for fiber-free cylinders.',t:'tp',go:['#/research/library/MTC-CC-000001-04','Test record']},
+   {v:'430 psi|at 14 days',l:'Flexural strength',s:'One beam. Fiber content* has yet to be confirmed.',t:'prim'},
+   {v:'0.022%*|at 56 days',l:'Linear shrinkage',s:'Project-reported for fiber-free prisms. Original readings and conditioning details are pending.',t:'rep'},
+   {v:'26–28 yd³*',l:'Production volume, reported',s:'Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness.',t:'rep'},
+   {v:'0*',l:'Visible cracks reported',s:'The project team reported no visible cracks. The inspection date and area inspected still need confirmation.',t:'rep'}],
+  /* Structured results for data export: numeric values stay numeric; status, note and source are separate fields. */
+  results:[
+   {measure:'Pavement area',value:1860,unit:'ft²',age_days:null,status:'reported',note:'Nominal 5 in. thickness',source:'Project team, December 2026 presentation'},
+   {measure:'Production volume',value_min:26,value_max:28,unit:'yd³',age_days:null,status:'under review',note:'Nominal dimensions imply 28.7 yd³; production tickets and actual thickness being checked',source:'Project team'},
+   {measure:'Compressive strength',value:1470,unit:'psi',age_days:7,status:'reported',note:'Fiber-free cylinders; original ASTM C39 report pending',source:'MTC series 8843, as reported by the project lead'},
+   {measure:'Compressive strength',value:2100,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,220 psi; neither used in curves or averages',source:'Project records'},
+   {measure:'Compressive strength',value:2220,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,100 psi; neither used in curves or averages',source:'Project records'},
+   {measure:'Compressive strength',value:3110,unit:'psi',age_days:28,status:'under review',note:'Original cylinder test report pending',source:'MTC series 8843, as reported by the project lead'},
+   {measure:'Compressive strength',value:4050,unit:'psi',age_days:59,status:'under review',note:'Original cylinder test report pending; actual break age 59 days',source:'MTC series 8843, as reported by the project lead'},
+   {measure:'Compressive strength (withdrawn)',value:4505,unit:'psi',age_days:56,status:'withdrawn',note:'Transcription error. Not a current result and not used in any calculation.',source:'Project lead correction, December 2026'},
+   {measure:'Flexural strength (ASTM C78)',value:430,unit:'psi',age_days:14,status:'reported',note:'One beam; fiber content under review',source:'MTC, specimen 8846'},
+   {measure:'Linear shrinkage',value:0.022,unit:'%',age_days:56,status:'under review',note:'Fiber-free prisms; original readings and conditioning details pending',source:'Project-reported'},
+   {measure:'Fresh slump',value:6.25,unit:'in',age_days:0,status:'under review',note:'Differs from MTC field sample (7 in); same batch and sampling point being checked',source:'Project summary'},
+   {measure:'Fresh slump',value:7,unit:'in',age_days:0,status:'under review',note:'Differs from project summary (6.25 in)',source:'MTC field sample'},
+   {measure:'Air content',value:1.3,unit:'%',age_days:0,status:'measured',note:'Phase I, not air-entrained',source:'MTC field sample'},
+   {measure:'Visible cracks reported',value:0,unit:'count',age_days:null,status:'under review',note:'Inspection date and area inspected need confirmation',source:'Project team report'},
+   {measure:'Carbon reduction (withdrawn estimate)',value:77.6,unit:'%',age_days:null,status:'withdrawn',note:'Earlier model on a 30 yd³ basis; no current reduction established',source:'Earlier carbon model'}],
   observations:[
    ['Longer working time','than typical Type IL concrete, as reported by the project team'],
    ['A longer clay-like moldability window','between initial and final set, as reported'],
@@ -1238,39 +1435,42 @@ const OB={
    ['Good fiber retention','during finishing of the fiber-reinforced panels']],
   record:[
    ['Pavement area','1,860 ft²','rep','Project team, December 2026 presentation.'],
-   ['Production volume','26–28 yd³','rep','Reported production. Replaces the earlier "approximately 30 yd³". Calculated check: 1,860 ft² at nominal 5 in = 28.7 yd³ geometric.'],
+   ['Production volume','26–28 yd³* reported','rep','Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness. The 30 yd³ figure was the original carbon model basis, not a measured volume.'],
    ['Production method','100% on site','rep','BlendPlants mobile plant; supersacks loaded by material handler; buggies to the placement.'],
    ['Binder','Amrize Sulfated Slag Cement','prim','Final laboratory batch formula: 800 lb/yd³ nominal. Cement factor 93.4 kg CO₂e/t from verified EPD 607 (match to delivered lot to be confirmed).'],
    ['Chemical admixtures','None','rep','Phase I field mixture.'],
    ['Fiber in strength cylinders and shrinkage prisms','None','rep','Clarified by David Landrey, December 2026. Compressive strength and linear shrinkage describe the unreinforced mixture.'],
    ['Fiber in the pavement','First panel none; later panels synthetic macrofiber','rep','Euclid synthetic macrofiber was added after the first panel was placed. Carbon accounting is to use the actual fiber quantity, not the full placement volume.'],
-   ['Fiber in the ASTM C78 flexural beam','To be confirmed','open','Fiber content of the 14-day beam (430 psi) has not been confirmed.'],
+   ['Fiber in the ASTM C78 flexural beam','Awaiting data','open','Fiber content of the 14-day beam (430 psi) has not been confirmed.'],
    ['Field water/cement ratio','0.34–0.36','rep','Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record.'],
-   ['Fresh slump','6.25 in','rep','MTC field-sample record shows 7 in. Both kept; samples may differ.'],
-   ['Concrete temperature','64°F','rep','MTC field-sample record shows 65°F.'],
-   ['Air content','1.3%','prim','MTC field sample. Non-air-entrained baseline; Phase II target is 5.5%.'],
+   ['Fresh slump','6.25 in.* — project summary\n7 in.* — MTC field sample','rep','We’re checking whether these readings came from the same batch and sampling point.'],
+   ['Concrete temperature','64°F* — project summary\n65°F* — MTC field sample','rep','The two sources differ by 1°F. We’re checking whether they describe the same batch and sampling point.'],
+   ['Air content','1.3%','prim','MTC field sample. Phase I mixture without air entrainment. Phase II air targets are listed separately in the Phase II plan.'],
    ['Bleeding duration','≈90 min','rep','Longer than typical; secondary float after bleeding subsided.'],
    ['Broom finishing','2:30 to 2:45','rep','Began at 2 h 30 min; completed by 2 h 45 min.'],
-   ['Vicat set, initial / final','2:45 / 4:30','rep','Paste set; not equivalent to concrete set.'],
-   ['Compressive strength, 59 days','Reported strength: 4,050 psi at 59 days','tp','Fiber-free cylinders. Reported as MTC series 8843, with 1,470 psi at 7 days and 3,110 psi at 28 days. The original ASTM C39 report is pending.'],
-   ['Compressive strength, 14 days','2,100 or 2,220 psi','open','Two values have been reported. Neither is treated as definitive until the original record is confirmed.'],
+   ['Vicat set, initial / final','2:45 / 4:30','rep','Paste set. Not equivalent to concrete penetration resistance or crew finishing times.'],
+   ['Compressive strength, 7 days','1,470 psi','tp','Fiber-free cylinders, reported as MTC series 8843.'],
+   ['Compressive strength, 14 days','2,100 psi* or 2,220 psi*','open','Two reported results differ. The original cylinder test report is needed to resolve them. Neither is used in the strength curve or any average.'],
+   ['Compressive strength, 28 days','3,110 psi*','tp','Original cylinder test report pending. This is 890 psi below the 4,000 psi study target at 28 days; strength continued to develop afterward. No acceptance conclusion is drawn here without the governing project criteria.'],
+   ['Compressive strength, 59 days','4,050 psi*','tp','Actual break age 59 days, kept distinct from a nominal 56-day test. Original cylinder test report pending.'],
    ['Flexural strength (MOR)','430 psi at 14 days','prim','MTC, ASTM C78, specimen 8846 (5,461 lb, 18 in span). One tested beam; its fiber content is unconfirmed. Publishing the original report needs MTC permission.'],
-   ['Linear shrinkage','0.022% (220 µε) at 56 days','rep','Fiber-free prisms. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a 66.15% relative difference. Comparator records, conditioning, reinforcement status and repeatability are pending. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
-   ['Visible cracking','None reported','rep','Formal inspection date and area to be recorded.'],
+   ['Linear shrinkage','0.022%* (220 µε) at 56 days','rep','Fiber-free prisms. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
+   ['Visible cracks reported','0*','rep','The project team reported no visible cracks. The inspection date and area inspected still need confirmation. This is not a verified crack-free service period.'],
    ['Working characteristics','Familiar','obs','Longer working time than typical Type IL; longer clay-like moldability window; familiar finishing; good fiber retention.'],
    ['Constructability index','Not rated','none','Phase I is the descriptive baseline. No retrospective ratings are assigned.']],
   corrections:[
-   ['Strength corrected to 4,050 psi at 59 days.','An earlier figure was a transcription error and is withdrawn. Reported strength: 4,050 psi at 59 days. The original C39 report is pending.'],
-   ['14-day strength reported two ways.','2,100 and 2,220 psi are both shown until the original record is confirmed. Neither is used as definitive.'],
-   ['Fiber status clarified.','Strength cylinders, shrinkage prisms and the first pavement panel contained no fibers. Fibers were added to later panels. The fiber content of the ASTM C78 beam is unconfirmed.'],
-   ['Production volume revised to 26–28 yd³.','1,860 ft² and 26–28 yd³ are the latest reported values. Actual yield, dimensions and fiber quantity are still being reconciled.'],
-   ['Carbon reduction headline withdrawn.','The earlier calculation used the superseded 30 yd³ basis. It is kept as a historical internal record, not a current result. Carbon figures will be republished only after the inventory, fiber quantity, binder EPD match, system boundary and reference equivalence are confirmed.'],
-   ['Fresh-property records differ between sources.','The presentation values (6.25 in, 64°F) and the MTC field sample (7 in, 65°F) are shown side by side.']],
+   ['Corrected','Strength: 4,505 psi was a transcription error.','The earlier figure is withdrawn. It is not a current result and is not used in any calculation. Reported strength: 4,050 psi at 59 days; the original C39 report is pending.'],
+   ['Conflicting reports','14-day strength reported two ways.','2,100 and 2,220 psi are both shown until the original record is confirmed. Neither is used as definitive.'],
+   ['Clarified','Fiber status.','Strength cylinders, shrinkage prisms and the first pavement panel contained no fibers. Fibers were added to later panels. The fiber content of the ASTM C78 beam is unconfirmed.'],
+   ['Revised','Production volume 30 → 26–28 yd³.','1,860 ft² and 26–28 yd³ are the latest reported values. Actual yield, dimensions and fiber quantity are still being reconciled.'],
+   ['Withdrawn estimate','77.6%* reduction.','The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established.'],
+   ['Conflicting reports','Fresh-property records differ between sources.','The presentation values (6.25 in, 64°F) and the MTC field sample (7 in, 65°F) are shown side by side.']],
   timeline:[ /* minutes; [label,start,end,kind] */
    ['Screeding (initial ≤0:15, second ≤1:00)',0,60,'lt'],['Visible bleeding',0,90,'lt'],['Floating (initial, secondary)',90,120,''],['Edging / Fresno',135,135,'pt'],['Broom finishing',150,165,''],['Vicat initial set (paste)',165,165,'vc pt'],['Vicat final set (paste)',270,270,'vc pt']]},
  carbon:{
   method:'Three reporting states: (1) cement, from the actual binder mass and the applicable EPD; (2) mixed concrete, adding aggregate, water, transport and batching inputs; (3) placed pavement, adding the actual fiber quantity and placement and curing inputs.',
   status:'Inventory reconciliation in progress. No current carbon reduction is claimed.',
+  withdrawn:['77.6%*','The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established.'],
   reconcile:['Actual yield and dimensions against the reported 26–28 yd³ and 1,860 ft²','Actual fiber quantity (first panel unreinforced; later panels with fiber)','Binder identity and EPD applicability to the delivered lot','System boundary for each state','Reference equivalence: same function, same reinforcement basis, same assessment period'],
   benchmark:'NRMCA Pacific Northwest 2022 regional benchmark, 4,000 psi: value, citation and boundaries to be attached before any mixed-concrete comparison is published',
   notLCA:'The slag cement factor is from an independently verified EPD. The three-state framework is an accounting method, not a completed comparative life-cycle assessment.'},
@@ -1298,8 +1498,8 @@ const OB={
    facts:[['Modulus of rupture','430 psi at 14 days','prim'],['Specimen','8846; 6.05 × 6.15 in; 18 in span',''],['Maximum load','5,461 lb','prim'],['Check','Recomputed from load and dimensions: 429.58 psi','calc'],['Field sample','7 in slump · 1.3% air · 65°F concrete','prim']],
    note:'The original report stays private until MTC approves publication. The values above are already published in the Phase I record.',go:['#/field','In the Phase I record']},
   'MTC CC-000001-04':{sum:'Third-party compressive strength series 8843 for the Phase I concrete.',
-   facts:[['7 days','1,470 psi','tp'],['14 days','2,100 or 2,220 psi (conflicting reports)','open'],['28 days','3,110 psi','tp'],['59 days','Reported strength: 4,050 psi at 59 days','tp'],['Specimens','Fiber-free cylinders','rep']],
-   note:'As reported by the project lead; the original ASTM C39 report is pending. An earlier figure was a transcription error and is withdrawn.',go:['#/field','In the Phase I record']},
+   facts:[['7 days','1,470 psi','tp'],['14 days','2,100 psi* or 2,220 psi* (two reports differ)','open'],['28 days','3,110 psi*','tp'],['59 days','4,050 psi*','tp'],['Specimens','Fiber-free cylinders','rep']],
+   note:'* Under review: as reported by the project lead; the original ASTM C39 report is pending. Corrected: an earlier 4,505 psi figure was a transcription error and is withdrawn.',go:['#/field','In the Phase I record']},
   'PE-LAB-MIX':{sum:'Final laboratory batch formula, a 0.75 ft³ batch scaled ×36 to a cubic yard, with specific gravities for each ingredient.',
    facts:[['Super Slag cement','800 lb/yd³ · SG 3.15','prim'],['Sand','1,392.56 lb/yd³ · SG 2.65','prim'],['3/8 in aggregate','1,395.12 lb/yd³ · SG 2.76','prim'],['Water','266.17 lb/yd³','prim'],['Nominal w/c','0.333','calc'],['Absolute-volume gap','7.93%, not measured air','calc']],
    note:'The source file stays with Masons Supply. The field w/c (0.34–0.36) is a separate record.',go:['#/field','In the Phase I record']},
@@ -1314,9 +1514,10 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['#/constructability','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.5','2026-12-20','Display: figures that need source confirmation now carry an under-review marker and a note beside them. The 28-day result (3,110 psi) is shown with the 59-day result. The withdrawn 77.6% carbon estimate and the 4,505 psi transcription error are shown again, each with an explicit Withdrawn or Corrected label. No measured value changed. Structured results added to the data export.','Website revision brief'],
   ['1.4','2026-12-06','Strength: transcription error corrected; now reported as 4,050 psi at 59 days. 14-day value shown as conflicting 2,100 / 2,220 psi until the original C39 record is confirmed.','Project lead correction'],
   ['1.4','2026-12-06','Fiber-free baseline: cylinders, shrinkage prisms and the first pavement panel had no fibers; later panels had fiber; C78 beam fiber content unconfirmed.','Project lead clarification'],
-  ['1.4','2026-12-06','Carbon: the 30 yd³ calculation and its reduction percentage removed from public display and kept as a private historical record. Replaced by the three-state accounting framework with a reconciliation note.','Inventory reconciliation'],
+  ['1.4','2026-12-06','Carbon: the 30 yd³ calculation and its reduction percentage removed from the headline. Replaced by the three-state accounting framework with a reconciliation note.','Inventory reconciliation'],
   ['1.4','2026-12-06','Shrinkage comparator added as project-reported: 220 µε vs 650 µε (Type I-L) at 56 days, 66.15% relative difference, with pending verification. Phase II and III plans updated. Public Research Library and 12 graphics added.','Visual and library update'],
   ['1.3','2026-12-03','Added the OpenBatch Technical Insights series (OB-TI-001 to 005) to Research & Publications; OB-TI-001 added to the library.','Editorial plan'],
   ['1.3','2026-12-03','Brand name standardized as one word: OpenBatch (previously written "Open Batch").','Naming decision'],
@@ -1340,6 +1541,10 @@ const OBCalc={
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=k=>{const t=OB.tags[k];return `<span class="tag ${t[0]}">${t[1]}</span>`};
+/* under-review marker: every "*" after a figure becomes a superscript star with screen-reader text */
+const flg=x=>esc(x).replace(/\*/g,'<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>');
+const kv=x=>String(x).split('\n').map(line=>{const [a,b]=line.split('|');return flg(a)+(b?`<small>${esc(b)}</small>`:'')}).join('</b><b>');
+const FLEG='<p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>';
 const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>t.remove(),4200)};
 let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
 async function give(name,data,type){
@@ -1350,24 +1555,26 @@ async function give(name,data,type){
 /* ---------- render shared content from OB ---------- */
 const P=OB.phase1,C=OB.carbon;
 $('#csStrip').innerHTML=OB.cornerstone.map(c=>`<div class="cs"><div class="lt${c.sq?' sq':''}"><img src="${c.logo}" alt="${esc(c.name)}"></div><p>${esc(c.short)}</p></div>`).join('');
-$('#homeKpis').innerHTML=P.kpis.map(k=>`<div class="kpi"><b>${esc(k.v)}</b><div class="l">${esc(k.l)}</div><div class="s">${esc(k.s)}</div>${tag(k.t)}</div>`).join('');
+$('#homeKpis').innerHTML=P.kpis.map((k,i)=>`<div class="kpi"><b aria-describedby="kn${i}">${kv(k.v)}</b><div class="l">${esc(k.l)}</div><div class="s" id="kn${i}">${flg(k.s)}${k.go?` <a href="${k.go[0]}">${esc(k.go[1])}</a>`:''}</div>${tag(k.t)}</div>`).join('');
+{const Q=[['Constructability','Can crews place and finish it consistently?','Working time, finishing effort, joint timing and rework.'],['Performance','Does it meet the project requirements?','Strength at specified ages, durability and serviceability.'],['Economics','What does it cost to install?','Materials, delivery, crew hours, equipment, protection and production rate.'],['Carbon','What emissions are associated with the completed work?','Binder, concrete and installed pavement with declared boundaries.']];
+ const qh=Q.map((q,i)=>`<div class="qc"><div class="n">Question ${i+1}</div><h3>${q[0]}</h3><div class="qq">${q[1]}</div><p>${q[2]}</p></div>`).join('');$('#q4Home').innerHTML=qh;const qc=$('#q4Con');if(qc)qc.innerHTML=qh}
 $('#reportedObs').innerHTML=P.observations.map(o=>`<div><b>${esc(o[0])}</b>${esc(o[1])}</div>`).join('');
 const measures=[
  ['1','Constructability','How well it works','Not yet rated','Phase I is the descriptive baseline. Local 528 and GLY scoring starts in Phase II.',true],
- ['2','Performance','Whether it meets requirements','4,050 psi','Reported strength: 4,050 psi at 59 days. 430 psi flexural from one 14-day beam; 0.022% free shrinkage at 56 days.',false],
+ ['2','Performance','Whether it meets requirements','3,110* / 4,050* psi','Reported at 28 and 59 days; original cylinder report pending. 430 psi flexural from one 14-day beam; 0.022%* free shrinkage at 56 days.',false],
  ['3','Economics','What it costs to install','Phase II','Installed cost, production rates and labor will be documented.',true],
- ['4','Carbon','Its documented footprint','Reconciling','Three-state accounting framework in place. The earlier figure is withdrawn until the inventory is reconciled.',true]];
-const mHtml=measures.map(m=>`<div class="ms${m[5]?' pend':''}"><div class="n">Measure ${m[0]}</div><h3>${m[1]}</h3><div class="q">${m[2]}</div><div class="v">${m[3]}</div><div class="c">${m[4]}</div></div>`).join('');
-$('#measuresHome').innerHTML=mHtml;$('#measuresCon').innerHTML=mHtml;
-$('#recTable tbody').innerHTML=P.record.map(r=>`<tr><td>${esc(r[0])}</td><td class="val">${esc(r[1])}</td><td>${tag(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
-$('#corrections').innerHTML='<h3 style="margin:32px 0 4px">Corrections to earlier figures</h3>'+P.corrections.map(c=>`<div class="corr"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join('');
+ ['4','Carbon','Its documented footprint','Reconciling','Three-state accounting framework in place. Withdrawn estimate: 77.6%*, pending reconciliation of quantities, fiber use and benchmark.',true]];
+const mHtml=measures.map(m=>`<div class="ms${m[5]?' pend':''}"><div class="n">Measure ${m[0]}</div><h3>${m[1]}</h3><div class="q">${m[2]}</div><div class="v">${flg(m[3])}</div><div class="c">${flg(m[4])}</div></div>`).join('');
+$('#measuresCon').innerHTML=mHtml;
+$('#recTable tbody').innerHTML=P.record.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`).join('');
+$('#corrections').innerHTML='<h3 style="margin:32px 0 4px">Corrections, conflicts and withdrawn figures</h3>'+P.corrections.map(c=>`<div class="corr"><b><span class="wd">${esc(c[0])}</span>${flg(c[1])}</b> ${flg(c[2])}</div>`).join('');
 /* timeline */
 {const max=280,pc=m=>(m/max*100).toFixed(2)+'%';
  let h='<div class="ticks" aria-hidden="true">'+[0,30,60,90,120,150,180,210,240,270].map(m=>`<span style="left:${pc(m)}">${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}</span>`).join('')+'</div><div class="ax"></div>';
  h+=P.timeline.map(([l,a,b,k])=>{const left=a/max*100,w=Math.max((b-a)/max*100,.6);const right=left+w>62;return `<div class="row"><i class="${k}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%"></i><em style="${right?`right:${(100-left+1).toFixed(2)}%`:`left:${(left+w+1).toFixed(2)}%`}">${esc(l)}</em></div>`}).join('');
  $('#timeline').innerHTML=h}
 /* carbon */
-$('#carbonHead').innerHTML=`<p style="margin-top:18px">${esc(C.method)}</p><div class="corr" style="margin-top:16px"><b>${esc(C.status)}</b>Before any comparison is published we will confirm:</div><ul class="sm" style="padding-left:20px;margin:8px 0 0">${C.reconcile.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="xs mut" style="margin-top:12px">${esc(C.benchmark)}. ${esc(C.notLCA)} Cement factor ${tag('epd')} EPD 607, 93.4 kg CO₂e/t.</p>`;
+$('#carbonHead').innerHTML=`<div class="corr" style="margin-top:16px"><b><span class="wd">Withdrawn estimate</span>${flg(C.withdrawn[0])} reduction.</b> ${esc(C.withdrawn[1])}</div><p style="margin-top:18px">${esc(C.method)}</p><div class="corr" style="margin-top:16px"><b>${esc(C.status)}</b>Before any comparison is published we will confirm:</div><ul class="sm" style="padding-left:20px;margin:8px 0 0">${C.reconcile.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="xs mut" style="margin-top:12px">${esc(C.benchmark)}. ${esc(C.notLCA)} Cement factor ${tag('epd')} EPD 607, 93.4 kg CO₂e/t.</p>`;
 /* library + quick view */
 {const tb=$('#libTable tbody');let f='all';
  const draw=()=>{tb.innerHTML=OB.library.filter(r=>OB.releases[r[4]][0]==='pub').map(r=>{const rel=OB.releases[r[4]];return `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="rel ${rel[0]}">${rel[1]}</span> <button class="sbtn qvb" data-qv="${esc(r[0])}" type="button" aria-haspopup="dialog">Quick view</button></td></tr>`}).join('');
@@ -1378,9 +1585,9 @@ $('#carbonHead').innerHTML=`<p style="margin-top:18px">${esc(C.method)}</p><div 
 const dlg=$('#qv');let qvFrom=null;
 function quickView(id,from){const r=OB.library.find(x=>x[0]===id),v=OB.libView[id]||{};if(!r)return;qvFrom=from;const rel=OB.releases[r[4]];
  let body=`<p class="qv-sum">${esc(v.sum||'')}</p>`;
- if(v.facts&&v.facts.length)body+=`<dl class="qv-facts">${v.facts.map(([k,val,t])=>`<div><dt>${esc(k)}</dt><dd>${esc(val)}${t?' '+tag(t):''}</dd></div>`).join('')}</dl>`;
+ if(v.facts&&v.facts.length)body+=`<dl class="qv-facts">${v.facts.map(([k,val,t])=>`<div><dt>${esc(k)}</dt><dd>${flg(val)}${t?' '+tag(t):''}</dd></div>`).join('')}</dl>`;
  if(v.dataset){
-  body+=`<dl class="qv-facts">${P.kpis.map(k=>`<div><dt>${esc(k.l)}</dt><dd>${esc(k.v)} ${tag(k.t)}</dd></div>`).join('')}<div><dt>Carbon</dt><dd>${esc(C.status)} ${tag('open')}</dd></div><div><dt>Records</dt><dd>${P.record.length} Phase I measures · ${OB.library.length} library records · ${OB.revisions.length} revisions</dd></div></dl>`}
+  body+=`<dl class="qv-facts">${P.kpis.map(k=>`<div><dt>${esc(k.l)}</dt><dd>${kv(k.v).replace(/<\/b><b>/g,' · ')} ${tag(k.t)}</dd></div>`).join('')}<div><dt>Carbon</dt><dd>${esc(C.status)} ${tag('open')}</dd></div><div><dt>Records</dt><dd>${P.record.length} Phase I measures · ${OB.library.length} library records · ${OB.revisions.length} revisions</dd></div></dl>`}
  if(v.photos)body+=`<div class="qv-ph">${[['pe-screeding.jpg','Placement and workmanship'],['pe-blendplant.jpg','On-site manufacturing'],['pe-finished.jpg','Finished pavement']].map(([s,c])=>`<figure><img src="img/${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
  body+=`<div class="qv-note"><span class="rel ${rel[0]}">${rel[1]}</span> ${esc(v.note||'')}</div>`;
  $('#qvBody').innerHTML=`<div class="qv-id">${esc(r[0])}</div><h2 id="qvTitle">${esc(r[1])}</h2><div class="qv-meta">${esc(r[2])} · ${esc(r[3])}</div>`+body;
@@ -1390,6 +1597,7 @@ function quickView(id,from){const r=OB.library.find(x=>x[0]===id),v=OB.libView[i
 function closeQV(ret=true){if(dlg.open)dlg.close?dlg.close():dlg.removeAttribute('open');if(ret&&qvFrom&&document.body.contains(qvFrom))qvFrom.focus()}
 $('#qvX').onclick=()=>closeQV();dlg.addEventListener('click',e=>{if(e.target===dlg)closeQV()});dlg.addEventListener('cancel',e=>{e.preventDefault();closeQV()});
 function dlData(){give(`${OB.dataset.id}-rev${OB.dataset.revision}.json`,JSON.stringify(OB,null,2),'application/json')}
+window.OBdl=dlData;
 $('#dlData').onclick=dlData;
 $('#dsMeta').innerHTML=`<b>${esc(OB.dataset.id)}</b> · revision ${esc(OB.dataset.revision)} · ${esc(OB.dataset.date)}<br><span class="mut">${esc(OB.dataset.owner)}</span>`;
 $('#legend').innerHTML=['prim','epd','tp','rep','calc','obs','open'].map(k=>`<div>${tag(k)} ${esc(OB.tags[k][2])}</div>`).join('');
@@ -1400,16 +1608,12 @@ $('#contrib').innerHTML=OB.contributors.map(([n,r])=>`<div>${esc(n)}${r?`<span>$
 /* ---------- speaking inquiry: opens the visitor's email app, addressed to SPEAK_TO ---------- */
 const SPEAK_TO='build@openbatch.app';
 $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.topic;setTimeout(()=>{$('#s-topic').value=v},0)}));
-$('#s-email').addEventListener('blur',e=>{const v=e.target.value.trim();const er=v?workEmailError(v):'';e.target.setAttribute('aria-invalid',er?'true':'false');const out=$('#spkOut');out.textContent='';if(er){const d=document.createElement('div');d.className='ok';d.style.background='#B15A26';d.textContent=er;out.appendChild(d)}});
-$('#spkForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#spkOut');out.textContent='';const d=document.createElement('div');d.className='ok';
- const f=id=>$('#'+id).value.trim();const n=f('s-name'),o=f('s-org'),em=f('s-email');
- const er=!n?['s-name','Please add your name.']:!o?['s-org','Please add your organization.']:(workEmailError(em)?['s-email',workEmailError(em)]:null);
- $('#s-email').setAttribute('aria-invalid',er&&er[0]==='s-email'?'true':'false');
- if(er){d.style.background='#B15A26';d.textContent=er[1];out.appendChild(d);$('#'+er[0]).focus();return}
- const sel=$('#s-topic');const topic=sel.value?sel.options[sel.selectedIndex].text:'';
- if(SPEAK_TO){const body=['Organizer: '+n,'Organization: '+o,'Email: '+em,'Event date: '+f('s-date'),'Location: '+f('s-loc'),'Audience size: '+$('#s-size').value,'Format: '+$('#s-fmt').value,'Preferred topic: '+topic,'','Details:',f('s-msg')].join('\n');
-  location.href='mailto:'+SPEAK_TO+'?subject='+encodeURIComponent('Speaking inquiry: '+o)+'&body='+encodeURIComponent(body);d.textContent='Thanks, '+n+'. Your email app should open with the inquiry ready to send.';out.appendChild(d);return}
- d.textContent='Thanks, '+n+'. Routing to David is awaiting his approval, so nothing was sent.';out.appendChild(d)});
+const spkLines=()=>{const f=id=>$('#'+id).value.trim();const sel=$('#s-topic');const topic=sel.value?sel.options[sel.selectedIndex].text:'';
+ return {subject:'Speaking inquiry: '+(f('s-org')||f('s-name')),lines:['Name: '+f('s-name'),'Organization: '+(f('s-org')||'—'),'Email: '+f('s-email'),'Event date: '+(f('s-date')||'—'),'Location: '+(f('s-loc')||'—'),'Audience size: '+($('#s-size').value||'—'),'Format: '+($('#s-fmt').value||'—'),'Preferred topic: '+(topic||'—'),'','Message:',f('s-msg')]}};
+$('#spkForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#spkOut');
+ if(!OBform.check([['s-name',v=>v?'':'Please add your name.'],['s-email',OBform.emailErr],['s-msg',v=>v?'':'Please add a short message about your event.']],out))return;
+ const d=spkLines();OBform.open(SPEAK_TO,d.subject,d.lines,out)});
+$('#spkCopy').addEventListener('click',()=>{const d=spkLines();OBform.copyDraft(SPEAK_TO,d.subject,d.lines,$('#spkOut'))});
 
 /* ---------- device preview: tablet and phone render the live site in a sized frame ---------- */
 (function(){
@@ -1435,7 +1639,7 @@ $('#spkForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#spk
 
 /* ---------- router ---------- */
 const PAGES=['home','field','research','constructability','products','partners','speaking','library'];
-const TITLES={home:'OpenBatch | Open science. Batch concrete anywhere.',field:'Field Projects · OpenBatch',research:'Research & Publications · OpenBatch',constructability:'Constructability · OpenBatch',products:'Products & Manufacturing · OpenBatch',partners:'Partners · OpenBatch',speaking:'Speaking & Industry Education · OpenBatch',library:'Research Library · OpenBatch'};
+const TITLES={home:'OpenBatch | Open science. Batch concrete anywhere.',field:'Field Research · OpenBatch',research:'Research & Publications · OpenBatch',constructability:'Methodology · OpenBatch',products:'Technology · OpenBatch',partners:'About & Partners · OpenBatch',speaking:'Education · OpenBatch',library:'Research Library · OpenBatch'};
 let cur=null;
 function route(){
  const parts=(location.hash.replace(/^#\/?/,'')||'').split('/');
@@ -1444,42 +1648,64 @@ function route(){
  if(!PAGES.includes(pg)){const el=document.getElementById(pg);const host=el&&el.closest('[data-page]');if(host){pg=host.dataset.page;sub=parts[0]}else pg='home'}
  const changed=pg!==cur;cur=pg;
  $$('[data-page]').forEach(p=>p.classList.toggle('on',p.dataset.page===pg));
- $$('.links a,.drawer a').forEach(a=>{const h=a.getAttribute('href').replace(/^#\/?/,'').split('/')[0]||'home';if(h===(pg==='library'?'research':pg)&&!a.getAttribute('href').replace(/^#\/?/,'').includes('/'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ {const key=pg==='library'?'research/library':pg;$$('.links a,.drawer a').forEach(a=>{const h=(a.getAttribute('href')||'').replace(/^#\/?/,'')||'home';if(h===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  if(pg!=='library')document.title=TITLES[pg];
  const target=sub?document.getElementById(sub):null;
- if(target){requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});const h=target.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})}
+ if(target){requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});const h=target.querySelector('h2')||target.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}})}
  else if(changed){window.scrollTo({top:0,behavior:'instant'});const top0=document.querySelector('.mockbar')||document.body;top0.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:'instant'});top0.scrollIntoView({block:'start',behavior:'instant'})});const h=document.querySelector(`[data-page="${pg}"] h1`);if(h&&route.ready)h.focus({preventScroll:true})}
  route.ready=true;
  window.dispatchEvent(new Event('resize'))}
 window.addEventListener('hashchange',route);route();
 {const nv=document.querySelector('.nav');const onS=()=>nv&&nv.classList.toggle('scrolled',window.scrollY>8);window.addEventListener('scroll',onS,{passive:true});onS()}
 
+/* ---------- printable one-page overview ---------- */
+{const tpl=document.getElementById('ovwTpl');const fill=()=>{const pa=document.getElementById('printArea');if(pa&&!pa.dataset.custom)pa.innerHTML=tpl.innerHTML};fill();
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-print-ovw]');if(!b)return;const pa=document.getElementById('printArea');delete pa.dataset.custom;pa.innerHTML=tpl.innerHTML;window.print()});
+ addEventListener('afterprint',()=>{const pa=document.getElementById('printArea');delete pa.dataset.custom;fill()})}
 /* ---------- nav drawer ---------- */
 const btn=$('#menuBtn'),dr=$('#drawer');
 btn.addEventListener('click',()=>{const o=dr.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
 dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dr.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){dr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
+/* skip link: move focus to the main content without changing the route */
+{const sk=document.querySelector('.skip');sk&&sk.addEventListener('click',e=>{e.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView({block:'start'})})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){dr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 
-/* ---------- join form: opens the visitor's email app, addressed to build@openbatch.app ---------- */
-/* work-email rule: real domain, no free consumer or disposable mail services */
-const FREE_BRANDS=/(^|\.)(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|aol|icloud|protonmail|proton|gmx|yandex|zoho|mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|sharklasers|trashmail|getnada|dispostable|maildrop|tutanota|hushmail)\./i;
-const FREE_EXACT=new Set(['live.com','live.ca','live.co.uk','msn.com','me.com','mac.com','mail.com','email.com','qq.com','163.com','126.com','pm.me','att.net','comcast.net','verizon.net','sbcglobal.net','bellsouth.net','charter.net','cox.net','earthlink.net','frontier.com','optonline.net','shaw.ca','rogers.com','telus.net','btinternet.com','web.de','t-online.de','orange.fr','free.fr','laposte.net','mail.ru','inbox.com','fastmail.com','fastmail.fm','hey.com','tuta.io','zohomail.com','example.com','example.org','test.com']);
-function workEmailError(em){
- const m=/^[^@\s]+@([^@\s]+)$/.exec(em);if(!m)return 'Enter a complete email address, like name@yourcompany.com.';
- const dom=m[1].toLowerCase().replace(/\.$/,'');
- if(!/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(dom))return 'That email domain doesn\'t look real. Check the part after the @.';
- if(FREE_EXACT.has(dom)||FREE_BRANDS.test(dom+'.'))return 'Please use your work email. Personal and temporary addresses ('+dom+') aren\'t accepted.';
- return '';
-}
-$('#f-email').addEventListener('blur',e=>{const v=e.target.value.trim();const er=v?workEmailError(v):'';e.target.setAttribute('aria-invalid',er?'true':'false');const out=$('#formOut');out.textContent='';if(er){const d=document.createElement('div');d.className='ok';d.style.background='#B15A26';d.textContent=er;out.appendChild(d)}});
-$('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#formOut');const n=$('#f-name').value.trim(),em=$('#f-email').value.trim();
- out.textContent='';const d=document.createElement('div');d.className='ok';
- const er=!n?'Please add your name.':workEmailError(em);
- $('#f-email').setAttribute('aria-invalid',(n&&er)?'true':'false');
- if(er){d.style.background='#B15A26';d.textContent=er;out.appendChild(d);(n?$('#f-email'):$('#f-name')).focus();return}
- const body=[...e.target.elements].filter(x=>x.name&&x.value).map(x=>((x.labels&&x.labels[0]?x.labels[0].childNodes[0].textContent.trim():x.name)+': '+(x.tagName==='SELECT'?x.options[x.selectedIndex].text:x.value.trim()))).join('\n');
- location.href='mailto:build@openbatch.app?subject='+encodeURIComponent('Phase II interest: '+n)+'&body='+encodeURIComponent(body);
- d.textContent='Thanks, '+n+'. Your email app should open with your message ready to send.';out.appendChild(d)});
+/* ---------- inquiry forms: no server endpoint is configured, so each form builds an email draft ---------- */
+window.OBform=(()=>{
+ const emailErr=v=>{if(!v)return 'Please add your email address.';const m=/^[^@\s]+@([^@\s]+)$/.exec(v);if(!m)return 'Enter a complete email address, like name@example.com.';
+  if(!/^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i.test(m[1].replace(/\.$/,'')))return 'Check the part after the @. It should look like example.com.';return ''};
+ function fieldErr(inp,msg){let e=inp.parentElement.querySelector('.ferr');if(!e){e=document.createElement('span');e.className='ferr';e.id=inp.id+'-err';inp.insertAdjacentElement('afterend',e)}
+  e.textContent=msg||'';inp.setAttribute('aria-invalid',msg?'true':'false');if(msg)inp.setAttribute('aria-describedby',e.id);else inp.removeAttribute('aria-describedby')}
+ function say(out,msg,err){out.innerHTML='';const d=document.createElement('div');d.className='out-msg'+(err?' err':'');d.textContent=msg;out.appendChild(d);return d}
+ function check(rules,out){let first=null;rules.forEach(([id,fn])=>{const inp=document.getElementById(id);const m=fn(inp.value.trim());fieldErr(inp,m);if(m&&!first)first=inp});
+  if(first){say(out,'Please fix the highlighted field'+(rules.filter(([id])=>document.getElementById(id).getAttribute('aria-invalid')==='true').length>1?'s':'')+'. Your entries are kept.',true);first.focus();return false}return true}
+ const text=(to,subject,lines)=>['To: '+to,'Subject: '+subject,'',...lines].join('\n');
+ async function copy(t){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+  if(!ok){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){ok=false}}
+  return ok}
+ function manual(out,t){const ta=document.createElement('textarea');ta.className='copybox';ta.readOnly=true;ta.value=t;ta.setAttribute('aria-label','Inquiry text to copy');out.appendChild(ta);ta.focus();ta.select()}
+ async function copyDraft(to,subject,lines,out){const t=text(to,subject,lines);if(await copy(t))say(out,'Inquiry copied. Paste it into a new email to '+to+'.');else{say(out,'Copying isn’t available here. Select the text below and copy it, then paste it into an email to '+to+'.',true);manual(out,t)}}
+ function open(to,subject,lines,out){const url='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
+  say(out,'Your email app should open with a draft to '+to+'. Review it and press Send there. If nothing opened, or you use webmail, choose Copy inquiry and paste it into an email to '+to+'.');
+  if(url.length>1800){const d=out.firstChild;d.textContent+=' Your message is long, so some email apps may shorten the draft. Copy inquiry keeps the full text.'}
+  OBform.last=url;location.href=url}
+ /* copy an address, with a manual fallback */
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.dataset.copy;const msg=document.getElementById('copyMsg');
+  if(await copy(t)){if(msg)msg.textContent=t+' copied.'}else{const span=b.previousElementSibling;if(span){const r=document.createRange();r.selectNodeContents(span);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}if(msg)msg.textContent='Copying isn’t available here. The address is selected so you can copy it yourself.'}});
+ return {emailErr,check,open,copyDraft}})();
+
+const CAT=()=>{const s=$('#f-cat');return s.value?s.options[s.selectedIndex].text:''};
+const joinLines=()=>{const f=id=>$('#'+id).value.trim();return {subject:CAT()+': '+f('f-name')+(f('f-org')?' ('+f('f-org')+')':''),lines:['Inquiry: '+CAT(),'Name: '+f('f-name'),'Organization: '+(f('f-org')||'—'),'Email: '+f('f-email'),'','Message:',f('f-msg')]}};
+$('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#formOut');
+ if(!OBform.check([['f-cat',v=>v?'':'Please choose what you’d like to do.'],['f-name',v=>v?'':'Please add your name.'],['f-email',OBform.emailErr],['f-msg',v=>v?'':'Please add a short message.']],out))return;
+ if($('#f-cat').value==='speaker'){}
+ const d=joinLines();OBform.open('build@openbatch.app',d.subject,d.lines,out)});
+$('#joinCopy').addEventListener('click',()=>{const d=joinLines();OBform.copyDraft('build@openbatch.app',d.subject,d.lines,$('#formOut'))});
+$('#f-cat').addEventListener('change',e=>{const out=$('#formOut');if(e.target.value==='speaker'){out.innerHTML='<div class="out-msg">For speaking requests, the <a href="#/speaking/invite">speaker invitation form</a> collects the event details. You can also continue here.</div>'}else if(out.querySelector('a[href="#/speaking/invite"]'))out.innerHTML=''});
+/* preselect the inquiry category from links like #/partners/join/phase2 */
+function joinCat(){const parts=(location.hash.replace(/^#\/?/,'')||'').split('/');if(parts[0]==='partners'&&parts[1]==='join'&&parts[2]){const sel=$('#f-cat');if([...sel.options].some(o=>o.value===parts[2])){sel.value=parts[2];sel.dispatchEvent(new Event('change'))}}}
+addEventListener('hashchange',joinCat);joinCat();
 
 /* =====================================================================
    FIELD SCORECARD (OB-FCI-001 v0.1) — same calculation rules as the field app
@@ -1585,7 +1811,7 @@ function toCSV(){const o=exportObj();const q=x=>{const s=x==null?'':String(x);re
  R.gates.forEach(g=>rows.push(['requirement',g.req,g.status,'']));rows.push(['notes','field notes',R.notes,''],['photos','count',R.photos.length,'images in JSON export']);
  return rows.map(r=>r.map(q).join(',')).join('\n')}
 function printReport(){const o=exportObj();const row=(a,b)=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`;
- $('#printArea').innerHTML=`<h1 style="font-size:20pt;margin:0">OpenBatch · Field Constructability Assessment</h1><p>${esc(o.protocol)} · record ${esc(o.id)} · printed ${new Date().toLocaleString()}</p>
+ $('#printArea').dataset.custom='1';$('#printArea').innerHTML=`<h1 style="font-size:20pt;margin:0">OpenBatch · Field Constructability Assessment</h1><p>${esc(o.protocol)} · record ${esc(o.id)} · printed ${new Date().toLocaleString()}</p>
  <table>${row('Project',o.project)}${row('Placement',o.placement)}${row('Batch',o.batch)}${row('Reference mix',o.reference)}${row('Date',o.date)}${row('Evaluator',[o.evaluator,o.role,o.org].filter(Boolean).join(', '))}</table>
  <h2 style="font-size:14pt">Result</h2><p><b>${o.assessment.complete?'FCI '+o.assessment.fci.toFixed(1)+' / 5':'No final FCI'}</b> · coverage ${o.assessment.coverage}${o.assessment.reasons.length?' · '+esc(o.assessment.reasons.join('; ')):''}</p><p>Project requirements: ${esc(o.gateState)}. A rating never overrides a failed or pending requirement.</p>
  <h2 style="font-size:14pt">Ratings</h2><table>${CATS.map(c=>{const r=R.ratings[c.id]||{};return `<tr><th>${c.name}</th><td>${r.status==='rated'?r.value:r.status==='na'?'N/A':r.status==='not_observed'?'NR':'—'}</td><td>${esc(r.reason||'')}</td></tr>`}).join('')}</table>
@@ -2001,7 +2227,7 @@ const OBV={
  '27R':{t:'Phase I strength development',f:'27R_Corrected_Strength_Fiber_Free.png',ev:'reported',st:'Project-reported',
   alt:'Chart of project-reported compressive strength of fiber-free cylinders: 1,470 psi at 7 days, 3,110 psi at 28 days and a reported 4,050 psi at 59 days.',
   cap:'Project-reported results from fiber-free cylinders.',
-  q:'4,050 psi corrects an earlier transcription error. Reported strength: 4,050 psi at 59 days. The original C39 report and the conflicting 14-day values (2,100 and 2,220 psi) remain unresolved, so no 14-day point is plotted.',
+  q:'Under review: 3,110 psi at 28 days and 4,050 psi at 59 days are reported; the original C39 report is pending. Corrected: an earlier 4,505 psi figure was a transcription error. The two 14-day reports (2,100 and 2,220 psi) differ, so no 14-day point is plotted.',
   src:'Project lead correction and fiber clarification; Phase I records as supplied.',rel:['PE-P1','MTC-CC-000001-04','OB-TI-001']},
  '29R':{t:'Water starts the clock',f:'29R_Water_Starts_the_Clock_Two_Routes.png',ev:'illustrative',st:'Concept / education',
   alt:'Two production routes. Conventional ready-mix (Phase II planned): batch at plant, add water, truck transit, place and finish. Site batching (Phase I completed; Phase III planned): qualify inputs, move dry inputs, add water on site, place and finish. In both, hydration begins when water contacts the binder.',
@@ -2019,7 +2245,7 @@ function figHTML(id,opt={}){const v=OBV.items[id];if(!v)return '';const src=OBV.
  return `<figure class="obfig" id="fig-${esc(id)}"><button class="obfig-btn" type="button" data-figzoom="${esc(id)}" aria-label="View full size: ${esc(v.t)}"><img src="${src}" alt="${esc(v.alt)}" width="2400" height="1600" loading="lazy"></button>
  <figcaption><b class="ft">${esc(v.t)}</b><span>${esc(v.cap)}</span><span class="fq">${esc(v.q)}</span>
  <span class="fm">${evTag(v.ev)}<span>Graphic ${esc(id)} · ${esc(v.st)} · ${OBV.rev}</span></span>
- <span class="fa"><button type="button" data-figzoom="${esc(id)}">View full size</button><a href="${libHref('VIS-'+id)}">Library record</a>${opt.go?`<a href="${opt.go[0]}">${esc(opt.go[1])}</a>`:''}</span></figcaption></figure>`}
+ <span class="fa"><button type="button" data-figzoom="${esc(id)}">View graphic</button><a href="${libHref('VIS-'+id)}">Library record</a>${opt.go?`<a href="${opt.go[0]}">${esc(opt.go[1])}</a>`:''}</span></figcaption></figure>`}
 window.OBfig=figHTML;
 $$('[data-vis]').forEach(el=>{const go=el.dataset.go?el.dataset.go.split('|'):null;el.outerHTML=figHTML(el.dataset.vis,{go})});
 const fd=$('#figDlg');let figFrom=null;
@@ -2065,12 +2291,12 @@ const L=[
  {id:'OB-P2-PROT',c:'meth',kind:'Method',t:'Phase II research protocols (50 / 60 / 70°F curing)',ph:1,au:'OpenBatch',d:'December 2026',v:'Plan',ev:'proposed',st:'review',ap:'Plan only; no results',ab:'Laboratory curing at 50, 60 and 70°F, an accelerator, air entrainment to 5.5% and thermal protection. Development objectives, not results.',src:[],rel:['PE-P2'],hist:[]},
  {id:'OB-METH-LF',c:'meth',kind:'Method',t:'Controlled laboratory experiments and integrated field trials',ph:3,au:'OpenBatch',d:'December 2026',v:'Statement',ev:'proposed',st:'review',ap:'Method statement',ab:'Laboratory experiments isolate cause and effect; integrated field trials show system behavior. A consistent core crew followed by independent replication is a proposed methodology, not a completed one.',src:['Project lead research design'],rel:['VIS-15R','OB-FCI-001'],hist:[]},
  {id:'OB-CARB-FW',c:'env',kind:'Framework',t:'Three-state carbon accounting framework',ph:0,au:'OpenBatch',d:'2026-12-06',v:'Framework; numbers held',ev:'proposed',st:'review',ap:'Framework under review; no current reduction claim',ab:'Cement, mixed concrete and placed pavement are reported as separate states. The earlier calculation on a 30 yd³ basis is superseded for current reporting and kept only as a private historical record. Binder identity, EPD applicability, system boundary, reference equivalence and the actual inventory must be confirmed first.',src:['EPD 607','Reported quantities, December 2026'],rel:['VIS-14R','VIS-31','EPD-607','OB-TI-005'],go:['#/field','Carbon accounting on the Field page'],hist:[['2026-12-06','Public reduction percentage withdrawn pending reconciliation.']]},
- {id:'OB-DS-PE1',c:'field',kind:'Results',t:'Phase I dataset (JSON)',ph:0,au:'OpenBatch (this site)',d:'2026-12-06',v:'1.4',ev:'reported',st:'public',ap:'Public',ab:'The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history.',src:['This site'],rel:['PE-P1'],go:['#/research','Download from Research'],hist:[['2026-12-06','Revision 1.4.']]},
+ {id:'OB-DS-PE1',c:'field',kind:'Results',t:'Phase I dataset (JSON)',ph:0,au:'OpenBatch (this site)',d:'2026-12-20',v:'1.5',ev:'reported',st:'public',ap:'Public',ab:'The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history.',src:['This site'],rel:['PE-P1'],go:['#/research','Download from Research'],hist:[['2026-12-20','Revision 1.5: under-review markers, structured results with numeric values, withdrawn and corrected figures labeled.'],['2026-12-06','Revision 1.4.']]},
  {id:'MTC-CC-000001-04',c:'field',kind:'Results',t:'Compressive strength series 8843 (ASTM C39)',ph:0,au:'MTC Inc.',d:'2026',v:'-04',ev:'reported',st:'hold',ap:'Original report pending',ab:'Third-party compressive strength series for the fiber-free Phase I cylinders.',src:['Reported by the project lead'],rel:['VIS-27R','PE-P1'],hist:[]},
  {id:'MTC-26B168-MOR',c:'field',kind:'Results',t:'Modulus of rupture, ASTM C78 (one 14-day beam)',ph:0,au:'MTC Inc.',d:'Oct 2026',v:'000001-00',ev:'measured',st:'hold',ap:'Publication permission required from MTC',ab:'Third-party flexural test of one field-sampled beam. The beam’s fiber content is unconfirmed.',src:['MTC report (private)'],rel:['VIS-02R','PE-P1'],hist:[]},
  {id:'EXT-LCCTF',c:'meth',kind:'Reference',t:'Lower Carbon Concrete Guide, 2025 Edition',ph:3,au:'Lower Carbon Concrete Task Force',d:'2025',v:'2025 Edition',ev:'illustrative',st:'external',ap:'External publication; citation details to be attached',ab:'Guidance for specifiers on best practices for lower-carbon concrete through design, specification, procurement and construction. Cited as external reading; no partnership or endorsement implied.',src:['Publisher’s edition; link to be attached'],rel:['OB-TI-000'],hist:[]},
  {id:'EXT-NEU',c:'meth',kind:'Reference',t:'Materials guide, Mary Christiansen, Northeastern University',ph:3,au:'Mary Christiansen, Northeastern University',d:'—',v:'—',ev:'illustrative',st:'external',ap:'External reference',ab:'University materials-science guidance referenced in graphic 15R. Distinct from the Collaborative’s field approach; no affiliation, authorship or endorsement implied.',src:['Webinar summary supplied to OpenBatch'],rel:['VIS-15R'],hist:[]},
- {id:'EXT-NCSEA',c:'ref',kind:'Reference',t:'NCSEA — Performance-Based Concrete Specification Guidance: Concrete Class Table',ph:3,au:'NCSEA Sustainable Design Committee, Specification Working Group',d:'August 2024',v:'1.0 · 6 pages',ev:'illustrative',st:'external',ap:'External publication',ab:'OpenBatch application: Use the sample table on page 2 to organize concrete requirements by element. Compare each proposed mix with the specified strength and acceptance age, exposure conditions, and carbon targets. Record the supporting test results and environmental product declaration for each mix. Review guidance: Pages 3–6 explain how to evaluate material restrictions and performance criteria. Treat sample values as examples. Applicable codes and project documents govern acceptance.',src:['NCSEA Sustainable Design Committee, Specification Working Group · August 2024 · Version 1.0 · 6 pages'],rel:['EXT-LCCTF'],go:['https://www.ncsea.com/app/uploads/2024/09/NCSEA-Sustainable-Design-Committee-Performance-Based-Concrete_V1.0.pdf','Open the original PDF'],hist:[['2026-12-19','Added at David Landrey’s request']]},
+ {id:'EXT-NCSEA',c:'ref',kind:'Reference',kd:'External design guidance',t:'NCSEA — Performance-Based Concrete Specification Guidance: Concrete Class Table',ph:3,au:'NCSEA Sustainable Design Committee, Specification Working Group',d:'August 2024',v:'1.0 · 6 pages',ev:'illustrative',st:'external',ap:'External publication',ab:'External design guidance, not an OpenBatch project requirement. OpenBatch application: Use the sample table on page 2 to organize concrete requirements by element. Compare each proposed mix with the specified strength and acceptance age, exposure conditions, and carbon targets. Record the supporting test results and environmental product declaration for each mix. Review guidance: Pages 3–6 explain how to evaluate material restrictions and performance criteria. Treat sample values as examples. Applicable codes and project documents govern acceptance.',src:['NCSEA Sustainable Design Committee, Specification Working Group · August 2024 · Version 1.0 · 6 pages'],rel:['EXT-LCCTF'],go:['https://www.ncsea.com/app/uploads/2024/09/NCSEA-Sustainable-Design-Committee-Performance-Based-Concrete_V1.0.pdf','Open the original PDF'],hist:[['2026-12-19','Added at David Landrey’s request']]},
  {id:'PE-PRES-2612',c:'edu',kind:'Presentation',t:'Point Edwards Place: Phase I results and the Phase II plan (December 2026)',ph:0,au:'David Landrey, Masons Supply; CKC Engineers',d:'December 2026',v:'December 2026 update',ev:'reported',st:'review',ap:'Summary available; file coming soon',ab:'Presentation of the Phase I placement results, the Phase II cold-weather plan and the Phase III preview, as presented in December 2026.',src:['Presentation deck, December 2026'],rel:['EXT-NCSEA'],hist:[['2026-12-19','Listed; file to follow after approval']]},
  {id:'PE1-PHOTO',c:'vis',kind:'Photographs',t:'Phase I field photographs',ph:0,au:'Project team',d:'2026-10-02',v:'—',ev:'measured',st:'review',ap:'Releases for identifiable people and reuse being confirmed',ab:'Photographs from the October 2, 2026 placement, shown on this site as project photographs. A library gallery will follow approval.',src:[],rel:['PE-P1'],hist:[]},
  {id:'OB-SPK',c:'edu',kind:'Education',t:'Speaking & Industry Education: eight proposed talks',ph:3,au:DL,d:'December 2026',v:'Review',ev:'proposed',st:'review',ap:'Speaking topics and booking',ab:'Keynotes, seminars, workshops, conferences, webinars and panels drawing on the Point Edwards record.',src:[],rel:['OB-KIT','VIS-33','VIS-29R'],go:['#/speaking','Speaking & Education'],hist:[]},
@@ -2082,45 +2308,74 @@ Object.entries(OBV.items).forEach(([k,v])=>L.push({id:'VIS-'+k,c:'vis',also:VCOL
 window.OBLIB=L;
 const byId=Object.fromEntries(L.map(r=>[r.id,r]));
 /* controls */
-const st={q:'',col:'',ev:'',ph:'',all:false};
+const SHORT=[['Foundational References',['ref']],['Field Research',['field']],['Materials Science',['chem']],['Constructability',['con']],['Environmental Accounting',['env']],['Technical Publications',['tn','ti']]];
+/* access is separate from source type: what a visitor can actually open */
+const avail=r=>{if(r.id==='OB-DS-PE1')return ['dl','Public · download JSON'];
+ if(r.vis&&OBV.items[r.vis])return ['view','View graphic on this site · separate file not posted'];
+ if(r.go&&/^https?:/.test(r.go[0]))return ['dl',/\.pdf($|\?)/i.test(r.go[0])?'External · open source PDF':'External · open source'];
+ if(r.st==='external')return ['view','External reference · citation'];
+ if(r.st==='public')return ['view','Public · view on this site'];
+ if(r.st==='restricted')return ['req','Available on request'];
+ if(r.st==='planned')return ['plan','Planned title · not written yet'];
+ return ['soon',r.ap||'Coming soon']};
+window.OBavail=avail;
+const pubSt=r=>r.st==='public'||r.st==='external';
+const st={q:'',cols:[],ev:'',ph:'',av:''};
 $('#lbEv').insertAdjacentHTML('beforeend',Object.entries(OBV.ev).map(([k,e])=>`<option value="${k}">${e[1]}</option>`).join(''));
 $('#lbPh').insertAdjacentHTML('beforeend',PH.map((p,i)=>`<option value="${i}">${p}</option>`).join(''));
-$('#lbCols').innerHTML=[['','All collections']].concat(COLS).map(([k,l])=>`<button class="chip" type="button" data-col="${k}" aria-pressed="${k===''}">${esc(l)}</button>`).join('');
-const pubSt=r=>r.st==='public'||r.st==='external';
-function card(r){const s=ST[r.st];const v=r.vis&&OBV.items[r.vis];
- const thumb=r.c==='vis'?(v?`<img src="${OBV.dir+v.f}" alt="" loading="lazy" width="2400" height="1600">`:`<div class="ph0">${r.st==='hold'?'Held: file not posted':'Gallery after approval'}</div>`):'';
- return `<a class="lcard" href="${libHref(r.id)}">${thumb}<span class="li">${esc(r.id)} · ${esc(r.kind)}</span><h3>${esc(r.t)}</h3><p>${esc(pubSt(r)||r.st==='review'?r.ab.slice(0,150)+(r.ab.length>150?'…':''):'Coming soon.')}</p><span class="lt2"><span class="rel ${s[0]}">${s[1]}</span>${evTag(r.ev)}</span></a>`}
+$('#lbCol').insertAdjacentHTML('beforeend',COLS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join(''));
+$('#lbShort').innerHTML=SHORT.map(([l],i)=>`<button class="chip" type="button" data-sh="${i}" aria-pressed="false">${esc(l)}</button>`).join('');
+const FEAT=['OB-DS-PE1','VIS-27R','EXT-NCSEA'];
+const featCard=r=>{const a=avail(r);return `<a class="rcard" href="${libHref(r.id)}"><span class="li">${esc(r.id)} · ${esc(r.kd||r.kind)}</span><h3>${esc(r.t)}</h3><p>${esc(r.ab.length>150?r.ab.slice(0,150).replace(/\s+\S*$/,'')+'…':r.ab)}</p><span class="rmeta">${esc(a[1])}</span></a>`};
+$('#lbFeat').innerHTML=FEAT.map(id=>byId[id]&&featCard(byId[id])).join('');
+{const fh=$('#featHome');if(fh)fh.innerHTML=FEAT.map(id=>byId[id]&&featCard(byId[id])).join('')}
+/* recently updated: from each record's own dated history, newest first */
+{const dated=L.filter(r=>avail(r)[0]!=='plan').map(r=>{const d=(r.hist||[]).map(h=>h[0]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().pop();return d?[d,r]:null}).filter(Boolean).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);
+ $('#lbRecent').innerHTML=dated.map(([d,r])=>`<li><b>${esc(d)}</b> · <a href="${libHref(r.id)}">${esc(r.t)}</a></li>`).join('')}
+const narrow=matchMedia('(max-width:620px)');const setOpen=()=>{$('#lbFilt').open=!narrow.matches};setOpen();narrow.addEventListener&&narrow.addEventListener('change',setOpen);
+function visible(r){const a=avail(r)[0];if(st.av)return a===st.av;return a!=='plan'||!!st.q.trim()}
+function card(r){const a=avail(r);const v=r.vis&&OBV.items[r.vis];
+ const thumb=r.c==='vis'?(v?`<img src="${OBV.dir+v.f}" alt="" loading="lazy" width="2400" height="1600">`:`<div class="ph0">${esc(a[1])}</div>`):'';
+ const showAb=avail(r)[0]!=='plan';
+ return `<a class="lcard" href="${libHref(r.id)}">${thumb}<span class="li">${esc(r.id)} · ${esc(r.kd||r.kind)}</span><h3>${esc(r.t)}</h3><p>${esc(showAb?r.ab.slice(0,150)+(r.ab.length>150?'…':''):'Planned title. No content has been written yet.')}</p><span class="lt2"><span class="lacc">${esc(a[1])}</span>${evTag(r.ev)}</span></a>`}
 function draw(){const q=st.q.trim().toLowerCase();
- const rows=L.filter(r=>(st.all||pubSt(r))&&(!st.col||r.c===st.col||r.also===st.col)&&(!st.ev||r.ev===st.ev)&&(st.ph===''||String(r.ph)===st.ph)&&(!q||[r.id,r.t,r.ab,r.au,(COLS.find(c=>c[0]===r.c)||[])[1]].join(' ').toLowerCase().includes(q)));
- const hidden=L.filter(r=>!pubSt(r)).length;
- $('#lbGrid').innerHTML=rows.length?rows.map(card).join(''):`<div class="lempty">No public records match.</div>`;
+ const rows=L.filter(r=>visible(r)&&(!st.cols.length||st.cols.includes(r.c)||st.cols.includes(r.also))&&(!st.ev||r.ev===st.ev)&&(st.ph===''||String(r.ph)===st.ph)&&(!q||[r.id,r.t,r.ab,r.au,(COLS.find(c=>c[0]===r.c)||[])[1]].join(' ').toLowerCase().includes(q)));
+ const nf=(st.cols.length?1:0)+(st.ev?1:0)+(st.ph!==''?1:0)+(st.av?1:0);const active=nf||q;
+ $('#lbFiltS').textContent=nf?`Filters (${nf} active)`:'Filters';
+ $('#lbClear').hidden=!active;$('#lbIntro').hidden=!!active;
+ $('#lbGrid').innerHTML=rows.length?rows.map(card).join(''):`<div class="lempty"><b>No records match${q?` “${esc(st.q.trim())}”`:''} with these filters.</b><br>Try a different word, or <button class="sbtn" type="button" data-lbclear>clear filters</button>.</div>`;
  $('#lbCount').textContent=`${rows.length} record${rows.length===1?'':'s'} shown`}
+const syncCols=()=>{$('#lbCol').value=st.cols.length===1?st.cols[0]:'';$$('#lbShort .chip').forEach(b=>b.setAttribute('aria-pressed',String(SHORT[b.dataset.sh][1].join()===st.cols.join()&&st.cols.length>0)))};
 $('#lbQ').addEventListener('input',e=>{st.q=e.target.value;draw()});
-$('#lbEv').onchange=e=>{st.ev=e.target.value;draw()};$('#lbPh').onchange=e=>{st.ph=e.target.value;draw()};
-$('#lbAll').onchange=e=>{st.all=e.target.checked;draw()};
-$$('#lbCols .chip').forEach(b=>b.onclick=()=>{st.col=b.dataset.col;$$('#lbCols .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.col&&!L.some(r=>(r.c===st.col||r.also===st.col)&&pubSt(r))){st.all=true;$('#lbAll').checked=true}draw()});
+$('#lbEv').onchange=e=>{st.ev=e.target.value;draw()};$('#lbPh').onchange=e=>{st.ph=e.target.value;draw()};$('#lbAv').onchange=e=>{st.av=e.target.value;draw()};
+$('#lbCol').onchange=e=>{st.cols=e.target.value?[e.target.value]:[];syncCols();draw()};
+$$('#lbShort .chip').forEach(b=>b.onclick=()=>{const c=SHORT[b.dataset.sh][1];st.cols=(st.cols.join()===c.join())?[]:c.slice();syncCols();draw()});
+const clearAll=()=>{Object.assign(st,{q:'',cols:[],ev:'',ph:'',av:''});$('#lbQ').value='';['#lbEv','#lbPh','#lbAv','#lbCol'].forEach(x=>$(x).value='');syncCols();draw();$('#lbQ').focus()};
+$('#lbClear').onclick=clearAll;document.addEventListener('click',e=>{if(e.target.closest('[data-lbclear]'))clearAll()});
 draw();
 /* detail */
 function detail(id){const r=byId[id];const box=$('#libDetIn');
  if(!r){box.innerHTML=`<div class="ldet"><div><p class="crumb"><a href="#/research/library">← Research Library</a></p><h2 id="ldTitle">Record not found</h2><p>No public record has the ID “${esc(id)}”.</p></div></div>`;return}
- const s=ST[r.st],col=(COLS.find(c=>c[0]===r.c)||[])[1],v=r.vis&&OBV.items[r.vis];const showBody=pubSt(r)||r.st==='review';
+ const col=(COLS.find(c=>c[0]===r.c)||[])[1],v=r.vis&&OBV.items[r.vis];const showBody=pubSt(r)||r.st==='review';
  const rel=(r.rel||[]).map(x=>byId[x]?`<li><a href="${libHref(x)}">${esc(byId[x].t)}</a> <span class="xs mut">${esc(x)}</span></li>`:'').join('');
- const fx=[['ID',esc(r.id)],['Collection',esc(col)+(r.also?' · also '+esc((COLS.find(c=>c[0]===r.also)||[])[1]):'')],['Record type',esc(r.kind)],['Project / phase',esc(PH[r.ph])],['Author / contributors',esc(r.au)],['Date',esc(r.d)],['Version',esc(r.v)],['Evidence type',evTag(r.ev)],['Publication status',`<span class="rel ${s[0]}">${s[1]}</span>`],['Approval',esc(r.ap)]];
+ const ac=avail(r);const fx=[['ID',esc(r.id)],['Collection',esc(col)+(r.also?' · also '+esc((COLS.find(c=>c[0]===r.also)||[])[1]):'')],['Record type',esc(r.kd||r.kind)],['Project / phase',esc(PH[r.ph])],['Author / contributors',esc(r.au)],['Date',esc(r.d)],['Version',esc(r.v)],['Source type',evTag(r.ev)],['Access',`<span class="lacc">${esc(ac[1])}</span>`],['Status',esc(r.ap)]];
  box.innerHTML=`<p class="crumb"><a href="#/research/library">← Research Library</a> · ${esc(col)}</p><div class="ldet"><div>
   <div class="qv-id">${esc(r.id)}</div><h2 id="ldTitle" tabindex="-1" style="margin:6px 0 12px">${esc(r.t)}</h2>
-  ${v?'':showBody?`<p style="font-size:17px">${esc(r.ab)}</p>`:`<p style="font-size:17px">This title is listed so researchers know it is coming. Its content and files are not posted until they are approved.</p>`}
+  ${v?'':showBody?`<p style="font-size:17px">${esc(r.ab)}</p>`:`<p style="font-size:17px">This title is listed so researchers know it is planned. Nothing has been written or posted yet.</p>`}
   ${v?figHTML(r.vis):''}
-  ${r.go?`<p style="margin-top:16px"><a class="btn line" href="${r.go[0]}">${esc(r.go[1])}</a></p>`:''}
+  <div class="lacts">${r.id==='OB-DS-PE1'?`<button class="btn dark" type="button" data-dljson>Download JSON</button>`:''}${r.go&&/^https?:/.test(r.go[0])?`<a class="btn dark" href="${esc(r.go[0])}" target="_blank" rel="noopener">${/\.pdf($|\?)/i.test(r.go[0])?'Open source PDF':'Open source'}<span class="sr"> (opens in a new tab)</span></a>`:''}${r.go&&!/^https?:/.test(r.go[0])?`<a class="btn line" href="${r.go[0]}">${esc(r.go[1])}</a>`:''}${r.st==='restricted'?`<a class="btn line" href="mailto:build@openbatch.app?subject=${encodeURIComponent('Access request: '+r.id)}">Request access</a>`:''}</div>
+  ${r.kind==='Reference'&&r.src&&r.src.length?`<details class="cite"><summary>View citation</summary><p>${esc(r.au)}. ${esc(r.t)}. ${esc(r.d)}.${r.go&&/^https?:/.test(r.go[0])?' '+esc(r.go[0]):''}</p></details>`:''}
   ${rel?`<h3 style="margin-top:28px">Related records</h3><ul class="rel-l">${rel}</ul>`:''}
  </div><div><dl>${fx.map(([k,val])=>`<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>
   ${r.src&&r.src.length?`<h3 style="margin-top:20px;font-size:16px">Sources</h3><ul class="sm">${r.src.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <h3 style="margin-top:20px;font-size:16px">Version history</h3>${r.hist&&r.hist.length?`<ul class="sm">${r.hist.map(([d,t])=>`<li><b>${esc(d)}</b> ${esc(t)}</li>`).join('')}</ul>`:'<p class="sm mut">No revisions recorded.</p>'}
-  <div class="lnote">Downloads are offered only for approved public files. ${r.st==='hold'?'This item is coming soon.':r.st==='planned'?'This item is planned, not published.':''}</div>
+  <div class="lnote"><b>Access:</b> ${esc(ac[1])}. ${r.vis?'The graphic is shown in full on this page; a separate download file has not been posted.':ac[0]==='soon'?'The source file is not posted yet.':ac[0]==='plan'?'This title is planned; nothing has been written yet.':''}</div>
  </div></div>`}
 function libRoute(){const parts=(location.hash.replace(/^#\/?/,'')||'').split('/');if(parts[0]!=='research'||parts[1]!=='library')return;
  const id=parts[2]?decodeURIComponent(parts[2]):'';const det=$('#libDet'),find=$('#libFind'),hero=$('[data-page="library"] .hero');
  if(id){detail(id);det.hidden=false;find.hidden=true;hero.hidden=true;document.title=(byId[id]?byId[id].t:'Record')+' · Research Library · OpenBatch';requestAnimationFrame(()=>{window.scrollTo(0,0);const m=document.querySelector('.mockbar');m&&m.scrollIntoView({block:'start'});const h=$('#ldTitle');h&&h.focus({preventScroll:true})})}
  else{det.hidden=true;find.hidden=false;hero.hidden=false;document.title='Research Library · OpenBatch'}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-dljson]')&&window.OBdl)window.OBdl()});
 window.addEventListener('hashchange',libRoute);libRoute();
 }
 </script>
