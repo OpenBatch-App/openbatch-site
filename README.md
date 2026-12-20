@@ -25,3 +25,7 @@ The JSON is generated, not hand-edited:
 Internal strategy, economics, fleet, advisor and risk modules are not part of this build and must not be added to it: anything in these files is public, whatever the page hides.
 
 To remove the platform, delete `platform/`, `data/` and `tools/`, and the `platform/` links in `index.html` (desktop nav, mobile drawer, the homepage "Work with the Phase I data" band and the buttons on the Field Research and Research pages).
+
+## OpenBatch Field Record (`/field-app/`)
+
+`field-app/` is the installable field data app, served at https://openbatch.app/field-app/. The public site serves its sample-pour demo only; crew sign-in needs the private field service in `field-server/`, which is not part of GitHub Pages and stores no data in this repository. See `field-app/README.md` for running, testing, the data model, deployment and rollback.

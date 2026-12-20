@@ -1,0 +1,18 @@
+{
+ "name": "OpenBatch Field Record",
+ "short_name": "Field Record",
+ "description": "Track each load from first water contact through placement, testing and review.",
+ "id": "/field-app/",
+ "start_url": "./#/clock",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#123B32",
+ "theme_color": "#123B32",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+  {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+ ]
+}
