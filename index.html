@@ -543,6 +543,28 @@ section[id],[id=join]{scroll-margin-top:72px}
 @media(max-width:1100px){.links>a,.links>.dd>a{padding:0 9px}.nav .logo .obwm{width:146px}.nav .ncta{padding:0 13px 0 15px}}
 @media(max-width:1080px){.links{display:none}.nav .ncta{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}.nav .in{grid-template-columns:minmax(0,1fr) auto}.nav .logo .obwm{width:168px}}
 @media(prefers-reduced-motion:reduce){.nav,.nav .in,.links a,.nav .ncta,.nav .ncta svg,.ddc{transition:none}}
+/* ---- Kevin's review fixes A1–A7, Dec 20 2026 (adapted to the brief revision) ---- */
+@media(max-width:700px){
+ [data-page=home] .hero .pad{padding-top:18px}
+ [data-page=home] .hgrid{gap:18px}
+ [data-page=home] .hgrid>figure{order:-1;aspect-ratio:2/1}
+ #h-home{font-size:clamp(30px,8.4vw,36px)!important}
+ .pos{font-size:18px;margin-top:10px}
+ .lede-more{display:none}
+ .figdlg .in{overflow:auto;-webkit-overflow-scrolling:touch}
+ .figdlg .in img{width:220%!important;max-width:none!important;height:auto!important}
+ .figdlg .in::before{content:"Drag to move around the graphic";display:block;font-size:13px;color:var(--mut);padding:0 2px 8px}
+}
+.ms.pend .v{font-size:clamp(19px,1.8vw,22px);color:var(--mut)}
+.spk-por:not(:has(img)){display:none}
+.spk-hero .fhero:not(:has(.spk-por img)){grid-template-columns:minmax(0,1fr)}
+.cs img[src*="local528"],.pchain img[src*="local528"]{filter:contrast(1.9) brightness(.55)}
+.jump{background:var(--sf);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.jump .in{display:flex;gap:6px 22px;padding-block:6px;padding-inline:0;white-space:nowrap}
+.jump a{flex:none;color:var(--em);font-weight:600;font-size:15px;text-decoration:none;padding:12px 0;min-height:44px;box-sizing:border-box}
+.jump a:hover{text-decoration:underline}
+@media(min-width:900px){.jump{position:sticky;top:var(--navh,73px);z-index:30}}
+[data-page=field] section{scroll-margin-top:140px}
 /* ---- revision brief, Dec 20 2026 ---- */
 .chip{min-height:44px}
 @media(max-width:400px){.tl .row em{font-size:11.5px}.tl .row{height:28px}.panel:has(>.tl){overflow:hidden}}
@@ -617,11 +639,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <header class="nav">
  <div class="in">
   <a class="logo" href="#/" aria-label="OpenBatch home"><svg class="obwm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.9 115" aria-hidden="true"><g transform="translate(8 7) scale(.9)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g><path fill="#FFFFFF" transform="translate(111.000 72.000) scale(0.0312500 -0.0312500)" d="M765 -24C1166 -24 1468 270 1468 744C1468 1219 1166 1514 765 1514C364 1514 63 1219 63 744C63 272 364 -24 765 -24ZM765 248C535 248 373 428 373 744C373 1062 535 1242 765 1242C995 1242 1158 1062 1158 744C1158 428 995 248 765 248Z"/><path fill="#FFFFFF" transform="translate(158.194 72.000) scale(0.0312500 -0.0312500)" d="M104 -418H399V158H402C463 39 570 -22 709 -22C985 -22 1166 198 1166 529C1166 853 981 1078 711 1078C574 1078 463 1023 398 913H395V1056H104ZM633 218C484 218 385 340 385 529C385 717 484 840 633 840C776 840 869 727 869 529C869 331 776 218 633 218Z"/><path fill="#FFFFFF" transform="translate(195.794 72.000) scale(0.0312500 -0.0312500)" d="M586 -24C842 -24 1046 122 1085 332H816C789 250 710 197 595 197C440 197 350 298 345 454H1096V533C1096 855 887 1080 576 1080C273 1080 58 849 58 527C58 206 266 -24 586 -24ZM347 642C363 774 450 856 582 856C715 856 803 774 818 642Z"/><path fill="#FFFFFF" transform="translate(231.081 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C572 1078 465 1010 394 890V1056H104V0H399Z"/><path fill="#FFFFFF" transform="translate(267.900 72.000) scale(0.0312500 -0.0312500)" d="M111 0H742C1081 0 1264 171 1264 420C1264 632 1124 760 942 777V779C1106 820 1209 935 1209 1107C1209 1336 1029 1490 708 1490H111ZM412 242V639H704C859 639 950 561 950 437C950 313 857 242 699 242ZM412 871V1248H685C820 1248 903 1175 903 1059C903 944 820 871 685 871Z"/><path fill="#FFFFFF" transform="translate(308.500 72.000) scale(0.0312500 -0.0312500)" d="M427 -18C589 -18 680 46 736 149H740V0H1028V716C1028 942 862 1078 573 1078C283 1078 111 940 98 722H375C382 803 454 859 564 859C672 859 737 805 737 727V720C737 652 669 643 476 624C256 604 64 536 64 298C64 87 216 -18 427 -18ZM509 187C410 187 346 231 346 306C346 390 426 429 527 444C622 459 705 473 739 492V386C739 272 651 187 509 187Z"/><path fill="#FFFFFF" transform="translate(343.225 72.000) scale(0.0312500 -0.0312500)" d="M711 1056H495V1344H200V1056H18V825H200V280C200 88 307 0 539 0H711V231H598C518 231 495 254 495 326V825H711Z"/><path fill="#FFFFFF" transform="translate(366.169 72.000) scale(0.0312500 -0.0312500)" d="M588 -24C869 -24 1071 153 1084 397H797C778 286 711 214 592 214C444 214 355 335 355 527C355 720 443 842 592 842C710 842 784 769 799 661H1084C1065 907 866 1080 588 1080C271 1080 58 854 58 527C58 200 270 -24 588 -24Z"/><path fill="#FFFFFF" transform="translate(401.050 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/></svg></a>
-  <nav class="links" aria-label="Main"><a href="#/">Home</a><a href="#/field">Field Research</a><a href="#/research/library">Research Library</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><div class="dd"><a href="#/speaking">Education<svg class="ddc" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><div class="ddm" aria-label="Education"><a href="#/speaking/profile">Speaker profile</a><a href="#/speaking/topics">Presentation topics</a><a class="btn lime" href="#/speaking/invite">Invite David to Speak</a></div></div></nav>
+  <nav class="links" aria-label="Main"><a href="#/">Home</a><a href="#/field">Field Research</a><a href="#/research/library">Research Library</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><div class="dd"><a href="#/speaking">Education<svg class="ddc" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a><div class="ddm" aria-label="Education"><a href="#/speaking/profile">Speaker profile</a><a href="#/speaking/topics">Presentation topics</a><a href="#/speaking/invite">Invite David to Speak</a></div></div></nav>
   <a class="btn lime ncta" href="#/partners/join">Get Involved<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
  </div>
- <div class="drawer" id="drawer"><a href="#/">Home</a><a href="#/field">Field Research</a><a href="#/research/library">Research Library</a><a href="#/research">Research overview</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><a href="#/speaking">Education</a><a class="dr-inv" href="#/speaking/invite">Invite David to Speak</a><a href="#/partners/join">Get Involved</a><a class="dr-inv" href="mailto:build@openbatch.app">build@openbatch.app</a><a class="dr-inv" href="mailto:technical@openbatch.app">technical@openbatch.app</a></div>
+ <div class="drawer" id="drawer"><a href="#/">Home</a><a href="#/field">Field Research</a><a href="#/research/library">Research Library</a><a href="#/research">Research overview</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><a href="#/speaking">Education</a><a href="#/partners/join">Get Involved</a><a class="dr-inv" href="mailto:build@openbatch.app">build@openbatch.app</a><a class="dr-inv" href="mailto:technical@openbatch.app">technical@openbatch.app</a></div>
 </header>
 
 <div class="devprev" id="devPrev" hidden role="dialog" aria-modal="true" aria-label="Device preview">
@@ -638,7 +660,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div class="eyebrow">OpenBatch · Field research</div>
    <h1 id="h-home" tabindex="-1" style="margin-top:12px;max-width:15ch;font-size:clamp(38px,4.2vw,58px)">Better concrete. Tested in the field.</h1>
    <p class="pos">Open science. Batch concrete anywhere.</p>
-   <p class="lede">OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites. We publish what worked, what fell short and what still needs testing.</p>
+   <p class="lede">OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites.<span class="lede-more"> We publish what worked, what fell short and what still needs testing.</span></p>
    <div class="cta"><a class="btn lime" href="#/research/library">Explore the research</a><a class="btn line" href="#/partners/join">Become a partner</a></div>
    <p class="tlink hlink-d"><a href="#/field">See the Point Edwards results →</a></p>
   </div>
@@ -743,7 +765,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  </div></div>
 </section>
 
-<section class="band" aria-labelledby="h-learn">
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="#/field/learned">What we learned</a><a href="#/field/record">Phase I record</a><a href="#/field/specimens">Unreinforced specimens</a><a href="#/field/worktime">Working time</a><a href="#/field/onthejob">On the job</a><a href="#/field/monitoring">Monitoring</a><a href="#/field/carbon">Carbon</a><a href="#/field/phase2">Phase II</a></div></nav>
+<section class="band" id="learned" aria-labelledby="h-learn">
  <div class="in">
   <div class="eyebrow">Point Edwards Place · Phase I summary</div>
   <h2 id="h-learn" style="margin:8px 0 16px">What we learned</h2>
@@ -766,21 +789,21 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  </div>
 </section>
 
-<section class="band" style="background:var(--sf2)" aria-labelledby="h-ff">
+<section class="band" id="specimens" style="background:var(--sf2)" aria-labelledby="h-ff">
  <div class="in">
   <div class="head"><div><div class="eyebrow">Fiber-free baseline · preliminary</div><h2 id="h-ff" style="margin-top:8px">What the unreinforced specimens show</h2></div><p class="lede">The strength cylinders and shrinkage prisms contained no fibers, so these results describe the mixture itself. Both are project-reported: the original strength report and the comparator details are still being verified.</p></div>
   <div class="figgrid"><div data-vis="27R"></div><div data-vis="03AR"></div></div>
  </div>
 </section>
 
-<section class="band" aria-labelledby="h-win">
+<section class="band" id="worktime" aria-labelledby="h-win">
  <div class="in">
   <div class="head"><h2 id="h-win">How long the crew had to work it</h2><p class="lede">Elapsed times, as reported by the project team. Vicat set times measure the paste, not the concrete, and are shown separately.</p></div>
   <div class="panel"><div class="tl" id="timeline" role="img" aria-label="Timeline from 0:00 to 4:30: screeding within 1:00, visible bleeding until about 1:30, floating 1:30 to 2:00, edging at 2:15, broom finishing 2:30 to 2:45, Vicat initial set 2:45 and final set 4:30"></div></div>
  </div>
 </section>
 
-<section class="band" style="background:var(--sf2)" aria-labelledby="h-ph">
+<section class="band" id="onthejob" style="background:var(--sf2)" aria-labelledby="h-ph">
  <div class="in">
   <div class="head"><h2 id="h-ph">On the job</h2><p class="lede">Photographs from the placement. More of floating, edging and broom finishing will follow.</p></div>
   <div class="gal" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr)">
@@ -791,7 +814,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  </div>
 </section>
 
-<section class="band" aria-labelledby="h-instr">
+<section class="band" id="monitoring" aria-labelledby="h-instr">
  <div class="in libentry">
   <div>
    <div class="eyebrow">Proposed monitoring</div>
@@ -833,12 +856,6 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  </div>
 </section>
 
-<section class="band spk-teaser" aria-labelledby="h-spk-field">
- <div class="in">
-  <div><div class="eyebrow">Speaking &amp; Industry Education</div><h2 id="h-spk-field" style="margin-top:8px;max-width:22ch">Bring the Point Edwards story to your audience</h2></div>
-  <div><p style="font-size:18px">David Landrey coordinated the Phase I research and reporting. He presents what the placement showed, how it was documented and what Phase II will test, with each result labeled by its source.</p><div class="cta"><a class="btn lime spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/profile">Speaker profile</a></div></div>
- </div>
-</section>
 </div>
 
 <!-- ======================= RESEARCH ======================= -->
@@ -1154,7 +1171,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <h2 id="h-auth">Technical lead</h2>
    <p class="lede">Phase I data, technical publications and release decisions.</p>
   </div>
-  <div class="author"><div class="ini" aria-hidden="true">DL</div><div><b style="font-size:20px">David Landrey, CDT, LEED AP</b><div>Technical Manager, Masons Supply</div><div class="sm mut">Author, OpenBatch Technical Note OB-TN-001 and the Phase I executive summary</div><div class="author-cta"><a class="btn lime spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/profile" style="min-height:48px">Speaker profile</a></div></div></div>
+  <div class="author"><div class="ini" aria-hidden="true">DL</div><div><b style="font-size:20px">David Landrey, CDT, LEED AP</b><div>Technical Manager, Masons Supply</div><div class="sm mut">Author, OpenBatch Technical Note OB-TN-001 and the Phase I executive summary</div><div class="author-cta"><a class="btn line" href="#/speaking/profile" style="min-height:48px">Speaker profile</a></div></div></div>
  </div>
 </section>
 <section class="band" id="review" aria-labelledby="h-rvw">
@@ -1560,10 +1577,10 @@ $('#homeKpis').innerHTML=P.kpis.map((k,i)=>`<div class="kpi"><b aria-describedby
  const qh=Q.map((q,i)=>`<div class="qc"><div class="n">Question ${i+1}</div><h3>${q[0]}</h3><div class="qq">${q[1]}</div><p>${q[2]}</p></div>`).join('');$('#q4Home').innerHTML=qh;const qc=$('#q4Con');if(qc)qc.innerHTML=qh}
 $('#reportedObs').innerHTML=P.observations.map(o=>`<div><b>${esc(o[0])}</b>${esc(o[1])}</div>`).join('');
 const measures=[
- ['1','Constructability','How well it works','Not yet rated','Phase I is the descriptive baseline. Local 528 and GLY scoring starts in Phase II.',true],
+ ['1','Constructability','How well it works','Scored from Phase II','Phase I is the descriptive baseline. Local 528 and GLY scoring starts in Phase II.',true],
  ['2','Performance','Whether it meets requirements','3,110* / 4,050* psi','Reported at 28 and 59 days; original cylinder report pending. 430 psi flexural from one 14-day beam; 0.022%* free shrinkage at 56 days.',false],
- ['3','Economics','What it costs to install','Phase II','Installed cost, production rates and labor will be documented.',true],
- ['4','Carbon','Its documented footprint','Reconciling','Three-state accounting framework in place. Withdrawn estimate: 77.6%*, pending reconciliation of quantities, fiber use and benchmark.',true]];
+ ['3','Economics','What it costs to install','Documented in Phase II','Installed cost, production rates and labor will be documented.',true],
+ ['4','Carbon','Its documented footprint','After reconciliation','Three-state accounting framework in place. Withdrawn estimate: 77.6%*, pending reconciliation of quantities, fiber use and benchmark.',true]];
 const mHtml=measures.map(m=>`<div class="ms${m[5]?' pend':''}"><div class="n">Measure ${m[0]}</div><h3>${m[1]}</h3><div class="q">${m[2]}</div><div class="v">${flg(m[3])}</div><div class="c">${flg(m[4])}</div></div>`).join('');
 $('#measuresCon').innerHTML=mHtml;
 $('#recTable tbody').innerHTML=P.record.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`).join('');
@@ -1662,6 +1679,7 @@ window.addEventListener('hashchange',route);route();
 {const tpl=document.getElementById('ovwTpl');const fill=()=>{const pa=document.getElementById('printArea');if(pa&&!pa.dataset.custom)pa.innerHTML=tpl.innerHTML};fill();
  document.addEventListener('click',e=>{const b=e.target.closest('[data-print-ovw]');if(!b)return;const pa=document.getElementById('printArea');delete pa.dataset.custom;pa.innerHTML=tpl.innerHTML;window.print()});
  addEventListener('afterprint',()=>{const pa=document.getElementById('printArea');delete pa.dataset.custom;fill()})}
+{const nv=document.querySelector('.nav');const setH=()=>nv&&document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();addEventListener('resize',setH)}
 /* ---------- nav drawer ---------- */
 const btn=$('#menuBtn'),dr=$('#drawer');
 btn.addEventListener('click',()=>{const o=dr.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
