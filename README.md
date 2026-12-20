@@ -8,4 +8,4 @@ Static website for OpenBatch. No build step and no backend: the site is plain HT
 
 To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
-The Join and Speaking forms open the visitor's email app with a message to build@openbatch.app. There is no server-side form handling.
+The Join and Speaking forms open the visitor's email app with a message to the general inquiries inbox. Contact addresses are assembled in the browser only when a visitor clicks an email button, so they never appear in the page source. There is no server-side form handling.
