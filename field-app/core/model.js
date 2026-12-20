@@ -26,7 +26,7 @@ export const PERMS = {
   env: ['crew_lead', 'field_tech'],
   ticket: ['plant', 'crew_lead', 'field_tech'],
   lot: ['plant', 'crew_lead', 'field_tech'],
-  volume: ['crew_lead', 'field_tech'],
+  volume: ['crew_lead', 'field_tech', 'reviewer'],
   specimen: ['field_tech', 'lab'],
   custody: ['field_tech', 'lab'],
   labtest: ['lab'],
@@ -242,28 +242,49 @@ export function evaporation({ concF, airF, rh, windMph }) {
   return { kgm2h: kg, lbft2h: kg * 0.204816, method: 'Uno (1998) equation, as given in ACI 305R' };
 }
 
+// ---------------------------------------------------------------- numbers
+// A blank field is "not recorded", never zero. num() returns null for blank or invalid input.
+export const num = v => (v === '' || v == null || (typeof v === 'string' && !v.trim()) || !isFinite(Number(v))) ? null : Number(v);
+export const show = (v, digits, unit = '') => { const n = num(v); return n == null ? 'not recorded' : (digits == null ? String(n) : n.toFixed(digits)) + (unit ? ' ' + unit : ''); };
+
 // ---------------------------------------------------------------- volume
 // Uniform thickness: ft² × in ÷ 324 = yd³. Areas are distinct records, so a sum does not double count.
+// The comparison is computed only when every load has a ticketed quantity and every area has
+// both dimensions; otherwise it reports what is missing instead of a misleading difference.
 export const areaYd3 = (ft2, inches) => Number(ft2) * Number(inches) / 324;
 export function volumeSummary(pour, areas, loads, tickets, vol) {
-  const ticketed = tickets.length
-    ? tickets.reduce((s, t) => s + (Number(t.yd3) || 0), 0)
-    : loads.reduce((s, l) => s + (Number(l.yd3) || 0), 0);
-  const seen = new Set();
-  let geometric = 0;
+  const v = vol || {};
+  const missingTickets = [];
+  let ticketed = 0;
+  for (const l of loads) {
+    const tk = tickets.filter(t => t.loadId === l.id);
+    const q = tk.length ? tk.reduce((s, t) => (num(t.yd3) == null || s == null) ? null : s + num(t.yd3), 0) : num(l.yd3);
+    if (q == null) missingTickets.push(l.truckId + (l.tripNo > 1 ? ' trip ' + l.tripNo : '')); else ticketed += q;
+  }
+  // Tickets not tied to a load (older records) still count.
+  for (const t of tickets) if (!t.loadId || !loads.some(l => l.id === t.loadId)) { if (num(t.yd3) == null) missingTickets.push('ticket ' + t.ticketNo); else ticketed += num(t.yd3); }
+  const seen = new Set(), missingAreas = [];
+  let geometric = 0, measured = 0;
+  const thk = num(v.actualThk);
   for (const a of areas) {
     if (seen.has(a.id)) continue; seen.add(a.id);
-    if (Number(a.areaFt2) > 0 && Number(a.thicknessIn) > 0) geometric += areaYd3(a.areaFt2, a.thicknessIn);
+    if (num(a.areaFt2) == null || num(a.thicknessIn) == null || num(a.areaFt2) <= 0 || num(a.thicknessIn) <= 0) { missingAreas.push(a.name); continue; }
+    geometric += areaYd3(a.areaFt2, a.thicknessIn);
+    if (thk != null) measured += areaYd3(a.areaFt2, thk);
   }
-  const v = vol || {};
-  const diff = ticketed - geometric;
-  const pct = ticketed ? diff / ticketed * 100 : null;
-  const accounted = ['returned', 'wasted', 'sampled'].reduce((s, k) => s + (Number(v[k]) || 0), 0);
+  const hasLoads = loads.length > 0 || tickets.length > 0;
+  const incomplete = !hasLoads || missingTickets.length > 0 || missingAreas.length > 0 || !areas.length;
+  const diff = incomplete ? null : ticketed - geometric;
+  const pct = incomplete || !ticketed ? null : diff / ticketed * 100;
+  const explained = !!(v.explanation && v.explanation.trim());
   return {
-    ticketed, geometric, diff, pct, accounted,
-    delivered: v.delivered, returned: v.returned, wasted: v.wasted, sampled: v.sampled, measuredYield: v.measuredYield,
-    explained: !!(v.explanation && v.explanation.trim()),
-    needsExplanation: Math.abs(diff) > 0.005 && !(v.explanation && v.explanation.trim()),
+    ticketed: missingTickets.length ? null : ticketed, ticketedKnown: ticketed, geometric: missingAreas.length || !areas.length ? null : geometric,
+    measuredThicknessYd3: thk != null && !missingAreas.length ? measured : null,
+    diff, pct, incomplete, missingTickets, missingAreas,
+    delivered: num(v.delivered), returned: num(v.returned), wasted: num(v.wasted), sampled: num(v.sampled), measuredYield: num(v.measuredYield),
+    explained, verified: !!(v.verified && v.verified.at), verifiedBy: v.verified || null,
+    needsExplanation: !incomplete && Math.abs(diff) > 0.005 && !explained,
+    needsVerification: !(v.verified && v.verified.at),
   };
 }
 
@@ -322,6 +343,11 @@ export const parseScan = txt => {
 
 // ---------------------------------------------------------------- open items
 // Severity: block = stops verification; review = reviewer must decide; note = informational.
+export const DEFECT_STATUS = { same: 'No change', worse: 'Worse', better: 'Improved', repaired: 'Repaired', not_found: 'Not found' };
+export function defectStatus(notes, defectId) {
+  const c = (notes || []).filter(n => n.subtype === 'defectCheck' && n.defectId === defectId).sort((a, b) => String(a.checkedOn || a.eventAt).localeCompare(String(b.checkedOn || b.eventAt)));
+  return { checks: c, last: c[c.length - 1] || null };
+}
 export function openItems(d) {
   const items = [];
   const add = (severity, text, ref) => items.push({ severity, text, ref });
@@ -336,6 +362,7 @@ export function openItems(d) {
   }
   for (const s of d.specimens) {
     if (s.fiber === 'unknown') add('block', `${s.label}: fiber unknown, review required`, { tab: 'spec', id: s.id });
+    if (!s.fiber) add('block', `${s.label}: fiber status not recorded`, { tab: 'spec', id: s.id });
   }
   for (const t of d.labtests) {
     const s = d.specimens.find(x => x.id === t.specimenId);
@@ -350,9 +377,26 @@ export function openItems(d) {
     }
   }
   const vs = volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);
-  if (vs.needsExplanation) add('block', `Volume: ${vs.ticketed.toFixed(2)} yd³ ticketed vs ${vs.geometric.toFixed(2)} yd³ geometric (${vs.diff.toFixed(2)} yd³${vs.pct == null ? '' : ', ' + vs.pct.toFixed(2) + '%'}). Explanation needed.`, { tab: 'read', id: 'volume' });
+  if (vs.incomplete) add('block', `Volume cannot be reconciled yet: ${[vs.missingTickets.length && 'no ticketed quantity for ' + vs.missingTickets.join(', '), vs.missingAreas.length && 'missing dimensions for ' + vs.missingAreas.join(', '), !d.areas.length && 'no placement area'].filter(Boolean).join('; ')}. No difference is shown until it is complete.`, { tab: 'read', id: 'volume' });
+  else if (vs.needsExplanation) add('block', `Volume: ${vs.ticketed.toFixed(2)} yd³ ticketed vs ${vs.geometric.toFixed(2)} yd³ geometric (${vs.diff.toFixed(2)} yd³${vs.pct == null ? '' : ', ' + vs.pct.toFixed(2) + '%'}). Explanation needed.`, { tab: 'read', id: 'volume' });
+  if (!vs.incomplete && vs.needsVerification) add('block', 'Calculated and actual placement quantities not yet verified', { tab: 'read', id: 'volume' });
   for (const lot of d.lots) if (lot.epdMatch !== 'matched') add('block', `Binder lot ${lot.lotNo}: EPD match open. Carbon calculation held.`, { tab: 'read', id: lot.id });
   for (const t of d.tickets) if (t.ocr === 'unconfirmed') add('review', `Ticket ${t.ticketNo}: quantities not yet checked against the photo`, { tab: 'read', id: t.id });
+  // Curing and defects: what is missing is listed, never assumed.
+  const notes = d.notes || [];
+  const placed = ev.some(e => ['placement_start', 'placement_end', 'screed', 'float'].includes(e.type));
+  const cureEv = ev.find(e => e.type === 'cure_start');
+  if (placed && !notes.some(n => n.subtype === 'curing')) add(cureEv ? 'note' : 'review', cureEv ? 'Curing start logged; method and temperatures not documented in the curing log' : 'No curing record yet: method, start time and temperatures not documented', { tab: 'rec', id: 'curing' });
+  for (const c of notes.filter(n => n.subtype === 'curing')) {
+    const miss = [!c.startedAt && 'start time', c.minF == null || c.minF === '' ? 'minimum temperature' : '', c.maxF == null || c.maxF === '' ? 'maximum temperature' : ''].filter(Boolean);
+    if (miss.length) add('note', `Curing (${c.method || 'method not recorded'}): ${miss.join(', ')} not recorded`, { tab: 'rec', id: c.id });
+  }
+  for (const df of notes.filter(n => n.subtype === 'defect')) {
+    const checks = notes.filter(n => n.subtype === 'defectCheck' && n.defectId === df.id).sort((a, b) => String(a.checkedOn || a.eventAt).localeCompare(String(b.checkedOn || b.eventAt)));
+    const last = checks[checks.length - 1];
+    if (!last) add('note', `${df.defect || 'Defect'}${df.size ? ' (' + df.size + ')' : ''}: no follow-up inspection recorded`, { tab: 'rec', id: df.id });
+    else if (last.status === 'worse') add('review', `${df.defect || 'Defect'}: worse at follow-up on ${last.checkedOn || 'an unrecorded date'}`, { tab: 'rec', id: last.id });
+  }
   for (const r of d.ratings) {
     const a = assessRating(r);
     if (!r.submittedAt) add('note', 'Your constructability ratings are not submitted', { tab: 'rate', id: r.id });
@@ -375,9 +419,61 @@ export function toCSV(rows, cols) {
 }
 
 // Fields never written to a public export.
-export const PRIVATE_FIELDS = ['createdBy', 'enteredBy', 'evaluatorId', 'evaluatorName', 'technician', 'cost', 'laborRate', 'device', 'gps', 'notesPrivate', 'blobId'];
+export const PRIVATE_FIELDS = ['createdBy', 'enteredBy', 'evaluatorId', 'evaluatorName', 'technician', 'cost', 'laborRate', 'device', 'gps', 'notesPrivate', 'blobId', 'photoBlobId', 'ocrRaw', 'checkedBy'];
 export function redact(entry) {
   const o = {};
   for (const [k, v] of Object.entries(entry)) if (!PRIVATE_FIELDS.includes(k)) o[k] = v;
   return o;
+}
+
+// ---------------------------------------------------------------- release gate and verification
+// Nothing marked "block" can be released. Items needing review may be released only as
+// unverified figures, each carrying its asterisk note.
+export const releaseBlockers = d => openItems(d).filter(i => i.severity === 'block');
+
+// Build the per-pour view the rules expect, from a flat list of entries (used by the service).
+export function pourData(entries, pourId, conflicts = []) {
+  const of = k => entries.filter(e => e.kind === k && e.pourId === pourId);
+  const specimens = of('specimen'); const sids = new Set(specimens.map(s => s.id));
+  return {
+    pour: entries.find(e => e.id === pourId), areas: of('area'), loads: of('load'), events: of('event'),
+    corrections: entries.filter(e => e.kind === 'correction'), specimens,
+    custody: entries.filter(e => e.kind === 'custody' && sids.has(e.specimenId)), labtests: entries.filter(e => e.kind === 'labtest' && sids.has(e.specimenId)),
+    readings: of('reading'), env: of('env'), tickets: of('ticket'), lots: of('lot'), volume: of('volume')[0] || null,
+    ratings: of('rating').filter(r => r.submittedAt), media: of('media'), notes: of('note'), conflicts,
+  };
+}
+
+// Verification status of each figure for publication. Every figure that is not verified
+// carries a note that is shown beside it with an asterisk.
+export function figures(d) {
+  const out = [];
+  const groups = readingGroups(d.readings);
+  for (const g of groups) for (const r of g.readings) out.push({
+    id: r.id, measure: (READING_TYPES[r.type] || {}).name || r.type, value: num(r.value), unit: r.unit, load: r.loadId, source: r.sourceLabel, method: r.method, at: r.eventAt,
+    status: g.discrepancy ? 'under review' : 'reported', verified: false,
+    note: g.discrepancy ? `Differs from ${g.readings.filter(x => x !== r).map(x => x.value + ' ' + x.unit + ' (' + x.sourceLabel + ')').join(', ')}. ${g.comparability}. Both kept; not averaged.` : 'Field measurement as reported; not independently verified.',
+  });
+  const vs = volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);
+  const vnote = vs.incomplete ? 'Incomplete: ' + [...vs.missingTickets, ...vs.missingAreas].join(', ') : vs.verified ? `Verified by ${vs.verifiedBy.role || 'reviewer'} ${String(vs.verifiedBy.at).slice(0, 10)}${vs.explained ? '. ' + d.volume.explanation : ''}` : 'Calculated and actual quantities not yet verified';
+  out.push({ id: 'volume-ticketed', measure: 'Volume, ticketed', value: vs.ticketed, unit: 'yd³', status: vs.incomplete ? 'incomplete' : vs.verified ? 'verified' : 'under review', verified: vs.verified && !vs.incomplete, note: vnote, source: 'Batch tickets' });
+  out.push({ id: 'volume-geometric', measure: 'Volume, geometric estimate', value: vs.geometric, unit: 'yd³', status: vs.incomplete ? 'incomplete' : vs.verified ? 'verified' : 'under review', verified: vs.verified && !vs.incomplete, note: 'Area × thickness ÷ 324. ' + vnote, source: 'Calculated' });
+  for (const t of d.labtests) {
+    const s = d.specimens.find(x => x.id === t.specimenId); if (!s) continue;
+    for (const v of t.results || []) out.push({ id: t.id, measure: v.kind + ', ' + s.label, value: num(v.value), unit: v.unit, age_days: t.testedAt ? ageDays(s.castAt, t.testedAt) : null, nominal_age_days: Number(s.nominalAgeDays), status: s.fiber === 'unknown' || !s.fiber ? 'under review' : t.attachmentRights === 'public' ? 'primary report' : 'reported', verified: false, note: [ageLabel(Number(s.nominalAgeDays), s.castAt, t.testedAt), 'Fiber: ' + (s.fiber || 'not recorded'), t.reportId ? 'Report ' + t.reportId : 'No report ID', t.exception].filter(Boolean).join('. '), source: 'Laboratory' });
+  }
+  return out;
+}
+
+// Map a released Field Record dataset onto the OpenBatch Platform's record shapes
+// (data/ob-ds-*.json: platform.measurements, platform.reviews, platform.rqLinks), so approved
+// data can populate the platform, library and reports without retyping.
+export const RQ_LINKS = { slump: 'OB-RQ-003', spread: 'OB-RQ-003', air: 'OB-RQ-003', conc_temp: 'OB-RQ-003', labtest: 'OB-RQ-002', fci: 'OB-RQ-004', volume: 'OB-RQ-005' };
+export function toPlatformRecords(release) {
+  const f = release.figures || [];
+  return {
+    schema: 'openbatch.field-record.platform-import/1', source: { pour: release.pour && release.pour.id, version: release.version, releasedAt: release.releasedAt },
+    measurements: f.filter(x => x.value != null).map(x => ({ id: 'fr-' + x.id, measure: x.measure, value: x.value, unit: x.unit, age_days: x.age_days ?? 0, status: x.status, note: x.note, source: x.source })),
+    reviews: (release.openItems || []).map((i, n) => ({ id: 'FR-' + String(n + 1).padStart(2, '0'), sev: i.severity === 'block' ? 'high' : i.severity === 'review' ? 'medium' : 'low', status: 'Open', area: { clock: 'field', spec: 'lab', read: 'field', rate: 'fci', rec: 'field' }[i.ref.tab] || 'field', t: i.text })),
+  };
 }

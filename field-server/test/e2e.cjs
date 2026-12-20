@@ -10,7 +10,7 @@ const results = [];
 async function scenario(name, fn) {
   const t0 = Date.now();
   try { await fn(); results.push(['PASS', name, Date.now() - t0]); }
-  catch (e) { results.push(['FAIL', name, Date.now() - t0, e.message.split('\n').slice(0,3).join(' | ')]); if (global.__shot) await global.__shot(name).catch(() => {}); }
+  catch (e) { results.push(["FAIL", name, Date.now() - t0, e.message.split("\n").slice(0,8).join(" | ")]); if (global.__shot) await global.__shot(name).catch(() => {}); }
 }
 
 (async () => {
@@ -158,7 +158,9 @@ async function scenario(name, fn) {
     await p.goto(APP + '#/rec');
     const oi = await p.locator('.openl').innerText();
     assert.match(oi, /Slump, T1 reported two ways: 5.5 in .* vs 6.0 in/);
-    assert.match(oi, /30.00 yd³ ticketed vs 29.32 yd³ geometric \(0.68 yd³, 2.26%\)/);
+    // The trip added above has no ticketed quantity yet, so no difference may be shown.
+    assert.match(oi, /Volume cannot be reconciled yet: no ticketed quantity for T1/);
+    assert.doesNotMatch(oi, /ticketed vs/);
     assert.match(oi, /EPD match open. Carbon calculation held/);
     await p.locator('.openl button[data-id=demo-rd-1]').click();
     await p.waitForTimeout(300);
@@ -188,11 +190,95 @@ async function scenario(name, fn) {
     assert.ok(pre.includes('Discharge, T1'), 'released photo listed');
   });
 
+  await scenario('Curing log, defect follow-ups and glove mode: gaps listed, original defect kept, larger targets', async () => {
+    await setDemoRole(p, 'Crew lead');
+    await p.goto(APP + '#/rec');
+    assert.match(await p.locator('.openl').innerText(), /No curing record yet|Curing start logged/);
+    await p.locator('details[data-open=curing] summary').click();
+    await p.click('[data-act=addNote][data-k=curing]');
+    await dlg(p).locator('select[name=method]').selectOption('Wet burlap');
+    await dlg(p).locator('input[name=startedAt]').fill('2026-10-02T11:30');
+    await dlg(p).locator('input[name=minF]').fill('48');
+    await dlg(p).locator('button[value=ok]').click(); await p.waitForTimeout(300);
+    let oi = await p.locator('.openl').innerText();
+    assert.doesNotMatch(oi, /No curing record yet/);
+    assert.match(oi, /Curing \(Wet burlap\): maximum temperature not recorded/);
+    const cu = (await entries(p)).find(e => e.kind === 'note' && e.subtype === 'curing');
+    assert.equal(cu.maxF, null, 'blank stays null, not zero'); assert.equal(cu.minF, 48); assert.match(cu.startedAt, /^2026-10-02T/);
+    await p.locator('details[data-open=defect] summary').click();
+    await p.click('[data-act=addNote][data-k=defect]');
+    await dlg(p).locator('input[name=size]').fill('hairline, 0.6 m');
+    await dlg(p).locator('button[value=ok]').click(); await p.waitForTimeout(300);
+    assert.match(await p.locator('.openl').innerText(), /Crack \(hairline, 0.6 m\): no follow-up inspection recorded/);
+    await p.click('[data-act=defectCheck]');
+    await dlg(p).locator('select[name=status]').selectOption('worse');
+    await dlg(p).locator('input[name=size]').fill('0.9 m');
+    await dlg(p).locator('button[value=ok]').click(); await p.waitForTimeout(300);
+    oi = await p.locator('.openl').innerText();
+    assert.match(oi, /Crack: worse at follow-up/);
+    const df = (await entries(p)).filter(e => e.subtype === 'defect');
+    assert.equal(df.length, 1); assert.equal(df[0].size, 'hairline, 0.6 m', 'original observation unchanged');
+    assert.match(await p.locator('[data-open=defect]').innerText(), /Worse/);
+    await p.click('[data-act=menu]'); await dlg(p).locator('button[value=field]').click(); await p.waitForTimeout(200);
+    assert.ok(await p.evaluate(() => document.documentElement.classList.contains('fieldmode')));
+    await p.reload(); await p.waitForSelector('#shell');
+    assert.ok(await p.evaluate(() => document.documentElement.classList.contains('fieldmode')), 'persists after reload');
+    const small = await p.evaluate(() => [...document.querySelectorAll('.b, .tabs a')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 56).length);
+    assert.equal(small, 0, 'all buttons and tabs at least 56 px in glove mode');
+    const ow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.ok(ow <= 0, 'no overflow in glove mode');
+    await p.click('[data-act=menu]'); await dlg(p).locator('button[value=field]').click(); await p.waitForTimeout(200);
+  });
+
   await scenario('Demo resets to the sample', async () => {
     await p.goto(APP + '#/rec');
     await p.click('[data-act=resetDemo]'); await dlg(p).locator('button[value=ok]').click(); await p.waitForTimeout(600);
     const e = await entries(p);
     assert.ok(!e.some(x => x.kind === 'reading' && x.value === '5.0'));
+    await p.goto(APP + '#/rec');
+    const oi = await p.locator('.openl').innerText();
+    assert.match(oi, /30.00 yd³ ticketed vs 29.32 yd³ geometric \(0.68 yd³, 2.26%\)/);
+    assert.match(oi, /Calculated and actual placement quantities not yet verified/);
+    const rel = p.locator('[data-act=transition][data-a=release]');
+    if (await rel.count()) assert.equal(await rel.isDisabled(), true, 'release not available while blockers remain');
+  });
+
+  await scenario('Scan ticket: on-device OCR proposes values with source lines; corrections and the original photo are kept', async () => {
+    const tp = await dctx.newPage();
+    const txt = fs.readFileSync(path.join(__dirname, 'fixtures', 'ticket-sample.txt'), 'utf8');
+    await tp.setViewportSize({ width: 1100, height: 700 });
+    await tp.setContent(`<body style="margin:0;background:#fff"><pre id="t" style="font:24px/1.5 'DejaVu Sans Mono',monospace;color:#111;padding:30px;margin:0;display:inline-block">${txt.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre></body>`);
+    const img = path.join(os.tmpdir(), 'obfr-ticket.png');
+    await tp.locator('#t').screenshot({ path: img }); await tp.close();
+    await setDemoRole(p, 'Crew lead');
+    await pickLoad(p, 'T3');
+    await p.goto(APP + '#/read');
+    await p.locator('details[data-open=tix] summary').click();
+    await p.click('[data-act=scanTicket]');
+    await dlg(p).locator('input[name=photo]').setInputFiles(img);
+    await dlg(p).locator('button[value=ok]').click();
+    await p.waitForSelector('dialog[open] .ocrwrap', { timeout: 120000 });
+    const D = dlg(p);
+    assert.equal(await D.locator('input[name=t_ticketNo]').inputValue(), '558812');
+    assert.equal(await D.locator('input[name=t_mixId]').inputValue(), 'SSC-4000-F');
+    assert.equal(Number(await D.locator('input[name=t_batchYd3]').inputValue()), 9.5);
+    assert.equal(Number(await D.locator('input[name=t_jobsiteWaterGal]').inputValue()), 8);
+    assert.match(await D.locator('textarea[name=t_cementitious]').inputValue(), /SLAG CEMENT GGBFS 4925 lb/);
+    assert.match(await D.locator('textarea[name=t_admixtures]').inputValue(), /HRWR 38.5 oz/);
+    assert.match(await D.locator('.ocrsrc').first().innerText(), /Read from|Not read/);
+    await D.locator('input[name=t_plant]').fill('04');
+    await D.locator('button[value=ok]').click();
+    await p.waitForTimeout(400);
+    const tk = (await entries(p)).filter(e => e.kind === 'ticket' && e.ticketNo === '558812');
+    assert.equal(tk.length, 1);
+    assert.equal(tk[0].ocr, 'confirmed'); assert.equal(tk[0].yd3, 9.5); assert.equal(tk[0].waterAddedGal, 8);
+    assert.ok(tk[0].ocrRaw && /558812/.test(tk[0].ocrRaw), 'raw OCR text kept');
+    assert.deepEqual(tk[0].ocrCorrections.map(c => c.field), ['plant']);
+    assert.equal(tk[0].ocrCorrections[0].read, '04 North Yard');
+    const blob = await p.evaluate(id => new Promise(ok => { const r = indexedDB.open('obfr-demo-v1'); r.onsuccess = () => { const q = r.result.transaction('blobs').objectStore('blobs').get(id); q.onsuccess = () => ok(q.result ? { size: q.result.blob.size, mime: q.result.mime } : null); }; }), tk[0].photoBlobId);
+    assert.ok(blob && blob.size > 10000 && blob.mime === 'image/png', 'original photo stored unchanged');
+    assert.match(await p.locator('.item', { hasText: '558812' }).innerText(), /1 value corrected after reading/);
+    const pub = (await p.evaluate(() => import('./core/model.js').then(M => M.redact({ ocrRaw: 'x', photoBlobId: 'b', ticketNo: '1' }))));
+    assert.deepEqual(pub, { ticketNo: '1' }, 'raw text and photo id are private fields');
   });
 
   if (shotsDir) {
@@ -310,6 +396,51 @@ async function scenario(name, fn) {
   });
 
   const B = await newPage();
+  await scenario('Interrupted sync: the service applies the batch but the reply is lost; retry adds no duplicate', async () => {
+    let cut = 0;
+    await A.p.route('**/api/projects/*/ops', async route => { const r = await route.fetch(); cut++; await route.abort('connectionreset'); void r; });
+    await A.p.click('[data-type=discharge_end]'); await A.p.waitForTimeout(1500);
+    assert.ok(cut >= 1, 'the reply was cut at least once');
+    const st = (await entries(A.p)).find(e => e.kind === 'event' && e.type === 'discharge_end');
+    assert.notEqual(st._sync, 'synced', 'not shown as server-confirmed while the reply is lost');
+    assert.match(await A.p.locator('#h-log + ul').innerText(), /Pending sync|Failed/);
+    await A.p.unroute('**/api/projects/*/ops');
+    await A.p.evaluate(() => dispatchEvent(new Event('online')));
+    await A.p.waitForTimeout(2000);
+    const st2 = (await entries(A.p)).find(e => e.kind === 'event' && e.type === 'discharge_end');
+    assert.equal(st2._sync, 'synced');
+    const s = await snapshot(await apiTok('lead@pilot.test'));
+    assert.equal(s.entries.filter(e => e.kind === 'event' && e.type === 'discharge_end').length, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM revisions WHERE kind='event'").get().n, 3, 'applied exactly once');
+  });
+
+  await scenario('Device restart: browser fully closed offline and relaunched; sign-in, entries and queue survive; sync once on reconnect', async () => {
+    const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'obfr-profile-'));
+    let pc = await chromium.launchPersistentContext(udd, { viewport: { width: 390, height: 844 } });
+    let pp = pc.pages()[0] || await pc.newPage(); pp.on('pageerror', e => errors.push(e.message));
+    await signIn(pp, 'lead@pilot.test');
+    await pp.reload(); await pp.waitForSelector('#shell'); await pp.waitForTimeout(800);
+    await pc.setOffline(true);
+    await pp.goto(APP + '#/read'); await pp.waitForSelector('#shell');
+    await pp.locator('details[data-open=env] summary').click();
+    await pp.click('[data-act=addEnv]');
+    await dlg(pp).locator('input[name=ambientF]').fill('61'); await dlg(pp).locator('input[name=rh]').fill('72'); await dlg(pp).locator('input[name=instrument]').fill('Kestrel 3000 (fictional)');
+    await dlg(pp).locator('button[value=ok]').click(); await pp.waitForTimeout(300);
+    await pc.close();                                   // the whole browser process ends
+    pc = await chromium.launchPersistentContext(udd, { viewport: { width: 390, height: 844 }, offline: true });
+    pp = pc.pages()[0] || await pc.newPage(); pp.on('pageerror', e => errors.push(e.message));
+    await pp.goto(APP + '#/read'); await pp.waitForSelector('#shell');
+    assert.match(await pp.locator('.top .net').innerText(), /Offline · 1 unsynced/);
+    const e1 = (await entries(pp)).filter(e => e.kind === 'env' && e.ambientF === 61);
+    assert.equal(e1.length, 1); assert.equal(e1[0]._sync, 'pending');
+    await pc.setOffline(false);
+    await pp.evaluate(() => dispatchEvent(new Event('online'))); await pp.waitForTimeout(2000);
+    const s = await snapshot(await apiTok('lead@pilot.test'));
+    assert.equal(s.entries.filter(e => e.kind === 'env' && e.ambientF === 61).length, 1);
+    assert.equal((await entries(pp)).find(e => e.kind === 'env' && e.ambientF === 61)._sync, 'synced');
+    await pc.close();
+  });
+
   await scenario('Two devices edit the volume record: both survive; reviewer reconciles with a reason and history', async () => {
     await A.p.goto(APP + '#/read');
     await A.p.fill('[data-vol=returned]', '0.25'); await A.p.click('[data-act=saveVol]'); await A.p.waitForTimeout(1500);

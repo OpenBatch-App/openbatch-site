@@ -3,6 +3,7 @@ import * as M from './core/model.js';
 import { openStore, deleteStore } from './core/store.js';
 import { Api, syncNow, pull } from './core/sync.js';
 import { sampleEntries, samplePhotoSvg } from './core/sample.js';
+import * as TK from './core/ticket.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -27,7 +28,7 @@ const FIBER = { none: 'No fiber', fiber: 'Contains fiber', unknown: 'Unknown —
 const CUSTODY = { cast: 'Cast', transfer: 'Transferred', lab_receipt: 'Received at lab', test: 'Tested', disposition: 'Disposed' };
 const SYNC_LABEL = { demo: 'Demo · on this device', pending: 'Pending sync', syncing: 'Syncing', synced: 'Synced', conflict: 'Conflict', failed: 'Failed — retry', refused: 'Refused by service' };
 const MODULES = {
-  curing: { title: 'Curing and temperature log', fields: [['method', 'Protection or curing method', 'text'], ['tempF', 'Temperature', 'number', '°F'], ['location', 'Where measured', 'text']] },
+  curing: { title: 'Curing and temperature log', fields: [['method', 'Curing or protection method', 'select', [['', 'Not recorded'], 'Wet cure (water)', 'Wet burlap', 'Curing compound', 'Plastic sheet', 'Insulated blanket', 'Heated enclosure', 'None', 'Other']], ['startedAt', 'Curing started', 'datetime-local'], ['endedAt', 'Curing ended (blank if ongoing)', 'datetime-local'], ['minF', 'Minimum temperature', 'number', '°F'], ['maxF', 'Maximum temperature', 'number', '°F'], ['location', 'Where measured', 'text'], ['instrument', 'Instrument or logger', 'text']] },
   productivity: { title: 'Productivity, labor and equipment', private: true, fields: [['crewSize', 'Crew size', 'number', 'people'], ['laborHours', 'Labor hours', 'number', 'h'], ['equipmentHours', 'Equipment hours', 'number', 'h'], ['equipment', 'Equipment', 'text'], ['finishMinutes', 'Finishing duration', 'number', 'min']] },
   defect: { title: 'Defect mapping', fields: [['defect', 'Defect', 'select', ['Crack', 'Scaling', 'Discoloration', 'Popout', 'Surface defect', 'Other']], ['size', 'Size or extent', 'text']], plan: true },
   joint: { title: 'Joint observations', fields: [['jointType', 'Joint', 'select', ['Tooled', 'Sawcut', 'Construction joint', 'Isolation']], ['condition', 'Condition', 'text']] },
@@ -337,6 +338,8 @@ const localInput = iso => { const d = new Date(iso || Date.now()); const p = n =
 const t = iso => iso ? M.localTime(iso, tz()) : '—';
 const dt = iso => iso ? M.localDate(iso, tz()) + ', ' + M.localTime(iso, tz()) : '—';
 const syncChip = e => `<span class="sync ${e._sync || ''}">${esc(SYNC_LABEL[e._sync] || '')}${e._syncWhy ? ': ' + esc(e._syncWhy) : ''}</span>`;
+const ast = () => '<sup class="ast" aria-hidden="true">*</sup>';
+const astNote = t => `<span class="astn"><span aria-hidden="true">* </span>${esc(t)}</span>`;
 const by = e => e.createdBy ? esc(e.createdBy.name) + ' · ' + esc(M.ROLES[e.createdBy.role] || e.createdBy.role) : '';
 
 // ------------------------------------------------------------------ router and shell
@@ -523,7 +526,7 @@ VIEWS.spec = d => {
     return `<div class="item ${s.fiber === 'unknown' ? 'open' : ''}" data-id="${s.id}"><span><button class="link id" type="button" data-act="openSpec" data-id="${s.id}">${esc(s.label)}</button> <span class="lbl">${esc(SPEC_TYPES[s.type][0])} ${esc(s.dims)} · ${esc(loadName(loadById(s.loadId)))}</span><br>
      <span class="pill ${s.fiber === 'unknown' ? 'open' : 'mut'}">Fiber: ${esc(FIBER[s.fiber])}</span></span>
      <span class="r">${ts.length ? ts.map(x => esc(M.ageLabel(Number(s.nominalAgeDays), s.castAt, x.testedAt))).join('<br>') : `Nominal ${esc(s.nominalAgeDays)} d<br><b class="mono">${esc(M.localDate(M.dueDate(s.castAt, Number(s.nominalAgeDays)), tz()))}</b>`}</span>
-     <span class="meta"><span>Cast ${esc(t(s.castAt))}</span><span>${esc(last ? CUSTODY[last.step] : 'No custody entry')}</span><span>${esc(s.labDest || '')}</span>${syncChip(s)}</span></div>`;
+     <span class="meta"><span>Cast ${esc(t(s.castAt))}</span><span>${esc(last ? CUSTODY[last.step] : 'No custody entry')}</span><span>${esc(s.labDest || '')}</span>${(s._history || []).length ? `<button class="linkbtn" type="button" data-act="history" data-id="${s.id}">History (${s._history.length})</button>` : ''}${syncChip(s)}</span></div>`;
   }).join('') : `<div class="empty">No specimens from ${esc(loadName(d.load))} yet.${all.length ? ` <button class="linkbtn" type="button" data-act="scope" data-v="all">Show all loads (${all.length})</button>` : ''}</div>`}
    <p class="xs mut" style="margin:8px 0 0">Scheduled age and actual test time are stored separately. When they differ, the record shows both.</p></section>
   <section class="card" aria-labelledby="h-nsp"><h2 id="h-nsp">Add specimen</h2>
@@ -559,18 +562,19 @@ VIEWS.read = d => {
     const TT = M.READING_TYPES[g.type] || { name: g.type };
     const l = loadById(g.loadId);
     return `<div class="item ${g.discrepancy ? 'open' : ''}" data-id="${g.readings[0].id}"><span><b>${esc(TT.name)}</b> <span class="lbl">${esc(l ? loadName(l) : 'site')}</span> ${g.discrepancy ? '<span class="pill open">Two values · both kept</span>' : ''}</span>
-     <span class="vals">${g.readings.map(r => esc(r.value) + ' ' + esc(r.unit)).join(' / ')}</span>
+     <span class="vals">${g.readings.map(r => esc(r.value) + ' ' + esc(r.unit)).join(' / ')}${g.discrepancy ? ast() : ''}</span>
      <span class="meta">${g.readings.map(r => `<span data-id="${r.id}">${esc(r.value)} ${esc(r.unit)} · ${esc(r.sourceLabel)} · ${esc(t(r.eventAt))} · ${esc(r.method || '')}${r.samplingPoint ? ' · ' + esc(r.samplingPoint) : ''}</span>`).join('')}${g.discrepancy ? `<span>Difference ${esc(+g.difference.toFixed(3))} ${esc((M.READING_TYPES[g.type] || {}).units?.[0] || '')}. ${esc(g.comparability)}. Not averaged; flagged for review.</span>` : ''}</span></div>`;
   }).join('') : `<div class="empty">No readings for ${esc(loadName(d.load))} yet.</div>`}
   </section>
   <details class="card" ${S.open?.env ? 'open' : ''} data-open="env"><summary><h2>Weather and environment</h2></summary>
-   ${env.length ? env.map(e => `<div class="item" data-id="${e.id}"><span><b>${esc(t(e.eventAt))}</b> <span class="lbl">${esc(e.instrument || '')}</span></span><span class="r">${esc(e.ambientF)} °F air · ${esc(e.rh)}% RH</span><span class="meta"><span>Wind ${esc(e.windMph)} mph</span><span>Surface ${esc(e.surfaceF)} °F</span><span>Concrete ${esc(e.concF)} °F</span><span>Rain: ${esc(e.rain)}</span><span>${esc(e.protection)}</span></span></div>`).join('') : '<div class="empty">No conditions recorded.</div>'}
+   ${env.length ? env.map(e => { const ev = M.evaporation({ concF: M.num(e.concF), airF: M.num(e.ambientF), rh: M.num(e.rh), windMph: M.num(e.windMph) }); return `<div class="item ${ev && ev.lbft2h >= 0.2 ? 'open' : ''}" data-id="${e.id}"><span><b>${esc(t(e.eventAt))}</b> <span class="lbl">${esc(e.instrument || 'instrument not recorded')}</span></span><span class="r">${esc(M.show(e.ambientF, null, '°F'))} air · ${esc(M.show(e.rh, null, '% RH'))}</span><span class="meta"><span>Wind ${esc(M.show(e.windMph, null, 'mph'))}</span><span>Surface ${esc(M.show(e.surfaceF, null, '°F'))}</span><span>Concrete ${esc(M.show(e.concF, null, '°F'))}</span><span>Rain: ${esc(e.rain || 'not recorded')}</span>${e.protection ? `<span>${esc(e.protection)}</span>` : ''}<span>${ev ? `Evaporation ${ev.lbft2h.toFixed(3)} lb/ft²/h${ev.lbft2h >= 0.2 ? ' · at or above 0.2, where ACI 305R calls for precautions against plastic shrinkage cracking' : ''}` : 'Evaporation not computed for this entry'}</span>${syncChip(e)}</span></div>`; }).join('') : '<div class="empty">No conditions recorded.</div>'}
+   ${env.length > 1 ? (() => { const a = env.map(e => M.num(e.ambientF)).filter(x => x != null), c = env.map(e => M.num(e.concF)).filter(x => x != null); return `<p class="xs mut">${env.length} readings, ${esc(t(env[env.length - 1].eventAt))} to ${esc(t(env[0].eventAt))}.${a.length ? ` Air ${Math.min(...a)} to ${Math.max(...a)} °F.` : ''}${c.length ? ` Concrete ${Math.min(...c)} to ${Math.max(...c)} °F.` : ''}</p>`; })() : ''}
    <p class="sm" style="margin:10px 0">${evap ? `Evaporation rate <b>${evap.lbft2h.toFixed(3)} lb/ft²/h</b> (${evap.kgm2h.toFixed(2)} kg/m²/h) from the latest entry. Method: ${esc(evap.method)}.` : 'Evaporation not computed: needs concrete and air temperature, humidity and wind from one entry.'} Maturity is not computed and strength is never inferred without a validated, mix-specific calibration.</p>
-   ${can('env') ? '<button class="b sm" type="button" data-act="addEnv">Record conditions</button>' : ''}
+   ${can('env') ? `<button class="b sm" type="button" data-act="addEnv">${env.length ? 'Record conditions again' : 'Record conditions'}</button><span class="xs mut"> Repeat at least hourly and whenever the weather changes.</span>` : ''}
   </details>
   <details class="card" ${S.open?.tix ? 'open' : ''} data-open="tix"><summary><h2>Tickets and materials</h2></summary>
-   ${d.tickets.map(tk => `<div class="item ${tk.ocr === 'unconfirmed' ? 'open' : ''}" data-id="${tk.id}"><span><b class="id">${esc(tk.ticketNo)}</b> <span class="lbl">${esc(loadName(loadById(tk.loadId)))}</span></span><span class="r">${esc(tk.yd3)} yd³</span><span class="meta"><span>Water added: ${esc(tk.waterAddedGal || 'none recorded')}${tk.waterAddedGal ? ' gal' : ''}</span><span>Admixtures: ${esc(tk.admixtures || '—')}</span><span>Fiber: ${esc(tk.fiber || '—')}</span><span>Lot ${esc(tk.binderLot || '—')}</span>${tk.moisture ? `<span>Moisture correction: ${esc(tk.moisture)}</span>` : ''}<span>${tk.photoBlobId ? 'Photo kept privately' : 'No photo'}</span><span>${tk.ocr === 'unconfirmed' ? 'Quantities not yet checked against photo' : tk.ocr === 'confirmed' ? 'Checked against photo' : 'Entered by hand'}</span>${tk.ocr === 'unconfirmed' && can('ticket') ? `<button class="linkbtn" type="button" data-act="confirmTicket" data-id="${tk.id}">Mark checked</button>` : ''}${syncChip(tk)}</span></div>`).join('') || '<div class="empty">No tickets.</div>'}
-   ${can('ticket') ? '<div class="row" style="margin:10px 0"><button class="b sm" type="button" data-act="addTicket">Add ticket or batch</button></div>' : ''}
+   ${d.tickets.map(tk => `<div class="item ${tk.ocr === 'unconfirmed' ? 'open' : ''}" data-id="${tk.id}"><span><b class="id">${esc(tk.ticketNo)}</b> <span class="lbl">${esc(loadName(loadById(tk.loadId)))}</span></span><span class="r">${esc(M.show(M.num(tk.yd3), 2, 'yd³'))}</span><span class="meta"><span>Water added at site: ${tk.waterAddedGal === '' || tk.waterAddedGal == null ? 'not recorded' : esc(tk.waterAddedGal) + ' gal'}</span><span>Admixtures: ${esc(tk.admixtures || '—')}</span><span>Fiber: ${esc(tk.fiber || '—')}</span><span>Lot ${esc(tk.binderLot || '—')}</span>${tk.mixId ? `<span>Mix ${esc(tk.mixId)}</span>` : ''}${tk.producer || tk.plant ? `<span>${esc([tk.producer, tk.plant && 'plant ' + tk.plant].filter(Boolean).join(', '))}</span>` : ''}${tk.cementitious ? `<span>Cementitious: ${esc(tk.cementitious)}</span>` : ''}${tk.aggregates ? `<span>Aggregates: ${esc(tk.aggregates)}</span>` : ''}${(tk.ocrCorrections || []).length ? `<span>${tk.ocrCorrections.length} value${tk.ocrCorrections.length === 1 ? '' : 's'} corrected after reading</span>` : ''}${tk.moisture ? `<span>Moisture correction: ${esc(tk.moisture)}</span>` : ''}<span>${tk.photoBlobId ? `Photo kept privately <button class="linkbtn" type="button" data-act="viewPhoto" data-id="${tk.id}">View</button>` : 'No photo'}</span><span>${tk.ocr === 'unconfirmed' ? 'Quantities not yet checked against photo' : tk.ocr === 'confirmed' ? 'Checked against photo' : 'Entered by hand'}</span>${tk.ocr === 'unconfirmed' && can('ticket') ? `<button class="linkbtn" type="button" data-act="confirmTicket" data-id="${tk.id}">Mark checked</button>` : ''}${syncChip(tk)}</span></div>`).join('') || '<div class="empty">No tickets.</div>'}
+   ${can('ticket') ? '<div class="row" style="margin:10px 0"><button class="b sm p" type="button" data-act="scanTicket">Scan ticket</button><button class="b sm" type="button" data-act="addTicket">Type ticket</button></div>' : ''}
    <h3 style="margin:12px 0 4px;font-size:15px">Material lots</h3>
    ${d.lots.map(l => `<div class="item ${l.epdMatch !== 'matched' ? 'open' : ''}" data-id="${l.id}"><span><b>${esc(l.material)}</b> · lot <b class="mono">${esc(l.lotNo)}</b> <span class="lbl">${esc(l.supplier || '')}</span></span><span class="r"><span class="pill ${l.epdMatch === 'matched' ? 'ok' : 'open'}">${l.epdMatch === 'matched' ? 'EPD ' + esc(l.epdId) : 'EPD match open'}</span></span>${can('lot') ? `<span class="meta"><button class="linkbtn" type="button" data-act="epd" data-id="${l.id}">Match to EPD</button></span>` : ''}</div>`).join('') || '<div class="empty">No lots.</div>'}
    ${can('lot') ? '<button class="b sm" type="button" data-act="addLot" style="margin-top:8px">Add material lot</button>' : ''}
@@ -588,13 +592,16 @@ VIEWS.read = d => {
    <button class="b p w" type="button" data-act="saveReading">Save reading${f.type === 'amb_temp' ? '' : ' to ' + esc(loadName(dl))}</button>`}
   </section>
   <section class="card" aria-labelledby="h-vol" data-id="volume"><h2 id="h-vol">Volume reconciliation</h2>
-   <div class="kv"><div><span class="lbl">Ticketed (${d.tickets.length || d.loads.length})</span><b>${vs.ticketed.toFixed(2)} yd³</b></div><div><span class="lbl">Geometric estimate</span><b>${vs.geometric.toFixed(2)} yd³</b></div></div>
-   <table class="t" style="margin-top:10px"><thead><tr><th>Area</th><th class="n">ft²</th><th class="n">in</th><th class="n">yd³</th></tr></thead><tbody>${d.areas.map(a => `<tr data-id="${a.id}"><td>${esc(a.name)}</td><td class="n">${esc(a.areaFt2)}</td><td class="n">${esc(a.thicknessIn)}</td><td class="n">${M.areaYd3(a.areaFt2, a.thicknessIn).toFixed(2)}</td></tr>`).join('')}</tbody></table>
-   <p class="xs mut">Uniform thickness: ft² × in ÷ 324. Each area counts once. Full precision is kept; display rounds to 0.01.</p>
-   <p class="sm">${Math.abs(vs.diff) < 0.005 ? '<span class="pill ok">Agrees</span>' : `<span class="pill open">Difference ${vs.diff.toFixed(2)} yd³${vs.pct == null ? '' : ' · ' + vs.pct.toFixed(2) + '% of ticketed'}</span>`} The difference is never assigned to waste automatically.</p>
+   ${vs.incomplete ? `<p class="draftnote" role="note"><b>Incomplete.</b> ${esc([vs.missingTickets.length && 'No ticketed quantity for ' + vs.missingTickets.join(', ') + '.', vs.missingAreas.length && 'Missing area or thickness for ' + vs.missingAreas.join(', ') + '.', !d.areas.length && 'No placement area.'].filter(Boolean).join(' '))} No difference is calculated until every ticket and area is complete.</p>` : ''}
+   <div class="kv"><div><span class="lbl">Ticketed (${d.loads.length} load${d.loads.length === 1 ? '' : 's'})</span><b>${vs.ticketed == null ? `${vs.ticketedKnown.toFixed(2)} yd³${ast()}` : vs.ticketed.toFixed(2) + ' yd³' + (vs.verified ? '' : ast())}</b>${vs.ticketed == null ? astNote('Partial: ' + vs.missingTickets.join(', ') + ' missing') : vs.verified ? '' : astNote('Not yet verified')}</div><div><span class="lbl">Geometric estimate</span><b>${vs.geometric == null ? 'not calculated' : vs.geometric.toFixed(2) + ' yd³' + (vs.verified ? '' : ast())}</b>${vs.geometric == null ? '' : vs.verified ? '' : astNote('Not yet verified')}</div>
+   ${vs.measuredThicknessYd3 != null ? `<div><span class="lbl">At measured thickness</span><b>${vs.measuredThicknessYd3.toFixed(2)} yd³</b></div>` : ''}${['returned', 'wasted', 'sampled', 'delivered'].map(k => `<div><span class="lbl">${{ returned: 'Returned', wasted: 'Wasted', sampled: 'Testing samples', delivered: 'Delivered' }[k]}</span><b class="${vs[k] == null ? 'mut' : ''}" style="${vs[k] == null ? 'font-size:15px' : ''}">${esc(M.show(vs[k], 2, 'yd³'))}</b></div>`).join('')}</div>
+   <table class="t" style="margin-top:10px"><thead><tr><th>Area</th><th class="n">ft²</th><th class="n">in</th><th class="n">yd³</th></tr></thead><tbody>${d.areas.map(a => `<tr data-id="${a.id}"><td>${esc(a.name)}</td><td class="n">${esc(M.show(a.areaFt2))}</td><td class="n">${esc(M.show(a.thicknessIn))}</td><td class="n">${M.num(a.areaFt2) && M.num(a.thicknessIn) ? M.areaYd3(a.areaFt2, a.thicknessIn).toFixed(2) : '—'}</td></tr>`).join('')}</tbody></table>
+   <p class="xs mut">Uniform thickness: ft² × in ÷ 324. Each area counts once. Full precision is kept; display rounds to 0.01. A blank field means not recorded, never zero.</p>
+   ${vs.incomplete ? '' : `<p class="sm">${Math.abs(vs.diff) < 0.005 ? '<span class="pill ok">Agrees</span>' : `<span class="pill open">Difference ${vs.diff.toFixed(2)} yd³${vs.pct == null ? '' : ' · ' + vs.pct.toFixed(2) + '% of ticketed'}</span>`} The difference is never assigned to waste automatically.</p>`}
+   <p class="sm">${vs.verified ? `<span class="pill ok">Verified</span> by ${esc(vs.verifiedBy.name)} · ${esc(M.ROLES[vs.verifiedBy.role] || '')} · ${esc(dt(vs.verifiedBy.at))}` : '<span class="pill open">Not verified</span> Calculated and actual quantities need a crew lead or technical reviewer to verify them. Any later change clears the verification.'}</p>
    ${can('volume') ? `<div class="grid2">${[['delivered', 'Delivered'], ['returned', 'Returned'], ['wasted', 'Wasted'], ['sampled', 'Testing samples'], ['overEx', 'Over-excavation'], ['actualThk', 'Measured thickness', 'in'], ['measuredYield', 'Measured yield'], ['density', 'Fresh density', 'lb/ft³']].map(([k, l, u]) => `<label class="fld"><span>${l}</span><span class="unit"><input name="${k}" data-vol="${k}" inputmode="decimal" value="${esc(v[k] ?? '')}"><span class="u">${u || 'yd³'}</span></span></label>`).join('')}</div>
    <label class="fld ${vs.needsExplanation ? 'req' : ''}"><span>Explanation of the difference</span><textarea name="explanation" data-vol="explanation">${esc(v.explanation || '')}</textarea></label>
-   <button class="b sm p" type="button" data-act="saveVol">Save volume</button>${d.areas.length && can('area') ? ' <button class="b sm" type="button" data-act="addArea">Add placement area</button>' : ''}` : ''}
+   <button class="b sm p" type="button" data-act="saveVol">Save volume</button>${(role() === 'crew_lead' || role() === 'reviewer') && !vs.incomplete && !vs.verified ? ' <button class="b sm l" type="button" data-act="verifyVol">Verify quantities</button>' : ''}${d.volume && (d.volume._history || []).length ? ` <button class="linkbtn sm" type="button" data-act="history" data-id="${d.volume.id}">History (${d.volume._history.length})</button>` : ''}${d.areas.length && can('area') ? ' <button class="b sm" type="button" data-act="addArea">Add placement area</button>' : ''}` : ''}
   </section>
   <section class="card" aria-labelledby="h-co2"><h2 id="h-co2">Carbon accounting</h2>
    ${held ? `<p class="sm"><span class="pill open">Held</span> No material-specific carbon figure is calculated for this pour. ${[d.lots.some(l => l.epdMatch !== 'matched') && 'A binder lot is not matched to its EPD.', vs.needsExplanation && 'The volume difference is unexplained.', d.tickets.some(t => t.ocr === 'unconfirmed') && 'Ticket quantities are unchecked.'].filter(Boolean).join(' ')} Unreviewed quantities never become a published reduction claim.</p>` : '<p class="sm"><span class="pill ok">Inputs complete</span> Quantities can go to technical review. Carbon figures are calculated in the OpenBatch Platform after approval, not on this device.</p>'}
@@ -650,7 +657,7 @@ VIEWS.rec = d => {
   <section class="card" aria-labelledby="h-ph"><div class="h"><h2 id="h-ph">Photos · ${media.filter(m => m.release && m.release.status === 'released').length} of ${media.length} released</h2>${can('media') ? `<label class="b sm" style="cursor:pointer">Add photo<input type="file" accept="image/*" capture="environment" data-act="photo" class="sr"></label>` : ''}</div>
    ${media.length ? `<div class="phs">${media.map(m => `<button type="button" data-act="openPhoto" data-id="${m.id}"><img alt="${esc(m.caption)}" data-blob="${esc(m.blobId)}"><span>${esc(m.caption)}</span><span class="pill ${m.release && m.release.status === 'released' ? 'ok' : m.release && m.release.status === 'revoked' ? 'bad' : 'mut'}" style="margin:2px 6px 0">${esc({ released: 'Released', revoked: 'Revoked', private: 'Private' }[(m.release || {}).status || 'private'])}</span></button>`).join('')}</div>` : '<div class="empty">No photos.</div>'}
    <p class="xs mut" style="margin:8px 0 0">Every photo starts private. Release needs a documented scope and an authorized reviewer. Public copies are re-encoded without location metadata. Revoked photos leave later releases.</p></section>
-  <section class="card" aria-labelledby="h-gr"><h2 id="h-gr">Generated record</h2><div class="scroll"><table class="t"><thead><tr><th>Entry</th><th>Value</th><th>Evidence</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.entry)}</td><td>${esc(r.value)}</td><td class="xs">${esc(r.source)}</td><td><span class="pill ${r.status === 'Open item' ? 'open' : 'mut'}">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table></div>
+  <section class="card" aria-labelledby="h-gr"><h2 id="h-gr">Generated record</h2><div class="scroll"><table class="t"><thead><tr><th>Entry</th><th>Value</th><th>Evidence</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.entry)}</td><td>${esc(r.value)}${r.status === 'Open item' ? ast() : ''}${r.status === 'Open item' && r.note ? astNote(r.note) : ''}</td><td class="xs">${esc(r.source)}</td><td><span class="pill ${r.status === 'Open item' ? 'open' : r.status === 'Verified' ? 'ok' : 'mut'}">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table></div>
    <p class="xs mut">Linked: ${d.tickets.length} ticket${d.tickets.length === 1 ? '' : 's'}, ${d.labtests.length} lab test${d.labtests.length === 1 ? '' : 's'}, ${d.custody.length} custody entr${d.custody.length === 1 ? 'y' : 'ies'}, ${d.corrections.length} correction${d.corrections.length === 1 ? '' : 's'}.</p></section>
   ${Object.entries(MODULES).map(([k, m]) => moduleCard(k, m, d)).join('')}
   <section class="card" aria-labelledby="h-ex"><h2 id="h-ex">Exports</h2>
@@ -663,29 +670,34 @@ VIEWS.rec = d => {
 function transitionButtons(st) {
   const out = [];
   for (const [a, l] of [['submit', 'Send to technical review'], ['start_review', 'Start technical review'], ['approve', 'Approve this revision'], ['return', 'Return for correction'], ['release', 'Authorize public release']]) {
-    const c = M.checkTransition(a, st, role());
+    let c = M.checkTransition(a, st, role());
     if (!M.TRANSITIONS[a].from.includes(st)) continue;
+    if (a === 'release' && c.ok) { const bl = M.releaseBlockers(itemsInput(D())); if (bl.length) c = { ok: false, why: `${bl.length} item${bl.length === 1 ? '' : 's'} block release until resolved` }; }
     out.push(`<button class="b ${a === 'submit' ? 'l' : a === 'return' ? 'q' : 'p'}" type="button" data-act="transition" data-a="${a}" ${c.ok ? '' : 'disabled'} title="${esc(c.ok ? '' : c.why)}">${esc(l)}</button>${c.ok ? '' : `<span class="xs mut">${esc(c.why)}</span>`}`);
   }
   return out.join('') || '<span class="sm mut">Released. A new revision starts from a return for correction.</span>';
 }
 
+function defectLine(n, d) {
+  const { checks, last } = M.defectStatus(d.notes, n.id);
+  return `<br><span class="pill ${!last ? 'open' : last.status === 'worse' ? 'open' : 'mut'}">${last ? esc(M.DEFECT_STATUS[last.status]) + ' · ' + esc(last.checkedOn || '') : 'No follow-up yet'}</span>${checks.length > 1 ? ` <span class="xs mut">${checks.length} follow-ups: ${checks.map(c => esc(M.DEFECT_STATUS[c.status])).join(' → ')}</span>` : ''}${can('note') ? ` <button class="linkbtn" type="button" data-act="defectCheck" data-id="${n.id}">Record follow-up</button>` : ''}`;
+}
 function moduleCard(k, m, d) {
   const notes = d.notes.filter(n => n.subtype === k);
   return `<details class="card" data-open="${k}" ${S.open?.[k] ? 'open' : ''}><summary><h2>${esc(m.title)}${m.private ? ' <span class="pill mut">Private</span>' : ''}</h2><span class="sm mut">${notes.length}</span></summary>
-   ${notes.length ? notes.map(n => `<div class="item" data-id="${n.id}"><span>${m.fields.map(([f, l, , u]) => n[f] !== '' && n[f] != null ? `<b>${esc(l)}:</b> ${esc(n[f])}${typeof u === 'string' ? ' ' + esc(u) : ''}` : '').filter(Boolean).join(' · ')}${n.text ? ' · ' + esc(n.text) : ''}</span><span class="r xs">${esc(t(n.eventAt))}</span><span class="meta"><span>${esc((byId(n.areaId) || {}).name || 'No area')}</span>${n.planX != null ? `<span>Plan ${Math.round(n.planX)}%, ${Math.round(n.planY)}%</span>` : ''}<span>${by(n)}</span>${syncChip(n)}</span></div>`).join('') : '<div class="empty">Nothing recorded.</div>'}
+   ${notes.length ? notes.map(n => `<div class="item" data-id="${n.id}"><span>${m.fields.map(([f, l, ty, u]) => n[f] !== '' && n[f] != null ? `<b>${esc(l)}:</b> ${ty === 'datetime-local' ? esc(dt(n[f])) : esc(n[f])}${typeof u === 'string' ? ' ' + esc(u) : ''}` : '').filter(Boolean).join(' · ')}${n.text ? ' · ' + esc(n.text) : ''}${k === 'defect' ? defectLine(n, d) : ''}</span><span class="r xs">${esc(t(n.eventAt))}</span><span class="meta"><span>${esc((byId(n.areaId) || {}).name || 'No area')}</span>${n.planX != null ? `<span>Plan ${Math.round(n.planX)}%, ${Math.round(n.planY)}%</span>` : ''}<span>${by(n)}</span>${syncChip(n)}</span></div>`).join('') : '<div class="empty">Nothing recorded.</div>'}
    ${can('note') ? `<button class="b sm" type="button" data-act="addNote" data-k="${k}" style="margin-top:8px">Add entry</button>` : ''}
    ${m.private ? '<p class="xs mut">Cost and workforce data never appear in public exports.</p>' : ''}</details>`;
 }
 
 function recordRows(d) {
   const rows = [];
-  for (const l of d.loads) rows.push({ entry: `Water contact, ${loadName(l)}`, value: l.water && l.water.at ? t(l.water.at) : 'Unconfirmed', source: l.water ? (l.water.source + ' · ' + (l.createdBy || {}).role) : '', status: l.water && l.water.at && l.water.source !== 'estimated' ? 'Reported' : 'Open item' });
-  for (const e of d.eff) rows.push({ entry: `${M.EVENT_LABEL[e.type]}${e.loadId ? ', ' + loadName(loadById(e.loadId)) : ', ' + ((byId(e.areaId) || {}).name || '')}`, value: t(e.eventAt), source: 'Field observation · ' + M.ROLES[(e.createdBy || {}).role], status: e.override || e.backfilled ? 'Open item' : 'Reported' });
-  for (const g of M.readingGroups(d.readings)) rows.push({ entry: (M.READING_TYPES[g.type] || {}).name + (g.loadId ? ', ' + loadName(loadById(g.loadId)) : ''), value: g.readings.map(r => r.value + ' ' + r.unit).join(' / '), source: g.readings.map(r => r.sourceLabel).join(', '), status: g.discrepancy ? 'Open item' : 'Reported' });
-  rows.push({ entry: 'Specimens cast', value: `${d.specimens.length} (${d.specimens.filter(s => s.fiber === 'none').length} fiber-free, ${d.specimens.filter(s => s.fiber === 'unknown').length} unknown)`, source: 'Field technician', status: d.specimens.some(s => s.fiber === 'unknown') ? 'Open item' : 'Reported' });
+  for (const l of d.loads) rows.push({ entry: `Water contact, ${loadName(l)}`, value: l.water && l.water.at ? t(l.water.at) : 'Unconfirmed', source: l.water ? (l.water.source + ' · ' + (l.createdBy || {}).role) : '', status: l.water && l.water.at && l.water.source !== 'estimated' ? 'Reported' : 'Open item' , note: !(l.water && l.water.at) ? 'Water contact unconfirmed' : l.water.source === 'estimated' ? 'Estimated time' : '' });
+  for (const e of d.eff) rows.push({ entry: `${M.EVENT_LABEL[e.type]}${e.loadId ? ', ' + loadName(loadById(e.loadId)) : ', ' + ((byId(e.areaId) || {}).name || '')}`, value: t(e.eventAt), source: 'Field observation · ' + M.ROLES[(e.createdBy || {}).role], status: e.override || e.backfilled ? 'Open item' : 'Reported' , note: e.override ? 'Out of sequence: ' + e.override.reason : e.backfilled ? 'Entered late: ' + e.backfillReason : '' });
+  for (const g of M.readingGroups(d.readings)) rows.push({ entry: (M.READING_TYPES[g.type] || {}).name + (g.loadId ? ', ' + loadName(loadById(g.loadId)) : ''), value: g.readings.map(r => r.value + ' ' + r.unit).join(' / '), source: g.readings.map(r => r.sourceLabel).join(', '), status: g.discrepancy ? 'Open item' : 'Reported' , note: g.discrepancy ? 'Values differ; both kept. ' + g.comparability : '' });
+  rows.push({ entry: 'Specimens cast', value: `${d.specimens.length} (${d.specimens.filter(s => s.fiber === 'none').length} fiber-free, ${d.specimens.filter(s => s.fiber === 'unknown').length} unknown)`, source: 'Field technician', status: d.specimens.some(s => s.fiber === 'unknown') ? 'Open item' : 'Reported' , note: d.specimens.some(s => s.fiber === 'unknown') ? 'Fiber unknown for ' + d.specimens.filter(s => s.fiber === 'unknown').map(s => s.label).join(', ') : '' });
   const vs = M.volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);
-  rows.push({ entry: 'Volume, ticketed vs geometric', value: `${vs.ticketed.toFixed(2)} vs ${vs.geometric.toFixed(2)} yd³`, source: 'Tickets; area × thickness', status: vs.needsExplanation ? 'Open item' : 'Reported' });
+  rows.push({ entry: 'Volume, ticketed vs geometric', value: vs.incomplete ? 'Incomplete' : `${vs.ticketed.toFixed(2)} vs ${vs.geometric.toFixed(2)} yd³`, source: 'Tickets; area × thickness', status: vs.incomplete || vs.needsExplanation || !vs.verified ? 'Open item' : 'Verified', note: vs.incomplete ? 'Missing: ' + [...vs.missingTickets, ...vs.missingAreas].join(', ') : vs.verified ? '' : 'Not yet verified' });
   return rows;
 }
 
@@ -751,8 +763,9 @@ ACT.menu = async () => {
     title: 'Field Record', body: `<div class="pick">${items.map(([h, l]) => `<a class="b q" href="${h}">${l}</a>`).join('')}</div>
     <p class="sm">${S.mode === 'demo' ? 'Demo mode: sample data on this device only.' : `Signed in as ${esc(S.auth.user.name)}. Offline sign-in lasts ${S.cfg.offlineAuthHours} h after the last check with the service.`}</p>
     <p class="xs mut">Install: ${S.installEvt ? 'use the Install button below.' : 'on iPhone, Share → Add to Home Screen; on Android, the browser menu → Install app.'} Once opened online, the app works offline.</p>`,
-    buttons: [...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
+    buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
   });
+  if (r === 'field') { const on = document.documentElement.classList.toggle('fieldmode'); localStorage.setItem('obfr.fieldMode', on ? '1' : ''); toast(on ? 'Glove and sunlight mode on: larger targets, higher contrast' : 'Standard display'); }
   if (r === 'install') { S.installEvt.prompt(); S.installEvt = null; }
   if (r === 'leave') { localStorage.removeItem('obfr.mode'); S.store.close(); S.store = null; S.mode = null; location.hash = '#/start'; route(); }
   if (r === 'sync') doSync(false);
@@ -928,7 +941,7 @@ ACT.openSpec = async b => {
   if (r === 'test') await labTest(s);
 };
 async function custodyStep(s, preset) {
-  const r = preset ? { vals: { step: preset, note: '' } } : await ask({ title: 'Custody · ' + s.label, body: `${sel('step', 'Step', Object.entries(CUSTODY).filter(([k]) => k !== 'cast'))}${fld('note', 'Note (who received it, where)')}`, buttons: [['cancel', 'Cancel'], ['ok', 'Save', 'p']] });
+  const r = preset ? { vals: { step: preset, note: '' } } : await ask({ title: 'Custody · ' + s.label, body: `${sel('step', 'Step', Object.entries(CUSTODY).filter(([k]) => k !== 'cast'))}${fld('note', 'Note (who received it, where)')}`, buttons: [['cancel', 'Cancel'], ['ok', 'Save', 'p']], form: () => null });
   if (!r) return;
   const prior = D().custody.find(c => c.specimenId === s.id && c.step === r.vals.step && (r.vals.step === 'lab_receipt' || r.vals.step === 'disposition'));
   if (prior) return toast(`Duplicate scan: ${s.label} already ${CUSTODY[r.vals.step].toLowerCase()} at ${dt(prior.eventAt)}. No new entry created.`, true);
@@ -1012,7 +1025,7 @@ ACT.addEnv = async () => {
 ACT.addTicket = async () => {
   const d = D();
   const r = await ask({ title: 'Add ticket or batch record', body: `${sel('loadId', 'Load', d.loads.map(l => [l.id, loadName(l)]), S.ctx.loadId)}<label class="fld"><span>Ticket photo (kept private)</span><input type="file" name="photo" accept="image/*" capture="environment"></label>
-    <p class="xs mut">Text is not read automatically on this device. Type the quantities from the ticket; they are marked unchecked until someone compares them with the photo.</p>
+    <p class="xs mut">Typing by hand? Values are marked unchecked until someone compares them with the photo. To have the text read for you, use Scan ticket.</p>
     <div class="grid2">${fld('ticketNo', 'Ticket number', '', 'text', 'required')}${fld('yd3', 'Quantity', '', 'text', 'inputmode="decimal"', 'yd³')}${fld('waterAddedGal', 'Water added', '', 'text', 'inputmode="decimal"', 'gal')}${fld('moisture', 'Moisture correction')}</div>${fld('admixtures', 'Admixtures and dosage')}${fld('fiber', 'Fiber addition')}${fld('binderLot', 'Binder lot')}`,
     buttons: [['cancel', 'Cancel'], ['ok', 'Save ticket', 'p']], form: v => !v.ticketNo.trim() ? 'Enter the ticket number.' : null,
   });
@@ -1025,6 +1038,97 @@ ACT.addTicket = async () => {
   S.open = { ...(S.open || {}), tix: true }; render();
 };
 ACT.confirmTicket = async b => { const tk = byId(b.dataset.id); await record('ticket', { ocr: 'confirmed', checkedBy: me() }, { existing: tk, reason: 'Quantities checked against ticket photo', msg: 'Ticket checked' }); render(); };
+// ------------------------------------------------------------------ ticket scanning (on-device OCR)
+// Tesseract.js runs in a Web Worker on this device. The photo and its text never leave the device
+// until the ticket syncs like any other entry. Files load only when someone taps Scan ticket.
+let ocrWorker = null, ocrProgress = null;
+const OCR_ENGINE = 'tesseract.js 7.0.0 · eng 4.0.0_best_int · on device';
+async function loadOcr() {
+  const base = new URL('vendor/tesseract/', location.href).href;
+  if (!window.Tesseract) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = base + 'tesseract.min.js'; s.onload = res; s.onerror = () => rej(new Error('Ticket reading files are not on this device yet.')); document.head.appendChild(s); });
+  if (!ocrWorker) ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base + 'lang', gzip: true, cacheMethod: 'none', workerBlobURL: false, logger: m => ocrProgress && ocrProgress(m) });
+  return ocrWorker;
+}
+// Grayscale and scale the photo so text is legible to OCR; the original file is what gets stored.
+async function ocrImage(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.25)'; g.drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+async function readTicket(file, onStep) {
+  ocrProgress = m => onStep(m.status === 'recognizing text' ? `Reading text ${Math.round((m.progress || 0) * 100)}%` : 'Preparing ticket reader…');
+  try {
+    const w = await loadOcr();
+    const { data } = await w.recognize(await ocrImage(file), {}, { text: true, blocks: true });
+    const lines = [];
+    for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) if (l.text.trim()) lines.push(l.confidence);
+    return { text: data.text || '', confidence: data.confidence, lineConfidence: lines };
+  } finally { ocrProgress = null; }
+}
+
+ACT.scanTicket = async () => {
+  const d = D();
+  if (!d.loads.length) return toast('Add the load first, then scan its ticket.', true);
+  const r = await ask({ title: 'Scan batch ticket', body: `${sel('loadId', 'Load', d.loads.map(l => [l.id, loadName(l)]), S.ctx.loadId)}<label class="fld"><span>Ticket photo</span><input type="file" name="photo" accept="image/*" capture="environment" required></label>
+    <p class="xs mut">Text is read on this device. You check and correct every value before it is saved. The original photo is kept with the ticket.</p>`,
+    buttons: [['cancel', 'Cancel'], ['ok', 'Read ticket', 'p']], form: v => !(v.photo && v.photo.size) ? 'Take or choose a photo of the ticket.' : null });
+  if (!r) return;
+  const file = r.vals.photo, loadId = r.vals.loadId;
+  const prog = document.createElement('div'); prog.className = 'toast'; prog.setAttribute('role', 'status'); prog.textContent = 'Preparing ticket reader…'; document.body.appendChild(prog);
+  let ocr = null, err = null;
+  try { ocr = await readTicket(file, s => prog.textContent = s); } catch (e) { err = e; } finally { prog.remove(); }
+  if (err) {
+    const go = await ask({ title: 'Ticket could not be read', body: `<p class="sm">${esc(err.message || String(err))}</p><p class="sm">The photo is still kept. Type the values from the ticket instead.</p>`, buttons: [['cancel', 'Cancel'], ['ok', 'Type values', 'p']] });
+    if (go === 'ok') return reviewTicket({ file, loadId, parsed: TK.parseTicket(''), ocr: null });
+    return;
+  }
+  return reviewTicket({ file, loadId, parsed: TK.parseTicket(ocr.text, { lineConfidence: ocr.lineConfidence }), ocr });
+};
+
+async function reviewTicket({ file, loadId, parsed, ocr }) {
+  const d = D(); const load = loadById(loadId);
+  const url = URL.createObjectURL(file);
+  const P = parsed.fields, mat = TK.summarizeMaterials(parsed.materials);
+  const proposed = Object.fromEntries(TK.TICKET_FIELDS.map(([k]) => [k, P[k] ? P[k].value : null]));
+  Object.assign(proposed, { cementitious: mat.cementitious || null, aggregates: mat.aggregates || null, admixtures: mat.admixtures || null });
+  if (mat.fiber && !proposed.fiber) proposed.fiber = mat.fiber;
+  const src = k => { const f = P[k]; if (!f) return `<span class="ocrsrc miss">Not read. Type it from the photo, or leave blank if the ticket does not show it.</span>`; const low = f.conf != null && f.conf < 70; return `<span class="ocrsrc ${low ? 'low' : ''}">${low ? '<b>Low confidence.</b> ' : ''}Read from: “${esc(f.raw.trim())}”</span>`; };
+  const field = (k, label, unit) => `<div class="ocrf">${fld('t_' + k, label, proposed[k] ?? '', 'text', /Yd3|Gal/.test(k) ? 'inputmode="decimal"' : '', unit || '')}${src(k)}</div>`;
+  const area = (k, label) => `<label class="fld"><span>${esc(label)}</span><textarea name="t_${k}" rows="2">${esc(proposed[k] || '')}</textarea></label><span class="ocrsrc ${proposed[k] ? '' : 'miss'}">${proposed[k] ? 'Batched quantities read from the materials table. Check each against the photo.' : 'Not read.'}</span>`;
+  const body = `<div class="ocrwrap"><figure class="ocrimg"><img src="${url}" alt="Ticket photo for comparison"><figcaption class="xs mut">Original photo. It is saved unchanged.</figcaption></figure><div>
+    <p class="sm">${ocr ? `Read ${parsed.found} value${parsed.found === 1 ? '' : 's'} (overall confidence ${Math.round(ocr.confidence)}%). Compare each with the photo and correct anything wrong. Blank means not on the ticket or not read, never zero.` : 'Type the values from the photo. Blank means not on the ticket, never zero.'}</p>
+    ${TK.TICKET_FIELDS.map(([k, l, u]) => field(k, l, u)).join('')}
+    ${area('cementitious', 'Cementitious materials and quantities')}${area('aggregates', 'Aggregates and quantities')}${area('admixtures', 'Admixtures and dosages')}
+    <div class="grid2">${fld('t_binderLot', 'Binder lot')}${fld('t_moisture', 'Moisture correction')}</div>
+    ${load ? `<label class="chk"><input type="checkbox" name="applyLoad" ${!load.ticketId || load.yd3 === '' || load.yd3 == null ? 'checked' : ''}> Use this ticket number and batch volume for ${esc(loadName(load))}${load.ticketId ? ` (now ticket ${esc(load.ticketId)}, ${esc(M.show(M.num(load.yd3), 2, 'yd³'))})` : ''}</label>` : ''}
+    ${ocr ? `<details><summary class="sm">Text as read</summary><pre class="ocrraw">${esc(ocr.text)}</pre></details>` : ''}</div></div>`;
+  const r = await ask({ title: 'Check ticket values', body, buttons: [['cancel', 'Discard'], ['ok', 'Accept checked values', 'p']], form: v => !String(v.t_ticketNo || '').trim() ? 'Enter the ticket number. It identifies this ticket.' : (v.t_batchYd3 && M.num(v.t_batchYd3) == null) ? 'Batch volume must be a number, or blank.' : (v.t_jobsiteWaterGal && M.num(v.t_jobsiteWaterGal) == null) ? 'Water added must be a number, or blank.' : null });
+  URL.revokeObjectURL(url);
+  if (!r) return;
+  const v = r.vals;
+  const accepted = {}; for (const k of Object.keys(proposed)) accepted[k] = String(v['t_' + k] ?? '').trim() || null;
+  const blob = { id: M.opaqueId('blob_'), blob: file, mime: file.type || 'image/jpeg', uploaded: false };
+  const tk = await record('ticket', {
+    loadId, ticketNo: accepted.ticketNo, yd3: M.num(accepted.batchYd3), producer: accepted.producer, plant: accepted.plant, truckNo: accepted.truckNo, mixId: accepted.mixId,
+    batchDate: accepted.batchDate, batchTime: accepted.batchTime, mixWater: accepted.mixWater, waterAddedGal: accepted.jobsiteWaterGal == null ? null : M.num(accepted.jobsiteWaterGal),
+    cementitious: accepted.cementitious, aggregates: accepted.aggregates, admixtures: accepted.admixtures, fiber: accepted.fiber, binderLot: v.t_binderLot.trim() || null, moisture: v.t_moisture.trim() || null,
+    photoBlobId: blob.id, ocr: 'confirmed', checkedBy: me(), checkedAt: new Date().toISOString(), checkBasis: 'Reviewed against the photo when accepted',
+    ocrEngine: ocr ? OCR_ENGINE : 'typed from photo', ocrConfidence: ocr ? Math.round(ocr.confidence) : null, ocrRaw: ocr ? ocr.text : null,
+    ocrProposed: ocr ? proposed : null, ocrCorrections: ocr ? TK.corrections(proposed, accepted) : [], ocrMaterials: ocr ? parsed.materials.map(({ raw, line, ...m }) => m) : [],
+  }, { blob, msg: 'Ticket ' + accepted.ticketNo + ' saved with photo' });
+  if (load && v.applyLoad) await record('load', { ticketId: accepted.ticketNo, yd3: M.num(accepted.batchYd3) ?? '' }, { existing: load, reason: 'From accepted ticket ' + accepted.ticketNo, quiet: true });
+  S.open = { ...(S.open || {}), tix: true }; render();
+  return tk;
+}
+ACT.viewPhoto = async b => {
+  const tk = byId(b.dataset.id); const rec = tk && tk.photoBlobId && await S.store.get('blobs', tk.photoBlobId);
+  if (!rec) return toast(S.mode === 'pilot' ? 'The photo is on the device that took it, or on the server once synced.' : 'No photo on this device.', true);
+  const url = URL.createObjectURL(rec.blob);
+  await ask({ title: 'Ticket ' + (tk.ticketNo || ''), body: `<img class="ocrfull" src="${url}" alt="Original ticket photo">${(tk.ocrCorrections || []).length ? `<p class="sm"><b>Corrected after reading:</b> ${tk.ocrCorrections.map(c => esc(c.field) + ' “' + esc(c.read ?? 'not read') + '” → “' + esc(c.accepted ?? 'blank') + '”').join('; ')}</p>` : ''}`, buttons: [['ok', 'Close', 'p']] });
+  URL.revokeObjectURL(url);
+};
 ACT.addLot = async () => {
   const r = await ask({ title: 'Material lot', body: `${fld('material', 'Material', '', 'text', 'required')}${fld('supplier', 'Supplier')}${fld('lotNo', 'Lot number', '', 'text', 'required')}`, buttons: [['cancel', 'Cancel'], ['ok', 'Save', 'p']], form: v => !v.material.trim() || !v.lotNo.trim() ? 'Material and lot number are required.' : null });
   if (!r) return;
@@ -1036,11 +1140,31 @@ ACT.epd = async b => {
   if (!r) return;
   await record('lot', { epdId: r.vals.epdId, epdMatch: r.vals.epdMatch }, { existing: l, reason: r.vals.reason, msg: 'EPD match updated' }); render();
 };
+ACT.verifyVol = async () => {
+  const d = D(); const vs = M.volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);
+  if (vs.incomplete) return toast('Complete every ticket and area before verifying.', true);
+  if (vs.needsExplanation) return toast('Explain the difference first, then verify.', true);
+  const r = await ask({ title: 'Verify placement quantities', body: `<table class="t"><tbody><tr><td>Ticketed</td><td class="n">${vs.ticketed.toFixed(2)} yd³</td></tr><tr><td>Geometric estimate</td><td class="n">${vs.geometric.toFixed(2)} yd³</td></tr><tr><td>Difference</td><td class="n">${vs.diff.toFixed(2)} yd³${vs.pct == null ? '' : ' (' + vs.pct.toFixed(2) + '%)'}</td></tr>${['delivered', 'returned', 'wasted', 'sampled', 'measuredYield'].map(k => `<tr><td>${k}</td><td class="n">${esc(M.show(vs[k], 2, 'yd³'))}</td></tr>`).join('')}</tbody></table><p class="sm">Explanation: ${esc((d.volume || {}).explanation || 'none needed')}</p>${fld('basis', 'How you checked (ticket count, measured edges, thickness probes)', '', 'text', 'required')}`, buttons: [['cancel', 'Cancel'], ['ok', 'Verify', 'l']], form: v => !v.basis.trim() ? 'Say how the quantities were checked.' : null });
+  if (!r) return;
+  const base = d.volume ? {} : { delivered: '', returned: '', wasted: '', sampled: '', explanation: '' };
+  await record('volume', { ...base, verified: { by: me().userId, name: me().name, role: role(), at: new Date().toISOString(), basis: r.vals.basis } }, d.volume ? { existing: d.volume, reason: 'Quantities verified: ' + r.vals.basis, msg: 'Quantities verified' } : { msg: 'Quantities verified' });
+  render();
+};
+ACT.history = async b => {
+  const e = byId(b.dataset.id); const h = e._history || [];
+  let server = '';
+  if (S.mode === 'pilot' && S.online) { try { const { body } = await S.api.call('GET', `/projects/${S.projectId}/history/${e.id}`); server = `<h3 style="font-size:15px;margin:12px 0 4px">On the field service</h3><ul class="log">${body.revisions.map(r => `<li><span class="t">rev ${r.rev}</span><span>${esc(r.name)}${r.reason ? ' · ' + esc(r.reason) : ''}</span><span class="s">${esc(dt(r.server_at))}</span></li>`).join('')}</ul>`; } catch { } }
+  const diffs = (a, b2) => Object.keys({ ...a, ...b2 }).filter(k => !['_history', '_sync', '_rev', 'editedAt', 'editedBy', 'rev'].includes(k) && JSON.stringify(a[k]) !== JSON.stringify(b2[k])).map(k => `${esc(k)}: ${esc(JSON.stringify(a[k]) ?? '—')} → ${esc(JSON.stringify(b2[k]) ?? '—')}`).join('<br>');
+  const versions = [...h.map(x => x.prev), strip(e)];
+  await ask({ title: 'Revision history', body: `<p class="xs mut">Every change keeps the earlier version. Newest last.</p><ul class="log">${h.map((x, i) => `<li><span class="t">v${i + 2}</span><span>${esc(x.by.name)} · ${esc(M.ROLES[x.by.role] || '')}${x.reason ? ' · ' + esc(x.reason) : ''}<br><span class="xs mut">${diffs(versions[i], versions[i + 1]) || 'no field changes'}</span></span><span class="s">${esc(dt(x.at))}</span></li>`).join('')}</ul>${server}`, buttons: [['cancel', 'Close']] });
+};
 ACT.saveVol = async () => {
   const d = D(); const v = { ...(d.volume ? strip(d.volume) : {}), ...(S.volDraft || {}) };
   const fields = {}; for (const k of ['delivered', 'returned', 'wasted', 'sampled', 'overEx', 'actualThk', 'measuredYield', 'density', 'explanation']) fields[k] = v[k] ?? '';
   for (const k of Object.keys(fields)) if (k !== 'explanation' && fields[k] !== '' && !isFinite(Number(fields[k]))) return toast(`${k} must be a number.`, true);
-  await record('volume', fields, d.volume ? { existing: d.volume, reason: 'Volume fields updated', msg: 'Volume saved' } : { msg: 'Volume saved' });
+  const changed = !d.volume || Object.keys(fields).some(k => String(d.volume[k] ?? '') !== String(fields[k] ?? ''));
+  if (d.volume && d.volume.verified && changed) fields.verified = null;
+  await record('volume', fields, d.volume ? { existing: d.volume, reason: 'Volume fields updated', msg: d.volume.verified && changed ? 'Volume saved · verification cleared' : 'Volume saved' } : { msg: 'Volume saved' });
   S.volDraft = null; render();
 };
 
@@ -1067,6 +1191,7 @@ ACT.submitRating = () => saveRatingEntry(true);
 ACT.transition = async b => {
   const d = D(); const a = b.dataset.a; const st = d.pour.state || 'draft';
   const c = M.checkTransition(a, st, role()); if (!c.ok) return toast(c.why, true);
+  if (a === 'release') { const bl = M.releaseBlockers(itemsInput(d)); if (bl.length) return toast('Release blocked: ' + bl.map(x => x.text).join('; '), true); }
   const items = M.openItems(itemsInput(d));
   const r = await ask({ title: b.textContent, body: `${a === 'submit' ? `<p>${items.length ? `${items.length} open item${items.length === 1 ? '' : 's'} go with the record as explicit gaps.` : 'No open items.'} The reviewer sees every entry and its source.</p>` : ''}${a === 'release' ? '<p>Release publishes a redacted, versioned dataset of this approved revision. It never includes names, cost or workforce data, unreleased photos or restricted reports.</p>' : ''}${fld('reason', a === 'return' ? 'What needs correcting?' : 'Note (optional)', '', 'text', a === 'return' ? 'required' : '')}`, buttons: [['cancel', 'Cancel'], ['ok', 'Confirm', 'p']], form: v => a === 'return' && !v.reason.trim() ? 'Say what needs correcting.' : null });
   if (!r) return;
@@ -1143,16 +1268,27 @@ async function loadImgs() {
   }
 }
 
+ACT.defectCheck = async b => {
+  const df = byId(b.dataset.id), d = D();
+  const insp = d.notes.filter(n => n.subtype === 'inspection');
+  const r = await ask({ title: 'Defect follow-up', body: `<p class="sm">${esc(df.defect || 'Defect')}${df.size ? ', ' + esc(df.size) : ''} · ${esc((byId(df.areaId) || {}).name || 'No area')}. The original observation is kept unchanged.</p>
+    ${sel('status', 'Condition now', [['', 'Choose'], ...Object.entries(M.DEFECT_STATUS)])}${fld('checkedOn', 'Inspection date', new Date().toISOString().slice(0, 10), 'date', 'required')}${fld('size', 'Size or extent now')}
+    ${insp.length ? sel('inspectionId', 'Part of inspection', [['', 'None'], ...insp.map(i => [i.id, (i.inspectedOn || '') + ' · ' + (i.coverage != null && i.coverage !== '' ? i.coverage + '% covered' : 'coverage not recorded')])]) : ''}<label class="fld"><span>Notes</span><textarea name="text"></textarea></label>`,
+    buttons: [['cancel', 'Cancel'], ['ok', 'Save follow-up', 'p']], form: v => !v.status ? 'Choose the condition now.' : !v.checkedOn ? 'Enter the inspection date.' : null });
+  if (!r) return;
+  await record('note', { subtype: 'defectCheck', defectId: df.id, areaId: df.areaId, status: r.vals.status, checkedOn: r.vals.checkedOn, size: r.vals.size, inspectionId: r.vals.inspectionId || null, text: r.vals.text }, { msg: 'Follow-up saved' });
+  S.open = { ...(S.open || {}), defect: true }; render();
+};
 ACT.addNote = async b => {
   const k = b.dataset.k, m = MODULES[k], d = D();
   const body = `${sel('areaId', 'Placement area', [['', 'None'], ...d.areas.map(a => [a.id, a.name])], S.ctx.areaId)}${m.fields.map(([f, l, ty, extra]) => ty === 'select' ? sel(f, l, extra) : fld(f, l, '', ty === 'number' ? 'text' : ty, ty === 'number' ? 'inputmode="decimal"' : '', typeof extra === 'string' ? extra : '')).join('')}
     ${m.plan ? '<div class="fld"><span>Location on plan (tap)</span><div class="plan" id="plan" role="img" aria-label="Plan of the area. Tap to mark the defect."></div><input type="hidden" name="planX"><input type="hidden" name="planY"></div>' : ''}<label class="fld"><span>Notes</span><textarea name="text"></textarea></label>`;
-  const p = ask({ title: m.title, body, buttons: [['cancel', 'Cancel'], ['ok', 'Save', 'p']] });
+  const p = ask({ title: m.title, body, buttons: [['cancel', 'Cancel'], ['ok', 'Save', 'p']], form: () => null });
   const plan = $('#plan');
   plan && plan.addEventListener('click', e => { const r = plan.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; plan.innerHTML = `<i style="left:${x}%;top:${y}%"></i>`; $('dialog:last-of-type [name=planX]').value = x; $('dialog:last-of-type [name=planY]').value = y; });
   const r = await p; if (!r) return;
   const v = r.vals; const f = { subtype: k, areaId: v.areaId || null, text: v.text };
-  for (const [x, , ty] of m.fields) f[x] = ty === 'number' && v[x] !== '' ? Number(v[x]) : v[x];
+  for (const [x, , ty] of m.fields) f[x] = ty === 'number' ? M.num(v[x]) : ty === 'datetime-local' ? (v[x] ? new Date(v[x]).toISOString() : null) : v[x];
   if (v.planX) { f.planX = Number(v.planX); f.planY = Number(v.planY); }
   await record('note', f, { msg: m.title + ' saved' });
   S.open = { ...(S.open || {}), [k]: true }; render();
@@ -1167,7 +1303,7 @@ ACT.exportCSV = () => {
   for (const r of d.readings) rows.push({ record: r.id, entry: (M.READING_TYPES[r.type] || {}).name, load: r.loadId ? loadName(loadById(r.loadId)) : '', value: r.value, unit: r.unit, status: M.readingGroups(d.readings).find(g => g.readings.includes(r))?.discrepancy ? 'open: differing values' : 'reported', source: r.sourceLabel, method: r.method, event_time: r.eventAt, entry_time: r.enteredAt, note: r.samplingPoint });
   for (const x of d.labtests) { const s = d.specimens.find(y => y.id === x.specimenId); for (const v of x.results || []) rows.push({ record: x.id, entry: `${v.kind}, ${s.label}`, load: loadName(loadById(s.loadId)), value: v.value, unit: v.unit, status: s.fiber === 'unknown' ? 'open: fiber unknown' : 'reported', source: 'Laboratory', method: s.method, event_time: x.testedAt, entry_time: x.enteredAt, note: M.ageLabel(Number(s.nominalAgeDays), s.castAt, x.testedAt) + (x.exception ? '; ' + x.exception : '') }); }
   const vs = M.volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);
-  rows.push({ record: 'volume', entry: 'Volume, ticketed', value: vs.ticketed, unit: 'yd3', status: 'reported', source: 'Tickets' }, { record: 'volume', entry: 'Volume, geometric', value: vs.geometric, unit: 'yd3', status: vs.needsExplanation ? 'open: difference unexplained' : 'reported', source: 'Area x thickness / 324' });
+  rows.push({ record: 'volume', entry: 'Volume, ticketed', value: vs.ticketed ?? '', unit: 'yd3', status: vs.incomplete ? 'incomplete: ' + vs.missingTickets.join(' ') : vs.verified ? 'verified' : 'unverified', source: 'Tickets' }, { record: 'volume', entry: 'Volume, geometric', value: vs.geometric ?? '', unit: 'yd3', status: vs.incomplete ? 'incomplete' : vs.needsExplanation ? 'open: difference unexplained' : vs.verified ? 'verified' : 'unverified', source: 'Area x thickness / 324' });
   download(fileBase() + '.csv', (S.mode === 'demo' ? '# SAMPLE DATA, fictional\r\n' : '') + M.toCSV(rows, ['record', 'entry', 'load', 'value', 'unit', 'status', 'source', 'method', 'event_time', 'entry_time', 'note']), 'text/csv');
 };
 function exportJSON(scope) {

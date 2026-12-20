@@ -17,7 +17,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
-import { can, checkTransition, ROLES, redact, toCSV, assessRating, RUBRIC } from '../field-app/core/model.js';
+import { can, checkTransition, ROLES, redact, toCSV, assessRating, RUBRIC, pourData, releaseBlockers, figures, openItems } from '../field-app/core/model.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '..');
@@ -172,6 +172,14 @@ export function createService({ db, filesDir }) {
       if (op.kind === 'pour' && cur.data.state && cur.data.state !== 'draft') return { status: 'rejected', why: 'Record is locked while in review' };
       data.createdBy = cur.data.createdBy;
       data.state = cur.data.state;
+      if (op.kind === 'volume') {
+        // Any change to quantities after verification clears the verification.
+        const Q = ['delivered', 'returned', 'wasted', 'sampled', 'overEx', 'actualThk', 'measuredYield', 'density', 'explanation'];
+        const changed = Q.some(k => String(cur.data[k] ?? '') !== String(data[k] ?? ''));
+        const reverify = data.verified && (!cur.data.verified || data.verified.at !== cur.data.verified.at);
+        if (changed && !reverify) data.verified = null;
+        if (reverify && !['crew_lead', 'reviewer'].includes(role)) return { status: 'denied', why: 'Only a crew lead or technical reviewer can verify quantities' };
+      }
       if (op.baseRev !== cur.rev) {
         const cid = rid('c_');
         db.prepare('INSERT INTO conflicts (id,project_id,entry_id,base_rev,current_rev,incoming,author_id,reason,created_at) VALUES (?,?,?,?,?,?,?,?,?)')
@@ -215,7 +223,9 @@ export function createService({ db, filesDir }) {
     const ofPour = all.filter(e => e.pourId === pourId);
     const specIds = new Set(ofPour.filter(e => e.kind === 'specimen').map(e => e.id));
     const rows = [...ofPour, ...all.filter(e => (e.kind === 'labtest' || e.kind === 'custody') && specIds.has(e.specimenId))];
-    const out = { schema: 'openbatch.field-record.public/1', rubric: RUBRIC, project: projectId, pour: redact(pour), version, releasedAt: nowISO(), entries: [] };
+    const d = pourData(all, pourId);
+    const out = { schema: 'openbatch.field-record.public/1', rubric: RUBRIC, project: projectId, pour: redact(pour), version, releasedAt: nowISO(),
+      figures: figures(d), openItems: openItems(d).map(i => ({ severity: i.severity, text: i.text, ref: i.ref })), entries: [] };
     for (const e of rows) {
       if (e.kind === 'note' && ['productivity', 'cost'].includes(e.subtype)) continue; // cost and workforce data stay private
       if (e.kind === 'rating') {
@@ -300,6 +310,13 @@ export function createService({ db, filesDir }) {
     const t = checkTransition(b.action, state, role);
     if (!t.ok) { audit(db, u.id, m[1], 'transition.denied', pour.id, { action: b.action, why: t.why }); throw new HttpError(403, t.why); }
     if ((b.action === 'return') && !String(b.reason || '').trim()) throw new HttpError(400, 'A reason is required to return a record');
+    if (b.action === 'release') {
+      const all = db.prepare('SELECT data FROM entries WHERE project_id=?').all(m[1]).map(r => JSON.parse(r.data));
+      const open = db.prepare('SELECT COUNT(*) n FROM conflicts WHERE project_id=? AND resolved_at IS NULL').get(m[1]).n;
+      const blockers = releaseBlockers(pourData(all, pour.id));
+      if (open) blockers.push({ text: open + ' unresolved conflict(s)' });
+      if (blockers.length) { audit(db, u.id, m[1], 'transition.blocked', pour.id, { blockers: blockers.map(x => x.text) }); throw new HttpError(409, 'Cannot release while items block verification: ' + blockers.map(x => x.text).join('; ')); }
+    }
     if (b.rev != null && b.rev !== pour.rev) throw new HttpError(409, 'Record changed since you opened it');
     db.exec('BEGIN IMMEDIATE');
     try {

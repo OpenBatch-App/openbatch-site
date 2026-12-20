@@ -228,3 +228,28 @@ dialog .df .b{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.pill,.b,.seg button,.rate button{border:2px solid ButtonText}}
+
+.ast{color:var(--open);font-weight:800;margin-left:1px}
+.astn{display:block;font-size:12.5px;font-weight:600;color:var(--open);line-height:1.3;margin-top:2px}
+/* ticket scanning review */
+.ocrwrap{display:grid;gap:12px}
+@media(min-width:760px){.ocrwrap{grid-template-columns:minmax(220px,40%) 1fr}.ocrimg{position:sticky;top:0;align-self:start}}
+.ocrimg{margin:0}.ocrimg img,.ocrfull{width:100%;max-height:60vh;object-fit:contain;background:var(--sf2);border:1px solid var(--line);border-radius:6px}
+.ocrf{margin-bottom:6px}
+.ocrsrc{display:block;font-size:12.5px;line-height:1.35;color:var(--mut);margin:-4px 0 8px;word-break:break-word}
+.ocrsrc.miss{color:var(--open)}.ocrsrc.low{color:var(--bad)}
+.ocrraw{white-space:pre-wrap;font-size:12px;max-height:200px;overflow:auto;background:var(--sf2);padding:8px;border-radius:6px}
+label.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;font-size:14px}
+label.chk input{width:22px;height:22px;flex:none}
+dialog:has(.ocrwrap){max-width:min(980px,calc(100vw - 20px))}
+/* Glove and sunlight mode: forced light scheme, stronger contrast, larger type and targets (56 px+) */
+html.fieldmode{color-scheme:light;--bg:#FFFFFF;--sf:#FFFFFF;--sf2:#EDEDE6;--ink:#000000;--mut:#1F2A28;--line:#5A6663;--em:#0B4A35;--open:#7A2E00;--bad:#8A0D12;--tabh:72px}
+html.fieldmode body{font-size:18px;font-weight:500}
+html.fieldmode .b{min-height:58px;font-size:17px;border-width:2.5px;border-radius:14px;padding:0 20px}
+html.fieldmode .b.sm{min-height:56px}
+html.fieldmode .fld input,html.fieldmode .fld select,html.fieldmode .fld textarea{min-height:56px;font-size:18px;border-width:2px;border-color:#000}
+html.fieldmode .tabs a{font-size:14px;color:#000}
+html.fieldmode .card{border-width:2px;border-color:#000}
+html.fieldmode .linkbtn,html.fieldmode .item button.link{display:inline-flex;align-items:center;min-height:48px;padding:0 6px}
+html.fieldmode .sm{font-size:16px}html.fieldmode .xs{font-size:15px}
+html.fieldmode .pill{border:1.5px solid currentColor}

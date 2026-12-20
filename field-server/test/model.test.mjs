@@ -93,3 +93,46 @@ test('CSV keeps values, units and notes in separate, escaped columns', () => {
   const c = M.toCSV([{ v: 5.5, u: 'in', n: 'crew, "field"' }], ['v', 'u', 'n']);
   assert.equal(c, 'v,u,n\r\n5.5,in,"crew, ""field"""\r\n');
 });
+
+test('incomplete tickets never produce a volume difference; blank is not zero', () => {
+  const areas = [{ id: 'a', name: 'A', areaFt2: 1900, thicknessIn: 5 }];
+  const loads = [{ id: 'l1', truckId: 'T1', tripNo: 1, yd3: 10 }, { id: 'l2', truckId: 'T2', tripNo: 1, yd3: 10 }, { id: 'l3', truckId: 'T3', tripNo: 1, yd3: '' }];
+  const v = M.volumeSummary({}, areas, loads, [], {});
+  assert.equal(v.incomplete, true); assert.equal(v.diff, null); assert.equal(v.ticketed, null);
+  assert.deepEqual(v.missingTickets, ['T3']);
+  const z = M.volumeSummary({}, areas, [{ id: 'l1', truckId: 'T1', tripNo: 1, yd3: 0 }], [], {});
+  assert.equal(z.incomplete, false, 'zero is a value'); assert.equal(z.ticketed, 0);
+  assert.equal(M.num(''), null); assert.equal(M.num('0'), 0); assert.equal(M.show(''), 'not recorded'); assert.equal(M.show(0, 1, 'yd³'), '0.0 yd³');
+  const noArea = M.volumeSummary({}, [{ id: 'b', name: 'B', areaFt2: 100, thicknessIn: '' }], loads.slice(0, 2), [], {});
+  assert.deepEqual(noArea.missingAreas, ['B']); assert.equal(noArea.geometric, null);
+  const d = { pour: {}, areas, loads, tickets: [], volume: null, events: [], corrections: [], specimens: [], labtests: [], readings: [], lots: [], ratings: [] };
+  assert.match(M.openItems(d).map(i => i.text).join('|'), /no ticketed quantity for T3/);
+  assert.ok(M.releaseBlockers(d).length > 0);
+});
+
+test('figures carry verification status and a note; platform import keeps the platform shape', () => {
+  const d = { pour: { id: 'p' }, areas: [{ id: 'a', name: 'A', areaFt2: 1900, thicknessIn: 5 }], loads: [{ id: 'l1', truckId: 'T1', tripNo: 1, yd3: 30 }], tickets: [], volume: { explanation: 'Returned 0.6', verified: { at: '2026-12-01T00:00:00Z', role: 'reviewer' } }, events: [], corrections: [], specimens: [], labtests: [],
+    readings: [{ id: 'r1', type: 'slump', loadId: 'l1', value: '5.5', unit: 'in', sourceLabel: 'Crew', eventAt: '2026-01-01T10:00:00Z' }, { id: 'r2', type: 'slump', loadId: 'l1', value: '6.0', unit: 'in', sourceLabel: 'Lab', eventAt: '2026-01-01T10:03:00Z' }], lots: [], ratings: [] };
+  const f = M.figures(d);
+  assert.equal(f.find(x => x.id === 'r1').status, 'under review');
+  assert.match(f.find(x => x.id === 'r1').note, /6.0 in \(Lab\)/);
+  assert.equal(f.find(x => x.id === 'volume-ticketed').verified, true);
+  const p = M.toPlatformRecords({ pour: { id: 'p' }, version: 1, figures: f, openItems: M.openItems(d) });
+  for (const m of p.measurements) for (const k of ['id', 'measure', 'value', 'unit', 'age_days', 'status', 'note', 'source']) assert.ok(k in m, k);
+});
+
+test('curing and defect follow-ups: gaps are listed, a worsening defect needs review', async () => {
+  const M = await import('../../field-app/core/model.js');
+  const base = { events: [{ id: 'e1', kind: 'event', type: 'screed', eventAt: '2026-10-02T18:00:00Z' }], corrections: [], specimens: [], labtests: [], readings: [], loads: [], areas: [], tickets: [], lots: [], ratings: [], custody: [], volume: null, pour: {} };
+  let items = M.openItems({ ...base, notes: [] }).map(i => i.severity + ':' + i.text);
+  assert.ok(items.some(t => /^review:No curing record yet/.test(t)));
+  items = M.openItems({ ...base, notes: [{ id: 'c1', subtype: 'curing', method: 'Wet burlap', startedAt: '2026-10-02T19:00:00Z', minF: 48, maxF: null }] }).map(i => i.text);
+  assert.ok(items.includes('Curing (Wet burlap): maximum temperature not recorded'));
+  const df = { id: 'd1', subtype: 'defect', defect: 'Crack', size: 'hairline' };
+  items = M.openItems({ ...base, notes: [df] }).map(i => i.text);
+  assert.ok(items.some(t => /Crack \(hairline\): no follow-up inspection recorded/.test(t)));
+  const notes = [df, { id: 'f1', subtype: 'defectCheck', defectId: 'd1', status: 'same', checkedOn: '2026-10-09' }, { id: 'f2', subtype: 'defectCheck', defectId: 'd1', status: 'worse', checkedOn: '2026-11-02' }];
+  items = M.openItems({ ...base, notes }).map(i => i.severity + ':' + i.text);
+  assert.ok(items.includes('review:Crack: worse at follow-up on 2026-11-02'));
+  assert.equal(M.defectStatus(notes, 'd1').checks.length, 2);
+});

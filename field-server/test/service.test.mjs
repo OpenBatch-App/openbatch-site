@@ -120,11 +120,21 @@ test('review workflow: Draft → Submitted → Technical review → Approved →
   assert.equal((await tr(T.review, 'return')).status, 400);
   assert.equal((await tr(T.review, 'approve')).body.state, 'approved');
   assert.equal((await tr(T.review, 'release')).status, 403);
+  const blocked = await tr(T.approve, 'release');
+  assert.equal(blocked.status, 409, 'release refused while items block verification');
+  assert.match(blocked.body.error, /Volume cannot be reconciled/);
+  // complete and verify the quantities (record is locked for crew edits, so the approver returns it first)
+  assert.equal((await tr(T.approve, 'return', 'Complete the quantities')).body.state, 'draft');
+  await api('POST', P + '/ops', { ops: [op('area', 'area-1', { pourId: 'pour-1', name: 'A', areaFt2: 1900, thicknessIn: 5 }), op('load', 'load-1', { pourId: 'pour-1', truckId: 'T1', tripNo: 1, yd3: 29.32, water: { at: new Date().toISOString(), source: 'ticket' } })] }, T.lead);
+  const snapV = (await api('GET', P + '/snapshot', null, T.review)).body.entries.find(e => e.id === 'vol-1');
+  const ver = await api('POST', P + '/ops', { ops: [op('volume', 'vol-1', { ...snapV, verified: { by: 'Pilot reviewer', role: 'reviewer', at: new Date().toISOString() } }, { baseRev: snapV.rev })] }, T.review);
+  assert.equal(ver.body.results[0].status, 'applied');
+  for (const [tok, a] of [[T.lead, 'submit'], [T.review, 'start_review'], [T.review, 'approve']]) assert.equal((await tr(tok, a)).status, 200, a);
   const r = await tr(T.approve, 'release');
   assert.equal(r.body.state, 'released');
   assert.equal(r.body.release.version, 1);
   const h = await api('GET', P + '/history/pour-1', null, T.review);
-  assert.deepEqual(h.body.transitions.map(t => t.by_role), ['crew_lead', 'reviewer', 'reviewer', 'approver']);
+  assert.deepEqual(h.body.transitions.map(t => t.by_role), ['crew_lead', 'reviewer', 'reviewer', 'approver', 'crew_lead', 'reviewer', 'reviewer', 'approver']);
 });
 
 test('public export holds no private data; internal export is reviewer-only', async () => {
@@ -132,6 +142,9 @@ test('public export holds no private data; internal export is reviewer-only', as
   const s = JSON.stringify(pub.body);
   for (const bad of ['createdBy', 'evaluatorId', 'Pilot crew lead', 'Pilot finisher', '@pilot.test']) assert.ok(!s.includes(bad), 'leaked ' + bad);
   assert.ok(!pub.body.entries.some(e => e.kind === 'media'), 'unreleased photos absent');
+  const vf = pub.body.figures.find(f => f.id === 'volume-ticketed');
+  assert.equal(vf.verified, true); assert.equal(vf.value, 29.32);
+  assert.ok(pub.body.figures.every(f => f.verified || f.note), 'every unverified figure has a note');
   assert.equal((await api('GET', P + '/export?scope=internal', null, T.lead)).status, 403);
   assert.equal((await api('GET', P + '/export?scope=internal', null, T.review)).status, 200);
   const csv = await api('GET', P + '/export?scope=internal&format=csv', null, T.review);
