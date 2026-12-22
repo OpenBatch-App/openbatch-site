@@ -869,7 +869,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <ul class="learn">
    <li><b>Crews placed and finished it with familiar methods.</b>The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures in the field mixture.</li>
    <li><b>Strength started slowly, then passed the study target.</b>Reported strength was 1,470 psi at 7 days, 3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 28 days and 4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 59 days, against a 4,000 psi study target. The original cylinder test report is pending.</li>
-   <li><b>Free shrinkage was low in fiber-free prisms.</b>0.022%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 56 days, project-reported. That is a laboratory result, not a measured reduction in field cracking.</li>
+   <li><b>Free shrinkage was low in fiber-free prisms.</b>0.022%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 56 days, tested by MTC Inc. and reported by the project lead. That is a laboratory result, not a measured reduction in field cracking.</li>
    <li><b>Several records are still being checked.</b>The original cylinder report, the two 14-day results, production tickets and the carbon inventory are being confirmed. Each is marked where it appears below.</li>
   </ul>
  </div>
@@ -886,7 +886,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band" id="specimens" style="background:var(--sf2)" aria-labelledby="h-ff">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">Fiber-free baseline · preliminary</div><h2 id="h-ff" style="margin-top:8px">What the unreinforced specimens show</h2></div><p class="lede">The strength cylinders and shrinkage prisms contained no fibers, so these results describe the mixture itself. Both are project-reported: the original strength report and the comparator details are still being verified.</p></div>
+  <div class="head"><div><div class="eyebrow">Fiber-free baseline · preliminary</div><h2 id="h-ff" style="margin-top:8px">What the unreinforced specimens show</h2></div><p class="lede">The strength cylinders and shrinkage prisms contained no fibers, so these results describe the mixture itself. Both were tested by MTC Inc. and are reported by the project lead: the original reports and the comparator details are still being verified.</p></div>
   <div class="figgrid"><div data-vis="27R"></div><div data-vis="03AR"></div></div>
  </div>
 </section>
@@ -1513,7 +1513,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.5',date:'2026-12-20',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.6',date:'2026-12-22',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -1538,14 +1538,14 @@ const OB={
   results:[
    {id:'area',measure:'Pavement area',value:1860,unit:'ft²',age_days:null,status:'reported',note:'Nominal 5 in. thickness',source:'Project team, December 2026 presentation'},
    {id:'volume',measure:'Production volume',value_min:26,value_max:28,unit:'yd³',age_days:null,status:'under review',note:'Nominal dimensions imply 28.7 yd³; production tickets and actual thickness being checked',source:'Project team'},
-   {id:'strength-day-7',measure:'Compressive strength',value:1470,unit:'psi',age_days:7,status:'reported',note:'Fiber-free cylinders; original ASTM C39 report pending',source:'MTC series 8843, as reported by the project lead'},
-   {id:'strength-day-14-a',measure:'Compressive strength',value:2100,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,220 psi; neither used in curves or averages',source:'Project records'},
-   {id:'strength-day-14-b',measure:'Compressive strength',value:2220,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,100 psi; neither used in curves or averages',source:'Project records'},
-   {id:'strength-day-28',measure:'Compressive strength',value:3110,unit:'psi',age_days:28,status:'under review',note:'Original cylinder test report pending',source:'MTC series 8843, as reported by the project lead'},
-   {id:'strength-day-59',measure:'Compressive strength',value:4050,unit:'psi',age_days:59,status:'under review',note:'Original cylinder test report pending; actual break age 59 days',source:'MTC series 8843, as reported by the project lead'},
+   {id:'strength-day-7',measure:'Compressive strength',value:1470,unit:'psi',age_days:7,status:'reported',note:'Fiber-free cylinders; original ASTM C39 report pending',source:'MTC Inc. (series 8843), as reported by the project lead'},
+   {id:'strength-day-14-a',measure:'Compressive strength',value:2100,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,220 psi; neither used in curves or averages',source:'MTC Inc., as reported in project records'},
+   {id:'strength-day-14-b',measure:'Compressive strength',value:2220,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,100 psi; neither used in curves or averages',source:'MTC Inc., as reported in project records'},
+   {id:'strength-day-28',measure:'Compressive strength',value:3110,unit:'psi',age_days:28,status:'under review',note:'Original cylinder test report pending',source:'MTC Inc. (series 8843), as reported by the project lead'},
+   {id:'strength-day-59',measure:'Compressive strength',value:4050,unit:'psi',age_days:59,status:'under review',note:'Original cylinder test report pending; actual break age 59 days',source:'MTC Inc. (series 8843), as reported by the project lead'},
    {id:'strength-withdrawn-4505',measure:'Compressive strength (withdrawn)',value:4505,unit:'psi',age_days:56,status:'withdrawn',note:'Transcription error. Not a current result and not used in any calculation.',source:'Project lead correction, December 2026'},
    {id:'flexural-day-14',measure:'Flexural strength (ASTM C78)',value:430,unit:'psi',age_days:14,status:'reported',note:'One beam; fiber content under review',source:'MTC, specimen 8846'},
-   {id:'shrinkage',measure:'Linear shrinkage',value:0.022,unit:'%',age_days:56,status:'under review',note:'Fiber-free prisms; original readings and conditioning details pending',source:'Project-reported'},
+   {id:'shrinkage',measure:'Linear shrinkage',value:0.022,unit:'%',age_days:56,status:'under review',note:'Fiber-free prisms; original readings and conditioning details pending',source:'MTC Inc., as reported by the project lead'},
    {id:'slump-summary',measure:'Fresh slump',value:6.25,unit:'in',age_days:0,status:'under review',note:'Differs from MTC field sample (7 in); same batch and sampling point being checked',source:'Project summary'},
    {id:'slump-mtc',measure:'Fresh slump',value:7,unit:'in',age_days:0,status:'under review',note:'Differs from project summary (6.25 in)',source:'MTC field sample'},
    {id:'air',measure:'Air content',value:1.3,unit:'%',age_days:0,status:'measured',note:'Phase I, not air-entrained',source:'MTC field sample'},
@@ -1577,7 +1577,7 @@ const OB={
    ['Compressive strength, 28 days','3,110 psi*','tp','Original cylinder test report pending. This is 890 psi below the 4,000 psi study target at 28 days; strength continued to develop afterward. No acceptance conclusion is drawn here without the governing project criteria.'],
    ['Compressive strength, 59 days','4,050 psi*','tp','Actual break age 59 days, kept distinct from a nominal 56-day test. Original cylinder test report pending.'],
    ['Flexural strength (MOR)','430 psi at 14 days','prim','MTC, ASTM C78, specimen 8846 (5,461 lb, 18 in span). One tested beam; its fiber content is unconfirmed. Publishing the original report needs MTC permission.'],
-   ['Linear shrinkage','0.022%* (220 µε) at 56 days','rep','Fiber-free prisms. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
+   ['Linear shrinkage','0.022%* (220 µε) at 56 days','rep','Fiber-free prisms, tested by MTC Inc. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
    ['Visible cracks reported','0*','rep','The project team reported no visible cracks. The inspection date and area inspected still need confirmation. This is not a verified crack-free service period.'],
    ['Working characteristics','Familiar','obs','Longer working time than typical Type IL; longer clay-like moldability window; familiar finishing; good fiber retention.'],
    ['Constructability index','Not rated','none','Phase I is the descriptive baseline. No retrospective ratings are assigned.']],
@@ -1637,6 +1637,7 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['#/constructability','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.6','2026-12-22','Testing laboratory: the project lead confirmed that the compressive strength and linear shrinkage data were tested by MTC Inc. Sources updated to name MTC Inc. No measured value changed; the original reports are still pending.','Project lead, December 21, 2026'],
   ['1.5','2026-12-20','Display: figures that need source confirmation now carry an under-review marker and a note beside them. The 28-day result (3,110 psi) is shown with the 59-day result. The withdrawn 77.6% carbon estimate and the 4,505 psi transcription error are shown again, each with an explicit Withdrawn or Corrected label. No measured value changed. Structured results added to the data export.','Website revision brief'],
   ['1.4','2026-12-06','Strength: transcription error corrected; now reported as 4,050 psi at 59 days. 14-day value shown as conflicting 2,100 / 2,220 psi until the original C39 record is confirmed.','Project lead correction'],
   ['1.4','2026-12-06','Fiber-free baseline: cylinders, shrinkage prisms and the first pavement panel had no fibers; later panels had fiber; C78 beam fiber content unconfirmed.','Project lead clarification'],
@@ -1790,7 +1791,7 @@ OB.research={
    answer:'Fiber-free prisms reported low shrinkage, but the comparison mixture’s data and conditioning details have not been reviewed.',
    why:'Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.',
    published:'Not yet reviewed for this binder.',
-   observed:'0.022%* at 56 days in fiber-free prisms, project-reported. The team reported a Type I-L comparator at 0.065% under reportedly similar temperatures.',
+   observed:'0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type I-L comparator at 0.065% under reportedly similar temperatures.',
    next:'Obtain the comparator data, conditioning details and repeat specimens; keep field crack surveys as a separate record.',
    check:'Obtain comparator data and conditioning details. Avoid translating prism results into crack reduction.',
    limits:'A prism result is not a measured reduction in field cracking.',

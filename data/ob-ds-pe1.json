@@ -2,8 +2,8 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.5",
-  "date": "2026-12-20",
+  "revision": "1.6",
+  "date": "2026-12-22",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
  },
@@ -210,7 +210,7 @@
     "age_days": 7,
     "status": "reported",
     "note": "Fiber-free cylinders; original ASTM C39 report pending",
-    "source": "MTC series 8843, as reported by the project lead"
+    "source": "MTC Inc. (series 8843), as reported by the project lead"
    },
    {
     "id": "strength-day-14-a",
@@ -220,7 +220,7 @@
     "age_days": 14,
     "status": "under review",
     "note": "Conflicts with a second report of 2,220 psi; neither used in curves or averages",
-    "source": "Project records"
+    "source": "MTC Inc., as reported in project records"
    },
    {
     "id": "strength-day-14-b",
@@ -230,7 +230,7 @@
     "age_days": 14,
     "status": "under review",
     "note": "Conflicts with a second report of 2,100 psi; neither used in curves or averages",
-    "source": "Project records"
+    "source": "MTC Inc., as reported in project records"
    },
    {
     "id": "strength-day-28",
@@ -240,7 +240,7 @@
     "age_days": 28,
     "status": "under review",
     "note": "Original cylinder test report pending",
-    "source": "MTC series 8843, as reported by the project lead"
+    "source": "MTC Inc. (series 8843), as reported by the project lead"
    },
    {
     "id": "strength-day-59",
@@ -250,7 +250,7 @@
     "age_days": 59,
     "status": "under review",
     "note": "Original cylinder test report pending; actual break age 59 days",
-    "source": "MTC series 8843, as reported by the project lead"
+    "source": "MTC Inc. (series 8843), as reported by the project lead"
    },
    {
     "id": "strength-withdrawn-4505",
@@ -280,7 +280,7 @@
     "age_days": 56,
     "status": "under review",
     "note": "Fiber-free prisms; original readings and conditioning details pending",
-    "source": "Project-reported"
+    "source": "MTC Inc., as reported by the project lead"
    },
    {
     "id": "slump-summary",
@@ -476,7 +476,7 @@
     "Linear shrinkage",
     "0.022%* (220 µε) at 56 days",
     "rep",
-    "Fiber-free prisms. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked."
+    "Fiber-free prisms, tested by MTC Inc. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked."
    ],
    [
     "Visible cracks reported",
@@ -1042,6 +1042,12 @@
   ]
  },
  "revisions": [
+  [
+   "1.6",
+   "2026-12-22",
+   "Testing laboratory: the project lead confirmed that the compressive strength and linear shrinkage data were tested by MTC Inc. Sources updated to name MTC Inc. No measured value changed; the original reports are still pending.",
+   "Project lead, December 21, 2026"
+  ],
   [
    "1.5",
    "2026-12-20",
@@ -1610,7 +1616,7 @@
     "answer": "Fiber-free prisms reported low shrinkage, but the comparison mixture’s data and conditioning details have not been reviewed.",
     "why": "Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.",
     "published": "Not yet reviewed for this binder.",
-    "observed": "0.022%* at 56 days in fiber-free prisms, project-reported. The team reported a Type I-L comparator at 0.065% under reportedly similar temperatures.",
+    "observed": "0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type I-L comparator at 0.065% under reportedly similar temperatures.",
     "next": "Obtain the comparator data, conditioning details and repeat specimens; keep field crack surveys as a separate record.",
     "check": "Obtain comparator data and conditioning details. Avoid translating prism results into crack reduction.",
     "limits": "A prism result is not a measured reduction in field cracking.",
@@ -3914,10 +3920,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.5",
+  "siteRevision": "1.6",
   "platformRevision": "1.0",
-  "revision": "1.5+p1.0",
-  "siteHash": "5e537fef33e6f60e",
+  "revision": "1.6+p1.0",
+  "siteHash": "5cf76a91fc0d334d",
   "platformHash": "f0b7aeee30360757"
  }
 }
