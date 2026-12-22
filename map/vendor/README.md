@@ -1,0 +1,2 @@
+- `maplibre-gl.js`, `maplibre-gl.css`: MapLibre GL JS 5.24.1, BSD-3-Clause, https://github.com/maplibre/maplibre-gl-js
+- `pmtiles.js`: PMTiles 4.5.0, BSD-3-Clause, https://github.com/protomaps/PMTiles

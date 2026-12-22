@@ -25,3 +25,10 @@ The JSON is generated, not hand-edited:
 Internal strategy, economics, fleet, advisor and risk modules are not part of this build and must not be added to it: anything in these files is public, whatever the page hides.
 
 To remove the platform, delete `platform/`, `data/` and `tools/`, and the `platform/` links in `index.html` (desktop nav, mobile drawer, the homepage "Work with the Phase I data" band and the buttons on the Field Research and Research pages).
+
+## Washington map (`/map/`)
+
+`map/index.html` is the low-carbon concrete map, served at https://openbatch.app/map/. It uses MapLibre GL JS and PMTiles (both BSD-3-Clause, vendored in `map/vendor/`) and runs entirely from this repository, with no map account, key or usage bill.
+
+- `map/locations.csv` holds every location. Edit it in any spreadsheet: one row per place, with latitude, longitude, layer (`projects`, `cement`, `readymix`, `onsite` or `labs`), source name and source link. The map reads it directly.
+- `map/basemap.pmtiles` is the base map, built from Overture Maps and OpenStreetMap data by `tools/build-basemap.py`. It covers all of Washington, with street detail for Puget Sound. The attribution shown on the map is required.

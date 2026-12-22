@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Washington low-carbon concrete map · OpenBatch</title>
+<meta name="claude:search" content="An OpenBatch map of low-carbon concrete in Washington State, starting with Puget Sound. Shows where lower-carbon mixes have been placed, plus ready-mix plants, cement and slag sites, on-site batching and testing labs, each with a source link. Search, filter by layer and open any pin for details.">
+<meta name="description" content="Where lower-carbon concrete has been placed in Washington State, and the plants, cement and slag sites and testing labs nearby. Puget Sound first, every entry linked to its source.">
+<link rel="canonical" href="https://openbatch.app/map/">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<style>
+/* OpenBatch brand tokens v2.0 */
+:root{--forest:#123B32;--graphite:#182523;--lime:#BDEB73;--concrete:#E8E7DF;--chalk:#F7F7F2;--slate:#52635D;--sage:#D3DED9;--line:#DDDCD3;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:"head head" auto "panel map" minmax(0,1fr) / 400px minmax(0,1fr);height:100dvh;background:var(--chalk);color:var(--graphite);font:16px/1.5 "Noto Sans",Arial,sans-serif}
+a{color:var(--forest)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+header{grid-area:head;background:var(--forest);color:#fff;display:flex;align-items:center;gap:20px;padding:12px 20px}
+header img{display:block;width:158px;height:auto}
+header a:focus-visible{outline-color:var(--lime)}
+header .back{margin-left:auto;color:#fff;font-size:15px;padding:10px 0;white-space:nowrap}
+#map{grid-area:map;background:#EFEEE7}
+#map .nomap{padding:32px;max-width:46ch;color:var(--slate)}
+.panel{grid-area:panel;overflow-y:auto;border-right:1px solid var(--line);scrollbar-gutter:stable}
+.intro{padding:24px 20px 4px}
+h1{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+h1 span{white-space:nowrap}
+.intro p{margin:0;color:var(--slate)}
+.find{position:sticky;top:0;z-index:2;background:var(--chalk);padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.find input[type=search]{width:100%;height:46px;padding:0 14px;border:1px solid #A9B3AE;border-radius:8px;background:#fff}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;border:0}
+.layers legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.layers label{position:relative;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;cursor:pointer}
+.layers input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.layers label:has(input:not(:checked)){background:transparent;color:var(--slate)}
+.layers label:has(input:not(:checked)) .key{opacity:.35}
+.layers label:has(:focus-visible){outline:3px solid var(--forest);outline-offset:2px}
+.layers b{font-weight:400;color:var(--slate);font-variant-numeric:tabular-nums}
+.key{width:20px;height:20px;flex:none;display:block}
+.list h2{font-size:15px;font-weight:700;margin:0;padding:22px 20px 6px}
+.list ul{list-style:none;margin:0;padding:0}
+.list button{display:grid;grid-template-columns:20px 1fr;gap:0 12px;width:100%;text-align:left;padding:11px 20px;border:0;border-top:1px solid var(--line);background:none;cursor:pointer}
+.list button:hover{background:#fff}
+.list button:focus-visible{outline-offset:-3px}
+.list .key{margin-top:2px}
+.list strong{font-weight:600;line-height:1.35}
+.list span{grid-column:2;color:var(--slate);font-size:14px}
+.empty{padding:24px 20px;color:var(--slate)}
+.about{margin-top:20px;padding:20px 20px 32px;background:var(--concrete);font-size:14px}
+.about h2{font-size:15px;margin:0 0 6px}.about p{margin:0 0 10px}
+.detail{padding:12px 20px 32px}
+.detail .close{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.detail .kind{display:flex;align-items:center;gap:8px;margin:10px 0 8px;font-size:14px;color:var(--slate)}
+.detail h2{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.detail h2:focus{outline:none}
+.detail .where{margin:0;color:var(--slate)}
+.detail dl{margin:18px 0 0}
+.detail dt{font-size:14px;font-weight:700;padding-top:12px;border-top:1px solid var(--line)}
+.detail dd{margin:2px 0 14px}
+.detail dd a{overflow-wrap:anywhere}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;margin-top:16px;border-radius:8px;background:var(--lime);color:var(--graphite);font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
+.maplibregl-map{font-family:inherit}
+.maplibregl-ctrl-attrib{font-size:12px}
+.maplibregl-ctrl-group{box-shadow:none!important;border:1px solid #A9B3AE;border-radius:8px}
+.maplibregl-ctrl-group button{width:40px;height:40px}
+.tip .maplibregl-popup-content{background:var(--forest);color:#fff;font:600 14px/1.35 "Noto Sans",Arial,sans-serif;padding:8px 12px;border-radius:8px;box-shadow:none}
+.tip .maplibregl-popup-tip{border-top-color:var(--forest);border-bottom-color:var(--forest)}
+.tip.maplibregl-popup-anchor-left .maplibregl-popup-tip{border-color:transparent var(--forest) transparent transparent}
+.tip.maplibregl-popup-anchor-right .maplibregl-popup-tip{border-color:transparent transparent transparent var(--forest)}
+@media(max-width:800px){
+  body{grid-template:"head" auto "map" 44dvh "panel" minmax(0,1fr) / minmax(0,1fr)}
+  header{padding:8px 16px}header img{width:138px}
+  .panel{border-right:0;border-top:1px solid var(--line)}
+  .intro{padding:18px 16px 0}h1{font-size:23px}
+  .find{position:static}
+  .find,.list h2,.list button,.about,.detail,.empty{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://openbatch.app/" aria-label="OpenBatch home"><img src="logo.svg" alt="OpenBatch" width="158"></a>
+  <a class="back" href="https://openbatch.app/#/field">Field research</a>
+</header>
+<main class="panel" id="panel">
+  <div id="browse">
+    <div class="intro">
+      <h1>Washington <span>low-carbon</span> concrete map</h1>
+      <p>Where lower-carbon mixes have been placed, and the plants, cement sites and labs nearby. We’re starting with Puget Sound.</p>
+    </div>
+    <div class="find">
+      <input type="search" id="q" placeholder="Search a name, city or mix" aria-label="Search the map" autocomplete="off">
+      <fieldset class="layers" id="layers"><legend>Show on the map</legend></fieldset>
+    </div>
+    <div class="list" id="list" aria-live="polite"></div>
+    <section class="about">
+      <h2>About this map</h2>
+      <p>Every entry comes from a public source, linked on its page and last checked December 22, 2026. The map isn’t a complete directory. Suppliers and labs are listed because they work in the area; a listing isn’t an endorsement and doesn’t mean they supply a low-carbon mix or work with OpenBatch.</p>
+      <p>Project results are as each source reports them. Methods and baselines differ, so the figures shouldn’t be compared with each other.</p>
+      <p><a href="https://openbatch.app/#/partners/join">Suggest a location or a correction</a></p>
+    </section>
+  </div>
+  <article class="detail" id="detail" hidden></article>
+</main>
+<div id="map" role="region" aria-label="Map"></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
