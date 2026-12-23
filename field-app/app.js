@@ -82,7 +82,39 @@ const loadName = l => l ? `${l.truckId}${l.tripNo > 1 ? ' · trip ' + l.tripNo :
 const loadById = id => byId(id);
 
 // ------------------------------------------------------------------ boot
+// On a desktop, the demo opens inside a phone so it looks the way crews see it.
+// ?full=1 shows the full-width layout; phones, tablets and the pilot are unaffected.
+const PHONE_PAGE = !EMBED && PARAMS.has('demo') && !PARAMS.has('full') && localStorage.getItem('obfr.mode') !== 'pilot'
+  && matchMedia('(min-width: 900px) and (min-height: 640px) and (pointer: fine)').matches;
+function phonePage() {
+  document.title = 'OpenBatch Field Record · demo on a phone';
+  document.documentElement.classList.add('phonepage');
+  const hash = location.hash || '#/clock';
+  const full = '?demo=1&full=1' + hash;
+  $('#app').innerHTML = `<main class="pp">
+   <div class="pp-txt">
+    <a class="pp-wm" href="${SITE}#/field-record" aria-label="Back to OpenBatch"><img src="icons/wordmark.svg" alt="OpenBatch" width="180" height="46"></a>
+    <p class="pp-eye">OpenBatch Field Record <span>Coming soon</span></p>
+    <h1>This is what your crew sees on their phone</h1>
+    <p class="pp-lede">A working demo filled with made-up sample data. Tap through it: everything works, and nothing you enter leaves this browser.</p>
+    <ol class="pp-tabs">
+     <li><b>Clock</b> One timer per truck, from the moment water meets cement.</li>
+     <li><b>Specimens</b> Cylinders and beams, from casting to the lab result.</li>
+     <li><b>Readings</b> Slump, air, temperature, weather and batch tickets.</li>
+     <li><b>Rate</b> The crew scores how the mix worked.</li>
+     <li><b>Record</b> What is still open, and the report.</li>
+    </ol>
+    <p class="pp-links"><a href="${full}">Show full width</a><a href="${SITE}#/field-record">Back to OpenBatch</a></p>
+   </div>
+   <div class="pp-phone" aria-label="Field Record demo on a phone"><div class="pp-scr"><div class="pp-bar" aria-hidden="true"><span>9:41</span><i></i><span>5G ▮</span></div>
+    <iframe src="./?embed=1${hash}" title="OpenBatch Field Record demo" width="390" height="810"></iframe></div></div>
+  </main>`;
+  const fit = () => { const k = Math.min(1, (innerHeight - (innerHeight <= 820 ? 44 : 68)) / 868, (innerWidth * 0.48) / 414); document.documentElement.style.setProperty('--pk', k.toFixed(3)); };
+  fit(); addEventListener('resize', fit);
+}
+
 async function boot() {
+  if (PHONE_PAGE) return phonePage();
   try { const r = await fetch('config.json', { cache: 'no-store' }); if (r.ok) S.cfg = { ...S.cfg, ...(await r.json()) }; } catch { /* offline: use last known */ const c = localStorage.getItem('obfr.cfg'); if (c) S.cfg = { ...S.cfg, ...JSON.parse(c) }; }
   localStorage.setItem('obfr.cfg', JSON.stringify(S.cfg));
   addEventListener('online', () => { S.online = true; paintTop(); if (S.mode === 'pilot') doSync(true); });
