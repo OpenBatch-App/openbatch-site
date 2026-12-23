@@ -508,6 +508,19 @@ async function scenario(name, fn) {
     }
   }
 
+  await scenario('Pilot: a crew member changes their own password from the menu', async () => {
+    const C = await newPage();
+    await signIn(C.p, 'finisher@pilot.test');
+    await C.p.click('[data-act=menu]'); await dlg(C.p).locator('button[value=pw]').click();
+    const d = dlg(C.p);
+    await d.locator('input[name=current]').fill('pilot-local-only'); await d.locator('input[name=next]').fill('finisher-new-pass-1'); await d.locator('input[name=again]').fill('finisher-new-pass-1');
+    await d.locator('button[value=ok]').click(); await C.p.waitForTimeout(800);
+    assert.match(await C.p.locator('.toast').innerText(), /Password changed/);
+    const ok = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'finisher@pilot.test', password: 'finisher-new-pass-1' }) });
+    assert.equal(ok.status, 200);
+    await C.ctx.close();
+  });
+
   await A.ctx.close(); await B.ctx.close();
   await browser.close(); srv.close();
   console.log('\nField Record acceptance (Chromium emulation; no physical devices, no WebKit)');

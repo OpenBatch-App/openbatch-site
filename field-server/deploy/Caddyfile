@@ -1,0 +1,17 @@
+# Caddy obtains and renews the HTTPS certificate for field.openbatch.app automatically.
+# Only /api/ is proxied: the app itself stays on GitHub Pages at https://openbatch.app/field-app/.
+field.openbatch.app {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		respond "OpenBatch Field Record service" 404
+	}
+}

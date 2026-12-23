@@ -15,6 +15,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { can, checkTransition, ROLES, redact, toCSV, assessRating, RUBRIC, pourData, releaseBlockers, figures, openItems } from '../field-app/core/model.js';
@@ -60,6 +61,41 @@ export function addUser(db, email, name, pw) {
   db.prepare('INSERT INTO users (id,email,name,pw_salt,pw_hash,created_at) VALUES (?,?,?,?,?,?)').run(id, email, name, salt, hash, nowISO());
   audit(db, null, null, 'user.create', id, { email });
   return id;
+}
+export function setPassword(db, email, pw) {
+  if (!pw || pw.length < 10) throw new Error('Password must be at least 10 characters');
+  const u = db.prepare('SELECT id FROM users WHERE email=?').get(String(email).toLowerCase());
+  if (!u) throw new Error('No user ' + email);
+  const { salt, hash } = hashPw(pw);
+  db.prepare('UPDATE users SET pw_salt=?, pw_hash=? WHERE id=?').run(salt, hash, u.id);
+  db.prepare('UPDATE sessions SET revoked_at=? WHERE user_id=? AND revoked_at IS NULL').run(nowISO(), u.id);
+  audit(db, null, null, 'user.password_reset', u.id, null);
+}
+export function setDisabled(db, email, disabled) {
+  const r = db.prepare('UPDATE users SET disabled=? WHERE email=?').run(disabled ? 1 : 0, String(email).toLowerCase());
+  if (!r.changes) throw new Error('No user ' + email);
+  const u = db.prepare('SELECT id FROM users WHERE email=?').get(String(email).toLowerCase());
+  if (disabled) db.prepare('UPDATE sessions SET revoked_at=? WHERE user_id=? AND revoked_at IS NULL').run(nowISO(), u.id);
+  audit(db, null, null, disabled ? 'user.disable' : 'user.enable', u.id, null);
+}
+// Crew list import: CSV with a header row "email,name,role". Each new person gets a random temporary
+// password, returned once for the organizer to hand over in person; it is never written to disk.
+export function importCrew(db, csvText, projectId) {
+  const rows = String(csvText).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const head = rows.shift().toLowerCase().split(',').map(s => s.trim());
+  const ix = k => head.indexOf(k);
+  if (ix('email') < 0 || ix('name') < 0 || ix('role') < 0) throw new Error('CSV header must include email,name,role');
+  const out = [];
+  for (const line of rows) {
+    const c = line.split(',').map(s => s.trim());
+    const email = c[ix('email')].toLowerCase(), name = c[ix('name')], role = c[ix('role')];
+    if (!ROLES[role]) throw new Error(`Unknown role "${role}" for ${email}`);
+    let temp = null;
+    if (!db.prepare('SELECT id FROM users WHERE email=?').get(email)) { temp = crypto.randomBytes(9).toString('base64url'); addUser(db, email, name, temp); }
+    if (!db.prepare('SELECT 1 FROM memberships m JOIN users u ON u.id=m.user_id WHERE u.email=? AND m.project_id=? AND m.role=?').get(email, projectId, role)) addMember(db, email, projectId, role);
+    out.push({ email, role, temporaryPassword: temp });
+  }
+  return out;
 }
 export function addProject(db, id, name, tz) {
   db.prepare('INSERT INTO projects (id,name,tz,created_at) VALUES (?,?,?,?)').run(id, name, tz, nowISO());
@@ -268,6 +304,19 @@ export function createService({ db, filesDir }) {
     db.prepare('INSERT INTO sessions VALUES (?,?,?,?,NULL)').run(sha(token), u.id, nowISO(), exp);
     audit(db, u.id, null, 'auth.login', u.id, null);
     return { token, expiresAt: exp, user: { id: u.id, name: u.name } };
+  });
+  route('POST', /^\/api\/auth\/password$/, async req => {
+    const u = auth(req);
+    const { current, next } = await json(req);
+    const row = db.prepare('SELECT * FROM users WHERE id=?').get(u.id);
+    const ok = crypto.timingSafeEqual(Buffer.from(hashPw(String(current || ''), row.pw_salt).hash, 'hex'), Buffer.from(row.pw_hash, 'hex'));
+    if (!ok) { audit(db, u.id, null, 'auth.password_fail', u.id, null); throw new HttpError(403, 'Current password not recognized'); }
+    if (String(next || '').length < 10) throw new HttpError(400, 'Use at least 10 characters');
+    const { salt, hash } = hashPw(String(next));
+    db.prepare('UPDATE users SET pw_salt=?, pw_hash=? WHERE id=?').run(salt, hash, u.id);
+    db.prepare('UPDATE sessions SET revoked_at=? WHERE user_id=? AND token_hash<>? AND revoked_at IS NULL').run(nowISO(), u.id, u.tokenHash);
+    audit(db, u.id, null, 'auth.password_change', u.id, null);
+    return { ok: true };
   });
   route('POST', /^\/api\/auth\/logout$/, async req => {
     const u = auth(req);
@@ -514,6 +563,19 @@ if (isMain) {
     else if (cmd === 'add-project') addProject(db, args[0], args[1], args[2]);
     else if (cmd === 'add-member') addMember(db, args[0], args[1], args[2]);
     else if (cmd === 'backup') { fs.writeFileSync(args[0], JSON.stringify(backup(db, filesDir))); console.log('Backup written', args[0]); }
+    else if (cmd === 'import-crew') { const r = importCrew(db, fs.readFileSync(args[0], 'utf8'), args[1]); for (const x of r) console.log(`${x.email}\t${x.role}\t${x.temporaryPassword ? 'temporary password: ' + x.temporaryPassword : 'existing account, membership added'}`); console.log('Hand each temporary password over in person. Each person changes it in Menu > Change password.'); }
+    else if (cmd === 'set-password') { if (!process.env.FIELD_PW) throw new Error('Set FIELD_PW'); setPassword(db, args[0], process.env.FIELD_PW); console.log('Password reset; their sessions are signed out.'); }
+    else if (cmd === 'disable-user') { setDisabled(db, args[0], true); console.log('Disabled; sessions revoked.'); }
+    else if (cmd === 'enable-user') { setDisabled(db, args[0], false); console.log('Enabled.'); }
+    else if (cmd === 'verify-backup') {
+      const bk = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'obfr-verify-'));
+      restore(bk, path.join(tmp, 'v.db'), path.join(tmp, 'files'));
+      const v = openDb(path.join(tmp, 'v.db'));
+      const counts = Object.fromEntries(['users', 'projects', 'entries', 'revisions', 'attachments', 'releases', 'audit'].map(t => [t, v.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n]));
+      v.close(); fs.rmSync(tmp, { recursive: true, force: true });
+      console.log('Backup restores cleanly:', JSON.stringify(counts));
+    }
     else if (cmd === 'seed-pilot') { seedPilot(db); console.log('Seeded fictional pilot users'); }
     else { console.error('Unknown command'); process.exit(1); }
   }

@@ -190,3 +190,25 @@ test('backup restores into a separate test environment', async () => {
   assert.equal(r.status, 200);
   srv2.close();
 });
+
+test('crew import, password change and disable: temporary passwords shown once, sessions revoked', async () => {
+  const { importCrew, setDisabled, setPassword } = await import('../server.mjs');
+  const r = importCrew(db, 'email,name,role\nnew.lead@crew.test,New lead (fictional),crew_lead\nlead@pilot.test,Pilot crew lead,crew_lead\n', 'pilot-test');
+  assert.equal(r.length, 2);
+  assert.ok(r[0].temporaryPassword && r[0].temporaryPassword.length >= 10);
+  assert.equal(r[1].temporaryPassword, null, 'existing account keeps its password');
+  assert.throws(() => importCrew(db, 'email,name,role\nx@crew.test,X,boss\n', 'pilot-test'), /Unknown role/);
+  const t1 = (await api('POST', '/api/auth/login', { email: 'new.lead@crew.test', password: r[0].temporaryPassword })).body.token;
+  const t2 = (await api('POST', '/api/auth/login', { email: 'new.lead@crew.test', password: r[0].temporaryPassword })).body.token;
+  assert.equal((await api('POST', '/api/auth/password', { current: 'wrong', next: 'a-new-password-1' }, t1)).status, 403);
+  assert.equal((await api('POST', '/api/auth/password', { current: r[0].temporaryPassword, next: 'short' }, t1)).status, 400);
+  assert.equal((await api('POST', '/api/auth/password', { current: r[0].temporaryPassword, next: 'a-new-password-1' }, t1)).status, 200);
+  assert.equal((await api('GET', '/api/me', null, t1)).status, 200, 'the session that changed it stays signed in');
+  assert.equal((await api('GET', '/api/me', null, t2)).status, 401, 'other sessions are signed out');
+  assert.equal((await api('POST', '/api/auth/login', { email: 'new.lead@crew.test', password: 'a-new-password-1' })).status, 200);
+  setDisabled(db, 'new.lead@crew.test', true);
+  assert.equal((await api('GET', '/api/me', null, t1)).status, 401);
+  assert.equal((await api('POST', '/api/auth/login', { email: 'new.lead@crew.test', password: 'a-new-password-1' })).status, 401);
+  setDisabled(db, 'new.lead@crew.test', false); setPassword(db, 'new.lead@crew.test', 'reset-by-admin-1');
+  assert.equal((await api('POST', '/api/auth/login', { email: 'new.lead@crew.test', password: 'reset-by-admin-1' })).status, 200);
+});

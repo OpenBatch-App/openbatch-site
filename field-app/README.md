@@ -50,9 +50,9 @@ Open http://127.0.0.1:8787/field-app/ and sign in as `lead@pilot.test`, `tech@pi
 ## Tests
 
 ```
-node --no-warnings --test field-server/test/*.test.mjs             # rules, service, OCR parser, converter: 30 tests
+node --no-warnings --test field-server/test/*.test.mjs             # rules, service, accounts, OCR parser, converter: 31 tests
 node tools/check-links.mjs                                         # links, routes, service-worker and OCR files
-node --no-warnings field-server/test/e2e.cjs --devices --shots out # browser acceptance: 26 scenarios
+node --no-warnings field-server/test/e2e.cjs --devices --shots out # browser acceptance: 27 scenarios
 ```
 
 GitHub Actions runs all of these on every pull request (`.github/workflows/field-record.yml`), together with `tools/build-dataset.js --check`.
@@ -121,8 +121,8 @@ The app shell deploys with the website: merging to `main` publishes `/field-app/
 To turn on crew sign-in, after approval:
 
 1. Run `field-server/server.mjs serve` on a controlled HTTPS host (for example `field.openbatch.app`) with `FIELD_DB`, `FIELD_FILES` on persistent storage and `FIELD_ALLOWED_ORIGINS=https://openbatch.app`. Bind it behind a TLS proxy.
-2. Create real accounts with `add-user` (password from the `FIELD_PW` environment variable, never in a file), `add-project` and `add-member`. Do not run `seed-pilot` there.
-3. Schedule `backup` to private off-site storage, and test `restore` into a separate database before real field use.
+2. Create the project with `add-project`, then the crew with `import-crew crew.csv <project>` (see `field-server/deploy/crew-template.csv`). It prints a temporary password once per person; each person changes it in Menu → Change password. Single accounts: `add-user` (password from `FIELD_PW`, never in a file). `set-password`, `disable-user` and `enable-user` manage access. Do not run `seed-pilot` there.
+3. Schedule `field-server/deploy/backup.sh` (backup, `verify-backup` restore check, off-site copy). The full server setup is in `field-server/deploy/README.md`.
 4. Change `config.json` to `{"mode":"pilot","apiBase":"https://field.openbatch.app/api","offlineAuthHours":72}`.
 
 ## Phase II field deployment checklist
