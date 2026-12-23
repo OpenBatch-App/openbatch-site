@@ -314,7 +314,8 @@ async function scenario(name, fn) {
 
   await scenario('Website integration: home → Field Record → demo → website; direct load, refresh and Back; other routes intact', async () => {
     await p.goto(base + '/#/');
-    await p.locator('#field-record-entry a', { hasText: 'Try the sample pour' }).click();
+    // Home-page entry: "#field-record-entry" (this branch) or "#field-record" (the website's Coming soon section).
+    await p.locator('#field-record-entry a[href^="field-app/"], #field-record a[href^="field-app/"]', { hasText: /Try the sample pour|Open the demo full screen/ }).first().click();
     await p.waitForURL(/field-app\//);
     await p.waitForSelector('#shell, .launch');
     await p.goto(APP + '#/rec'); await p.reload(); await p.waitForSelector('#shell');

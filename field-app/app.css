@@ -19,10 +19,11 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .top{position:sticky;top:0;z-index:30;background:var(--forest);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px))}
 .top .r1{display:flex;align-items:center;gap:10px;justify-content:space-between;max-width:960px;margin:0 auto}
 .top .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700}
-.top .brand svg{width:26px;height:26px}
+.top .brand{flex:none}.top .brand svg{width:26px;height:26px}
+@media(max-width:480px){.net .wide{display:none}.top .r1{gap:8px}.top .r1 h1{font-size:17px}}
 .top h1{font-size:19px;font-weight:700;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .r1>.net{flex:none}
-.tbtn{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer}
+.tbtn{flex:none;min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer}
 .net{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;border-radius:20px;padding:4px 10px;background:rgba(255,255,255,.12);color:#fff;border:0;min-height:32px;cursor:pointer}
 .net i{width:9px;height:9px;border-radius:50%;background:#9FB2AC}
 .net.on i{background:var(--lime)}.net.off i{background:#EE9A63}

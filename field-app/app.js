@@ -12,6 +12,12 @@ const strip = e => Object.fromEntries(Object.entries(e).filter(([k]) => !k.start
 const DEVICE_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const SITE = '../';
 const AUTH_DB = 'obfr-auth';
+// Shown inside the phone on the website (?embed=1): opens the sample pour directly, in its own
+// demo database, and never touches a saved sign-in. ?demo=1 opens the sample pour full screen.
+const PARAMS = new URLSearchParams(location.search);
+const EMBED = PARAMS.has('embed') && window.top !== window.self;
+const DEMO_DB = EMBED ? 'obfr-demo-embed-v1' : 'obfr-demo-v1';
+const EMBED_FRESH_MS = 6 * 36e5; // the sample clocks are relative to when the demo was created
 
 const IC = {
   clock: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>',
@@ -83,6 +89,14 @@ async function boot() {
   addEventListener('offline', () => { S.online = false; paintTop(); });
   addEventListener('hashchange', route);
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; });
+  // Inside the website's phone, links back to the site open in the full page, not in the phone.
+  // Tab changes replace the entry, so the visitor's Back button still leaves the page.
+  if (EMBED) document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.startsWith(SITE)) a.target = '_parent';
+    else if (h.startsWith('#')) { e.preventDefault(); location.replace(h); }
+  }, true);
   document.addEventListener('click', onClick);
   document.addEventListener('input', onInput);
   document.addEventListener('change', onInput);
@@ -90,7 +104,7 @@ async function boot() {
   if ('serviceWorker' in navigator && location.protocol !== 'file:' && window.top === window.self) registerSW();
   setInterval(tick, 1000);
   const last = localStorage.getItem('obfr.mode');
-  if (last === 'demo') await startDemo(false);
+  if (EMBED || last === 'demo' || (PARAMS.has('demo') && last !== 'pilot')) await startDemo(false);
   else if (last === 'pilot' && S.cfg.apiBase) await resumePilot();
   route();
 }
@@ -112,22 +126,23 @@ async function registerSW() {
 
 async function startDemo(fresh) {
   S.mode = 'demo';
-  localStorage.setItem('obfr.mode', 'demo');
-  S.store = await openStore('obfr-demo-v1');
-  if (fresh || !(await S.store.meta('seeded'))) await seedDemo();
+  if (!EMBED) localStorage.setItem('obfr.mode', 'demo');
+  S.store = await openStore(DEMO_DB);
+  const seeded = await S.store.meta('seeded');
+  if (fresh || !seeded || (EMBED && Date.now() - Date.parse(seeded) > EMBED_FRESH_MS)) await seedDemo();
   await loadAll();
   S.demoRole = await S.store.meta('demoRole', 'crew_lead');
   S.projectId = 'demo-project';
   await restoreCtx();
 }
 async function seedDemo() {
-  S.store.close(); await deleteStore('obfr-demo-v1'); S.store = await openStore('obfr-demo-v1');
+  S.store.close(); await deleteStore(DEMO_DB); S.store = await openStore(DEMO_DB);
   const E = sampleEntries();
   await S.store.putMany('entries', E);
   let i = 0;
   for (const m of E.filter(e => e.kind === 'media')) await S.store.put('blobs', { id: m.blobId, blob: new Blob([samplePhotoSvg(i++)], { type: 'image/svg+xml' }), mime: 'image/svg+xml', entryId: m.id });
   await S.store.setMeta('seeded', new Date().toISOString());
-  await S.store.setMeta('ctx', { pourId: 'demo-pour-b', loadId: 'demo-load-t3', areaId: 'demo-area-b', scope: 'load' });
+  await S.store.setMeta('ctx', { pourId: 'demo-pour-b', loadId: 'demo-load-t3', areaId: 'demo-area-b', scope: EMBED ? 'all' : 'load' });
   await S.store.setMeta('transitions', [{ action: 'submit', from: 'draft', to: 'submitted', by: 'Sample crew lead', role: 'crew_lead', at: E.find(e => e.id === 'demo-pour-a').eventAt, pourId: 'demo-pour-a' }]);
 }
 async function loadAll() {
@@ -368,7 +383,7 @@ function renderLaunch() {
     ${pilot ? `<form id="signin" class="opt" style="cursor:auto"><b>Crew sign-in</b><span>For authorized participants of a real project.</span>
       <div style="margin-top:12px">${fld('email', 'Email', '', 'email', 'autocomplete="username" required')}${fld('password', 'Password', '', 'password', 'autocomplete="current-password" required')}</div>
       <div class="err" id="siErr" hidden></div><button class="b l w" type="submit">Sign in</button></form>`
-      : `<a class="opt" href="${SITE}#/partners/join/phase2"><b>Request field access</b><span>Crew sign-in opens once the private field service is in place. Ask to take part through Get Involved.</span></a>`}
+      : `<a class="opt" href="${SITE}#/partners/join/phase2"><b>Request field access</b><span>Crew sign-in is coming soon. Ask to take part through Get Involved.</span></a>`}
    </div>
    <div class="links"><a href="${SITE}#/">Back to OpenBatch</a><a href="${SITE}#/field">View field research</a><a href="${SITE}platform/#lab">OpenBatch Platform</a></div>
   </div></div>`;
@@ -401,7 +416,7 @@ function render() {
   v.innerHTML = VIEWS[S.tab](d);
   if (S.focus) {
     const el = $(`[data-id="${CSS.escape(S.focus)}"]`);
-    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); const f = el.matches('button,a,input') ? el : el.querySelector('button,a,input'); f && f.focus({ preventScroll: true }); }
+    if (el) { window.scrollTo(0, scrollY + el.getBoundingClientRect().top - innerHeight / 3); el.classList.add('flash'); const f = el.matches('button,a,input') ? el : el.querySelector('button,a,input'); f && f.focus({ preventScroll: true }); }
     S.focus = null;
   }
   tick();
@@ -423,7 +438,7 @@ function paintTop() {
   const ld = d.load;
   const st = ld ? M.LOAD_STATUS_LABEL[M.loadStatus(ld, d.eff)] : '';
   const unsynced = S.queueN;
-  const net = S.mode === 'demo' ? `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="netinfo"><i></i>${S.online ? 'Online' : 'Offline'} · not sent</button>`
+  const net = S.mode === 'demo' ? `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="netinfo"><i></i>${S.online ? 'Online' : 'Offline'}<span class="wide"> · not sent</span></button>`
     : `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="sync" aria-label="${S.online ? 'Online' : 'Offline'}. ${unsynced} unsynced. Sync now"><i></i>${S.syncing ? 'Syncing…' : (S.online ? 'Online' : 'Offline')} · ${unsynced} unsynced</button>`;
   top.innerHTML = `<div class="r1"><a class="brand" href="${SITE}#/" aria-label="Back to OpenBatch">${MARK}<span class="sr">OpenBatch</span></a><span class="mode ${S.mode}" title="${S.mode === 'demo' ? 'Sample data, never sent' : 'Pilot: real project records'}">${S.mode === 'demo' ? 'DEMO' : 'PILOT'}</span><h1>${esc(TABS.find(x => x[0] === S.tab)?.[1] || 'Field Record')}</h1>${net}<button class="tbtn" type="button" data-act="menu" aria-haspopup="dialog">Menu</button></div>
    <div class="ctx" role="group" aria-label="Recording context">
@@ -780,12 +795,12 @@ ACT.menu = async () => {
   const r = await ask({
     title: 'OpenBatch Field Record', body: `<div class="pick">${items.map(([h, l]) => `<a class="b q" href="${h}">${l}</a>`).join('')}</div>
     <p class="sm">${S.mode === 'demo' ? 'Demo mode: sample data on this device only.' : `Signed in as ${esc(S.auth.user.name)}. Offline sign-in lasts ${S.cfg.offlineAuthHours} h after the last check with the service.`}</p>
-    <p class="xs mut">Install: ${S.installEvt ? 'use the Install button below.' : 'on iPhone, Share → Add to Home Screen; on Android, the browser menu → Install app.'} Once opened online, the app works offline.</p>`,
+    ${EMBED ? '' : `<p class="xs mut">Install: ${S.installEvt ? 'use the Install button below.' : 'on iPhone, Share → Add to Home Screen; on Android, the browser menu → Install app.'} Once opened online, the app works offline.</p>`}`,
     buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['pw', 'Change password'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
   });
   if (r === 'field') { const on = document.documentElement.classList.toggle('fieldmode'); localStorage.setItem('obfr.fieldMode', on ? '1' : ''); toast(on ? 'Glove and sunlight mode on: larger targets, higher contrast' : 'Standard display'); }
   if (r === 'install') { S.installEvt.prompt(); S.installEvt = null; }
-  if (r === 'leave') { localStorage.removeItem('obfr.mode'); S.store.close(); S.store = null; S.mode = null; location.hash = '#/start'; route(); }
+  if (r === 'leave') { if (!EMBED) localStorage.removeItem('obfr.mode'); S.store.close(); S.store = null; S.mode = null; location.hash = '#/start'; route(); }
   if (r === 'sync') doSync(false);
   if (r === 'out') signOut();
   if (r === 'pw') changePassword();
