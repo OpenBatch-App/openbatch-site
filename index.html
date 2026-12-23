@@ -203,7 +203,10 @@ footer .fcontact a:hover{color:#fff}
 @media(max-width:1180px){.links .ddx{display:none}.links{gap:14px}}
 .spk-btn svg{flex:none}
 .drawer a.dr-inv{color:var(--lime)}
-.spk-hero .fhero{align-items:center}
+.spk-hero .fhero{align-items:center;grid-template-columns:minmax(0,760px) minmax(260px,380px);justify-content:start;gap:clamp(32px,4.5vw,64px)}
+.spk-hero .fhero .lede{max-width:56ch}
+.spk-hero .spk-por{justify-self:start;max-width:380px}
+@media(max-width:1000px){.spk-hero .fhero{grid-template-columns:minmax(0,1fr)}.spk-hero .spk-por{max-width:320px}}
 .spk-por{margin:0;aspect-ratio:4/5;max-width:380px;width:100%;justify-self:end;border-radius:12px;background:linear-gradient(160deg,#1B4A40,#0E2F28);border:1px solid #2F5A52;display:grid;place-items:center;text-align:center;padding:24px;position:relative;overflow:hidden}
 .spk-por img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .spk-por .mono{width:120px;height:120px;border-radius:50%;border:3px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:42px;letter-spacing:-.02em;margin:0 auto 18px}
@@ -1339,7 +1342,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div class="fhero">
    <div>
     <div class="eyebrow">Education · Speaking</div>
-    <h1 id="h-spk" tabindex="-1" style="margin-top:12px;max-width:15ch">Let's Talk About the Future of Concrete.</h1>
+    <h1 id="h-spk" tabindex="-1" style="margin-top:12px;max-width:21ch">Let's Talk About the Future of Concrete.</h1>
     <p class="lede">Connecting materials science, construction experience and environmental responsibility.</p>
     <p class="spk-name"><b>David Landrey, CDT, LEED AP</b> · Technical Manager, Masons Supply</p>
     <ul class="fmts" aria-label="Available formats"><li>Keynote presentations</li><li>Technical seminars</li><li>Educational workshops</li><li>Industry conferences</li><li>Webinars</li><li>Panel discussions</li></ul>
