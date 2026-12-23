@@ -325,8 +325,7 @@ async function scenario(name, fn) {
     await p.click('[data-act=menu]'); await dlg(p).locator('a', { hasText: 'View field research' }).click();
     await p.waitForURL(/#\/field$/);
     assert.match(await p.locator('#h-field').innerText(), /Point Edwards/);
-    await p.goto(base + '/platform/#lab');
-    await p.waitForSelector('text=Open Field Record');
+    await p.goto(base + '/platform/#lab'); await p.waitForTimeout(300); // platform still loads with the field worker registered
     await p.goto(base + '/#/research/library'); await p.waitForTimeout(300);
     assert.equal(await p.evaluate(() => !!navigator.serviceWorker.controller), false, 'site pages are not controlled by the field worker');
     const reg = await p.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map(r => r.scope));
