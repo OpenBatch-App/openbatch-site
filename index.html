@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",Arial,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
 h1{font-size:clamp(40px,4.4vw,56px);font-weight:800}
 h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
 h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
@@ -79,7 +79,8 @@ a{color:inherit}
 .stations button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
 .stations button:disabled{cursor:default}
 .stations b{display:block;color:var(--lime);font-size:16px;margin-bottom:2px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:36px}
+.head .lede{margin:0;text-wrap:pretty}
 .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
 .route::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:4px;background:var(--forest);border-radius:2px}
 .stop{position:relative;padding-right:18px}
@@ -164,7 +165,8 @@ a{color:inherit}
 .part p{margin:6px 0 0;color:var(--mut);font-size:15px}
 .others{margin-top:18px;color:var(--mut);font-size:15.5px}
 .join{background:var(--lime);color:var(--graph)}
-.join h2{max-width:16ch}
+.join h2{max-width:20ch}
+#invite p.inv{max-width:500px;text-wrap:pretty}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .form input,.form select,.form textarea{font:16px "Noto Sans",Arial,sans-serif;border:2px solid var(--graph);border-radius:6px;padding:11px;background:#fff;color:var(--graph);width:100%}
@@ -183,7 +185,7 @@ footer .fcontact a{color:var(--lime);font-size:clamp(20px,2.4vw,28px);font-weigh
 footer .fcontact a:hover{color:#fff}
 .fcontact span{font-size:14px;color:#C9D3CF}
 .legal{border-top:1px solid #2F4842;margin-top:36px;padding-top:18px;font-size:13.5px;color:#93A39D}
-@media(max-width:1000px){.links{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{display:none}.drawer.open{display:block}.hero .top,.head,.pgrid,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.route::before{display:none}.brands,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid,.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-ui{margin-left:0}}
+@media(max-width:1000px){.links{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{display:none}.drawer.open{display:block}.hero .top,.pgrid,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.route::before{display:none}.brands,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid,.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-ui{margin-left:0}}
 @media(max-width:620px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}.stations button:nth-child(2){border-right:0}.stations button:nth-child(-n+2){border-bottom:1px solid #24504A}.route,.brands,.pcards,.egrid,.parts,.phases,.form,.fgrid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr) max-content}.hb .t{grid-column:1/-1;grid-row:2}.proofs{border-left:0;padding-left:0;border-top:3px solid var(--lime);padding-top:16px}}
 .scene::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.05;pointer-events:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -240,9 +242,9 @@ footer .fcontact a:hover{color:#fff}
 .topic .st.rev{background:var(--forest);color:#fff}
 .topic .ask{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--lime);align-self:flex-start;margin-top:4px}
 .philo{background:var(--forest);color:#fff;text-align:center}
-.philo .big{font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;max-width:none}
-.philo .big span{color:var(--lime)}
-.philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:18px auto 0}
+.philo .big{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;max-width:none}
+.philo .big span,.philo p span{display:inline-block}.philo .big .hl{color:var(--lime)}
+.philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:none;margin:18px auto 0;text-wrap:balance}
 .spk-teaser{background:var(--sf2)}
 .spk-teaser .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .spk-teaser .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
@@ -878,9 +880,9 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 
 <section class="band join" aria-labelledby="h-next">
- <div class="in two">
-  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px">Help test concrete in cold weather</h2></div>
-  <div><p style="font-size:19px">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
+ <div class="in">
+  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px;max-width:none">Help test concrete in cold weather</h2></div>
+  <div><p style="font-size:19px;max-width:62ch;margin:14px 0 20px;text-wrap:pretty">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
  </div>
 </section>
 
@@ -1470,8 +1472,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band philo" aria-labelledby="h-philo">
  <div class="in">
   <div class="eyebrow" style="color:var(--lime)">Editorial philosophy</div>
-  <h2 id="h-philo" class="big" style="margin-top:14px">Industry-led. <span>Labor-informed.</span> Science-backed.</h2>
-  <p>The people are the headline. The field performance is the proof. The science supports the work.</p>
+  <h2 id="h-philo" class="big" style="margin-top:14px"><span>Industry-led.</span> <span class="hl">Labor-informed.</span> <span>Science-backed.</span></h2>
+  <p><span>The people are the headline.</span> <span>The field performance is the proof.</span> <span>The science supports the work.</span></p>
  </div>
 </section>
 
@@ -1480,8 +1482,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div>
    <div class="eyebrow" style="color:var(--forest)">Speaking inquiry</div>
    <h2 id="h-inv" style="margin-top:8px">Invite David to Speak</h2>
-   <p style="font-size:19px;max-width:46ch">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
-   <p class="sm"><b>What helps:</b> the audience, the format and the time available. If you're not sure which topic fits, say so and David will suggest one.</p>
+   <p class="inv" style="font-size:19px">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
+   <p class="sm inv"><b>What helps:</b> the audience, the format and the time available. If you’re not sure which topic fits, say so and David will suggest one.</p>
   </div>
   <div>
    <form class="form" id="spkForm" novalidate>
