@@ -254,3 +254,25 @@ html.fieldmode .card{border-width:2px;border-color:#000}
 html.fieldmode .linkbtn,html.fieldmode .item button.link{display:inline-flex;align-items:center;min-height:48px;padding:0 6px}
 html.fieldmode .sm{font-size:16px}html.fieldmode .xs{font-size:15px}
 html.fieldmode .pill{border:1.5px solid currentColor}
+/* Desktop demo page: the app shown inside a phone (see phonePage in app.js) */
+html.phonepage{--pk:1}
+html.phonepage,html.phonepage body{background:var(--forest);color:#fff;color-scheme:dark}
+.pp{box-sizing:border-box;min-height:100vh;display:grid;grid-template-columns:minmax(0,520px) auto;justify-content:center;align-items:center;gap:clamp(40px,6vw,96px);padding:32px max(32px,5vw)}
+.pp-wm img{display:block;width:180px;height:auto;margin-bottom:34px}
+.pp-eye{color:var(--lime);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;display:flex;align-items:center;gap:12px;margin:0}
+.pp-eye span{white-space:nowrap;background:var(--lime);color:var(--forest);letter-spacing:0;text-transform:none;border-radius:999px;padding:4px 12px;font-size:14px}
+.pp h1{font-size:clamp(30px,3vw,42px);line-height:1.12;margin:14px 0 12px;color:#fff}
+.pp-lede{color:#D3DED9;font-size:18px;margin:0 0 22px}
+.pp-tabs{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid #2E5249}
+.pp-tabs li{display:grid;grid-template-columns:104px 1fr;gap:0 8px;padding:11px 0;border-bottom:1px solid #2E5249;color:#C9D6D1;font-size:15.5px}
+.pp-tabs b{color:#fff}
+.pp-links{display:flex;gap:22px;flex-wrap:wrap;margin:0}
+.pp-links a{color:var(--lime);font-weight:700;text-underline-offset:4px}
+.pp-phone{width:calc(414px*var(--pk));height:calc(868px*var(--pk));position:relative}
+.pp-scr{position:absolute;left:0;top:0;width:414px;height:868px;transform:scale(var(--pk));transform-origin:0 0;padding:12px;border-radius:58px;background:#0B1412;box-shadow:0 0 0 2px #46655D,0 40px 80px rgba(0,0,0,.45);box-sizing:border-box}
+.pp-scr{overflow:hidden}
+.pp-bar{height:34px;background:var(--forest);border-radius:46px 46px 0 0;display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0;font:600 14px/1 "Noto Sans",system-ui,sans-serif;color:#fff}
+.pp-bar i{width:104px;height:28px;border-radius:16px;background:#0B1412}
+.pp-scr iframe{display:block;width:390px;height:810px;border:0;border-radius:0 0 46px 46px;background:#F7F7F2}
+@media(max-height:820px){.pp{padding:20px max(32px,5vw)}.pp-wm img{width:150px;margin-bottom:20px}.pp h1{font-size:30px;margin:10px 0 8px}.pp-lede{font-size:16px;margin-bottom:14px}.pp-tabs{margin-bottom:16px}.pp-tabs li{padding:7px 0;font-size:14.5px}}
+html.phonepage #live{top:0}
