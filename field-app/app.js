@@ -102,7 +102,7 @@ async function registerSW() {
       const w = reg.installing;
       w && w.addEventListener('statechange', () => {
         if (w.state === 'installed' && navigator.serviceWorker.controller) {
-          S.banner = { kind: 'info', text: 'An update to Field Record is ready. Saved and unsynced entries stay on this device.', act: 'reload', actText: 'Reload now' };
+          S.banner = { kind: 'info', text: 'An update to OpenBatch Field Record is ready. Saved and unsynced entries stay on this device.', act: 'reload', actText: 'Reload now' };
           paintTop();
         }
       });
@@ -385,7 +385,7 @@ function renderLaunch() {
 function shell() {
   if ($('#shell')) return;
   $('#app').innerHTML = `<div id="shell"><header class="top" id="top"></header><main id="view" tabindex="-1"></main>
-   <nav class="tabs" aria-label="Field Record sections"><div class="in" id="tabs"></div></nav></div>`;
+   <nav class="tabs" aria-label="OpenBatch Field Record sections"><div class="in" id="tabs"></div></nav></div>`;
 }
 
 function render() {
@@ -778,7 +778,7 @@ ACT.df = b => { const dr = draft(b.dataset.k); dr.f[b.dataset.f] = b.dataset.v; 
 ACT.menu = async () => {
   const items = [[SITE + '#/', 'Back to OpenBatch'], [SITE + '#/field', 'View field research'], [SITE + 'platform/#lab', 'OpenBatch Platform']];
   const r = await ask({
-    title: 'Field Record', body: `<div class="pick">${items.map(([h, l]) => `<a class="b q" href="${h}">${l}</a>`).join('')}</div>
+    title: 'OpenBatch Field Record', body: `<div class="pick">${items.map(([h, l]) => `<a class="b q" href="${h}">${l}</a>`).join('')}</div>
     <p class="sm">${S.mode === 'demo' ? 'Demo mode: sample data on this device only.' : `Signed in as ${esc(S.auth.user.name)}. Offline sign-in lasts ${S.cfg.offlineAuthHours} h after the last check with the service.`}</p>
     <p class="xs mut">Install: ${S.installEvt ? 'use the Install button below.' : 'on iPhone, Share → Add to Home Screen; on Android, the browser menu → Install app.'} Once opened online, the app works offline.</p>`,
     buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
