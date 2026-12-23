@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",Arial,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
 h1{font-size:clamp(40px,4.4vw,56px);font-weight:800}
 h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
 h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
@@ -164,7 +164,8 @@ a{color:inherit}
 .part p{margin:6px 0 0;color:var(--mut);font-size:15px}
 .others{margin-top:18px;color:var(--mut);font-size:15.5px}
 .join{background:var(--lime);color:var(--graph)}
-.join h2{max-width:16ch}
+.join h2{max-width:20ch}
+#invite p.inv{max-width:500px;text-wrap:pretty}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .form input,.form select,.form textarea{font:16px "Noto Sans",Arial,sans-serif;border:2px solid var(--graph);border-radius:6px;padding:11px;background:#fff;color:var(--graph);width:100%}
@@ -240,9 +241,9 @@ footer .fcontact a:hover{color:#fff}
 .topic .st.rev{background:var(--forest);color:#fff}
 .topic .ask{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--lime);align-self:flex-start;margin-top:4px}
 .philo{background:var(--forest);color:#fff;text-align:center}
-.philo .big{font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;max-width:none}
-.philo .big span{color:var(--lime)}
-.philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:18px auto 0}
+.philo .big{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;max-width:none}
+.philo .big span,.philo p span{display:inline-block}.philo .big .hl{color:var(--lime)}
+.philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:none;margin:18px auto 0;text-wrap:balance}
 .spk-teaser{background:var(--sf2)}
 .spk-teaser .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .spk-teaser .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
@@ -1470,8 +1471,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band philo" aria-labelledby="h-philo">
  <div class="in">
   <div class="eyebrow" style="color:var(--lime)">Editorial philosophy</div>
-  <h2 id="h-philo" class="big" style="margin-top:14px">Industry-led. <span>Labor-informed.</span> Science-backed.</h2>
-  <p>The people are the headline. The field performance is the proof. The science supports the work.</p>
+  <h2 id="h-philo" class="big" style="margin-top:14px"><span>Industry-led.</span> <span class="hl">Labor-informed.</span> <span>Science-backed.</span></h2>
+  <p><span>The people are the headline.</span> <span>The field performance is the proof.</span> <span>The science supports the work.</span></p>
  </div>
 </section>
 
@@ -1480,8 +1481,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div>
    <div class="eyebrow" style="color:var(--forest)">Speaking inquiry</div>
    <h2 id="h-inv" style="margin-top:8px">Invite David to Speak</h2>
-   <p style="font-size:19px;max-width:46ch">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
-   <p class="sm"><b>What helps:</b> the audience, the format and the time available. If you're not sure which topic fits, say so and David will suggest one.</p>
+   <p class="inv" style="font-size:19px">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
+   <p class="sm inv"><b>What helps:</b> the audience, the format and the time available. If you’re not sure which topic fits, say so and David will suggest one.</p>
   </div>
   <div>
    <form class="form" id="spkForm" novalidate>
