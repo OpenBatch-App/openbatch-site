@@ -79,7 +79,8 @@ a{color:inherit}
 .stations button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
 .stations button:disabled{cursor:default}
 .stations b{display:block;color:var(--lime);font-size:16px;margin-bottom:2px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:36px}
+.head .lede{margin:0;text-wrap:pretty}
 .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
 .route::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:4px;background:var(--forest);border-radius:2px}
 .stop{position:relative;padding-right:18px}
@@ -184,7 +185,7 @@ footer .fcontact a{color:var(--lime);font-size:clamp(20px,2.4vw,28px);font-weigh
 footer .fcontact a:hover{color:#fff}
 .fcontact span{font-size:14px;color:#C9D3CF}
 .legal{border-top:1px solid #2F4842;margin-top:36px;padding-top:18px;font-size:13.5px;color:#93A39D}
-@media(max-width:1000px){.links{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{display:none}.drawer.open{display:block}.hero .top,.head,.pgrid,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.route::before{display:none}.brands,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid,.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-ui{margin-left:0}}
+@media(max-width:1000px){.links{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{display:none}.drawer.open{display:block}.hero .top,.pgrid,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.route::before{display:none}.brands,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid,.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-ui{margin-left:0}}
 @media(max-width:620px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}.stations button:nth-child(2){border-right:0}.stations button:nth-child(-n+2){border-bottom:1px solid #24504A}.route,.brands,.pcards,.egrid,.parts,.phases,.form,.fgrid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr) max-content}.hb .t{grid-column:1/-1;grid-row:2}.proofs{border-left:0;padding-left:0;border-top:3px solid var(--lime);padding-top:16px}}
 .scene::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.05;pointer-events:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -879,9 +880,9 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 
 <section class="band join" aria-labelledby="h-next">
- <div class="in two">
-  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px">Help test concrete in cold weather</h2></div>
-  <div><p style="font-size:19px">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
+ <div class="in">
+  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px;max-width:none">Help test concrete in cold weather</h2></div>
+  <div><p style="font-size:19px;max-width:62ch;margin:14px 0 20px;text-wrap:pretty">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
  </div>
 </section>
 
