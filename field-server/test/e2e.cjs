@@ -333,6 +333,22 @@ async function scenario(name, fn) {
   });
   await dctx.close();
 
+  await scenario('Desktop demo link opens the app inside a phone; full width and phones are unchanged', async () => {
+    const D = await newPage({ viewport: { width: 1440, height: 900 } });
+    await D.p.goto(APP + '?demo=1#/clock'); await D.p.waitForSelector('.pp iframe');
+    const fr = D.p.frames().find(f => f.url().includes('embed=1'));
+    await fr.waitForSelector('#shell');
+    assert.match(await fr.locator('.tabs').innerText(), /Clock[\s\S]*Record/);
+    assert.equal(await D.p.evaluate(() => document.documentElement.scrollHeight - innerHeight), 0, 'fits the window');
+    await D.p.locator('a', { hasText: 'Show full width' }).click(); await D.p.waitForSelector('#shell');
+    assert.equal(await D.p.locator('.pp').count(), 0);
+    await D.ctx.close();
+    const P = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await P.p.goto(APP + '?demo=1#/clock'); await P.p.waitForSelector('#shell');
+    assert.equal(await P.p.locator('.pp').count(), 0, 'phones get the app directly');
+    await P.ctx.close();
+  });
+
   // ---------------------------------------------------------------- pilot scenarios
   const signIn = async (p, email) => {
     await p.goto(APP + '#/start');
