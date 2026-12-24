@@ -360,7 +360,8 @@ function announce(msg) { const a = $('#live'); if (a) { a.textContent = ''; setT
 function ask({ title, body, buttons = [['ok', 'OK', 'p']], form }) {
   return new Promise(resolve => {
     const dlg = document.createElement('dialog');
-    dlg.innerHTML = `<form method="dialog" novalidate><div class="dh"><h2>${esc(title)}</h2><button class="b sm q" value="" type="submit" aria-label="Close">Close</button></div><div class="db">${body || ''}<div class="err" hidden id="dlgErr"></div></div><div class="df">${buttons.map(([v, l, c]) => `<button class="b ${c || 'q'}" value="${v}" type="submit">${esc(l)}</button>`).join('')}</div></form>`;
+    dlg.setAttribute('aria-labelledby', 'dlgTitle');
+    dlg.innerHTML = `<form method="dialog" novalidate><div class="dh"><h2 id="dlgTitle">${esc(title)}</h2><button class="b sm q" value="" type="submit" aria-label="Close">Close</button></div><div class="db">${body || ''}<div class="err" role="alert" hidden id="dlgErr"></div></div><div class="df">${buttons.map(([v, l, c]) => `<button class="b ${c || 'q'}" value="${v}" type="submit">${esc(l)}</button>`).join('')}</div></form>`;
     document.body.appendChild(dlg);
     const f = dlg.querySelector('form');
     f.addEventListener('submit', ev => {
@@ -368,7 +369,7 @@ function ask({ title, body, buttons = [['ok', 'OK', 'p']], form }) {
       if (form && v && v !== 'cancel') {
         const vals = Object.fromEntries(new FormData(f));
         const err = form(vals, v, dlg);
-        if (err) { ev.preventDefault(); const e = dlg.querySelector('#dlgErr'); e.textContent = err; e.hidden = false; return; }
+        if (err) { ev.preventDefault(); const e = dlg.querySelector('#dlgErr'); e.hidden = false; e.textContent = err; return; }
         dlg._vals = vals;
       }
       dlg._v = v;

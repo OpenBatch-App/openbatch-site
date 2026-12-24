@@ -297,7 +297,7 @@ export const FCI_CATS = [
   ['place', 'Placeability', 'Spread / consolidate'],
   ['screed', 'Screedability', 'Grade / passes'],
   ['bleed', 'Bleeding and timing', 'Waiting / interference'],
-  ['window', 'Working window', 'Usable time / moldability'],
+  ['window', 'Working window', 'Usable placing and finishing time'],
   ['finish', 'Finishability', 'Closure / drag / fibers'],
   ['joints', 'Jointing and surface quality', 'Edges / texture / cuts'],
   ['labor', 'Crew productivity', 'Labor / delays / rework'],
