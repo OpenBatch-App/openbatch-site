@@ -2,7 +2,7 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.7",
+  "revision": "1.8",
   "date": "2026-12-23",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
@@ -685,7 +685,7 @@
  ],
  "libView": {
   "OB-TN-001": {
-   "sum": "Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant O15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
+   "sum": "Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant EO15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
    "facts": [
     [
      "Author",
@@ -1052,6 +1052,12 @@
    "2026-12-23",
    "Wording: cement factor renamed cement GWP factor (A1–A3); laboratory paste set separated from the crew timeline; EPD 607 labeled as a verified EPD for its declared product; fiber-free and Type IL terms made consistent. Graphics 03AR and 03BR and the percentage difference in shrinkage taken down until the comparison mixture has a verified test record; reported values unchanged.",
    "Technical copy review"
+  ],
+  [
+   "1.8",
+   "2026-12-23",
+   "Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.",
+   "Project lead; editorial review"
   ],
   [
    "1.6",
@@ -3929,10 +3935,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.7",
+  "siteRevision": "1.8",
   "platformRevision": "1.1",
-  "revision": "1.7+p1.1",
-  "siteHash": "cbf48c9f38a25b94",
+  "revision": "1.8+p1.1",
+  "siteHash": "7733eb793868502a",
   "platformHash": "52e1a838f517f6c5"
  }
 }

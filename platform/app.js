@@ -410,7 +410,7 @@ function Carbon({metric,sub}){
    <div className="scroll"><table><thead><tr><th>Input</th><th>State · module</th><th className="r">Model value</th><th className="r">Other value on record</th><th>Evidence</th><th>Source</th><th>Open question</th></tr></thead><tbody>${items.map(e=>html`<tr key=${e.id}><td><b>${e.label}</b></td><td className="sm">${e.state?'State '+e.state:'Reference'}<div className="mut">${e.lca}</div></td><td className="r tn nw">${f(e.value,2)}${e.alt!=null?html`<${UR}/>`:null}</td><td className="r tn nw">${e.alt!=null?f(e.alt,2):'—'}</td><td><${EvBadge} e=${e.evidence}/></td><td className="sm" style=${{minWidth:200}}>${e.source}<div>${(e.sourceIds||[]).map(s=>html`<span key=${s} style=${{marginRight:6}}><${LibLink} id=${s}/></span>`)}</div></td><td className="sm" style=${{minWidth:160}}>${e.open}</td></tr>`)}</tbody></table></div>
    <p className="sm mut">Benchmark: ${CB.benchmark}</p>
   </${Card}>`:null}
-  ${tab==='units'?html`<div className="grid g21"><${Card} title="Emission intensity by functional unit" sub=${'December model basis: '+f(cm.basis.volumeYd3)+' yd³ · '+f(cm.basis.areaFt2)+' ft². Per-unit values are kept apart from project totals.'}>
+  ${tab==='units'?html`<div className="grid g21"><${Card} title="Carbon intensity by reporting unit (model)" sub=${'December model basis: '+f(cm.basis.volumeYd3)+' yd³ · '+f(cm.basis.areaFt2)+' ft². A cubic yard or square foot is a reporting unit and does not by itself show equivalent function. Per-unit values are kept apart from project totals.'}>
    <div className="scroll"><table><thead><tr><th>Per</th><th className="r">Phase I model</th><th>Unit</th><th>Scope</th></tr></thead><tbody>${unitRows.map(([l,v,u,s])=>html`<tr key=${l}><td>${l}</td><td className="r">${f(v,v<10?3:1)}<${UR}/></td><td className="mut">${u}</td><td className="mut">${s}</td></tr>`)}</tbody></table></div>
    <p className="sm"><b>*</b> On the 30 yd³ and 1,800 ft² model basis. The latest reported values are 26–28 yd³ and 1,860 ft²; see <a href="#recon/RV-02">RV-02</a>.</p></${Card}>
    <${Card} title="Per-unit intensity by state"><${CumulBars} c=${c} metric=${metric}/></${Card}></div>`:null}
@@ -450,6 +450,7 @@ function Carbon({metric,sub}){
   ${tab==='lca'?html`<${Card} title="Inventory items mapped to life-cycle modules" sub="Indicative mapping, to be confirmed against the product category rules used.">
    <div className="scroll"><table><thead><tr><th>Inventory item</th><th>Reporting state</th><th>Indicative module</th><th className="r">kg CO₂e (model)</th></tr></thead><tbody>${items.filter(e=>e.state).map(e=>html`<tr key=${e.id}><td>${e.label}</td><td>State ${e.state}</td><td className="sm">${e.lca}</td><td className="r">${f(e.value,2)}${e.alt!=null?html`<${UR}/>`:null}</td></tr>`)}<tr><td>Delivery of finished concrete to site</td><td>—</td><td className="sm">A4 (about zero: produced on site)</td><td className="r">0.00</td></tr></tbody></table></div>
    <p className="sm mut">State 2 includes the cement row; do not add them together.</p>
+   <p className="sm mut">The zero row covers delivery of finished concrete only. Inbound materials and batching are inside the State 2 subtotal, and placement, fiber and curing are listed separately. Their quantities, factors and allocation remain under review.</p>
   </${Card}>`:null}
   ${tab==='history'?html`<${Card} title="Withdrawal history" sub="Each withdrawn figure is kept with its own basis. They are never combined or averaged, and none is a current result." right=${html`<${Badge} p="withdrawn"/>`}>
    <div className="scroll"><table><thead><tr><th>Figure</th><th>Basis</th><th>Status</th><th>Date</th><th>Why withdrawn</th></tr></thead><tbody>${(cm.withdrawn||[]).map(w=>html`<tr key=${w.id}><td><s>${w.label}</s><div className="sm mut mono">${w.id}</div></td><td className="sm">${w.basis}</td><td><${Badge} p="withdrawn">${w.status}</${Badge}></td><td className="nw sm">${w.date}</td><td className="sm">${w.why}</td></tr>`)}<tr><td><s>About 77% banner</s></td><td className="sm">Rounded headline derived from the conditional range above</td><td><${Badge} p="withdrawn">Withdrawn</${Badge}></td><td className="nw sm">2026-12-06</td><td className="sm">Retired with the range it summarized. No savings claim is made.</td></tr></tbody></table></div>
@@ -556,10 +557,11 @@ function MixStudio({metric}){
      <div className="fgrid">
       <${Num} id="m-fiber" label="Synthetic fiber" value=${m.fiber} onChange=${set('fiber')} unit="lb/yd³" step="0.1"/>
       <${Num} id="m-air" label="Air content" value=${m.air} onChange=${set('air')} unit="%" step="0.5"/>
-      <${Num} id="m-admix" label="Admixture" value=${m.admix} onChange=${set('admix')} unit="fl oz/cwt" step="0.5"/>
+      <${Num} id="m-admix" label="Liquid admixture" value=${m.admix} onChange=${set('admix')} unit="fl oz/cwt" step="0.5"/>
       <${Num} id="m-vol" label="Concrete volume" value=${m.vol} onChange=${set('vol')} unit="yd³" step="1"/>
       <div className="fld"><label htmlFor="m-name">Formulation name</label><input id="m-name" type="text" value=${m.name} onChange=${e=>setMix({...m,name:e.target.value})}/></div>
      </div>
+     <p className="sm mut">Liquid admixture: US fl oz per 100 lb of total cementitious material. An illustrative input, not a recommended dose. Powder products dosed by weight cannot be entered here.</p>
     </${Card}>
     <${Card} title="Material factors" sub="Specific gravity (lab sheet where recorded) · emission factor (kg CO₂e/kg; EPD 607 reference factor, delivered-binder applicability pending; others estimates) · clinker fraction">
      <div className="scroll"><table><thead><tr><th>Material</th><th className="r">SG</th><th className="r">kg CO₂e/kg</th><th className="r">Clinker frac.</th></tr></thead><tbody>${facK.map(([k,l])=>html`<tr key=${k}><td>${l}</td>
