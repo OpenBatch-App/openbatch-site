@@ -1,6 +1,6 @@
 // Field Record service worker. Scope: /field-app/ only. It never handles the website,
 // /platform/ or any other path, and never caches the private API.
-const VERSION = 'obfr-shell-v4';
+const VERSION = 'obfr-shell-v5';
 const OCR = 'obfr-ocr-v1'; // ticket-reading engine, kept across shell updates (about 15 MB, cached on first use)
 const FONTS = 'obfr-fonts-v1';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'core/model.js', 'core/store.js', 'core/sync.js', 'core/sample.js', 'core/ticket.js', 'vendor/qrcode.js', 'config.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/wordmark.svg'];
