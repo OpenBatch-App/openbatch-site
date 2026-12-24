@@ -724,6 +724,16 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.res3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.q4{grid-template-columns:minmax(0,1fr)}.who b{display:block}}
 /* Field Record: working demo inside a phone */
+/* home: small scene in What is OpenBatch? (home-scene/scene.js) */
+.what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.hs{border-radius:12px;overflow:hidden;background:#0E2F28;color:#F7F7F2}
+.hs-view{position:relative;aspect-ratio:16/10}.hs-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs .pausebtn{right:12px;top:12px;width:44px;padding:0;justify-content:center}
+.hs .pausebtn[hidden]{display:none}
+.hs-cap{margin:0;display:flex;gap:16px;justify-content:space-between;align-items:center;padding:12px 16px;font-size:16px;line-height:1.4;min-height:69px}
+.hs-cap span{border-left:3px solid var(--lime);padding-left:12px}.hs-cap small{flex:none;color:#A9BDB5;font-size:13px}
+@media(max-width:1000px){.what{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hs-view{aspect-ratio:4/3}}@media(max-width:360px){.hs-cap{min-height:92px}}
 .fr{background:var(--forest);color:#fff;scroll-margin-top:calc(var(--navh,72px) - 10px)}
 .fr .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px clamp(40px,7vw,110px);align-items:center}
 .fr .eyebrow{color:var(--lime);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -797,9 +807,13 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 
 <section class="band" aria-labelledby="h-what">
- <div class="in two">
-  <div><div class="eyebrow">About OpenBatch</div><h2 id="h-what" style="margin-top:8px">What is OpenBatch?</h2></div>
-  <div><p class="lede" style="margin-top:0">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="#/partners/about">About OpenBatch and our partners →</a></p></div>
+ <div class="in what">
+  <div><div class="eyebrow">About OpenBatch</div><h2 id="h-what" style="margin-top:8px">What is OpenBatch?</h2><p class="lede">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="#/partners/about">About OpenBatch and our partners →</a></p></div>
+  <div class="hs" id="homeScene">
+   <div class="hs-view"><svg role="img" aria-label="Animated illustration. Two masons finish fresh concrete on a jobsite. Test cylinders ride in a pickup to a laboratory, where a press loads one until it breaks. Jobsite observations, lab results and project records are then checked off on one board while three people review it." preserveAspectRatio="xMidYMax slice"></svg>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+   <p class="hs-cap"><span>Crews place and finish the mix on a real jobsite</span><small>Illustration</small></p>
+  </div>
  </div>
 </section>
 
@@ -2999,6 +3013,7 @@ addEventListener('hashchange',render);render();
 }
 
 </script>
+<script src="home-scene/scene.js" defer></script>
 
 
 </body></html>
