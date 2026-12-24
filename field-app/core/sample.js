@@ -9,8 +9,8 @@ export function sampleEntries(now = Date.now()) {
   const base = (kind, id, by, eventAt, extra) => ({ id, kind, projectId: 'demo-project', createdBy: by, eventAt, enteredAt: eventAt, source: 'field', ...extra });
   const E = [];
   E.push(base('project', 'demo-project', lead, iso(-200), { name: 'Phase II sample project (fictional)', tz, units: 'US' }));
-  E.push(base('pour', 'demo-pour-b', lead, iso(-200), { name: 'Sample pour B · driveway section', date: iso(-200), deliveryMode: 'ready-mix', mixRevision: 'Sample mix rev C (fictional)', referenceMix: 'Conventional Type IL ready-mix, 4,000 psi (sample)', state: 'draft' }));
-  E.push(base('area', 'demo-area-b', lead, iso(-200), { pourId: 'demo-pour-b', name: 'Driveway section B', areaFt2: 1900, thicknessIn: 5, finishMethod: 'Broom' }));
+  E.push(base('pour', 'demo-pour-b', lead, iso(-200), { name: 'Sample pour B · roadway section', date: iso(-200), deliveryMode: 'ready-mix', mixRevision: 'Sample mix rev C (fictional)', referenceMix: 'Conventional Type IL ready-mix, 4,000 psi (sample)', state: 'draft' }));
+  E.push(base('area', 'demo-area-b', lead, iso(-200), { pourId: 'demo-pour-b', name: 'Roadway section B', areaFt2: 1900, thicknessIn: 5, finishMethod: 'Broom' }));
   const loads = [
     ['demo-load-t1', 'Truck 1', 'TK-10441', 'B-0712-01', -81, 'ticket'],
     ['demo-load-t2', 'Truck 2', 'TK-10442', 'B-0712-02', -51, 'ticket'],

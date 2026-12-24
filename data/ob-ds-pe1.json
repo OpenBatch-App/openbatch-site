@@ -685,7 +685,7 @@
  ],
  "libView": {
   "OB-TN-001": {
-   "sum": "Technical note on the Phase I trial: site-mixed driveway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant O15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
+   "sum": "Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant O15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
    "facts": [
     [
      "Author",
@@ -1700,7 +1700,7 @@
      ],
      [
       "Applications",
-      "Phase I: site-mixed driveway pavement, nominal 5 in. No structural application is claimed.",
+      "Phase I: site-mixed roadway pavement, nominal 5 in. No structural application is claimed.",
       "project"
      ],
      [
@@ -1967,7 +1967,7 @@
    "ev": "reported",
    "st": "public",
    "ap": "Public record; individual sources labeled",
-   "ab": "Site-batched driveway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.",
+   "ab": "Site-batched roadway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.",
    "src": [
     "Phase I record on this site, every value with its evidence label",
     "MTC field-sample and test records (as listed)"
@@ -3932,7 +3932,7 @@
   "siteRevision": "1.7",
   "platformRevision": "1.1",
   "revision": "1.7+p1.1",
-  "siteHash": "174136405834afa9",
+  "siteHash": "cbf48c9f38a25b94",
   "platformHash": "52e1a838f517f6c5"
  }
 }

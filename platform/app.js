@@ -228,7 +228,7 @@ function Overview({metric}){
     <p className="urnote" style=${{fontSize:13.5}}><b>*</b> The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for 59 days. The reported tests used fiber-free cylinders.</p>
     <div className="actions"><a className="btn lg" href="#lab">Explore field results</a><a className="btn sec lg" href="#recon">See what’s under review</a></div>
    </div>
-   <figure><img src=${SITE+'img/pe-completed.jpg'} alt="The Phase I driveway at Point Edwards Place, placed and covered with white curing blankets, running between a hedge and a fence toward the mobile plant" width="675" height="900"/><figcaption>Phase I pavement under curing blankets, Point Edwards Place · project photograph</figcaption></figure>
+   <figure><img src=${SITE+'img/pe-completed.jpg'} alt="The Phase I roadway at Point Edwards Place, placed and covered with white curing blankets, running between a hedge and a fence toward the mobile plant" width="675" height="900"/><figcaption>Phase I pavement under curing blankets, Point Edwards Place · project photograph</figcaption></figure>
   </div>
   <div className="kpis" style=${{gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))'}}>
    <${MKPI} id="strength-day-28" label="Compressive strength" metric=${metric} lead2/>
