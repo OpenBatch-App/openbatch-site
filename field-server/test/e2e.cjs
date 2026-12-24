@@ -50,43 +50,43 @@ async function scenario(name, fn) {
   await p.click('text=Try the sample pour');
   await p.waitForSelector('#shell');
 
-  await scenario('T1 placed, T2 discharging, T3 in transit: independent clocks, no T3 finishing, every tab keeps T3', async () => {
+  await scenario('Truck 1 placed, Truck 2 discharging, Truck 3 in transit: independent clocks, no Truck 3 finishing, every tab keeps Truck 3', async () => {
     await p.goto(APP + '#/clock');
     const chips = await p.locator('.loads button[data-id]').allInnerTexts();
-    assert.match(chips.join('|'), /T1[\s\S]*Discharged[\s\S]*T2[\s\S]*Discharging[\s\S]*T3[\s\S]*In transit/);
-    assert.match(await p.locator('[data-pick=load]').innerText(), /T3 · In transit/);
-    assert.equal(await p.locator('[data-type=bleed_end]').count(), 0, 'no Bleeding ends button for T3');
-    assert.match(await p.locator('.gate').innerText(), /T3 is in transit/);
+    assert.match(chips.join('|'), /Truck 1[\s\S]*Discharged[\s\S]*Truck 2[\s\S]*Discharging[\s\S]*Truck 3[\s\S]*In transit/);
+    assert.match(await p.locator('[data-pick=load]').innerText(), /Truck 3 · In transit/);
+    assert.equal(await p.locator('[data-type=bleed_end]').count(), 0, 'no Bleeding ends button for Truck 3');
+    assert.match(await p.locator('.gate').innerText(), /Truck 3 is in transit/);
     const c1 = await p.locator('.loads button[data-id] .mono').allInnerTexts();
     assert.equal(new Set(c1).size, 3, 'three different clocks');
     for (const tab of ['spec', 'read', 'rate', 'rec']) {
       await p.goto(APP + '#/' + tab);
-      assert.match(await p.locator('[data-pick=load]').innerText(), /T3/, tab + ' keeps T3');
+      assert.match(await p.locator('[data-pick=load]').innerText(), /Truck 3/, tab + ' keeps Truck 3');
     }
     await p.goto(APP + '#/spec');
-    assert.match(await p.locator('.empty').first().innerText(), /No specimens from T3/);
+    assert.match(await p.locator('.empty').first().innerText(), /No specimens from Truck 3/);
     await setDemoRole(p, 'Field technician');
     await p.goto(APP + '#/read');
-    assert.match(await p.locator('[data-act=saveReading]').innerText(), /to T3/);
+    assert.match(await p.locator('[data-act=saveReading]').innerText(), /to Truck 3/);
     await p.fill('input[name=value]', '5.0');
     await p.click('[data-act=saveReading]');
     await p.waitForTimeout(300);
     const r = (await entries(p)).filter(e => e.kind === 'reading' && e.value === '5.0');
-    assert.equal(r.length, 1); assert.equal(r[0].loadId, 'demo-load-t3', 'saved against T3, not T1');
+    assert.equal(r.length, 1); assert.equal(r[0].loadId, 'demo-load-t3', 'saved against Truck 3, not Truck 1');
   });
 
   await scenario('Switching load with an open draft asks to save, keep or discard; a kept draft stays bound to its load', async () => {
     await p.goto(APP + '#/read');
     await p.fill('input[name=value]', '6.25');
     await p.waitForTimeout(500);
-    await pickLoad(p, 'T1');
+    await pickLoad(p, 'Truck 1');
     await dlg(p).waitFor();
-    assert.match(await dlg(p).innerText(), /reading for T3/);
+    assert.match(await dlg(p).innerText(), /reading for Truck 3/);
     await dlg(p).locator('button[value=keep]').click();
     await p.waitForTimeout(200);
-    assert.match(await p.locator('[data-pick=load]').innerText(), /T1/);
-    assert.match(await p.locator('.draftnote').innerText(), /belongs to T3/);
-    assert.match(await p.locator('[data-act=saveReading]').innerText(), /to T3/);
+    assert.match(await p.locator('[data-pick=load]').innerText(), /Truck 1/);
+    assert.match(await p.locator('.draftnote').innerText(), /belongs to Truck 3/);
+    assert.match(await p.locator('[data-act=saveReading]').innerText(), /to Truck 3/);
     await p.click('[data-act=saveReading]'); await p.waitForTimeout(300);
     const r = (await entries(p)).find(e => e.kind === 'reading' && e.value === '6.25');
     assert.equal(r.loadId, 'demo-load-t3');
@@ -94,7 +94,7 @@ async function scenario(name, fn) {
 
   await scenario('Two loads feed one area; a shared finishing event appears once with both load links; a returning truck gets a new trip', async () => {
     await setDemoRole(p, 'Crew lead');
-    await pickLoad(p, 'T2');
+    await pickLoad(p, 'Truck 2');
     await p.goto(APP + '#/clock');
     await p.click('[data-type=float]');
     await p.waitForTimeout(300);
@@ -103,14 +103,14 @@ async function scenario(name, fn) {
     assert.deepEqual(fl[0].loadIds.sort(), ['demo-load-t1', 'demo-load-t2']);
     assert.equal(fl[0].loadId, null);
     assert.match(await p.locator('#h-log + ul').innerText(), /Floating/);
-    await pickLoad(p, 'T1');
-    assert.match(await p.locator('#h-log + ul').innerText(), /Floating/, 'appears on T1 too');
+    await pickLoad(p, 'Truck 1');
+    assert.match(await p.locator('#h-log + ul').innerText(), /Floating/, 'appears on Truck 1 too');
     await p.click('[data-act=newTrip]');
     await dlg(p).locator('button[value=ok]').click();
     await p.waitForTimeout(300);
-    assert.match(await p.locator('[data-pick=load]').innerText(), /T1 · trip 2/);
+    assert.match(await p.locator('[data-pick=load]').innerText(), /Truck 1 · trip 2/);
     assert.match(await p.locator('.clock').innerText(), /Water contact unconfirmed/);
-    const l = (await entries(p)).filter(e => e.kind === 'load' && e.truckId === 'T1');
+    const l = (await entries(p)).filter(e => e.kind === 'load' && e.truckId === 'Truck 1');
     assert.equal(l.length, 2);
   });
 
@@ -135,7 +135,7 @@ async function scenario(name, fn) {
 
   await scenario('Fiber must be chosen; unknown stays an open item; late break shows nominal and actual ages', async () => {
     await setDemoRole(p, 'Field technician');
-    await pickLoad(p, 'T2');
+    await pickLoad(p, 'Truck 2');
     await p.goto(APP + '#/spec');
     await p.locator('[data-f=type][data-v=beam]').click();
     await p.selectOption('select[name=nominalAgeDays]', '14');
@@ -157,9 +157,9 @@ async function scenario(name, fn) {
   await scenario('Differing readings, provisional volume and EPD hold all appear in review', async () => {
     await p.goto(APP + '#/rec');
     const oi = await p.locator('.openl').innerText();
-    assert.match(oi, /Slump, T1 reported two ways: 5.5 in .* vs 6.0 in/);
+    assert.match(oi, /Slump, Truck 1 reported two ways: 5.5 in .* vs 6.0 in/);
     // The trip added above has no ticketed quantity yet, so no difference may be shown.
-    assert.match(oi, /Volume cannot be reconciled yet: no ticketed quantity for T1/);
+    assert.match(oi, /Volume cannot be reconciled yet: no ticketed quantity for Truck 1/);
     assert.doesNotMatch(oi, /ticketed vs/);
     assert.match(oi, /EPD match open. Carbon calculation held/);
     await p.locator('.openl button[data-id=demo-rd-1]').click();
@@ -187,7 +187,7 @@ async function scenario(name, fn) {
     await p.goto(APP + '#/rec');
     const pre = await p.locator('details pre').textContent();
     for (const bad of ['Sample crew lead', 'Sample field tech', 'Demo crew lead', 'Demo field technician', 'createdBy', 'Screeding"', 'Air test']) assert.ok(!pre.includes(bad), 'leaked ' + bad);
-    assert.ok(pre.includes('Discharge, T1'), 'released photo listed');
+    assert.ok(pre.includes('Discharge, Truck 1'), 'released photo listed');
   });
 
   await scenario('Curing log, defect follow-ups and glove mode: gaps listed, original defect kept, larger targets', async () => {
@@ -250,7 +250,7 @@ async function scenario(name, fn) {
     const img = path.join(os.tmpdir(), 'obfr-ticket.png');
     await tp.locator('#t').screenshot({ path: img }); await tp.close();
     await setDemoRole(p, 'Crew lead');
-    await pickLoad(p, 'T3');
+    await pickLoad(p, 'Truck 3');
     await p.goto(APP + '#/read');
     await p.locator('details[data-open=tix] summary').click();
     await p.click('[data-act=scanTicket]');
@@ -381,7 +381,7 @@ async function scenario(name, fn) {
     await A.p.waitForTimeout(1500);
     const s = await snapshot(await apiTok('lead@pilot.test'));
     assert.ok(s.entries.some(e => e.kind === 'pour' && e.name === 'Pilot test pour (fictional)'));
-    assert.ok(s.entries.some(e => e.kind === 'load' && e.truckId === 'T1' && e.water.source === 'ticket'));
+    assert.ok(s.entries.some(e => e.kind === 'load' && e.truckId === 'Truck 1' && e.water.source === 'ticket'));
     const e = await entries(A.p);
     assert.ok(e.every(x => x._sync === 'synced'), 'all acknowledged entries marked Synced');
   });

@@ -99,14 +99,14 @@ test('incomplete tickets never produce a volume difference; blank is not zero', 
   const loads = [{ id: 'l1', truckId: 'T1', tripNo: 1, yd3: 10 }, { id: 'l2', truckId: 'T2', tripNo: 1, yd3: 10 }, { id: 'l3', truckId: 'T3', tripNo: 1, yd3: '' }];
   const v = M.volumeSummary({}, areas, loads, [], {});
   assert.equal(v.incomplete, true); assert.equal(v.diff, null); assert.equal(v.ticketed, null);
-  assert.deepEqual(v.missingTickets, ['T3']);
+  assert.deepEqual(v.missingTickets, ['Truck 3']);
   const z = M.volumeSummary({}, areas, [{ id: 'l1', truckId: 'T1', tripNo: 1, yd3: 0 }], [], {});
   assert.equal(z.incomplete, false, 'zero is a value'); assert.equal(z.ticketed, 0);
   assert.equal(M.num(''), null); assert.equal(M.num('0'), 0); assert.equal(M.show(''), 'not recorded'); assert.equal(M.show(0, 1, 'yd³'), '0.0 yd³');
   const noArea = M.volumeSummary({}, [{ id: 'b', name: 'B', areaFt2: 100, thicknessIn: '' }], loads.slice(0, 2), [], {});
   assert.deepEqual(noArea.missingAreas, ['B']); assert.equal(noArea.geometric, null);
   const d = { pour: {}, areas, loads, tickets: [], volume: null, events: [], corrections: [], specimens: [], labtests: [], readings: [], lots: [], ratings: [] };
-  assert.match(M.openItems(d).map(i => i.text).join('|'), /no ticketed quantity for T3/);
+  assert.match(M.openItems(d).map(i => i.text).join('|'), /no ticketed quantity for Truck 3/);
   assert.ok(M.releaseBlockers(d).length > 0);
 });
 
@@ -135,4 +135,12 @@ test('curing and defect follow-ups: gaps are listed, a worsening defect needs re
   items = M.openItems({ ...base, notes }).map(i => i.severity + ':' + i.text);
   assert.ok(items.includes('review:Crack: worse at follow-up on 2026-11-02'));
   assert.equal(M.defectStatus(notes, 'd1').checks.length, 2);
+});
+
+test('truck labels are spelled out; older short IDs still read correctly', () => {
+  assert.equal(M.truckName('T3'), 'Truck 3');
+  assert.equal(M.truckName('t-12'), 'Truck 12');
+  assert.equal(M.truckName('B1'), 'Batch 1');
+  assert.equal(M.truckName('Truck 4'), 'Truck 4');
+  assert.equal(M.truckName('Mixer A'), 'Mixer A');
 });

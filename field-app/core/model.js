@@ -95,6 +95,15 @@ export function effectiveEvents(events, corrections) {
   return out.sort((a, b) => a.eventAt.localeCompare(b.eventAt));
 }
 
+// Display name for a truck or site batch. Older records store short IDs such as "T3" or "B1"; show them spelled out.
+export function truckName(id) {
+  const s = String(id == null ? '' : id).trim();
+  let k = /^T\s*-?\s*(\d+)$/i.exec(s);
+  if (k) return 'Truck ' + k[1];
+  k = /^B\s*-?\s*(\d+)$/i.exec(s);
+  return k ? 'Batch ' + k[1] : s;
+}
+
 export function loadStatus(load, events) {
   const ev = events.filter(e => e.loadId === load.id || (e.loadIds || []).includes(load.id));
   const has = t => ev.some(e => e.type === t);
@@ -119,11 +128,11 @@ export function eventGate(type, ctx, events) {
   if (isAreaEvent(type)) {
     if (!areaId) return { ok: false, why: 'Choose a placement area first.', overridable: false };
     if (load && loadStatus(load, events) === 'in_transit')
-      return { ok: false, why: `${load.truckId} is in transit. Finishing belongs to a placement area after concrete is placed.`, overridable: false };
+      return { ok: false, why: `${truckName(load.truckId)} is in transit. Finishing belongs to a placement area after concrete is placed.`, overridable: false };
     const placed = events.some(e => e.type === 'placement_start' && e.areaId === areaId);
     if (!placed) return { ok: false, why: 'No placement has started in this area.', overridable: true };
     if (load && !areaLoads(areaId, events).includes(load.id))
-      return { ok: false, why: `${load.truckId} has not been placed in this area.`, overridable: true };
+      return { ok: false, why: `${truckName(load.truckId)} has not been placed in this area.`, overridable: true };
     return { ok: true };
   }
   if (!load) return { ok: false, why: 'Choose a load first.', overridable: false };
@@ -259,7 +268,7 @@ export function volumeSummary(pour, areas, loads, tickets, vol) {
   for (const l of loads) {
     const tk = tickets.filter(t => t.loadId === l.id);
     const q = tk.length ? tk.reduce((s, t) => (num(t.yd3) == null || s == null) ? null : s + num(t.yd3), 0) : num(l.yd3);
-    if (q == null) missingTickets.push(l.truckId + (l.tripNo > 1 ? ' trip ' + l.tripNo : '')); else ticketed += q;
+    if (q == null) missingTickets.push(truckName(l.truckId) + (l.tripNo > 1 ? ' trip ' + l.tripNo : '')); else ticketed += q;
   }
   // Tickets not tied to a load (older records) still count.
   for (const t of tickets) if (!t.loadId || !loads.some(l => l.id === t.loadId)) { if (num(t.yd3) == null) missingTickets.push('ticket ' + t.ticketNo); else ticketed += num(t.yd3); }
@@ -353,8 +362,8 @@ export function openItems(d) {
   const add = (severity, text, ref) => items.push({ severity, text, ref });
   const ev = effectiveEvents(d.events, d.corrections);
   for (const l of d.loads) {
-    if (!l.water || !l.water.at) add('block', `${l.truckId} trip ${l.tripNo}: water contact unconfirmed`, { tab: 'clock', id: l.id });
-    else if (l.water.source === 'estimated') add('review', `${l.truckId} trip ${l.tripNo}: water contact time is estimated`, { tab: 'clock', id: l.id });
+    if (!l.water || !l.water.at) add('block', `${truckName(l.truckId)} trip ${l.tripNo}: water contact unconfirmed`, { tab: 'clock', id: l.id });
+    else if (l.water.source === 'estimated') add('review', `${truckName(l.truckId)} trip ${l.tripNo}: water contact time is estimated`, { tab: 'clock', id: l.id });
   }
   for (const e of ev) {
     if (e.override) add('review', `${EVENT_LABEL[e.type] || e.type} recorded out of sequence: “${e.override.reason}”`, { tab: 'clock', id: e.id });
@@ -373,7 +382,7 @@ export function openItems(d) {
     if (g.discrepancy) {
       const T = READING_TYPES[g.type];
       const load = d.loads.find(l => l.id === g.loadId);
-      add('review', `${T ? T.name : g.type}${load ? ', ' + load.truckId : ''} reported two ways: ${g.readings.map(r => r.value + ' ' + r.unit + ' (' + r.sourceLabel + ')').join(' vs ')}. ${g.comparability}`, { tab: 'read', id: g.readings[0].id });
+      add('review', `${T ? T.name : g.type}${load ? ', ' + truckName(load.truckId) : ''} reported two ways: ${g.readings.map(r => r.value + ' ' + r.unit + ' (' + r.sourceLabel + ')').join(' vs ')}. ${g.comparability}`, { tab: 'read', id: g.readings[0].id });
     }
   }
   const vs = volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);

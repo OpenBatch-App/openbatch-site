@@ -78,7 +78,7 @@ function D() {
   d.area = areas.find(a => a.id === S.ctx.areaId) || null;
   return d;
 }
-const loadName = l => l ? `${l.truckId}${l.tripNo > 1 ? ' · trip ' + l.tripNo : ''}` : 'No load';
+const loadName = l => l ? `${M.truckName(l.truckId)}${l.tripNo > 1 ? ' · trip ' + l.tripNo : ''}` : 'No load';
 const loadById = id => byId(id);
 
 // ------------------------------------------------------------------ boot
@@ -898,22 +898,22 @@ const waterErr = v => (v.waterAt && !v.waterSource) ? 'Say how the water contact
 ACT.newLoad = async () => {
   const d = D();
   const r = await ask({
-    title: 'Add ticket or batch', body: `<div class="grid2">${fld('truckId', d.pour.deliveryMode === 'site-batch' ? 'Batch or mixer ID' : 'Truck ID', 'T' + (new Set(d.loads.map(l => l.truckId)).size + 1), 'text', 'required')}${fld('yd3', 'Quantity', '', 'text', 'inputmode="decimal"', 'yd³')}</div><div class="grid2">${fld('ticketId', 'Ticket ID')}${fld('batchId', 'Batch ID')}</div>${waterFields()}`,
+    title: 'Add ticket or batch', body: `<div class="grid2">${fld('truckId', d.pour.deliveryMode === 'site-batch' ? 'Batch or mixer ID' : 'Truck ID', 'Truck ' + (new Set(d.loads.map(l => l.truckId)).size + 1), 'text', 'required')}${fld('yd3', 'Quantity', '', 'text', 'inputmode="decimal"', 'yd³')}</div><div class="grid2">${fld('ticketId', 'Ticket ID')}${fld('batchId', 'Batch ID')}</div>${waterFields()}`,
     buttons: [['cancel', 'Cancel'], ['ok', 'Save load', 'p']], form: v => !v.truckId.trim() ? 'Enter a truck or batch ID.' : waterErr(v),
   });
   if (!r) return;
   const v = r.vals;
-  const trips = d.loads.filter(l => l.truckId === v.truckId.trim()).length;
-  const l = await record('load', { truckId: v.truckId.trim(), tripNo: trips + 1, ticketId: v.ticketId, batchId: v.batchId, yd3: Number(v.yd3) || '', water: waterVal(v) }, { msg: 'Load ' + v.truckId + ' added' });
+  const trips = d.loads.filter(l => M.truckName(l.truckId) === M.truckName(v.truckId)).length;
+  const l = await record('load', { truckId: v.truckId.trim(), tripNo: trips + 1, ticketId: v.ticketId, batchId: v.batchId, yd3: Number(v.yd3) || '', water: waterVal(v) }, { msg: 'Load ' + M.truckName(v.truckId) + ' added' });
   if (v.ticketId) await record('ticket', { loadId: l.id, ticketNo: v.ticketId, yd3: Number(v.yd3) || '', ocr: 'none' }, { quiet: true });
   await setCtx({ loadId: l.id });
 };
 ACT.newTrip = async () => {
   const d = D(), l = d.load;
   const trips = d.loads.filter(x => x.truckId === l.truckId).length;
-  const r = await ask({ title: `New trip for ${l.truckId}`, body: `<p class="sm">A returning truck gets a new trip and its own clock. Trip ${trips} keeps its record.</p><div class="grid2">${fld('ticketId', 'Ticket ID')}${fld('yd3', 'Quantity', '', 'text', 'inputmode="decimal"', 'yd³')}</div>${fld('batchId', 'Batch ID')}${waterFields()}`, buttons: [['cancel', 'Cancel'], ['ok', 'Start trip ' + (trips + 1), 'p']], form: waterErr });
+  const r = await ask({ title: `New trip for ${M.truckName(l.truckId)}`, body: `<p class="sm">A returning truck gets a new trip and its own clock. Trip ${trips} keeps its record.</p><div class="grid2">${fld('ticketId', 'Ticket ID')}${fld('yd3', 'Quantity', '', 'text', 'inputmode="decimal"', 'yd³')}</div>${fld('batchId', 'Batch ID')}${waterFields()}`, buttons: [['cancel', 'Cancel'], ['ok', 'Start trip ' + (trips + 1), 'p']], form: waterErr });
   if (!r) return;
-  const n = await record('load', { truckId: l.truckId, tripNo: trips + 1, ticketId: r.vals.ticketId, batchId: r.vals.batchId, yd3: Number(r.vals.yd3) || '', water: waterVal(r.vals) }, { msg: `${l.truckId} trip ${trips + 1}` });
+  const n = await record('load', { truckId: l.truckId, tripNo: trips + 1, ticketId: r.vals.ticketId, batchId: r.vals.batchId, yd3: Number(r.vals.yd3) || '', water: waterVal(r.vals) }, { msg: `${M.truckName(l.truckId)} trip ${trips + 1}` });
   await setCtx({ loadId: n.id });
 };
 ACT.water = async () => {
