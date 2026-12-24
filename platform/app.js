@@ -1,4 +1,4 @@
-/* OpenBatch Platform · public build P1.0
+/* OpenBatch Platform · public build P1.1
    Self-hosted at openbatch.app/platform/. No provider runtime, no live external connections.
    Every figure is read from ../data/ob-ds-pe1.json (OB-DS-PE1), the dataset the website also publishes.
    Internal strategy, economics, fleet, advisor and risk content are not part of this build. */
@@ -6,7 +6,7 @@
 'use strict';
 const {useState,useMemo,useEffect,useRef}=React;
 const html=htm.bind(React.createElement);
-const BUILD='P1.0';
+const BUILD='P1.1';
 const DATA_URL='../data/ob-ds-pe1.json';
 const SITE='../';
 
@@ -87,11 +87,19 @@ function carbonCalc(items,basis){
  const per=x=>({yd3:x/basis.volumeYd3,m3:x/vM,ft2:x/basis.areaFt2,m2:x/aM});
  return {s1,s2,s3,other,place,fib,cur,conv,red:conv>0?1-s3/conv:NaN,avoided:conv-s3,p1:per(s1),p2:per(s2),p3:per(s3),pc:per(conv),warn,cementMassT:basis.cementLbYd3*basis.volumeYd3*LB_KG/1000};
 }
+/* Scenario total. Cement scales with volume, cement content and the GWP factor; the other mixed-concrete
+   inputs scale with volume only; placement, fiber and curing are fixed project quantities. At the model
+   basis with multiplier 1 it returns the recorded State 3 total. */
+function carbonScenario(items,basis,{vol,cem,k}){
+ const c=carbonCalc(items,basis), v=vol/basis.volumeYd3;
+ const s1=c.s1*v*(cem/basis.cementLbYd3)*k, other=c.other*v, fixed=c.place+c.fib+c.cur;
+ return {s1,other,fixed,s2:s1+other,s3:s1+other+fixed};
+}
 function epdSensitivity(c,mults){return mults.map(k=>{const t=c.s3-c.s1+c.s1*k;return {k,total:t,red:1-t/c.conv}})}
 function breakEvenEPD(c,target){return ((1-target)*c.conv-(c.s3-c.s1))/c.s1}
 
 /* Mix design: trial calculations only. Unit costs were removed from the public build. */
-const MIXK=[['opc','Portland cement'],['ssc','Super Slag (slag cement)'],['slag','Slag cement (GGBFS)'],['fa','Fly ash / other SCM']];
+const MIXK=[['opc','Portland cement'],['ssc','Point Edwards binder ("Super Slag" in the laboratory record)'],['slag','Slag cement (GGBFS)'],['fa','Fly ash / other SCM']];
 const MIX_OLD={name:'Illustrative SSC pavement mix (v1.0)',basis:'illustrative',binder:658,opc:0,ssc:100,slag:0,fa:0,coarse:1780,fine:1360,mcC:1.5,absC:1.0,mcF:5.0,absF:1.2,wcm:0.35,fiber:5.2,air:2.0,admix:0,vol:28,
  sg:{opc:3.15,ssc:3.15,slag:2.90,fa:2.30,coarse:2.65,fine:2.62,fiber:0.91,admix:1.10},
  ef:{opc:0.92,ssc:0.0934,slag:0.10,fa:0.01,coarse:0.0045,fine:0.0040,water:0.0003,fiber:2.6,admix:1.5},
@@ -157,7 +165,7 @@ function Card({title,sub,right,children,style,cls,id}){return html`<section clas
 function Head({title,lede,right,h1id}){return html`<div className="head"><div><h1 tabIndex="-1" id=${h1id||'pageh'}>${title}</h1>${lede?html`<p className="mut">${lede}</p>`:null}</div>${right}</div>`}
 function useSize(){const r=useRef(null);const [s,setS]=useState({w:600,h:280});useEffect(()=>{if(!r.current)return;const ro=new ResizeObserver(es=>{const c=es[0].contentRect;setS({w:Math.max(220,c.width),h:Math.max(160,c.height)})});ro.observe(r.current);return()=>ro.disconnect()},[]);return [r,s]}
 function Copy({text,label='Copy'}){const [m,setM]=useState('');return html`<button className="btn sec sm" onClick=${async()=>{try{await navigator.clipboard.writeText(text);setM('Copied')}catch(e){setM('Select the text and copy manually')}setTimeout(()=>setM(''),2200)}}>${m||label}</button>`}
-function DL({name,text,type,label}){const [m,setM]=useState('');return html`<button className="btn sm" onClick=${()=>{setM(download(name,text,type)?'Downloaded':'Download blocked; use Copy');setTimeout(()=>setM(''),2400)}}>${m||label||'Download'}</button>`}
+function DL({name,text,type,label}){const [m,setM]=useState('');return html`<button type="button" className="btn sm" onClick=${()=>{setM(download(name,text,type)?'Downloaded':'Download blocked; use Copy');setTimeout(()=>setM(''),2400)}}>${m||label||'Download'}</button>`}
 const Legend=()=>html`<div className="legend">${['primary','epd','reported','calculated','observation','review','conflict','withdrawn','simulated','sample'].map(p=>html`<${Badge} key=${p} p=${p}/>`)}</div>`;
 const StChip=({s})=>html`<span className=${'st-chip st-'+String(s).replace(/\s+/g,'-')}>${s}</span>`;
 
@@ -177,13 +185,13 @@ function StrengthChart({metric}){
  const L=56,R=18,T=18,B=34,X=a=>L+a/maxA*(w-L-R),Y=v=>T+(5000-v)/5000*(h-T-B);
  const cv=v=>metric?f(v*PSI_MPA,1):f(v);
  const label=solid.map(p=>f(p.value)+' psi at '+p.age_days+' days').join(', ');
- return html`<div className="fig" ref=${ref} style=${{minHeight:320}}><svg role="img" aria-label=${'Reported compressive strength of fiber-free cylinders: '+label+'. At 14 days two reports differ ('+conflict.map(p=>f(p.value)+' psi').join(' and ')+'); they are listed in the table and are not plotted. Dashed line: 4,000 psi study target. Points are not joined.'}>
+ return html`<div className="fig" ref=${ref} style=${{minHeight:320}}><svg role="img" aria-label=${'Reported compressive strength of fiber-free cylinders: '+label+(conflict.length?'. Differing reports are listed in the table and are not plotted':'')+'. Dashed line: 4,000 psi study target. Points are not joined.'}>
   ${[0,1000,2000,3000,4000,5000].map(v=>html`<g key=${v}><line x1=${L} x2=${w-R} y1=${Y(v)} y2=${Y(v)} stroke="var(--line)"/><text x=${L-6} y=${Y(v)+4} textAnchor="end">${cv(v)}</text></g>`)}
   ${[0,7,14,28,56].filter(a=>a<maxA).map(a=>html`<text key=${a} x=${X(a)} y=${h-B+18} textAnchor="middle">${a} d</text>`)}
   <text x=${L} y=${h-3} textAnchor="start">${metric?'MPa':'psi'} · actual test age in days</text>
   <line x1=${L} x2=${w-R} y1=${Y(STRENGTH_TARGET)} y2=${Y(STRENGTH_TARGET)} stroke="var(--gr)" strokeDasharray="6 4"/>
   <text x=${L+6} y=${Y(STRENGTH_TARGET)+16}>Study target ${metric?'27.6 MPa':'4,000 psi'}</text>
-  ${conflict.length?html`<text x=${X(14)} y=${Y(600)} textAnchor="middle" style=${{fill:'var(--warn)'}}>14 d: two reports differ* (see table)</text>`:null}
+  ${conflict.length?html`<text x=${X(14)} y=${Y(600)} textAnchor="middle" style=${{fill:'var(--warn)'}}>Differing reports: see table</text>`:null}
   ${solid.map(p=>html`<g key=${p.id}><circle cx=${X(p.age_days)} cy=${Y(p.value)} r="7" fill="var(--sf)" stroke="var(--blue)" strokeWidth="3"/><text x=${X(p.age_days)+(p.age_days>45?-10:10)} y=${Y(p.value)-12} textAnchor=${p.age_days>45?'end':'start'} style=${{fontWeight:600,fill:'var(--ink)'}}>${cv(p.value)}${needsMark(p)?'*':''} @ ${p.age_days} d</text></g>`)}
  </svg></div>`}
 function StrengthTable({metric,compact}){
@@ -194,13 +202,12 @@ function StrengthTable({metric,compact}){
 function FinishTimeline(){
  const D=useD();const tl=D.ds.phase1.timeline||[];
  const [ref,{w,h}]=useSize();
- const end=300,L=16,R=16,X=t=>L+t/end*(w-L-R),y=h/2+14;
- const vic=tl.filter(t=>/vc/.test(t[3]||'')),bars=tl.filter(t=>!/vc/.test(t[3]||''));
- return html`<div className="fig" ref=${ref} style=${{minHeight:Math.max(170,bars.length*16+120)}}><svg role="img" aria-label=${'Crew-reported finishing sequence in elapsed minutes after placement began: '+bars.map(t=>t[0]+' '+(t[1]===t[2]?t[1]:t[1]+'–'+t[2])+' min').join('; ')+'. Vicat paste set: '+vic.map(t=>t[0]+' '+t[1]+' min').join(', ')+'.'}>
+ const end=210,L=16,R=16,X=t=>L+t/end*(w-L-R),y=h/2+14;
+ const bars=tl;
+ return html`<div className="fig" ref=${ref} style=${{minHeight:Math.max(170,bars.length*16+120)}}><svg role="img" aria-label=${'Crew-reported finishing sequence in elapsed minutes after placement began: '+bars.map(t=>t[0]+' '+(t[1]===t[2]?t[1]:t[1]+'–'+t[2])+' min').join('; ')+'.'}>
   <line x1=${X(0)} x2=${X(end)} y1=${h-30} y2=${h-30} stroke="var(--gr)" strokeWidth="1.5"/>
-  ${[0,60,120,180,240,300].map(t=>html`<g key=${t}><line x1=${X(t)} x2=${X(t)} y1=${h-34} y2=${h-26} stroke="var(--gr)"/><text x=${X(t)} y=${h-10} textAnchor=${t===0?'start':t===end?'end':'middle'}>${t/60}:00</text></g>`)}
+  ${[0,30,60,90,120,150,180,210].map(t=>html`<g key=${t}><line x1=${X(t)} x2=${X(t)} y1=${h-34} y2=${h-26} stroke="var(--gr)"/><text x=${X(t)} y=${h-10} textAnchor=${t===0?'start':t===end?'end':'middle'}>${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</text></g>`)}
   ${bars.map((t,i)=>{const yy=14+i*16;return html`<g key=${i}>${t[1]===t[2]?html`<circle cx=${X(t[1])} cy=${yy} r="5" fill="var(--em)"/>`:html`<rect x=${X(t[1])} y=${yy-5} width=${Math.max(4,X(t[2])-X(t[1]))} height="10" rx="5" fill=${/lt/.test(t[3])?'var(--con)':'var(--em)'}/>`}<text x=${X(Math.max(t[2],t[1]))+8} y=${yy+4} style=${{fontSize:11.5}}>${t[0]}</text></g>`})}
-  ${vic.map((t,i)=>html`<g key=${'v'+i}><line x1=${X(t[1])} x2=${X(t[1])} y1=${10} y2=${h-30} stroke="var(--bad)" strokeDasharray="4 3"/></g>`)}
  </svg></div>`}
 
 /* =====================================================================
@@ -208,7 +215,7 @@ function FinishTimeline(){
    ===================================================================== */
 function Overview({metric}){
  const D=useD();const R=D.reviews;
- const phases=[{k:'Phase I',t:'Field baseline placed October 2, 2026: on-site batching, placement and finishing',st:'now'},{k:'Phase II · planned',t:'Cold-weather program around conventional ready-mix delivery, placement, finishing and protected curing. Formulation proposed, not approved',st:'next'},{k:'Phase III · planned',t:'Alternative binders in separate trials. The strength objective (4,000 or 5,000 psi) and exact products are to be confirmed',st:''}];
+ const phases=[{k:'Phase I',t:'Field baseline placed October 2, 2026: on-site batching, placement and finishing',st:'now'},{k:'Phase II · planned',t:'Cold-weather program around conventional ready-mix delivery, placement, finishing and protected curing. Formulation proposed, not approved',st:'next'},{k:'Phase III · planned',t:'Alternative binders in separate trials. Strength target: 4,000 psi at 28 days. Exact products are to be confirmed',st:''}];
  const qs=(D.P.rqLinks||[]).map(l=>({...l,q:D.rq[l.rq]})).filter(x=>x.q);
  const s28=mget(D,'strength-day-28'),s59=mget(D,'strength-day-59');
  return html`<div className="grid">
@@ -218,7 +225,7 @@ function Overview({metric}){
     <h1 tabIndex="-1" id="pageh">Point Edwards Place | Phase I field results</h1>
     <p className="mut" style=${{marginTop:6}}>Woodway, Washington · October 2, 2026 · On-site batching and placement</p>
     <p className="summary" style=${{marginTop:14}}>Crews mixed, placed and finished the pavement on site. Reported compressive strength was <b>${mval(s28,metric)}${needsMark(s28)?html`<${UR}/>`:null}</b> at 28 days and <b>${mval(s59,metric)}${needsMark(s59)?html`<${UR}/>`:null}</b> at 59 days against a ${metric?'27.6 MPa (4,000 psi)':'4,000 psi'} study target. The carbon comparison remains under review.</p>
-    <p className="urnote" style=${{fontSize:13.5}}><b>*</b> The original cylinder report is pending. The reported tests used fiber-free cylinders.</p>
+    <p className="urnote" style=${{fontSize:13.5}}><b>*</b> The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for 59 days. The reported tests used fiber-free cylinders.</p>
     <div className="actions"><a className="btn lg" href="#lab">Explore field results</a><a className="btn sec lg" href="#recon">See what’s under review</a></div>
    </div>
    <figure><img src=${SITE+'img/pe-completed.jpg'} alt="The Phase I driveway at Point Edwards Place, placed and covered with white curing blankets, running between a hedge and a fence toward the mobile plant" width="675" height="900"/><figcaption>Phase I pavement under curing blankets, Point Edwards Place · project photograph</figcaption></figure>
@@ -228,7 +235,7 @@ function Overview({metric}){
    <${MKPI} id="strength-day-59" label="Compressive strength" metric=${metric} lead2/>
   </div>
   <div className="grid g21">
-   <${Card} title="Reported compressive strength by actual test age" sub="Fiber-free cylinders, reported as MTC series 8843. Points are not joined into a curve, and no crossing date is estimated. The two differing 14-day reports are listed in the table, not plotted." right=${html`<a className="btn sec sm" href="#lab">Field results</a>`}>
+   <${Card} title="Reported compressive strength by actual test age" sub="Fiber-free cylinders, reported as MTC series 8843. Points are not joined into a curve, and no crossing date is estimated." right=${html`<a className="btn sec sm" href="#lab">Field results</a>`}>
     <${StrengthChart} metric=${metric}/>
    </${Card}>
    <${Card} title="Readable table" sub="Same values as the chart">
@@ -250,7 +257,7 @@ function Overview({metric}){
     <ul className="sm" style=${{paddingLeft:18,margin:'4px 0'}}>${R.filter(r=>r.sev==='high').map(r=>html`<li key=${r.id}><a href=${'#recon/'+r.id}><b>${r.id}</b></a> ${r.t}</li>`)}</ul>
    </${Card}>
    <${Card} title="Phase I placement record" sub="Fresh properties and set times as recorded. Figures with an asterisk are being checked." right=${html`<a className="btn sec sm" href="#lab/fresh">Fresh & finishing</a>`}>
-    <div className="scroll"><table><caption className="vh">Phase I placement record</caption><tbody>${[['area','Pavement area'],['volume','Production volume'],['slump-summary','Slump, project summary'],['slump-mtc','Slump, MTC field sample'],['temp-summary','Concrete temperature, summary'],['temp-mtc','Concrete temperature, MTC'],['air','Air content'],['vicat-initial','Initial set, paste (Vicat)'],['vicat-final','Final set, paste (Vicat)']].map(([id,l])=>{const m=mget(D,id);return html`<tr key=${id}><td className="sm" style=${{width:'52%'}}>${l}</td><td className="r nw"><b>${/vicat/.test(id)&&!m.missing?hm(m.value):mval(m,metric)}</b>${needsMark(m)?html`<${UR}/>`:null}${/vicat/.test(id)&&!m.missing?html`<div className="sm mut">after placement began</div>`:null}</td><td>${m.review?html`<${RevLink} id=${m.review}/>`:html`<${StBadge} s=${m.status}/>`}</td></tr>`})}
+    <div className="scroll"><table><caption className="vh">Phase I placement record</caption><tbody>${[['area','Pavement area'],['volume','Production volume'],['slump-summary','Slump, project summary'],['slump-mtc','Slump, MTC field sample'],['temp-summary','Concrete temperature, summary'],['temp-mtc','Concrete temperature, MTC'],['air','Air content'],['vicat-initial','Initial set, paste (Vicat)'],['vicat-final','Final set, paste (Vicat)']].map(([id,l])=>{const m=mget(D,id);return html`<tr key=${id}><td className="sm" style=${{width:'52%'}}>${l}</td><td className="r nw"><b>${/vicat/.test(id)&&!m.missing?hm(m.value):mval(m,metric)}</b>${needsMark(m)?html`<${UR}/>`:null}${/vicat/.test(id)&&!m.missing?html`<div className="sm mut">laboratory time, not from placement</div>`:null}</td><td>${m.review?html`<${RevLink} id=${m.review}/>`:html`<${StBadge} s=${m.status}/>`}</td></tr>`})}
      <tr><td className="sm">Production</td><td className="sm" colSpan="2">100% on site, mobile plant; no chemical admixtures in the field mixture</td></tr></tbody></table></div>
    </${Card}>
    </div>
@@ -294,7 +301,7 @@ function ShrinkCalc({metric}){
  const D=useD();const sh=mget(D,'shrinkage'),cmp=mget(D,'shrinkage-comparator');
  const [st,setSt]=useState(sh.value||0.022),[L,setL]=useState(40);
  const rows=[[5,''],[12.5,'About 30 × slab thickness, a common joint-spacing rule for 5 in slabs'],[20,''],[50,''],[L,'Custom']];
- return html`<${Card} title=${f(st,3)+'% shrinkage is '+f(st*1e4)+' µε: about '+f(20*12*st/100,3)+' in over a 20 ft length if unrestrained'} sub="Contraction = length × strain. A calculation, not a field crack prediction: restrained slab behavior differs and is evaluated with ASTM C157 and C1581." right=${html`<${Badge} p="calculated"/>`}>
+ return html`<${Card} title=${f(st,3)+'% shrinkage is '+f(st*1e4)+' µε: about '+f(20*12*st/100,3)+' in over a 20 ft length if unrestrained'} sub="Contraction = length × strain. This is an unrestrained geometric calculation, not a field-cracking prediction. ASTM C157 measures length change; ASTM C1581 compares cracking behavior under restrained shrinkage in laboratory specimens." right=${html`<${Badge} p="calculated"/>`}>
   <div className="note sm">Reported value: <b>${mval(sh,metric)}</b>${needsMark(sh)?html`<${UR}/>`:null} (${sh.note}). A ${mval(cmp,metric)}${needsMark(cmp)?html`<${UR}/>`:null} comparator is provisional: ${cmp.note||'its source and test conditions are not matched'}. The two are not presented as a field crack reduction.</div>
   <div className="grid g2" style=${{marginTop:10}}><div className="fgrid" style=${{alignContent:'start'}}><${Num} id="sh-s" label="Linear shrinkage" value=${st} onChange=${setSt} unit="%" step="0.001"/><${Num} id="sh-l" label="Custom length" value=${L} onChange=${setL} unit="ft"/></div>
   <div className="scroll"><table><thead><tr><th className="r">Length</th><th className="r">Contraction</th><th>Note</th></tr></thead><tbody>${rows.map(([l,n],i)=>{const inch=l*12*st/100;return html`<tr key=${i}><td className="r">${metric?f(l*0.3048,2)+' m':f(l,1)+' ft'}</td><td className="r">${metric?f(inch*25.4,2)+' mm':f(inch,4)+' in'}</td><td className="sm mut">${n}</td></tr>`})}</tbody></table></div></div>
@@ -304,9 +311,9 @@ function QCTools(){
  const [mw,setMw]=useState({agg:2787.68,binder:800,wc:0.333});
  const ms=[0,0.5,1,2,3,5].map(M=>{const w=mw.agg*M/100;return {M,w,gal:w/8.34,eff:mw.wc+w/mw.binder}});
  const mx=Math.max(...ms.map(x=>x.eff));
- return html`<${Card} title=${'Each 1% of uncorrected aggregate moisture adds '+f(mw.agg/100/mw.binder,3)+' to w/c'} sub="Extra water = aggregate × moisture; effective w/c = base + extra ÷ binder. Illustrative mass balance." right=${html`<${Badge} p="calculated"/>`}>
-  <div className="fgrid"><${Num} id="qw-a" label="Aggregate" value=${mw.agg} onChange=${v=>setMw({...mw,agg:v})} unit="lb" step="50"/><${Num} id="qw-b" label="Binder" value=${mw.binder} onChange=${v=>setMw({...mw,binder:v||1})} unit="lb" step="10"/><${Num} id="qw-w" label="Base w/c" value=${mw.wc} onChange=${v=>setMw({...mw,wc:v})} step="0.01"/></div>
-  <div className="scroll" style=${{marginTop:8}}><table><thead><tr><th className="r">Moisture</th><th className="r">Added water</th><th>Effective w/c</th></tr></thead><tbody>${ms.map(x=>html`<tr key=${x.M}><td className="r">${f(x.M,1)}%</td><td className="r">${f(x.w,1)} lb · ${f(x.gal,2)} gal</td><td style=${{minWidth:150}}><div className="row" style=${{gap:8,flexWrap:'nowrap'}}><div style=${{flex:1}}><div className="bar" style=${{width:(x.eff/mx*100)+'%',height:10,background:x.eff-mw.wc>0.03?'var(--bad)':'var(--em)'}}/></div><b className="tn">${f(x.eff,3)}</b></div></td></tr>`)}</tbody></table></div>
+ return html`<${Card} title="Illustrative sensitivity to additional free water from aggregates" sub=${'Additional free water is calculated from the stated aggregate mass and percentage; each 1% adds '+f(mw.agg/100/mw.binder,3)+' to w/cm here. This illustration does not model total aggregate moisture or absorption.'} right=${html`<${Badge} p="calculated"/>`}>
+  <div className="fgrid"><${Num} id="qw-a" label="Aggregate mass for this illustration" value=${mw.agg} onChange=${v=>setMw({...mw,agg:v})} unit="lb" step="50"/><${Num} id="qw-b" label="Total cementitious mass" value=${mw.binder} onChange=${v=>setMw({...mw,binder:v||1})} unit="lb" step="10"/><${Num} id="qw-w" label="Base w/cm" value=${mw.wc} onChange=${v=>setMw({...mw,wc:v})} step="0.01"/></div>
+  <div className="scroll" style=${{marginTop:8}}><table><thead><tr><th className="r">Additional free water (% of stated aggregate mass)</th><th className="r">Added water</th><th>Illustrative effective w/cm</th></tr></thead><tbody>${ms.map(x=>html`<tr key=${x.M}><td className="r">${f(x.M,1)}%</td><td className="r">${f(x.w,1)} lb · ${f(x.gal,2)} gal</td><td style=${{minWidth:150}}><div className="row" style=${{gap:8,flexWrap:'nowrap'}}><div style=${{flex:1}}><div className="bar" style=${{width:(x.eff/mx*100)+'%',height:10,background:x.eff-mw.wc>0.03?'var(--bad)':'var(--em)'}}/></div><b className="tn">${f(x.eff,3)}</b></div></td></tr>`)}</tbody></table></div>
   <p className="sm mut">Defaults use the nominal laboratory batch basis. Field moisture corrections for Phase I are not on record (RV-14).</p>
  </${Card}>`}
 
@@ -335,12 +342,14 @@ function Lab({metric,sub}){
   <div className="tabs" role="tablist" aria-label="Field results sections">${tabs.map(([k,l])=>html`<a key=${k} role="tab" aria-selected=${tab===k} className=${tab===k?'on':''} href=${'#lab/'+k}>${l}</a>`)}</div>
   ${tab==='results'?html`<${Card} title="All Phase I measurements" sub=${'Dataset '+D.ds.dataset.id+' · revision '+D.rev+' · '+D.all.length+' records'} right=${html`<a className="btn sec sm" href="#reports">Download data</a>`}><${MeasureTable} metric=${metric}/></${Card}>
    <${Card} title="Research questions these results inform"><div className="qlist">${qs.map(x=>html`<div key=${x.rq} className="qrow"><div><b className="sm">${x.label}</b><div>${x.q.title}</div><div className="sm mut">${x.rq}${x.refs.length?'':' · no Phase I data yet'}</div></div><a className="btn sec sm" href=${SITE+'#/research/questions/'+x.rq}>Open question</a></div>`)}</div></${Card}>`:null}
-  ${tab==='strength'?html`<div className="grid g21"><${Card} title="Reported compressive strength by actual test age" sub="Fiber-free cylinders. The two 14-day reports differ; they are listed below, not plotted, and not averaged. No curve is fitted and no crossing date is estimated."><${StrengthChart} metric=${metric}/></${Card}><${Card} title="Readable table"><${StrengthTable} metric=${metric}/><p className="sm mut" style=${{marginTop:8}}>4,505 psi at 56 days was a transcription error and appears only in the <a href="#recon/RV-05">correction history</a>.</p></${Card}></div>
-   <${Card} title="14-day results: two reports differ" sub="Both values stay visible until the original record is confirmed"><div className="kpis"><${MKPI} id="strength-day-14-a" label="Compressive strength, report A" metric=${metric}/><${MKPI} id="strength-day-14-b" label="Compressive strength, report B" metric=${metric}/></div></${Card}>`:null}
+  ${tab==='strength'?html`<div className="grid g21"><${Card} title="Reported compressive strength by actual test age" sub="Fiber-free cylinders. No curve is fitted and no crossing date is estimated."><${StrengthChart} metric=${metric}/></${Card}><${Card} title="Readable table"><${StrengthTable} metric=${metric}/><p className="sm mut" style=${{marginTop:8}}>4,505 psi at 56 days was a transcription error and appears only in the <a href="#recon/RV-05">correction history</a>.</p></${Card}></div>
+   <${Card} title="14-day result" sub="Settled by the project lead on December 23, 2026"><div className="kpis"><${MKPI} id="strength-day-14-b" label="Compressive strength" metric=${metric}/><${MKPI} id="strength-day-14-a" label="Earlier project note, superseded" metric=${metric}/></div></${Card}>`:null}
   ${tab==='fresh'?html`<div className="kpis"><${MKPI} id="slump-summary" label="Slump, project summary" metric=${metric}/><${MKPI} id="slump-mtc" label="Slump, MTC field sample" metric=${metric}/><${MKPI} id="temp-summary" label="Concrete temperature, summary" metric=${metric}/><${MKPI} id="temp-mtc" label="Concrete temperature, MTC" metric=${metric}/><${MKPI} id="air" label="Air content" metric=${metric}/></div>
-   <${Card} title="Crew-reported finishing sequence and laboratory paste set" sub="Times are elapsed from the start of placement (h:mm), not time of day. Finishing times are crew reports; the dashed lines are Vicat set on paste, a different measurement that does not describe the slab surface."><${FinishTimeline}/>
-    <div className="scroll" style=${{marginTop:10}}><table><thead><tr><th>Step</th><th>Elapsed from start of placement</th><th>Kind</th></tr></thead><tbody>${(D.ds.phase1.timeline||[]).map((t,i)=>html`<tr key=${i}><td>${t[0]}</td><td className="tn">${t[1]===t[2]?hm(t[1]):hm(t[1])+' – '+hm(t[2])}</td><td className="sm">${/vc/.test(t[3])?'Laboratory paste set (Vicat)':'Crew-reported'}</td></tr>`)}</tbody></table></div>
-    <p className="sm mut">The 2:45 entry is elapsed time (2 h 45 min after placement began), not 2:45 pm. See <a href="#recon/RV-11">RV-11</a>.</p></${Card}>`:null}
+   <${Card} title="Crew-reported finishing sequence" sub="Reported elapsed times (h:mm) from the start of placement, not time of day."><${FinishTimeline}/>
+    <div className="scroll" style=${{marginTop:10}}><table><thead><tr><th>Step</th><th>Elapsed from start of placement</th></tr></thead><tbody>${(D.ds.phase1.timeline||[]).map((t,i)=>html`<tr key=${i}><td>${t[0]}</td><td className="tn">${t[1]===t[2]?hm(t[1]):hm(t[1])+' – '+hm(t[2])}</td></tr>`)}</tbody></table></div>
+    </${Card}>
+   <${Card} title="Laboratory paste set (Vicat), reported" sub="A different measurement on a different clock"><div className="kpis"><${MKPI} id="vicat-initial" label="Initial set, paste" metric=${metric}/><${MKPI} id="vicat-final" label="Final set, paste" metric=${metric}/></div>
+    <p className="sm mut" style=${{marginTop:8}}>Standard setting time is counted from when water is added to the cement, not from the start of placement, so these times should not be lined up with the crew’s. The laboratory record is still to be confirmed. See <a href="#recon/RV-11">RV-11</a>.</p></${Card}>`:null}
   ${tab==='hardened'?html`<div className="kpis"><${MKPI} id="flexural-day-14" label="Flexural strength" metric=${metric}/><${MKPI} id="shrinkage" label="Linear shrinkage" metric=${metric}/><${MKPI} id="cracks" label="Visible cracks reported" metric=${metric}/></div>
    <div className="note sm">The flexural result is one beam; its fiber content is unconfirmed and the full report is not published until the laboratory approves. The visible-crack count is a team report; the inspection date and area covered are outstanding. Neither figure implies a field crack reduction.</div>
    <${ShrinkCalc} metric=${metric}/><${QCTools}/>`:null}
@@ -365,8 +374,10 @@ function Carbon({metric,sub}){
  const items=cm.items;const c=carbonCalc(items,cm.basis);
  const [sc,setSc]=useState({vol:cm.basis.volumeYd3,area:cm.basis.areaFt2,cem:cm.basis.cementLbYd3,fiberAlt:false,convAlt:false,k:1});
  const scItems=items.map(e=>e.id==='fiber'&&sc.fiberAlt?{...e,value:e.alt}:e.id==='conv'&&sc.convAlt?{...e,value:e.alt}:e);
- const scC=carbonCalc(scItems,{volumeYd3:sc.vol||1,areaFt2:sc.area||1,cementLbYd3:sc.cem||1});
- const scS3=scC.s3-scC.s1+scC.s1*sc.k;
+ const scC=carbonCalc(scItems,cm.basis);
+ const scOk=sc.vol>0&&sc.area>0&&sc.cem>0&&sc.k>=0;
+ const scR=carbonScenario(scItems,cm.basis,sc),scS3=scR.s3,sv=(x,d=1)=>scOk?f(x,d):'—';
+ const rng=[26,28].map(vol=>({vol,...carbonScenario(items,cm.basis,{vol,cem:cm.basis.cementLbYd3,k:1})}));
  const wf=[['Cement',c.s1,0,'var(--em2)'],['Aggregates, sand, water, transport, batching',c.other,c.s1,'var(--em)'],['State 2 · mixed concrete',c.s2,0,'var(--gr)',1],['Buggy placement',c.place,c.s2,'var(--con)'],['Fiber reinforcement*',c.fib,c.s2+c.place,'var(--blue)'],['Curing blanket',c.cur,c.s2+c.place+c.fib,'var(--con)'],['State 3 · placed pavement',c.s3,0,'var(--ink)',1]];
  const unitRows=[['Metric tonne of cement',c.s1/c.cementMassT,'kg CO₂e/t cement','State 1 only'],['Cubic yard of concrete',c.p3.yd3,'kg CO₂e/yd³','State 3'],['Cubic meter of concrete',c.p3.m3,'kg CO₂e/m³','State 3'],['Square foot of pavement',c.p3.ft2,'kg CO₂e/ft²','State 3'],['Square meter of pavement',c.p3.m2,'kg CO₂e/m²','State 3']];
  const CB=D.ds.carbon||{};
@@ -383,13 +394,17 @@ function Carbon({metric,sub}){
   ${tab==='project'?html`<div className="grid g21">
    <${Card} title="How the December model inventory builds up" sub="kg CO₂e, whole project, December model basis. Totals are drawn from zero; components float at their cumulative position.">
     ${wf.map(([l,v,off,col,tot])=>html`<div key=${l} className="hbar"><span style=${{fontWeight:tot?600:400}}>${l}</span><div className="track"><div style=${{position:'absolute',left:(off/c.s3*100)+'%',width:Math.max(0.4,v/c.s3*100)+'%',top:3,bottom:3,background:col,borderRadius:2}}/></div><span className="tn nw" style=${{fontWeight:tot?600:400}}>${f(v,1)}</span></div>`)}
-    <p className="sm mut">* Two fiber values are on record (${f(items.find(e=>e.id==='fiber').value)} and ${f(items.find(e=>e.id==='fiber').alt)} kg CO₂e). The model value is shown; the actual fiber quantity is being reconciled.</p>
+    <p className="sm mut">* The model uses ${f(items.find(e=>e.id==='fiber').value)} kg CO₂e for the 126 lb of fiber the project lead reports as used. An earlier worksheet value of ${f(items.find(e=>e.id==='fiber').alt)} kg CO₂e stays on record.</p>
    </${Card}>
    <${Card} title="Three reporting states" sub="Graphic 14R from the website">
-    <figure className="gfx"><img src=${SITE+'media/graphics/2026-12-06/14R_Three_State_Carbon_Accounting.png'} alt="Three-state carbon accounting diagram: State 1 cement, State 2 mixed concrete including State 1, State 3 placed pavement including State 2" loading="lazy" style=${{width:'100%',height:'auto'}}/></figure>
+    <figure className="gfx" style=${{margin:0}}><img src=${SITE+'media/graphics/2026-12-06/14R_Three_State_Carbon_Accounting.png'} alt="Three-state carbon accounting diagram: State 1 cement, State 2 mixed concrete including State 1, State 3 placed pavement including State 2" loading="lazy" style=${{width:'100%',height:'auto'}}/></figure>
     <p className="sm">${CB.method}</p>
    </${Card}>
   </div>
+  <${Card} title=${'Placed pavement at 26 and 28 yd³: '+f(rng[0].s3)+' to '+f(rng[1].s3)+' kg CO₂e'} sub="The model inventory recalculated at the reported production range. Not a carbon reduction claim." right=${html`<${Badge} p="review"/>`}>
+   <div className="scroll"><table><thead><tr><th>Volume</th><th className="r">State 1 · Cement</th><th className="r">State 2 · Mixed concrete</th><th className="r">State 3 · Placed pavement</th></tr></thead><tbody>${rng.map(r=>html`<tr key=${r.vol}><td>${r.vol} yd³</td><td className="r">${f(r.s1,1)}</td><td className="r">${f(r.s2,1)}</td><td className="r"><b>${f(r.s3,1)}</b><${UR}/></td></tr>`)}<tr><td>30 yd³ (December model basis)</td><td className="r">${f(c.s1,1)}</td><td className="r">${f(c.s2,1)}</td><td className="r">${f(c.s3,1)}<${UR}/></td></tr></tbody></table></div>
+   <p className="sm mut"><b>*</b> ${(CB.range||{}).note}</p>
+  </${Card}>
   <${Card} title="Still being reconciled"><ul className="sm">${(CB.reconcile||[]).map((r,i)=>html`<li key=${i}>${r}</li>`)}</ul><p className="sm mut">${CB.notLCA}</p></${Card}>`:null}
   ${tab==='inputs'?html`<${Card} title="Model inputs as recorded" sub=${cm.label+' · every value retained; conflicting values shown side by side'}>
    <div className="scroll"><table><thead><tr><th>Input</th><th>State · module</th><th className="r">Model value</th><th className="r">Other value on record</th><th>Evidence</th><th>Source</th><th>Open question</th></tr></thead><tbody>${items.map(e=>html`<tr key=${e.id}><td><b>${e.label}</b></td><td className="sm">${e.state?'State '+e.state:'Reference'}<div className="mut">${e.lca}</div></td><td className="r tn nw">${f(e.value,2)}${e.alt!=null?html`<${UR}/>`:null}</td><td className="r tn nw">${e.alt!=null?f(e.alt,2):'—'}</td><td><${EvBadge} e=${e.evidence}/></td><td className="sm" style=${{minWidth:200}}>${e.source}<div>${(e.sourceIds||[]).map(s=>html`<span key=${s} style=${{marginRight:6}}><${LibLink} id=${s}/></span>`)}</div></td><td className="sm" style=${{minWidth:160}}>${e.open}</td></tr>`)}</tbody></table></div>
@@ -404,25 +419,27 @@ function Carbon({metric,sub}){
     <${Num} id="sc-vol" label="Volume basis" value=${sc.vol} onChange=${v=>setSc({...sc,vol:v})} unit="yd³" step="0.5"/>
     <${Num} id="sc-area" label="Pavement area" value=${sc.area} onChange=${v=>setSc({...sc,area:v})} unit="ft²" step="10"/>
     <${Num} id="sc-cem" label="Cement content" value=${sc.cem} onChange=${v=>setSc({...sc,cem:v})} unit="lb/yd³" step="10"/>
-    <${Num} id="sc-k" label="Cement factor multiplier" value=${sc.k} onChange=${v=>setSc({...sc,k:v})} step="0.05"/>
+    <${Num} id="sc-k" label="Cement-product GWP factor multiplier" value=${sc.k} onChange=${v=>setSc({...sc,k:v})} step="0.05"/>
    </div>
    <div className="row" style=${{marginTop:10}}>
     <label className="row sm" style=${{gap:6}}><input type="checkbox" checked=${sc.fiberAlt} onChange=${e=>setSc({...sc,fiberAlt:e.target.checked})}/> Use ${f(items.find(e=>e.id==='fiber').alt)} kg fiber value</label>
     <label className="row sm" style=${{gap:6}}><input type="checkbox" checked=${sc.convAlt} onChange=${e=>setSc({...sc,convAlt:e.target.checked})}/> Use ${f(items.find(e=>e.id==='conv').alt)} kg reference value</label>
    </div>
    <div className="row" style=${{marginTop:8}}><button className="btn sec sm" onClick=${()=>setSc({...sc,vol:26})}>26 yd³</button><button className="btn sec sm" onClick=${()=>setSc({...sc,vol:28})}>28 yd³</button><button className="btn sec sm" onClick=${()=>setSc({...sc,vol:28.7})}>28.7 yd³ nominal</button><button className="btn sec sm" onClick=${()=>setSc({vol:cm.basis.volumeYd3,area:cm.basis.areaFt2,cem:cm.basis.cementLbYd3,fiberAlt:false,convAlt:false,k:1})}>Reset</button></div>
-   <p className="sm mut">Only the per-unit values respond to volume and area: the recorded inventory totals do not rescale, because rescaling a total is not a reconciliation. Cement content and the factor multiplier change State 1.</p>
+   <p className="sm mut">Volume scales the cement and the other mixed-concrete inputs. Cement content and the GWP factor multiplier change State 1 only; aggregate is not re-proportioned. Placement, fiber and curing stay fixed. Area changes only the per-area value. Reset returns the recorded 30 yd³ inventory.</p>
   </${Card}>
   <${Card} cls="scen" title="Scenario output (hypothetical)" right=${html`<${Badge} p="simulated">Scenario</${Badge}>`}>
    <div className="rgrid">
-    <div className="res"><div className="l">State 3 total</div><div className="v">${f(scS3,1)} kg</div></div>
-    <div className="res"><div className="l">Per ${metric?'m³':'yd³'}</div><div className="v">${f(metric?scS3/(sc.vol*YD3_M3):scS3/sc.vol,1)} kg</div></div>
-    <div className="res"><div className="l">Per ${metric?'m²':'ft²'}</div><div className="v">${f(metric?scS3/(sc.area*FT2_M2):scS3/sc.area,3)} kg</div></div>
-    <div className="res"><div className="l">Reference value selected</div><div className="v">${f(scC.conv,1)} kg</div></div>
+    <div className="res"><div className="l">State 3 total</div><div className="v">${sv(scS3)} kg</div></div>
+    <div className="res"><div className="l">State 1 · Cement</div><div className="v">${sv(scR.s1)} kg</div></div>
+    <div className="res"><div className="l">State 2 · Mixed concrete</div><div className="v">${sv(scR.s2)} kg</div></div>
+    <div className="res"><div className="l">Per ${metric?'m³':'yd³'}</div><div className="v">${sv(metric?scS3/(sc.vol*YD3_M3):scS3/sc.vol)} kg</div></div>
+    <div className="res"><div className="l">Per ${metric?'m²':'ft²'}</div><div className="v">${sv(metric?scS3/(sc.area*FT2_M2):scS3/sc.area,3)} kg</div></div>
+    <div className="res"><div className="l">Reference value selected (30 yd³ basis, does not rescale)</div><div className="v">${f(scC.conv,1)} kg</div></div>
    </div>
    <p className="sm mut" style=${{marginTop:8}}>No percentage reduction is calculated here. A comparison needs a reconciled inventory, a cited reference with the same boundary and equivalent reinforcement (<a href="#recon/RV-02">RV-02</a>, <a href="#recon/RV-16">RV-16</a>).</p>
   </${Card}></div>`:null}
-  ${tab==='epd607'?html`<div className="grid g21"><${Card} title="EPD 607 and the State 1 cement contribution" sub="NewCem slag cement · Lafarge Seattle cement plant" right=${html`<${Badge} p="epd"/>`}>
+  ${tab==='epd607'?html`<div className="grid g21"><${Card} title="EPD 607 and the State 1 cement contribution" sub="NewCem slag cement · Amrize Seattle plant (formerly Lafarge)" right=${html`<${Badge} p="epd"/>`}>
    <dl className="kv"><dt>Declared product</dt><dd>NewCem slag cement</dd><dt>Declared unit</dt><dd>1 metric tonne; modules A1–A3</dd><dt>Data / issue / validity</dt><dd>2022 inventory data · issued Dec 2023 · valid to Dec 2028</dd><dt>Verification</dt><dd>Independently verified to ISO 14025:2006, LCA to ISO 14044, ASTM International program operator</dd><dt>PCR</dt><dd>ISO 21930:2017; NSF PCR for Slag Cement v2.0</dd><dt>GWP100 (AR5)</dt><dd><b>93.4 kg CO₂e/t</b></dd><dt>Composition</dt><dd>90% granulated blast-furnace slag; 10% combined gypsum, limestone and cement kiln dust</dd></dl>
    <p className="sm mut" style=${{marginTop:8}}>Source: <${LibLink} id="EPD-607"/></p>
   </${Card}><${Card} title="Reproduction">
@@ -443,7 +460,7 @@ function Carbon({metric,sub}){
 /* ---------- Research Library (same records and IDs as the website library) ---------- */
 const LCOLS=[['field','Field projects and case studies'],['tn','Technical Notes'],['ti','Technical Insights'],['chem','Material chemistry and binders'],['con','Constructability, field observation and skilled trades'],['mfg','Manufacturing, process control and QA'],['env','Environmental accounting and whole-life performance'],['ref','Foundational References and Guidelines'],['meth','Research methods, standards and external reading'],['vis','Visual resources and photographs'],['edu','Education, presentations and workshops']];
 const LPH=['Point Edwards Phase I','Point Edwards Phase II (planned)','Point Edwards Phase III (planned)','Program-wide'];
-const LEV={measured:['primary','Measured'],reported:['reported','Project-reported'],calculated:['calculated','Calculated'],illustrative:['sample','Illustrative'],proposed:['proposed','Proposed']};
+const LEV={measured:['primary','Measured'],epd:['epd','Verified EPD (declared product)'],reported:['reported','Project-reported'],calculated:['calculated','Calculated'],illustrative:['sample','Illustrative'],proposed:['proposed','Proposed']};
 /* what a visitor can open; mirrors the website's access labels */
 function access(r){
  if(r.id==='OB-DS-PE1')return ['dl','Public · download JSON'];
@@ -509,12 +526,12 @@ function MixStudio({metric}){
  const r=useMemo(()=>calcMix(m),[m]);
  const set=k=>v=>setMix({...m,[k]:v}), setSub=(g,k)=>v=>setMix({...m,[g]:{...m[g],[k]:v}});
  const tot=m.opc+m.ssc+m.slag+m.fa;
- const facK=[['opc','Portland cement'],['ssc','Super Slag'],['slag','GGBFS'],['fa','Fly ash/SCM'],['coarse','Coarse agg.'],['fine','Sand'],['water','Water'],['fiber','Fiber'],['admix','Admixture']];
+ const facK=[['opc','Portland cement'],['ssc','Point Edwards binder'],['slag','GGBFS'],['fa','Fly ash/SCM'],['coarse','Coarse agg.'],['fine','Sand'],['water','Water'],['fiber','Fiber'],['admix','Admixture']];
  const basisLabel={lab:'Laboratory batch basis (nominal ×36)',illustrative:'Illustrative inputs',user:'Your inputs'}[m.basis]||'Your inputs';
  const cmp=[MIXREF,m,...saved].map(x=>({x,r:calcMix(x)}));
  return html`<div className="grid">
   <${Head} title="Mix Design Studio" lede="Absolute-volume trial calculations with moisture correction and embodied carbon. A calculated mix is not an approved formulation and is not a strength, durability or structural qualification." right=${html`<div className="row"><button className="btn sec sm" onClick=${()=>setMix(MIX0)}>Reset to lab batch</button><button className="btn sec sm" onClick=${()=>setMix({...MIX_OLD})}>Load illustrative mix</button><button className="btn sec sm" onClick=${()=>setMix({...MIXREF})}>Load OPC reference</button><button className="btn sm" onClick=${()=>setSaved([...saved.slice(-3),{...m,name:m.name+' · v'+(saved.length+1)}])}>Save draft on this device</button></div>`}/>
-  <div className="note sm"><b>Trial calculation · not approved.</b> Batch basis: ${basisLabel}. The default is the Point Edwards final laboratory batch scaled nominally ×36 (800 lb/yd³ binder, w/c 0.333, no fiber row). Its absolute volumes leave a gap that is not measured air, so per-yd³ values here differ from the nominal figures until laboratory yield and air are confirmed (<a href="#recon/RV-14">RV-14</a>). Material factors are editable estimates except the Super Slag factor from EPD 607.</div>
+  <div className="note sm"><b>Trial calculation · not approved.</b> Batch basis: ${basisLabel}. The default is the Point Edwards final laboratory batch scaled nominally ×36 (800 lb/yd³ binder, w/c 0.333, no fiber row). Its absolute volumes leave a gap that is not measured air, so per-yd³ values here differ from the nominal figures until laboratory yield and air are confirmed (<a href="#recon/RV-14">RV-14</a>). The EPD 607 factor is a reference for its declared product; applicability to the delivered binder remains unconfirmed (<a href="#recon/RV-15">RV-15</a>). Other material factors are editable estimates.</div>
   ${r.missing.length?html`<div className="note bad sm"><b>Missing inputs:</b> ${r.missing.join(' · ')}.</div>`:null}
   <div className="grid g21">
    <div className="grid">
@@ -544,7 +561,7 @@ function MixStudio({metric}){
       <div className="fld"><label htmlFor="m-name">Formulation name</label><input id="m-name" type="text" value=${m.name} onChange=${e=>setMix({...m,name:e.target.value})}/></div>
      </div>
     </${Card}>
-    <${Card} title="Material factors" sub="Specific gravity (lab sheet where recorded) · emission factor (kg CO₂e/kg; Super Slag from EPD 607, others estimates) · clinker fraction">
+    <${Card} title="Material factors" sub="Specific gravity (lab sheet where recorded) · emission factor (kg CO₂e/kg; EPD 607 reference factor, delivered-binder applicability pending; others estimates) · clinker fraction">
      <div className="scroll"><table><thead><tr><th>Material</th><th className="r">SG</th><th className="r">kg CO₂e/kg</th><th className="r">Clinker frac.</th></tr></thead><tbody>${facK.map(([k,l])=>html`<tr key=${k}><td>${l}</td>
       <td className="r">${m.sg[k]!=null?html`<input aria-label=${l+' specific gravity'} type="number" step="0.01" value=${m.sg[k]} onChange=${e=>setSub('sg',k)(+e.target.value||0.01)} style=${{width:70}}/>`:'1.00'}</td>
       <td className="r"><input aria-label=${l+' emission factor'} type="number" step="0.001" value=${m.ef[k]} onChange=${e=>setSub('ef',k)(+e.target.value)} style=${{width:80}}/></td><td className="r">${['opc','ssc','slag','fa'].includes(k)?html`<input aria-label=${l+' clinker fraction'} type="number" step="0.01" placeholder="n/d" value=${m.clk[k]??''} onChange=${e=>setSub('clk',k)(e.target.value===''?null:+e.target.value)} style=${{width:70}}/>`:'—'}</td></tr>`)}</tbody></table></div>
@@ -559,7 +576,7 @@ function MixStudio({metric}){
       <div className="res"><div className="l">Effective w/cm if moisture is not corrected</div><div className="v">${f(r.effUncorr,3)}</div></div>
       <div className="res"><div className="l">Air (input)</div><div className="v">${f(m.air,1)}%</div></div>
       <div className="res"><div className="l">Embodied carbon</div><div className="v">${f(metric?r.co2M3:r.co2Yd,1)} kg CO₂e<span className="sm mut">/${metric?'m³':'yd³'}</span></div></div>
-      <div className="res"><div className="l">Portland cement reduction</div><div className="v">${r.clkUnknown?'Not documented':pct(r.pcRed,0)}</div></div>
+      <div className="res"><div className="l">Calculated clinker-mass reduction (illustrative)</div><div className="v">${r.clkUnknown?'Not documented':pct(r.pcRed,0)}</div><div className="sm mut">Compared with the same total binder mass modeled entirely with the entered Portland-cement clinker fraction; not a comparison with the saved OPC reference.</div></div>
      </div>
      <h4 style=${{margin:'12px 0 4px'}}>Batch weights, moisture-corrected (per yd³)</h4>
      <div className="scroll"><table><tbody>${r.batch.map(b=>html`<tr key=${b.l}><td className="sm">${b.l}</td><td className="r tn">${uf(UN.mass(b.lb,metric))}</td></tr>`)}</tbody></table></div>
@@ -582,7 +599,7 @@ function Market(){
  const D=useD();const [sel,setSel]=useState('BULK');const p=PROFILES.find(x=>x.id===sel);
  const s59=mget(D,'strength-day-59');
  const batch='OB-'+p.id+'-20261002-DEMO-0001', url='https://openbatch.app/platform/#lab';
- const rows=[['Method status',p.id==='BULK'?'Used at Point Edwards Phase I (October 2, 2026)':'Proposed method, not tested','x'],['Packaging',p.pack,'proposed'],['Intended applications',p.use,'proposed'],['Validated water addition','Not yet validated','pending'],['Yield',p.yield+'. Verified yield not established.','estimated'],['Strength data',p.id==='BULK'?'Phase I field mix: '+mval(s59)+' at 59 days, reported; original report pending':'No test data for this format. Phase I results are not transferable to it.','pending'],['Shelf life and storage','Not established; requires a storage study','pending'],['Carbon footprint','Not declared. Requires a product-specific assessment or EPD.','pending'],['Data sheets','Technical and safety data sheets not issued','pending'],['Batch traceability','Proposed: batch ID and QR code linking to production, materials, QC and carbon records','proposed'],['Reusable packaging',p.ret,'proposed'],['Availability','Not offered for sale. Development stage.','pending']];
+ const rows=[['Method status',p.id==='BULK'?'Used at Point Edwards Phase I (October 2, 2026)':'Proposed method, not tested','x'],['Packaging',p.pack,'proposed'],['Intended applications',p.use,'proposed'],['Validated water addition','Not yet validated','pending'],['Yield',p.yield+'. Verified yield not established.','estimated'],['Strength data',p.id==='BULK'?'Phase I field mix: '+mval(s59)+' at 59 days, reported; no laboratory report on file yet':'No test data for this format. Phase I results are not transferable to it.','pending'],['Shelf life and storage','Not established; requires a storage study','pending'],['Carbon footprint','Not declared. Requires a product-specific assessment or EPD.','pending'],['Data sheets','Technical and safety data sheets not issued','pending'],['Batch traceability','Proposed: batch ID and QR code linking to production, materials, QC and carbon records','proposed'],['Reusable packaging',p.ret,'proposed'],['Availability','Not offered for sale. Development stage.','pending']];
  return html`<div className="grid">
   <${Head} title="Technology Profiles" lede="Three delivery formats under study. Nothing here is a commercial product or an offer: performance, shelf life and certifications are not claimed, and there is no ordering or pricing." right=${html`<${Badge} p="planned">Development stage</${Badge}>`}/>
   <div className="grid g3">${PROFILES.map(x=>html`<button key=${x.id} className=${'item'+(x.id===sel?' on':'')} aria-pressed=${x.id===sel} onClick=${()=>setSel(x.id)}><div className="big" style=${{fontSize:28}}>${x.size}</div><b>${x.name}</b><p className="sm mut">${x.id==='BULK'?'Method used in Phase I':'Proposed method, not tested'}</p></button>`)}</div>
@@ -651,7 +668,7 @@ function Reports(){
    <${Card} title="Standards referenced"><div className="sm" dangerouslySetInnerHTML=${{__html:DOCS_STD}}/></${Card}>
   </div>
  </div>`}
-const DOCS_FORMULAS=`<ul><li>State 2 = State 1 + other mixed-concrete inputs (cement counted once). State 3 = State 2 + placement + reinforcement + curing.</li><li>Intensity per yd³ = total / basis volume; per m³ = per yd³ / 0.764555; per ft² = total / area; per m² = per ft² / 0.0929.</li><li>Cement factor (kg/t) = State 1 / (cement lb/yd³ × yd³ × 0.4536 / 1000).</li><li>Aggregate wet mass = SSD × (1 + MC)/(1 + Abs); free water = wet − SSD; batch water = w/cm · binder − Σ free water.</li><li>Absolute volume = Σ mass/(SG · 62.4) ÷ (1 − air). Yield scale = 27 / volume.</li><li>Unrestrained contraction = length × strain.</li></ul>`;
+const DOCS_FORMULAS=`<ul><li>State 2 = State 1 + other mixed-concrete inputs (cement counted once). State 3 = State 2 + placement + reinforcement + curing.</li><li>Intensity per yd³ = total / basis volume; per m³ = per yd³ / 0.764555; per ft² = total / area; per m² = per ft² / 0.0929.</li><li>Cement GWP factor (kg CO₂e/t) = State 1 / (cement lb/yd³ × yd³ × 0.4536 / 1000).</li><li>Aggregate wet mass = SSD × (1 + MC)/(1 + Abs); free water = wet − SSD; batch water = w/cm · binder − Σ free water.</li><li>Absolute volume = Σ mass/(SG · 62.4) ÷ (1 − air). Yield scale = 27 / volume.</li><li>Unrestrained contraction = length × strain.</li></ul>`;
 const DOCS_ATTRIB=`<ol><li>Every value carries its status (reported, measured, calculated, under review, conflicting, withdrawn) and the kind of source.</li><li>Every record cites a source, organization, date and method where known, and keeps a version history.</li><li>Conflicts stay in the reconciliation list; both values remain visible until the original record is confirmed.</li><li>Withdrawn and corrected figures appear only in correction history, with a label.</li><li>Derived values link to their formula and inputs.</li></ol>`;
 const DOCS_STD=`<ul><li><b>Binders</b>: ASTM C1157, C595, C989; EN 15743 (reference only)</li><li><b>Testing</b>: ASTM C39, C78, C143, C138, C231, C157, C191, C1581, C666, C672</li><li><b>Environmental</b>: ISO 14025, ISO 14040/14044, ISO 21930:2017, NSF PCR for Slag Cement v2.0</li></ul><p>Verify current editions before submittals.</p>`;
 
@@ -703,6 +720,12 @@ function App({D}){
  const [open,setOpen]=useState(false);
  useEffect(()=>{const on=()=>{setRoute(parseHash());setOpen(false)};addEventListener('hashchange',on);return()=>removeEventListener('hashchange',on)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);
+ /* phone drawer: focus moves in on open; Escape or the backdrop closes it and returns focus to the menu button */
+ const sideRef=useRef(null),menuRef=useRef(null);
+ const closeSide=()=>{setOpen(false);menuRef.current&&menuRef.current.focus()};
+ useEffect(()=>{if(!open)return;const a=sideRef.current&&sideRef.current.querySelector('a,button');a&&a.focus();
+  const onKey=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]'))closeSide()};
+  addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[open]);
  const first=useRef(true);
  useEffect(()=>{const n=NAV.find(x=>x[0]===route.mod);document.title=(n?n[1]:HIDDEN[route.mod]||'OpenBatch Platform')+' · OpenBatch Platform';if(first.current){first.current=false;return}const h=document.getElementById('pageh');if(h)h.focus({preventScroll:false});window.scrollTo(0,0)},[route.mod,route.sub]);
  const {mod,sub}=route;
@@ -723,7 +746,7 @@ function App({D}){
  const cur=NAV.find(x=>x[0]===mod);
  return html`<${Ctx.Provider} value=${D}><div className="app">
   <a className="vh skipl" href="#main" onClick=${e=>{e.preventDefault();const h=document.getElementById('pageh');h&&h.focus()}}>Skip to content</a>
-  <aside className=${'side'+(open?' open':'')} aria-label="Platform navigation">
+  <aside ref=${sideRef} className=${'side'+(open?' open':'')} aria-label="Platform navigation">
    <div className="brand"><a href="#exec" className="lockup" style=${{textDecoration:'none'}} aria-label="OpenBatch Platform, Project Overview">${SYMB}<span>OpenBatch</span></a><small>Platform · public build ${BUILD}</small></div>
    <nav className="sitelinks" aria-label="OpenBatch website">
     <a href=${SITE+'#/'}><span className="n" aria-hidden="true">←</span><span className="t">Back to OpenBatch</span></a>
@@ -734,10 +757,10 @@ function App({D}){
    <ul className="nav">${NAV.map(([k,l,n])=>html`<li key=${k}><button className=${mod===k?'on':''} aria-current=${mod===k?'page':null} onClick=${()=>{location.hash=k}}><span className="n">${n}</span><span className="t">${l}</span>${k==='recon'&&D.open.length?html`<span className="ct" aria-label=${D.open.length+' open'}>${D.open.length}</span>`:null}</button></li>`)}</ul>
    <div className="sidefoot"><b>Dataset ${D.ds.dataset.id}</b>Revision ${D.rev}<br/>Self-hosted on openbatch.app. Drafts stay on your device.</div>
   </aside>
-  <div className=${'scrim'+(open?' on':'')} onClick=${()=>setOpen(false)}/>
+  <div className=${'scrim'+(open?' on':'')} onClick=${closeSide}/>
   <div className="main">
    <header className="top">
-    <button className="btn sec sm menu" aria-label="Open navigation" aria-expanded=${open} onClick=${()=>setOpen(!open)}>☰</button>
+    <button ref=${menuRef} type="button" className="btn sec sm menu" aria-label=${open?"Close navigation":"Open navigation"} aria-expanded=${open} onClick=${()=>open?closeSide():setOpen(true)}>☰</button>
     <span className="ttl">${cur?cur[1]:HIDDEN[mod]||'OpenBatch Platform'}</span>
     <${Seg} label="Units" opts=${[[false,'US'],[true,'Metric']]} v=${metric} set=${setMetric}/>
     <${Seg} label="Theme" opts=${[['light','Light'],['dark','Dark']]} v=${theme} set=${setTheme}/>

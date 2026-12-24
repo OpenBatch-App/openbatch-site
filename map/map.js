@@ -3,7 +3,7 @@
 'use strict';
 
 const LAYERS = [
-  { id: 'projects', name: 'Projects', heading: 'Low-carbon concrete placed' },
+  { id: 'projects', name: 'Projects', heading: 'Reported lower-carbon concrete projects' },
   { id: 'cement', name: 'Cement and slag', heading: 'Cement and slag cement' },
   { id: 'readymix', name: 'Ready-mix', heading: 'Ready-mix plants' },
   { id: 'onsite', name: 'On-site batching', heading: 'On-site batching' },
