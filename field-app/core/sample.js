@@ -12,9 +12,9 @@ export function sampleEntries(now = Date.now()) {
   E.push(base('pour', 'demo-pour-b', lead, iso(-200), { name: 'Sample pour B · driveway section', date: iso(-200), deliveryMode: 'ready-mix', mixRevision: 'Sample mix rev C (fictional)', referenceMix: 'Conventional Type IL ready-mix, 4,000 psi (sample)', state: 'draft' }));
   E.push(base('area', 'demo-area-b', lead, iso(-200), { pourId: 'demo-pour-b', name: 'Driveway section B', areaFt2: 1900, thicknessIn: 5, finishMethod: 'Broom' }));
   const loads = [
-    ['demo-load-t1', 'T1', 'TK-10441', 'B-0712-01', -81, 'ticket'],
-    ['demo-load-t2', 'T2', 'TK-10442', 'B-0712-02', -51, 'ticket'],
-    ['demo-load-t3', 'T3', 'TK-10443', 'B-0712-03', -18, 'ticket'],
+    ['demo-load-t1', 'Truck 1', 'TK-10441', 'B-0712-01', -81, 'ticket'],
+    ['demo-load-t2', 'Truck 2', 'TK-10442', 'B-0712-02', -51, 'ticket'],
+    ['demo-load-t3', 'Truck 3', 'TK-10443', 'B-0712-03', -18, 'ticket'],
   ];
   for (const [id, truck, ticket, batch, w, src] of loads)
     E.push(base('load', id, plant, iso(w), { pourId: 'demo-pour-b', truckId: truck, tripNo: 1, ticketId: ticket, batchId: batch, yd3: 10, water: { at: iso(w), source: src, tz } }));
@@ -47,7 +47,7 @@ export function sampleEntries(now = Date.now()) {
   // An earlier fictional pour with a late break, so tested ages can be seen.
   E.push(base('pour', 'demo-pour-a', lead, iso(-59 * 1440), { name: 'Sample pour A · earlier test panel', date: iso(-59 * 1440), deliveryMode: 'site-batch', mixRevision: 'Sample mix rev B (fictional)', referenceMix: '', state: 'submitted' }));
   E.push(base('area', 'demo-area-a', lead, iso(-59 * 1440), { pourId: 'demo-pour-a', name: 'Test panel A', areaFt2: 120, thicknessIn: 5, finishMethod: 'Broom' }));
-  E.push(base('load', 'demo-load-a1', plant, iso(-59 * 1440), { pourId: 'demo-pour-a', truckId: 'B1', tripNo: 1, ticketId: '', batchId: 'SB-A-01', yd3: 2, water: { at: iso(-59 * 1440), source: 'observed', tz } }));
+  E.push(base('load', 'demo-load-a1', plant, iso(-59 * 1440), { pourId: 'demo-pour-a', truckId: 'Batch 1', tripNo: 1, ticketId: '', batchId: 'SB-A-01', yd3: 2, water: { at: iso(-59 * 1440), source: 'observed', tz } }));
   E.push(base('specimen', 'demo-sp-a-beam', tech, iso(-59 * 1440 + 30), { pourId: 'demo-pour-a', loadId: 'demo-load-a1', areaId: 'demo-area-a', label: 'A-BEAM-01', type: 'beam', dims: '6 × 6 × 21 in', castAt: iso(-59 * 1440 + 30), nominalAgeDays: 56, method: 'ASTM C78', technician: 'Sample field tech', curing: 'Lab moist room', storage: 'Lab', labDest: 'Testing lab (sample)', fiber: 'unknown' }));
   E.push(base('custody', 'demo-cu-a1', tech, iso(-59 * 1440 + 30), { specimenId: 'demo-sp-a-beam', step: 'cast' }));
   E.push(base('custody', 'demo-cu-a2', lab, iso(-58 * 1440), { specimenId: 'demo-sp-a-beam', step: 'lab_receipt' }));
@@ -58,7 +58,7 @@ export function sampleEntries(now = Date.now()) {
     ratings: { consistency: { status: 'rated', value: 4, reason: 'Two trucks matched' }, place: { status: 'rated', value: 3 }, screed: { status: 'rated', value: 3 }, bleed: { status: 'rated', value: 2, reason: 'Waited 20 min to float' }, window: { status: 'rated', value: 4, reason: 'Stayed workable at 44°F' } }, submittedAt: null,
   }));
   const ph = (id, caption, m, area, load, released) => E.push(base('media', id, lead, iso(m), { pourId: 'demo-pour-b', caption, areaId: area, loadId: load, takenAt: iso(m), blobId: 'blob-' + id, release: released ? { status: 'released', scope: 'Sample only: demo screenshots', by: 'Sample reviewer', at: iso(-2), publicCopy: true } : { status: 'private' } }));
-  ph('demo-ph-1', 'Discharge, T1', -40, 'demo-area-b', 'demo-load-t1', true);
+  ph('demo-ph-1', 'Discharge, Truck 1', -40, 'demo-area-b', 'demo-load-t1', true);
   ph('demo-ph-2', 'Screeding', -23, 'demo-area-b', null, false);
   ph('demo-ph-3', 'Air test', -34, null, 'demo-load-t1', false);
   E.push(base('note', 'demo-note-1', lead, iso(-10), { pourId: 'demo-pour-b', subtype: 'productivity', areaId: 'demo-area-b', crewSize: 6, laborHours: '', equipment: 'Vibratory screed, bull float', text: 'Six on the crew.' }));
