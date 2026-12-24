@@ -248,6 +248,10 @@ footer .fcontact a:hover{color:#fff}
 .spk-teaser{background:var(--sf2)}
 .spk-teaser .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .spk-teaser .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.prof-id{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.prof-id img{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--lime)}
+.prof-id h2{margin:8px 0 0}
+@media(max-width:620px){.prof-id{gap:14px}.prof-id img{width:72px;height:72px}}
 .author-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:1000px){.bio,.spk-teaser .in{grid-template-columns:minmax(0,1fr)}.approach{grid-template-columns:repeat(2,minmax(0,1fr))}.spk-por{justify-self:start;max-width:320px}}
 @media(max-width:700px){.topics,.commit2,.approach{grid-template-columns:minmax(0,1fr)}.spfacts div{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -1427,8 +1431,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band" id="profile" style="background:var(--sf2)" aria-labelledby="h-prof">
  <div class="in">
-  <div class="eyebrow">Speaker profile</div>
-  <h2 id="h-prof" style="margin:8px 0 24px">David Landrey, CDT, LEED AP</h2>
+  <div class="prof-id">
+   <img src="img/dave-landrey.jpg" width="96" height="96" alt="" loading="lazy" decoding="async">
+   <div><div class="eyebrow">Speaker profile</div>
+   <h2 id="h-prof">David Landrey, CDT, LEED AP</h2></div>
+  </div>
   <div class="bio">
    <div>
         <p><b>David Landrey, CDT, LEED AP, is Technical Manager at Masons Supply.</b> He coordinates the research and reporting for the Point Edwards Place Collaborative in Woodway, Washington: an industry-led field program that brings together contractors, cement masons, material suppliers, engineers and an independent testing laboratory to evaluate lower-carbon concrete under real construction conditions.</p>
