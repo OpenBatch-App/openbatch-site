@@ -125,7 +125,9 @@ function draw(){
   el.track.setAttribute('d',`M${f(p1[0]-80)} ${f(p1[1])}L${f(p2[0]-80)} ${f(p2[1])}L${f(p2[0]-4)} ${f(p2[1])}L${f(p1[0]-4)} ${f(p1[1])}z`);
   const h=[838+9*b,300-1.5*b],P=[c[0]-2,c[1]-6],dx=h[0]-P[0],dy=h[1]-P[1],l=Math.hypot(dx,dy),at=q=>[P[0]+dx/l*q,P[1]+dy/l*q],e=at(l+44);
   for(const q of FIG.p3.el.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(e[0])} ${f(e[1])}`);
-  pose('p3',{hip:[810+6*b,319+b*b],lean:9+6*b,head:mix(4,-6,up[3].v),hf:at(l-8),hb:at(l+20),ff:[832,GY],fb:[790,GY-2]})}}
+  pose('p3',{hip:[810+6*b,319+b*b],lean:9+6*b,head:mix(4,-6,up[3].v),hf:at(l-8),hb:at(l+20),ff:[832,GY],fb:[790,GY-2]})}
+ /* light on top (scene-fx/fx.js), if it has loaded */
+ window.__obFx?.start?.({now:t,left:x0,top:y0,hv:cam.h,sun:[off*.85-40-x0,150,1],still:reduce.matches})}
 const tween=(o,to,ms,ease)=>{if(A&&!reduce.matches)A.animate(o,{...to,duration:ms,ease});else Object.assign(o,to)};
 const move=ms=>tween(cam,goal(),ms||1300,'inOut(3)');
 

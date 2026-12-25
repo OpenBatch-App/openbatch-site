@@ -255,6 +255,9 @@ function render(t,now){
   pose('v2',{hip:[2092,317],lean:-1+.6*n,head:5+nod,hf:[2070,304+n],hb:[2083,331],ff:[2081,GY],fb:[2103,GY-2]});
   pose('v3',{hip:[2126+.8*wave(4),317],lean:-2,head:4+3*wave(5),hf:[2110,mix(312,277,up)+n],hb:[2113,306],ff:[2114,GY+1],fb:[2138,GY-1]})}
  sheen.setAttribute('gradientTransform',`translate(${f(-(left-ox)*.35+9*wave(7))} 0)`);
+ /* light and dust on top (scene-fx/fx.js), if it has loaded */
+ {const e=V/2*(1-z)/z,at=b=>K(DRIVE,b>RESET?0:b)+ox,lab=clamp((cx-880)/160)*clamp((1620-cx)/160);
+  window.__obFx?.home?.({t,now,left:left-e,top:(TOP-330*(1-z))/z,hv:HV/z,sun:[86+e,176,1-.8*lab],at,still:reduce.matches})}
  let c=CAPS[0][1];for(const[s,x]of CAPS)if(t>=s)c=x;
  if(c!==lastCap){cap.textContent=lastCap=c;const n=t<4.4||t>=18.6?0:t<12?1:2;STEPS.forEach((e,i)=>e.classList.toggle('on',i===n))}}
 
