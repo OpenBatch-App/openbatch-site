@@ -112,8 +112,15 @@ a{color:inherit}
 .prod .lede{color:#D3DED9}
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcard{background:#0E2F28;border:1px solid #24504A;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.pcard .art{height:220px;position:relative;background:#164237}
-.pcard .art svg{position:absolute;inset:0;width:100%;height:100%}
+.pcard .art{aspect-ratio:3/2;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3F8270,#143F35 78%)}
+.pcard .art img,.p3-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.p3-cv{cursor:grab;touch-action:pan-y;opacity:0}.p3-cv:active{cursor:grabbing}.art.live .p3-cv{opacity:1}.art.live img{visibility:hidden}
+.p3-lay{position:absolute;inset:0;pointer-events:none;opacity:0}.art.live .p3-lay{opacity:1}
+.p3-tag{position:absolute;transform:translate(0,-50%);background:#FFFEF8;color:#123B32;font-weight:700;font-size:14px;line-height:1;padding:7px 9px;border-radius:5px;transition:opacity .2s;opacity:0;white-space:nowrap}.p3-tag.w{color:#1F5F82;margin-left:16px}
+.p3-badge{position:absolute;left:12px;top:12px;font-weight:700;font-size:14px;line-height:1;padding:7px 10px;border-radius:5px;color:var(--lime);background:#0E2F28;border:1.5px dashed var(--lime)}.p3-badge.real{background:var(--lime);color:#123B32;border-style:solid}
+.p3-rec{position:absolute;right:12px;top:12px;width:128px;background:#FFFEF8;color:#182523;border-radius:6px;overflow:hidden;font-size:13.5px;line-height:1.2;pointer-events:none;z-index:1}.p3-rec b{display:block;background:#123B32;color:#fff;padding:6px 10px}.p3-rec ul{list-style:none;margin:0;padding:6px 10px 7px}
+.p3-rec li{margin:0;padding:2px 0 2px 24px;position:relative;color:#52635D}.p3-rec li::before{content:"";position:absolute;left:0;top:2px;width:15px;height:15px;box-sizing:border-box;border:1.5px solid #8FA096;border-radius:4px;background:#fff}.p3-rec li.on{color:#182523;font-weight:600}.p3-rec li.on::before{background:var(--lime);border-color:#7FA947}.p3-rec li.on::after{content:"";position:absolute;left:5px;top:4px;width:4px;height:8px;border:solid #123B32;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.pcap{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 20px;min-height:94px;box-sizing:border-box;background:#0A2620;color:#F7F7F2;font-size:15px;line-height:1.4}.pcard .pcap p{color:inherit;font-size:inherit}.pcap span{display:block;border-left:3px solid var(--lime);padding-left:12px;text-wrap:balance}.pcap small{display:block;margin:4px 0 0 15px;color:#A9BDB5;font-size:13px}
+.pcap .pausebtn{position:static;flex:none;width:44px;padding:0;justify-content:center;background:#123B32}.pcap .pausebtn[hidden]{display:none}
 .pcard .tx{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pcard h3{color:#fff}
 .pcard p{margin:0;color:#C9D6D1;font-size:15.5px}
@@ -802,6 +809,21 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.fr .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.fr .in>div:first-child{display:contents}.fr-phone{order:1;align-self:center;margin:28px 0 4px}.fr-list,.fr .cta,.fr-note{order:2}.fr-phone{--k:.7}.fr-scr iframe{display:none}.fr-tap{display:flex}.fr-tap:focus-visible{outline-offset:-6px}}
 @media(prefers-reduced-motion:reduce){.fr-scr iframe{transition:none}}
 @media(max-width:1420px) and (min-width:1001px){.links{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}}
+/* Technology page: the four points of the future direction (capacity-scene/scene.js). Without the script the four cells stand alone. */
+.dc{position:relative;scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr);margin-top:36px;border:1px solid #2F4842;border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden}.dc[hidden]{display:none}
+.dc-view{position:relative;height:clamp(230px,64vw,430px);background:#A9C7C5;overflow:hidden}.dc-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dc-pins text{font:700 14px "Noto Sans",Arial,sans-serif}
+.dc-ill{align-self:flex-start;margin:0;padding:3px 10px;border-radius:4px;background:#123B32;color:#fff;font-size:13px;font-weight:600}
+.dc-side{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px;background:#F7F7F2;color:#182523}
+.dc-art{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}.dc-art text{font:600 12.5px "Noto Sans",Arial,sans-serif}.dc-art text:not([fill]){fill:#182523}.dc-art text.b{font-weight:800;font-size:13.5px}.dc-art text.m{font-size:12px;fill:#52635D}
+.dc-cap{margin:0;min-height:4.5em;font-size:17px;line-height:1.5}
+.dc .pausebtn{top:12px;right:12px}.dc .pausebtn[hidden]{display:none}
+.egrid.dc-on{margin-top:0;border-radius:0 0 10px 10px}.egrid.dc-on>div{position:relative;transition:background-color .3s}.egrid.dc-on>div:hover,.egrid.dc-on>div.on{background:#24382F}
+.dc-on button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.dc-on button::after{content:"";position:absolute;inset:0}.dc-on button:focus-visible{outline:0}.dc-on button:focus-visible::after{outline:3px solid var(--lime);outline-offset:-5px}
+.dc-on i{position:absolute;left:0;right:0;top:0;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:left}
+@media(min-width:1001px){.dc{grid-template-columns:minmax(0,1fr) minmax(360px,32%)}.dc-view{height:430px}.dc-side{padding:24px}.dc .pausebtn{right:calc(max(360px,32%) + 12px)}}
+@media(max-width:620px){.egrid.dc-on{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid.dc-on>div{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){.egrid.dc-on>div{transition:none}}
 /* home: Field Record on smart glasses, a concept (glasses-scene/scene.js). Without the script the text stands alone. */
 .sg .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .sg-box{border-radius:12px;overflow:hidden;background:#0E2F28;color:#F7F7F2}.sg-box[hidden]{display:none}
@@ -824,6 +846,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.sg-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.sg-pair{grid-template-columns:minmax(0,1fr)}.sg-view{height:226px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,206px)}.sg-pic{position:relative;inset:auto}.sg-card{position:relative;right:auto;top:auto;width:auto;align-self:center;margin:0 10px 0 5px;padding:8px 10px 4px}.sg-lens{margin-left:0;padding:8px 12px 8px;border-radius:18px 18px 26px 26px}.sg-h{padding:10px 14px;font-size:16px}.sg-foot{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:10px 14px}.sg-cap{grid-row:2;grid-column:1/-1;font-size:16.5px;min-height:4.2em}.sg-btn{justify-self:end}.sg-card p{font-size:14px;margin-bottom:4px}.sg-row{font-size:13.5px;min-height:43px}.sg-row b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.sg-row b,.sg-row small{transition:none}}
+.sg-head{grid-template-columns:minmax(0,1fr) minmax(0,490px);gap:14px 14px;align-items:center;margin-top:-28px}.sg-intro{display:grid;gap:14px}
+.sg-fig{margin:0;position:relative}.sg-img{position:relative;padding-top:44px}.sg-img img{display:block;width:100%;height:auto}.sg-img svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 44px)}.sg-img path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.sg-img p{position:absolute;margin:0;font-size:14px;line-height:1.35}.sg-img p b{display:block;font-size:15px}.sg-l1{left:2%;top:0}.sg-l2{left:66%;bottom:calc((100% - 44px)*.765);width:34%}.sg-l3{left:66%;top:calc(100% - 26px);width:34%}
+.sg-fig figcaption{margin:0;min-height:34px;padding-top:2px;font-size:13.5px;color:var(--mut);max-width:62%}
+@media(max-width:1000px){.sg-head{grid-template-columns:minmax(0,1fr);margin-top:0}.sg-fig{max-width:520px;margin-top:14px}}
 /* home: four people, one pour (start-scene/scene.js). Without the script the four columns stand alone. */
 .ws{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(24px,3vw,36px) 0 28px}.ws[hidden]{display:none}
 .ws-view{position:relative;height:clamp(390px,108vw,470px);border-radius:12px;overflow:hidden;background:#A9C7C5}
@@ -1096,7 +1123,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band sg" id="smart-glasses" style="background:var(--sf2)" aria-labelledby="h-glass">
  <div class="in">
-  <div class="head"><div class="eyebrow">Field Record on smart glasses <span class="fr-soon">Coming soon</span></div><h2 id="h-glass">Record the pour without letting go of the tools</h2><p class="lede">The times that matter most come while a finisher’s hands are full. We’re exploring Field Record on smart glasses, so a time can be saved the moment it happens.</p></div>
+  <div class="head sg-head"><div class="sg-intro"><div class="eyebrow">Field Record on smart glasses <span class="fr-soon">Coming soon</span></div><h2 id="h-glass">Record the pour without letting go of the tools</h2><p class="lede">The times that matter most come while a finisher’s hands are full. We’re exploring Field Record on smart glasses, so a time can be saved the moment it happens.</p></div>
+   <figure class="sg-fig"><div class="sg-img"><img src="glasses-scene/glasses.webp" width="1100" height="665" loading="lazy" alt="Drawing of green concept smart glasses with the OpenBatch logo on the arm. A small panel shines out of one lens and reads: time since water 2:17, next: start floating. A camera sits at the corner of the frame.">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M68 25L57.6 59.4M66.4 70L70 88" vector-effect="non-scaling-stroke"/></svg>
+    <p class="sg-l1"><b>Lens display</b>The time and the next step</p><p class="sg-l2"><b>Camera</b>Photos for the record</p><p class="sg-l3"><b>Microphone</b>Say it to save it</p></div>
+    <figcaption>Concept, not a product yet</figcaption></figure></div>
   <div class="sg-box" id="glassesScene" hidden>
    <p class="sr">Animated comparison with made-up sample times. Two finishers work the same pour. Without glasses, one finishes the work first, then writes down when the bleed water went and when floating started, from memory: about 11:30 and about 11:45. With smart glasses, the other saves each time as it happens, by a finger pinch, by voice and with a photo: 11:24, 11:40 and 12:10.</p>
    <div class="sg-pair" aria-hidden="true"></div>
@@ -1573,34 +1604,14 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  <div class="in">
   <div class="head"><h2 id="h-prod">Products come after the proof</h2><p class="lede">One formulation, three planned formats. None is for sale. We'll publish water addition, yield, shelf life and performance as each one qualifies.</p></div>
   <div class="pcards" id="pcards">
-   <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="200" cy="198" rx="92" ry="10" fill="#0A231E"/>
-    <path d="M128 58 L272 58 L262 192 Q200 204 138 192 Z" fill="#F7F7F2"/><path d="M128 58 L272 58 L270 82 L130 82 Z" fill="#E8E7DF"/>
-    <path d="M232 58 L272 58 L262 192 Q246 196 228 198 Z" fill="#D9D8CF"/>
-    <ellipse cx="200" cy="58" rx="74" ry="12" fill="#123B32"/><ellipse cx="200" cy="55" rx="66" ry="9" fill="#1C5246"/>
-    <rect x="134" y="104" width="132" height="58" fill="#123B32"/>
-    <g transform="translate(144 118) scale(.24)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g>
-    <text x="176" y="132" fill="#fff" font-family="Noto Sans,Arial" font-weight="800" font-size="13">OPENBATCH</text><text x="176" y="148" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="700" font-size="11">PREMIX · 65 LB</text>
-    <path d="M150 64 Q200 30 250 64" fill="none" stroke="#52635D" stroke-width="5"/></svg></div>
+   <div class="pcard" data-format="pail"><div class="art"><img src="products-3d/pail.webp" alt="A white pail with a green lid and an OpenBatch Premix 65 lb label, ringed by two arrows" width="960" height="640" loading="lazy"><span class="p3-badge">Concept</span></div>
+    <div class="pcap"><p><span>The empty pail would go back to be refilled</span><small>Illustration</small></p></div>
     <div class="tx"><h3>OpenBatch Premix 65 lb pail</h3><p>A pre-proportioned concrete concept for repairs, small pours and specialty contractors, being developed with a lower-carbon objective. Performance and carbon comparisons remain to be established. Planned as a returnable, refillable pail.</p><div class="st">Concept · not for sale</div></div></div>
-   <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="200" cy="202" rx="120" ry="9" fill="#0A231E"/>
-    <rect x="92" y="176" width="216" height="20" fill="#8C6A43"/><rect x="92" y="176" width="216" height="5" fill="#A88457"/>
-    <path d="M110 70 Q108 60 118 58 L282 58 Q292 60 290 70 L296 170 Q296 178 286 178 L114 178 Q104 178 104 170 Z" fill="#F7F7F2"/>
-    <path d="M240 58 L282 58 Q292 60 290 70 L296 170 Q296 178 286 178 L246 178 Z" fill="#D9D8CF"/>
-    <path d="M128 58 Q132 30 146 30 Q160 30 160 58" fill="none" stroke="#E8E7DF" stroke-width="7"/><path d="M240 58 Q244 30 258 30 Q272 30 272 58" fill="none" stroke="#D9D8CF" stroke-width="7"/>
-    <rect x="130" y="96" width="140" height="56" fill="#123B32"/>
-    <text x="146" y="121" fill="#fff" font-family="Noto Sans,Arial" font-weight="800" font-size="16">OPENBATCH</text><text x="146" y="139" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="700" font-size="12">PREMIX · 3,000 LB</text></svg></div>
+   <div class="pcard" data-format="sack"><div class="art"><img src="products-3d/sack.webp" alt="A white supersack on a pallet, cut away to show dry mix, with three probes at the top, middle and bottom" width="960" height="640" loading="lazy"><span class="p3-badge">Concept</span></div>
+    <div class="pcap"><p><span>No moisture results are published yet</span><small>Illustration</small></p></div>
     <div class="tx"><h3>OpenBatch Premix 3,000 lb supersack</h3><p>Commercial-scale pre-proportioned concrete for on-site mixing. Top, middle and bottom moisture is profiled as part of qualification.</p><div class="st">Concept · not for sale</div></div></div>
-   <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="200" cy="200" rx="150" ry="9" fill="#0A231E"/>
-    <rect x="62" y="150" width="260" height="16" fill="#2A3A36"/>
-    <path d="M150 60 L260 60 L244 124 L166 124 Z" fill="#E8E7DF"/><path d="M226 60 L260 60 L244 124 L222 124 Z" fill="#C9C8BF"/>
-    <rect x="150" y="124" width="110" height="26" fill="#D9D8CF"/>
-    <path d="M262 130 L336 92" stroke="#A8A79D" stroke-width="12" stroke-linecap="round"/>
-    <rect x="76" y="104" width="64" height="46" rx="6" fill="#1F5A4D" stroke="#BDEB73" stroke-width="2"/><text x="85" y="132" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="800" font-size="12">MOBILE</text>
-    <circle cx="110" cy="178" r="17" fill="#182523"/><circle cx="110" cy="178" r="7" fill="#52635D"/><circle cx="270" cy="178" r="17" fill="#182523"/><circle cx="270" cy="178" r="7" fill="#52635D"/>
-    <rect x="186" y="36" width="40" height="26" fill="#F7F7F2"/><path d="M190 36 Q196 20 206 20 Q216 20 222 36" fill="none" stroke="#E8E7DF" stroke-width="4"/></svg></div>
+   <div class="pcard" data-format="mobile"><div class="art"><img src="products-3d/mobile.webp" alt="A mobile concrete plant beside a tracked buggy and a freshly filled slab" width="960" height="640" loading="lazy"><div class="p3-rec" aria-hidden="true"><b>Batch record</b><ul><li class="on">Batch 1</li><li class="on">Batch 2</li><li class="on">Batch 3</li></ul></div><span class="p3-badge real">Phase I</span></div>
+    <div class="pcap"><p><span>Each batch gets its own line in the record</span><small>Illustration</small></p></div>
     <div class="tx"><h3>OpenBatch Mobile production</h3><p>Fresh concrete made beside the pour with qualified local aggregate where practical, documented batch by batch.</p><div class="st">Demonstrated in Phase I · with BlendPlants</div></div></div>
   </div>
  </div>
@@ -1621,7 +1632,12 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band future" aria-labelledby="h-fut">
  <div class="in">
   <div class="head"><div><div class="eyebrow" style="color:var(--lime)">Future direction · after Phase II and III</div><h2 id="h-fut" style="margin-top:8px">Dedicated capacity where supply runs thin</h2></div><p class="lede">Large campuses, data centers and remote infrastructure need high daily volumes far from established plants. Reserved on-site production is a direction we're working toward, not a current offering.</p></div>
-  <div class="egrid">
+  <div class="dc" id="capScene" hidden>
+   <div class="dc-view" role="img" aria-label="Concept illustration of a large campus under construction, far from town. Three mobile concrete plants arrive one after another. A tracked buggy carries each batch a few steps from the plant to the forms, where a mason spreads it. Nearby, one person labels test cylinders while another reads the batch record on a tablet."><svg preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+   <div class="dc-side"><p class="dc-ill">Concept, not a current offering</p><svg class="dc-art" viewBox="0 0 330 176" aria-hidden="true"></svg><p class="dc-cap"></p></div>
+   <button class="pausebtn" type="button" aria-label="Pause animation" hidden><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><span>Pause</span></button>
+  </div>
+  <div class="egrid" id="capPoints">
    <div><b>Dedicated capacity</b><p>Mobile plants sized to peak daily demand.</p></div>
    <div><b>Schedule reliability</b><p>No haul window: batched beside the pour.</p></div>
    <div><b>Documented carbon</b><p>Three-state accounting, batch by batch.</p></div>
@@ -2073,7 +2089,7 @@ const OB={
   {name:'Amrize',role:'Sulfated Slag cement technology and support',short:'Sulfated Slag cement technology',logo:'img/partners/amrize.png'},
   {name:'Local 528',role:'Craftsmanship, training and workforce leadership',short:'Craftsmanship and training',logo:'img/partners/local528.png',sq:1},
   {name:'BlendPlants',role:'On-site manufacturing and production technology',short:'On-site manufacturing',logo:'img/partners/blend.png'}],
- contributors:[['CalPortland',''],['CKC Engineers',''],['Euclid Chemical','Synthetic macrofiber reinforcement'],['MTC Inc.','Third-party testing'],['Papé',''],['NW EcoBuilding Guild',''],['City of Seattle','Low-carbon concrete evaluation'],['Baton Health',''],['LaRusso Concrete',''],['Salmon Bay Sand & Gravel',''],['Masons Supply','Technical lead'],['PD Equipment','Phase I participant (OB-TN-001)']],
+ contributors:[['CalPortland',''],['CKC Engineers',''],['Euclid Chemical','Macrosynthetic fiber reinforcement'],['MTC Inc.','Third-party testing'],['Papé',''],['NW EcoBuilding Guild',''],['City of Seattle','Low-carbon concrete evaluation'],['Baton Health',''],['LaRusso Concrete',''],['Salmon Bay Sand & Gravel',''],['Masons Supply','Technical lead'],['PD Equipment','Phase I participant (OB-TN-001)']],
  phase1:{project:'Point Edwards Place',phase:'Phase I',date:'2026-10-02',location:'Woodway, Washington',areaFt2:1860,volumeYd3:[26,28],thicknessIn:5,
   kpis:[
    {v:'1,860 ft²',l:'Pavement',s:'Reported area, nominal 5 in. thickness',t:'rep'},
@@ -2103,7 +2119,7 @@ const OB={
    ['Longer working time','than typical Type IL concrete, as reported by the project team'],
    ['Extended workable consistency during finishing (crew-reported)','described by the crew as clay-like. A qualitative observation; concrete initial and final setting times were not established'],
    ['Familiar finishing characteristics','with no chemical admixtures in the field mixture'],
-   ['Good fiber retention','during finishing of the fiber-reinforced panels']],
+   ['Minimal surface protrusion of fibers','during finishing of the fiber-reinforced panels']],
   record:[
    ['Pavement area','1,860 ft²','rep','Project team, December 2026 presentation.'],
    ['Production volume','26–28 yd³* reported','rep','Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness. The 30 yd³ figure was the original carbon model basis, not a measured volume.'],
@@ -2111,7 +2127,7 @@ const OB={
    ['Binder','Amrize Sulfated Slag Cement','prim','Supplier designation in project records. Final laboratory batch formula: 800 lb/yd³ nominal. Cement GWP factor (A1–A3): 93.4 kg CO₂e/t, from EPD 607 for its declared NewCem product; match to the delivered lot to be confirmed.'],
    ['Chemical admixtures','None','rep','Phase I field mixture.'],
    ['Fiber in strength cylinders and shrinkage prisms','None','rep','Clarified by David Landrey, December 2026. Compressive strength and linear shrinkage describe the fiber-free mixture.'],
-   ['Fiber in the pavement','First panel none; later panels synthetic macrofiber','rep','Euclid synthetic macrofiber was added after the first panel was placed: 126 lb in total, reported by the project lead. Carbon accounting uses that quantity, not the full placement volume.'],
+   ['Fiber in the pavement','First panel none; later panels macrosynthetic fiber','rep','Euclid macrosynthetic fiber was added after the first panel was placed: 126 lb in total, reported by the project lead. Carbon accounting uses that quantity, not the full placement volume.'],
    ['Fiber in the ASTM C78 flexural beam','Awaiting data','open','Fiber content of the 14-day beam (430 psi) has not been confirmed.'],
    ['Reported water/cement ratio, field','0.34–0.36','rep','Source wording; the binder and moisture basis are to be confirmed. Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record.'],
    ['Fresh slump','6.25 in.* — project summary\n7 in.* — MTC field sample','rep','We’re checking whether these readings came from the same batch and sampling point.'],
@@ -2127,7 +2143,7 @@ const OB={
    ['Flexural strength (MOR)','430 psi at 14 days','prim','MTC, ASTM C78, specimen 8846 (5,461 lb, 18 in span). One tested beam; its fiber content is unconfirmed. Publishing the original report needs MTC permission.'],
    ['Linear shrinkage','0.022%* (220 µε) at 56 days','rep','Fiber-free prisms, tested by MTC Inc. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type IL cement mixture at 0.065% (650 µε) under reportedly similar temperatures. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
    ['Visible cracks reported','0*','rep','The project team reported no visible cracks. The inspection date and area inspected still need confirmation. This is not a verified crack-free service period.'],
-   ['Working characteristics','Familiar','obs','The crew reported an extended workable consistency, familiar finishing and good fiber retention. These are qualitative field observations; a matched comparison is still needed.'],
+   ['Working characteristics','Familiar','obs','The crew reported an extended workable consistency, familiar finishing and minimal surface protrusion of fibers. These are qualitative field observations; a matched comparison is still needed.'],
    ['Constructability index','Not rated','none','Phase I is the descriptive baseline. No retrospective ratings are assigned.']],
   corrections:[
    ['Corrected','Strength: 4,505 psi was a transcription error.','The earlier figure is withdrawn. It is not a current result and is not used in any calculation. Reported strength: 4,050 psi at 59 days; no laboratory report is on file yet for that age.'],
@@ -2155,14 +2171,14 @@ const OB={
   ['MTC CC-000001-04','Compressive strength series 8843 (reported strength: 4,050 psi at 59 days)','-04 · 2026','MTC Inc.','pen'],
   ['PE-LAB-MIX','Final laboratory batch formula with specific gravities','Final · 2026','Masons Supply','res'],
   ['EPD 607','Slag cement EPD, Amrize Seattle (93.4 kg CO₂e/t, A1–A3)','Issued Dec 2023 · valid to Dec 2028','ASTM International (program operator)','pub3'],
-  ['EUC-FIBER','Euclid reinforcement documentation (synthetic macrofiber)','To be supplied','Euclid Chemical','pen'],
+  ['EUC-FIBER','Euclid reinforcement documentation (macrosynthetic fiber)','To be supplied','Euclid Chemical','pen'],
   ['NRMCA-PNW-2022','Regional benchmark, 4,000 psi concrete','2022','NRMCA','pen'],
   ['PE1-PHOTO','Phase I field photographs','Oct 2, 2026','Project team','res'],
   ['OB-P2-PROT','Phase II research protocols (50 / 60 / 70°F curing)','Dec 2026','OpenBatch','rev'],
   ['OB-TI-001','Technical Insights 001: Beyond Compressive Strength','Dec 2026','David Landrey, Masons Supply','rev'],
   ['OB-FCI-001','Field Constructability Index protocol and scorecard','v0.1 proposed pilot','OpenBatch, for Local 528 / GLY review','rev']],
  libView:{
-  'OB-TN-001':{sum:'Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant EO15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.',
+  'OB-TN-001':{sum:'Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid macrosynthetic fibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant EO15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.',
    facts:[['Author','David Landrey, CDT, LEED AP, Masons Supply',''],['Issued as','OC-TN-001; now OB-TN-001',''],['Volume as issued','≈30 yd³; now reported as 26–28 yd³','open'],['Role of Phase I','Baseline control for later phases, not a side-by-side trial','']],
    note:'The full note will be posted here once it is released.',go:['#/field','See the Phase I record']},
   'OB-PE1-ES':{sum:'Partner-facing summary of the Phase I placement, results and next steps, prepared by the technical lead.',facts:[['Author','David Landrey, Masons Supply',''],['Revision','Updated December 2026','']],note:'Contents will be summarized here once released.',go:['#/','Home page summary']},
@@ -2179,7 +2195,7 @@ const OB={
   'EPD 607':{sum:'Independently verified environmental product declaration for NewCem slag cement from the Amrize Seattle plant (formerly Lafarge), the source of the cement GWP factor used for Phase I.',
    facts:[['Cement GWP factor (A1–A3)','93.4 kg CO₂e per tonne','epd'],['Scope','GWP100 (AR5), modules A1–A3','epd'],['Validity','Issued December 2023; valid to December 2028',''],['Rules','NSF Slag Cement PCR v2.0; ASTM International program operator',''],['Composition','90% GGBFS; 10% gypsum, limestone and cement kiln dust','epd'],['Phase I use','State 1 cement GWP factor. Actual binder mass and delivered-lot match pending','open']],
    note:'Available from the program operator, ASTM International. Matching it to the delivered product lot is still open.',go:['#/field','Carbon accounting']},
-  'EUC-FIBER':{sum:'Documentation for the Euclid synthetic macrofiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The carbon model counts the 126 lb reported as used (176 kg CO₂e). An earlier worksheet value of 185 kg CO₂e stays on record.',facts:[['Equivalence','Confirmed by the project lead','rep']],note:'The documentation will be linked when supplied.',go:['#/field','Carbon accounting']},
+  'EUC-FIBER':{sum:'Documentation for the Euclid macrosynthetic fiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The carbon model counts the 126 lb reported as used (176 kg CO₂e). An earlier worksheet value of 185 kg CO₂e stays on record.',facts:[['Equivalence','Confirmed by the project lead','rep']],note:'The documentation will be linked when supplied.',go:['#/field','Carbon accounting']},
   'NRMCA-PNW-2022':{sum:'Regional benchmark for 4,000 psi concrete, to be used for the mixed-concrete comparison.',facts:[['Status','Value, citation and boundaries to be attached','open']],note:'The mixed-concrete comparison will not be published until the citation is attached.',go:['#/field','Carbon accounting']},
   'PE1-PHOTO':{sum:'Project photographs from the October 2, 2026 placement.',photos:true,note:'Shown on this site as project photographs. Releases for identifiable people, and for reuse outside this site, are being confirmed.',go:['#/field','On the job']},
   'OB-P2-PROT':{sum:'Phase II research protocols. Development objectives, not results.',facts:[['Curing trials','50, 60 and 70°F',''],['Planned additions','BASF HyCon A accelerator; Chryso Daravair air entrainer; curing blankets',''],['Air target','5.5%','']],note:'Phase II plan.',go:['#/field/phase2','Phase II plan']},
@@ -2798,7 +2814,7 @@ const PH=['Point Edwards Phase I','Point Edwards Phase II (planned)','Point Edwa
 const DL='David Landrey, CDT, LEED AP, Masons Supply';
 const L=[
  {id:'PE-P1',c:'field',kind:'Results',t:'Point Edwards Place, Phase I: field baseline',ph:0,au:'Point Edwards Place Collaborative; technical lead '+DL,d:'2026-10-02 placement · record rev 1.4, 2026-12-06',v:'1.4',ev:'reported',st:'public',ap:'Public record; individual sources labeled',
-  ab:'Site-batched roadway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.',
+  ab:'Site-batched roadway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had macrosynthetic fiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.',
   src:['Phase I record on this site, every value with its evidence label','MTC field-sample and test records (as listed)'],rel:['OB-DS-PE1','VIS-27R','VIS-03AR','VIS-30','VIS-14R','PE-P2'],go:['#/field','Open the Phase I record'],
   hist:[['2026-12-06','Fiber-free baseline, strength reported at 59 days, conflicting 14-day values and carbon reconciliation note.'],['2026-12-03','Volume 30 → 26–28 yd³; flexural, fresh-property and timing records added.']]},
  {id:'PE-P2',c:'field',kind:'Plan',t:'Point Edwards Phase II: cold-weather research plan',ph:1,au:'Point Edwards Place Collaborative',d:'Planned',v:'Plan',ev:'proposed',st:'planned',ap:'Plan only; no results',
@@ -3138,11 +3154,13 @@ addEventListener('hashchange',render);render();
 <script src="field-guide/scene.js" defer></script>
 <script src="field-guide/guide.js" defer></script>
 <script src="explain-scene/scene.js" defer></script>
+<script src="products-3d/scene.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
 <script src="learn-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="glasses-scene/scene.js" defer></script>
 <script src="route-scene/scene.js" defer></script>
+<script src="capacity-scene/scene.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
 
 

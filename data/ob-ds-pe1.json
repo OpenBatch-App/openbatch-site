@@ -88,7 +88,7 @@
   ],
   [
    "Euclid Chemical",
-   "Synthetic macrofiber reinforcement"
+   "Macrosynthetic fiber reinforcement"
   ],
   [
    "MTC Inc.",
@@ -347,7 +347,7 @@
     "with no chemical admixtures in the field mixture"
    ],
    [
-    "Good fiber retention",
+    "Minimal surface protrusion of fibers",
     "during finishing of the fiber-reinforced panels"
    ]
   ],
@@ -390,9 +390,9 @@
    ],
    [
     "Fiber in the pavement",
-    "First panel none; later panels synthetic macrofiber",
+    "First panel none; later panels macrosynthetic fiber",
     "rep",
-    "Euclid synthetic macrofiber was added after the first panel was placed: 126 lb in total, reported by the project lead. Carbon accounting uses that quantity, not the full placement volume."
+    "Euclid macrosynthetic fiber was added after the first panel was placed: 126 lb in total, reported by the project lead. Carbon accounting uses that quantity, not the full placement volume."
    ],
    [
     "Fiber in the ASTM C78 flexural beam",
@@ -488,7 +488,7 @@
     "Working characteristics",
     "Familiar",
     "obs",
-    "The crew reported an extended workable consistency, familiar finishing and good fiber retention. These are qualitative field observations; a matched comparison is still needed."
+    "The crew reported an extended workable consistency, familiar finishing and minimal surface protrusion of fibers. These are qualitative field observations; a matched comparison is still needed."
    ],
    [
     "Constructability index",
@@ -642,7 +642,7 @@
   ],
   [
    "EUC-FIBER",
-   "Euclid reinforcement documentation (synthetic macrofiber)",
+   "Euclid reinforcement documentation (macrosynthetic fiber)",
    "To be supplied",
    "Euclid Chemical",
    "pen"
@@ -685,7 +685,7 @@
  ],
  "libView": {
   "OB-TN-001": {
-   "sum": "Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant EO15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
+   "sum": "Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid macrosynthetic fibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant EO15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.",
    "facts": [
     [
      "Author",
@@ -894,7 +894,7 @@
    ]
   },
   "EUC-FIBER": {
-   "sum": "Documentation for the Euclid synthetic macrofiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The carbon model counts the 126 lb reported as used (176 kg CO₂e). An earlier worksheet value of 185 kg CO₂e stays on record.",
+   "sum": "Documentation for the Euclid macrosynthetic fiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The carbon model counts the 126 lb reported as used (176 kg CO₂e). An earlier worksheet value of 185 kg CO₂e stays on record.",
    "facts": [
     [
      "Equivalence",
@@ -1973,7 +1973,7 @@
    "ev": "reported",
    "st": "public",
    "ap": "Public record; individual sources labeled",
-   "ab": "Site-batched roadway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.",
+   "ab": "Site-batched roadway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had macrosynthetic fiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.",
    "src": [
     "Phase I record on this site, every value with its evidence label",
     "MTC field-sample and test records (as listed)"
@@ -3451,7 +3451,7 @@
     },
     {
      "id": "fiber",
-     "label": "Synthetic macrofiber reinforcement",
+     "label": "Macrosynthetic fiber reinforcement",
      "state": 3,
      "lca": "A1–A3 of fiber product, reported with installed system",
      "value": 176,
@@ -3938,7 +3938,7 @@
   "siteRevision": "1.8",
   "platformRevision": "1.1",
   "revision": "1.8+p1.1",
-  "siteHash": "7733eb793868502a",
-  "platformHash": "52e1a838f517f6c5"
+  "siteHash": "b9f78884d9fa600f",
+  "platformHash": "701f7491dddf8c49"
  }
 }
