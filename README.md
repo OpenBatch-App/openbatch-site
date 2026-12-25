@@ -3,6 +3,7 @@
 Static website for OpenBatch. No build step and no backend: the site is plain HTML, CSS and JavaScript.
 
 - `index.html` is the entry point and holds the whole site. Pages are switched by the `#/` route in the address.
+- `home-scene/` holds the home page scripts: `scene.js` (the small animation) and `motion.js` (scroll and chart motion, off when the device asks for reduced motion).
 - `img/` holds photographs and partner logos. `media/` holds the research graphics.
 - `.nojekyll` tells GitHub Pages to serve the files as they are.
 
