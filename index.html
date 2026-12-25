@@ -879,10 +879,13 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:1000px){.sg-pair{grid-template-columns:minmax(0,1fr)}.sg-view{height:226px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,206px)}.sg-pic{position:relative;inset:auto}.sg-card{position:relative;right:auto;top:auto;width:auto;align-self:center;margin:0 10px 0 5px;padding:8px 10px 4px}.sg-lens{margin-left:0;padding:8px 12px 8px;border-radius:18px 18px 26px 26px}.sg-h{padding:10px 14px;font-size:16px}.sg-foot{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:10px 14px}.sg-cap{grid-row:2;grid-column:1/-1;font-size:16.5px;min-height:4.2em}.sg-btn{justify-self:end}.sg-card p{font-size:14px;margin-bottom:4px}.sg-row{font-size:13.5px;min-height:43px}.sg-row b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.sg-row b,.sg-row small{transition:none}}
 .sg-head{grid-template-columns:minmax(0,1fr) minmax(0,490px);gap:14px 14px;align-items:center;margin-top:-28px}.sg-intro{display:grid;gap:14px}
-.sg-fig{margin:0;position:relative}.sg-img{position:relative;padding-top:44px}.sg-img img{display:block;width:100%;height:auto}.sg-img svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 44px)}.sg-img path{fill:none;stroke:var(--ink);stroke-width:1.5}
-.sg-img p{position:absolute;margin:0;font-size:14px;line-height:1.35}.sg-img p b{display:block;font-size:15px}.sg-l1{left:2%;top:0}.sg-l2{left:66%;bottom:calc((100% - 44px)*.765);width:34%}.sg-l3{left:66%;top:calc(100% - 26px);width:34%}
-.sg-fig figcaption{margin:0;min-height:34px;padding-top:2px;font-size:13.5px;color:var(--mut);max-width:62%}
+.sg-fig{margin:0;position:relative}.sg-img{position:relative;padding-top:max(306px,85.72%)}.sg-img img,.sg-img canvas,.sg-img svg{position:absolute;left:0;bottom:0;display:block;width:100%;height:auto;aspect-ratio:49/42}.sg-img svg{overflow:visible;pointer-events:none}.sg-img path{fill:none;stroke:var(--ink);stroke-width:1.5}.sg-img .sg-beam{fill:#BDEB73;stroke:none;opacity:.22}
+.sg-img img,.sg-img canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.sg-img canvas{touch-action:pan-y;cursor:grab;border-radius:12px;opacity:0;transition:opacity .4s}.sg-img canvas:active{cursor:grabbing}.sg-3d canvas{opacity:1}.sg-3d img{opacity:0}
+.sg-img p{position:absolute;margin:0;font-size:14px;line-height:1.35;pointer-events:none}.sg-img p b{display:block;font-size:15px}.sg-l1{left:0;top:0}.sg-l2{right:0;top:0;width:35%;min-width:138px}.sg-l3{right:0;bottom:0;width:35%;min-width:138px}
+.sg-img .sg-hud{left:0;top:48px;padding:7px 14px 9px;border-radius:12px;border:1.5px solid #BDEB73;background:#10231E;color:#F4F6F0;font-weight:600;font-size:13px}.sg-img .sg-hud b{color:#BDEB73;font-size:28px;font-weight:800;line-height:1.1}
+.sg-fig figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:8px 0 0;min-height:44px;font-size:13.5px;color:var(--mut)}.sg-fig figcaption .sg-btn{color:var(--ink);border-color:currentColor}.sg-fig figcaption>span+span{margin-left:auto}
 @media(max-width:1000px){.sg-head{grid-template-columns:minmax(0,1fr);margin-top:0}.sg-fig{max-width:520px;margin-top:14px}}
+@media(max-width:480px){.sg-img{padding-top:352px}.sg-l1{width:48%}.sg-img .sg-hud{top:70px}.sg-fig:not(.sg-3d) svg{display:none}.sg-fig figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}.sg-fig figcaption>span+span{margin:0}.sg-fig figcaption .sg-btn{grid-column:2;grid-row:1/3}}
 /* home: four people, one pour (start-scene/scene.js). Without the script the four columns stand alone. */
 .ws{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(24px,3vw,36px) 0 28px}.ws[hidden]{display:none}
 .ws-view{position:relative;height:clamp(390px,108vw,470px);border-radius:12px;overflow:hidden;background:#A9C7C5}
@@ -1193,10 +1196,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band sg" id="smart-glasses" style="background:var(--sf2)" aria-labelledby="h-glass">
  <div class="in">
   <div class="head sg-head"><div class="sg-intro"><div class="eyebrow">Field Record on smart glasses <span class="fr-soon">Coming soon</span></div><h2 id="h-glass">Record the pour without letting go of the tools</h2><p class="lede">The times that matter most come while a finisher’s hands are full. We’re exploring Field Record on smart glasses, so a time can be saved the moment it happens.</p></div>
-   <figure class="sg-fig"><div class="sg-img"><img src="glasses-scene/glasses.webp" width="1100" height="665" loading="lazy" alt="Drawing of green concept smart glasses with the OpenBatch logo on the arm. A small panel shines out of one lens and reads: time since water 2:17, next: start floating. A camera sits at the corner of the frame.">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M68 25L57.6 59.4M66.4 70L70 88" vector-effect="non-scaling-stroke"/></svg>
-    <p class="sg-l1"><b>Lens display</b>The time and the next step</p><p class="sg-l2"><b>Camera</b>Photos for the record</p><p class="sg-l3"><b>Microphone</b>Say it to save it</p></div>
-    <figcaption>Concept, not a product yet</figcaption></figure></div>
+   <figure class="sg-fig" id="glasses3d"><div class="sg-img"><img src="glasses-scene/glasses.webp" width="1176" height="1008" loading="lazy" alt="Green concept smart glasses with the OpenBatch logo on the arm, a camera at the corner of the frame and small microphone holes in the arm.">
+    <svg viewBox="0 0 490 420" aria-hidden="true"><path class="sg-beam" d="M6.0 132.0L144.0 132.0L108.7 250.9L67.8 233.4z"/><path class="sg-line" d="M327.0 44.0L262.9 247.5M327.0 377.0L304.6 265.3" vector-effect="non-scaling-stroke"/></svg>
+    <p class="sg-l1"><b>Lens display</b>The time and the next step</p><p class="sg-hud">Time since water<b>2:17</b>Next: start floating</p><p class="sg-l2"><b>Camera</b>Photos for the record</p><p class="sg-l3"><b>Microphone</b>Say it to save it</p></div>
+    <figcaption><span>Concept, not a product yet</span></figcaption></figure></div>
   <div class="sg-box" id="glassesScene" hidden>
    <p class="sr">Animated comparison with made-up sample times. Two finishers work the same pour. Without glasses, one finishes the work first, then writes down when the bleed water went and when floating started, from memory: about 11:30 and about 11:45. With smart glasses, the other saves each time as it happens, by a finger pinch, by voice and with a photo: 11:24, 11:40 and 12:10.</p>
    <div class="sg-pair" aria-hidden="true"></div>
@@ -3330,6 +3333,7 @@ addEventListener('hashchange',render);render();
 <script src="learn-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="glasses-scene/scene.js" defer></script>
+<script src="glasses-scene/load.js" defer></script>
 <script src="route-scene/scene.js" defer></script>
 <script src="capacity-scene/scene.js" defer></script>
 <script src="status-scene/scene.js" defer></script>
