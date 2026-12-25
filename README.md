@@ -14,6 +14,7 @@ Static website for OpenBatch. No build step and no backend: the site is plain HT
 - `field-guide/` holds the scripts for `#/field-record-guide`, the step-by-step explainer for the Field Record app: `scene.js` (ten jobsite scenes in one landscape) and `guide.js` (the phone screens and the page). The step text lives in `index.html`; the screens repeat the fictional sample pour in `field-app/core/sample.js`.
 - `img/` holds photographs and partner logos. `media/` holds the research graphics.
 - `learn-scene/scene.js` draws the four pictures under "What we learned" on Field Research. They play one after another with the player in `explain-scene/scene.js`. Strengths and shrinkage come from `OB` in `index.html`; every asterisk is drawn from the first frame. When a record is settled, update the wording in `index.html` and the notes and page labels in this file.
+- `img/merch/` holds the pictures on `#/merch`, the "Coming soon" merch page. They are design mockups, not photographs of products, and nothing on the page can be ordered.
 - `.nojekyll` tells GitHub Pages to serve the files as they are.
 
 To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
