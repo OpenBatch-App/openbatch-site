@@ -734,6 +734,13 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .hs-cap span{border-left:3px solid var(--lime);padding-left:12px}.hs-cap small{flex:none;color:#A9BDB5;font-size:13px}
 @media(max-width:1000px){.what{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.hs-view{aspect-ratio:4/3}}@media(max-width:360px){.hs-cap{min-height:92px}}
+/* Technology page: the road above the five steps (route-scene/scene.js) */
+.hs-wide{margin-bottom:clamp(24px,3vw,36px)}.hs-wide .hs-view{aspect-ratio:4/1}
+.route::after{content:"";position:absolute;left:28px;right:28px;top:27px;height:4px;background:var(--lime);border-radius:2px;transform:scaleX(var(--p,0));transform-origin:0 0;opacity:var(--o,0)}
+.stop .dot{z-index:1;transition:background-color .35s}.stop .dot svg{transition:stroke .35s}
+.stop.on .dot{background:var(--lime)}.stop.on .dot svg{stroke:var(--forest)}
+@media(max-width:1000px){.route::after{display:none}.hs-wide .hs-view{aspect-ratio:9/4}}@media(max-width:640px){.hs-wide .hs-view{aspect-ratio:4/3}.hs-wide .hs-cap{min-height:92px}}
+@media(prefers-reduced-motion:reduce){.stop .dot,.stop .dot svg{transition:none}}
 /* home: how a project works, where to start, field projects */
 .steps3{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .steps3 li{border-top:4px solid var(--line);padding-top:16px;transition:border-color .4s}
@@ -1470,7 +1477,12 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band" aria-labelledby="h-how">
  <div class="in">
   <div class="head"><h2 id="h-how">From open research to concrete anywhere</h2><p class="lede">Open science. Batch concrete anywhere.</p></div>
-  <div class="route">
+  <div class="hs hs-wide" id="routeScene" hidden>
+   <div class="hs-view"><svg role="img" aria-label="Animated illustration in five parts along one road. A researcher weighs a mix beside published sheets. A mason floats fresh concrete while a contractor takes notes. A sack of dry concrete, marked as a concept, is filled, tagged and scanned. A mobile plant fills a wheelbarrow. The load goes into a new path in front of a house while someone reads the guide on a tablet." preserveAspectRatio="xMidYMax slice"></svg>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+   <p class="hs-cap"><span>Methods, mix designs, carbon accounting and results are published</span><small>Illustration</small></p>
+  </div>
+  <div class="route" id="routeSteps">
    <div class="stop"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#BDEB73" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div><h3>Develop the science openly</h3><p>Methods, mix designs, carbon accounting and results, published.</p></div>
    <div class="stop"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#BDEB73" stroke-width="2"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-5h6v5"/></svg></div><h3>Validate it in the field</h3><p>Real placements with cement masons and contractors.</p></div>
    <div class="stop"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#BDEB73" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M5 7h14M9 4h6v3"/></svg></div><h3>Put it in a package</h3><p>Pre-proportioned dry concrete, traceable to its batch.</p></div>
@@ -3060,6 +3072,7 @@ addEventListener('hashchange',render);render();
 <script src="field-guide/guide.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
+<script src="route-scene/scene.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
 
 
