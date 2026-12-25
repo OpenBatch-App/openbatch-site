@@ -26,6 +26,8 @@ const plant=i=>`<g id="hs-u${i}"><path d="M-4 -4Q92 -14 200 -5Q212 3 180 6H-4z" 
 const buggy=`<path d="M-78 -2Q0 -10 112 -3Q122 4 92 6H-78z" fill="url(#hs-cast)"/><path d="M-58 -26V-88q0 -8 8 -8h-14" stroke="#3B4643" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-54 -48H56V-28H-54z" fill="${G('paint')}"/><path d="M-54 -47H56" stroke="#A9D2C8" stroke-width="1.6"/>
 <g id="hs-tub"><path id="hs-ld" d="M-32 -100Q-8 -116 16 -110T66 -100V-86H-32z" fill="#A8AFA9"/><path d="M-34 -98H56L46 -48H-22z" fill="${G('white')}"/><path d="M56 -98l7 -6l-9 47l-8 9z" fill="#98A19A"/><path d="M-34 -98H56" stroke="#fff" stroke-width="3"/><path d="M-24 -80H52" stroke="#B3B8AE" stroke-width="1.6"/></g>
 <rect x="-62" y="-36" width="124" height="36" rx="18" fill="#1C2321"/><path id="hs-tread" d="M-44 -34.5H44A16.5 16.5 0 0 1 44 -1.5H-44A16.5 16.5 0 0 1 -44 -34.5z" fill="none" stroke="#46514D" stroke-width="4.4" stroke-dasharray="6 5"/>${[-43,43].map(x=>`<circle cx="${x}" cy="-18" r="11" fill="${G('steel')}"/><circle cx="${x}" cy="-18" r="4" fill="#59645F"/>`).join('')}${[-18,0,18].map(x=>`<circle cx="${x}" cy="-11" r="5" fill="#59645F"/>`).join('')}`;
+/* status-scene/ draws with the same plant and buggy */
+Object.assign(K,{plant,buggy});
 
 /* ---------- campus under construction ---------- */
 const frame=times(5,i=>`<path d="M${1186+i*38} 316V226" stroke="#74847F" stroke-width="4"/>`)+[226,270].map(y=>`<path d="M1184 ${y}H1340" stroke="#74847F" stroke-width="4"/>`).join('')+times(4,i=>`<path d="M${1186+i*38} 270l38 -44" stroke="#8E9C97" stroke-width="1.6"/>`);
