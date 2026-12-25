@@ -307,15 +307,34 @@ footer .fcontact a:hover{color:#fff}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;font-size:13px;color:#E8EFEC;background:linear-gradient(transparent,rgba(8,26,22,.86))}
 .photo.tall{aspect-ratio:4/3}
-.cornerstone{background:#0E2F28;border-top:1px solid #24504A;color:#fff}
-.cornerstone .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.cs{padding:22px clamp(14px,2vw,26px);border-right:1px solid #24504A}
-.cs:last-child{border-right:0}
-.cs .wm{font-weight:800;font-size:clamp(19px,1.8vw,23px);letter-spacing:.04em;line-height:1.15}
-.cs p{margin:6px 0 0;color:#C9D6D1;font-size:15px}
-.cornerstone{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.cs-label{padding:16px 0 0;font-size:13px;color:#93A39D;max-width:1240px;margin:0 auto}
-.cs:first-child{padding-left:0}
+.cornerstone{background:#0E2F28;border-top:1px solid #24504A;color:#fff;overflow:hidden}
+.cs-head{max-width:1240px;margin:0 auto;padding:clamp(28px,3.4vw,44px) 0 clamp(20px,2.4vw,30px)}
+.cs-pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cs-head .lede{color:#D3DED9;margin-bottom:0}
+.cs-view{position:relative;height:clamp(300px,23.62vw,640px);background:#123B3A;overflow:hidden;display:none}.ready .cs-view{display:block}
+.cs-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cs-view .pausebtn{top:12px;right:12px;width:44px;padding:0;justify-content:center}.cs-view .pausebtn[hidden]{display:none}
+.cs-ill{position:absolute;left:14px;bottom:8px;font-size:13px;color:#fff;text-shadow:0 1px 3px #051816}
+/* the cornerstones: cast concrete blocks that carry the scene and the logos */
+.stones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#071C1B;position:relative;z-index:1}
+.stones li{position:relative;display:grid}
+.stone{all:unset;box-sizing:border-box;position:relative;display:grid;align-content:start;cursor:pointer;padding:18px clamp(12px,1.7vw,26px) 22px;color:#182523;
+ background:radial-gradient(circle at 18% 64%,#7d868044 0 2px,transparent 3px) 0 0/61px 47px,radial-gradient(circle at 70% 30%,#7d868038 0 1.4px,transparent 2.4px) 0 0/37px 53px,linear-gradient(#D7DBD5,#B4BBB4);
+ box-shadow:inset 0 5px 0 #EEF0EB,inset 5px 0 0 #E1E4DE,inset -5px 0 0 #98A19A,inset 0 -7px 0 #858F88}
+.stone::before{content:"";position:absolute;inset:0;background:#0E2F28;opacity:.2;transition:opacity .45s;pointer-events:none}
+.stone.on::before{opacity:0}
+.stone::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--lime);box-shadow:0 0 22px 3px #BDEB73aa;transform:scaleX(0);transform-origin:0 0;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.stone.on::after{transform:none}
+.stone:focus-visible{outline:4px solid var(--lime);outline-offset:-4px}
+.stone .lt{position:relative;z-index:1;height:clamp(92px,8vw,116px);border-radius:5px;box-shadow:0 0 0 3px #8c9690,inset 0 2px 5px #18252333;margin:0}
+.stone .lt img{max-height:44px;max-width:88%}.stone .lt.sq img{max-height:min(92px,86%)}
+.stone b{position:relative;font-size:clamp(22px,2vw,29px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:16px 0 4px}
+.stone span{position:relative;font-size:16px;line-height:1.35;font-weight:500}
+.puff{position:absolute;left:-4%;right:-4%;top:-26px;height:46px;border-radius:50%;background:radial-gradient(closest-side,#E9E3D0dd,#E9E3D000);opacity:0;pointer-events:none;z-index:2}
+.wait .stones li{visibility:hidden}
+@media(hover:hover){.stone:hover::before{opacity:0}}
+@media(max-width:760px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}.stone{padding:16px 13px 18px}.stone .lt{height:84px;padding:10px}.stone span{font-size:15px}.cs-view{height:clamp(300px,88vw,400px)}}
+@media(prefers-reduced-motion:reduce){.stone::before,.stone::after{transition:none}}
 [tabindex="-1"]:focus{outline:none}
 section[id],[id=join]{scroll-margin-top:72px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -417,7 +436,6 @@ section[id],[id=join]{scroll-margin-top:72px}
 .lt.sq img{max-height:62px}
 .lt.big{height:150px;border:1px solid var(--line);margin-bottom:6px}
 .lt.big img{max-height:58px}.lt.big.sq img{max-height:118px}
-.cs .lt{margin-bottom:4px}
 .logo-slot{margin-top:10px;border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mut)}
 .future{background:var(--graph);color:#fff}
 .future .lede{color:#C9D3CF}
@@ -560,8 +578,8 @@ section[id],[id=join]{scroll-margin-top:72px}
 @media print{.mtoast{display:none!important}}
 
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;font:12pt/1.45 "Noto Sans",Arial,sans-serif}#printArea table{width:100%;border-collapse:collapse}#printArea td,#printArea th{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}}
-@media(max-width:1000px){.hgrid,.split,.fci{grid-template-columns:minmax(0,1fr)}.cornerstone .in{grid-template-columns:repeat(2,minmax(0,1fr))}.cs:nth-child(2){border-right:0}.cs:nth-child(-n+2){border-bottom:1px solid #24504A}.measures,.commit,.contrib{grid-template-columns:repeat(2,minmax(0,1fr))}.phase2{grid-template-columns:minmax(0,1fr)}.side{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.kpis,.measures,.commit,.reported,.partbig,.fgrid2,.fgrid3,.gal{grid-template-columns:minmax(0,1fr)}.contrib{grid-template-columns:repeat(2,minmax(0,1fr))}.cornerstone .in{grid-template-columns:minmax(0,1fr)}.cs{border-right:0!important;border-bottom:1px solid #24504A;padding-left:0!important;padding-right:0!important}.cs:last-child{border-bottom:0}.evrow{grid-template-columns:minmax(0,1fr) auto minmax(44px,auto)}.evrow input{grid-column:1/-1;grid-row:2}.rtable thead{display:none}.rtable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{border:0;padding:2px 0}.rtable td:nth-child(2){text-align:right}.rtable td:nth-child(n+3){grid-column:1/-1;font-size:14px;color:var(--mut)}.rtable.libtable tr{grid-template-columns:minmax(0,1fr)}.rtable.libtable td:nth-child(2){text-align:left}.author{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.hgrid,.split,.fci{grid-template-columns:minmax(0,1fr)}.measures,.commit,.contrib{grid-template-columns:repeat(2,minmax(0,1fr))}.phase2{grid-template-columns:minmax(0,1fr)}.side{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.kpis,.measures,.commit,.reported,.partbig,.fgrid2,.fgrid3,.gal{grid-template-columns:minmax(0,1fr)}.contrib{grid-template-columns:repeat(2,minmax(0,1fr))}.evrow{grid-template-columns:minmax(0,1fr) auto minmax(44px,auto)}.evrow input{grid-column:1/-1;grid-row:2}.rtable thead{display:none}.rtable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{border:0;padding:2px 0}.rtable td:nth-child(2){text-align:right}.rtable td:nth-child(n+3){grid-column:1/-1;font-size:14px;color:var(--mut)}.rtable.libtable tr{grid-template-columns:minmax(0,1fr)}.rtable.libtable td:nth-child(2){text-align:left}.author{grid-template-columns:minmax(0,1fr)}}
 /* ---- graphics (Dec 6, 2026 visual update) ---- */
 .obfig{margin:0;background:var(--sf);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .obfig-btn{display:block;border:0;padding:0;margin:0;background:#F7F7F2;cursor:zoom-in;width:100%}
@@ -664,7 +682,7 @@ section[id],[id=join]{scroll-margin-top:72px}
 .ms.pend .v{font-size:clamp(19px,1.8vw,22px);color:var(--mut)}
 .spk-por:not(:has(img)){display:none}
 .spk-hero .fhero:not(:has(.spk-por img)){grid-template-columns:minmax(0,1fr)}
-.cs img[src*="local528"],.pchain img[src*="local528"]{filter:contrast(1.9) brightness(.55)}
+.pchain img[src*="local528"]{filter:contrast(1.9) brightness(.55)}
 .jump{background:var(--sf);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 .jump .in{display:flex;gap:6px 22px;padding-block:6px;padding-inline:0;white-space:nowrap}
 .jump a{flex:none;color:var(--em);font-weight:600;font-size:15px;text-decoration:none;padding:12px 0;min-height:44px;box-sizing:border-box}
@@ -1104,9 +1122,14 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <figure class="photo tall"><img src="img/pe-screeding.jpg" alt="Cement masons in high-visibility vests screeding and edging a freshly placed concrete roadway beside a hedge, with supersacks of dry material in the background" width="1333" height="1000" fetchpriority="high"><figcaption>Point Edwards Place, Woodway, WA · October 2, 2026 · project photograph</figcaption></figure>
   <p class="tlink hlink-m"><a href="#/field">See the Point Edwards results →</a></p>
  </div></div>
- <div class="cornerstone" aria-labelledby="h-cs">
-  <div class="cs-label" id="h-cs">Cornerstone organizations</div>
-  <div class="in" id="csStrip"></div>
+ <div class="cornerstone" role="region" aria-labelledby="h-cs">
+  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Cornerstone organizations</h2><p class="lede">In Phase I at Point Edwards, Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</p></div></div>
+  <div id="csScene">
+   <div class="cs-view"><svg role="img" aria-label="Animated illustration of one concrete pour at sunrise. A lift carries a sack of cement to a mobile plant. The plant mixes concrete into a tracked buggy, the buggy tips it into the forms, a crew levels it, and two finishers smooth the surface while an instructor looks on." preserveAspectRatio="xMidYMax slice"></svg>
+   <small class="cs-ill">Illustration</small>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+   <ul class="stones" id="csStrip"></ul>
+  </div>
  </div>
 </section>
 
@@ -2578,7 +2601,8 @@ async function give(name,data,type){
 
 /* ---------- render shared content from OB ---------- */
 const P=OB.phase1,C=OB.carbon;
-$('#csStrip').innerHTML=OB.cornerstone.map(c=>`<div class="cs"><div class="lt${c.sq?' sq':''}"><img src="${c.logo}" alt="${esc(c.name)}"></div><p>${esc(c.short)}</p></div>`).join('');
+/* in the order the concrete moves through them, with the same four verbs as the About page */
+$('#csStrip').innerHTML=[['Amrize','Develop'],['BlendPlants','Make'],['GLY Construction','Place'],['Local 528','Finish']].map(([n,verb])=>{const c=OB.cornerstone.find(o=>o.name===n);return`<li><i class="puff" aria-hidden="true"></i><button class="stone" type="button" aria-pressed="false"><div class="lt${c.sq?' sq':''}"><img src="${c.logo}" alt="${esc(c.name)}"></div><b>${verb}</b><span>${esc(c.short)}</span></button></li>`}).join('');
 $('#homeKpis').innerHTML=P.kpis.map((k,i)=>`<div class="kpi"><b aria-describedby="kn${i}">${kv(k.v)}</b><div class="l">${esc(k.l)}</div><div class="s" id="kn${i}">${flg(k.s)}${k.go?` <a href="${k.go[0]}">${esc(k.go[1])}</a>`:''}</div>${tag(k.t)}</div>`).join('');
 {const Q=[['Constructability','Can crews place and finish it consistently?','Working time, finishing effort, joint timing and rework.'],['Performance','Does it meet the project requirements?','Strength at specified ages, durability and serviceability.'],['Economics','What does it cost to install?','Materials, delivery, crew hours, equipment, protection and production rate.'],['Carbon','What emissions are associated with the completed work?','Binder, concrete and installed pavement with declared boundaries.']];
  const qh=Q.map((q,i)=>`<div class="qc"><div class="n">Question ${i+1}</div><h3>${q[0]}</h3><div class="qq">${q[1]}</div><p>${q[2]}</p></div>`).join('');$('#q4Home').innerHTML=qh;const qc=$('#q4Con');if(qc)qc.innerHTML=qh}
@@ -3309,6 +3333,7 @@ addEventListener('hashchange',render);render();
 <script src="route-scene/scene.js" defer></script>
 <script src="capacity-scene/scene.js" defer></script>
 <script src="status-scene/scene.js" defer></script>
+<script src="cornerstone-scene/scene.js" defer></script>
 <script src="scene-fx/load.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
 
