@@ -29,6 +29,7 @@ export const PERMS = {
   volume: ['crew_lead', 'field_tech', 'reviewer'],
   specimen: ['field_tech', 'lab'],
   sample: ['crew_lead', 'field_tech', 'lab'],
+  issue: ['crew_lead', 'field_tech', 'lab', 'reviewer'],
   addition: ['plant', 'crew_lead', 'field_tech'],
   custody: ['field_tech', 'lab'],
   labtest: ['lab'],
@@ -68,7 +69,10 @@ export const LOAD_EVENTS = [
 ];
 export const AREA_EVENTS = [
   ['screed', 'Screeding'],
+  ['bleed_start', 'Bleeding first seen'],
   ['bleed_end', 'Bleeding ends'],
+  ['first_pass', 'First finishing pass'],
+  ['last_pass', 'Last finishing pass'],
   ['float', 'Floating'],
   ['edge', 'Edging'],
   ['trowel', 'Troweling'],
@@ -169,8 +173,9 @@ export const fmtHM = ms => {
   return (m < 0 ? '−' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0');
 };
 export function localTime(iso, tz) {
-  try { return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }); }
-  catch { return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  // 24-hour HH:MM, as on the paper form.
+  try { return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }); }
+  catch { return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
 }
 export function localDate(iso, tz) {
   try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: tz }); }
@@ -313,6 +318,13 @@ export const FCI_CATS = [
   ['joints', 'Jointing and surface quality', 'Edges / texture / cuts'],
   ['labor', 'Crew productivity', 'Labor / delays / rework'],
 ];
+// Sheet 6 optional pilot observations: same scale and reason rule, never counted in completeness or any score.
+export const FCI_OPTIONAL = [
+  ['pump', 'Pumpability', ''],
+  ['cohesion', 'Cohesiveness and segregation resistance', ''],
+  ['sticky', 'Surface stickiness and tool drag', ''],
+  ['fiberdist', 'Fiber distribution and finishing interference', ''],
+];
 export const FCI_ANCHORS = { 5: 'Substantially better than reference', 4: 'Somewhat better', 3: 'Comparable; normal effort', 2: 'More challenging; extra effort or delay', 1: 'Unacceptable for the intended workflow' };
 const blank = v => v == null || String(v).trim() === '';
 export function assessRating(r) {
@@ -325,7 +337,7 @@ export function assessRating(r) {
     if (x.status === 'rated' && x.value >= 1 && x.value <= 5) { o.rated++; if (x.value !== 3 && blank(x.reason)) o.reasonsMissing.push(id); }
     else o.missing.push(id);
   }
-  if (blank(r && r.referenceMix)) o.why.push('Name the reference mix');
+  if (blank(r && r.referenceMix)) o.why.push('Name the comparison mix');
   if (o.missing.length) o.why.push(o.missing.length + ' categor' + (o.missing.length > 1 ? 'ies' : 'y') + ' not rated');
   if (o.rated < 6) o.why.push('At least 6 numeric ratings needed');
   if (o.reasonsMissing.length) o.why.push(o.reasonsMissing.length + ' reason' + (o.reasonsMissing.length > 1 ? 's' : '') + ' missing');
@@ -416,6 +428,7 @@ export function openItems(d) {
   for (const c of d.conflicts || []) add('review', `Conflicting versions of ${c.label}: ${c.summary}`, { tab: 'rec', id: c.id });
   const order = { block: 0, review: 1, note: 2 };
   for (const i of paperItems(d)) add(i.severity, i.text, i.ref);
+  for (const x of d.issues || []) if (x.status !== 'resolved') add(x.status === 'unresolved' ? 'block' : 'review', `Issue ${x.no}: ${x.reason || 'needs review'}${x.status === 'unresolved' ? ' (unresolved at close)' : ''}`, { tab: 'rec', id: x.id });
   return items.sort((a, b) => order[a.severity] - order[b.severity]);
 }
 
@@ -431,7 +444,7 @@ export function toCSV(rows, cols) {
 }
 
 // Fields never written to a public export.
-export const PRIVATE_FIELDS = ['createdBy', 'enteredBy', 'evaluatorId', 'evaluatorName', 'technician', 'cost', 'laborRate', 'device', 'gps', 'notesPrivate', 'blobId', 'photoBlobId', 'ocrRaw', 'checkedBy', 'approvedBy', 'operator'];
+export const PRIVATE_FIELDS = ['createdBy', 'enteredBy', 'evaluatorId', 'evaluatorName', 'technician', 'cost', 'laborRate', 'device', 'gps', 'notesPrivate', 'blobId', 'photoBlobId', 'ocrRaw', 'checkedBy', 'approvedBy', 'operator', 'crewLead', 'owner'];
 export function redact(entry) {
   const o = {};
   for (const [k, v] of Object.entries(entry)) if (!PRIVATE_FIELDS.includes(k)) o[k] = v;
@@ -452,7 +465,7 @@ export function pourData(entries, pourId, conflicts = []) {
     corrections: entries.filter(e => e.kind === 'correction'), specimens,
     custody: entries.filter(e => e.kind === 'custody' && sids.has(e.specimenId)), labtests: entries.filter(e => e.kind === 'labtest' && sids.has(e.specimenId)),
     readings: of('reading'), env: of('env'), tickets: of('ticket'), lots: of('lot'), volume: of('volume')[0] || null,
-    ratings: of('rating').filter(r => r.submittedAt), media: of('media'), notes: of('note'), samples: of('sample'), additions: of('addition'), conflicts,
+    ratings: of('rating').filter(r => r.submittedAt), media: of('media'), notes: of('note'), samples: of('sample'), additions: of('addition'), issues: of('issue'), conflicts,
   };
 }
 
@@ -539,3 +552,43 @@ export function paperItems(d) {
   }
   return out;
 }
+
+// Sheet marks. Every sheet uses the same set; a value can carry several.
+export const FLAGS = { '*': 'Verify (see issue)', E: 'Estimated', L: 'Over 10 min late', U: 'Unknown', 'N/A': 'Does not apply', V: 'Verified with evidence' };
+export function flagsFor(e, issues = []) {
+  const f = new Set(e.flags || []);
+  if ((e.water && e.water.source === 'estimated') || e.estimated) f.add('E');
+  if (e.water && !e.water.at && e.kind === 'load') f.add('U');
+  if (e.backfilled && e.enteredAt && e.eventAt && Date.parse(e.enteredAt) - Date.parse(e.eventAt) > 10 * 60e3) f.add('L');
+  const linked = issues.filter(x => (x.linkedIds || []).includes(e.id));
+  if (linked.some(x => x.status !== 'resolved')) f.add('*');
+  if (linked.some(x => x.status === 'resolved' && x.verifiedValue !== '' && x.verifiedValue != null)) f.add('V');
+  return { marks: [...f], issueNos: linked.map(x => x.no) };
+}
+export const ISSUE_STATUS = { open: 'Open', resolved: 'Resolved', unresolved: 'Unresolved at close' };
+export const nextIssueNo = issues => issues.reduce((m, x) => Math.max(m, Number(x.no) || 0), 0) + 1;
+
+// Sheet 5: zone yd³ = measured ft² × representative thickness (in) ÷ 324.
+// Gross = ticketed − geometric. Balance = ticketed − returned − wasted − test use − geometric.
+// A missing input leaves the affected result blank and marks it incomplete.
+export function zoneSummary(areas, vs, volume = {}) {
+  const zones = areas.map(a => {
+    const ft2 = num(a.measuredFt2), t = num(a.repThicknessIn);
+    return { id: a.id, code: a.code || '', name: a.name, ft2, t, basis: a.thicknessBasis || '', yd3: ft2 != null && t != null ? +(ft2 * t / 324).toFixed(2) : null };
+  });
+  const missing = zones.filter(z => z.yd3 == null).map(z => z.code || z.name);
+  const geometric = missing.length || !zones.length ? null : +zones.reduce((s, z) => s + z.yd3, 0).toFixed(2);
+  const ticketed = vs ? vs.ticketed : null;
+  const v = volume || {};
+  const r = num(v.returned), w = num(v.wasted), u = num(v.sampled);
+  const gross = ticketed != null && geometric != null ? +(ticketed - geometric).toFixed(2) : null;
+  const balance = gross != null && r != null && w != null && u != null ? +(ticketed - r - w - u - geometric).toFixed(2) : null;
+  const balanceMissing = [ticketed == null && 'ticketed', geometric == null && 'measured zones', r == null && 'returned', w == null && 'wasted', u == null && 'test use'].filter(Boolean);
+  return { zones, missing, geometric, gross, balance, balanceMissing, incomplete: balance == null };
+}
+export const CLOSEOUT = [
+  ['trucks', 'Each truck has a record and ticket'], ['sheets', 'All repeat sheets and tickets accounted for'],
+  ['photos', 'Tickets and sheets photographed'], ['labeled', 'Specimens labeled and protected'],
+  ['curing', 'Curing and protection in place'], ['late', 'Late entries flagged L'],
+  ['exported', 'App record exported, if used'], ['assigned', 'Open issues assigned for follow-up'],
+];
