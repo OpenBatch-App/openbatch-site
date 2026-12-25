@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>OpenBatch | Open science. Batch concrete anywhere.</title>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>OpenBatch | Open science. Batch concrete anywhere.</title>
 <meta name="description" content="OpenBatch: Open science. Batch concrete anywhere. An industry-led proving ground for market readiness in low-carbon concrete, starting with Point Edwards Place Phase I.">
 <link rel="canonical" href="https://openbatch.app/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans",Arial,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
 h1{font-size:clamp(40px,4.4vw,56px);font-weight:800}
 h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
 h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
@@ -58,7 +58,7 @@ a{color:inherit}
 .links a:hover{color:var(--lime)}
 .nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
 .menu{display:none;margin-left:auto;background:none;border:1.5px solid #4A6E66;color:#fff;border-radius:6px;min-height:40px;padding:0 12px;font:600 15px "Noto Sans",sans-serif}
-.drawer{display:none;background:var(--forest);padding:8px max(5vw,16px) 16px}
+.drawer{display:none;max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;background:var(--forest);padding:8px max(5vw,16px) 16px}
 .drawer a{display:block;color:#fff;text-decoration:none;padding:12px 0;border-bottom:1px solid #24504A;font-weight:600}
 .hero{background:var(--forest);color:#fff}
 .hero .pad{padding-top:clamp(36px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -79,7 +79,8 @@ a{color:inherit}
 .stations button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
 .stations button:disabled{cursor:default}
 .stations b{display:block;color:var(--lime);font-size:16px;margin-bottom:2px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:36px}
+.head .lede{margin:0;text-wrap:pretty}
 .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
 .route::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:4px;background:var(--forest);border-radius:2px}
 .stop{position:relative;padding-right:18px}
@@ -164,7 +165,8 @@ a{color:inherit}
 .part p{margin:6px 0 0;color:var(--mut);font-size:15px}
 .others{margin-top:18px;color:var(--mut);font-size:15.5px}
 .join{background:var(--lime);color:var(--graph)}
-.join h2{max-width:16ch}
+.join h2{max-width:20ch}
+#invite p.inv{max-width:500px;text-wrap:pretty}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .form label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .form input,.form select,.form textarea{font:16px "Noto Sans",Arial,sans-serif;border:2px solid var(--graph);border-radius:6px;padding:11px;background:#fff;color:var(--graph);width:100%}
@@ -183,7 +185,7 @@ footer .fcontact a{color:var(--lime);font-size:clamp(20px,2.4vw,28px);font-weigh
 footer .fcontact a:hover{color:#fff}
 .fcontact span{font-size:14px;color:#C9D3CF}
 .legal{border-top:1px solid #2F4842;margin-top:36px;padding-top:18px;font-size:13.5px;color:#93A39D}
-@media(max-width:1000px){.links{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{display:none}.drawer.open{display:block}.hero .top,.head,.pgrid,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.route::before{display:none}.brands,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid,.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-ui{margin-left:0}}
+@media(max-width:1000px){.links{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{display:none}.drawer.open{display:block}.hero .top,.pgrid,.two{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.route::before{display:none}.brands,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid,.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-ui{margin-left:0}}
 @media(max-width:620px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}.stations button:nth-child(2){border-right:0}.stations button:nth-child(-n+2){border-bottom:1px solid #24504A}.route,.brands,.pcards,.egrid,.parts,.phases,.form,.fgrid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr) max-content}.hb .t{grid-column:1/-1;grid-row:2}.proofs{border-left:0;padding-left:0;border-top:3px solid var(--lime);padding-top:16px}}
 .scene::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.05;pointer-events:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -240,12 +242,16 @@ footer .fcontact a:hover{color:#fff}
 .topic .st.rev{background:var(--forest);color:#fff}
 .topic .ask{font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--lime);align-self:flex-start;margin-top:4px}
 .philo{background:var(--forest);color:#fff;text-align:center}
-.philo .big{font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;max-width:none}
-.philo .big span{color:var(--lime)}
-.philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:18px auto 0}
+.philo .big{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#fff;max-width:none}
+.philo .big span,.philo p span{display:inline-block}.philo .big .hl{color:var(--lime)}
+.philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:none;margin:18px auto 0;text-wrap:balance}
 .spk-teaser{background:var(--sf2)}
 .spk-teaser .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
 .spk-teaser .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.prof-id{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.prof-id img{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--lime)}
+.prof-id h2{margin:8px 0 0}
+@media(max-width:620px){.prof-id{gap:14px}.prof-id img{width:72px;height:72px}}
 .author-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:1000px){.bio,.spk-teaser .in{grid-template-columns:minmax(0,1fr)}.approach{grid-template-columns:repeat(2,minmax(0,1fr))}.spk-por{justify-self:start;max-width:320px}}
 @media(max-width:700px){.topics,.commit2,.approach{grid-template-columns:minmax(0,1fr)}.spfacts div{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -528,7 +534,8 @@ section[id],[id=join]{scroll-margin-top:72px}
 .mbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--lime);background:var(--lime);color:#123B32;font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer}
 .mbtn.ghost{background:transparent;color:var(--lime)}
 .mbtn:hover{background:#fff;border-color:#fff;color:#123B32}
-.mbtn:focus-visible,.sbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* two-tone ring: white inside, forest outside, so it shows on light and dark surfaces */
+.mbtn:focus-visible,.sbtn:focus-visible{outline:3px solid var(--forest);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .fcontact b{color:#fff;font-size:clamp(19px,2vw,24px);font-weight:600}
 .fbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .dr-mail{display:grid;gap:8px;padding:12px 0}
@@ -717,6 +724,16 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.res3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.q4{grid-template-columns:minmax(0,1fr)}.who b{display:block}}
 /* Field Record: working demo inside a phone */
+/* home: small scene in What is OpenBatch? (home-scene/scene.js) */
+.what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.hs{border-radius:12px;overflow:hidden;background:#0E2F28;color:#F7F7F2}
+.hs-view{position:relative;aspect-ratio:16/10}.hs-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs .pausebtn{right:12px;top:12px;width:44px;padding:0;justify-content:center}
+.hs .pausebtn[hidden]{display:none}
+.hs-cap{margin:0;display:flex;gap:16px;justify-content:space-between;align-items:center;padding:12px 16px;font-size:16px;line-height:1.4;min-height:69px}
+.hs-cap span{border-left:3px solid var(--lime);padding-left:12px}.hs-cap small{flex:none;color:#A9BDB5;font-size:13px}
+@media(max-width:1000px){.what{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hs-view{aspect-ratio:4/3}}@media(max-width:360px){.hs-cap{min-height:92px}}
 .fr{background:var(--forest);color:#fff;scroll-margin-top:calc(var(--navh,72px) - 10px)}
 .fr .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px clamp(40px,7vw,110px);align-items:center}
 .fr .eyebrow{color:var(--lime);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -780,7 +797,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div class="cta"><a class="btn lime" href="#/research/library">Explore the research</a><a class="btn line" href="#/partners/join">Become a partner</a></div>
    <p class="tlink hlink-d"><a href="#/field">See the Point Edwards results →</a></p>
   </div>
-  <figure class="photo tall"><img src="img/pe-screeding.jpg" alt="Cement masons in high-visibility vests screeding and edging a freshly placed concrete driveway beside a hedge, with supersacks of dry material in the background" width="1333" height="1000" fetchpriority="high"><figcaption>Point Edwards Place, Woodway, WA · October 2, 2026 · project photograph</figcaption></figure>
+  <figure class="photo tall"><img src="img/pe-screeding.jpg" alt="Cement masons in high-visibility vests screeding and edging a freshly placed concrete roadway beside a hedge, with supersacks of dry material in the background" width="1333" height="1000" fetchpriority="high"><figcaption>Point Edwards Place, Woodway, WA · October 2, 2026 · project photograph</figcaption></figure>
   <p class="tlink hlink-m"><a href="#/field">See the Point Edwards results →</a></p>
  </div></div>
  <div class="cornerstone" aria-labelledby="h-cs">
@@ -790,9 +807,13 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 
 <section class="band" aria-labelledby="h-what">
- <div class="in two">
-  <div><div class="eyebrow">About OpenBatch</div><h2 id="h-what" style="margin-top:8px">What is OpenBatch?</h2></div>
-  <div><p class="lede" style="margin-top:0">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="#/partners/about">About OpenBatch and our partners →</a></p></div>
+ <div class="in what">
+  <div><div class="eyebrow">About OpenBatch</div><h2 id="h-what" style="margin-top:8px">What is OpenBatch?</h2><p class="lede">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="#/partners/about">About OpenBatch and our partners →</a></p></div>
+  <div class="hs" id="homeScene">
+   <div class="hs-view"><svg role="img" aria-label="Animated illustration. Two masons finish fresh concrete on a jobsite. Test cylinders ride in a pickup to a laboratory, where a press loads one until it breaks. Jobsite observations, lab results and project records are then checked off on one board while three people review it." preserveAspectRatio="xMidYMax slice"></svg>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+   <p class="hs-cap"><span>Crews place and finish the mix on a real jobsite</span><small>Illustration</small></p>
+  </div>
  </div>
 </section>
 
@@ -812,7 +833,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div class="cta"><a class="btn lime" href="field-app/?demo=1#/clock">Open the demo full screen</a><a class="btn line" href="#/partners/join/phase2">Ask to take part</a></div>
    <p class="fr-note">What you enter in the demo stays in your browser. Nothing is sent to OpenBatch.</p>
   </div>
-  <div class="fr-phone" id="frPhone"><div class="fr-scr"><div class="fr-bar" aria-hidden="true"><i></i></div><img src="img/field-record/clock.webp" alt="Field Record on a phone: a running clock for truck T3, with trucks T1 and T2 beside it" width="780" height="1532" loading="lazy"><a class="fr-tap" href="field-app/?demo=1#/clock"><span class="btn lime">Try the demo</span></a></div></div>
+  <div class="fr-phone" id="frPhone"><div class="fr-scr"><div class="fr-bar" aria-hidden="true"><i></i></div><img src="img/field-record/clock.webp" alt="Field Record on a phone: a running clock for Truck 3, with Truck 1 and Truck 2 beside it" width="780" height="1532" loading="lazy"><a class="fr-tap" href="field-app/?demo=1#/clock"><span class="btn lime">Try the demo</span></a></div></div>
  </div>
 </section>
 
@@ -840,9 +861,9 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band" aria-labelledby="h-p1">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">Featured field project · Phase I</div><h2 id="h-p1" style="margin-top:8px">Point Edwards Place · Woodway, Washington</h2></div><p class="lede">On October 2, 2026, the team mixed concrete beside the pour and placed 1,860 square feet of driveway pavement. The project established a baseline for studying production, finishing and strength development.</p></div>
+  <div class="head"><div><div class="eyebrow">Featured field project · Phase I</div><h2 id="h-p1" style="margin-top:8px">Point Edwards Place · Woodway, Washington</h2></div><p class="lede">On October 2, 2026, the team mixed concrete beside the pour and placed 1,860 square feet of roadway pavement. The project established a baseline for studying production, finishing and strength development.</p></div>
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
-  <p class="strsum">The reported compressive strength was <b>3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 28 days and <b>4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 59 days. The study target was 4,000 psi. The original cylinder report is still being confirmed. <a href="#/research/library/MTC-CC-000001-04">Test record</a></p>
+  <p class="strsum">The reported compressive strength was <b>3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 28 days and <b>4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 59 days. The study target was 4,000 psi. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. <a href="#/research/library/MTC-CC-000001-04">Test record</a></p>
   <div class="kpis" id="homeKpis"></div>
   <div class="reported" id="reportedObs"></div>
   <p class="xs mut" style="margin-top:14px">Field observations reported by the project team, not ratings. Constructability scoring is proposed for Phase II.</p>
@@ -864,30 +885,30 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div class="split">
    <div class="gal">
     <figure class="photo"><img src="img/pe-blendplant.jpg" alt="A material handler lifts a white supersack into a BlendPlants mobile batch plant, which discharges fresh concrete into a tracked Canycom buggy" width="1600" height="1205" loading="lazy"><figcaption>On-site production: supersack loading into the BlendPlant, discharge to buggies</figcaption></figure>
-    <figure class="photo"><img src="img/pe-finished.jpg" alt="The finished broom-textured concrete driveway running into the distance between a hedge and a fence" width="562" height="750" loading="lazy"><figcaption>Finished pavement, broom texture</figcaption></figure>
+    <figure class="photo"><img src="img/pe-finished.jpg" alt="The finished broom-textured concrete roadway running into the distance between a hedge and a fence" width="562" height="750" loading="lazy"><figcaption>Finished pavement, broom texture</figcaption></figure>
    </div>
    <div>
     <div class="eyebrow">Technology</div>
     <h2 id="h-real" style="margin-top:8px">How the concrete gets to the crew</h2>
     <p class="lede">At Point Edwards, the team delivered dry materials and mixed concrete on site. The next phase is planned around ready-mix delivery. We’ll document how each approach affects timing, field work and production.</p>
     <a class="btn dark" href="#/products">How each production method works</a>
-    <div class="corr" style="margin-top:28px"><b>Carbon</b> We’re checking the quantities, material records and comparison basis for Phase I. We’ll publish a reduction figure when those checks are complete. <a href="#/field/carbon">Carbon accounting</a></div>
+    <div class="corr" style="margin-top:28px"><b>Carbon</b> We’re checking the quantities, material records and comparison basis for Phase I. We’ll publish the reconciled carbon inventory and any valid comparison, including results that show no reduction. <a href="#/field/carbon">Carbon accounting</a></div>
    </div>
   </div>
  </div>
 </section>
 
 <section class="band join" aria-labelledby="h-next">
- <div class="in two">
-  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px">Help test concrete in cold weather</h2></div>
-  <div><p style="font-size:19px">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
+ <div class="in">
+  <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px;max-width:none">Help test concrete in cold weather</h2></div>
+  <div><p style="font-size:19px;max-width:62ch;margin:14px 0 20px;text-wrap:pretty">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather. We’re looking for crews, producers, engineers, owners and testing partners.</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#/field/phase2">Read the Phase II plan</a><a class="btn dark" href="#/partners/join/phase2">Join Phase II</a></div></div>
  </div>
 </section>
 
 <section class="band spk-teaser" aria-labelledby="h-spk-home">
  <div class="in">
   <div><div class="eyebrow">Education</div><h2 id="h-spk-home" style="margin-top:8px;max-width:22ch">Bring the Point Edwards findings to your audience</h2></div>
-  <div><p style="font-size:18px">David Landrey, CDT, LEED AP, Technical Manager at Masons Supply, presents keynotes, seminars, workshops and webinars drawn from the Point Edwards record.</p><div class="cta"><a class="btn dark spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/topics">See the topics</a></div></div>
+  <div><p style="font-size:18px">David Landrey, CDT, LEED AP, Technical Manager at Masons Supply and the OpenBatch project, presents keynotes, seminars, workshops and webinars drawn from the Point Edwards record.</p><div class="cta"><a class="btn dark spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/topics">See the topics</a></div></div>
  </div>
 </section>
 
@@ -908,15 +929,15 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div>
     <div class="eyebrow">Field Research</div>
     <h1 id="h-field" tabindex="-1" style="margin-top:12px;max-width:18ch">Point Edwards Place, Phase I</h1>
-    <p class="lede">October 2, 2026 · Woodway, WA. Site-mixed driveway pavement, nominal 5 in. It's our baseline for every later phase, not a head-to-head trial against conventional concrete.</p>
+    <p class="lede">October 2, 2026 · Woodway, WA. Site-mixed roadway pavement, nominal 5 in. It's our baseline for every later phase, not a head-to-head trial against conventional concrete.</p>
     <p style="margin-top:16px"><a class="btn line" href="platform/#lab">Open the results in the platform</a></p>
    </div>
-   <figure class="fhero-ph"><img src="img/pe-completed.jpg" alt="The Phase I driveway at Point Edwards Place, placed and covered with white curing blankets, running between a hedge and a fence toward the mobile plant" width="675" height="900"><figcaption>Phase I pavement under curing blankets, Point Edwards Place</figcaption></figure>
+   <figure class="fhero-ph"><img src="img/pe-completed.jpg" alt="The Phase I roadway at Point Edwards Place, placed and covered with white curing blankets, running between a hedge and a fence toward the mobile plant" width="675" height="900"><figcaption>Phase I pavement under curing blankets, Point Edwards Place</figcaption></figure>
   </div>
  </div></div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="#/field/learned">What we learned</a><a href="#/field/record">Phase I record</a><a href="#/field/specimens">Unreinforced specimens</a><a href="#/field/worktime">Working time</a><a href="#/field/onthejob">On the job</a><a href="#/field/monitoring">Monitoring</a><a href="#/field/carbon">Carbon</a><a href="#/field/phase2">Phase II</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="#/field/learned">What we learned</a><a href="#/field/record">Phase I record</a><a href="#/field/specimens">Fiber-free specimens</a><a href="#/field/worktime">Working time</a><a href="#/field/onthejob">On the job</a><a href="#/field/monitoring">Monitoring</a><a href="#/field/carbon">Carbon</a><a href="#/field/phase2">Phase II</a></div></nav>
 <section class="band" id="learned" aria-labelledby="h-learn">
  <div class="in">
   <div class="eyebrow">Point Edwards Place · Phase I summary</div>
@@ -924,10 +945,14 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <ul class="learn">
    <li><b>Crews placed and finished it with familiar methods.</b>The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures in the field mixture.</li>
-   <li><b>Strength started slowly, then passed the study target.</b>Reported strength was 1,470 psi at 7 days, 3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 28 days and 4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 59 days, against a 4,000 psi study target. The original cylinder test report is pending.</li>
+   <li><b>Strength started slowly, then passed the study target.</b>Reported strength was 1,470 psi at 7 days, 3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 28 days and 4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 59 days, against a 4,000 psi study target. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result.</li>
    <li><b>Free shrinkage was low in fiber-free prisms.</b>0.022%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 56 days, tested by MTC Inc. and reported by the project lead. That is a laboratory result, not a measured reduction in field cracking.</li>
-   <li><b>Several records are still being checked.</b>The original cylinder report, the two 14-day results, production tickets and the carbon inventory are being confirmed. Each is marked where it appears below.</li>
+   <li><b>Several records are still being checked.</b>The 59-day laboratory report, production tickets and the carbon inventory are being confirmed. Each is marked where it appears below.</li>
   </ul>
+  <div class="panel" style="margin-top:28px"><h3>What this supports next</h3>
+   <p><b>What Phase I supports:</b> planning the next controlled trial and identifying the questions to resolve.</p>
+   <p><b>Still needed:</b> verified reports, repeat batches, agreed strength ages, durability evidence for the exposure, and a comparable carbon inventory. One placement does not qualify the mixture for every use.</p>
+   <p class="sm"><a href="#/research/questions">Open research questions</a></p></div>
  </div>
 </section>
 
@@ -942,15 +967,16 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band" id="specimens" style="background:var(--sf2)" aria-labelledby="h-ff">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">Fiber-free baseline · preliminary</div><h2 id="h-ff" style="margin-top:8px">What the unreinforced specimens show</h2></div><p class="lede">The strength cylinders and shrinkage prisms contained no fibers, so these results describe the mixture itself. Both were tested by MTC Inc. and are reported by the project lead: the original reports and the comparator details are still being verified.</p></div>
-  <div class="figgrid"><div data-vis="27R"></div><div data-vis="03AR"></div></div>
+  <div class="head"><div><div class="eyebrow">Fiber-free baseline · preliminary</div><h2 id="h-ff" style="margin-top:8px">What the fiber-free specimens show</h2></div><p class="lede">The strength cylinders and shrinkage prisms contained no fibers, so these results describe the mixture itself. Both were tested by MTC Inc. and are reported by the project lead: the original reports and the comparator details are still being verified.</p></div>
+  <div class="figgrid"><div data-vis="27R"></div><div class="panel"><h3>Shrinkage comparison graphic: under review</h3><p>The graphic is held until the comparison mixture has a verified test record. The reported values are listed in the <a href="#/field/record">Phase I record</a>.</p></div></div>
  </div>
 </section>
 
 <section class="band" id="worktime" aria-labelledby="h-win">
  <div class="in">
-  <div class="head"><h2 id="h-win">How long the crew had to work it</h2><p class="lede">Elapsed times, as reported by the project team. Vicat set times measure the paste, not the concrete, and are shown separately.</p></div>
-  <div class="panel"><div class="tl" id="timeline" role="img" aria-label="Timeline from 0:00 to 4:30: screeding within 1:00, visible bleeding until about 1:30, floating 1:30 to 2:00, edging at 2:15, broom finishing 2:30 to 2:45, Vicat initial set 2:45 and final set 4:30"></div></div>
+  <div class="head"><h2 id="h-win">How long the crew had to work it</h2><p class="lede">Elapsed times from the start of placement, as reported by the crew. Laboratory paste set is a different measurement on a different clock, so it is listed separately below.</p></div>
+  <div class="panel"><div class="tl" id="timeline" role="img" aria-label="Crew-reported timeline from 0:00 to 3:00 after the start of placement: screeding within 1:00, visible bleeding until about 1:30, floating 1:30 to 2:00, edging at 2:15, broom finishing at about 2:30"></div></div>
+  <div class="panel" style="margin-top:20px"><h3>Laboratory paste set (Vicat), reported</h3><p>Initial set 2:45, final set 4:30 (h:mm).</p><p class="sm mut">Standard setting time is counted from when water is added to the cement, not from the start of placement, so don’t line these times up with the crew’s. The laboratory record is still to be confirmed. Paste set is not the concrete’s set.</p></div>
  </div>
 </section>
 
@@ -995,13 +1021,13 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <div class="phase2">
    <div class="panel"><h3>Laboratory curing trials</h3><ul><li>50°F</li><li>60°F</li><li>70°F</li></ul><p class="sm mut">Practical cold-weather cure and strength curves.</p></div>
-   <div class="panel"><h3>Planned changes</h3><ul><li>Delivery by conventional ready-mix trucks</li><li>Air entrainment</li><li>Accelerator (BASF HyCon A, as planned)</li><li>Curing protection with blankets</li></ul><p class="sm mut">Air entrainer product: Daravair<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. The supplier has been named two ways in project records. Binder and admixture details will be confirmed before criteria are published.</p></div>
-   <div class="panel"><h3>Objectives</h3><ul><li>Keep the Phase I working characteristics</li><li>Reduce slump variation</li><li>Target: air content 5.5%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. Whether this is a single target or the middle of a range is being confirmed. Phase I measured 1.3% without air entrainment.</li><li>Comparable performance at substantially cooler temperatures</li><li>About 30 yd³ by conventional ready-mix trucks, at an anticipated 40–50°F ambient</li><li>Target: 5,000 psi strength<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. The proposed objective and its test age are still to be confirmed.</li><li>Document production rates, raw material inputs and QA procedures</li></ul></div>
+   <div class="panel"><h3>Planned changes</h3><ul><li>Delivery by conventional ready-mix trucks</li><li>Air entrainment</li><li>Accelerator (BASF HyCon A, as planned)</li><li>Curing protection with blankets</li></ul><p class="sm mut">Air entrainer product: Daravair<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. The supplier has been named two ways in project records. Binder and admixture details will be confirmed before criteria are published.</p><p class="sm mut">Acceleration, moisture retention and temperature protection address different needs. An accelerator does not replace curing or protection from freezing. The plan is to record each separately, with concrete temperatures and strength development.</p></div>
+   <div class="panel"><h3>Objectives</h3><ul><li>Keep the Phase I working characteristics</li><li>Reduce slump variation</li><li>Target: air content 5.5%. Phase I measured 1.3% without air entrainment.</li><li>Comparable performance at substantially cooler temperatures</li><li>About 30 yd³ by conventional ready-mix trucks, at an anticipated 40–50°F ambient</li><li>Target: 5,000 psi strength<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span>. The proposed objective and its test age are still to be confirmed.</li><li>Target: 550 psi flexural strength at 14 days</li><li>Document production rates, raw material inputs and QA procedures</li></ul><p class="sm mut">The fresh-air target is one part of the durability evaluation. <a href="#/research/questions/OB-RQ-006">Air retention through delivery</a>, hardened air-void characteristics, curing and <a href="#/research/questions/OB-RQ-007">scaling and freeze-thaw performance</a> remain to be evaluated.</p></div>
   </div>
   <div class="phases" style="margin-top:40px">
-   <div class="ph done"><div class="when">October 2026 · complete</div><h3>Phase I</h3><p>Field baseline: no admixtures, on-site production, documented placement, strength, shrinkage and carbon.</p></div>
-   <div class="ph next"><div class="when">Next</div><h3>Phase II</h3><p>Planned: about 30 yd³ by conventional ready-mix at 40–50°F, with acceleration, 5.5% target air and thermal protection. Constructability scoring and production records.</p></div>
-   <div class="ph"><div class="when">After Phase II</div><h3>Phase III</h3><p>Concept: about 6 yd³, site batching with an alternative electric-powered hydraulic drive. Sulfated slag and a vaterite-based cement as proposed complete binders in separate trials. The strength objective (4,000 or 5,000 psi), binder suitability and exact products are to be confirmed. Any carbon comparison would be modeled, not measured.</p></div>
+   <div class="ph done"><div class="when">October 2026 · complete</div><h3>Phase I</h3><p>Field baseline: no chemical admixtures added during field batching, as reported. On-site production, documented placement, strength, shrinkage and carbon.</p></div>
+   <div class="ph next"><div class="when">Target: January 2027</div><h3>Phase II</h3><p>Planned: about 30 yd³ by conventional ready-mix at 40–50°F, with acceleration, 5.5% target air and thermal protection. Constructability scoring and production records.</p></div>
+   <div class="ph"><div class="when">After Phase II</div><h3>Phase III</h3><p>Concept: about 6 yd³, site batching with an alternative electric-powered hydraulic drive. Sulfated slag and a vaterite-based cement as proposed complete binders in separate trials. Strength target: 4,000 psi at 28 days. Binder suitability and exact products are to be confirmed. Any carbon comparison would be modeled, not measured.</p></div>
    <div class="ph"><div class="when">City of Seattle</div><h3>Lower-temperature confirmation</h3><p>Additional testing to confirm results at lower temperatures, in the City's ongoing evaluation of low-carbon concrete.</p></div>
   </div>
  </div>
@@ -1020,10 +1046,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <p class="lede">Every Phase I record, with its source, revision and release status. Browse the evidence and see which records are available to download.</p>
     <p style="margin-top:16px"><a class="btn line" href="platform/">Launch Platform</a></p>
    </div>
-   <figure class="rchart"><div class="rchart-h"><b>Phase I compressive strength</b><span>Point Edwards Place · psi by age</span></div><svg viewBox="0 0 520 290" role="img" aria-labelledby="rchT rchD"><title id="rchT">Phase I compressive strength gain</title><desc id="rchD">Compressive strength of fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi at 28 days and a reported 4,050 psi at 59 days. The 14-day value is reported as both 2,100 and 2,220 psi and is shown as an unresolved range.</desc>
+   <figure class="rchart"><div class="rchart-h"><b>Phase I compressive strength</b><span>Point Edwards Place · psi by age</span></div><svg viewBox="0 0 520 290" role="img" aria-labelledby="rchT rchD"><title id="rchT">Phase I compressive strength gain</title><desc id="rchD">Compressive strength of fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi at 28 days and a reported 4,050 psi at 59 days. The 14-day result, 2,220 psi, is under review.</desc>
 <g font-family="Noto Sans,Arial,sans-serif" font-size="12" fill="#9FB5AD"><path d="M56 250.0H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="254.0" text-anchor="end">0</text><path d="M56 201.1H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="205.1" text-anchor="end">1,000</text><path d="M56 152.2H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="156.2" text-anchor="end">2,000</text><path d="M56 103.3H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="107.3" text-anchor="end">3,000</text><path d="M56 54.4H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="58.4" text-anchor="end">4,000</text><text x="107.3" y="270" text-anchor="middle">7</text><text x="158.7" y="270" text-anchor="middle">14</text><text x="261.3" y="270" text-anchor="middle">28</text><text x="488.7" y="270" text-anchor="middle">59</text><text x="276" y="288" text-anchor="middle">Age, days</text><text x="12" y="20">psi</text></g>
 <path d="M107.3 178.1 L261.3 98.0 L488.7 52.0 L488.7 250 L107.3 250 Z" fill="#BDEB73" fill-opacity=".12"/><path d="M107.3 178.1 L261.3 98.0 L488.7 52.0" fill="none" stroke="#BDEB73" stroke-width="3" stroke-linejoin="round"/>
-<g font-family="Noto Sans,Arial,sans-serif" font-size="14" font-weight="700" fill="#F7F7F2"><circle cx="107.3" cy="178.1" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="107.3" y="166.1" text-anchor="middle" class="v">1,470</text><path d="M158.7 147.3V141.5" stroke="#F7F7F2" stroke-width="2"/><circle cx="158.7" cy="147.3" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><circle cx="158.7" cy="141.5" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><text x="166" y="170" text-anchor="start" font-size="12" font-weight="600">2,100 or 2,220?</text><circle cx="261.3" cy="98.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="261.3" y="86.0" text-anchor="middle" class="v">3,110</text><circle cx="488.7" cy="52.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="476.7" y="40.0" text-anchor="end" class="v">4,050</text></g></svg><figcaption>Fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days. * Under review: the original C39 report is pending for the 28- and 59-day results. Hollow markers: the 14-day results, reported as 2,100 psi* and 2,220 psi*, differ and are not part of the curve. Straight lines imply no values between tests.</figcaption></figure>
+<g font-family="Noto Sans,Arial,sans-serif" font-size="14" font-weight="700" fill="#F7F7F2"><circle cx="107.3" cy="178.1" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="107.3" y="166.1" text-anchor="middle" class="v">1,470</text><circle cx="158.7" cy="141.5" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><text x="166" y="170" text-anchor="start" font-size="12" font-weight="600">2,220*</text><circle cx="261.3" cy="98.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="261.3" y="86.0" text-anchor="middle" class="v">3,110</text><circle cx="488.7" cy="52.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="476.7" y="40.0" text-anchor="end" class="v">4,050</text></g></svg><figcaption>Fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days. The hollow marker is the 14-day result, 2,220 psi*. * Under review: the lab’s report stays private until MTC approves publication, and no laboratory report is on file yet for 59 days. Straight lines imply no values between tests.</figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -1156,7 +1182,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 <section class="band" aria-labelledby="h-tool">
  <div class="in">
-  <div class="head"><div><h2 id="h-tool">Try the field scorecard</h2><p class="sm" style="margin-top:12px"><span class="notlive">Pilot · saves stay on this device</span></p></div><p class="lede">Fill it in on a phone at the pour. Scorecards save on this device and export as CSV, JSON or a printable report. For shared project records across a crew, use the <a href="https://claude.ai/artifact/BTqteE7Tei7uywFErcqVtQ" target="_blank" rel="noopener">OpenBatch field app</a>.</p></div>
+  <div class="head"><div><h2 id="h-tool">Try the field scorecard</h2><p class="sm" style="margin-top:12px"><span class="notlive">Pilot · saves stay on this device</span></p></div><p class="lede">Fill it in on a phone at the pour. Scorecards save on this device and export as CSV, JSON or a printable report.</p></div>
   <div class="fci" id="fci"></div>
   <p class="xs mut" style="margin-top:12px">Pilot protocol, OB-FCI-001 v0.1. Not an ASTM or ACI standard. A constructability rating never overrides a failed or pending project acceptance requirement. Phase I is not rated after the fact.</p>
  </div>
@@ -1253,7 +1279,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <g transform="translate(144 118) scale(.24)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g>
     <text x="176" y="132" fill="#fff" font-family="Noto Sans,Arial" font-weight="800" font-size="13">OPENBATCH</text><text x="176" y="148" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="700" font-size="11">PREMIX · 65 LB</text>
     <path d="M150 64 Q200 30 250 64" fill="none" stroke="#52635D" stroke-width="5"/></svg></div>
-    <div class="tx"><h3>OpenBatch Premix 65 lb pail</h3><p>Pre-proportioned low-carbon concrete for repairs, small pours and specialty contractors. Planned as a returnable, refillable pail.</p><div class="st">Concept · not for sale</div></div></div>
+    <div class="tx"><h3>OpenBatch Premix 65 lb pail</h3><p>A pre-proportioned concrete concept for repairs, small pours and specialty contractors, being developed with a lower-carbon objective. Performance and carbon comparisons remain to be established. Planned as a returnable, refillable pail.</p><div class="st">Concept · not for sale</div></div></div>
    <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <ellipse cx="200" cy="202" rx="120" ry="9" fill="#0A231E"/>
     <rect x="92" y="176" width="216" height="20" fill="#8C6A43"/><rect x="92" y="176" width="216" height="5" fill="#A88457"/>
@@ -1278,12 +1304,12 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </section>
 <section class="band" aria-labelledby="h-brands">
  <div class="in">
-  <div class="head"><h2 id="h-brands">What exists today, and what's planned</h2><p class="lede">Only OpenBatch Science and the Phase I mobile production exist today. The field scorecard is in pilot use. Everything else is planned.</p></div>
+  <div class="head"><h2 id="h-brands">What exists today, and what's planned</h2><p class="lede">Only OpenBatch Science and the Phase I mobile production exist today. The field scorecard is available for pilot evaluation. Everything else is planned.</p></div>
   <div class="brands">
    <div class="brand master"><div class="nm">OpenBatch <span>Science</span></div><p>Open research, mix designs, test methods and technical publications.</p></div>
    <div class="brand"><div class="nm">OpenBatch <span>Premix</span></div><p>Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.</p></div>
    <div class="brand"><div class="nm">OpenBatch <span>Mobile</span></div><p>On-site production with BlendPlants equipment. Demonstrated in Phase I.</p></div>
-   <div class="brand"><div class="nm">OpenBatch <span>Intelligence</span></div><p>Field data, batch traceability and carbon accounting. Field scorecard in pilot use.</p></div>
+   <div class="brand"><div class="nm">OpenBatch <span>Intelligence</span></div><p>Field data, batch traceability and carbon accounting. Field scorecard available for pilot evaluation.</p></div>
    <div class="brand"><div class="nm">OpenBatch <span>Training</span></div><p>Workforce development and field evaluation with the trades.</p></div>
    <div class="brand"><div class="nm">OpenBatch <span>Enterprise</span></div><p>Dedicated production capacity for major projects. Future direction.</p></div>
   </div>
@@ -1330,7 +1356,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <h2 id="h-auth">Technical lead</h2>
    <p class="lede">Phase I data, technical publications and release decisions.</p>
   </div>
-  <div class="author"><img class="ini" src="img/dave-landrey.jpg" width="120" height="120" alt="David Landrey, Technical Manager at Masons Supply" loading="lazy" decoding="async"><div><b style="font-size:20px">David Landrey, CDT, LEED AP</b><div>Technical Manager, Masons Supply</div><div class="sm mut">Author, OpenBatch Technical Note OB-TN-001 and the Phase I executive summary</div><div class="author-cta"><a class="btn line" href="#/speaking/profile" style="min-height:48px">Speaker profile</a></div></div></div>
+  <div class="author"><img class="ini" src="img/dave-landrey.jpg" width="120" height="120" alt="David Landrey, Technical Manager at Masons Supply and the OpenBatch project" loading="lazy" decoding="async"><div><b style="font-size:20px">David Landrey, CDT, LEED AP</b><div>Technical Manager, Masons Supply and the OpenBatch project</div><div class="sm mut">Author, OpenBatch Technical Note OB-TN-001 and the Phase I executive summary</div><div class="author-cta"><a class="btn line" href="#/speaking/profile" style="min-height:48px">Speaker profile</a></div></div></div>
  </div>
 </section>
 <section class="band" id="review" aria-labelledby="h-rvw">
@@ -1396,7 +1422,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <div class="eyebrow">Education · Speaking</div>
     <h1 id="h-spk" tabindex="-1" style="margin-top:12px;max-width:21ch">Let's Talk About the Future of Concrete.</h1>
     <p class="lede">Connecting materials science, construction experience and environmental responsibility.</p>
-    <p class="spk-name"><b>David Landrey, CDT, LEED AP</b> · Technical Manager, Masons Supply</p>
+    <p class="spk-name"><b>David Landrey, CDT, LEED AP</b> · Technical Manager, Masons Supply and the OpenBatch project</p>
     <ul class="fmts" aria-label="Available formats"><li>Keynote presentations</li><li>Technical seminars</li><li>Educational workshops</li><li>Industry conferences</li><li>Webinars</li><li>Panel discussions</li></ul>
     <div class="cta"><a class="btn lime spk-btn" href="#/speaking/invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a><a class="btn line" href="#/speaking/topics">See the eight topics</a></div>
    </div>
@@ -1419,16 +1445,19 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band" id="profile" style="background:var(--sf2)" aria-labelledby="h-prof">
  <div class="in">
-  <div class="eyebrow">Speaker profile</div>
-  <h2 id="h-prof" style="margin:8px 0 24px">David Landrey, CDT, LEED AP</h2>
+  <div class="prof-id">
+   <img src="img/dave-landrey.jpg" width="96" height="96" alt="" loading="lazy" decoding="async">
+   <div><div class="eyebrow">Speaker profile</div>
+   <h2 id="h-prof">David Landrey, CDT, LEED AP</h2></div>
+  </div>
   <div class="bio">
    <div>
-        <p><b>David Landrey, CDT, LEED AP, is Technical Manager at Masons Supply.</b> He coordinates the research and reporting for the Point Edwards Place Collaborative in Woodway, Washington: an industry-led field program that brings together contractors, cement masons, material suppliers, engineers and an independent testing laboratory to evaluate lower-carbon concrete under real construction conditions.</p>
+        <p><b>David Landrey, CDT, LEED AP, is Technical Manager at Masons Supply and the OpenBatch project.</b> He coordinates the research and reporting for the Point Edwards Place Collaborative in Woodway, Washington: an industry-led field program that brings together contractors, cement masons, material suppliers, engineers and an independent testing laboratory to evaluate lower-carbon concrete under real construction conditions.</p>
     <p>Phase I, placed on October 2, 2026, was designed as a deliberate baseline for the phases that follow: sulfated slag cement concrete with no chemical admixtures, produced on site with a mobile plant, then placed and finished by a union crew. David is the author of the Phase I Technical Note (OB-TN-001) and executive summary, and the proposed author of the OpenBatch Technical Insights series.</p>
     <p>His aim is an auditable record that is open to review and shared with the industry, so the next project starts with less uncertainty than the last one.</p>
    </div>
    <dl class="spfacts" aria-label="Research involvement">
-    <div><dt>Role</dt><dd>Technical Manager, Masons Supply</dd></div>
+    <div><dt>Role</dt><dd>Technical Manager, Masons Supply and the OpenBatch project</dd></div>
     <div><dt>Research</dt><dd>Point Edwards Place Collaborative, Woodway, WA: research coordination, methodology, project data and industry collaboration</dd></div>
     <div><dt>Phase I</dt><dd>Field baseline placed October 2, 2026. <a href="#/field">See the record</a></dd></div>
     <div><dt>Publications</dt><dd>OB-TN-001 Technical Note and Phase I executive summary; OB-TI-001 <i>Beyond Compressive Strength</i></dd></div>
@@ -1470,8 +1499,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band philo" aria-labelledby="h-philo">
  <div class="in">
   <div class="eyebrow" style="color:var(--lime)">Editorial philosophy</div>
-  <h2 id="h-philo" class="big" style="margin-top:14px">Industry-led. <span>Labor-informed.</span> Science-backed.</h2>
-  <p>The people are the headline. The field performance is the proof. The science supports the work.</p>
+  <h2 id="h-philo" class="big" style="margin-top:14px"><span>Industry-led.</span> <span class="hl">Labor-informed.</span> <span>Science-backed.</span></h2>
+  <p><span>The people are the headline.</span> <span>The field performance is the proof.</span> <span>The science supports the work.</span></p>
  </div>
 </section>
 
@@ -1480,8 +1509,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div>
    <div class="eyebrow" style="color:var(--forest)">Speaking inquiry</div>
    <h2 id="h-inv" style="margin-top:8px">Invite David to Speak</h2>
-   <p style="font-size:19px;max-width:46ch">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
-   <p class="sm"><b>What helps:</b> the audience, the format and the time available. If you're not sure which topic fits, say so and David will suggest one.</p>
+   <p class="inv" style="font-size:19px">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
+   <p class="sm inv"><b>What helps:</b> the audience, the format and the time available. If you’re not sure which topic fits, say so and David will suggest one.</p>
   </div>
   <div>
    <form class="form" id="spkForm" novalidate>
@@ -1559,8 +1588,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <template id="ovwTpl"><div class="povw"><h1 style="font-size:20pt;margin:0 0 4pt">OpenBatch</h1><p style="margin:0 0 10pt"><b>Open science. Batch concrete anywhere.</b> · openbatch.app</p>
 <p>OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites. We publish what worked, what fell short and what still needs testing.</p>
 <h2 style="font-size:13pt;margin:12pt 0 4pt">Four questions we ask on every project</h2><table><tr><th>Constructability</th><td>Can crews place and finish it consistently?</td></tr><tr><th>Performance</th><td>Does it meet the project requirements?</td></tr><tr><th>Economics</th><td>What does it cost to install?</td></tr><tr><th>Carbon</th><td>What emissions are associated with the completed work?</td></tr></table>
-<h2 style="font-size:13pt;margin:12pt 0 4pt">Point Edwards Place, Phase I · Woodway, Washington</h2><p>On October 2, 2026, the team mixed concrete beside the pour and placed 1,860 ft² of driveway pavement, nominal 5 in. Reported compressive strength: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days, against a 4,000 psi study target. Flexural strength: 430 psi at 14 days, one beam. Linear shrinkage: 0.022%* at 56 days, fiber-free prisms. Visible cracks reported: 0*.</p>
-<h2 style="font-size:13pt;margin:12pt 0 4pt">Evidence limits</h2><p>* Under review. The original cylinder test report is pending; two 14-day results (2,100 and 2,220 psi) differ; shrinkage readings and conditioning details are pending; the inspection date and area for the crack observation need confirmation. Withdrawn estimate: a 77.6% carbon reduction from an earlier 30 yd³ model; no current reduction has been established. Corrected: an earlier 4,505 psi figure was a transcription error.</p>
+<h2 style="font-size:13pt;margin:12pt 0 4pt">Point Edwards Place, Phase I · Woodway, Washington</h2><p>On October 2, 2026, the team mixed concrete beside the pour and placed 1,860 ft² of roadway pavement, nominal 5 in. Reported compressive strength: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days, against a 4,000 psi study target. Flexural strength: 430 psi at 14 days, one beam. Linear shrinkage: 0.022%* at 56 days, fiber-free prisms. Visible cracks reported: 0*.</p>
+<h2 style="font-size:13pt;margin:12pt 0 4pt">Evidence limits</h2><p>* Under review. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. Shrinkage readings and conditioning details are pending; the inspection date and area for the crack observation need confirmation. Withdrawn estimate: a 77.6% carbon reduction from an earlier 30 yd³ model; no current reduction has been established. Corrected: an earlier 4,505 psi figure was a transcription error.</p>
 <h2 style="font-size:13pt;margin:12pt 0 4pt">Contact</h2><p>openbatch.app · Get Involved page: General and Technical inquiries</p></div></template>
 
 <script>
@@ -1569,7 +1598,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.6',date:'2026-12-22',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.8',date:'2026-12-23',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -1585,7 +1614,7 @@ const OB={
  phase1:{project:'Point Edwards Place',phase:'Phase I',date:'2026-10-02',location:'Woodway, Washington',areaFt2:1860,volumeYd3:[26,28],thicknessIn:5,
   kpis:[
    {v:'1,860 ft²',l:'Pavement',s:'Reported area, nominal 5 in. thickness',t:'rep'},
-   {v:'3,110 psi*|at 28 days\n4,050 psi*|at 59 days',l:'Compressive strength',s:'Original cylinder test report pending. Both results are reported for fiber-free cylinders.',t:'tp',go:['#/research/library/MTC-CC-000001-04','Test record']},
+   {v:'3,110 psi*|at 28 days\n4,050 psi*|at 59 days',l:'Compressive strength',s:'No laboratory report is on file yet for the 59-day result. Both results are reported for fiber-free cylinders.',t:'tp',go:['#/research/library/MTC-CC-000001-04','Test record']},
    {v:'430 psi|at 14 days',l:'Flexural strength',s:'One beam. Fiber content* has yet to be confirmed.',t:'prim'},
    {v:'0.022%*|at 56 days',l:'Linear shrinkage',s:'Project-reported for fiber-free prisms. Original readings and conditioning details are pending.',t:'rep'},
    {v:'26–28 yd³*',l:'Production volume, reported',s:'Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness.',t:'rep'},
@@ -1594,11 +1623,11 @@ const OB={
   results:[
    {id:'area',measure:'Pavement area',value:1860,unit:'ft²',age_days:null,status:'reported',note:'Nominal 5 in. thickness',source:'Project team, December 2026 presentation'},
    {id:'volume',measure:'Production volume',value_min:26,value_max:28,unit:'yd³',age_days:null,status:'under review',note:'Nominal dimensions imply 28.7 yd³; production tickets and actual thickness being checked',source:'Project team'},
-   {id:'strength-day-7',measure:'Compressive strength',value:1470,unit:'psi',age_days:7,status:'reported',note:'Fiber-free cylinders; original ASTM C39 report pending',source:'MTC Inc. (series 8843), as reported by the project lead'},
-   {id:'strength-day-14-a',measure:'Compressive strength',value:2100,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,220 psi; neither used in curves or averages',source:'MTC Inc., as reported in project records'},
-   {id:'strength-day-14-b',measure:'Compressive strength',value:2220,unit:'psi',age_days:14,status:'under review',note:'Conflicts with a second report of 2,100 psi; neither used in curves or averages',source:'MTC Inc., as reported in project records'},
-   {id:'strength-day-28',measure:'Compressive strength',value:3110,unit:'psi',age_days:28,status:'under review',note:'Original cylinder test report pending',source:'MTC Inc. (series 8843), as reported by the project lead'},
-   {id:'strength-day-59',measure:'Compressive strength',value:4050,unit:'psi',age_days:59,status:'under review',note:'Original cylinder test report pending; actual break age 59 days',source:'MTC Inc. (series 8843), as reported by the project lead'},
+   {id:'strength-day-7',measure:'Compressive strength',value:1470,unit:'psi',age_days:7,status:'reported',note:'Fiber-free cylinders; laboratory report private until MTC approves publication',source:'MTC Inc. (series 8843), as reported by the project lead'},
+   {id:'strength-day-14-a',measure:'Compressive strength (superseded)',value:2100,unit:'psi',age_days:14,status:'withdrawn',note:'Earlier project note, superseded by 2,220 psi. Not used in any calculation.',source:'MTC Inc., as reported in project records'},
+   {id:'strength-day-14-b',measure:'Compressive strength',value:2220,unit:'psi',age_days:14,status:'under review',note:'Fiber-free cylinders. Settled by the project lead on December 23, 2026, who gave it as about 2,200 psi; replaces an earlier 2,100 psi note',source:'MTC Inc. (series 8843), as reported by the project lead'},
+   {id:'strength-day-28',measure:'Compressive strength',value:3110,unit:'psi',age_days:28,status:'under review',note:'Laboratory report private until MTC approves publication',source:'MTC Inc. (series 8843), as reported by the project lead'},
+   {id:'strength-day-59',measure:'Compressive strength',value:4050,unit:'psi',age_days:59,status:'under review',note:'No laboratory report on file yet; actual break age 59 days',source:'MTC Inc. (series 8843), as reported by the project lead'},
    {id:'strength-withdrawn-4505',measure:'Compressive strength (withdrawn)',value:4505,unit:'psi',age_days:56,status:'withdrawn',note:'Transcription error. Not a current result and not used in any calculation.',source:'Project lead correction, December 2026'},
    {id:'flexural-day-14',measure:'Flexural strength (ASTM C78)',value:430,unit:'psi',age_days:14,status:'reported',note:'One beam; fiber content under review',source:'MTC, specimen 8846'},
    {id:'shrinkage',measure:'Linear shrinkage',value:0.022,unit:'%',age_days:56,status:'under review',note:'Fiber-free prisms; original readings and conditioning details pending',source:'MTC Inc., as reported by the project lead'},
@@ -1609,50 +1638,52 @@ const OB={
    {id:'carbon-withdrawn-77-6',measure:'Carbon reduction (withdrawn estimate)',value:77.6,unit:'%',age_days:null,status:'withdrawn',note:'Earlier model on a 30 yd³ basis; no current reduction established',source:'Earlier carbon model'}],
   observations:[
    ['Longer working time','than typical Type IL concrete, as reported by the project team'],
-   ['A longer clay-like moldability window','between initial and final set, as reported'],
+   ['Extended workable consistency during finishing (crew-reported)','described by the crew as clay-like. A qualitative observation; concrete initial and final setting times were not established'],
    ['Familiar finishing characteristics','with no chemical admixtures in the field mixture'],
    ['Good fiber retention','during finishing of the fiber-reinforced panels']],
   record:[
    ['Pavement area','1,860 ft²','rep','Project team, December 2026 presentation.'],
    ['Production volume','26–28 yd³* reported','rep','Nominal dimensions imply 28.7 yd³. We’re checking production tickets and actual thickness. The 30 yd³ figure was the original carbon model basis, not a measured volume.'],
    ['Production method','100% on site','rep','BlendPlants mobile plant; supersacks loaded by material handler; buggies to the placement.'],
-   ['Binder','Amrize Sulfated Slag Cement','prim','Final laboratory batch formula: 800 lb/yd³ nominal. Cement factor 93.4 kg CO₂e/t from verified EPD 607 (match to delivered lot to be confirmed).'],
+   ['Binder','Amrize Sulfated Slag Cement','prim','Supplier designation in project records. Final laboratory batch formula: 800 lb/yd³ nominal. Cement GWP factor (A1–A3): 93.4 kg CO₂e/t, from EPD 607 for its declared NewCem product; match to the delivered lot to be confirmed.'],
    ['Chemical admixtures','None','rep','Phase I field mixture.'],
-   ['Fiber in strength cylinders and shrinkage prisms','None','rep','Clarified by David Landrey, December 2026. Compressive strength and linear shrinkage describe the unreinforced mixture.'],
-   ['Fiber in the pavement','First panel none; later panels synthetic macrofiber','rep','Euclid synthetic macrofiber was added after the first panel was placed. Carbon accounting is to use the actual fiber quantity, not the full placement volume.'],
+   ['Fiber in strength cylinders and shrinkage prisms','None','rep','Clarified by David Landrey, December 2026. Compressive strength and linear shrinkage describe the fiber-free mixture.'],
+   ['Fiber in the pavement','First panel none; later panels synthetic macrofiber','rep','Euclid synthetic macrofiber was added after the first panel was placed: 126 lb in total, reported by the project lead. Carbon accounting uses that quantity, not the full placement volume.'],
    ['Fiber in the ASTM C78 flexural beam','Awaiting data','open','Fiber content of the 14-day beam (430 psi) has not been confirmed.'],
-   ['Field water/cement ratio','0.34–0.36','rep','Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record.'],
+   ['Reported water/cement ratio, field','0.34–0.36','rep','Source wording; the binder and moisture basis are to be confirmed. Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record.'],
    ['Fresh slump','6.25 in.* — project summary\n7 in.* — MTC field sample','rep','We’re checking whether these readings came from the same batch and sampling point.'],
    ['Concrete temperature','64°F* — project summary\n65°F* — MTC field sample','rep','The two sources differ by 1°F. We’re checking whether they describe the same batch and sampling point.'],
    ['Air content','1.3%','prim','MTC field sample. Phase I mixture without air entrainment. Phase II air targets are listed separately in the Phase II plan.'],
    ['Bleeding duration','≈90 min','rep','Longer than typical; secondary float after bleeding subsided.'],
-   ['Broom finishing','2:30 to 2:45','rep','Began at 2 h 30 min; completed by 2 h 45 min.'],
-   ['Vicat set, initial / final','2:45 / 4:30','rep','Paste set. Not equivalent to concrete penetration resistance or crew finishing times.'],
+   ['Broom finishing','About 2.5 hours','rep','After the start of placement. A brooming window, not a precise time.'],
+   ['Paste set (Vicat), initial / final','2:45 / 4:30','rep','Standard set time is counted from adding water, not from placement; the laboratory record is to be confirmed. Not equivalent to concrete penetration resistance or crew finishing times.'],
    ['Compressive strength, 7 days','1,470 psi','tp','Fiber-free cylinders, reported as MTC series 8843.'],
-   ['Compressive strength, 14 days','2,100 psi* or 2,220 psi*','open','Two reported results differ. The original cylinder test report is needed to resolve them. Neither is used in the strength curve or any average.'],
-   ['Compressive strength, 28 days','3,110 psi*','tp','Original cylinder test report pending. This is 890 psi below the 4,000 psi study target at 28 days; strength continued to develop afterward. No acceptance conclusion is drawn here without the governing project criteria.'],
-   ['Compressive strength, 59 days','4,050 psi*','tp','Actual break age 59 days, kept distinct from a nominal 56-day test. Original cylinder test report pending.'],
+   ['Compressive strength, 14 days','2,220 psi*','tp','Settled by the project lead on December 23, 2026. Replaces an earlier project note of 2,100 psi.'],
+   ['Compressive strength, 28 days','3,110 psi*','tp','The laboratory report stays private until MTC approves publication. This is 890 psi below the 4,000 psi study target at 28 days; strength continued to develop afterward. No acceptance conclusion is drawn here without the governing project criteria.'],
+   ['Compressive strength, 59 days','4,050 psi*','tp','Actual break age 59 days, kept distinct from a nominal 56-day test. No laboratory report is on file yet.'],
    ['Flexural strength (MOR)','430 psi at 14 days','prim','MTC, ASTM C78, specimen 8846 (5,461 lb, 18 in span). One tested beam; its fiber content is unconfirmed. Publishing the original report needs MTC permission.'],
-   ['Linear shrinkage','0.022%* (220 µε) at 56 days','rep','Fiber-free prisms, tested by MTC Inc. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type I-L mixture at 0.065% (650 µε) under reportedly similar temperatures, a preliminary difference of about 66%. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
+   ['Linear shrinkage','0.022%* (220 µε) at 56 days','rep','Fiber-free prisms, tested by MTC Inc. Original readings and conditioning details are pending. Project-reported comparison: a conventional Type IL cement mixture at 0.065% (650 µε) under reportedly similar temperatures. Comparator records, conditioning, reinforcement status and repeatability are pending; no cause or lifetime performance is inferred. Lower free shrinkage is not a measured reduction in field cracking. Signed record to be linked.'],
    ['Visible cracks reported','0*','rep','The project team reported no visible cracks. The inspection date and area inspected still need confirmation. This is not a verified crack-free service period.'],
-   ['Working characteristics','Familiar','obs','Longer working time than typical Type IL; longer clay-like moldability window; familiar finishing; good fiber retention.'],
+   ['Working characteristics','Familiar','obs','The crew reported an extended workable consistency, familiar finishing and good fiber retention. These are qualitative field observations; a matched comparison is still needed.'],
    ['Constructability index','Not rated','none','Phase I is the descriptive baseline. No retrospective ratings are assigned.']],
   corrections:[
-   ['Corrected','Strength: 4,505 psi was a transcription error.','The earlier figure is withdrawn. It is not a current result and is not used in any calculation. Reported strength: 4,050 psi at 59 days; the original C39 report is pending.'],
-   ['Conflicting reports','14-day strength reported two ways.','2,100 and 2,220 psi are both shown until the original record is confirmed. Neither is used as definitive.'],
+   ['Corrected','Strength: 4,505 psi was a transcription error.','The earlier figure is withdrawn. It is not a current result and is not used in any calculation. Reported strength: 4,050 psi at 59 days; no laboratory report is on file yet for that age.'],
+   ['Corrected','14-day strength settled at 2,220 psi*.','An earlier project note gave 2,100 psi. The project lead settled the figure on December 23, 2026.'],
    ['Clarified','Fiber status.','Strength cylinders, shrinkage prisms and the first pavement panel contained no fibers. Fibers were added to later panels. The fiber content of the ASTM C78 beam is unconfirmed.'],
    ['Revised','Production volume 30 → 26–28 yd³.','1,860 ft² and 26–28 yd³ are the latest reported values. Actual yield, dimensions and fiber quantity are still being reconciled.'],
    ['Withdrawn estimate','77.6%* reduction.','The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established.'],
    ['Conflicting reports','Fresh-property records differ between sources.','The presentation values (6.25 in, 64°F) and the MTC field sample (7 in, 65°F) are shown side by side.']],
-  timeline:[ /* minutes; [label,start,end,kind] */
-   ['Screeding (initial ≤0:15, second ≤1:00)',0,60,'lt'],['Visible bleeding',0,90,'lt'],['Floating (initial, secondary)',90,120,''],['Edging / Fresno',135,135,'pt'],['Broom finishing',150,165,''],['Vicat initial set (paste)',165,165,'vc pt'],['Vicat final set (paste)',270,270,'vc pt']]},
+  timeline:[ /* crew-reported minutes from the start of placement; [label,start,end,kind]. Laboratory paste set runs on a different clock and is not listed here */
+   ['Screeding (initial ≤0:15, second ≤1:00)',0,60,'lt'],['Visible bleeding',0,90,'lt'],['Floating (initial, secondary)',90,120,''],['Edging / Fresno',135,135,'pt'],['Broom finishing (about 2:30)',150,150,'pt']]},
  carbon:{
   method:'Three reporting states: (1) cement, from the actual binder mass and the applicable EPD; (2) mixed concrete, adding aggregate, water, transport and batching inputs; (3) placed pavement, adding the actual fiber quantity and placement and curing inputs.',
   status:'Inventory reconciliation in progress. No current carbon reduction is claimed.',
+  range:{low:1596,high:1698,unit:'kg CO₂e',volumes:[26,28],text:'Model inventory for the placed pavement: about 1,596 to 1,698 kg CO₂e* at 26 to 28 yd³.',
+   note:'Cement and other mixed-concrete inputs are scaled to volume; placement, fiber (126 lb) and curing are held fixed. The materials weighed in point to about 30 yd³ and the pavement measurements to about 24 yd³. The project lead attributes the spread to variation in the subgrade; a 5 in. pavement gives 26 to 28 yd³.'},
   withdrawn:['77.6%*','The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established.'],
-  reconcile:['Actual yield and dimensions against the reported 26–28 yd³ and 1,860 ft²','Actual fiber quantity (first panel unreinforced; later panels with fiber)','Binder identity and EPD applicability to the delivered lot','System boundary for each state','Reference equivalence: same function, same reinforcement basis, same assessment period'],
+  reconcile:['Actual yield and dimensions against the reported 26–28 yd³ and 1,860 ft²','Actual fiber quantity (first panel without added fibers; later panels with fiber)','Binder identity and EPD applicability to the delivered lot','System boundary for each state','Reference equivalence: same function, same reinforcement basis, same assessment period'],
   benchmark:'NRMCA Pacific Northwest 2022 regional benchmark, 4,000 psi: value, citation and boundaries to be attached before any mixed-concrete comparison is published',
-  notLCA:'The slag cement factor is from an independently verified EPD. The three-state framework is an accounting method, not a completed comparative life-cycle assessment.'},
+  notLCA:'The slag cement GWP factor is from an independently verified EPD for its declared product. The three-state framework is an accounting method, not a completed comparative life-cycle assessment.'},
  library:[
   ['OB-TN-001','Technical Note: Point Edwards Place, Phase I','Issued as OC-TN-001 · Dec 2026','David Landrey, Masons Supply','rev'],
   ['OB-PE1-ES','Phase I executive summary','Updated · Dec 2026','David Landrey, Masons Supply','rev'],
@@ -1660,7 +1691,7 @@ const OB={
   ['MTC 26B168-MOR','Modulus of rupture, ASTM C78 (430 psi at 14 days)','000001-00 · Oct 2026','MTC Inc.','res'],
   ['MTC CC-000001-04','Compressive strength series 8843 (reported strength: 4,050 psi at 59 days)','-04 · 2026','MTC Inc.','pen'],
   ['PE-LAB-MIX','Final laboratory batch formula with specific gravities','Final · 2026','Masons Supply','res'],
-  ['EPD 607','Slag cement EPD, Lafarge Seattle (93.4 kg CO₂e/t, A1–A3)','Issued Dec 2023 · valid to Dec 2028','ASTM International (program operator)','pub3'],
+  ['EPD 607','Slag cement EPD, Amrize Seattle (93.4 kg CO₂e/t, A1–A3)','Issued Dec 2023 · valid to Dec 2028','ASTM International (program operator)','pub3'],
   ['EUC-FIBER','Euclid reinforcement documentation (synthetic macrofiber)','To be supplied','Euclid Chemical','pen'],
   ['NRMCA-PNW-2022','Regional benchmark, 4,000 psi concrete','2022','NRMCA','pen'],
   ['PE1-PHOTO','Phase I field photographs','Oct 2, 2026','Project team','res'],
@@ -1668,7 +1699,7 @@ const OB={
   ['OB-TI-001','Technical Insights 001: Beyond Compressive Strength','Dec 2026','David Landrey, Masons Supply','rev'],
   ['OB-FCI-001','Field Constructability Index protocol and scorecard','v0.1 proposed pilot','OpenBatch, for Local 528 / GLY review','rev']],
  libView:{
-  'OB-TN-001':{sum:'Technical note on the Phase I trial: site-mixed driveway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant O15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.',
+  'OB-TN-001':{sum:'Technical note on the Phase I trial: site-mixed roadway pavement, reported 5 in thick, made with Amrize Sulfated Slag Cement, sand, aggregate and water, with no on-site chemical admixtures. Euclid synthetic macrofibers were added after the first pavement panel; strength cylinders and shrinkage prisms contained no fibers. A BlendPlant EO15 produced the concrete on site; a JLG material handler loaded bulk sacks and Canycom buggies carried concrete to the placement.',
    facts:[['Author','David Landrey, CDT, LEED AP, Masons Supply',''],['Issued as','OC-TN-001; now OB-TN-001',''],['Volume as issued','≈30 yd³; now reported as 26–28 yd³','open'],['Role of Phase I','Baseline control for later phases, not a side-by-side trial','']],
    note:'The full note will be posted here once it is released.',go:['#/field','See the Phase I record']},
   'OB-PE1-ES':{sum:'Partner-facing summary of the Phase I placement, results and next steps, prepared by the technical lead.',facts:[['Author','David Landrey, Masons Supply',''],['Revision','Updated December 2026','']],note:'Contents will be summarized here once released.',go:['#/','Home page summary']},
@@ -1677,15 +1708,15 @@ const OB={
    facts:[['Modulus of rupture','430 psi at 14 days','prim'],['Specimen','8846; 6.05 × 6.15 in; 18 in span',''],['Maximum load','5,461 lb','prim'],['Check','Recomputed from load and dimensions: 429.58 psi','calc'],['Field sample','7 in slump · 1.3% air · 65°F concrete','prim']],
    note:'The original report stays private until MTC approves publication. The values above are already published in the Phase I record.',go:['#/field','In the Phase I record']},
   'MTC CC-000001-04':{sum:'Third-party compressive strength series 8843 for the Phase I concrete.',
-   facts:[['7 days','1,470 psi','tp'],['14 days','2,100 psi* or 2,220 psi* (two reports differ)','open'],['28 days','3,110 psi*','tp'],['59 days','4,050 psi*','tp'],['Specimens','Fiber-free cylinders','rep']],
-   note:'* Under review: as reported by the project lead; the original ASTM C39 report is pending. Corrected: an earlier 4,505 psi figure was a transcription error and is withdrawn.',go:['#/field','In the Phase I record']},
+   facts:[['7 days','1,470 psi','tp'],['14 days','2,220 psi*','tp'],['28 days','3,110 psi*','tp'],['59 days','4,050 psi*','tp'],['Specimens','Fiber-free cylinders','rep']],
+   note:'* Under review: as reported by the project lead. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. Corrected: an earlier 4,505 psi figure was a transcription error and is withdrawn.',go:['#/field','In the Phase I record']},
   'PE-LAB-MIX':{sum:'Final laboratory batch formula, a 0.75 ft³ batch scaled ×36 to a cubic yard, with specific gravities for each ingredient.',
    facts:[['Super Slag cement','800 lb/yd³ · SG 3.15','prim'],['Sand','1,392.56 lb/yd³ · SG 2.65','prim'],['3/8 in aggregate','1,395.12 lb/yd³ · SG 2.76','prim'],['Water','266.17 lb/yd³','prim'],['Nominal w/c','0.333','calc'],['Absolute-volume gap','7.93%, not measured air','calc']],
    note:'The source file stays with Masons Supply. The field w/c (0.34–0.36) is a separate record.',go:['#/field','In the Phase I record']},
-  'EPD 607':{sum:'Independently verified environmental product declaration for NewCem slag cement from the Lafarge Seattle plant, the source of the Phase I cement factor.',
-   facts:[['Cement factor','93.4 kg CO₂e per tonne','epd'],['Scope','GWP100 (AR5), modules A1–A3','epd'],['Validity','Issued December 2023; valid to December 2028',''],['Rules','NSF Slag Cement PCR v2.0; ASTM International program operator',''],['Composition','90% GGBFS; 10% gypsum, limestone and cement kiln dust','epd'],['Phase I use','State 1 cement factor. Actual binder mass and delivered-lot match pending','open']],
+  'EPD 607':{sum:'Independently verified environmental product declaration for NewCem slag cement from the Amrize Seattle plant (formerly Lafarge), the source of the cement GWP factor used for Phase I.',
+   facts:[['Cement GWP factor (A1–A3)','93.4 kg CO₂e per tonne','epd'],['Scope','GWP100 (AR5), modules A1–A3','epd'],['Validity','Issued December 2023; valid to December 2028',''],['Rules','NSF Slag Cement PCR v2.0; ASTM International program operator',''],['Composition','90% GGBFS; 10% gypsum, limestone and cement kiln dust','epd'],['Phase I use','State 1 cement GWP factor. Actual binder mass and delivered-lot match pending','open']],
    note:'Available from the program operator, ASTM International. Matching it to the delivered product lot is still open.',go:['#/field','Carbon accounting']},
-  'EUC-FIBER':{sum:'Documentation for the Euclid synthetic macrofiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The fiber quantity is to be counted as actually used.',facts:[['Equivalence','Confirmed by the project lead','rep']],note:'The documentation will be linked when supplied.',go:['#/field','Carbon accounting']},
+  'EUC-FIBER':{sum:'Documentation for the Euclid synthetic macrofiber added to the Phase I pavement after the first panel, supporting the reinforcement equivalence in the carbon comparison. The carbon model counts the 126 lb reported as used (176 kg CO₂e). An earlier worksheet value of 185 kg CO₂e stays on record.',facts:[['Equivalence','Confirmed by the project lead','rep']],note:'The documentation will be linked when supplied.',go:['#/field','Carbon accounting']},
   'NRMCA-PNW-2022':{sum:'Regional benchmark for 4,000 psi concrete, to be used for the mixed-concrete comparison.',facts:[['Status','Value, citation and boundaries to be attached','open']],note:'The mixed-concrete comparison will not be published until the citation is attached.',go:['#/field','Carbon accounting']},
   'PE1-PHOTO':{sum:'Project photographs from the October 2, 2026 placement.',photos:true,note:'Shown on this site as project photographs. Releases for identifiable people, and for reuse outside this site, are being confirmed.',go:['#/field','On the job']},
   'OB-P2-PROT':{sum:'Phase II research protocols. Development objectives, not results.',facts:[['Curing trials','50, 60 and 70°F',''],['Planned additions','BASF HyCon A accelerator; Chryso Daravair air entrainer; curing blankets',''],['Air target','5.5%','']],note:'Phase II plan.',go:['#/field/phase2','Phase II plan']},
@@ -1693,6 +1724,9 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['#/constructability','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.7','2026-12-23','Project lead answers: 14-day strength settled at 2,220 psi (earlier 2,100 psi note superseded); broom finishing given as about 2.5 hours (previously 2:30 to 2:45); fiber 126 lb, 176 kg CO₂e; Phase II targets January 2027, 5.5% air and 550 psi flexural at 14 days; Phase III 4,000 psi at 28 days. Model inventory shown at 26 and 28 yd³.','Project lead, December 23, 2026'],
+  ['1.7','2026-12-23','Wording: cement factor renamed cement GWP factor (A1–A3); laboratory paste set separated from the crew timeline; EPD 607 labeled as a verified EPD for its declared product; fiber-free and Type IL terms made consistent. Graphics 03AR and 03BR and the percentage difference in shrinkage taken down until the comparison mixture has a verified test record; reported values unchanged.','Technical copy review'],
+  ['1.8','2026-12-23','Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.','Project lead; editorial review'],
   ['1.6','2026-12-22','Testing laboratory: the project lead confirmed that the compressive strength and linear shrinkage data were tested by MTC Inc. Sources updated to name MTC Inc. No measured value changed; the original reports are still pending.','Project lead, December 21, 2026'],
   ['1.5','2026-12-20','Display: figures that need source confirmation now carry an under-review marker and a note beside them. The 28-day result (3,110 psi) is shown with the 59-day result. The withdrawn 77.6% carbon estimate and the 4,505 psi transcription error are shown again, each with an explicit Withdrawn or Corrected label. No measured value changed. Structured results added to the data export.','Website revision brief'],
   ['1.4','2026-12-06','Strength: transcription error corrected; now reported as 4,050 psi at 59 days. 14-day value shown as conflicting 2,100 / 2,220 psi until the original C39 record is confirmed.','Project lead correction'],
@@ -1763,13 +1797,13 @@ OB.research={
    limits:'One placement, one crew and one site. Reported volume is a range until tickets and actual thickness are reconciled.',
    related:['PE-P1','OB-TN-001','VIS-29R'],field:['#/field/record','Production record']},
   {id:'OB-RQ-002',title:'When did reported strength exceed 4,000 psi?',program:'alternative-binders',project:'point-edwards-phase-1',topics:['hydration'],binderIds:['sulfated-slag'],stage:'field-demonstrated',verification:'under-review',evidence:'project-reported',
-   display:'{strength-day-28} and {strength-day-59}',measurementRefs:['strength-day-7','strength-day-28','strength-day-59'],conflictingRefs:['strength-day-14-a','strength-day-14-b'],chart:true,
+   display:'{strength-day-28} and {strength-day-59}',measurementRefs:['strength-day-7','strength-day-14-b','strength-day-28','strength-day-59'],chart:true,
    answer:'The first reported test above the 4,000 psi study target was at 59 days. The precise day the mix crossed that threshold is unknown.',
    why:'Many specifications judge strength at 28 days. A binder that gains strength slowly can look deficient at that age and adequate later, so the actual test ages matter.',
    published:'NCSEA’s performance-based specification guidance discusses alternate testing ages. That discussion does not alter the Point Edwards project requirements.',
-   observed:'Fiber-free cylinders were reported at 7, 28 and 59 days. Two 14-day results were reported and differ; they are listed separately and are not averaged or plotted.',
-   next:'Confirm the original report, specimen IDs and curing history. For future trials, separate independent batches from replicate cylinders and identify actual break dates.',
-   check:'Original cylinder report pending. No interpolation of the crossing date.',
+   observed:'Fiber-free cylinders were reported at 7, 14, 28 and 59 days. An earlier 14-day note of 2,100 psi has been replaced by 2,220 psi*.',
+   next:'Obtain the 59-day laboratory report, specimen IDs and curing history. For future trials, separate independent batches from replicate cylinders and identify actual break dates.',
+   check:'59-day laboratory report not on file. No interpolation of the crossing date.',
    limits:'A later break does not establish acceptance at an earlier age. No acceptance conclusion is drawn without the governing project criteria.',
    related:['VIS-27R','MTC-CC-000001-04','OB-DS-PE1','EXT-NCSEA'],field:['#/field/specimens','Strength on the Field page']},
   {id:'OB-RQ-003',title:'Can Phase II reach its proposed strength objective?',program:'alternative-binders',project:'point-edwards-phase-2',topics:['hydration','cold','admix'],binderIds:['sulfated-slag'],stage:'proposed',verification:'under-review',evidence:'proposed',
@@ -1787,7 +1821,7 @@ OB.research={
    answer:'Not yet known. Phase II is planned for about 30 yd³ by ready-mix at an anticipated 40–50°F ambient, with curing protection.',
    why:'Cold slows hydration and stretches the finishing window. Crews need to know how long they will wait between placement and broom finish.',
    published:'Laboratory curing trials at 50, 60 and 70°F are planned as part of the Phase II protocol.',
-   observed:'In Phase I, at about 64–65°F* concrete temperature, broom finishing began at 2 h 30 min and was complete by 2 h 45 min, as reported.',
+   observed:'In Phase I, at about 64–65°F* concrete temperature, broom finishing took place at about 2.5 hours after the start of placement, as reported.',
    next:'Log ambient, mixture and slab temperatures with the clock times for discharge, screeding, floating, edging and broom finish, alongside crew ratings.',
    check:'Distinguish ambient conditions, lab cure settings and actual slab temperatures.',
    limits:'Laboratory cure temperatures are not slab temperatures. Phase I timing came from warmer conditions.',
@@ -1803,14 +1837,14 @@ OB.research={
    limits:'The published binder, paste specimens and 20°C curing differ from Point Edwards concrete in winter. No dosage on this site is a field instruction.',
    related:['EXT-SSC-ALK','EXT-EN15743','OB-P2-PROT'],field:['#/field/phase2','Phase II plan']},
   {id:'OB-RQ-006',title:'Can air remain stable through delivery?',program:'alternative-binders',project:'point-edwards-phase-2',topics:['admix','dur','cold'],binderIds:['sulfated-slag'],stage:'proposed',verification:'under-review',evidence:'proposed',
-   display:'Trial proposed · target 5.5%*',
-   answer:'Not yet known. Phase I was not air-entrained (1.3% air measured). Phase II proposes a 5.5%* air target.',
+   display:'Trial proposed · target 5.5%',
+   answer:'Not yet known. Phase I was not air-entrained (1.3% air measured). Phase II proposes a 5.5% air target.',
    why:'Entrained air protects pavement against freeze-thaw, but delivery time, temperature and other admixtures can change it.',
    published:'No comparable study identified in the sources reviewed (this site’s library, December 2026).',
    observed:'MTC measured 1.3% air in the Phase I field sample, without air entrainment.',
    next:'Sample air at the plant and at discharge, record elapsed time and temperature, and confirm the product and permitted range first.',
-   check:'Confirm the target, permitted range, sampling locations and product before displaying criteria.',
-   limits:'The air entrainer has been named two ways in project records. Whether 5.5% is a single target or the middle of a range is being confirmed.',
+   check:'Confirm the permitted range, sampling locations and product before displaying criteria.',
+   limits:'The air entrainer has been named two ways in project records.',
    related:['OB-P2-PROT','PE-P2'],field:['#/field/phase2','Phase II plan']},
   {id:'OB-RQ-007',title:'How does the pavement resist deicer scaling?',program:'alternative-binders',project:'program-wide',topics:['dur','cold'],binderIds:['sulfated-slag'],stage:'proposed',verification:'not-applicable',evidence:'proposed',
    display:'Comparable field evidence sought',opportunity:'OB-RO-001',
@@ -1826,7 +1860,7 @@ OB.research={
    display:'Inventory under review',
    answer:'No current reduction has been established. The earlier 77.6% estimate is withdrawn while quantities, fiber and the benchmark are reconciled.',
    why:'A carbon figure only means something for equivalent work: the same function, reinforcement basis and assessment period.',
-   published:'EPD 607 gives the slag cement factor (93.4 kg CO₂e per tonne, A1–A3). Matching it to the delivered lot is open.',
+   published:'EPD 607 gives the slag cement GWP factor (93.4 kg CO₂e per tonne, A1–A3). Matching it to the delivered lot is open.',
    observed:'Withdrawn estimate: 77.6%*, from an earlier model on a 30 yd³ basis. It is kept in the history only.',
    next:'Publish the three-state inventory (cement, mixed concrete, placed pavement) once actual quantities, fiber use and the regional benchmark citation are attached.',
    check:'Earlier estimate withdrawn. Link to the dated reconciliation record.',
@@ -1847,7 +1881,7 @@ OB.research={
    answer:'Fiber-free prisms reported low shrinkage, but the comparison mixture’s data and conditioning details have not been reviewed.',
    why:'Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.',
    published:'Not yet reviewed for this binder.',
-   observed:'0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type I-L comparator at 0.065% under reportedly similar temperatures.',
+   observed:'0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type IL cement comparator at 0.065% under reportedly similar temperatures.',
    next:'Obtain the comparator data, conditioning details and repeat specimens; keep field crack surveys as a separate record.',
    check:'Obtain comparator data and conditioning details. Avoid translating prism results into crack reduction.',
    limits:'A prism result is not a measured reduction in field cracking.',
@@ -1869,11 +1903,11 @@ OB.research={
    ['Chemistry','Generic research term: sulfate-activated slag. Constituent names, mass basis, sulfate source and any clinker content are pending supplier confirmation. Confidential formulations are not published.','pending'],
    ['Production','Phase I: dry materials in supersacks, mixed in a BlendPlants mobile plant beside the pour. Phase II: planned ready-mix delivery.','project'],
    ['Constituents and ranges','Proposed Phase II formulation 75/25*. Composition and meaning of the proportions pending supplier confirmation.','pending'],
-   ['Applications','Phase I: site-mixed driveway pavement, nominal 5 in. No structural application is claimed.','project'],
-   ['Workability and curing','Reported in Phase I: longer working time than typical Type IL concrete, familiar finishing, broom finish 2:30–2:45 after placement, no chemical admixtures.','project'],
-   ['Strength by actual age','{strength-day-7}, {strength-day-28}, {strength-day-59}. The two 14-day reports differ and are not used.','project'],
+   ['Applications','Phase I: site-mixed roadway pavement, nominal 5 in. No structural application is claimed.','project'],
+   ['Workability and curing','Reported in Phase I: longer working time than typical Type IL concrete, familiar finishing, broom finish about 2.5 hours after the start of placement, no chemical admixtures.','project'],
+   ['Strength by actual age','{strength-day-7}, {strength-day-14-b}, {strength-day-28}, {strength-day-59}.','project'],
    ['Durability','Not recorded. Freeze-thaw, scaling, abrasion and carbonation have not been tested (see OB-RQ-007).','none'],
-   ['EPDs','EPD 607 (NewCem slag cement, Lafarge Seattle): 93.4 kg CO₂e per tonne, A1–A3. Its match to the delivered product lot is still open.','supplier'],
+   ['EPDs','EPD 607 (NewCem slag cement, Amrize Seattle): 93.4 kg CO₂e per tonne, A1–A3. Its match to the delivered product lot is still open.','supplier'],
    ['Limitations','One placement. Supplier documents and independent measurements are kept separate below. A paper about a different binder is not direct proof for Point Edwards.','note'],
    ['Standards','EN 15743:2010+A1:2015 defines supersulfated cement. Conformance has not been assessed; the full standard must be reviewed before any blending or conformance statement.','ref'],
    ['Unanswered questions','Exact composition and lot match; early strength in cold weather; air stability; deicer scaling; long-term performance.','pending']],
@@ -1925,7 +1959,7 @@ $('#homeKpis').innerHTML=P.kpis.map((k,i)=>`<div class="kpi"><b aria-describedby
 $('#reportedObs').innerHTML=P.observations.map(o=>`<div><b>${esc(o[0])}</b>${esc(o[1])}</div>`).join('');
 const measures=[
  ['1','Constructability','How well it works','Scored from Phase II','Phase I is the descriptive baseline. Local 528 and GLY scoring starts in Phase II.',true],
- ['2','Performance','Whether it meets requirements','3,110* / 4,050* psi','Reported at 28 and 59 days; original cylinder report pending. 430 psi flexural from one 14-day beam; 0.022%* free shrinkage at 56 days.',false],
+ ['2','Performance','Whether it meets requirements','3,110* / 4,050* psi','Reported at 28 and 59 days; no laboratory report on file yet for 59 days. 430 psi flexural from one 14-day beam; 0.022%* free shrinkage at 56 days.',false],
  ['3','Economics','What it costs to install','Documented in Phase II','Installed cost, production rates and labor will be documented.',true],
  ['4','Carbon','Its documented footprint','After reconciliation','Three-state accounting framework in place. Withdrawn estimate: 77.6%*, pending reconciliation of quantities, fiber use and benchmark.',true]];
 const mHtml=measures.map(m=>`<div class="ms${m[5]?' pend':''}"><div class="n">Measure ${m[0]}</div><h3>${m[1]}</h3><div class="q">${m[2]}</div><div class="v">${flg(m[3])}</div><div class="c">${flg(m[4])}</div></div>`).join('');
@@ -1933,12 +1967,12 @@ $('#measuresCon').innerHTML=mHtml;
 $('#recTable tbody').innerHTML=P.record.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`).join('');
 $('#corrections').innerHTML='<h3 style="margin:32px 0 4px">Corrections, conflicts and withdrawn figures</h3>'+P.corrections.map(c=>`<div class="corr"><b><span class="wd">${esc(c[0])}</span>${flg(c[1])}</b> ${flg(c[2])}</div>`).join('');
 /* timeline */
-{const max=280,pc=m=>(m/max*100).toFixed(2)+'%';
- let h='<div class="ticks" aria-hidden="true">'+[0,30,60,90,120,150,180,210,240,270].map(m=>`<span style="left:${pc(m)}">${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}</span>`).join('')+'</div><div class="ax"></div>';
+{const max=190,pc=m=>(m/max*100).toFixed(2)+'%';
+ let h='<div class="ticks" aria-hidden="true">'+[0,30,60,90,120,150,180].map(m=>`<span style="left:${pc(m)}">${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}</span>`).join('')+'</div><div class="ax"></div>';
  h+=P.timeline.map(([l,a,b,k])=>{const left=a/max*100,w=Math.max((b-a)/max*100,.6);const right=left+w>62;return `<div class="row"><i class="${k}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%"></i><em style="${right?`right:${(100-left+1).toFixed(2)}%`:`left:${(left+w+1).toFixed(2)}%`}">${esc(l)}</em></div>`}).join('');
  $('#timeline').innerHTML=h}
 /* carbon */
-$('#carbonHead').innerHTML=`<div class="corr" style="margin-top:16px"><b><span class="wd">Withdrawn estimate</span>${flg(C.withdrawn[0])} reduction.</b> ${esc(C.withdrawn[1])}</div><p style="margin-top:18px">${esc(C.method)}</p><div class="corr" style="margin-top:16px"><b>${esc(C.status)}</b>Before any comparison is published we will confirm:</div><ul class="sm" style="padding-left:20px;margin:8px 0 0">${C.reconcile.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="xs mut" style="margin-top:12px">${esc(C.benchmark)}. ${esc(C.notLCA)} Cement factor ${tag('epd')} EPD 607, 93.4 kg CO₂e/t.</p>`;
+$('#carbonHead').innerHTML=`<div class="corr" style="margin-top:16px"><b><span class="wd">Withdrawn estimate</span>${flg(C.withdrawn[0])} reduction.</b> ${esc(C.withdrawn[1])}</div><p style="margin-top:18px">${esc(C.method)}</p><div class="corr" style="margin-top:16px"><b>${flg(C.range.text)}</b>${esc(C.range.note)}</div><div class="corr" style="margin-top:16px"><b>${esc(C.status)}</b>Before any comparison is published we will confirm:</div><ul class="sm" style="padding-left:20px;margin:8px 0 0">${C.reconcile.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="xs mut" style="margin-top:12px">${esc(C.benchmark)}. ${esc(C.notLCA)} Cement GWP factor (A1–A3) ${tag('epd')} EPD 607, 93.4 kg CO₂e/t for its declared product; match to the delivered binder is still open.</p>`;
 /* library + quick view */
 {const tb=$('#libTable tbody');let f='all';
  const draw=()=>{tb.innerHTML=OB.library.filter(r=>OB.releases[r[4]][0]==='pub').map(r=>{const rel=OB.releases[r[4]];return `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="rel ${rel[0]}">${rel[1]}</span> <button class="sbtn qvb" data-qv="${esc(r[0])}" type="button" aria-haspopup="dialog">Quick view</button></td></tr>`}).join('');
@@ -2040,7 +2074,10 @@ window.addEventListener('hashchange',route);route();
 {const nv=document.querySelector('.nav');const setH=()=>nv&&document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();addEventListener('resize',setH)}
 /* ---------- nav drawer ---------- */
 const btn=$('#menuBtn'),dr=$('#drawer');
-btn.addEventListener('click',()=>{const o=dr.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+/* the open drawer fills only the space left under the header and scrolls inside it */
+const fitDrawer=()=>{dr.style.maxHeight='';if(dr.classList.contains('open'))dr.style.maxHeight=Math.max(120,window.innerHeight-dr.getBoundingClientRect().top)+'px'};
+btn.addEventListener('click',()=>{const o=dr.classList.toggle('open');btn.setAttribute('aria-expanded',o);dr.scrollTop=0;fitDrawer()});
+window.addEventListener('resize',fitDrawer);window.addEventListener('scroll',fitDrawer,{passive:true});
 dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dr.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){dr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 /* skip link: move focus to the main content without changing the route */
@@ -2099,7 +2136,7 @@ addEventListener('hashchange',joinCat);joinCat();
 const CATS=[
  {id:'consistency',name:'Batch consistency',hint:'Water / slump / uniformity'},{id:'place',name:'Placeability',hint:'Spread / consolidate'},
  {id:'screed',name:'Screedability',hint:'Grade / passes'},{id:'bleed',name:'Bleeding and timing',hint:'Waiting / interference'},
- {id:'window',name:'Working window',hint:'Usable time / moldability'},{id:'finish',name:'Finishability',hint:'Closure / drag / fibers'},
+ {id:'window',name:'Working window',hint:'Usable placing and finishing time'},{id:'finish',name:'Finishability',hint:'Closure / drag / fibers'},
  {id:'joints',name:'Jointing and surface quality',hint:'Edges / texture / cuts'},{id:'labor',name:'Crew productivity',hint:'Labor / delays / rework'}];
 const ANCHORS={5:'Substantially better than reference',4:'Somewhat better',3:'Comparable; normal effort',2:'More challenging; extra effort or delay',1:'Unacceptable for the intended workflow'};
 const display1=x=>x==null||!isFinite(x)?null:(Math.round(x*10+1e-9)/10).toFixed(1);
@@ -2418,7 +2455,7 @@ const BEATS=[[0,'A lot-numbered supersack of dry, pre-proportioned material empt
  [12.4,'Magnesium bullfloat at about 1:30. Bleeding continued for about 90 minutes',3,1],
  [14.4,'Second float at 2:00, after bleeding subsided',3,2],
  [16.4,'Edged and Fresno-finished at 2:15; joints tooled on 11 ft intervals',3,3],
- [18.4,'Medium nylon broom finish at 2:30 to 2:45',3,4],
+ [18.4,'Medium nylon broom finish at about 2.5 hours',3,4],
  [20.4,'Then covered with curing blankets',3,5]];
 const beatAt=t=>{let b=0;for(let i=0;i<BEATS.length;i++)if(t>=BEATS[i][0])b=i;return b};
 /* boom angle (deg) and telescope extension; hook = boom tip + 16 */
@@ -2558,7 +2595,7 @@ window.__obScene={render,still,cam,K,toggle,seek,LOOP};
    Earlier master-library graphics (04, 05, 07, 08, 10–13, 17, 18, 25 …) were not supplied to this build. */
 const OBV={
  dir:'media/graphics/2026-12-06/',rev:'Rev. Dec 6, 2026',
- ev:{measured:['prim','Measured'],reported:['rep','Project-reported'],calculated:['calc','Calculated'],illustrative:['ill','Illustrative'],proposed:['pro','Proposed']},
+ ev:{measured:['prim','Measured'],epd:['epd','Verified EPD (declared product)'],reported:['rep','Project-reported'],calculated:['calc','Calculated'],illustrative:['ill','Illustrative'],proposed:['pro','Proposed']},
  items:{
  '33':{t:'Total installed construction value',f:'33_Total_Installed_Construction_Value.png',ev:'proposed',st:'Concept / education',
   alt:'Diagram: four boxes surround a central label, Total installed construction value. Engineering: required strength, serviceability, durability. Environmental: installed carbon, whole-life impacts. Economics: installed cost; labor, repair, ownership. Construction: consistency, workability, productivity, quality.',
@@ -2585,16 +2622,6 @@ const OBV={
   cap:'Crack resistance depends on stress development as well as resistance.',
   q:'Conceptual mechanics, not a design equation or a quantified prediction of field cracking. Stress depends on restraint, creep, stiffness, thermal history and age; verify with appropriate testing.',
   src:'Reported shrinkage comparison; proposed explanatory framework.',rel:['OB-TI-001','OB-TI-007','VIS-03AR']},
- '03AR':{t:'Dimensional stability without fibers',f:'03AR_Shrinkage_Fiber_Free.png',ev:'reported',st:'Preliminary / project-reported',
-  alt:'Horizontal bars: conventional Type I-L comparison, 650 microstrain (0.065% linear shrinkage); Point Edwards fiber-free prisms, 220 microstrain (0.022%). Relative difference in reported shrinkage: 66.15% lower.',
-  cap:'Reported 56-day prism comparison. The Point Edwards prisms were unreinforced.',
-  q:'Comparator records, conditioning, reinforcement status and replication require verification. Lower measured free shrinkage is not an equivalent reduction in field cracking.',
-  src:'Project-reported shrinkage comparison; fiber clarification, December 2026.',rel:['PE-P1','OB-TI-001','VIS-03BR']},
- '03BR':{t:'What free shrinkage means over 11 feet',f:'03BR_Pavement_Free_Contraction_11ft.png',ev:'calculated',st:'Illustrative calculation / conditional inputs',
-  alt:'Calculated free contraction over an unrestrained 11-foot length. Type I-L comparison at 650 microstrain: 0.0858 in (2.18 mm). Point Edwards fiber-free prisms at 220 microstrain: 0.0290 in (0.74 mm). Difference: 0.0568 in (1.44 mm). Movement exaggerated.',
-  cap:'Calculated example, not a measured panel displacement.',
-  q:'Free contraction = length × strain (132 in × reported strain). The graphic exaggerates movement and does not show field crack width. Restraint, temperature, creep, joints and tensile capacity govern field response.',
-  src:'Calculation from the reported 650 and 220 µε values.',rel:['VIS-03AR','OB-TI-001','OB-TI-007']},
  '09R':{t:'Initial carbon is not whole-life carbon',f:'09R_Initial_Carbon_vs_Service_Life.png',ev:'illustrative',st:'Hypothetical / education',
   alt:'Hypothetical pavement A: 100 kg CO2e per square metre over 25 years, 4.00 per year. Hypothetical pavement B: 130 kg over 50 years, 2.60 per year. Annualized initial embodied carbon, hypothetical screening only.',
   cap:'Hypothetical, functionally equivalent pavements. Not Point Edwards results.',
@@ -2613,7 +2640,7 @@ const OBV={
  '27R':{t:'Phase I strength development',f:'27R_Corrected_Strength_Fiber_Free.png',ev:'reported',st:'Project-reported',
   alt:'Chart of project-reported compressive strength of fiber-free cylinders: 1,470 psi at 7 days, 3,110 psi at 28 days and a reported 4,050 psi at 59 days.',
   cap:'Project-reported results from fiber-free cylinders.',
-  q:'Under review: 3,110 psi at 28 days and 4,050 psi at 59 days are reported; the original C39 report is pending. Corrected: an earlier 4,505 psi figure was a transcription error. The two 14-day reports (2,100 and 2,220 psi) differ, so no 14-day point is plotted.',
+  q:'Under review: 3,110 psi at 28 days and 4,050 psi at 59 days are reported; no laboratory report is on file yet for 59 days. Corrected: an earlier 4,505 psi figure was a transcription error. The graphic was drawn before the 14-day result was settled at 2,220 psi*, so its footnote about 14-day values is out of date.',
   src:'Project lead correction and fiber clarification; Phase I records as supplied.',rel:['PE-P1','MTC-CC-000001-04','OB-TI-001']},
  '29R':{t:'Water starts the clock',f:'29R_Water_Starts_the_Clock_Two_Routes.png',ev:'illustrative',st:'Concept / education',
   alt:'Two production routes. Conventional ready-mix (Phase II planned): batch at plant, add water, truck transit, place and finish. Site batching (Phase I completed; Phase III planned): qualify inputs, move dry inputs, add water on site, place and finish. In both, hydration begins when water contacts the binder.',
@@ -2649,7 +2676,7 @@ const PH=['Point Edwards Phase I','Point Edwards Phase II (planned)','Point Edwa
 const DL='David Landrey, CDT, LEED AP, Masons Supply';
 const L=[
  {id:'PE-P1',c:'field',kind:'Results',t:'Point Edwards Place, Phase I: field baseline',ph:0,au:'Point Edwards Place Collaborative; technical lead '+DL,d:'2026-10-02 placement · record rev 1.4, 2026-12-06',v:'1.4',ev:'reported',st:'public',ap:'Public record; individual sources labeled',
-  ab:'Site-batched driveway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.',
+  ab:'Site-batched roadway pavement, 1,860 ft² and 26–28 yd³ as latest reported, made with a sulfated slag cement and no added chemical admixtures. Strength cylinders, shrinkage prisms and the first panel were fiber-free; later panels had synthetic macrofiber. A preliminary field baseline with ongoing monitoring, not a randomized or side-by-side trial.',
   src:['Phase I record on this site, every value with its evidence label','MTC field-sample and test records (as listed)'],rel:['OB-DS-PE1','VIS-27R','VIS-03AR','VIS-30','VIS-14R','PE-P2'],go:['#/field','Open the Phase I record'],
   hist:[['2026-12-06','Fiber-free baseline, strength reported at 59 days, conflicting 14-day values and carbon reconciliation note.'],['2026-12-03','Volume 30 → 26–28 yd³; flexural, fresh-property and timing records added.']]},
  {id:'PE-P2',c:'field',kind:'Plan',t:'Point Edwards Phase II: cold-weather research plan',ph:1,au:'Point Edwards Place Collaborative',d:'Planned',v:'Plan',ev:'proposed',st:'planned',ap:'Plan only; no results',
@@ -2672,13 +2699,13 @@ const L=[
  {id:'OB-TI-008',c:'ti',kind:'Editorial',t:'OB-TI-008 · Laboratory to field scale-up',ph:3,au:'OpenBatch',d:'Proposed',v:'Metadata only',ev:'proposed',st:'planned',ap:'Not written',ab:'Proposed article on progressive scale-up from laboratory batches to field production.',src:[],rel:['VIS-15R','PE-P1'],hist:[['2026-12-06','Metadata-only entry created.']]},
  {id:'OB-TI-009',c:'ti',kind:'Editorial',t:'OB-TI-009 · The Missing Voice in Concrete Research: The Cement Mason',ph:0,au:DL+' (proposed)',d:'Proposed',v:'Metadata only',ev:'proposed',st:'planned',ap:'Not written',ab:'Proposed article on why the people who place and finish concrete belong in material evaluation, with Local 528 participation central.',src:['Speaking topic 06'],rel:['OB-FCI-001','VIS-15R'],hist:[['2026-12-06','Metadata-only entry created.']]},
  {id:'OB-TI-010',c:'ti',kind:'Editorial',t:'OB-TI-010 · The Future of Low-Carbon Concrete',ph:3,au:DL+' (proposed)',d:'Proposed',v:'Metadata only',ev:'proposed',st:'planned',ap:'Not written',ab:'Proposed article on where binders, manufacturing and carbon accounting are heading.',src:['Speaking topic 08'],rel:['VIS-34'],hist:[]},
- {id:'EPD-607',c:'chem',kind:'Reference',t:'EPD 607 · Slag cement, Lafarge Seattle (93.4 kg CO₂e/t, A1–A3)',ph:3,au:'ASTM International (program operator)',d:'Issued Dec 2023 · valid to Dec 2028',v:'Issued',ev:'measured',st:'external',ap:'Independently verified EPD',ab:'Environmental product declaration for NewCem slag cement from the Lafarge Seattle plant; source of the cement factor in the State 1 framework. Applicability to the delivered Phase I lot is still being confirmed.',src:['Available from the program operator, ASTM International'],rel:['OB-CARB-FW','VIS-14R'],hist:[]},
+ {id:'EPD-607',c:'chem',kind:'Reference',t:'EPD 607 · Slag cement, Amrize Seattle (93.4 kg CO₂e/t, A1–A3)',ph:3,au:'ASTM International (program operator)',d:'Issued Dec 2023 · valid to Dec 2028',v:'Issued',ev:'epd',st:'external',ap:'Independently verified EPD (declared product)',ab:'Environmental product declaration for NewCem slag cement from the Amrize Seattle plant (formerly Lafarge); source of the cement GWP factor in the State 1 framework. Applicability to the delivered Phase I lot is still being confirmed.',src:['Available from the program operator, ASTM International'],rel:['OB-CARB-FW','VIS-14R'],hist:[]},
  {id:'OB-FCI-001',c:'con',kind:'Method',t:'Field Constructability Index (OB-FCI-001)',ph:1,au:'OpenBatch, for Local 528 / GLY review',d:'v0.1',v:'0.1 proposed pilot',ev:'proposed',st:'review',ap:'Pilot protocol under trade review',ab:'Experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor. Not an ASTM or ACI standard. Phase I is not rated after the fact.',src:['Protocol document'],rel:['OB-TI-009','PE-P2'],go:['#/constructability','Open the field scorecard'],hist:[]},
  {id:'OB-P2-PROT',c:'meth',kind:'Method',t:'Phase II research protocols (50 / 60 / 70°F curing)',ph:1,au:'OpenBatch',d:'December 2026',v:'Plan',ev:'proposed',st:'review',ap:'Plan only; no results',ab:'Laboratory curing at 50, 60 and 70°F, an accelerator, air entrainment to 5.5% and thermal protection. Development objectives, not results.',src:[],rel:['PE-P2'],hist:[]},
  {id:'OB-METH-LF',c:'meth',kind:'Method',t:'Controlled laboratory experiments and integrated field trials',ph:3,au:'OpenBatch',d:'December 2026',v:'Statement',ev:'proposed',st:'review',ap:'Method statement',ab:'Laboratory experiments isolate cause and effect; integrated field trials show system behavior. A consistent core crew followed by independent replication is a proposed methodology, not a completed one.',src:['Project lead research design'],rel:['VIS-15R','OB-FCI-001'],hist:[]},
  {id:'OB-CARB-FW',c:'env',kind:'Framework',t:'Three-state carbon accounting framework',ph:0,au:'OpenBatch',d:'2026-12-06',v:'Framework; numbers held',ev:'proposed',st:'review',ap:'Framework under review; no current reduction claim',ab:'Cement, mixed concrete and placed pavement are reported as separate states. The earlier calculation on a 30 yd³ basis is superseded for current reporting and kept only as a private historical record. Binder identity, EPD applicability, system boundary, reference equivalence and the actual inventory must be confirmed first.',src:['EPD 607','Reported quantities, December 2026'],rel:['VIS-14R','VIS-31','EPD-607','OB-TI-005'],go:['#/field','Carbon accounting on the Field page'],hist:[['2026-12-06','Public reduction percentage withdrawn pending reconciliation.']]},
  {id:'OB-DS-PE1',c:'field',kind:'Results',t:'Phase I dataset (JSON)',ph:0,au:'OpenBatch (this site)',d:'2026-12-20',v:'1.5',ev:'reported',st:'public',ap:'Public',ab:'The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history.',src:['This site'],rel:['PE-P1'],go:['#/research','Download from Research'],hist:[['2026-12-20','Revision 1.5: under-review markers, structured results with numeric values, withdrawn and corrected figures labeled.'],['2026-12-06','Revision 1.4.']]},
- {id:'MTC-CC-000001-04',c:'field',kind:'Results',t:'Compressive strength series 8843 (ASTM C39)',ph:0,au:'MTC Inc.',d:'2026',v:'-04',ev:'reported',st:'hold',ap:'Original report pending',ab:'Third-party compressive strength series for the fiber-free Phase I cylinders.',src:['Reported by the project lead'],rel:['VIS-27R','PE-P1'],hist:[]},
+ {id:'MTC-CC-000001-04',c:'field',kind:'Results',t:'Compressive strength series 8843 (ASTM C39)',ph:0,au:'MTC Inc.',d:'2026',v:'-04',ev:'reported',st:'hold',ap:'Private until MTC approves publication',ab:'Third-party compressive strength series for the fiber-free Phase I cylinders.',src:['Reported by the project lead'],rel:['VIS-27R','PE-P1'],hist:[]},
  {id:'MTC-26B168-MOR',c:'field',kind:'Results',t:'Modulus of rupture, ASTM C78 (one 14-day beam)',ph:0,au:'MTC Inc.',d:'Oct 2026',v:'000001-00',ev:'measured',st:'hold',ap:'Publication permission required from MTC',ab:'Third-party flexural test of one field-sampled beam. The beam’s fiber content is unconfirmed.',src:['MTC report (private)'],rel:['VIS-02R','PE-P1'],hist:[]},
  {id:'EXT-LCCTF',c:'meth',kind:'Reference',t:'Lower Carbon Concrete Guide, 2025 Edition',ph:3,au:'Lower Carbon Concrete Task Force',d:'2025',v:'2025 Edition',ev:'illustrative',st:'external',ap:'External publication; citation details to be attached',ab:'Guidance for specifiers on best practices for lower-carbon concrete through design, specification, procurement and construction. Cited as external reading; no partnership or endorsement implied.',src:['Publisher’s edition; link to be attached'],rel:['OB-TI-000'],hist:[]},
  {id:'EXT-NEU',c:'meth',kind:'Reference',t:'Materials guide, Mary Christiansen, Northeastern University',ph:3,au:'Mary Christiansen, Northeastern University',d:'—',v:'—',ev:'illustrative',st:'external',ap:'External reference',ab:'University materials-science guidance referenced in graphic 15R. Distinct from the Collaborative’s field approach; no affiliation, authorship or endorsement implied.',src:['Webinar summary supplied to OpenBatch'],rel:['VIS-15R'],hist:[]},
@@ -2687,6 +2714,8 @@ const L=[
  {id:'PE1-PHOTO',c:'vis',kind:'Photographs',t:'Phase I field photographs',ph:0,au:'Project team',d:'2026-10-02',v:'—',ev:'measured',st:'review',ap:'Releases for identifiable people and reuse being confirmed',ab:'Photographs from the October 2, 2026 placement, shown on this site as project photographs. A library gallery will follow approval.',src:[],rel:['PE-P1'],hist:[]},
  {id:'OB-SPK',c:'edu',kind:'Education',t:'Speaking & Industry Education: eight proposed talks',ph:3,au:DL,d:'December 2026',v:'Review',ev:'proposed',st:'review',ap:'Speaking topics and booking',ab:'Keynotes, seminars, workshops, conferences, webinars and panels drawing on the Point Edwards record.',src:[],rel:['OB-KIT','VIS-33','VIS-29R'],go:['#/speaking','Speaking & Education'],hist:[]},
  {id:'OB-KIT',c:'edu',kind:'Education',t:'Speaker media kit',ph:3,au:DL,d:'2026-12-06',v:'Coming soon',ev:'proposed',st:'review',ap:'Coming soon',ab:'Biography, presentation topics and a suggested introduction.',src:[],rel:['OB-SPK'],go:['#/speaking/profile','Speaker profile'],hist:[]},
+ {id:'VIS-03AR',c:'vis',also:'con',kind:'Visual',t:'Dimensional stability without fibers (graphic 03AR)',ph:0,au:'OpenBatch',d:'2026-12-06',v:'03AR',ev:'reported',st:'hold',ap:'Held until the comparison mixture has a verified test record',ab:'Graphic held. It is listed here as a title only; the file is not posted.',src:[],rel:['PE-P1','OB-TI-001','VIS-03BR'],hist:[['2026-12-23','Taken down: the comparison mixture has no verified test record. The reported values stay in the Phase I record.'],['2026-12-06','Added from the December 6, 2026 visual update.']]},
+ {id:'VIS-03BR',c:'vis',also:'con',kind:'Visual',t:'What free shrinkage means over 11 feet (graphic 03BR)',ph:0,au:'OpenBatch',d:'2026-12-06',v:'03BR',ev:'reported',st:'hold',ap:'Held until the comparison mixture has a verified test record',ab:'Graphic held. It is listed here as a title only; the file is not posted.',src:[],rel:['VIS-03AR','OB-TI-001','OB-TI-007'],hist:[['2026-12-23','Taken down: the comparison mixture has no verified test record. The reported values stay in the Phase I record.'],['2026-12-06','Added from the December 6, 2026 visual update.']]},
  {id:'VIS-02R',c:'vis',kind:'Visual',t:'Flexure: an observation worth investigating (graphic 02R)',ph:0,au:'OpenBatch',d:'2026-12-06',v:'02R',ev:'measured',st:'hold',ap:'Held for author approval, the original cylinder record, beam fiber status and MTC permission',ab:'Graphic held. It is listed here as a title only; the file is not posted.',src:[],rel:['MTC-26B168-MOR','OB-TI-001'],hist:[['2026-12-06','Replaces earlier graphic 02 once approved.']]},
  {id:'EXT-SSC-ALK',c:'chem',kind:'Reference',kd:'Published research (laboratory)',t:'Study on Sustainable Application of Low-Carbon Supersulfated Cement with Alkanolamines',ph:3,au:'Zhou, R.; Jin, B.; Wu, S.; Fan, S.; Hang, F.; Chen, H. (Zhejiang University)',d:'4 April 2024 · Sustainability 16(7), 3008',v:'doi:10.3390/su16073008',ev:'illustrative',st:'external',ap:'Open-access journal article',
   ab:'Laboratory study of three alkanolamines (TEA, DEIPA, TIPA; 0.02–0.08%) in a supersulfated cement paste of 80% slag, 15% desulfurization gypsum and 5% clinker, cured at 20°C. TEA and DEIPA raised 3- and 28-day paste strength. A different binder and curing regime from Point Edwards: background for OB-RQ-005, not proof for the project, and not a field dosage.',
@@ -2695,8 +2724,8 @@ const L=[
   ab:'European standard that defines supersulfated cement, its constituents and their proportions, and its conformity criteria. Only the national-body preview was reviewed. The full text must be reviewed before any blending or conformance statement; the Point Edwards binder has not been assessed against it.',
   src:['SIST public preview of the identical national adoption (reviewed December 20, 2026: title page, foreword and scope)'],rel:['EXT-SSC-ALK','EXT-NCSEA'],go:['https://preview.sist.si/sist-preview/59508/8a4adcf985154a6083b4f089f3eeb8f0/SIST-EN-15743-2010-A1-2015.pdf','Open source'],hist:[['2026-12-20','Added for the Alternative Binder Validation program.']]}
 ];
-const VCOL={'30':'field','27R':'field','03AR':'con','03BR':'con','32':'con','29R':'mfg','14R':'env','31':'env','09R':'env','33':'env','34':'edu','15R':'meth'};
-Object.entries(OBV.items).forEach(([k,v])=>L.push({id:'VIS-'+k,c:'vis',also:VCOL[k],kind:'Visual',vis:k,t:v.t+' (graphic '+k+')',ph:['30','27R','03AR','03BR','14R'].includes(k)?0:3,au:'OpenBatch',d:'2026-12-06',v:k,ev:v.ev,st:'review',ap:'OpenBatch graphic',ab:v.cap+' '+v.q,src:[v.src],rel:v.rel,hist:[['2026-12-06','Added from the December 6, 2026 visual update.']]}));
+const VCOL={'30':'field','27R':'field','32':'con','29R':'mfg','14R':'env','31':'env','09R':'env','33':'env','34':'edu','15R':'meth'};
+Object.entries(OBV.items).forEach(([k,v])=>L.push({id:'VIS-'+k,c:'vis',also:VCOL[k],kind:'Visual',vis:k,t:v.t+' (graphic '+k+')',ph:['30','27R','14R'].includes(k)?0:3,au:'OpenBatch',d:'2026-12-06',v:k,ev:v.ev,st:'review',ap:'OpenBatch graphic',ab:v.cap+' '+v.q,src:[v.src],rel:v.rel,hist:[['2026-12-06','Added from the December 6, 2026 visual update.']]}));
 window.OBLIB=L;
 const byId=Object.fromEntries(L.map(r=>[r.id,r]));
 /* controls */
@@ -2841,17 +2870,17 @@ function wireDash(){if(!$('#rpDash'))return;
  $('#dClear').onclick=clr;$('#rpDash').addEventListener('click',e=>{if(e.target.closest('[data-dclear]'))clr()});drawDash()}
 
 /* ---- strength chart for OB-RQ-002, drawn from the dataset ---- */
-function strengthChart(){const pts=['strength-day-7','strength-day-28','strength-day-59'].map(M).filter(Boolean);
+function strengthChart(){const pts=['strength-day-7','strength-day-14-b','strength-day-28','strength-day-59'].map(M).filter(Boolean);
  const W=560,H=300,L0=62,R0=24,T0=24,B0=46,xmax=63,ymax=5000;const X=d=>L0+(W-L0-R0)*d/xmax,Y=v=>T0+(H-T0-B0)*(1-v/ymax);
  const grid=[0,1000,2000,3000,4000,5000].map(v=>`<path d="M${L0} ${Y(v)}H${W-R0}" stroke="var(--line)"/><text x="${L0-8}" y="${Y(v)+4}" text-anchor="end">${n(v)}</text>`).join('');
  const xt=[0,7,14,28,59].map(d=>`<text x="${X(d)}" y="${H-B0+18}" text-anchor="middle">${d}</text>`).join('');
  const line=pts.map((p,i)=>(i?'L':'M')+X(p.age_days)+' '+Y(p.value)).join(' ');
  const dots=pts.map(p=>`<circle cx="${X(p.age_days)}" cy="${Y(p.value)}" r="5.5" fill="var(--forest)"/><text x="${X(p.age_days)}" y="${Y(p.value)-12}" text-anchor="middle" font-weight="700" fill="var(--ink)">${n(p.value)}${p.status==='under review'?'*':''}</text>`).join('');
- return `<figure class="rqchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="rqcT rqcD"><title id="rqcT">Reported compressive strength by actual test age</title><desc id="rqcD">${pts.map(p=>n(p.value)+' psi at '+p.age_days+' days').join(', ')}. Study target 4,000 psi. The 14-day reports are not plotted.</desc>
+ return `<figure class="rqchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="rqcT rqcD"><title id="rqcT">Reported compressive strength by actual test age</title><desc id="rqcD">${pts.map(p=>n(p.value)+' psi at '+p.age_days+' days').join(', ')}. Study target 4,000 psi.</desc>
   <g font-size="12" fill="var(--mut)" font-family="Noto Sans,Arial,sans-serif">${grid}${xt}<text x="${(W+L0)/2}" y="${H-8}" text-anchor="middle">Actual test age, days</text><text transform="translate(16 ${(H-B0+T0)/2}) rotate(-90)" text-anchor="middle">psi</text></g>
   <path d="M${L0} ${Y(4000)}H${W-R0}" stroke="var(--amb)" stroke-dasharray="6 5" stroke-width="2"/><text x="${L0+6}" y="${Y(4000)-7}" font-size="12" fill="var(--amb)" font-family="Noto Sans,Arial,sans-serif">4,000 psi study target (reference)</text>
   <path d="${line}" fill="none" stroke="var(--forest)" stroke-width="3"/><g font-size="13" font-family="Noto Sans,Arial,sans-serif">${dots}</g></svg>
-  <figcaption class="sm mut">Straight lines join reported tests and imply no values between them. * Under review: the original cylinder report is needed for the series. The two 14-day reports, ${['strength-day-14-a','strength-day-14-b'].map(M).filter(Boolean).map(p=>n(p.value)+' psi*').join(' and ')}, differ; they are not averaged or plotted.</figcaption></figure>
+  <figcaption class="sm mut">Straight lines join reported tests and imply no values between them. * Under review: the lab’s report stays private until MTC approves publication, and no laboratory report is on file yet for 59 days.</figcaption></figure>
   <div class="scroll"><table class="rtable"><caption class="sr">Strength data behind the chart</caption><thead><tr><th scope="col">Age (days)</th><th scope="col">Reported strength</th><th scope="col">Status</th><th scope="col">Source and note</th></tr></thead><tbody>${RES.filter(r=>r.measure==='Compressive strength').map(r=>`<tr><td>${r.age_days}</td><td>${n(r.value)} psi${r.status==='under review'?'<sup class="fl" aria-hidden="true">*</sup>':''}</td><td>${esc(r.status)}</td><td>${esc(r.source)}. ${esc(r.note)}.</td></tr>`).join('')}</tbody></table></div>
   <p class="sm"><a href="${libHref('VIS-27R')}">Graphic 27R</a> · <a href="${libHref('OB-DS-PE1')}">Project dataset (JSON)</a></p>`}
 
@@ -2875,7 +2904,7 @@ function vProgram(anchor){document.title=prog.title+' · Research Programs · Op
    <div class="cta"><a class="btn lime" href="#/research/programs/${prog.id}/dashboard">Explore the questions</a><a class="btn line" href="#/field">View Point Edwards</a></div></div>
    <figure class="rphoto"><img src="${prog.photo[0]}" alt="${esc(prog.photo[1])}"><figcaption>${esc(prog.photo[2])}</figcaption></figure></div></div></div></section>
  <section class="band"><div class="in"><h2>What we have learned</h2>${legend}
-  <p class="strsum">The team placed 1,860 ft² of driveway pavement in Woodway, Washington, on October 2, 2026. Reported compressive strength was <b>${flg(fmt('strength-day-28'))}</b> and <b>${flg(fmt('strength-day-59'))}</b> against a 4,000 psi study target. The next question is how a revised mixture will perform through winter delivery, finishing and curing.</p>
+  <p class="strsum">The team placed 1,860 ft² of roadway pavement in Woodway, Washington, on October 2, 2026. Reported compressive strength was <b>${flg(fmt('strength-day-28'))}</b> and <b>${flg(fmt('strength-day-59'))}</b> against a 4,000 psi study target. The next question is how a revised mixture will perform through winter delivery, finishing and curing.</p>
   <p class="sm mut">* Under review. Both results were reported for fiber-free cylinders. The original compressive strength report remains to be confirmed. A later break does not establish acceptance at an earlier age.</p>
   <p class="sm"><b>Current decision:</b> Phase I is the baseline. Phase II is planned as a cold-weather trial; its criteria will be confirmed before they are published.</p></div></section>
  <section class="band" style="background:var(--sf2)" id="dashboard" aria-labelledby="h-dash"><div class="in"><h2 id="h-dash">Research questions</h2><p class="sm mut">Every question in research order. No composite score or progress estimate: each question shows its own stage and evidence.</p>${dashHTML('program',f)}</div></section>
@@ -2984,6 +3013,7 @@ addEventListener('hashchange',render);render();
 }
 
 </script>
+<script src="home-scene/scene.js" defer></script>
 
 
 </body></html>
