@@ -2,7 +2,7 @@
    29R two production routes (Technology), 32 stress and resistance (How we evaluate),
    14R three carbon boundaries and the crew timeline (Field Research). Also the partner steps on About.
    Each picture takes the place of the still graphic in its figure; the caption, evidence label and links stay.
-   Timing: Anime.js (MIT, vendor/), fetched only when a scene comes near. Without it, or with reduced motion, the finished picture is shown.
+   Timing: Anime.js (MIT, start-scene/vendor/), fetched only when a scene comes near. Without it, or with reduced motion, the finished picture is shown.
    Drawing kit shared in style with home-scene/ and site-scene/. Illustrations only: no quantities, times or carbon figures are drawn. */
 (()=>{
 const here=document.currentScript.src.replace(/[^/]*$/,'');
@@ -252,7 +252,7 @@ ${tag(3,40,474,'Placed pavement',252)}`)},
 
 /* ---------- players ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let lib;const anime=()=>lib||(lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src=here+'vendor/anime.umd.min.js';s.onload=()=>window.anime?ok(window.anime):no();s.onerror=no;document.head.append(s)}));
+let lib;const anime=()=>lib||(lib=import(here+'../start-scene/vendor/anime.esm.min.js'));
 const ICON={pause:'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',play:'M3 1.5v11l9.5-5.5z',again:'M7 1.2V-1l4.2 3.4L7 5.8V3.4A3.9 3.9 0 1 0 10.9 7.3h2.2A6.1 6.1 0 1 1 7 1.2z'};
 /* o: view to watch, button, start and end state, draw(state), plan(timeline), note(ms or null when finished) */
 function player(o){let tl=null,mode='wait',seen=false;const s=o.s={...o.start};
@@ -264,7 +264,7 @@ function player(o){let tl=null,mode='wait',seen=false;const s=o.s={...o.start};
  o.btn.addEventListener('click',()=>{if(mode==='run'){tl.pause();mode='held';mark()}else{seen=true;play()}});
  if(reduce.matches||!('IntersectionObserver'in window))finish();else{paint();o.note(0);mark()}
  if('IntersectionObserver'in window){
-  new IntersectionObserver((es,io)=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(!reduce.matches)ready().catch(finish)}},{rootMargin:'700px'}).observe(o.view);
+  new IntersectionObserver((es,io)=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(!reduce.matches)ready().catch(()=>{finish();o.btn.hidden=true})}},{rootMargin:'700px'}).observe(o.view);
   new IntersectionObserver(es=>{const r=es[es.length-1];seen=r.isIntersecting;if(mode==='wait'&&r.intersectionRatio>=.55&&!reduce.matches)play();else if(mode==='run'&&tl)seen?tl.resume():tl.pause()},{threshold:[0,.55]}).observe(o.view)}
  reduce.addEventListener('change',()=>{if(reduce.matches){if(tl)tl.pause();finish()}});
  addEventListener('beforeprint',()=>{if(tl)tl.pause();if(mode!=='done')finish()})}
