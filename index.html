@@ -997,6 +997,20 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .tlbar{margin:14px 0 0}.tlbar .pausebtn{position:static;width:auto;padding:6px 14px;background:#123B32}
 .tlbar .pausebtn span{position:static;width:auto;height:auto;clip:auto}
 .pchain li{transition:border-color .4s,box-shadow .4s}.pchain li.on{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime)}
+/* Field Research: pictures for What we learned, and the list of what is still needed (learn-scene/scene.js) */
+.learn.ln{gap:24px}.learn.ln li{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sf)}.learn.ln .tx{padding:18px 20px 20px}.learn.ln li b{font-size:19px;line-height:1.3;margin-bottom:6px;text-wrap:balance}
+.ln-pic{background:#0E2F28;color:#F7F7F2}.ln-pic>svg{display:block;width:100%;aspect-ratio:540/290}
+.ln-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:60px;padding:10px 8px 10px 20px;box-sizing:border-box}.ln-bar small{font-size:14px;line-height:1.4;color:#D3DED9}
+.ln-bar .pausebtn{position:static;flex:none;width:44px;padding:0;justify-content:center;background:#123B32}.ln-bar .pausebtn[hidden]{display:none}
+.needs{list-style:none;margin:14px 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.needs li{position:relative;padding:34px 16px 0 0;font-size:16px;line-height:1.4;text-wrap:balance}
+.needs li::before{content:"";position:absolute;left:0;right:0;top:11px;height:3px;background:var(--line)}.needs li:last-child::before{right:auto;width:24px}
+.needs li::after{content:"";position:absolute;left:0;top:1px;width:23px;height:23px;box-sizing:border-box;border-radius:50%;border:3px solid var(--em);background:var(--sf)}
+.needs.go li::after{animation:need .7s calc(.2s + var(--i)*.45s) both}.needs.wait li::after{border-color:var(--line)}
+.needs li:nth-child(1){--i:0}.needs li:nth-child(2){--i:1}.needs li:nth-child(3){--i:2}.needs li:nth-child(4){--i:3}.needs li:nth-child(5){--i:4}
+@keyframes need{from{border-color:var(--line)}45%{transform:scale(1.35);border-color:var(--lime)}to{transform:none;border-color:var(--em)}}
+@media(max-width:820px){.needs{grid-template-columns:minmax(0,1fr)}.needs li{padding:0 0 16px 38px}.needs li::before,.needs li:last-child::before{left:10px;right:auto;top:12px;bottom:-12px;width:3px;height:auto}.needs li:last-child::before{display:none}.needs li:last-child{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.needs.go li::after{animation:none}}
 /* motion (home-scene/motion.js) */
 .glgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start;margin-bottom:24px}
 @media(max-width:900px){.glgrid{grid-template-columns:minmax(0,1fr)}}
@@ -1265,14 +1279,16 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <h2 id="h-learn" style="margin:8px 0 16px">What we learned</h2>
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <ul class="learn">
-   <li><b>Crews placed and finished it with familiar methods.</b>The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures in the field mixture.</li>
-   <li><b>Strength started slowly, then passed the study target.</b>Reported strength was 1,470 psi at 7 days, 3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 28 days and 4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 59 days, against a 4,000 psi study target. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result.</li>
-   <li><b>Free shrinkage was low in fiber-free prisms.</b>0.022%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 56 days, tested by MTC Inc. and reported by the project lead. That is a laboratory result, not a measured reduction in field cracking.</li>
-   <li><b>Several records are still being checked.</b>The 59-day laboratory report, production tickets and the carbon inventory are being confirmed. Each is marked where it appears below.</li>
+   <li><div class="tx"><b>Crews placed and finished it with familiar methods.</b>The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures in the field mixture.</div></li>
+   <li><div class="tx"><b>Strength started slowly, then passed the study target.</b>Reported strength was 1,470 psi at 7 days, 3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 28 days and 4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 59 days, against a 4,000 psi study target. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result.</div></li>
+   <li><div class="tx"><b>Free shrinkage was low in fiber-free prisms.</b>0.022%<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span> at 56 days, tested by MTC Inc. and reported by the project lead. That is a laboratory result, not a measured reduction in field cracking.</div></li>
+   <li><div class="tx"><b>Several records are still being checked.</b>The 59-day laboratory report, production tickets and the carbon inventory are being confirmed. Each is marked where it appears below.</div></li>
   </ul>
   <div class="panel" style="margin-top:28px"><h3>What this supports next</h3>
    <p><b>What Phase I supports:</b> planning the next controlled trial and identifying the questions to resolve.</p>
-   <p><b>Still needed:</b> verified reports, repeat batches, agreed strength ages, durability evidence for the exposure, and a comparable carbon inventory. One placement does not qualify the mixture for every use.</p>
+   <p id="needsH"><b>Still needed:</b></p>
+   <ul class="needs" aria-labelledby="needsH"><li>Verified reports</li><li>Repeat batches</li><li>Agreed strength ages</li><li>Durability evidence for the exposure</li><li>A comparable carbon inventory</li></ul>
+   <p>One placement does not qualify the mixture for every use.</p>
    <p class="sm"><a href="#/research/questions">Open research questions</a></p></div>
  </div>
 </section>
@@ -3148,6 +3164,7 @@ addEventListener('hashchange',render);render();
 <script src="explain-scene/scene.js" defer></script>
 <script src="products-3d/scene.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
+<script src="learn-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="glasses-scene/scene.js" defer></script>
 <script src="route-scene/scene.js" defer></script>
