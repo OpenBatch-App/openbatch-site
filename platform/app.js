@@ -118,11 +118,11 @@ function calcMix(m){
  let solid=water/WATER_PCF+vv(m.coarse,m.sg.coarse)+vv(m.fine,m.sg.fine)+vv(m.fiber,m.sg.fiber)+vv(admixLb,m.sg.admix);
  MIXK.forEach(([k])=>solid+=vv(B[k],m.sg[k]));
  const yieldFt3=solid/(1-m.air/100), mass=m.binder+water+m.coarse+m.fine+m.fiber+admixLb, density=mass/yieldFt3, s=FT3_YD3/yieldFt3;
- const items=[...MIXK.map(([k,l])=>({k,l,lb:B[k]})),{k:'water',l:'Water (free, SSD basis)',lb:water},{k:'coarse',l:'Coarse aggregate (SSD)',lb:m.coarse},{k:'fine',l:'Sand (SSD)',lb:m.fine},{k:'fiber',l:'Synthetic macrofiber',lb:m.fiber},{k:'admix',l:'Admixture',lb:admixLb}].filter(i=>i.lb>0);
+ const items=[...MIXK.map(([k,l])=>({k,l,lb:B[k]})),{k:'water',l:'Water (free, SSD basis)',lb:water},{k:'coarse',l:'Coarse aggregate (SSD)',lb:m.coarse},{k:'fine',l:'Sand (SSD)',lb:m.fine},{k:'fiber',l:'Macrosynthetic fiber',lb:m.fiber},{k:'admix',l:'Admixture',lb:admixLb}].filter(i=>i.lb>0);
  items.forEach(i=>{i.perYd=i.lb*s;i.co2=i.perYd*LB_KG*(m.ef[i.k]||0);i.proj=i.perYd*m.vol});
  const co2Yd=items.reduce((a,i)=>a+i.co2,0);
  const clinker=MIXK.reduce((a,[k])=>a+B[k]*(m.clk[k]||0),0), clinkerRef=m.binder*m.clk.opc, clkUnknown=MIXK.some(([k])=>B[k]>0&&m.clk[k]==null);
- const batch=[...MIXK.map(([k,l])=>({l,lb:B[k]*s})).filter(x=>x.lb>0),{l:'Batch water (moisture-corrected)',lb:batchW*s},{l:'Coarse aggregate (wet, as batched)',lb:wetC*s},{l:'Sand (wet, as batched)',lb:wetF*s},...(m.fiber?[{l:'Synthetic macrofiber',lb:m.fiber*s}]:[]),...(admixLb?[{l:'Admixture',lb:admixLb*s}]:[])];
+ const batch=[...MIXK.map(([k,l])=>({l,lb:B[k]*s})).filter(x=>x.lb>0),{l:'Batch water (moisture-corrected)',lb:batchW*s},{l:'Coarse aggregate (wet, as batched)',lb:wetC*s},{l:'Sand (wet, as batched)',lb:wetF*s},...(m.fiber?[{l:'Macrosynthetic fiber',lb:m.fiber*s}]:[]),...(admixLb?[{l:'Admixture',lb:admixLb*s}]:[])];
  const effW=water+0; /* design free water on SSD basis */
  const missing=[];
  if(m.basis==='lab'){missing.push('Laboratory yield','Aggregate moisture basis','Measured air content','Admixture identities and dosage')}
@@ -555,7 +555,7 @@ function MixStudio({metric}){
     </${Card}>
     <${Card} title="Fiber, air, admixture, production">
      <div className="fgrid">
-      <${Num} id="m-fiber" label="Synthetic fiber" value=${m.fiber} onChange=${set('fiber')} unit="lb/yd³" step="0.1"/>
+      <${Num} id="m-fiber" label="Macrosynthetic fiber" value=${m.fiber} onChange=${set('fiber')} unit="lb/yd³" step="0.1"/>
       <${Num} id="m-air" label="Air content" value=${m.air} onChange=${set('air')} unit="%" step="0.5"/>
       <${Num} id="m-admix" label="Liquid admixture" value=${m.admix} onChange=${set('admix')} unit="fl oz/cwt" step="0.5"/>
       <${Num} id="m-vol" label="Concrete volume" value=${m.vol} onChange=${set('vol')} unit="yd³" step="1"/>
