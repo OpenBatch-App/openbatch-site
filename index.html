@@ -846,6 +846,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.sg-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.sg-pair{grid-template-columns:minmax(0,1fr)}.sg-view{height:226px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,206px)}.sg-pic{position:relative;inset:auto}.sg-card{position:relative;right:auto;top:auto;width:auto;align-self:center;margin:0 10px 0 5px;padding:8px 10px 4px}.sg-lens{margin-left:0;padding:8px 12px 8px;border-radius:18px 18px 26px 26px}.sg-h{padding:10px 14px;font-size:16px}.sg-foot{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:10px 14px}.sg-cap{grid-row:2;grid-column:1/-1;font-size:16.5px;min-height:4.2em}.sg-btn{justify-self:end}.sg-card p{font-size:14px;margin-bottom:4px}.sg-row{font-size:13.5px;min-height:43px}.sg-row b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.sg-row b,.sg-row small{transition:none}}
+.sg-head{grid-template-columns:minmax(0,1fr) minmax(0,490px);gap:14px 14px;align-items:center;margin-top:-28px}.sg-intro{display:grid;gap:14px}
+.sg-fig{margin:0;position:relative}.sg-img{position:relative;padding-top:44px}.sg-img img{display:block;width:100%;height:auto}.sg-img svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 44px)}.sg-img path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.sg-img p{position:absolute;margin:0;font-size:14px;line-height:1.35}.sg-img p b{display:block;font-size:15px}.sg-l1{left:2%;top:0}.sg-l2{left:66%;bottom:calc((100% - 44px)*.765);width:34%}.sg-l3{left:66%;top:calc(100% - 26px);width:34%}
+.sg-fig figcaption{margin:0;min-height:34px;padding-top:2px;font-size:13.5px;color:var(--mut);max-width:62%}
+@media(max-width:1000px){.sg-head{grid-template-columns:minmax(0,1fr);margin-top:0}.sg-fig{max-width:520px;margin-top:14px}}
 /* home: four people, one pour (start-scene/scene.js). Without the script the four columns stand alone. */
 .ws{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(24px,3vw,36px) 0 28px}.ws[hidden]{display:none}
 .ws-view{position:relative;height:clamp(390px,108vw,470px);border-radius:12px;overflow:hidden;background:#A9C7C5}
@@ -1104,7 +1109,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 
 <section class="band sg" id="smart-glasses" style="background:var(--sf2)" aria-labelledby="h-glass">
  <div class="in">
-  <div class="head"><div class="eyebrow">Field Record on smart glasses <span class="fr-soon">Coming soon</span></div><h2 id="h-glass">Record the pour without letting go of the tools</h2><p class="lede">The times that matter most come while a finisher’s hands are full. We’re exploring Field Record on smart glasses, so a time can be saved the moment it happens.</p></div>
+  <div class="head sg-head"><div class="sg-intro"><div class="eyebrow">Field Record on smart glasses <span class="fr-soon">Coming soon</span></div><h2 id="h-glass">Record the pour without letting go of the tools</h2><p class="lede">The times that matter most come while a finisher’s hands are full. We’re exploring Field Record on smart glasses, so a time can be saved the moment it happens.</p></div>
+   <figure class="sg-fig"><div class="sg-img"><img src="glasses-scene/glasses.webp" width="1100" height="665" loading="lazy" alt="Drawing of green concept smart glasses with the OpenBatch logo on the arm. A small panel shines out of one lens and reads: time since water 2:17, next: start floating. A camera sits at the corner of the frame.">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M68 25L57.6 59.4M66.4 70L70 88" vector-effect="non-scaling-stroke"/></svg>
+    <p class="sg-l1"><b>Lens display</b>The time and the next step</p><p class="sg-l2"><b>Camera</b>Photos for the record</p><p class="sg-l3"><b>Microphone</b>Say it to save it</p></div>
+    <figcaption>Concept, not a product yet</figcaption></figure></div>
   <div class="sg-box" id="glassesScene" hidden>
    <p class="sr">Animated comparison with made-up sample times. Two finishers work the same pour. Without glasses, one finishes the work first, then writes down when the bleed water went and when floating started, from memory: about 11:30 and about 11:45. With smart glasses, the other saves each time as it happens, by a finger pinch, by voice and with a photo: 11:24, 11:40 and 12:10.</p>
    <div class="sg-pair" aria-hidden="true"></div>
