@@ -65,7 +65,15 @@ start:{draw(){}},
 capacity:{dust:{puff:26},wet:{dump:110},draw(P,s,{emit,put,past}){const on=past('dump',s.dump);
   emit(P.dump,s.now,.85,on,pour(put,s.bug+57,300,54,.95,.5,72,.12));
   emit(P.puff,s.now,1,b=>on(b),(p,g,o,q,h1,h2)=>put(p,s.bug+112+(h1-.5)*70,366-20*o,14+26*o,.2*q*(1-o)*Math.min(1,o*6),h1*6))}},
-tour:{draw(){}}};
+tour:{draw(){}},
+cornerstone:{dust:{bag:80,track:40,tip:24},wet:{fill:60,dump:90},draw(P,s,{emit,put,near}){const{t}=s,at=b=>s.at(b);
+  const hop=near(380,640);
+  emit(P.bag,t,1.9,b=>hop?ramp(b,3.55,4.9):0,(p,g,o,q,h1,h2)=>{const d=h1-.5,out=1-Math.exp(-g*2.4);put(p,494+d*96*out+16*g,236-(8+h2*44)*out,14+(26+38*h2)*Math.sqrt(o),.6*q*Math.min(1,o*9)*Math.pow(1-o,1.4),h1*6)});
+  emit(P.track,t,1.1,b=>near(500,900)?.7*clamp(speed(at,b)/160):0,trail(put,at,396,30));
+  emit(P.fill,t,.5,b=>hop||near(560,660)?ramp(b,5.4,7.7,.2):0,(p,g,o,q,h1,h2)=>put(p,597+(h1-.5)*7,303+30*o*o,(9+6*h2)*q,o<.92?1:0));
+  const sl=near(780,980);
+  emit(P.dump,t,.75,b=>sl?ramp(b,9.75,10.7,.16):0,pour(put,828,338,18,.72,.7,40,.2));
+  emit(P.tip,t,1,b=>sl?ramp(b,9.9,10.8):0,(p,g,o,q,h1,h2)=>put(p,872+(h1-.5)*80,356-20*o,14+28*o,.22*q*(1-o)*Math.min(1,o*6),h1*6))}}};
 
 export async function start(key,box){
  const def=SCENES[key],all=window.__obFx||(window.__obFx={}),r=new WebGLRenderer();let dpr=Math.min(2,devicePixelRatio||1);
