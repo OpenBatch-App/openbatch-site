@@ -4,7 +4,7 @@ Static website for OpenBatch. No build step and no backend: the site is plain HT
 
 - `index.html` is the entry point and holds the whole site. Pages are switched by the `#/` route in the address.
 - `home-scene/` holds the home page scripts: `scene.js` (the small animation) and `motion.js` (scroll and chart motion, off when the device asks for reduced motion).
-- `start-scene/` holds the "Where to start" scene on the home page. It draws with the figures in `home-scene/scene.js` and animates with Anime.js 4 (MIT, unmodified in `start-scene/vendor/`, loaded only when the section is near the screen). The figures on its cards repeat ones published elsewhere on the site, so update both.
+- `start-scene/` holds the "Where to start" scene on the home page. It draws with the figures in `home-scene/scene.js` and animates with Anime.js 5 (MIT, unmodified in `start-scene/vendor/`, loaded only when the section is near the screen). The figures on its cards repeat ones published elsewhere on the site, so update both.
 - `field-guide/` holds the scripts for `#/field-record-guide`, the step-by-step explainer for the Field Record app: `scene.js` (ten jobsite scenes in one landscape) and `guide.js` (the phone screens and the page). The step text lives in `index.html`; the screens repeat the fictional sample pour in `field-app/core/sample.js`.
 - `img/` holds photographs and partner logos. `media/` holds the research graphics.
 - `.nojekyll` tells GitHub Pages to serve the files as they are.

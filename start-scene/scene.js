@@ -1,6 +1,6 @@
 /* Home page, "Where to start": one pour seen by four people. Each asks a question; choosing one moves the
    camera to that person and plays a short answer in three parts. The links under the scene work without it.
-   Figures, colours and trees come from home-scene/scene.js. Tweens and timelines use Anime.js 4 (MIT,
+   Figures, colours and trees come from home-scene/scene.js. Tweens and timelines use Anime.js 5 (MIT,
    start-scene/vendor/), loaded only when the section is near the screen. The drawn state of every card is its
    finished state, so with reduced motion, or if Anime.js does not load, the whole answer is simply shown.
    Every figure and statement here repeats one already published elsewhere on this site. Strengths are read from OB. */
