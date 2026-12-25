@@ -105,6 +105,7 @@ const CAPS=[[0,'Crews place and finish the mix on a real jobsite'],[4.4,'Test cy
 const CAM=[[0,400],[4,400],[7,1080],[11.4,1080],[13.4,1760],[17.6,1760],[LOOP,L+400]];
 const DRIVE=[[0,592],[3.9,592],[7,1236,'drive']],PRESS=[[0,0],[8.4,0],[9.2,24,'std'],[10.4,26.5,'lin'],[11.3,0,'std']],LOAD=[[0,-125],[9.1,-125],[10.4,95,'lin'],[10.6,-125,'out']];
 const RESET=14.4;/* the camera is at the board, so the jobsite and lab can go back to their first positions unseen */
+const STEPS=document.querySelectorAll('#howSteps li');/* Place, Test, Publish under the scene */
 let V=496,lastCap='';
 function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;V=HV*w/h;svg.setAttribute('viewBox',`0 ${TOP} ${f(V)} ${HV}`)}
 const set=(e,x,y,r=0)=>e.setAttribute('transform',`translate(${f(x)} ${f(y)})`+(r?` rotate(${f(r)})`:''));
@@ -134,7 +135,7 @@ function render(t,now){
  hands(C.r1,1606,392,1,[1616+18*lift,346+(222+42*row-346+20)*lift*.72],[1618,350],0);
  hands(C.r2,1904,392,-1,[1893,345+wave(3)],[1895,350],-2*lift);hands(C.r3,1942,392,-1,[1931,328+wave(3.4)],[1934,346],0);
  el.wetG.setAttribute('gradientTransform',`translate(${f((now/9%1)*260)} 0)`);
- let c=CAPS[0][1];for(const [s,x] of CAPS)if(t>=s)c=x;if(c!==lastCap)cap.textContent=lastCap=c}
+ let c=CAPS[0][1];for(const [s,x] of CAPS)if(t>=s)c=x;if(c!==lastCap){cap.textContent=lastCap=c;const n=t<4.4?0:t<12?1:2;STEPS.forEach((e,i)=>e.classList.toggle('on',i===n))}}
 el.wetG=svg.querySelector('#hs-wet');
 
 /* ---------- play, pause, reduced motion ---------- */
