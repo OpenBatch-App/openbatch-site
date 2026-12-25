@@ -112,8 +112,15 @@ a{color:inherit}
 .prod .lede{color:#D3DED9}
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcard{background:#0E2F28;border:1px solid #24504A;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.pcard .art{height:220px;position:relative;background:#164237}
-.pcard .art svg{position:absolute;inset:0;width:100%;height:100%}
+.pcard .art{aspect-ratio:3/2;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#3F8270,#143F35 78%)}
+.pcard .art img,.p3-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.p3-cv{cursor:grab;touch-action:pan-y;opacity:0}.p3-cv:active{cursor:grabbing}.art.live .p3-cv{opacity:1}.art.live img{visibility:hidden}
+.p3-lay{position:absolute;inset:0;pointer-events:none;opacity:0}.art.live .p3-lay{opacity:1}
+.p3-tag{position:absolute;transform:translate(0,-50%);background:#FFFEF8;color:#123B32;font-weight:700;font-size:14px;line-height:1;padding:7px 9px;border-radius:5px;transition:opacity .2s;opacity:0;white-space:nowrap}.p3-tag.w{color:#1F5F82;margin-left:16px}
+.p3-badge{position:absolute;left:12px;top:12px;font-weight:700;font-size:14px;line-height:1;padding:7px 10px;border-radius:5px;color:var(--lime);background:#0E2F28;border:1.5px dashed var(--lime)}.p3-badge.real{background:var(--lime);color:#123B32;border-style:solid}
+.p3-rec{position:absolute;right:12px;top:12px;width:128px;background:#FFFEF8;color:#182523;border-radius:6px;overflow:hidden;font-size:13.5px;line-height:1.2;pointer-events:none;z-index:1}.p3-rec b{display:block;background:#123B32;color:#fff;padding:6px 10px}.p3-rec ul{list-style:none;margin:0;padding:6px 10px 7px}
+.p3-rec li{margin:0;padding:2px 0 2px 24px;position:relative;color:#52635D}.p3-rec li::before{content:"";position:absolute;left:0;top:2px;width:15px;height:15px;box-sizing:border-box;border:1.5px solid #8FA096;border-radius:4px;background:#fff}.p3-rec li.on{color:#182523;font-weight:600}.p3-rec li.on::before{background:var(--lime);border-color:#7FA947}.p3-rec li.on::after{content:"";position:absolute;left:5px;top:4px;width:4px;height:8px;border:solid #123B32;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.pcap{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 20px;min-height:94px;box-sizing:border-box;background:#0A2620;color:#F7F7F2;font-size:15px;line-height:1.4}.pcard .pcap p{color:inherit;font-size:inherit}.pcap span{display:block;border-left:3px solid var(--lime);padding-left:12px;text-wrap:balance}.pcap small{display:block;margin:4px 0 0 15px;color:#A9BDB5;font-size:13px}
+.pcap .pausebtn{position:static;flex:none;width:44px;padding:0;justify-content:center;background:#123B32}.pcap .pausebtn[hidden]{display:none}
 .pcard .tx{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pcard h3{color:#fff}
 .pcard p{margin:0;color:#C9D6D1;font-size:15.5px}
@@ -802,6 +809,21 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.fr .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.fr .in>div:first-child{display:contents}.fr-phone{order:1;align-self:center;margin:28px 0 4px}.fr-list,.fr .cta,.fr-note{order:2}.fr-phone{--k:.7}.fr-scr iframe{display:none}.fr-tap{display:flex}.fr-tap:focus-visible{outline-offset:-6px}}
 @media(prefers-reduced-motion:reduce){.fr-scr iframe{transition:none}}
 @media(max-width:1420px) and (min-width:1001px){.links{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}}
+/* Technology page: the four points of the future direction (capacity-scene/scene.js). Without the script the four cells stand alone. */
+.dc{position:relative;scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr);margin-top:36px;border:1px solid #2F4842;border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden}.dc[hidden]{display:none}
+.dc-view{position:relative;height:clamp(230px,64vw,430px);background:#A9C7C5;overflow:hidden}.dc-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dc-pins text{font:700 14px "Noto Sans",Arial,sans-serif}
+.dc-ill{align-self:flex-start;margin:0;padding:3px 10px;border-radius:4px;background:#123B32;color:#fff;font-size:13px;font-weight:600}
+.dc-side{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px;background:#F7F7F2;color:#182523}
+.dc-art{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}.dc-art text{font:600 12.5px "Noto Sans",Arial,sans-serif}.dc-art text:not([fill]){fill:#182523}.dc-art text.b{font-weight:800;font-size:13.5px}.dc-art text.m{font-size:12px;fill:#52635D}
+.dc-cap{margin:0;min-height:4.5em;font-size:17px;line-height:1.5}
+.dc .pausebtn{top:12px;right:12px}.dc .pausebtn[hidden]{display:none}
+.egrid.dc-on{margin-top:0;border-radius:0 0 10px 10px}.egrid.dc-on>div{position:relative;transition:background-color .3s}.egrid.dc-on>div:hover,.egrid.dc-on>div.on{background:#24382F}
+.dc-on button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.dc-on button::after{content:"";position:absolute;inset:0}.dc-on button:focus-visible{outline:0}.dc-on button:focus-visible::after{outline:3px solid var(--lime);outline-offset:-5px}
+.dc-on i{position:absolute;left:0;right:0;top:0;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:left}
+@media(min-width:1001px){.dc{grid-template-columns:minmax(0,1fr) minmax(360px,32%)}.dc-view{height:430px}.dc-side{padding:24px}.dc .pausebtn{right:calc(max(360px,32%) + 12px)}}
+@media(max-width:620px){.egrid.dc-on{grid-template-columns:repeat(2,minmax(0,1fr))}.egrid.dc-on>div{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){.egrid.dc-on>div{transition:none}}
 /* home: Field Record on smart glasses, a concept (glasses-scene/scene.js). Without the script the text stands alone. */
 .sg .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .sg-box{border-radius:12px;overflow:hidden;background:#0E2F28;color:#F7F7F2}.sg-box[hidden]{display:none}
@@ -1566,34 +1588,14 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  <div class="in">
   <div class="head"><h2 id="h-prod">Products come after the proof</h2><p class="lede">One formulation, three planned formats. None is for sale. We'll publish water addition, yield, shelf life and performance as each one qualifies.</p></div>
   <div class="pcards" id="pcards">
-   <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="200" cy="198" rx="92" ry="10" fill="#0A231E"/>
-    <path d="M128 58 L272 58 L262 192 Q200 204 138 192 Z" fill="#F7F7F2"/><path d="M128 58 L272 58 L270 82 L130 82 Z" fill="#E8E7DF"/>
-    <path d="M232 58 L272 58 L262 192 Q246 196 228 198 Z" fill="#D9D8CF"/>
-    <ellipse cx="200" cy="58" rx="74" ry="12" fill="#123B32"/><ellipse cx="200" cy="55" rx="66" ry="9" fill="#1C5246"/>
-    <rect x="134" y="104" width="132" height="58" fill="#123B32"/>
-    <g transform="translate(144 118) scale(.24)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g>
-    <text x="176" y="132" fill="#fff" font-family="Noto Sans,Arial" font-weight="800" font-size="13">OPENBATCH</text><text x="176" y="148" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="700" font-size="11">PREMIX · 65 LB</text>
-    <path d="M150 64 Q200 30 250 64" fill="none" stroke="#52635D" stroke-width="5"/></svg></div>
+   <div class="pcard" data-format="pail"><div class="art"><img src="products-3d/pail.webp" alt="A white pail with a green lid and an OpenBatch Premix 65 lb label, ringed by two arrows" width="960" height="640" loading="lazy"><span class="p3-badge">Concept</span></div>
+    <div class="pcap"><p><span>The empty pail would go back to be refilled</span><small>Illustration</small></p></div>
     <div class="tx"><h3>OpenBatch Premix 65 lb pail</h3><p>A pre-proportioned concrete concept for repairs, small pours and specialty contractors, being developed with a lower-carbon objective. Performance and carbon comparisons remain to be established. Planned as a returnable, refillable pail.</p><div class="st">Concept · not for sale</div></div></div>
-   <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="200" cy="202" rx="120" ry="9" fill="#0A231E"/>
-    <rect x="92" y="176" width="216" height="20" fill="#8C6A43"/><rect x="92" y="176" width="216" height="5" fill="#A88457"/>
-    <path d="M110 70 Q108 60 118 58 L282 58 Q292 60 290 70 L296 170 Q296 178 286 178 L114 178 Q104 178 104 170 Z" fill="#F7F7F2"/>
-    <path d="M240 58 L282 58 Q292 60 290 70 L296 170 Q296 178 286 178 L246 178 Z" fill="#D9D8CF"/>
-    <path d="M128 58 Q132 30 146 30 Q160 30 160 58" fill="none" stroke="#E8E7DF" stroke-width="7"/><path d="M240 58 Q244 30 258 30 Q272 30 272 58" fill="none" stroke="#D9D8CF" stroke-width="7"/>
-    <rect x="130" y="96" width="140" height="56" fill="#123B32"/>
-    <text x="146" y="121" fill="#fff" font-family="Noto Sans,Arial" font-weight="800" font-size="16">OPENBATCH</text><text x="146" y="139" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="700" font-size="12">PREMIX · 3,000 LB</text></svg></div>
+   <div class="pcard" data-format="sack"><div class="art"><img src="products-3d/sack.webp" alt="A white supersack on a pallet, cut away to show dry mix, with three probes at the top, middle and bottom" width="960" height="640" loading="lazy"><span class="p3-badge">Concept</span></div>
+    <div class="pcap"><p><span>No moisture results are published yet</span><small>Illustration</small></p></div>
     <div class="tx"><h3>OpenBatch Premix 3,000 lb supersack</h3><p>Commercial-scale pre-proportioned concrete for on-site mixing. Top, middle and bottom moisture is profiled as part of qualification.</p><div class="st">Concept · not for sale</div></div></div>
-   <div class="pcard"><div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="200" cy="200" rx="150" ry="9" fill="#0A231E"/>
-    <rect x="62" y="150" width="260" height="16" fill="#2A3A36"/>
-    <path d="M150 60 L260 60 L244 124 L166 124 Z" fill="#E8E7DF"/><path d="M226 60 L260 60 L244 124 L222 124 Z" fill="#C9C8BF"/>
-    <rect x="150" y="124" width="110" height="26" fill="#D9D8CF"/>
-    <path d="M262 130 L336 92" stroke="#A8A79D" stroke-width="12" stroke-linecap="round"/>
-    <rect x="76" y="104" width="64" height="46" rx="6" fill="#1F5A4D" stroke="#BDEB73" stroke-width="2"/><text x="85" y="132" fill="#BDEB73" font-family="Noto Sans,Arial" font-weight="800" font-size="12">MOBILE</text>
-    <circle cx="110" cy="178" r="17" fill="#182523"/><circle cx="110" cy="178" r="7" fill="#52635D"/><circle cx="270" cy="178" r="17" fill="#182523"/><circle cx="270" cy="178" r="7" fill="#52635D"/>
-    <rect x="186" y="36" width="40" height="26" fill="#F7F7F2"/><path d="M190 36 Q196 20 206 20 Q216 20 222 36" fill="none" stroke="#E8E7DF" stroke-width="4"/></svg></div>
+   <div class="pcard" data-format="mobile"><div class="art"><img src="products-3d/mobile.webp" alt="A mobile concrete plant beside a tracked buggy and a freshly filled slab" width="960" height="640" loading="lazy"><div class="p3-rec" aria-hidden="true"><b>Batch record</b><ul><li class="on">Batch 1</li><li class="on">Batch 2</li><li class="on">Batch 3</li></ul></div><span class="p3-badge real">Phase I</span></div>
+    <div class="pcap"><p><span>Each batch gets its own line in the record</span><small>Illustration</small></p></div>
     <div class="tx"><h3>OpenBatch Mobile production</h3><p>Fresh concrete made beside the pour with qualified local aggregate where practical, documented batch by batch.</p><div class="st">Demonstrated in Phase I · with BlendPlants</div></div></div>
   </div>
  </div>
@@ -1614,7 +1616,12 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band future" aria-labelledby="h-fut">
  <div class="in">
   <div class="head"><div><div class="eyebrow" style="color:var(--lime)">Future direction · after Phase II and III</div><h2 id="h-fut" style="margin-top:8px">Dedicated capacity where supply runs thin</h2></div><p class="lede">Large campuses, data centers and remote infrastructure need high daily volumes far from established plants. Reserved on-site production is a direction we're working toward, not a current offering.</p></div>
-  <div class="egrid">
+  <div class="dc" id="capScene" hidden>
+   <div class="dc-view" role="img" aria-label="Concept illustration of a large campus under construction, far from town. Three mobile concrete plants arrive one after another. A tracked buggy carries each batch a few steps from the plant to the forms, where a mason spreads it. Nearby, one person labels test cylinders while another reads the batch record on a tablet."><svg preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+   <div class="dc-side"><p class="dc-ill">Concept, not a current offering</p><svg class="dc-art" viewBox="0 0 330 176" aria-hidden="true"></svg><p class="dc-cap"></p></div>
+   <button class="pausebtn" type="button" aria-label="Pause animation" hidden><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><span>Pause</span></button>
+  </div>
+  <div class="egrid" id="capPoints">
    <div><b>Dedicated capacity</b><p>Mobile plants sized to peak daily demand.</p></div>
    <div><b>Schedule reliability</b><p>No haul window: batched beside the pour.</p></div>
    <div><b>Documented carbon</b><p>Three-state accounting, batch by batch.</p></div>
@@ -3131,10 +3138,12 @@ addEventListener('hashchange',render);render();
 <script src="field-guide/scene.js" defer></script>
 <script src="field-guide/guide.js" defer></script>
 <script src="explain-scene/scene.js" defer></script>
+<script src="products-3d/scene.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="glasses-scene/scene.js" defer></script>
 <script src="route-scene/scene.js" defer></script>
+<script src="capacity-scene/scene.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
 
 
