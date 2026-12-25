@@ -71,6 +71,7 @@ a{color:inherit}
 .proofs b{display:block;color:#fff;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .scene{position:relative;height:clamp(320px,29vw,430px);margin-top:28px;overflow:hidden;background:#0D2E27}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-cv{position:absolute;inset:0;pointer-events:none}.fx-on [id^=js-d][opacity]:not(#js-drop),.fx-on #js-powder,.fx-on #js-pour,.fx-on [id^=hs-pf],.fx-on #rt-tip,.fx-on #dc-dump{visibility:hidden}
 .stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0E2F28;border-top:1px solid #24504A}
 .stations button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px max(2vw,16px);border-right:1px solid #24504A;color:#D3DED9;font-size:15px;line-height:1.45;transition:background .25s,box-shadow .25s}
 .stations button:last-child{border-right:0}
@@ -3152,6 +3153,7 @@ addEventListener('hashchange',render);render();
 <script src="route-scene/scene.js" defer></script>
 <script src="capacity-scene/scene.js" defer></script>
 <script src="status-scene/scene.js" defer></script>
+<script src="scene-fx/load.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
 
 

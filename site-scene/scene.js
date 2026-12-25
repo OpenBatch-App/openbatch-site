@@ -287,6 +287,8 @@ function render(t,o={}){
    el.blk2.setAttribute('d',`M2838 ${SF-2}H${X1+4}M2880 ${SF+17}V${SF-2}L2920 ${SB-5}M2930 ${SF+18}V${SF-2}L2970 ${SB-5}M2860 ${f(SF-34)}H${X1+24}M${f(c[0]+4)} ${f(c[1]+1)}Q2834 ${f(336+v)} 2862 ${SB+4}`)}
   if(shown(FIG.cu.el.root,see(2690,2880))){const v=wave(3),v2=wave(2.3,1);pose('cu',{hip:[2750+2*v,323],lean:27+1.5*v,head:-6,hf:[2799+2*v,336+2*v2],hb:[2806+2*v,330+2*v2],ff:[2766,GY],fb:[2732,GY-2]})}}
  sheen.setAttribute('gradientTransform',`translate(${f((sox-left)*.35+9*wave(7))} 0)`);bleed.setAttribute('gradientTransform',`translate(${f(14*wave(6)+(left-sox)*.12)} 0)`);
+ /* light, dust and wet concrete on top (scene-fx/fx.js), if it has loaded */
+ window.__obFx?.site?.({t,now,left,top:TOP,hv:HV,sun:[150,176,1],w,ox,bx,tip,at:x=>K(BX,x),still:!!o.still});
  /* the current step: tag, edge line, caption, card and clock */
  let bi=0;BEATS.forEach((b,i)=>{if(t>=b[0])bi=i});const zi=BEATS[bi][3];
  if(o.still||bi!==lastCap){zt.forEach((z,i)=>{const on=i===zi&&!o.still;z.g.setAttribute('opacity',on||o.still?1:.72);z.a.setAttribute('opacity',on?1:0);z.x.setAttribute('fill',on?'#123B32':'#F7F7F2');z.u.setAttribute('opacity',on?1:0)});if(cap&&!o.still)cap.textContent=BEATS[bi][1];lastCap=o.still?-1:bi}

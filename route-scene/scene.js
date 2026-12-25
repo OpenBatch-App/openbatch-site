@@ -286,6 +286,9 @@ function render(t,now,still){
   const look=K([[17.6,0],[18,1],[19.2,1],[19.7,0]],v);
   pose('rd',{hip:[1194,318],lean:-1,head:4-9*look+wave(4.4),hf:[tx+17,ty+9],hb:[tx+13,ty+12],ff:[1182,GY],fb:[1206,GY-2]})}
 
+ /* light and dust on top (scene-fx/fx.js), if it has loaded */
+ window.__obFx?.route?.({t,now,left,top:TOP,hv:HV,sun:[86,176,wide?.45:cx<240||cx>L+20?.3:1],o:m=>L*Math.round((cx-m)/L),still});
+
  if(route){const n=START.length-1,i=Math.max(0,step),p=still?0:clamp((t-START[i])/((START[i+1]||LOOP)-START[i]));route.style.setProperty('--p',still?0:step<n?((i+p)/5).toFixed(4):(.8+.2*Math.min(1,p*1.3)).toFixed(4));route.style.setProperty('--o',still?0:t>LOOP-.6?((LOOP-t)/.6).toFixed(2):1)}
  if(step!==lastCap){lastCap=step;cap.textContent=still?'From published research to finished work, one step after another':CAPS[step];if(route)[...route.querySelectorAll('.stop')].forEach((e,i)=>e.classList.toggle('on',i===step))}}
 
