@@ -398,6 +398,41 @@ async function scenario(name, fn) {
     await N.ctx.close();
   });
 
+  await scenario('Paper record v1.2: issue log keeps both values, rejection needs a reason, close-out list, six finishing times, print in sheet order', async () => {
+    const N = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const q = N.p;
+    await q.goto(APP + '?demo=1#/clock'); await q.click('text=Try the sample pour').catch(() => {}); await q.waitForSelector('#shell');
+    await setDemoRole(q, 'Crew lead');
+    await q.goto(APP + '#/clock');
+    assert.match(await q.locator('.clock .cap').nth(1).innerText(), /at \d{2}:\d{2} /, '24-hour times');
+    await q.click('[data-act=loadOutcome]'); await dlg(q).waitFor();
+    await dlg(q).locator('select[name=rejected]').selectOption('yes');
+    await dlg(q).locator('button[value=ok]').click();
+    assert.match(await dlg(q).locator('#dlgErr').innerText(), /reason/i);
+    await dlg(q).locator('input[name=rejectReason]').fill('Slump too high at arrival'); await dlg(q).locator('button[value=ok]').click(); await q.waitForTimeout(250);
+    assert.match(await q.locator('.clock').innerText(), /Rejected: Slump too high at arrival/);
+    await pickLoad(q, 'Truck 1'); await q.goto(APP + '#/clock');
+    for (const t of ['bleed_start', 'bleed_end', 'first_pass', 'last_pass', 'cure_start', 'protect']) assert.equal(await q.locator(`[data-type=${t}]`).count(), 1, t + ' has its own button');
+    await q.goto(APP + '#/rec');
+    const log = await q.locator('#h-vl').locator('xpath=../..').innerText();
+    assert.match(log, /Issue 1[\s\S]*Original: 5\.5 in[\s\S]*Competing: 6\.0 in/);
+    await q.locator('[data-act=newIssue][data-text]').first().click(); await dlg(q).waitFor();
+    assert.match(await dlg(q).locator('#dlgTitle').innerText(), /Issue 2/);
+    await dlg(q).locator('button[value=ok]').click(); await q.waitForTimeout(250);
+    await q.locator('[data-act=editIssue]').first().click(); await dlg(q).waitFor();
+    await dlg(q).locator('select[name=status]').selectOption('resolved'); await dlg(q).locator('button[value=ok]').click();
+    assert.match(await dlg(q).locator('#dlgErr').innerText(), /disposition/i, 'resolving needs a disposition');
+    await dlg(q).locator('button[value=cancel]').click();
+    await q.locator('summary', { hasText: 'Before you leave' }).click();
+    await q.locator('input[data-act=closeout][data-k=labeled]').check(); await q.waitForTimeout(250);
+    assert.match(await q.locator('summary', { hasText: 'Before you leave' }).innerText(), /1 of 8/);
+    await q.evaluate(() => { window.print = () => {}; });
+    await q.click('[data-act=printSheets]'); await q.waitForTimeout(200);
+    const pr = await q.locator('#print').evaluate(n => n.textContent);
+    for (const h of ['Sheet 1 · Pour setup', 'Sheet 2 · Truck and fresh tests · Truck 1', 'Sheet 3 · Finishing and curing', 'Bleeding first seen', 'Sheet 4 · Specimens', '1-1A-1', 'Sheet 5 · Quantities', 'Unexplained balance', 'Sheet 6', 'Pumpability (optional)', 'Sheet 10', 'Reason if rejected', 'Slump too high at arrival']) assert.ok(pr.includes(h), 'print has ' + h);
+    await N.ctx.close();
+  });
+
   // ---------------------------------------------------------------- pilot scenarios
   const signIn = async (p, email) => {
     await p.goto(APP + '#/start');
