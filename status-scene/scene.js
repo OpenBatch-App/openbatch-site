@@ -75,13 +75,13 @@ const CARDS={
    /* one page turns from right to left */
    const a=Math.cos(Math.PI*s.leaf),x=290+44*a,l=9*Math.sin(Math.PI*s.leaf),e=g.one('.leaf');e.setAttribute('d',s.leaf>0&&s.leaf<1?`M290 74Q${f(290+20*a)} ${f(62-l)} ${f(x)} ${f(70-l)}V${f(140-l)}Q${f(290+20*a)} ${f(132-l)} 290 144z`:'');
    g.one('.chart').style.strokeDasharray=`${s.chart} 2`;g.one('.chart').style.opacity=s.chart?1:0}},
- mobile:{art:mobile,ms:5600,start:{pour:0,ld:0,bug:BUG[0],tub:0,dump:0,fill:0,heap:0,t:0},end:{pour:0,ld:0,bug:BUG[0],tub:0,dump:0,fill:1,heap:0,t:0},
+ mobile:{art:mobile,ms:5600,start:{pour:0,ld:0,bug:BUG[0],tub:0,dump:0,slab:0,heap:0,t:0},end:{pour:0,ld:0,bug:BUG[0],tub:0,dump:0,slab:1,heap:0,t:0},
   ready(svg,p){bind('sxm'+p,p,svg)},
-  plan(t,A){A({t:5.6},5600,0,'linear');A({pour:1},180,200);A({ld:1},1050,300,'linear');A({pour:0},180,1300);A({bug:BUG[1]},900,1550,'inOut(2)');A({tub:52},500,2450,'inOut(2)');A({dump:1},180,2650);A({ld:0},650,2650,'linear');A({heap:1},650,2700);A({dump:0},200,3250);A({tub:0},450,3400,'inOut(2)');A({fill:1},1700,3300,'inOut(2)');A({heap:0},1300,3700,'linear');A({bug:BUG[0]},900,3900,'inOut(2)')},
+  plan(t,A){A({t:5.6},5600,0,'linear');A({pour:1},180,200);A({ld:1},1050,300,'linear');A({pour:0},180,1300);A({bug:BUG[1]},900,1550,'inOut(2)');A({tub:52},500,2450,'inOut(2)');A({dump:1},180,2650);A({ld:0},650,2650,'linear');A({heap:1},650,2700);A({dump:0},200,3250);A({tub:0},450,3400,'inOut(2)');A({slab:1},1700,3300,'inOut(2)');A({heap:0},1300,3700,'linear');A({bug:BUG[0]},900,3900,'inOut(2)')},
   draw(g,s,p){const b=s.bug,id='sxm'+p,k=.46;g.one('.bug').setAttribute('transform',`translate(${f(b)} 176)`);g.id('tread').setAttribute('stroke-dashoffset',f(-b*2));g.id('tub').setAttribute('transform',`rotate(${f(s.tub)} 46 -50)`);g.id('ld').setAttribute('transform',`translate(0 ${f((1-s.ld)*17)})`);g.id('ld').setAttribute('opacity',s.ld>.03?1:0);
    g.one('.pour').setAttribute('d',stream(128,107,132,2.6*s.pour,s.t));g.one('.dump').setAttribute('d',s.dump>.05?`M${f(b+27)} 146Q${f(b+36)} 150 ${f(b+38)} 176h${f(9*s.dump)}Q${f(b+44)} 146 ${f(b+31)} 141z`:'');
-   const x=mix(SX0,SX1,s.fill);g.one('.wet').setAttribute('d',s.fill>.01?`M${SX0} ${SF}H${f(x)}L${f(x+SD)} ${SB}H${SX0+SD}z`:'');const h=s.heap;g.one('.heap').setAttribute('d',h>.03?`M${SX0+4} ${SF-3}Q${SX0+14} ${f(SF-10-12*h)} ${SX0+28} ${f(SF-12-9*h)}T${SX0+52} ${SF-5}z`:'');
-   const q=s.fill>0&&s.fill<1?Math.sin(TAU*s.t/.9):0,mx=mix(288,322,s.fill),hx=mx-13+2.5*q,hy=121,tx=mx-38+5*q,gx=mx/k,gy=168/k,to=(X,Y)=>[(X-mx)/k,GY+(Y-168)/k];
+   const x=mix(SX0,SX1,s.slab);g.one('.wet').setAttribute('d',s.slab>.01?`M${SX0} ${SF}H${f(x)}L${f(x+SD)} ${SB}H${SX0+SD}z`:'');const h=s.heap;g.one('.heap').setAttribute('d',h>.03?`M${SX0+4} ${SF-3}Q${SX0+14} ${f(SF-10-12*h)} ${SX0+28} ${f(SF-12-9*h)}T${SX0+52} ${SF-5}z`:'');
+   const q=s.slab>0&&s.slab<1?Math.sin(TAU*s.t/.9):0,mx=mix(288,322,s.slab),hx=mx-13+2.5*q,hy=121,tx=mx-38+5*q,gx=mx/k,gy=168/k,to=(X,Y)=>[(X-mx)/k,GY+(Y-168)/k];
    g.one('.who').setAttribute('transform',`translate(${f(mx)} ${f(168-GY*k)})`);pose(id,{hip:[2*q,319],lean:8+4*q,head:4,hf:to(hx-4,hy+4),hb:to(hx+4,hy-3),ff:[-13,GY],fb:[13,GY-2]});
    g.one('.rake').setAttribute('d',`M${f(hx+8)} ${hy-7}L${f(tx)} 174`);g.one('.rk2').setAttribute('d',`M${f(tx-5)} 174.5h10`)}},
  intelligence:{art:intel,ms:3200,start:{r0:0,r1:0,r2:0,x:240,y:200,tap:0},end:{r0:1,r1:1,r2:1,x:240,y:200,tap:0},
