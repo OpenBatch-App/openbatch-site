@@ -258,6 +258,9 @@ function render(t,now){
  let c=CAPS[0][1];for(const[s,x]of CAPS)if(t>=s)c=x;
  if(c!==lastCap){cap.textContent=lastCap=c;const n=t<4.4||t>=18.6?0:t<12?1:2;STEPS.forEach((e,i)=>e.classList.toggle('on',i===n))}}
 
+/* start-scene/scene.js, further down the same page, draws with these figures, colours and trees */
+window.__obKit={PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,cloud,peaks,hills,hillP,midBase,midP,mids,tuft};
+
 /* ---------- play, pause, reduced motion ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let clock=0,last=0,raf=0,seen=false,held=false;
