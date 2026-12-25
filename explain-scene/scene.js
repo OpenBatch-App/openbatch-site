@@ -1,4 +1,4 @@
-/* Four explainers that play once when reached, with pause and replay:
+/* Explainers that play once when reached, with pause and replay:
    29R two production routes (Technology), 32 stress and resistance (How we evaluate),
    14R three carbon boundaries and the crew timeline (Field Research). Also the partner steps on About.
    Each picture takes the place of the still graphic in its figure; the caption, evidence label and links stay.
@@ -254,20 +254,27 @@ ${tag(3,40,474,'Placed pavement',252)}`)},
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lib;const anime=()=>lib||(lib=import(here+'../start-scene/vendor/anime.esm.min.js'));
 const ICON={pause:'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',play:'M3 1.5v11l9.5-5.5z',again:'M7 1.2V-1l4.2 3.4L7 5.8V3.4A3.9 3.9 0 1 0 10.9 7.3h2.2A6.1 6.1 0 1 1 7 1.2z'};
-/* o: view to watch, button, start and end state, draw(state), plan(timeline), note(ms or null when finished) */
-function player(o){let tl=null,mode='wait',seen=false;const s=o.s={...o.start};
+/* o: view to watch, button, start and end state, draw(state), plan(timeline), note(ms or null when finished).
+   Players that share a group start by themselves one at a time, in order, and stop doing so once someone pauses one. */
+function player(o){let tl=null,mode='wait',seen=false,near=false,going=false;const G=o.group;if(G)G.push(o);const s=o.s={...o.start};
  const paint=()=>o.draw(s),word={wait:'Play',run:'Pause',held:'Play',done:'Replay'};
- const mark=()=>{o.btn.hidden=false;o.btn.setAttribute('aria-label',`${word[mode]} animation`);const p=o.btn.querySelector('path');p.setAttribute('d',ICON[mode==='run'?'pause':mode==='done'?'again':'play']);if(o.word)o.word.textContent=word[mode]};
- const finish=()=>{Object.assign(s,o.end);paint();o.note(null);mode='done';mark()};
+ const mark=()=>{o.btn.hidden=false;o.btn.setAttribute('aria-label',`${word[mode]} animation${o.name?': '+o.name:''}`);const p=o.btn.querySelector('path');p.setAttribute('d',ICON[mode==='run'?'pause':mode==='done'?'again':'play']);if(o.word)o.word.textContent=word[mode]};
+ const finish=()=>{Object.assign(s,o.end);paint();o.note(null);mode='done';going=false;mark();next()};
+ /* a short wait, so cards that arrive together start in order */
+ const next=()=>{if(!G)return;clearTimeout(G.t);G.t=setTimeout(()=>G.forEach(x=>x.auto()),200)};
+ o.busy=()=>going&&seen;o.auto=()=>{if(mode==='wait'&&near&&!going&&!reduce.matches&&!(G&&(G.held||G.some(x=>x.busy()))))play()};
  const ready=()=>tl?Promise.resolve():anime().then(a=>{if(tl)return;Object.assign(s,o.start);tl=a.createTimeline({autoplay:false,onUpdate:t=>{paint();o.note(t.currentTime)},onComplete:finish});o.plan(tl)});
- const play=()=>ready().then(()=>{if(mode==='done'||mode==='wait'){tl.seek(0,true);Object.assign(s,o.start);paint();o.note(0);tl.restart()}else tl.resume();mode='run';mark();if(!seen)tl.pause()}).catch(()=>{finish();o.btn.hidden=true});
- o.btn.addEventListener('click',()=>{if(mode==='run'){tl.pause();mode='held';mark()}else{seen=true;play()}});
+ const play=()=>{going=true;return ready().then(()=>{if(mode==='done'||mode==='wait'){tl.seek(0,true);Object.assign(s,o.start);paint();o.note(0);tl.restart()}else tl.resume();mode='run';mark();if(!seen)tl.pause()}).catch(()=>{finish();o.btn.hidden=true})};
+ o.btn.addEventListener('click',()=>{if(mode==='run'){tl.pause();mode='held';going=false;if(G)G.held=true;mark()}else{seen=true;play()}});
  if(reduce.matches||!('IntersectionObserver'in window))finish();else{paint();o.note(0);mark()}
  if('IntersectionObserver'in window){
   new IntersectionObserver((es,io)=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(!reduce.matches)ready().catch(()=>{finish();o.btn.hidden=true})}},{rootMargin:'700px'}).observe(o.view);
-  new IntersectionObserver(es=>{const r=es[es.length-1];seen=r.isIntersecting;if(mode==='wait'&&r.intersectionRatio>=.55&&!reduce.matches)play();else if(mode==='run'&&tl)seen?tl.resume():tl.pause()},{threshold:[0,.55]}).observe(o.view)}
+  new IntersectionObserver(es=>{const r=es[es.length-1];seen=r.isIntersecting;near=r.intersectionRatio>=.55;if(mode==='run'&&tl)seen?tl.resume():tl.pause();G?next():o.auto()},{threshold:[0,.55]}).observe(o.view)}
  reduce.addEventListener('change',()=>{if(reduce.matches){if(tl)tl.pause();finish()}});
  addEventListener('beforeprint',()=>{if(tl)tl.pause();if(mode!=='done')finish()})}
+
+/* products-3d/ uses the same player */
+window.__obPlayer=player;
 
 const BTN='<button class="pausebtn" type="button" hidden aria-label="Play animation"><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor"/></svg></button>';
 for(const sc of[routes,shrink,carbon]){const still=document.querySelector(`[data-explain="${sc.n}"] .obfig .obfig-btn`);if(!still)continue;
