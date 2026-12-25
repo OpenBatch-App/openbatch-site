@@ -349,6 +349,7 @@ function mount(svg,o={}){
    place(e('world'),-left,0);
    for(let i=0;i<N;i++){const x=(i+.5)*STEP,q=x+Math.round((cam-x)/L)*L,g=e('sc'+i);if(!shown(g,q+440>left&&q-440<left+V))continue;place(g,q,0);DRAW[i](local(i),now,w)}
    sheen.setAttribute('gradientTransform',`translate(${f(-left*.35%380+9*w(7))} 0)`);bleed.setAttribute('gradientTransform',`translate(${f(14*w(6))} 0)`);
+   if(o.fx)window.__obFx?.[o.fx]?.({now,left,top:TOP,hv:HV,sun:[150,176,1],still:on<0});/* light on top (scene-fx/fx.js) */
    if(on!==lastOn){lastOn=on;for(let i=0;i<N;i++){const a=i===on;set('tg'+i,'opacity',o.tags?(a?1:.78):0);set('ta'+i,'opacity',a?1:0);set('tx'+i,'fill',a?'#123B32':'#F7F7F2')}}}};
  return api}
 return{mount,STEP,N,L,D,TAPS,x:i=>(i+.5)*STEP}})();

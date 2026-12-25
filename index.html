@@ -71,6 +71,7 @@ a{color:inherit}
 .proofs b{display:block;color:#fff;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .scene{position:relative;height:clamp(320px,29vw,430px);margin-top:28px;overflow:hidden;background:#0D2E27}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-cv{position:absolute;inset:0;pointer-events:none}.fx-on [id^=js-d][opacity]:not(#js-drop),.fx-on #js-powder,.fx-on #js-pour,.fx-on [id^=hs-pf],.fx-on #rt-tip,.fx-on #dc-dump{visibility:hidden}
 .stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0E2F28;border-top:1px solid #24504A}
 .stations button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px max(2vw,16px);border-right:1px solid #24504A;color:#D3DED9;font-size:15px;line-height:1.45;transition:background .25s,box-shadow .25s}
 .stations button:last-child{border-right:0}
@@ -105,9 +106,16 @@ a{color:inherit}
 .brand{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .brand .nm{font-weight:800;font-size:20px;letter-spacing:-.015em}
 .brand .nm span{color:var(--mut);font-weight:500}
-.brand.master{background:var(--forest);color:#fff;border-color:var(--forest)}
-.brand.master .nm span,.brand.master p{color:#D3DED9}
 .brand p{margin:0;color:var(--mut);font-size:15.5px}
+/* Technology page: what exists and what is planned (status-scene/scene.js). Without the script the cards show their badge and text. */
+.brand{border:1.5px dashed color-mix(in srgb,var(--em) 50%,transparent);overflow:hidden}.brand.real{border:1.5px solid var(--em)}
+.brand .art{display:none}.sx-on .art{--pp:light-dark(#F1F4EC,#1F302C);--pl:light-dark(#2F665C,#A9D2C8);display:block;position:relative;margin:-22px -22px 10px;aspect-ratio:12/7;overflow:hidden;background-color:var(--pp);background-image:linear-gradient(color-mix(in srgb,var(--pl) 13%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pl) 13%,transparent) 1px,transparent 1px);background-size:20px 20px}
+.brand .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}.brand .art text{font:600 12.5px "Noto Sans",Arial,sans-serif;fill:#182523}.brand .art text.b{font-weight:800;font-size:13.5px}.sx-c text.inv{fill:#fff}.sx-c text.ex{font-size:12px;fill:#52635D}
+.sx-p :is(path,rect,ellipse,circle){fill:var(--pp);stroke:var(--pl);stroke-width:calc(1.5px*var(--k,1));stroke-linecap:butt}.sx-p [fill=none]{fill:none}.brand .sx-p text{fill:var(--pl)}.sx-p .c,.sx-c .n{display:none}
+/* a figure or machine as a plan: outlines only, without shading, creases or shadows */
+.sx-p [id$=ab]>:nth-child(n+2),.sx-p [id$=af]>:nth-child(n+2),.sx-p [id$=lb]>:nth-child(n+2),.sx-p [id$=lf]>:nth-child(n+2),.sx-p [id$=hb]>:nth-child(n+2),.sx-p [id$=hf]>:nth-child(n+2),.sx-p [id$=fb]>:nth-child(n+2),.sx-p [id$=ff]>:nth-child(n+2),.sx-p [fill*="-cast"]{display:none}
+.brand p.sx-st{align-self:flex-start;padding:6px 10px;border-radius:5px;border:1.5px dashed var(--em);color:var(--em);font-weight:700;font-size:14px;line-height:1.15}.brand.real p.sx-st{border-style:solid;border-color:var(--lime);background:var(--lime);color:#123B32}.brand.pilot p.sx-st{border-style:solid}
+.sx-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin-bottom:16px}.sx-bar p{margin:0;font-weight:600}.sx-bar .pausebtn{position:static;flex:none;background:#123B32}.sx-bar .pausebtn[hidden]{display:none}
 .prod{background:var(--forest);color:#fff}
 .prod .lede{color:#D3DED9}
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -1619,13 +1627,13 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band" aria-labelledby="h-brands">
  <div class="in">
   <div class="head"><h2 id="h-brands">What exists today, and what's planned</h2><p class="lede">Only OpenBatch Science and the Phase I mobile production exist today. The field scorecard is available for pilot evaluation. Everything else is planned.</p></div>
-  <div class="brands">
-   <div class="brand master"><div class="nm">OpenBatch <span>Science</span></div><p>Open research, mix designs, test methods and technical publications.</p></div>
-   <div class="brand"><div class="nm">OpenBatch <span>Premix</span></div><p>Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.</p></div>
-   <div class="brand"><div class="nm">OpenBatch <span>Mobile</span></div><p>On-site production with BlendPlants equipment. Demonstrated in Phase I.</p></div>
-   <div class="brand"><div class="nm">OpenBatch <span>Intelligence</span></div><p>Field data, batch traceability and carbon accounting. Field scorecard available for pilot evaluation.</p></div>
-   <div class="brand"><div class="nm">OpenBatch <span>Training</span></div><p>Workforce development and field evaluation with the trades.</p></div>
-   <div class="brand"><div class="nm">OpenBatch <span>Enterprise</span></div><p>Dedicated production capacity for major projects. Future direction.</p></div>
+  <div class="brands" id="statusCards">
+   <div class="brand real" data-part="science"><div class="art"></div><p class="sx-st">Exists today</p><div class="nm">OpenBatch <span>Science</span></div><p>Open research, mix designs, test methods and technical publications.</p></div>
+   <div class="brand real" data-part="mobile"><div class="art"></div><p class="sx-st">Exists today · Phase I</p><div class="nm">OpenBatch <span>Mobile</span></div><p>On-site production with BlendPlants equipment. Demonstrated in Phase I.</p></div>
+   <div class="brand pilot" data-part="intelligence"><div class="art"></div><p class="sx-st">Scorecard in pilot evaluation</p><div class="nm">OpenBatch <span>Intelligence</span></div><p>Field data, batch traceability and carbon accounting. Field scorecard available for pilot evaluation.</p></div>
+   <div class="brand" data-part="premix"><div class="art"></div><p class="sx-st">Planned</p><div class="nm">OpenBatch <span>Premix</span></div><p>Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.</p></div>
+   <div class="brand" data-part="training"><div class="art"></div><p class="sx-st">Planned</p><div class="nm">OpenBatch <span>Training</span></div><p>Workforce development and field evaluation with the trades.</p></div>
+   <div class="brand" data-part="enterprise"><div class="art"></div><p class="sx-st">Planned</p><div class="nm">OpenBatch <span>Enterprise</span></div><p>Dedicated production capacity for major projects. Future direction.</p></div>
   </div>
  </div>
 </section>
@@ -3161,6 +3169,8 @@ addEventListener('hashchange',render);render();
 <script src="glasses-scene/scene.js" defer></script>
 <script src="route-scene/scene.js" defer></script>
 <script src="capacity-scene/scene.js" defer></script>
+<script src="status-scene/scene.js" defer></script>
+<script src="scene-fx/load.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
 
 

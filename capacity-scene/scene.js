@@ -26,6 +26,8 @@ const plant=i=>`<g id="hs-u${i}"><path d="M-4 -4Q92 -14 200 -5Q212 3 180 6H-4z" 
 const buggy=`<path d="M-78 -2Q0 -10 112 -3Q122 4 92 6H-78z" fill="url(#hs-cast)"/><path d="M-58 -26V-88q0 -8 8 -8h-14" stroke="#3B4643" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-54 -48H56V-28H-54z" fill="${G('paint')}"/><path d="M-54 -47H56" stroke="#A9D2C8" stroke-width="1.6"/>
 <g id="hs-tub"><path id="hs-ld" d="M-32 -100Q-8 -116 16 -110T66 -100V-86H-32z" fill="#A8AFA9"/><path d="M-34 -98H56L46 -48H-22z" fill="${G('white')}"/><path d="M56 -98l7 -6l-9 47l-8 9z" fill="#98A19A"/><path d="M-34 -98H56" stroke="#fff" stroke-width="3"/><path d="M-24 -80H52" stroke="#B3B8AE" stroke-width="1.6"/></g>
 <rect x="-62" y="-36" width="124" height="36" rx="18" fill="#1C2321"/><path id="hs-tread" d="M-44 -34.5H44A16.5 16.5 0 0 1 44 -1.5H-44A16.5 16.5 0 0 1 -44 -34.5z" fill="none" stroke="#46514D" stroke-width="4.4" stroke-dasharray="6 5"/>${[-43,43].map(x=>`<circle cx="${x}" cy="-18" r="11" fill="${G('steel')}"/><circle cx="${x}" cy="-18" r="4" fill="#59645F"/>`).join('')}${[-18,0,18].map(x=>`<circle cx="${x}" cy="-11" r="5" fill="#59645F"/>`).join('')}`;
+/* status-scene/ draws with the same plant and buggy */
+Object.assign(K,{plant,buggy});
 
 /* ---------- campus under construction ---------- */
 const frame=times(5,i=>`<path d="M${1186+i*38} 316V226" stroke="#74847F" stroke-width="4"/>`)+[226,270].map(y=>`<path d="M1184 ${y}H1340" stroke="#74847F" stroke-width="4"/>`).join('')+times(4,i=>`<path d="M${1186+i*38} 270l38 -44" stroke="#8E9C97" stroke-width="1.6"/>`);
@@ -125,7 +127,9 @@ function draw(){
   man('dt',1128,400,{hip:[6,318],lean:7+3*fr,head:7+n,hf:[(1150-1128+(lx-1150)*fr)/SC*.92,GY+(350-400)/SC-4*fr],hb:[34,322],ff:[16,GY],fb:[-8,GY-2]});
   for(let i=0;i<4;i++)el['lab'+i].setAttribute('opacity',S.lab>i+.5?1:0);
   const q=[-28,296+.8*n];man('de',1316,401,{hip:[0,317],lean:2+.5*n,head:9+1.4*m,hb:[q[0]-3,q[1]+10],hf:[q[0]+12+2*n,q[1]+6],ff:[-12,GY],fb:[10,GY-2]});place(FIG.de.el.tool,q[0]-4,q[1],-6)}
- for(let i=0;i<3;i++){const v=S['pin'+i],p=PINS[i],y=p[2]+[18,24,62][i];el['pin'+i].setAttribute('opacity',f(Math.min(1,v*1.6)));el['pin'+i].setAttribute('transform',`translate(${p[1]} ${y}) scale(${f(100*(.6+.4*v))/100}) translate(${-p[1]} ${-y})`)}}
+ for(let i=0;i<3;i++){const v=S['pin'+i],p=PINS[i],y=p[2]+[18,24,62][i];el['pin'+i].setAttribute('opacity',f(Math.min(1,v*1.6)));el['pin'+i].setAttribute('transform',`translate(${p[1]} ${y}) scale(${f(100*(.6+.4*v))/100}) translate(${-p[1]} ${-y})`)}
+ /* light and dust on top (scene-fx/fx.js), if it has loaded */
+ window.__obFx?.capacity?.({now:t,left:x0,top:420-h,hv:h,sun:[20+off*.8-x0,150,1],bug:b,dump:S.dump,still:reduce.matches})}
 
 /* ---------- timelines ---------- */
 function cycle(t,at){/* fill the buggy, carry it a few steps, tip it, come back */
