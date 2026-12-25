@@ -768,6 +768,12 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .q-cap span{display:block;text-wrap:balance;border-left:3px solid var(--lime);padding-left:12px}.q-cap small{display:block;margin:4px 0 0 15px;color:#A9BDB5;font-size:13px}.q-cap .pausebtn{position:static;flex:none;width:44px;padding:0;justify-content:center;background:#123B32}
 .q-tx{padding:20px 20px 24px}.q-show .qc .n{color:#A9BDB5}.q-show .qc h3{color:#fff}.q-show .qc .qq{color:var(--lime)}.q-show .qc .q-tx p{color:#C9D6D1}
 @media(max-width:1000px){.q-cap{min-height:0}}
+/* Technology: what is done, planned and possible, drawn as solid, blueprint and dots (stages-scene/scene.js) */
+.panel.stg{padding:0;overflow:hidden;display:flex;flex-direction:column}.stg-tx{padding:22px 24px 26px}
+.stg-art{position:relative;aspect-ratio:8/5;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4A9080,#17463B 80%)}.stg-planned .stg-art{background:#123F4A}.stg-possible .stg-art{background:radial-gradient(circle at 50% 55%,#1D3B35,#0B1B17 85%)}
+.stg-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.stg-art.live .p3-cv,.stg-art.live .p3-lay{opacity:1}.stg-art.live img{visibility:hidden}
+.stg .p3-tag{transform:translate(-50%,-50%);font-size:13.5px;padding:6px 8px}.stg-planned .p3-tag{background:#123F4A;color:#D9F3F3;border:1.5px dashed #BDEB73}
+.tstat .stg .q-cap{min-height:92px}.tstat .stg .q-cap p{margin:0;color:#F7F7F2;font-size:15px;line-height:1.4}
 /* home: small scene in What is OpenBatch? (home-scene/scene.js) */
 .what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,72px);align-items:center}
 .hs{border-radius:12px;overflow:hidden;background:#0E2F28;color:#F7F7F2}
@@ -1657,10 +1663,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band" id="status" aria-labelledby="h-tstat">
  <div class="in">
   <h2 id="h-tstat" style="margin-bottom:20px">What’s demonstrated, planned and possible</h2>
-  <div class="res3 tstat">
-   <div class="panel"><div class="eyebrow">Demonstrated at Point Edwards</div><h3>Portable batching and dry-material handling</h3><p>In Phase I, a material handler loaded supersacks of dry material into a BlendPlants mobile plant. The concrete was mixed beside the pour and carried to the placement in buggies. Water was added at the plant beside the slab, so the working clock started at the pour. Finishing times were recorded as elapsed time from placement.</p></div>
-   <div class="panel"><div class="eyebrow">Planned trials</div><h3>Ready-mix delivery in colder weather</h3><p>Phase II is planned with conventional ready-mix trucks, an accelerator, air entrainment and curing protection. Water is added at the batch plant, so the working window includes transit. Batch, arrival and discharge times will be logged to measure it.</p></div>
-   <div class="panel"><div class="eyebrow">Future opportunities</div><h3>Packaged materials and dedicated capacity</h3><p>Pre-proportioned packaged concrete and dedicated on-site capacity are concepts. None is for sale, and no availability date has been set.</p></div>
+  <div class="res3 tstat" id="stageCards">
+   <div class="panel stg stg-done"><div class="stg-art"><img src="stages-scene/done.webp" width="800" height="500" loading="lazy" alt="Illustration: A material handler, a mobile concrete plant, a tracked buggy and a finished slab, drawn solid"></div><div class="q-cap"><p><span>Done at Point Edwards in Phase I</span><small>Illustration</small></p></div><div class="stg-tx"><div class="eyebrow">Demonstrated at Point Edwards</div><h3>Portable batching and dry-material handling</h3><p>In Phase I, a material handler loaded supersacks of dry material into a BlendPlants mobile plant. The concrete was mixed beside the pour and carried to the placement in buggies. Water was added at the plant beside the slab, so the working clock started at the pour. Finishing times were recorded as elapsed time from placement.</p></div></div>
+   <div class="panel stg stg-planned"><div class="stg-art"><img src="stages-scene/planned.webp" width="800" height="500" loading="lazy" alt="Illustration: A batch plant, a ready-mix truck and a slab under a curing blanket, drawn as blueprint lines"></div><div class="q-cap"><p><span>Batch, arrival and discharge times will be logged</span><small>Illustration</small></p></div><div class="stg-tx"><div class="eyebrow">Planned trials</div><h3>Ready-mix delivery in colder weather</h3><p>Phase II is planned with conventional ready-mix trucks, an accelerator, air entrainment and curing protection. Water is added at the batch plant, so the working window includes transit. Batch, arrival and discharge times will be logged to measure it.</p></div></div>
+   <div class="panel stg stg-possible"><div class="stg-art"><img src="stages-scene/possible.webp" width="800" height="500" loading="lazy" alt="Illustration: A pail, a supersack and a small plant, drawn as loose dots"></div><div class="q-cap"><p><span>None is for sale, and no availability date has been set</span><small>Illustration</small></p></div><div class="stg-tx"><div class="eyebrow">Future opportunities</div><h3>Packaged materials and dedicated capacity</h3><p>Pre-proportioned packaged concrete and dedicated on-site capacity are concepts. None is for sale, and no availability date has been set.</p></div></div>
   </div>
   <p class="sm" style="margin-top:18px">Have a production method or technology you’d like evaluated in the field? <a href="#/partners/join/technology">Propose a technology for evaluation</a></p>
  </div>
@@ -3342,6 +3348,7 @@ addEventListener('hashchange',render);render();
 <script src="products-3d/scene.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
 <script src="questions-scene/scene.js" defer></script>
+<script src="stages-scene/scene.js" defer></script>
 <script src="learn-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="glasses-scene/scene.js" defer></script>
