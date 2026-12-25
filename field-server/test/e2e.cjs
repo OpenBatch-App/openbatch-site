@@ -390,7 +390,7 @@ async function scenario(name, fn) {
     const all = await entries(q);
     const sa = all.find(e => e.kind === 'sample' && e.loadId === 'demo-load-t3');
     assert.equal(sa.sampleId, '3-1A'); assert.equal(sa.afterAddition, 2); assert.equal(sa.where, 'last');
-    const sp = all.filter(e => e.kind === 'specimen' && e.sampleId === sa.id).map(e => e.label + ':' + e.cureType);
+    const sp = all.filter(e => e.kind === 'specimen' && e.sampleId === sa.id).map(e => e.label + ':' + e.cureType).sort();
     assert.deepEqual(sp, ['3-1A-1:standard', '3-1A-2:standard']);
     await q.click('[data-act=newSample]'); await dlg(q).waitFor();
     assert.match(await dlg(q).innerText(), /New sample 3-1B/, 'a new collection gets the next letter');
