@@ -31,7 +31,7 @@ function record(w,seconds,bodies,each){const F=Math.round(seconds*FPS)+1,N=bodie
 /* 1. Constructability: fresh concrete goes into a form and a screed takes off the extra */
 function place(){const{w,fixed}=world(),X=.92,Z=.5,H=.17;
  for(const s of[-1,1]){fixed(X+.05,H/2,.025,0,H/2,s*(Z+.025),.5);fixed(.025,H/2,Z,s*(X+.025),H/2,0,.5)}
- fixed(.02,.3,.95,1.44,.3,0);fixed(.3,.3,.02,1.2,.3,.93);fixed(.3,.3,.02,1.2,.3,-.93); /* unseen edge that keeps the extra on the stand */
+ fixed(.02,1,.95,1.44,1,0);fixed(.3,1,.02,1.2,1,.93);fixed(.3,1,.02,1.2,1,-.93); /* unseen edge that keeps the extra on the stand */
  const balls=[];for(let i=0;i<275;i++){const r=rr(.043,.056);balls.push({r,b:body(w,R.RigidBodyDesc.dynamic().setTranslation(0,-9,0).setEnabled(false).setLinearDamping(.5).setAngularDamping(1.5),R.ColliderDesc.ball(r).setFriction(.75).setRestitution(0).setDensity(2300))})}
  const board=body(w,R.RigidBodyDesc.kinematicPositionBased().setTranslation(-1.3,H+.09,0),R.ColliderDesc.cuboid(.035,.085,Z+.12).setFriction(.3));
  let next=0;const POUR=2.7,GO=3.5,TIME=2.6,ease=x=>x*x*(3-2*x);
