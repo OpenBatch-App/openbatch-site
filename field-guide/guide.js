@@ -61,7 +61,7 @@ function choose(i){if(i===act)return;act=i;since=clock;els.forEach((e,k)=>e.clas
 let due=0;function onScroll(){if(due||!stage||!active())return;due=requestAnimationFrame(()=>{due=0;const line=wide.matches?innerHeight*.5:stageBox.getBoundingClientRect().bottom+(innerHeight-stageBox.getBoundingClientRect().bottom)*.45;let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)k=i});choose(k)})}
 
 /* ---------- start when the page is first opened ---------- */
-function start(){if(stage||!active())return;tour=S.mount($('#gTourSvg'),{tags:true});stage=S.mount($('#gStageSvg'));page.classList.add('g-live');steps[0].classList.add('on');
+function start(){if(stage||!active())return;tour=S.mount($('#gTourSvg'),{tags:true,fx:'tour'});stage=S.mount($('#gStageSvg'));page.classList.add('g-live');steps[0].classList.add('on');
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===tourBox)seenT=e.isIntersecting;else seenS=e.isIntersecting});run()});io.observe(tourBox);io.observe(stageBox);
  const ip=new IntersectionObserver(es=>{es.forEach(e=>{const i=els.indexOf(e.target);if(e.isIntersecting)visible.add(i);else{visible.delete(i);els[i]._t0=null}});if(!wide.matches)run()},{threshold:.35});els.forEach(e=>ip.observe(e));
  new ResizeObserver(layout).observe(stageBox);new ResizeObserver(layout).observe(tourBox);

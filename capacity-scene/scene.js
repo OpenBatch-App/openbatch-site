@@ -125,7 +125,9 @@ function draw(){
   man('dt',1128,400,{hip:[6,318],lean:7+3*fr,head:7+n,hf:[(1150-1128+(lx-1150)*fr)/SC*.92,GY+(350-400)/SC-4*fr],hb:[34,322],ff:[16,GY],fb:[-8,GY-2]});
   for(let i=0;i<4;i++)el['lab'+i].setAttribute('opacity',S.lab>i+.5?1:0);
   const q=[-28,296+.8*n];man('de',1316,401,{hip:[0,317],lean:2+.5*n,head:9+1.4*m,hb:[q[0]-3,q[1]+10],hf:[q[0]+12+2*n,q[1]+6],ff:[-12,GY],fb:[10,GY-2]});place(FIG.de.el.tool,q[0]-4,q[1],-6)}
- for(let i=0;i<3;i++){const v=S['pin'+i],p=PINS[i],y=p[2]+[18,24,62][i];el['pin'+i].setAttribute('opacity',f(Math.min(1,v*1.6)));el['pin'+i].setAttribute('transform',`translate(${p[1]} ${y}) scale(${f(100*(.6+.4*v))/100}) translate(${-p[1]} ${-y})`)}}
+ for(let i=0;i<3;i++){const v=S['pin'+i],p=PINS[i],y=p[2]+[18,24,62][i];el['pin'+i].setAttribute('opacity',f(Math.min(1,v*1.6)));el['pin'+i].setAttribute('transform',`translate(${p[1]} ${y}) scale(${f(100*(.6+.4*v))/100}) translate(${-p[1]} ${-y})`)}
+ /* light and dust on top (scene-fx/fx.js), if it has loaded */
+ window.__obFx?.capacity?.({now:t,left:x0,top:420-h,hv:h,sun:[20+off*.8-x0,150,1],bug:b,dump:S.dump,still:reduce.matches})}
 
 /* ---------- timelines ---------- */
 function cycle(t,at){/* fill the buggy, carry it a few steps, tip it, come back */
