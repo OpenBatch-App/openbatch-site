@@ -795,6 +795,27 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.fr .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.fr .in>div:first-child{display:contents}.fr-phone{order:1;align-self:center;margin:28px 0 4px}.fr-list,.fr .cta,.fr-note{order:2}.fr-phone{--k:.7}.fr-scr iframe{display:none}.fr-tap{display:flex}.fr-tap:focus-visible{outline-offset:-6px}}
 @media(prefers-reduced-motion:reduce){.fr-scr iframe{transition:none}}
 @media(max-width:1420px) and (min-width:1001px){.links{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}}
+/* motion (home-scene/motion.js) */
+.glgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start;margin-bottom:24px}
+@media(max-width:900px){.glgrid{grid-template-columns:minmax(0,1fr)}}
+.btn,a.rcard,.lcard,.path li a,.proj .photo img{transition:transform .22s ease,box-shadow .22s ease,background-color .18s ease,border-color .18s ease}
+@media(prefers-reduced-motion:no-preference){
+ .mv-wait{opacity:0}.mv-chart .cline,.mv-chart .carea{opacity:0}
+ .btn:active,a.rcard:active,.lcard:active{transform:scale(.98)}
+ @media(hover:hover){
+  .btn:hover:not(:active){transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(8,26,22,.55)}
+  a.rcard:hover:not(:active),.lcard:hover:not(:active){transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(8,26,22,.5)}
+  .path li a:hover{transform:translateX(4px)}
+  .proj:has(.btn:hover) .photo img{transform:scale(1.03)}
+ }
+ html:not(.mv-seen) [data-page=home] .hgrid>div>*{animation:mvIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+ html:not(.mv-seen) [data-page=home] .hgrid>div>:nth-child(n+3){animation-delay:.12s}
+ html:not(.mv-seen) [data-page=home] .hgrid>div>:nth-child(n+5){animation-delay:.22s}
+ html:not(.mv-seen) [data-page=home] .hgrid>figure img{animation:mvPan 4.8s cubic-bezier(.25,.4,.3,1) backwards}
+}
+@media(prefers-reduced-motion:reduce){.btn,a.rcard,.lcard,.path li a,.proj .photo img{transition:none}}
+@keyframes mvIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes mvPan{from{transform:scale(1.09) translateX(1.5%)}}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -908,8 +929,9 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   </article>
   <div class="projnext"><p><b>Next: Phase II, planned</b>A cold-weather trial with ready-mix delivery. Its entry will go here once the concrete is placed.</p><a class="btn line" href="#/field/phase2">Read the Phase II plan</a></div>
   <h3 class="glance">Phase I at a glance</h3>
-  <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
-  <p class="strsum">The reported compressive strength was <b>3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 28 days and <b>4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 59 days. The study target was 4,000 psi. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. <a href="#/research/library/MTC-CC-000001-04">Test record</a></p>
+  <div class="glgrid"><div><p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
+  <p class="strsum">The reported compressive strength was <b>3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 28 days and <b>4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 59 days. The study target was 4,000 psi. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. <a href="#/research/library/MTC-CC-000001-04">Test record</a></p></div>
+  <figure id="homeChart" hidden></figure></div>
   <div class="kpis" id="homeKpis"></div>
   <div class="reported" id="reportedObs"></div>
   <p class="xs mut" style="margin-top:14px">Field observations reported by the project team, not ratings. Constructability scoring is proposed for Phase II.</p>
@@ -1116,8 +1138,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    </div>
    <figure class="rchart"><div class="rchart-h"><b>Phase I compressive strength</b><span>Point Edwards Place · psi by age</span></div><svg viewBox="0 0 520 290" role="img" aria-labelledby="rchT rchD"><title id="rchT">Phase I compressive strength gain</title><desc id="rchD">Compressive strength of fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi at 28 days and a reported 4,050 psi at 59 days. The 14-day result, 2,220 psi, is under review.</desc>
 <g font-family="Noto Sans,Arial,sans-serif" font-size="12" fill="#9FB5AD"><path d="M56 250.0H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="254.0" text-anchor="end">0</text><path d="M56 201.1H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="205.1" text-anchor="end">1,000</text><path d="M56 152.2H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="156.2" text-anchor="end">2,000</text><path d="M56 103.3H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="107.3" text-anchor="end">3,000</text><path d="M56 54.4H496" stroke="#2E5A50" stroke-width="1"/><text x="48" y="58.4" text-anchor="end">4,000</text><text x="107.3" y="270" text-anchor="middle">7</text><text x="158.7" y="270" text-anchor="middle">14</text><text x="261.3" y="270" text-anchor="middle">28</text><text x="488.7" y="270" text-anchor="middle">59</text><text x="276" y="288" text-anchor="middle">Age, days</text><text x="12" y="20">psi</text></g>
-<path d="M107.3 178.1 L261.3 98.0 L488.7 52.0 L488.7 250 L107.3 250 Z" fill="#BDEB73" fill-opacity=".12"/><path d="M107.3 178.1 L261.3 98.0 L488.7 52.0" fill="none" stroke="#BDEB73" stroke-width="3" stroke-linejoin="round"/>
-<g font-family="Noto Sans,Arial,sans-serif" font-size="14" font-weight="700" fill="#F7F7F2"><circle cx="107.3" cy="178.1" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="107.3" y="166.1" text-anchor="middle" class="v">1,470</text><circle cx="158.7" cy="141.5" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><text x="166" y="170" text-anchor="start" font-size="12" font-weight="600">2,220*</text><circle cx="261.3" cy="98.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="261.3" y="86.0" text-anchor="middle" class="v">3,110</text><circle cx="488.7" cy="52.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="476.7" y="40.0" text-anchor="end" class="v">4,050</text></g></svg><figcaption>Fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days. The hollow marker is the 14-day result, 2,220 psi*. * Under review: the lab’s report stays private until MTC approves publication, and no laboratory report is on file yet for 59 days. Straight lines imply no values between tests.</figcaption></figure>
+<path class="carea" d="M107.3 178.1 L261.3 98.0 L488.7 52.0 L488.7 250 L107.3 250 Z" fill="#BDEB73" fill-opacity=".12"/><path class="cline" d="M107.3 178.1 L261.3 98.0 L488.7 52.0" fill="none" stroke="#BDEB73" stroke-width="3" stroke-linejoin="round"/>
+<g font-family="Noto Sans,Arial,sans-serif" font-size="14" font-weight="700" fill="#F7F7F2"><circle cx="107.3" cy="178.1" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="107.3" y="166.1" text-anchor="middle" class="v">1,470</text><circle cx="158.7" cy="141.5" r="4" fill="#0E2F28" stroke="#F7F7F2" stroke-width="1.5"/><text x="166" y="170" text-anchor="start" font-size="12" font-weight="600">2,220*</text><circle cx="261.3" cy="98.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="261.3" y="86.0" text-anchor="middle" class="v">3,110*</text><circle cx="488.7" cy="52.0" r="5.5" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><text x="476.7" y="40.0" text-anchor="end" class="v">4,050*</text></g></svg><figcaption>Fiber-free cylinders, reported as MTC series 8843: 1,470 psi at 7 days, 3,110 psi* at 28 days and 4,050 psi* at 59 days. The hollow marker is the 14-day result, 2,220 psi*. * Under review: the lab’s report stays private until MTC approves publication, and no laboratory report is on file yet for 59 days. Straight lines imply no values between tests.</figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -2947,7 +2969,7 @@ function strengthChart(){const pts=['strength-day-7','strength-day-14-b','streng
  return `<figure class="rqchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="rqcT rqcD"><title id="rqcT">Reported compressive strength by actual test age</title><desc id="rqcD">${pts.map(p=>n(p.value)+' psi at '+p.age_days+' days').join(', ')}. Study target 4,000 psi.</desc>
   <g font-size="12" fill="var(--mut)" font-family="Noto Sans,Arial,sans-serif">${grid}${xt}<text x="${(W+L0)/2}" y="${H-8}" text-anchor="middle">Actual test age, days</text><text transform="translate(16 ${(H-B0+T0)/2}) rotate(-90)" text-anchor="middle">psi</text></g>
   <path d="M${L0} ${Y(4000)}H${W-R0}" stroke="var(--amb)" stroke-dasharray="6 5" stroke-width="2"/><text x="${L0+6}" y="${Y(4000)-7}" font-size="12" fill="var(--amb)" font-family="Noto Sans,Arial,sans-serif">4,000 psi study target (reference)</text>
-  <path d="${line}" fill="none" stroke="var(--forest)" stroke-width="3"/><g font-size="13" font-family="Noto Sans,Arial,sans-serif">${dots}</g></svg>
+  <path class="cline" d="${line}" fill="none" stroke="var(--forest)" stroke-width="3"/><g font-size="13" font-family="Noto Sans,Arial,sans-serif">${dots}</g></svg>
   <figcaption class="sm mut">Straight lines join reported tests and imply no values between them. * Under review: the lab’s report stays private until MTC approves publication, and no laboratory report is on file yet for 59 days.</figcaption></figure>
   <div class="scroll"><table class="rtable"><caption class="sr">Strength data behind the chart</caption><thead><tr><th scope="col">Age (days)</th><th scope="col">Reported strength</th><th scope="col">Status</th><th scope="col">Source and note</th></tr></thead><tbody>${RES.filter(r=>r.measure==='Compressive strength').map(r=>`<tr><td>${r.age_days}</td><td>${n(r.value)} psi${r.status==='under review'?'<sup class="fl" aria-hidden="true">*</sup>':''}</td><td>${esc(r.status)}</td><td>${esc(r.source)}. ${esc(r.note)}.</td></tr>`).join('')}</tbody></table></div>
   <p class="sm"><a href="${libHref('VIS-27R')}">Graphic 27R</a> · <a href="${libHref('OB-DS-PE1')}">Project dataset (JSON)</a></p>`}
@@ -3082,6 +3104,7 @@ addEventListener('hashchange',render);render();
 
 </script>
 <script src="home-scene/scene.js" defer></script>
+<script src="home-scene/motion.js" defer></script>
 
 
 </body></html>
