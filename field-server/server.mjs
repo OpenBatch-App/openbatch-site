@@ -28,7 +28,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 
 // Observations are never edited in place. Changes to them are separate correction entries.
 const IMMUTABLE = new Set(['event', 'reading', 'labtest', 'custody', 'correction', 'env']);
-const KINDS = new Set(['project', 'pour', 'area', 'load', 'event', 'correction', 'reading', 'env', 'ticket', 'lot', 'volume', 'specimen', 'custody', 'labtest', 'rating', 'media', 'note']);
+const KINDS = new Set(['project', 'pour', 'area', 'load', 'event', 'correction', 'reading', 'env', 'ticket', 'lot', 'volume', 'specimen', 'custody', 'labtest', 'rating', 'media', 'note', 'sample', 'addition']);
 const SESSION_DAYS = 14;
 const MAX_BODY = 25 * 1024 * 1024;
 

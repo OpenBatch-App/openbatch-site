@@ -72,6 +72,7 @@ function D() {
     custody: K('custody').filter(c => sids.has(c.specimenId)), labtests: K('labtest').filter(t => sids.has(t.specimenId)),
     readings: PK('reading'), env: PK('env'), tickets: PK('ticket'), lots: PK('lot'), volume: PK('volume')[0] || null,
     ratings: PK('rating').filter(r => r.evaluatorId === me().userId), media: PK('media'), notes: PK('note'),
+    samples: PK('sample').sort((a, b) => a.eventAt.localeCompare(b.eventAt)), additions: PK('addition'),
     conflicts: S.conflicts.map(c => ({ id: c.id, label: (byId(c.entry_id) || {}).kind || 'entry', summary: c.incoming ? 'edited on two devices' : 'awaiting reviewer' })),
   };
   d.load = loads.find(l => l.id === S.ctx.loadId) || null;
@@ -80,6 +81,8 @@ function D() {
 }
 const loadName = l => l ? `${M.truckName(l.truckId)}${l.tripNo > 1 ? ' · trip ' + l.tripNo : ''}` : 'No load';
 const loadById = id => byId(id);
+const batchOf = l => { if (!l) return ''; const p = byId(l.pourId) || {}; return M.batchNo(l, K('load').filter(x => x.pourId === l.pourId), p); };
+const sampleName = s => s ? 'Sample ' + s.sampleId : 'No sample';
 
 // ------------------------------------------------------------------ boot
 // On a desktop, the demo opens inside a phone so it looks the way crews see it.
@@ -505,7 +508,7 @@ VIEWS.clock = d => {
   const status = l ? M.loadStatus(l, d.eff) : null;
   const w = l && l.water && l.water.at ? l.water : null;
   const clock = `<section class="clock" aria-label="Load clock">
-    <div class="cap"><b>${esc(loadName(l))}</b>${l ? ' · ticket ' + esc(l.ticketId || '—') + ' · batch ' + esc(l.batchId || '—') : ''} · ${status ? esc(M.LOAD_STATUS_LABEL[status]) : ''}</div>
+    <div class="cap"><b>${esc(loadName(l))}</b>${l ? ' · batch ID <b class="mono">' + esc(batchOf(l)) + '</b> · ticket ' + esc(l.ticketId || '—') + ' · batch record ' + esc(l.batchId || '—') : ''} · ${status ? esc(M.LOAD_STATUS_LABEL[status]) : ''}</div>
     ${w ? `<div class="big" data-since="${esc(w.at)}" aria-live="off">0:00:00</div>
      <div class="cap">Since water contact at <b>${esc(t(w.at))}</b> (${esc(tz())}) · ${esc({ observed: 'observed', ticket: 'ticket-reported', estimated: 'estimated' }[w.source] || w.source)} · now <b id="nowLocal"></b></div>`
       : l ? `<div class="big unk">Water contact unconfirmed</div><div class="cap">The clock starts only when water contact is confirmed. Arrival or ticket printing never starts it.</div>` : `<div class="big unk">No load yet</div>`}
@@ -543,8 +546,20 @@ VIEWS.clock = d => {
        <span class="x">${by(e)}${e.override ? ' · <b>out of sequence:</b> ' + esc(e.override.reason) : ''}${e.backfilled ? ' · <b>entered late</b> at ' + esc(t(e.enteredAt)) + ': ' + esc(e.backfillReason) : ''}${cs.map(c => ` · <b>${c.action === 'void' ? 'undone' : 'time corrected from ' + esc(t(e.eventAt))}</b> by ${esc(c.createdBy.name)}: ${esc(c.reason)}`).join('')}${voided ? '' : ` · <button class="linkbtn" type="button" data-act="undo" data-id="${e.id}">Undo</button> · <button class="linkbtn" type="button" data-act="retime" data-id="${e.id}">Correct time</button>`}</span></li>`;
     }).join('')}</ul>` : '<div class="empty">No events for this load yet. Area finishing appears here once this load is placed in the area.</div>'}
     <p class="xs mut" style="margin:8px 0 0">Elapsed times count from this load's water contact; area finishing shared by several loads appears on each of them. Undo and time corrections are new entries; the original stays in the record.</p>
-   </section></div>`;
+   </section>
+   ${additionsCard(d, l)}</div>`;
 };
+
+function additionsCard(d, l) {
+  const list = M.additionsFor(l.id, d.additions);
+  const water = M.siteWater(l.id, d.additions);
+  return `<section class="card" aria-labelledby="h-add" data-id="additions-${l.id}"><div class="h"><h2 id="h-add">Added at the site · ${esc(loadName(l))}</h2>${can('addition') ? '<button class="b sm" type="button" data-act="addAddition">Log addition</button>' : ''}</div>
+    ${list.length ? list.map(x => `<div class="item ${x.material === 'water' && !String(x.approvedBy || '').trim() ? 'open' : ''}" data-id="${x.id}"><span><b>No. ${x.no} · ${esc(M.ADD_MATERIALS[x.material] || x.material)}</b>${x.product ? ' <span class="lbl">' + esc(x.product) + '</span>' : ''}</span><span class="r">${esc(M.show(M.num(x.amount), null, x.unit || ''))}</span>
+     <span class="meta"><span>${esc(t(x.eventAt))}</span>${x.material === 'water' ? `<span>Site water so far: ${x.siteWaterGal == null ? 'not calculated (amount or unit missing)' : esc(x.siteWaterGal + ' gal')}</span>` : ''}<span>Remix: ${x.revolutions === '' || x.revolutions == null ? 'not recorded' : esc(x.revolutions) + ' rev'}</span><span>Approved by: ${esc(x.approvedBy || 'not recorded')}</span>${x.operator ? `<span>Operator: ${esc(x.operator)}</span>` : ''}${syncChip(x)}</span></div>`).join('')
+      : '<div class="empty">Nothing added at the site for this load.</div>'}
+    <p class="xs mut" style="margin:8px 0 0">${list.length ? `Site water for this load: <b>${water == null ? 'not calculated' : esc(water + ' gal')}</b>. ` : ''}One line per addition, as on paper sheet 2. Samples taken after an addition say which one.</p>
+  </section>`;
+}
 
 function scopeBar(name, total, here) {
   const l = D().load;
@@ -571,7 +586,7 @@ VIEWS.spec = d => {
    ${scopeBar('Specimens', all.length, all.filter(s => s.loadId === S.ctx.loadId).length)}
    ${shown.length ? shown.map(s => {
     const ts = tests(s.id), last = cust(s.id).pop();
-    return `<div class="item ${s.fiber === 'unknown' ? 'open' : ''}" data-id="${s.id}"><span><button class="link id" type="button" data-act="openSpec" data-id="${s.id}">${esc(s.label)}</button> <span class="lbl">${esc(SPEC_TYPES[s.type][0])} ${esc(s.dims)} · ${esc(loadName(loadById(s.loadId)))}</span><br>
+    return `<div class="item ${s.fiber === 'unknown' ? 'open' : ''}" data-id="${s.id}"><span><button class="link id" type="button" data-act="openSpec" data-id="${s.id}">${esc(s.label)}</button> <span class="lbl">${esc(SPEC_TYPES[s.type][0])} ${esc(s.dims)} · ${esc(loadName(loadById(s.loadId)))}${s.sampleId && byId(s.sampleId) ? ' · ' + esc(sampleName(byId(s.sampleId))) : ''}${s.cureType ? ' · ' + esc(M.CURE_TYPES[s.cureType]) : ''}</span><br>
      <span class="pill ${s.fiber === 'unknown' ? 'open' : 'mut'}">Fiber: ${esc(FIBER[s.fiber])}</span></span>
      <span class="r">${ts.length ? ts.map(x => esc(M.ageLabel(Number(s.nominalAgeDays), s.castAt, x.testedAt))).join('<br>') : `Nominal ${esc(s.nominalAgeDays)} d<br><b class="mono">${esc(M.localDate(M.dueDate(s.castAt, Number(s.nominalAgeDays)), tz()))}</b>`}</span>
      <span class="meta"><span>Cast ${esc(t(s.castAt))}</span><span>${esc(last ? CUSTODY[last.step] : 'No custody entry')}</span><span>${esc(s.labDest || '')}</span>${(s._history || []).length ? `<button class="linkbtn" type="button" data-act="history" data-id="${s.id}">History (${s._history.length})</button>` : ''}${syncChip(s)}</span></div>`;
@@ -579,15 +594,17 @@ VIEWS.spec = d => {
    <p class="xs mut" style="margin:8px 0 0">Scheduled age and actual test time are stored separately. When they differ, the record shows both.</p></section>
   <section class="card" aria-labelledby="h-nsp"><h2 id="h-nsp">Add specimen</h2>
    ${!ok ? `<p class="mut">${esc(M.ROLES[role()])} does not cast specimens. ${S.mode === 'demo' ? 'Switch the demo role to Field technician to try it.' : ''}</p>` : `${draftBanner('specimen', d)}
+   ${samplePick('specimen', d, dl)}
    <div class="fld"><span>Type</span><div class="seg" role="group" aria-label="Specimen type">${Object.entries(SPEC_TYPES).map(([k, v]) => `<button type="button" data-act="df" data-k="specimen" data-f="type" data-v="${k}" aria-pressed="${f.type === k}">${v[0]}</button>`).join('')}</div></div>
    <div class="fld req"><span>Fiber in this specimen?</span><div class="seg" role="group" aria-label="Fiber">${Object.entries(FIBER).map(([k, v]) => `<button type="button" data-act="df" data-k="specimen" data-f="fiber" data-v="${k}" aria-pressed="${f.fiber === k}">${k === 'unknown' ? 'Unknown' : v}</button>`).join('')}</div></div>
    <p class="xs mut" style="margin:-4px 0 10px">Required for every specimen. It never copies the pavement's fiber status. Unknown is saved privately as an open item and blocks verification.</p>
    <div class="grid2">${sel('nominalAgeDays', 'Nominal test age', [['', 'Choose…'], ...[3, 7, 14, 28, 56, 90].map(x => [x, x + ' days'])], f.nominalAgeDays, 'data-draft="specimen"')}
    <label class="fld"><span>Dimensions</span><input name="dims" data-draft="specimen" value="${esc(f.dims ?? (f.type ? SPEC_TYPES[f.type][2] : ''))}" placeholder="${esc(f.type ? SPEC_TYPES[f.type][2] : '4 × 8 in')}"></label></div>
-   <div class="grid2"><label class="fld"><span>Curing condition</span><input name="curing" data-draft="specimen" value="${esc(f.curing || '')}" placeholder="Initial field cure"></label><label class="fld"><span>Lab destination</span><input name="labDest" data-draft="specimen" value="${esc(f.labDest || '')}"></label></div>
+   <div class="grid2">${sel('cureType', 'Cure', [['', 'Choose…'], ...Object.entries(M.CURE_TYPES)], f.cureType || '', 'data-draft="specimen"')}<label class="fld"><span>Storage location</span><input name="storage" data-draft="specimen" value="${esc(f.storage || '')}" placeholder="Curing box on site"></label></div>
+   <label class="fld"><span>Lab destination</span><input name="labDest" data-draft="specimen" value="${esc(f.labDest || '')}"></label>
    <label class="fld"><span>Cast time</span><input type="datetime-local" name="castAt" data-draft="specimen" value="${esc(f.castAt || '')}" placeholder="Now"></label>
    <div class="err" id="spErr" hidden></div>
-   <p class="dest">Saves to <b>${esc(loadName(dl))}</b> · <b>${esc(da ? da.name : 'no area')}</b></p>
+   <p class="dest">Saves to <b>${esc(loadName(dl))}</b> · <b>${esc(curSample('specimen', d) ? sampleName(curSample('specimen', d)) : 'a new sample')}</b> · <b>${esc(da ? da.name : 'no area')}</b></p>
    <button class="b p w" type="button" data-act="saveSpec">Save specimen to ${esc(loadName(dl))}</button>`}
   </section></div>`;
 };
@@ -611,7 +628,7 @@ VIEWS.read = d => {
     const l = loadById(g.loadId);
     return `<div class="item ${g.discrepancy ? 'open' : ''}" data-id="${g.readings[0].id}"><span><b>${esc(TT.name)}</b> <span class="lbl">${esc(l ? loadName(l) : 'site')}</span> ${g.discrepancy ? '<span class="pill open">Two values · both kept</span>' : ''}</span>
      <span class="vals">${g.readings.map(r => esc(r.value) + ' ' + esc(r.unit)).join(' / ')}${g.discrepancy ? ast() : ''}</span>
-     <span class="meta">${g.readings.map(r => `<span data-id="${r.id}">${esc(r.value)} ${esc(r.unit)} · ${esc(r.sourceLabel)} · ${esc(t(r.eventAt))} · ${esc(r.method || '')}${r.samplingPoint ? ' · ' + esc(r.samplingPoint) : ''}</span>`).join('')}${g.discrepancy ? `<span>Difference ${esc(+g.difference.toFixed(3))} ${esc((M.READING_TYPES[g.type] || {}).units?.[0] || '')}. ${esc(g.comparability)}. Not averaged; flagged for review.</span>` : ''}</span></div>`;
+     <span class="meta">${g.readings.map(r => `<span data-id="${r.id}">${esc(r.value)} ${esc(r.unit)}${r.sampleId && byId(r.sampleId) ? ' · ' + esc(sampleName(byId(r.sampleId))) + (r.readingNo ? ', reading ' + r.readingNo : '') : ''} · ${esc(r.sourceLabel)} · ${esc(t(r.eventAt))} · ${esc(r.method || '')}${r.samplingPoint ? ' · ' + esc(r.samplingPoint) : ''}</span>`).join('')}${g.discrepancy ? `<span>Difference ${esc(+g.difference.toFixed(3))} ${esc((M.READING_TYPES[g.type] || {}).units?.[0] || '')}. ${esc(g.comparability)}. Not averaged; flagged for review.</span>` : ''}</span></div>`;
   }).join('') : `<div class="empty">No readings for ${esc(loadName(d.load))} yet.</div>`}
   </section>
   <details class="card" ${S.open?.env ? 'open' : ''} data-open="env"><summary><h2>Weather and environment</h2></summary>
@@ -630,6 +647,7 @@ VIEWS.read = d => {
   <section class="card" aria-labelledby="h-nr"><h2 id="h-nr">Add a reading</h2>
    ${!can('reading') ? `<p class="mut">${esc(M.ROLES[role()])} does not record fresh properties.</p>` : `${draftBanner('reading', d)}
    ${sel('type', 'Measurement', Object.entries(M.READING_TYPES).map(([k, x]) => [k, x.name]), f.type || 'slump', 'data-draft="reading"')}
+   ${f.type === 'amb_temp' ? '' : samplePick('reading', d, dl)}
    <label class="fld req"><span>Value</span><span class="unit"><input name="value" data-draft="reading" inputmode="decimal" value="${esc(f.value || '')}" autocomplete="off"><select name="unit" data-draft="reading" aria-label="Unit">${T.units.map(u => `<option ${u === (f.unit || T.units[0]) ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></span></label>
    <div class="grid2">${sel('source', 'Source', [['crew', 'Crew'], ['lab', 'Testing lab'], ['plant', 'Plant']], f.source || (role() === 'field_tech' || role() === 'lab' ? 'lab' : role() === 'plant' ? 'plant' : 'crew'), 'data-draft="reading"')}
    <label class="fld"><span>Method</span><input name="method" data-draft="reading" value="${esc(f.method ?? T.method)}"></label></div>
@@ -668,7 +686,7 @@ VIEWS.rate = d => {
   <section class="card"><p class="motto">Rate the material, never the crew.</p>
    <p class="sm mut" style="margin:0 0 10px">1–5 against the named reference. 3 means comparable with normal effort; any other score needs a reason. N/A is not the same as unanswered. Other evaluators cannot see your ratings, and theirs are not on this device.</p>
    ${!okRole ? `<p class="mut">${esc(M.ROLES[role()])} is not an evaluator for this pour.${S.mode === 'demo' ? ' Switch the demo role to Crew lead, Finisher or Field technician.' : ''}</p>` : `
-   <div class="grid2"><label class="fld req"><span>Reference mix</span><input name="referenceMix" data-rate="referenceMix" value="${esc(cur.referenceMix || '')}" ${locked ? 'disabled' : ''}></label>
+   <div class="grid2"><label class="fld req"><span>Comparison mix</span><input name="referenceMix" data-rate="referenceMix" value="${esc(cur.referenceMix || '')}" ${locked ? 'disabled' : ''}></label>
    <label class="fld"><span>Your role on this pour</span><input name="role" data-rate="role" value="${esc(cur.role || '')}" placeholder="Lead cement mason" ${locked ? 'disabled' : ''}></label></div>
    <div class="grid2"><label class="fld"><span>Placement scope</span><select data-rate="scopeArea" ${locked ? 'disabled' : ''}>${d.areas.map(x => `<option value="${x.id}" ${(cur.scope || []).includes(x.id) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
    <label class="fld"><span>Conditions</span><input data-rate="conditions" value="${esc(cur.conditions || '')}" placeholder="Air temperature, wind, sun" ${locked ? 'disabled' : ''}></label></div>
@@ -692,7 +710,7 @@ VIEWS.rec = d => {
   const media = d.media;
   const rows = recordRows(d);
   const pub = publicDataset(d);
-  return `<section class="card" aria-labelledby="h-st"><div class="h"><h2 id="h-st">${esc(d.pour.name)}</h2><span class="sm mut">${esc(d.pour.deliveryMode === 'site-batch' ? 'Site batching' : 'Ready-mix')} · ${esc(d.pour.mixRevision || 'mix revision not set')}</span></div>
+  return `<section class="card" aria-labelledby="h-st"><div class="h"><h2 id="h-st">${esc(d.pour.name)}</h2><span class="sm mut">${d.pour.pourCode ? 'Pour ID <b class="mono">' + esc(d.pour.pourCode) + '</b> · ' : ''}${esc(d.pour.deliveryMode === 'site-batch' ? 'Site batching' : 'Ready-mix')} · ${esc(d.pour.mixRevision || 'mix revision not set')}</span></div>
    <ol class="track" aria-label="Review status">${M.RECORD_STATES.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'cur' : ''}" ${i === idx ? 'aria-current="step"' : ''}>${esc(M.STATE_LABEL[s])}</li>`).join('')}</ol>
    <p class="sm mut" style="margin:0 0 8px">Sent for review is not approval, and approval is not public release. Syncing never moves a record. ${S.mode === 'pilot' ? `${S.queueN} entr${S.queueN === 1 ? 'y' : 'ies'} on this device await sync.` : 'Demo: transitions stay on this device.'}</p>
    <div class="row">${transitionButtons(st)}</div>
@@ -760,6 +778,8 @@ function recordRows(d) {
   for (const l of d.loads) rows.push({ entry: `Water contact, ${loadName(l)}`, value: l.water && l.water.at ? t(l.water.at) : 'Unconfirmed', source: l.water ? (l.water.source + ' · ' + (l.createdBy || {}).role) : '', status: l.water && l.water.at && l.water.source !== 'estimated' ? 'Reported' : 'Open item' , note: !(l.water && l.water.at) ? 'Water contact unconfirmed' : l.water.source === 'estimated' ? 'Estimated time' : '' });
   for (const e of d.eff) rows.push({ entry: `${M.EVENT_LABEL[e.type]}${e.loadId ? ', ' + loadName(loadById(e.loadId)) : ', ' + ((byId(e.areaId) || {}).name || '')}`, value: t(e.eventAt), source: 'Field observation · ' + M.ROLES[(e.createdBy || {}).role], status: e.override || e.backfilled ? 'Open item' : 'Reported' , note: e.override ? 'Out of sequence: ' + e.override.reason : e.backfilled ? 'Entered late: ' + e.backfillReason : '' });
   for (const g of M.readingGroups(d.readings)) rows.push({ entry: (M.READING_TYPES[g.type] || {}).name + (g.loadId ? ', ' + loadName(loadById(g.loadId)) : ''), value: g.readings.map(r => r.value + ' ' + r.unit).join(' / '), source: g.readings.map(r => r.sourceLabel).join(', '), status: g.discrepancy ? 'Open item' : 'Reported' , note: g.discrepancy ? 'Values differ; both kept. ' + g.comparability : '' });
+  for (const l of d.loads) for (const x of M.additionsFor(l.id, d.additions)) rows.push({ entry: `Added at the site, ${loadName(l)}, no. ${x.no}`, value: `${M.ADD_MATERIALS[x.material] || x.material} ${x.amount} ${x.unit}`, source: 'Field observation', status: x.material === 'water' && !String(x.approvedBy || '').trim() ? 'Open item' : 'Reported', note: x.material === 'water' ? (x.siteWaterGal == null ? 'Site water not calculated' : 'Site water so far ' + x.siteWaterGal + ' gal') + (String(x.approvedBy || '').trim() ? '' : '; no approver recorded') : '' });
+  for (const s of d.samples) rows.push({ entry: `Sample ${s.sampleId}, ${loadName(loadById(s.loadId))}`, value: t(s.eventAt), source: s.organization || '', status: 'Reported', note: [M.SAMPLE_WHERE[s.where], s.afterAddition ? 'after addition no. ' + s.afterAddition : '', d.specimens.filter(x => x.sampleId === s.id).length + ' specimens', d.readings.filter(x => x.sampleId === s.id).length + ' readings'].filter(Boolean).join('; ') });
   rows.push({ entry: 'Specimens cast', value: `${d.specimens.length} (${d.specimens.filter(s => s.fiber === 'none').length} fiber-free, ${d.specimens.filter(s => s.fiber === 'unknown').length} unknown)`, source: 'Field technician', status: d.specimens.some(s => s.fiber === 'unknown') ? 'Open item' : 'Reported' , note: d.specimens.some(s => s.fiber === 'unknown') ? 'Fiber unknown for ' + d.specimens.filter(s => s.fiber === 'unknown').map(s => s.label).join(', ') : '' });
   const vs = M.volumeSummary(d.pour, d.areas, d.loads, d.tickets, d.volume);
   rows.push({ entry: 'Volume, ticketed vs geometric', value: vs.incomplete ? 'Incomplete' : `${vs.ticketed.toFixed(2)} vs ${vs.geometric.toFixed(2)} yd³`, source: 'Tickets; area × thickness', status: vs.incomplete || vs.needsExplanation || !vs.verified ? 'Open item' : 'Verified', note: vs.incomplete ? 'Missing: ' + [...vs.missingTickets, ...vs.missingAreas].join(', ') : vs.verified ? '' : 'Not yet verified' });
@@ -771,7 +791,7 @@ function publicDataset(d) {
   return {
     schema: 'openbatch.field-record.public/1', sample: S.mode === 'demo', rubric: M.RUBRIC, pour: M.redact(strip(d.pour)),
     figures: M.figures(d), openItems: M.openItems(itemsInput(d)).map(i => ({ severity: i.severity, text: i.text, ref: { tab: i.ref.tab } })),
-    entries: [...d.areas, ...d.loads, ...d.eff.map(e => { const x = { ...e }; delete x.corrections; return x; }), ...d.readings, ...d.specimens, ...d.labtests, ...d.tickets.map(x => { const y = { ...x }; delete y.photoBlobId; return y; }), ...d.lots, ...d.notes.filter(n => !(MODULES[n.subtype] || {}).private)]
+    entries: [...d.areas, ...d.loads, ...d.eff.map(e => { const x = { ...e }; delete x.corrections; return x; }), ...d.readings, ...d.samples, ...d.additions, ...d.specimens, ...d.labtests, ...d.tickets.map(x => { const y = { ...x }; delete y.photoBlobId; return y; }), ...d.lots, ...d.notes.filter(n => !(MODULES[n.subtype] || {}).private)]
       .map(e => M.redact(strip(e)))
       .concat(d.ratings.filter(r => r.submittedAt).map(r => ({ kind: 'rating', evaluatorRole: r.role, referenceMix: r.referenceMix, ratings: r.ratings, scoreStatus: M.assessRating(r).scoreStatus })))
       .concat(d.media.filter(rel).map(m => ({ kind: 'media', id: m.id, caption: m.caption, scope: m.release.scope }))),
@@ -874,13 +894,13 @@ ACT.ctx = async b => {
 
 ACT.newPour = async () => {
   const r = await ask({
-    title: 'Set up a pour', body: `${fld('name', 'Pour name', '', 'text', 'required')}${sel('deliveryMode', 'Delivery', [['ready-mix', 'Conventional ready-mix'], ['site-batch', 'Site batching']])}${fld('mixRevision', 'Mix revision')}${fld('referenceMix', 'Reference mix for ratings')}${fld('date', 'Date', new Date().toISOString().slice(0, 10), 'date')}
+    title: 'Set up a pour', body: `${fld('name', 'Pour name', '', 'text', 'required')}${sel('deliveryMode', 'Delivery', [['ready-mix', 'Conventional ready-mix'], ['site-batch', 'Site batching']])}${fld('mixRevision', 'Mix revision')}${fld('pourCode', 'Pour ID (as on the paper record)')}${fld('referenceMix', 'Comparison mix for ratings')}${fld('date', 'Date', new Date().toISOString().slice(0, 10), 'date')}
     <h3 style="font-size:15px;margin:8px 0">First placement area</h3>${fld('areaName', 'Area name', '', 'text', 'required')}<div class="grid2">${fld('areaFt2', 'Area', '', 'text', 'inputmode="decimal"', 'ft²')}${fld('thicknessIn', 'Thickness', '', 'text', 'inputmode="decimal"', 'in')}</div>`,
     buttons: [['cancel', 'Cancel'], ['ok', 'Save pour', 'p']], form: v => !v.name.trim() ? 'Name the pour.' : !v.areaName.trim() ? 'Name the first area.' : null,
   });
   if (!r) return;
   const v = r.vals;
-  const p = await record('pour', { name: v.name, deliveryMode: v.deliveryMode, mixRevision: v.mixRevision, referenceMix: v.referenceMix, date: new Date(v.date + 'T12:00:00').toISOString(), state: 'draft', pourId: undefined }, { quiet: true });
+  const p = await record('pour', { name: v.name, pourCode: v.pourCode, deliveryMode: v.deliveryMode, mixRevision: v.mixRevision, referenceMix: v.referenceMix, date: new Date(v.date + 'T12:00:00').toISOString(), state: 'draft', pourId: undefined }, { quiet: true });
   S.ctx.pourId = p.id;
   const a = await record('area', { pourId: p.id, name: v.areaName, areaFt2: Number(v.areaFt2) || '', thicknessIn: Number(v.thicknessIn) || '' }, { msg: 'Pour set up' });
   await setCtx({ pourId: p.id }); await setCtx({ areaId: a.id });
@@ -975,19 +995,73 @@ ACT.retime = async b => {
 };
 
 // --- specimens
+// Samples (paper sheet 2): one per collection from a batch. Readings and specimens point to a sample.
+function curSample(k, d) {
+  const dr = draft(k); const list = d.samples.filter(s => s.loadId === dr.ctx.loadId);
+  return list.find(s => s.id === dr.f.sampleId) || list[list.length - 1] || null;
+}
+function samplePick(k, d, dl) {
+  const list = dl ? d.samples.filter(s => s.loadId === dl.id) : [];
+  const cur = curSample(k, d);
+  return `<div class="fld"><span>Sample</span><div class="row">${list.length ? `<select name="sampleId" data-draft="${k}" aria-label="Sample">${list.map(s => `<option value="${s.id}" ${cur && cur.id === s.id ? 'selected' : ''}>${esc(s.sampleId)} · ${esc(t(s.eventAt))} · ${esc((M.SAMPLE_WHERE[s.where] || '').replace(' of discharge', ''))}</option>`).join('')}</select>` : '<span class="sm mut">No sample from this load yet. One is started when you save.</span>'}<button class="b sm" type="button" data-act="newSample" data-k="${k}">New sample</button></div></div>`;
+}
+async function newSample(k, fromSave) {
+  const d = D(); const dr = draft(k);
+  const l = loadById(dr.ctx.loadId);
+  if (!l) { toast('Choose the load the sample came from.', true); return null; }
+  if (!can('sample')) { toast(M.ROLES[role()] + ' does not take samples.', true); return null; }
+  const id = M.nextSampleId(l, d.loads, d.pour, d.samples);
+  const adds = M.additionsFor(l.id, d.additions);
+  const r = await ask({
+    title: 'New sample ' + id, body: `<p class="sm">${fromSave ? 'This load has no sample yet. ' : ''}From <b>${esc(loadName(l))}</b>, batch ID <b class="mono">${esc(batchOf(l))}</b>. Readings and specimens from this collection share the sample ID.</p>
+    ${fld('takenAt', 'Time sampled', localInput(), 'datetime-local')}
+    ${sel('where', 'Where in the discharge', Object.entries(M.SAMPLE_WHERE), 'middle')}
+    <div class="grid2">${sel('areaId', 'Area', [...d.areas.map(x => [x.id, x.name]), ['', 'Unknown (U)']], dr.ctx.areaId || '')}${sel('afterAddition', 'After addition', [['', 'None'], ...adds.map(x => [String(x.no), 'No. ' + x.no + ' · ' + (M.ADD_MATERIALS[x.material] || x.material) + ' at ' + t(x.eventAt)])], adds.length ? String(adds[adds.length - 1].no) : '')}</div>
+    ${fld('organization', 'Organization', role() === 'lab' || role() === 'field_tech' ? 'Testing lab' : 'Crew')}${fld('note', 'Note')}`,
+    buttons: [['cancel', 'Cancel'], ['ok', 'Start sample ' + id, 'p']], form: v => !v.takenAt ? 'Enter the time sampled.' : null,
+  });
+  if (!r) return null;
+  const v = r.vals; const at = new Date(v.takenAt).toISOString();
+  const s = await record('sample', { pourId: dr.ctx.pourId, loadId: l.id, areaId: v.areaId || null, sampleId: id, eventAt: at, where: v.where, afterAddition: v.afterAddition ? Number(v.afterAddition) : null, organization: v.organization, note: v.note, technician: me().name }, { msg: 'Sample ' + id + ' started' });
+  dr.f.sampleId = s.id;
+  const other = S.drafts[k === 'specimen' ? 'reading' : 'specimen'];
+  if (other && other.ctx.loadId === l.id) other.f.sampleId = s.id;
+  await persistDrafts();
+  if (!fromSave) render();
+  return s;
+}
+ACT.newSample = b => newSample(b.dataset.k, false);
+ACT.addAddition = async () => {
+  const d = D(); const l = d.load; if (!l) return;
+  const r = await ask({
+    title: 'Added at the site · ' + loadName(l), body: `<div class="grid2">${sel('material', 'What was added', Object.entries(M.ADD_MATERIALS), 'water')}${fld('product', 'Product or note')}</div>
+    <div class="grid2">${fld('amount', 'Amount', '', 'text', 'inputmode="decimal" required')}${sel('unit', 'Unit', ['gal', 'L', 'oz', 'lb', 'bag', 'other'], 'gal')}</div>
+    <div class="grid2">${fld('at', 'Time added', localInput(), 'datetime-local')}${fld('revolutions', 'Remix revolutions', '', 'text', 'inputmode="numeric"')}</div>
+    <div class="grid2">${fld('approvedBy', 'Approved by')}${fld('operator', 'Truck operator')}</div>
+    <p class="xs mut">Water needs an approver. If nobody approved it, leave it blank and it shows as an open item.</p>`,
+    buttons: [['cancel', 'Cancel'], ['ok', 'Save addition', 'p']],
+    form: v => !String(v.amount).trim() ? 'Enter the amount.' : !isFinite(Number(v.amount)) ? 'The amount must be a number.' : !v.at ? 'Enter the time.' : null,
+  });
+  if (!r) return;
+  const v = r.vals; const at = new Date(v.at).toISOString();
+  await record('addition', { loadId: l.id, eventAt: at, material: v.material, product: v.product, amount: v.amount, unit: v.unit, revolutions: v.revolutions === '' ? '' : Number(v.revolutions), approvedBy: v.approvedBy, operator: v.operator, ...(M.isBackfill(at, new Date().toISOString()) ? { backfilled: true, backfillReason: 'Addition entered after it happened' } : {}) }, { msg: `${M.ADD_MATERIALS[v.material]} ${v.amount} ${v.unit} added · ${loadName(l)}` });
+  render();
+};
 async function saveSpecimen() {
   const dr = S.drafts.specimen; const f = dr ? dr.f : {};
   const err = !f.type ? 'Choose the specimen type.' : !f.fiber ? 'Choose fiber, no fiber or unknown. It is never assumed.' : !f.nominalAgeDays ? 'Choose the nominal test age.' : !dr.ctx.loadId ? 'Choose the load the sample came from.' : null;
   if (err) { const e = $('#spErr'); if (e) { e.textContent = err; e.hidden = false; } else toast(err, true); return false; }
   const T = SPEC_TYPES[f.type];
-  const n = K('specimen').filter(s => s.pourId === dr.ctx.pourId && s.type === f.type).length + 1;
+  const sample = curSample('specimen', D()) || await newSample('specimen', true);
+  if (!sample) return false;
+  const label = M.nextSpecimenLabel(sample, K('specimen'));
   const castAt = f.castAt ? new Date(f.castAt).toISOString() : new Date().toISOString();
   const saved = { ...dr.ctx };
   try {
-    const s = await record('specimen', { pourId: saved.pourId, loadId: saved.loadId, areaId: saved.areaId, label: T[1] + '-' + String(n).padStart(2, '0'), type: f.type, dims: f.dims || T[2], castAt, eventAt: castAt, nominalAgeDays: Number(f.nominalAgeDays), method: T[3], technician: me().name, curing: f.curing || '', storage: '', labDest: f.labDest || '', fiber: f.fiber }, { msg: `Saved ${T[1]}-${String(n).padStart(2, '0')} to ${loadName(loadById(saved.loadId))}` });
+    const s = await record('specimen', { pourId: saved.pourId, loadId: saved.loadId, areaId: sample.areaId || saved.areaId, sampleId: sample.id, label, type: f.type, dims: f.dims || T[2], castAt, eventAt: castAt, nominalAgeDays: Number(f.nominalAgeDays), method: T[3], technician: me().name, cureType: f.cureType || '', curing: f.cureType ? M.CURE_TYPES[f.cureType] : '', storage: f.storage || '', labDest: f.labDest || '', fiber: f.fiber }, { msg: `Saved ${label} to ${loadName(loadById(saved.loadId))}` });
     await record('custody', { specimenId: s.id, step: 'cast', eventAt: castAt, pourId: saved.pourId }, { quiet: true });
   } catch { return false; }
-  S.drafts.specimen = { ctx: { ...S.ctx }, f: { type: f.type, nominalAgeDays: f.nominalAgeDays, curing: f.curing, labDest: f.labDest } };
+  S.drafts.specimen = { ctx: { ...S.ctx }, f: { type: f.type, nominalAgeDays: f.nominalAgeDays, cureType: f.cureType, storage: f.storage, labDest: f.labDest, sampleId: sample.id } };
   S.drafts.specimen.f.fiber = ''; // fiber must be chosen again for every specimen
   await persistDrafts(); render();
   return true;
@@ -1081,10 +1155,13 @@ async function saveReading() {
   const src = f.source || 'crew';
   const at = f.eventAt ? new Date(f.eventAt).toISOString() : new Date().toISOString();
   const saved = { ...dr.ctx };
+  let sample = null;
+  if (type !== 'amb_temp') { sample = curSample('reading', D()) || await newSample('reading', true); if (!sample) return false; }
+  const readingNo = sample ? K('reading').filter(r => r.sampleId === sample.id && r.type === type).length + 1 : null;
   try {
-    await record('reading', { pourId: saved.pourId, loadId: type === 'amb_temp' ? null : saved.loadId, areaId: saved.areaId, type, value: String(f.value).trim(), unit, method: f.method ?? T.method, source: src, sourceLabel: { crew: 'Crew', lab: 'Testing lab', plant: 'Plant' }[src] + ' · ' + M.ROLES[role()], technician: me().name, samplingPoint: f.samplingPoint || '', eventAt: at, ...(M.isBackfill(at, new Date().toISOString()) ? { backfilled: true, backfillReason: 'Reading entered after measurement' } : {}) }, { msg: `${T.name} ${f.value} ${unit} → ${type === 'amb_temp' ? 'site' : loadName(loadById(saved.loadId))}` });
+    await record('reading', { pourId: saved.pourId, loadId: type === 'amb_temp' ? null : saved.loadId, areaId: saved.areaId, sampleId: sample ? sample.id : null, readingNo, type, value: String(f.value).trim(), unit, method: f.method ?? T.method, source: src, sourceLabel: { crew: 'Crew', lab: 'Testing lab', plant: 'Plant' }[src] + ' · ' + M.ROLES[role()], technician: me().name, samplingPoint: f.samplingPoint || '', eventAt: at, ...(M.isBackfill(at, new Date().toISOString()) ? { backfilled: true, backfillReason: 'Reading entered after measurement' } : {}) }, { msg: `${T.name} ${f.value} ${unit} → ${type === 'amb_temp' ? 'site' : loadName(loadById(saved.loadId))}` });
   } catch { return false; }
-  S.drafts.reading = { ctx: { ...S.ctx }, f: { type, unit, source: src, method: f.method, samplingPoint: f.samplingPoint } };
+  S.drafts.reading = { ctx: { ...S.ctx }, f: { type, unit, source: src, method: f.method, samplingPoint: f.samplingPoint, sampleId: sample ? sample.id : f.sampleId } };
   S.drafts.reading.f.value = '';
   await persistDrafts(); render();
   return true;
@@ -1390,7 +1467,7 @@ ACT.exportJSON = b => exportJSON(b.dataset.scope);
 ACT.printReport = () => {
   const d = D(); const items = M.openItems(itemsInput(d));
   const rev = S.mode === 'pilot' ? 'rev ' + (d.pour._rev || '—') : 'demo';
-  printView(`<h1>${S.mode === 'demo' ? 'SAMPLE · ' : ''}${esc(d.pour.name)}</h1><p>${esc(project().name)} · ${esc(M.localDate(d.pour.date || d.pour.eventAt, tz()))} · ${esc(M.STATE_LABEL[d.pour.state || 'draft'])} · ${esc(rev)} · printed ${esc(dt(new Date().toISOString()))}</p>
+  printView(`<h1>${S.mode === 'demo' ? 'SAMPLE · ' : ''}${esc(d.pour.name)}</h1><p>${esc(project().name)}${d.pour.pourCode ? ' · Pour ID ' + esc(d.pour.pourCode) : ''} · ${esc(M.localDate(d.pour.date || d.pour.eventAt, tz()))} · ${esc(M.STATE_LABEL[d.pour.state || 'draft'])} · ${esc(rev)} · printed ${esc(dt(new Date().toISOString()))}</p>
    <p>Delivery: ${esc(d.pour.deliveryMode)} · Mix: ${esc(d.pour.mixRevision || '—')} · Methods: as listed per entry · Rubric ${esc(M.RUBRIC.id)} ${esc(M.RUBRIC.version)} (${esc(M.RUBRIC.status)})</p>
    <h2>Open items (${items.length})</h2><table><tr><th>Severity</th><th>Item</th></tr>${items.map(i => `<tr><td>${esc(i.severity)}</td><td>${esc(i.text)}</td></tr>`).join('')}</table>
    <h2>Record</h2><table><tr><th>Entry</th><th>Value</th><th>Evidence</th><th>Status</th></tr>${recordRows(d).map(r => `<tr><td>${esc(r.entry)}</td><td>${esc(r.value)}</td><td>${esc(r.source)}</td><td>${esc(r.status)}</td></tr>`).join('')}</table>

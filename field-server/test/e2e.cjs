@@ -70,9 +70,14 @@ async function scenario(name, fn) {
     assert.match(await p.locator('[data-act=saveReading]').innerText(), /to Truck 3/);
     await p.fill('input[name=value]', '5.0');
     await p.click('[data-act=saveReading]');
+    await dlg(p).waitFor();
+    assert.match(await dlg(p).innerText(), /New sample 3-1A[\s\S]*batch ID 3-1/, 'paper IDs: batch 3-1, sample 3-1A');
+    await dlg(p).locator('button[value=ok]').click();
     await p.waitForTimeout(300);
     const r = (await entries(p)).filter(e => e.kind === 'reading' && e.value === '5.0');
     assert.equal(r.length, 1); assert.equal(r[0].loadId, 'demo-load-t3', 'saved against Truck 3, not Truck 1');
+    const sa = (await entries(p)).find(e => e.kind === 'sample' && e.id === r[0].sampleId);
+    assert.equal(sa.sampleId, '3-1A'); assert.equal(sa.loadId, 'demo-load-t3'); assert.equal(r[0].readingNo, 1);
   });
 
   await scenario('Switching load with an open draft asks to save, keep or discard; a kept draft stays bound to its load', async () => {
@@ -142,15 +147,18 @@ async function scenario(name, fn) {
     await p.click('[data-act=saveSpec]');
     assert.match(await p.locator('#spErr').innerText(), /fiber/i);
     await p.locator('[data-f=fiber][data-v=unknown]').click();
-    await p.click('[data-act=saveSpec]'); await p.waitForTimeout(300);
+    await p.click('[data-act=saveSpec]');
+    await dlg(p).waitFor(); assert.match(await dlg(p).innerText(), /New sample 2-1A/);
+    await dlg(p).locator('button[value=ok]').click(); await p.waitForTimeout(300);
     const b = (await entries(p)).filter(e => e.kind === 'specimen' && e.type === 'beam' && e.pourId === 'demo-pour-b');
     assert.equal(b.length, 2); assert.equal(b[1].fiber, 'unknown'); assert.equal(b[1].loadId, 'demo-load-t2');
+    assert.equal(b[1].label, '2-1A-1', 'specimen ID is sample ID plus a number');
     await p.click('[data-pick=pour]'); await dlg(p).locator('[data-pickv=demo-pour-a]').click(); await p.waitForTimeout(200);
     await p.goto(APP + '#/spec');
     assert.match(await p.locator('.item').first().innerText(), /Nominal 56 d · Tested at 59 d/);
     await p.goto(APP + '#/rec');
     const oi = await p.locator('.openl').innerText();
-    assert.match(oi, /A-BEAM-01: fiber unknown/); assert.match(oi, /Tested at 59 d/);
+    assert.match(oi, /1A-1: fiber unknown/); assert.match(oi, /Tested at 59 d/);
     await p.click('[data-pick=pour]'); await dlg(p).locator('[data-pickv=demo-pour-b]').click(); await p.waitForTimeout(200);
   });
 
@@ -347,6 +355,47 @@ async function scenario(name, fn) {
     await P.p.goto(APP + '?demo=1#/clock'); await P.p.waitForSelector('#shell');
     assert.equal(await P.p.locator('.pp').count(), 0, 'phones get the app directly');
     await P.ctx.close();
+  });
+
+  await scenario('Paper record v1.1: timed site additions with running water, a sample taken after an addition, paper-style IDs, cure type', async () => {
+    const N = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const q = N.p;
+    await q.goto(APP + '?demo=1#/clock'); await q.click('text=Try the sample pour').catch(() => {}); await q.waitForSelector('#shell');
+    await q.goto(APP + '#/clock');
+    assert.match(await q.locator('.clock .cap').first().innerText(), /Truck 3 · batch ID 3-1 · ticket TK-10443 · batch record B-0712-03/);
+    await setDemoRole(q, 'Crew lead');
+    await q.click('[data-act=addAddition]'); await dlg(q).waitFor();
+    await dlg(q).locator('input[name=amount]').fill('4');
+    await dlg(q).locator('button[value=ok]').click(); await q.waitForTimeout(250);
+    await q.click('[data-act=addAddition]'); await dlg(q).waitFor();
+    await dlg(q).locator('input[name=amount]').fill('2.5'); await dlg(q).locator('input[name=approvedBy]').fill('Field lead');
+    await dlg(q).locator('button[value=ok]').click(); await q.waitForTimeout(250);
+    const card = await q.locator('#h-add').locator('xpath=..').locator('xpath=..').innerText();
+    assert.match(card, /No\. 1 · Water[\s\S]*Site water so far: 4 gal[\s\S]*No\. 2 · Water[\s\S]*Site water so far: 6\.5 gal/);
+    await q.goto(APP + '#/rec');
+    assert.match(await q.locator('body').innerText(), /Truck 3: water added at the site with no approver recorded/);
+    await setDemoRole(q, 'Field technician');
+    await q.goto(APP + '#/spec');
+    await q.click('[data-act=newSample]'); await dlg(q).waitFor();
+    assert.equal(await dlg(q).locator('select[name=afterAddition]').inputValue(), '2', 'defaults to the latest addition');
+    await dlg(q).locator('select[name=where]').selectOption('last');
+    await dlg(q).locator('button[value=ok]').click(); await q.waitForTimeout(250);
+    await q.locator('[data-f=type][data-v=cylinder]').click();
+    await q.locator('[data-f=fiber][data-v=none]').click();
+    await q.selectOption('select[name=nominalAgeDays]', '28');
+    await q.selectOption('select[name=cureType]', 'standard');
+    await q.click('[data-act=saveSpec]'); await q.waitForTimeout(300);
+    await q.locator('[data-f=fiber][data-v=none]').click();
+    await q.click('[data-act=saveSpec]'); await q.waitForTimeout(300);
+    const all = await entries(q);
+    const sa = all.find(e => e.kind === 'sample' && e.loadId === 'demo-load-t3');
+    assert.equal(sa.sampleId, '3-1A'); assert.equal(sa.afterAddition, 2); assert.equal(sa.where, 'last');
+    const sp = all.filter(e => e.kind === 'specimen' && e.sampleId === sa.id).map(e => e.label + ':' + e.cureType);
+    assert.deepEqual(sp, ['3-1A-1:standard', '3-1A-2:standard']);
+    await q.click('[data-act=newSample]'); await dlg(q).waitFor();
+    assert.match(await dlg(q).innerText(), /New sample 3-1B/, 'a new collection gets the next letter');
+    await dlg(q).locator('button[value=cancel]').click();
+    await N.ctx.close();
   });
 
   // ---------------------------------------------------------------- pilot scenarios

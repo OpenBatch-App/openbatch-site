@@ -28,6 +28,8 @@ export const PERMS = {
   lot: ['plant', 'crew_lead', 'field_tech'],
   volume: ['crew_lead', 'field_tech', 'reviewer'],
   specimen: ['field_tech', 'lab'],
+  sample: ['crew_lead', 'field_tech', 'lab'],
+  addition: ['plant', 'crew_lead', 'field_tech'],
   custody: ['field_tech', 'lab'],
   labtest: ['lab'],
   rating: ['crew_lead', 'finisher', 'field_tech'],
@@ -413,6 +415,7 @@ export function openItems(d) {
   }
   for (const c of d.conflicts || []) add('review', `Conflicting versions of ${c.label}: ${c.summary}`, { tab: 'rec', id: c.id });
   const order = { block: 0, review: 1, note: 2 };
+  for (const i of paperItems(d)) add(i.severity, i.text, i.ref);
   return items.sort((a, b) => order[a.severity] - order[b.severity]);
 }
 
@@ -428,7 +431,7 @@ export function toCSV(rows, cols) {
 }
 
 // Fields never written to a public export.
-export const PRIVATE_FIELDS = ['createdBy', 'enteredBy', 'evaluatorId', 'evaluatorName', 'technician', 'cost', 'laborRate', 'device', 'gps', 'notesPrivate', 'blobId', 'photoBlobId', 'ocrRaw', 'checkedBy'];
+export const PRIVATE_FIELDS = ['createdBy', 'enteredBy', 'evaluatorId', 'evaluatorName', 'technician', 'cost', 'laborRate', 'device', 'gps', 'notesPrivate', 'blobId', 'photoBlobId', 'ocrRaw', 'checkedBy', 'approvedBy', 'operator'];
 export function redact(entry) {
   const o = {};
   for (const [k, v] of Object.entries(entry)) if (!PRIVATE_FIELDS.includes(k)) o[k] = v;
@@ -449,7 +452,7 @@ export function pourData(entries, pourId, conflicts = []) {
     corrections: entries.filter(e => e.kind === 'correction'), specimens,
     custody: entries.filter(e => e.kind === 'custody' && sids.has(e.specimenId)), labtests: entries.filter(e => e.kind === 'labtest' && sids.has(e.specimenId)),
     readings: of('reading'), env: of('env'), tickets: of('ticket'), lots: of('lot'), volume: of('volume')[0] || null,
-    ratings: of('rating').filter(r => r.submittedAt), media: of('media'), notes: of('note'), conflicts,
+    ratings: of('rating').filter(r => r.submittedAt), media: of('media'), notes: of('note'), samples: of('sample'), additions: of('addition'), conflicts,
   };
 }
 
@@ -485,4 +488,54 @@ export function toPlatformRecords(release) {
     measurements: f.filter(x => x.value != null).map(x => ({ id: 'fr-' + x.id, measure: x.measure, value: x.value, unit: x.unit, age_days: x.age_days ?? 0, status: x.status, note: x.note, source: x.source })),
     reviews: (release.openItems || []).map((i, n) => ({ id: 'FR-' + String(n + 1).padStart(2, '0'), sev: i.severity === 'block' ? 'high' : i.severity === 'review' ? 'medium' : 'low', status: 'Open', area: { clock: 'field', spec: 'lab', read: 'field', rate: 'fci', rec: 'field' }[i.ref.tab] || 'field', t: i.text })),
   };
+}
+
+// ------------------------------------------------------------------ paper Field Record v1.1 alignment
+// The paper form numbers things this way: batch 3-2 (truck 3, trip 2; site batches 1, 2, 3),
+// sample 3-2B (batch plus a letter, one per collection), specimen 3-2B-1 (sample plus a number).
+// The pattern is a proposal still to be confirmed with the lab. Any scheme works if IDs are unique within the pour.
+export const SAMPLE_WHERE = { first: 'First third of discharge', middle: 'Middle third of discharge', last: 'Last third of discharge', other: 'Other (see note)' };
+export const CURE_TYPES = { standard: 'Standard-cured (S)', field: 'Field-cured (F)', protocol: 'Protocol (P)' };
+export const ADD_MATERIALS = { water: 'Water', admixture: 'Admixture', fiber: 'Fiber', other: 'Other' };
+
+export function batchNo(load, loads = [], pour = {}) {
+  if (!load) return '';
+  const name = truckName(load.truckId);
+  const m = /(\d+)\s*$/.exec(name);
+  const names = [...new Set(loads.map(l => truckName(l.truckId)))];
+  const n = m ? m[1] : String((names.indexOf(name) + 1) || 1);
+  return pour && pour.deliveryMode === 'site-batch' ? n : `${n}-${load.tripNo || 1}`;
+}
+
+export function letterAt(i) { let s = ''; i += 1; while (i > 0) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; }
+export function nextSampleId(load, loads, pour, samples) {
+  const mine = samples.filter(x => x.loadId === load.id);
+  return batchNo(load, loads, pour) + letterAt(mine.length);
+}
+export function nextSpecimenLabel(sample, specimens) {
+  return `${sample.sampleId}-${specimens.filter(x => x.sampleId === sample.id).length + 1}`;
+}
+
+const GAL = { gal: 1, L: 1 / 3.78541 };
+// Additions at the site for one load, in time order, numbered, with running site water (gal).
+export function additionsFor(loadId, additions) {
+  let water = 0, known = true;
+  return additions.filter(a => a.loadId === loadId).slice().sort((a, b) => a.eventAt.localeCompare(b.eventAt)).map((a, i) => {
+    if (a.material === 'water') { const q = num(a.amount); if (q == null || !GAL[a.unit]) known = false; else water += q * GAL[a.unit]; }
+    return { ...a, no: i + 1, siteWaterGal: known ? +water.toFixed(2) : null };
+  });
+}
+export function siteWater(loadId, additions) {
+  const list = additionsFor(loadId, additions).filter(a => a.material === 'water');
+  return list.length ? list[list.length - 1].siteWaterGal : 0;
+}
+
+export function paperItems(d) {
+  const out = [];
+  for (const a of d.additions || []) {
+    const l = (d.loads || []).find(x => x.id === a.loadId);
+    const who = l ? truckName(l.truckId) : 'A load';
+    if (a.material === 'water' && !String(a.approvedBy || '').trim()) out.push({ severity: 'review', text: `${who}: water added at the site with no approver recorded`, ref: { tab: 'clock', id: a.id } });
+  }
+  return out;
 }
