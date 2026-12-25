@@ -9,8 +9,8 @@ export function sampleEntries(now = Date.now()) {
   const base = (kind, id, by, eventAt, extra) => ({ id, kind, projectId: 'demo-project', createdBy: by, eventAt, enteredAt: eventAt, source: 'field', ...extra });
   const E = [];
   E.push(base('project', 'demo-project', lead, iso(-200), { name: 'Phase II sample project (fictional)', tz, units: 'US' }));
-  E.push(base('pour', 'demo-pour-b', lead, iso(-200), { name: 'Sample pour B · roadway section', pourCode: 'SAMPLE-B', date: iso(-200), deliveryMode: 'ready-mix', mixRevision: 'Sample mix rev C (fictional)', referenceMix: 'Conventional Type IL ready-mix, 4,000 psi (sample)', state: 'draft' }));
-  E.push(base('area', 'demo-area-b', lead, iso(-200), { pourId: 'demo-pour-b', name: 'Roadway section B', areaFt2: 1900, thicknessIn: 5, finishMethod: 'Broom' }));
+  E.push(base('pour', 'demo-pour-b', lead, iso(-200), { name: 'Sample pour B · roadway section', pourCode: 'SAMPLE-B', siteAddress: 'Sample site (fictional)', crewLead: 'Sample crew lead', testingLab: 'Sample testing lab', crewSize: 6, producer: 'Sample ready-mix plant', mixId: 'Sample mix rev C', baseCondition: 'Compacted crushed rock, damp', equipment: 'Vibratory screed, bull float', date: iso(-200), deliveryMode: 'ready-mix', mixRevision: 'Sample mix rev C (fictional)', referenceMix: 'Conventional Type IL ready-mix, 4,000 psi (sample)', state: 'draft' }));
+  E.push(base('area', 'demo-area-b', lead, iso(-200), { pourId: 'demo-pour-b', code: 'A', name: 'Roadway section B', areaFt2: 1900, thicknessIn: 5, finishMethod: 'Broom' }));
   const loads = [
     ['demo-load-t1', 'Truck 1', 'TK-10441', 'B-0712-01', -81, 'ticket'],
     ['demo-load-t2', 'Truck 2', 'TK-10442', 'B-0712-02', -51, 'ticket'],
@@ -40,6 +40,7 @@ export function sampleEntries(now = Date.now()) {
   for (const [id, t, l] of [['demo-tk-1', 'TK-10441', 'demo-load-t1'], ['demo-tk-2', 'TK-10442', 'demo-load-t2'], ['demo-tk-3', 'TK-10443', 'demo-load-t3']])
     E.push(base('ticket', id, plant, iso(-81), { pourId: 'demo-pour-b', loadId: l, ticketNo: t, yd3: 10, waterAddedGal: '', admixtures: 'None recorded', fiber: 'Per mix', binderLot: 'A-1187', ocr: 'none' }));
   E.push(base('lot', 'demo-lot-1', plant, iso(-81), { pourId: 'demo-pour-b', material: 'Binder (sample)', supplier: 'Sample supplier', lotNo: 'A-1187', epdId: '', epdMatch: 'open' }));
+  E.push(base('issue', 'demo-issue-1', tech, iso(-30), { pourId: 'demo-pour-b', no: 1, status: 'open', linkedIds: ['demo-rd-1', 'demo-rd-2'], origin: 'Sheet 2, slump', reason: 'Truck 1 slump read two ways; both kept', original: { value: '5.5', unit: 'in', source: 'Crew lead' }, competing: { value: '6.0', unit: 'in', source: 'Field technician' }, owner: 'Sample reviewer', due: '' }));
   E.push(base('volume', 'demo-vol-b', lead, iso(-5), { pourId: 'demo-pour-b', delivered: '', returned: '', wasted: '', sampled: '', measuredYield: '', explanation: '' }));
   const sp = (n, label, type, dims, age, fiber) => E.push(base('specimen', 'demo-sp-' + n, tech, iso(-33), { pourId: 'demo-pour-b', loadId: 'demo-load-t1', areaId: 'demo-area-b', label, sampleId: 'demo-sa-1a', cureType: 'field', type, dims, castAt: iso(-33), nominalAgeDays: age, method: type === 'cylinder' ? 'ASTM C39' : type === 'beam' ? 'ASTM C78' : 'ASTM C157', technician: 'Sample field tech', curing: 'Initial field cure, then lab moist room', storage: 'Insulated cure box', labDest: 'Testing lab (sample)', fiber }));
   [7, 7, 28, 28, 56, 56].forEach((a, i) => sp('CYL-0' + (i + 1), '1-1A-' + (i + 1), 'cylinder', '4 × 8 in', a, 'none'));
