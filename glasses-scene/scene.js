@@ -89,7 +89,7 @@ function toPaper(t){const on=t>=WALK;FIG.sgw.el.root.style.display=on?'':'none';
 
 /* ---------- a frame: everything follows from t ---------- */
 let W=[],lastCap='',narrow=false;
-function size(){narrow=root.clientWidth<700;W=sides.map(o=>{const r=o.pic.getBoundingClientRect(),c=o.card.getBoundingClientRect();return{w:r.width,h:r.height,cx:c.left-r.left,cy:c.top-r.top,cb:c.bottom-r.top}})}
+function size(){const v=sides[0].pic;narrow=v.clientWidth<v.clientHeight;W=sides.map(o=>{const r=o.pic.getBoundingClientRect(),c=o.card.getBoundingClientRect();return{w:r.width,h:r.height,cx:c.left-r.left,cy:c.top-r.top,cb:c.bottom-r.top}})}
 function render(t){
  const m=lin(CLOCK,t);clockE.textContent=hm(m);sinceE.textContent=hm(m-WATER);bar.style.transform=`scaleX(${(t/END).toFixed(4)})`;
  let c=CAPS[0][1];for(const[s,x]of CAPS)if(t>=s)c=x;if(c!==lastCap)capE.textContent=lastCap=c;
