@@ -40,3 +40,7 @@ To remove the platform, delete `platform/`, `data/` and `tools/`, and the `platf
 
 - `map/locations.csv` holds every location. Edit it in any spreadsheet: one row per place, with latitude, longitude, layer (`projects`, `cement`, `readymix`, `onsite` or `labs`), source name and source link. The map reads it directly.
 - `map/basemap.pmtiles` is the base map, built from Overture Maps and OpenStreetMap data by `tools/build-basemap.py`. It covers all of Washington, with street detail for Puget Sound. The attribution shown on the map is required.
+
+## OpenBatch Field Record (`/field-app/`)
+
+`field-app/` is the installable field data app, served at https://openbatch.app/field-app/. The public site serves its sample-pour demo only; crew sign-in needs the private field service in `field-server/`, which is not part of GitHub Pages and stores no data in this repository. See `field-app/README.md` for running, testing, the data model, deployment and rollback.

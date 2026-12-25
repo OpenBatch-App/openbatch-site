@@ -1,0 +1,17 @@
+SAMPLE READY MIX CO.
+Producer: Sample Ready Mix
+Plant: 04 North Yard
+Ticket No: 558812        Truck: 217
+Date: 10/02/2026   Batch Time: 07:42
+Mix ID: SSC-4000-F
+Load Size: 9.50 yd3
+MATERIAL           DESIGN     REQUIRED    BATCHED    %VAR
+SLAG CEMENT GGBFS  520 lb     4940 lb     4925 lb    -0.30%
+ACTIVATOR SULFATE  40 lb      380 lb      382 lb     0.53%
+SAND               1350 lb    12825 lb    12880 lb   0.43%
+#57 STONE          1800 lb    17100 lb    17050 lb   -0.29%
+WATER              31 gal     294 gal     290 gal    -1.36%
+AIR ENTRAINER      0.8 oz     7.6 oz      7.6 oz     0.00%
+HRWR               4.0 oz     38.0 oz     38.5 oz    1.32%
+MACRO FIBER        5 lb       47.5 lb     47.5 lb    0.00%
+Water Added at Jobsite: 8 gal

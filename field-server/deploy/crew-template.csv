@@ -1,0 +1,8 @@
+email,name,role
+crew.lead@example.com,Crew lead name,crew_lead
+field.tech@example.com,Field technician name,field_tech
+finisher@example.com,Finisher name,finisher
+plant@example.com,Plant contact name,plant
+lab@example.com,Lab technician name,lab
+reviewer@example.com,Technical reviewer name,reviewer
+approver@example.com,Approver name,approver

@@ -936,15 +936,24 @@ ACT.menu = async () => {
     title: 'OpenBatch Field Record', body: `<div class="pick">${items.map(([h, l]) => `<a class="b q" href="${h}">${l}</a>`).join('')}</div>
     <p class="sm">${S.mode === 'demo' ? 'Demo mode: sample data on this device only.' : `Signed in as ${esc(S.auth.user.name)}. Offline sign-in lasts ${S.cfg.offlineAuthHours} h after the last check with the service.`}</p>
     ${EMBED ? '' : `<p class="xs mut">Install: ${S.installEvt ? 'use the Install button below.' : 'on iPhone, Share → Add to Home Screen; on Android, the browser menu → Install app.'} Once opened online, the app works offline.</p>`}`,
-    buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
+    buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['pw', 'Change password'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
   });
   if (r === 'field') { const on = document.documentElement.classList.toggle('fieldmode'); localStorage.setItem('obfr.fieldMode', on ? '1' : ''); toast(on ? 'Glove and sunlight mode on: larger targets, higher contrast' : 'Standard display'); }
   if (r === 'install') { S.installEvt.prompt(); S.installEvt = null; }
   if (r === 'leave') { if (!EMBED) localStorage.removeItem('obfr.mode'); S.store.close(); S.store = null; S.mode = null; location.hash = '#/start'; route(); }
   if (r === 'sync') doSync(false);
   if (r === 'out') signOut();
+  if (r === 'pw') changePassword();
 };
 
+async function changePassword() {
+  if (!S.online) return toast('Changing your password needs a connection to the field service.', true);
+  const r = await ask({ title: 'Change password', body: `${fld('current', 'Current or temporary password', '', 'password', 'autocomplete="current-password" required')}${fld('next', 'New password (at least 10 characters)', '', 'password', 'autocomplete="new-password" required minlength="10"')}${fld('again', 'New password again', '', 'password', 'autocomplete="new-password" required')}<p class="xs mut">Your other devices are signed out. Their unsynced entries stay on them and sync after you sign in there again.</p>`,
+    buttons: [['cancel', 'Cancel'], ['ok', 'Change password', 'p']], form: v => v.next.length < 10 ? 'Use at least 10 characters.' : v.next !== v.again ? 'The new passwords do not match.' : null });
+  if (!r) return;
+  try { await S.api.call('POST', '/auth/password', { current: r.vals.current, next: r.vals.next }); toast('Password changed'); }
+  catch (e) { toast(e.status === 403 ? 'Current password not recognized.' : (e.message || 'Password not changed.'), true); }
+}
 ACT.ctx = async b => {
   const d = D(), k = b.dataset.pick;
   let body = '';

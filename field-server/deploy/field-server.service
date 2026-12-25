@@ -1,0 +1,26 @@
+# systemd unit for the OpenBatch Field Record service. Install as /etc/systemd/system/field-server.service
+# Secrets never go in this file. The service needs no secrets to run; passwords are set with the CLI.
+[Unit]
+Description=OpenBatch Field Record service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=fieldrec
+Group=fieldrec
+WorkingDirectory=/opt/openbatch-site
+Environment=FIELD_DB=/var/lib/field-record/field.db
+Environment=FIELD_FILES=/var/lib/field-record/files
+Environment=FIELD_ALLOWED_ORIGINS=https://openbatch.app
+Environment=PORT=8787
+ExecStart=/usr/bin/node --no-warnings field-server/server.mjs serve --host 127.0.0.1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/field-record
+
+[Install]
+WantedBy=multi-user.target
