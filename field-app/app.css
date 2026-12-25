@@ -279,4 +279,4 @@ html.phonepage,html.phonepage body{background:var(--forest);color:#fff;color-sch
 html.phonepage #live{top:0}
 
 .marks{display:inline-flex;gap:3px;margin-left:4px;vertical-align:1px}.marks b{font:700 11px/1 var(--mono,monospace);padding:2px 4px;border-radius:4px;background:#FBE7D9;color:#8A3B12}
-.openl .issuebtn{display:inline-block;margin:-2px 0 6px 64px;min-height:32px;font-size:13px}
+.openl .issuebtn{display:block;margin:-4px 0 8px;font-size:13px}
