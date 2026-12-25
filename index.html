@@ -829,6 +829,99 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 }
 @media(max-width:360px){.ws-tab{padding:8px;gap:7px;font-size:14.5px}.ws-sel .ws-ill{bottom:64px}}
 @media(prefers-reduced-motion:reduce){.ws-tab,.ws-row dt,.ws-row dd{transition:none}}
+/* How Field Record works (field-guide/) */
+.g-hero .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.hero.g-hero h1{margin-top:14px;max-width:none}
+.g-hero .lede{margin-top:14px;text-wrap:pretty}
+.g-hero .scene{height:clamp(300px,31vw,470px);margin-top:36px}
+.g-jump{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));background:#0E2F28;border-top:1px solid #24504A}
+.g-jump button{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 8px 16px 14px;border-right:1px solid #24504A;color:#D3DED9;font-size:14.5px;line-height:1.3;transition:background .25s,box-shadow .25s}
+.g-jump button:last-child{border-right:0}
+.g-jump b{display:block;color:var(--lime);font-size:17px}
+.g-jump button.on{background:#123B32;box-shadow:inset 0 3px 0 var(--lime);color:#fff}
+.g-jump button:hover{background:#12362E;color:#fff}
+.g-jump button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+@media(max-width:1100px){.g-jump{grid-template-columns:repeat(5,minmax(0,1fr))}.g-jump button:nth-child(5){border-right:0}.g-jump button:nth-child(-n+5){border-bottom:1px solid #24504A}}
+@media(max-width:620px){.g-jump{display:flex;overflow-x:auto}.g-jump button{flex:none;border-bottom:0!important;border-right:1px solid #24504A!important;padding-right:16px;white-space:nowrap}}
+.g-cols{display:grid;grid-template-columns:minmax(0,1fr)}
+.g-side{display:none}
+.g-live .g-side{display:block}
+.g-live .g-cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,3.4vw,56px)}
+.g-side{margin-left:calc(-1*max(5vw,(100vw - 1240px)/2))}
+.g-stage{position:sticky;top:calc(var(--navh,66px) + 20px);height:min(calc(100vh - var(--navh,66px) - 40px),680px);border-radius:0 14px 14px 0;overflow:hidden;background:#8DB3B8;isolation:isolate}
+.g-stage svg{display:block}
+.g-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.g-now{position:absolute;left:14px;top:14px;margin:0;background:rgba(8,26,22,.84);border:1.5px solid #4A6E66;color:#fff;border-radius:6px;padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:700}
+.g-stage .pausebtn{right:14px;top:14px}.g-hero .scenewrap .pausebtn{top:-56px;background:transparent}
+.g-dock{position:absolute;right:20px;top:50%;translate:0 -50%;width:272px}
+.g-step{padding-bottom:clamp(64px,13vh,130px);scroll-margin-top:calc(var(--navh,66px) + 28px)}
+.g-step:last-child{padding-bottom:0}
+.g-num{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:14.5px;font-weight:600;color:var(--mut)}
+.g-num b{width:40px;height:40px;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;font-size:18px;font-weight:800}
+.g-step h3{font-size:clamp(23px,2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.g-step h3:focus{outline:0}
+.g-lead{margin:12px 0 0;text-wrap:pretty}
+.g-step h4{margin:24px 0 8px;font-size:16px}
+.g-step ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.g-step li{border-bottom:1px solid var(--line);padding:8px 0;font-size:16px;line-height:1.45}
+.g-rule{margin-top:22px;background:var(--sf2);border-radius:10px;padding:16px 18px}
+.g-rule b{display:block;font-size:17px;line-height:1.3}
+.g-rule p{margin:6px 0 0;font-size:16px;line-height:1.55;text-wrap:pretty}
+.g-who{display:flex;flex-wrap:wrap;gap:4px 8px;margin:16px 0 0;font-size:15px;color:var(--mut)}
+.g-who b{color:var(--ink)}
+.g-who a{flex-basis:100%;color:var(--em);font-weight:700;padding:8px 0}
+.g-slot:empty{display:none}
+@media(max-width:1180px),(max-height:559px){.g-live .g-cols{grid-template-columns:minmax(0,1fr);gap:28px}
+ .g-side{position:sticky;top:var(--navh,66px);z-index:5;margin-inline:calc(-1*max(5vw,16px));background:var(--bg)}
+ .g-stage{position:relative;top:0;height:clamp(200px,31vh,330px);border-radius:0}.g-now{top:10px;min-height:36px;padding:0 11px;font-size:14px}.g-stage .pausebtn{top:10px;right:10px;left:auto;bottom:auto}
+ .g-dock{display:none}.g-slot{display:flex;justify-content:center;margin:24px 0 4px}.g-step{scroll-margin-top:calc(var(--navh,66px) + clamp(200px,31vh,330px) + 20px)}}
+@media(max-height:559px){.g-side{position:static}.g-step{scroll-margin-top:calc(var(--navh,66px) + 16px)}}
+/* the drawn phone */
+.gp{display:none;width:272px;padding:8px;border-radius:34px;background:#0B1412;box-shadow:0 0 0 1.5px #46655D,0 22px 44px rgba(8,26,22,.4);color:#182523;font-size:13px;line-height:1.35;color-scheme:light}
+.gp.show{display:block}
+.gp p{margin:0}
+.gp-scr{border-radius:27px;overflow:hidden;background:#F7F7F2;height:500px;display:flex;flex-direction:column}
+.gp-top{flex:none;background:#123B32;color:#fff;display:flex;align-items:center;gap:7px;padding:13px 14px 11px}
+.gp-top b{font-size:15px}.gp-top span{margin-left:auto;font-size:12px;color:#D3DED9;white-space:nowrap}
+.gp-top em{font:800 9.5px "Noto Sans",sans-serif;letter-spacing:.04em;background:#BDEB73;color:#123B32;border-radius:4px;padding:2px 5px}
+.gp-body{flex:1;padding:10px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.gp-card{background:#fff;border:1px solid #D9D8CF;border-radius:12px;padding:10px 11px}
+.gp-card h5{margin:0 0 5px;font-size:14px;line-height:1.25}
+.gp-card.dark{background:#182523;color:#D3DED9;border-color:#182523}.gp-card.dark b{color:#fff}
+.gp-clock{font:600 37px/1.2 "Noto Sans Mono",monospace;color:#BDEB73;letter-spacing:-.02em}
+.gp-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.gp-row span{color:#4E5B58}.gp-row b{text-align:right;white-space:nowrap}
+.gp-row.sum{border-top:1px solid #D9D8CF;margin-top:2px;padding-top:6px}
+.gp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gp-grid>div{background:#EFEFE8;border-radius:8px;padding:5px 9px}
+.gp-grid small{display:block;font-size:12px;color:#4E5B58}.gp-grid b{font-size:15px}
+.gp-pill{font:700 11px "Noto Sans",sans-serif;border-radius:5px;padding:2px 6px;background:#EFEFE8;color:#4E5B58;white-space:nowrap}
+.gp-pill.ok{background:#BDEB73;color:#123B32}.gp-pill.bad{background:#A24F1E;color:#fff}.gp-pill.open{background:#F8EADF;color:#8A3F12}
+.gp-msg{font-size:12.5px}.gp-body>.gp-msg{padding:0 4px}.gp-msg.warn{background:#F8EADF;border-radius:8px;padding:7px 9px;margin-top:4px}.gp-body>.gp-msg.warn{padding:7px 9px;margin:0}
+.gp-in{opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}.gp-in.on{opacity:1;transform:none}
+.gp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:4px}.gp-seg i{font-style:normal;font-weight:700;font-size:12px;text-align:center;border-radius:8px;padding:8px 2px;background:#EFEFE8;color:#4E5B58;transition:background .2s,color .2s}.gp-seg i.on{background:#123B32;color:#fff}
+.gp-stamps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.gp-stamp{border:1px solid #3C5550;border-radius:9px;padding:7px 9px;transition:background .25s,border-color .25s}.gp-stamp span,.gp-stamp small{display:block;font-size:11.5px;color:#C9D6D1}.gp-stamp b{font:600 17px "Noto Sans Mono",monospace;opacity:0}.gp-stamp small{opacity:0}
+.gp-stamp.on{background:#1F4A3F;border-color:#BDEB73}.gp-stamp.on b,.gp-stamp.on small{opacity:1}.gp-card.dark .gp-stamp b{color:#BDEB73}
+.gp-line{position:relative;margin-left:4px}.gp-line::before{content:"";position:absolute;left:4px;top:10px;bottom:12px;width:2px;background:#D9D8CF}
+.gp-line div{position:relative;display:flex;gap:10px;padding:6px 0 6px 21px;opacity:.28;transition:opacity .3s}.gp-line div::before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #A7B2AB inset}
+.gp-line b{font-family:"Noto Sans Mono",monospace;font-weight:600}.gp-line div.on{opacity:1}.gp-line div.on::before{background:#123B32;box-shadow:none}
+.gp-sp{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;border-top:1px solid #E8E7DF;padding:6px 0;opacity:.2;transition:opacity .3s}.gp-sp.on{opacity:1}.gp-sp b{font-family:"Noto Sans Mono",monospace;font-weight:600}.gp-sp .gp-pill{justify-self:end}.gp-sp span{grid-row:2;grid-column:1/-1;color:#4E5B58;font-size:12.5px}
+.gp-chk{display:flex;align-items:center;gap:8px;padding:4px 0}.gp-chk i{width:18px;height:18px;border-radius:4px;border:1.5px solid #A7B2AB;flex:none;transition:background .2s}.gp-chk.on i{border-color:#8FC447;background:#BDEB73 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9l3.4 3.4L14 5.5' fill='none' stroke='%23123B32' stroke-width='2.6'/%3E%3C/svg%3E")}
+.gp-rate{border-top:1px solid #E8E7DF;padding:6px 0}.gp-rate>span{font-weight:700}.gp-rate>div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px}.gp-rate i{font-style:normal;font-weight:700;font-size:12px;text-align:center;background:#EFEFE8;color:#4E5B58;border-radius:6px;padding:4px 0;transition:background .2s,color .2s}.gp-rate i.on{background:#123B32;color:#BDEB73}.gp-rate small{display:block;font-size:12px;color:#4E5B58;margin-top:3px}
+.gp-states{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.gp-states i{grid-column:span 2;font-style:normal;font-weight:700;font-size:11.5px;line-height:1.2;text-align:center;display:grid;place-items:center;border-radius:7px;background:#EFEFE8;color:#4E5B58;padding:6px 2px;transition:background .3s,color .3s}.gp-states i:nth-child(n+4){grid-column:span 3}.gp-states i.on{background:#123B32;color:#fff}
+.gp-open{display:grid;grid-template-columns:auto 1fr;gap:3px 7px;align-items:start;border-top:1px solid #E8E7DF;padding:7px 0}.gp-open small{grid-column:1/-1;font-size:12px;color:#1E6B4F;font-weight:700;opacity:0;transition:opacity .3s}.gp-open small::before{content:"✓ "}.gp-open.on small{opacity:1}.gp-open.on span{color:#4E5B58}
+.gp-tabs{flex:none;display:grid;grid-template-columns:.9fr 1.35fr 1.2fr .8fr 1fr;background:#fff;border-top:1px solid #D9D8CF;padding:5px 5px 9px}.gp-tabs span{display:grid;justify-items:center;gap:1px;font-size:10px;font-weight:700;color:#4E5B58;border-radius:7px;padding:4px 0}.gp-tabs .on{background:#EFEFE8;color:#1E6B4F}
+/* below the walkthrough */
+.g-tap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.g-entry{background:var(--graph);color:#D3DED9;border-radius:14px;padding:24px 26px 26px}
+.g-entry small,.g-entry b,.g-entry strong,.g-entry span{display:block}.g-entry small,.g-entry span{font-size:15px}.g-entry b{color:#fff;font-size:20px;margin-top:4px}.g-entry strong{font:600 clamp(50px,5vw,62px)/1.15 "Noto Sans Mono",monospace;color:var(--lime);letter-spacing:-.03em}
+.g-tap dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}.g-tap dl div{border-top:1px solid color-mix(in srgb,var(--mut) 40%,transparent);padding:14px 0 18px}.g-tap dt{font-weight:700}.g-tap dd{margin:2px 0 0;color:var(--mut);font-size:16px;line-height:1.5}
+.g-marks{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px}.g-marks dt{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}.g-marks dt b{min-width:44px;height:44px;padding:0 8px;border-radius:8px;background:var(--forest);color:var(--lime);display:grid;place-items:center;font:600 19px "Noto Sans Mono",monospace}.g-marks dd{margin:8px 0 0;color:var(--mut);font-size:16px;line-height:1.5}
+.g-status{background:var(--forest);color:#D3DED9}.g-status h2,.g-status h3{color:#fff}.g-status .lede{color:#D3DED9}.g-status .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.g-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,90px)}.g-two ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid #2F5A52}.g-two li{border-bottom:1px solid #2F5A52;padding:10px 0;font-size:16px;line-height:1.45}
+@media(max-width:820px){.g-tap,.g-two{grid-template-columns:minmax(0,1fr)}.g-marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g-tap dl,.g-marks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.gp *{transition:none!important}}
 /* motion (home-scene/motion.js) */
 .glgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start;margin-bottom:24px}
 @media(max-width:900px){.glgrid{grid-template-columns:minmax(0,1fr)}}
@@ -860,7 +953,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <a class="btn lime ncta" href="#/partners/join">Get Involved<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
  </div>
- <div class="drawer" id="drawer"><a href="#/">Home</a><a href="#/start">Where to start</a><a href="#/projects">Field projects</a><a href="platform/">Launch Platform</a><a href="#/field-record">Field Record app</a><a href="#/field">Field Research</a><a href="#/research">Research overview</a><a href="#/research/programs">Research Programs</a><a href="#/research/questions">Research questions</a><a href="#/research/library">Research Library</a><a href="#/research/opportunities">Research Opportunities</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><a href="#/speaking">Education</a><a href="#/partners/join">Get Involved</a><div class="dr-mail"><button class="mbtn" type="button" data-mail="g">✉ Email us</button><button class="mbtn" type="button" data-mail="t">✉ Email technical services</button></div></div>
+ <div class="drawer" id="drawer"><a href="#/">Home</a><a href="#/start">Where to start</a><a href="#/projects">Field projects</a><a href="platform/">Launch Platform</a><a href="#/field-record">Field Record app</a><a href="#/field-record-guide">How Field Record works</a><a href="#/field">Field Research</a><a href="#/research">Research overview</a><a href="#/research/programs">Research Programs</a><a href="#/research/questions">Research questions</a><a href="#/research/library">Research Library</a><a href="#/research/opportunities">Research Opportunities</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/partners">About &amp; Partners</a><a href="#/speaking">Education</a><a href="#/partners/join">Get Involved</a><div class="dr-mail"><button class="mbtn" type="button" data-mail="g">✉ Email us</button><button class="mbtn" type="button" data-mail="t">✉ Email technical services</button></div></div>
 </header>
 
 <div class="devprev" id="devPrev" hidden role="dialog" aria-modal="true" aria-label="Device preview">
@@ -940,8 +1033,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
     <li><a href="field-app/?demo=1#/rate" data-fr="rate"><span><b>Rate how the mix worked</b>The crew scores the material, never each other.</span></a></li>
     <li><a href="field-app/?demo=1#/rec" data-fr="rec"><span><b>See what’s still open</b>Missing or conflicting numbers stay flagged until someone resolves them.</span></a></li>
    </ul>
-   <div class="cta"><a class="btn lime" href="field-app/?demo=1#/clock">Open the demo full screen</a><a class="btn line" href="#/partners/join/phase2">Ask to take part</a></div>
-   <p class="fr-note">What you enter in the demo stays in your browser. Nothing is sent to OpenBatch.</p>
+   <div class="cta"><a class="btn lime" href="field-app/?demo=1#/clock">Open the demo full screen</a><a class="btn line" href="#/field-record-guide">See how it works, step by step</a></div>
+   <p class="fr-note"><a href="#/partners/join/phase2">Ask to take part</a> in a pilot. What you enter in the demo stays in your browser. Nothing is sent to OpenBatch.</p>
   </div>
   <div class="fr-phone" id="frPhone"><div class="fr-scr"><div class="fr-bar" aria-hidden="true"><i></i></div><img src="img/field-record/clock.webp" alt="Field Record on a phone: a running clock for Truck 3, with Truck 1 and Truck 2 beside it" width="780" height="1532" loading="lazy"><a class="fr-tap" href="field-app/?demo=1#/clock"><span class="btn lime">Try the demo</span></a></div></div>
  </div>
@@ -1461,6 +1554,166 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 </div>
 
 <!-- ======================= PARTNERS ======================= -->
+<!-- ======================= HOW FIELD RECORD WORKS (field-guide/) ======================= -->
+<div data-page="field-record-guide">
+<section class="hero g-hero" aria-labelledby="h-frg">
+ <div class="pad"><div class="in">
+  <div class="eyebrow">OpenBatch Field Record <span class="fr-soon">Coming soon</span></div>
+  <h1 id="h-frg" tabindex="-1">How a pour becomes a record</h1>
+  <p class="lede">Field Record is the app we’re building so crews can record a pour as it happens. Follow one pour through ten steps, from setting up the site to releasing a reviewed record.</p>
+  <div class="cta"><a class="btn lime" href="field-app/?demo=1#/clock">Try the working demo</a><a class="btn line" href="#/partners/join/phase2">Ask to take part</a></div>
+ </div></div>
+ <div class="scenewrap">
+  <button class="pausebtn g-pause" type="button" aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg><span>Pause animation</span></button>
+  <div class="scene" id="gTour" role="img" aria-label="Animated illustration that travels along a jobsite in ten scenes: setting up empty forms and reading the weather, a mixer truck loading at a ready-mix plant, the truck discharging into the forms, a slump test, finishing the slab, labeling cylinders, measuring thickness and pulling on curing blankets, two masons rating the mix separately, a testing lab breaking a cylinder, and two reviewers clearing the open items on the pour record."><svg id="gTourSvg" viewBox="0 0 1200 384" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <p class="scap"><span id="gCapT">The pour, its areas and the weather are recorded before the first truck arrives</span><small>Illustration. Names and numbers are sample data.</small></p>
+ </div>
+ <nav class="g-jump" aria-label="Jump to a step"><button type="button"><b>1</b>Set up</button><button type="button"><b>2</b>Water contact</button><button type="button"><b>3</b>Trucks</button><button type="button"><b>4</b>Fresh tests</button><button type="button"><b>5</b>Finishing</button><button type="button"><b>6</b>Specimens</button><button type="button"><b>7</b>Close out</button><button type="button"><b>8</b>Crew rating</button><button type="button"><b>9</b>Lab results</button><button type="button"><b>10</b>Review</button></nav>
+</section>
+<section class="band g-walk" aria-labelledby="h-frw">
+ <div class="in">
+  <div class="head"><h2 id="h-frw">The process, step by step</h2><p class="lede">Each step matches a sheet of the paper field record, so a crew can use either one. The screens are simplified and filled with a fictional pour.</p></div>
+  <div class="g-cols">
+   <div class="g-side"><div class="g-stage" id="gStage" aria-hidden="true"><svg id="gStageSvg" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice"></svg><p class="g-now" id="gNow">Step 1 of 10</p><button class="pausebtn g-pause" type="button" aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg><span>Pause animation</span></button><div class="g-dock" id="gDock"></div></div></div>
+   <div class="g-steps">
+   <article class="g-step" id="record-setup" data-cap="The pour, its areas and the weather are recorded before the first truck arrives">
+    <p class="g-num"><b>1</b><span>Paper sheets 1 and 7</span></p>
+    <h3 tabindex="-1">Set up the pour before the first truck</h3>
+    <p class="g-lead">The crew lead opens the pour, names each placement area and records what is arriving. Weather goes in before placement, because temperature, humidity and wind change how fast the surface dries and how long the crew can work it.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Pour ID, site, producer, testing lab and crew size</li><li>Mix ID and revision, and the comparison mix the crew will rate against</li><li>Size, thickness and planned finish of each area</li><li>Base condition and equipment on site</li><li>Air temperature, humidity, wind and surface temperature, with the instrument used</li></ul>
+    <div class="g-rule"><b>Every later entry traces back to an ID</b><p>Truck 3 on its first trip is batch 3-1. Its first sample is 3-1A, and the first specimen from that sample is 3-1A-1. The numbering is proposed and still to be confirmed with the testing lab.</p></div>
+    <p class="g-who"><b>Recorded by</b> Crew lead<a href="field-app/?demo=1#/rec">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-water" data-cap="The clock starts at the plant, when water first touches cement">
+    <p class="g-num"><b>2</b><span>Paper sheet 2</span></p>
+    <h3 tabindex="-1">Start the clock when water meets cement</h3>
+    <p class="g-lead">Hydration begins the moment water touches cement. With ready-mix delivery that happens at the plant, so the drive to the site uses part of the working time. The app counts from that moment, for each truck separately.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Truck, trip number, ticket and batch record</li><li>Ticketed volume</li><li>Time of first water contact</li><li>How that time is known: a witness, the ticket or an estimate</li></ul>
+    <div class="g-rule"><b>An unknown time stays unknown</b><p>If nobody can confirm when water went in, the field stays blank and the app shows “Water contact unconfirmed”. The record can’t be released until that is settled. An estimated time carries an E and goes to review.</p></div>
+    <p class="g-who"><b>Recorded by</b> Plant staff, crew lead or field technician<a href="field-app/?demo=1#/clock">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-trucks" data-cap="One tap stamps each truck’s arrival, discharge and placement">
+    <p class="g-num"><b>3</b><span>Paper sheet 2</span></p>
+    <h3 tabindex="-1">Stamp each truck as it arrives and discharges</h3>
+    <p class="g-lead">One tap saves the time of each event, and the app shows how long it has been since water contact. Anything added at the site gets its own line, because it changes the concrete that follows.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Truck arrival, discharge start and end</li><li>Placement start and end, linked to an area</li><li>Water, admixture or fiber added on site: amount, time, drum revolutions and who approved it</li><li>Rejected loads with the reason, and concrete sent back</li></ul>
+    <div class="g-rule"><b>Corrections never erase the original</b><p>A stamp out of sequence needs a reason. An entry made more than 10 minutes late is marked L and also needs one. Undo adds a linked correction, so the first entry stays in the record.</p></div>
+    <p class="g-who"><b>Recorded by</b> Plant staff, crew lead, finisher or field technician<a href="field-app/?demo=1#/clock">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-tests" data-cap="Slump, air and temperature are recorded with the sample they came from">
+    <p class="g-num"><b>4</b><span>Paper sheet 2</span></p>
+    <h3 tabindex="-1">Test the fresh concrete and keep every reading</h3>
+    <p class="g-lead">Each collection of concrete gets a sample ID that records where in the discharge it was taken, and whether that was before or after something was added. Every reading is saved with its method, time, unit and the person who took it.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Slump (ASTM C143) or slump flow (C1611)</li><li>Air content (C231) and concrete temperature (C1064)</li><li>Fresh density and yield (C138)</li><li>Sampling point, and the site addition it followed</li></ul>
+    <div class="g-rule"><b>Two different readings are both kept</b><p>In the sample pour, the crew lead read 5.5 in of slump and the technician read 6.0 in four minutes later. The app keeps both, never averages them, and lists the difference for a reviewer.</p></div>
+    <p class="g-who"><b>Recorded by</b> Crew lead, field technician, plant staff or lab<a href="field-app/?demo=1#/read">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-finishing" data-cap="Finishing times belong to the slab area, not to a single truck">
+    <p class="g-num"><b>5</b><span>Paper sheet 3</span></p>
+    <h3 tabindex="-1">Log the finishing by area</h3>
+    <p class="g-lead">Concrete from two trucks can meet in the same slab, so finishing belongs to the area and links back to every truck placed there. The timeline shows what the crew did and how long they had to wait.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Screeding</li><li>Bleeding first seen and bleeding ended</li><li>First and last finishing pass</li><li>Floating, edging, troweling and broom finish</li><li>Joint forming, start of curing and protection on</li></ul>
+    <div class="g-rule"><b>The app checks that the step makes sense</b><p>Finishing can’t be stamped for a truck that is still on the road. If no placement has been recorded in the area, the app asks for a reason before it saves the time.</p></div>
+    <p class="g-who"><b>Recorded by</b> Crew lead, finisher or field technician<a href="field-app/?demo=1#/clock">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-specimens" data-cap="Each cylinder, beam and prism gets its own ID and a scannable label">
+    <p class="g-num"><b>6</b><span>Paper sheet 4</span></p>
+    <h3 tabindex="-1">Give every specimen its own identity</h3>
+    <p class="g-lead">Cylinders, beams and shrinkage prisms are each logged one at a time, with a printed label that can be scanned. The label ties the lab result back to the sample, the truck and the area it represents.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Type, size, cast time and test method</li><li>Sample, batch and placement area</li><li>Curing: standard, field or a named protocol</li><li>Planned test age, storage and high and low temperatures</li><li>Whether it contains fibers, and the dose</li></ul>
+    <div class="g-rule"><b>Missing fiber information stops the release</b><p>A result can’t be compared fairly until we know whether the specimen held fibers. “Unknown” is an accepted answer on the day, but it blocks release until someone confirms it.</p></div>
+    <p class="g-who"><b>Recorded by</b> Field technician or lab<a href="field-app/?demo=1#/spec">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-closeout" data-cap="Curing, measured thickness and volumes are recorded before the crew leaves">
+    <p class="g-num"><b>7</b><span>Paper sheets 3 and 5</span></p>
+    <h3 tabindex="-1">Cure, measure and close out</h3>
+    <p class="g-lead">Before leaving, the crew records how the slab is curing, measures what was placed and accounts for the concrete that was ordered. An eight-item checklist covers tickets, photos, specimens, protection and open issues.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Curing method, start and end, and high and low temperatures</li><li>Measured area and thickness</li><li>Volume ticketed, returned, wasted and used for tests</li><li>Crew size, labor hours and equipment</li><li>Photos, which stay private until they are released</li></ul>
+    <div class="g-rule"><b>The volumes have to be explained</b><p>Square feet × inches ÷ 324 gives cubic yards. The sample area, 1,900 ft² at 5 in, works out to 29.32 yd³ against 30.00 yd³ ticketed. The app asks for an explanation of the 0.68 yd³ and never counts it as waste automatically.</p></div>
+    <p class="g-who"><b>Recorded by</b> Crew lead or field technician<a href="field-app/?demo=1#/read">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-rating" data-cap="Each person rates the material alone, against a named comparison mix">
+    <p class="g-num"><b>8</b><span>Paper sheet 6</span></p>
+    <h3 tabindex="-1">Let the crew rate the mix</h3>
+    <p class="g-lead">The people who worked the concrete score it from 1 to 5 against a named comparison mix, where 3 means normal effort. Each person rates alone and can’t see the other answers.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Batch consistency and placeability</li><li>Screedability and finishability</li><li>Bleeding, timing and working window</li><li>Joints and surface quality</li><li>Crew productivity</li></ul>
+    <div class="g-rule"><b>The crew rates the material, never each other</b><p>Every score except 3 needs a reason, and “not applicable” is different from unanswered. The scorecard, OB-FCI-001 v0.1, is proposed and available for pilot evaluation, so the app does not calculate an overall score.</p></div>
+    <p class="g-who"><b>Recorded by</b> Crew lead, finisher or field technician<a href="field-app/?demo=1#/rate">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-lab" data-cap="The lab result joins the specimen, with its planned and actual test ages">
+    <p class="g-num"><b>9</b><span>Paper sheets 8 and 9</span></p>
+    <h3 tabindex="-1">Follow each specimen to its result</h3>
+    <p class="g-lead">Each hand-off is logged from casting to the lab bench. When the result arrives it is attached to the specimen, not just to the project, along with the report ID and anything that departed from the plan.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>Transfer, lab receipt, test and disposal</li><li>Test date, method, result, unit and report ID</li><li>Exceptions, such as a late test</li><li>Return visits: inspection date, area covered and whether each defect has changed</li></ul>
+    <div class="g-rule"><b>Planned and actual ages are both shown</b><p>A 56-day beam in the sample data was tested at 59 days. The app stores both ages and adds a note, so the result is never presented as a 56-day test.</p></div>
+    <p class="g-who"><b>Recorded by</b> Lab, with field staff for return visits<a href="field-app/?demo=1#/spec">Open this screen in the demo</a></p>
+   </article>
+   <article class="g-step" id="record-review" data-cap="Open items are settled with evidence before anything is approved or released">
+    <p class="g-num"><b>10</b><span>Paper sheet 10</span></p>
+    <h3 tabindex="-1">Review, approve and release</h3>
+    <p class="g-lead">The app gathers everything unresolved into one list, sorted by what blocks release, what needs a decision and what is only a note. A technical reviewer works through it, then a separate approver decides whether the record can be released.</p>
+    <div class="g-slot"></div>
+    <h4>What gets recorded</h4>
+    <ul><li>The original value, the competing value and their sources</li><li>The verified value and the evidence behind it</li><li>Who owns each open issue, and when it is due</li><li>Export as CSV or JSON, or print in the order of the paper form</li></ul>
+    <div class="g-rule"><b>Approved does not mean published</b><p>Submitting, approving and releasing are three separate steps. Nothing marked “Blocks” can be released. Public exports leave out names, labor rates and unreleased photos.</p></div>
+    <p class="g-who"><b>Recorded by</b> Technical reviewer, then release approver<a href="field-app/?demo=1#/rec">Open this screen in the demo</a></p>
+   </article>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-frtap">
+ <div class="in">
+  <div class="head"><h2 id="h-frtap">What one tap saves</h2><p class="lede">A time on its own proves little. Each entry also keeps the details someone would need to check it later.</p></div>
+  <div class="g-tap">
+   <div class="g-entry"><small>Truck 1 · trip 1</small><b>Discharge start</b><strong>09:48</strong><span>0:41 after water contact</span></div>
+   <dl>
+    <div><dt>When it happened</dt><dd>The event time and the entry time, stored separately</dd></div>
+    <div><dt>Who recorded it</dt><dd>The person, and their role on this pour</dd></div>
+    <div><dt>What it belongs to</dt><dd>The truck and trip, the batch, and the placement area once there is one</dd></div>
+    <div><dt>How it is known</dt><dd>Seen on site, read from a ticket or estimated</dd></div>
+    <div><dt>What changed</dt><dd>Every correction, with its reason and the original value</dd></div>
+    <div><dt>Whether it has been sent</dt><dd>Entries save on the phone first, so a weak signal doesn’t stop the crew</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+<section class="band" aria-labelledby="h-frmk">
+ <div class="in">
+  <div class="head"><h2 id="h-frmk">Six marks for honest data</h2><p class="lede">The app and the paper form use the same marks. A blank means not recorded, and it is never treated as zero.</p></div>
+  <dl class="g-marks"><div><dt><b>*</b>Verify</dt><dd>Something about this value is disputed. It points to an open issue.</dd></div><div><dt><b>E</b>Estimated</dt><dd>A judgment, with its basis written down.</dd></div><div><dt><b>L</b>Late</dt><dd>Entered more than 10 minutes after the event.</dd></div><div><dt><b>U</b>Unknown</dt><dd>Nobody could confirm it. It is not a zero.</dd></div><div><dt><b>N/A</b>Does not apply</dt><dd>The step was not part of this pour.</dd></div><div><dt><b>V</b>Verified</dt><dd>Checked against evidence, which is linked.</dd></div></dl>
+ </div>
+</section>
+<section class="band dk g-status" aria-labelledby="h-frst">
+ <div class="in">
+  <div class="head"><h2 id="h-frst">What works today, and what doesn’t yet</h2><p class="lede">Field Record is a working demo. It has not been used to record a real pour.</p></div>
+  <div class="g-two">
+   <div><h3>In the public demo</h3><ul><li>All ten steps, with a fictional sample pour</li><li>Trucks, readings, specimens, ratings and review</li><li>Reading a batch ticket from a photo, on the phone itself</li><li>Printing in the same order as the paper form</li><li>Working without a signal, once it has been opened</li></ul></div>
+   <div><h3>Still to come</h3><ul><li>Crew sign-in, and one record shared between phones</li><li>A hosted service that stores and backs up real pours</li><li>Confirmed specimen numbering and test methods</li><li>An approved scoring method for the crew ratings</li></ul></div>
+  </div>
+  <div class="cta"><a class="btn lime" href="field-app/?demo=1#/clock">Try the working demo</a><a class="btn line" href="#/partners/join/phase2">Ask to take part</a></div>
+  <p class="fr-note">What you enter in the demo stays in your browser. Nothing is sent to OpenBatch.</p>
+ </div>
+</section>
+</div>
 <div data-page="partners">
 <section class="hero" id="about" aria-labelledby="h-par">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -1705,7 +1958,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
   <div class="fcontact" id="contact"><h4>Contact OpenBatch</h4><div><b>General inquiries</b><span>Phase II, partnerships and speaking</span><p class="fbtns"><button class="mbtn" type="button" data-mail="g">✉ Email us</button><button class="mbtn ghost" type="button" data-copymail="g" aria-label="Copy general inquiries email address">Copy address</button></p></div><div><b>Technical inquiries</b><span>Technical questions, with David Landrey</span><p class="fbtns"><button class="mbtn" type="button" data-mail="t">✉ Email technical services</button><button class="mbtn ghost" type="button" data-copymail="t" aria-label="Copy technical inquiries email address">Copy address</button></p></div></div>
   <div class="fgrid">
    <div><a class="logo flogo" href="#/" aria-label="OpenBatch, Open science. Batch concrete anywhere.. Home"><svg class="oblk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451.8 115" role="img" aria-label="OpenBatch: Open science. Batch concrete anywhere."><g transform="translate(8 7) scale(.9)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g><path fill="#FFFFFF" transform="translate(111.000 72.000) scale(0.0312500 -0.0312500)" d="M765 -24C1166 -24 1468 270 1468 744C1468 1219 1166 1514 765 1514C364 1514 63 1219 63 744C63 272 364 -24 765 -24ZM765 248C535 248 373 428 373 744C373 1062 535 1242 765 1242C995 1242 1158 1062 1158 744C1158 428 995 248 765 248Z"/><path fill="#FFFFFF" transform="translate(158.194 72.000) scale(0.0312500 -0.0312500)" d="M104 -418H399V158H402C463 39 570 -22 709 -22C985 -22 1166 198 1166 529C1166 853 981 1078 711 1078C574 1078 463 1023 398 913H395V1056H104ZM633 218C484 218 385 340 385 529C385 717 484 840 633 840C776 840 869 727 869 529C869 331 776 218 633 218Z"/><path fill="#FFFFFF" transform="translate(195.794 72.000) scale(0.0312500 -0.0312500)" d="M586 -24C842 -24 1046 122 1085 332H816C789 250 710 197 595 197C440 197 350 298 345 454H1096V533C1096 855 887 1080 576 1080C273 1080 58 849 58 527C58 206 266 -24 586 -24ZM347 642C363 774 450 856 582 856C715 856 803 774 818 642Z"/><path fill="#FFFFFF" transform="translate(231.081 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C572 1078 465 1010 394 890V1056H104V0H399Z"/><path fill="#FFFFFF" transform="translate(267.900 72.000) scale(0.0312500 -0.0312500)" d="M111 0H742C1081 0 1264 171 1264 420C1264 632 1124 760 942 777V779C1106 820 1209 935 1209 1107C1209 1336 1029 1490 708 1490H111ZM412 242V639H704C859 639 950 561 950 437C950 313 857 242 699 242ZM412 871V1248H685C820 1248 903 1175 903 1059C903 944 820 871 685 871Z"/><path fill="#FFFFFF" transform="translate(308.500 72.000) scale(0.0312500 -0.0312500)" d="M427 -18C589 -18 680 46 736 149H740V0H1028V716C1028 942 862 1078 573 1078C283 1078 111 940 98 722H375C382 803 454 859 564 859C672 859 737 805 737 727V720C737 652 669 643 476 624C256 604 64 536 64 298C64 87 216 -18 427 -18ZM509 187C410 187 346 231 346 306C346 390 426 429 527 444C622 459 705 473 739 492V386C739 272 651 187 509 187Z"/><path fill="#FFFFFF" transform="translate(343.225 72.000) scale(0.0312500 -0.0312500)" d="M711 1056H495V1344H200V1056H18V825H200V280C200 88 307 0 539 0H711V231H598C518 231 495 254 495 326V825H711Z"/><path fill="#FFFFFF" transform="translate(366.169 72.000) scale(0.0312500 -0.0312500)" d="M588 -24C869 -24 1071 153 1084 397H797C778 286 711 214 592 214C444 214 355 335 355 527C355 720 443 842 592 842C710 842 784 769 799 661H1084C1065 907 866 1080 588 1080C271 1080 58 854 58 527C58 200 270 -24 588 -24Z"/><path fill="#FFFFFF" transform="translate(401.050 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/><path fill="#BDEB73" transform="translate(113.000 101.000) scale(0.0170000 -0.0170000)" d="M725 358Q725 247 688.0 164.5Q651 82 577.0 36.0Q503 -10 393 -10Q280 -10 206.0 36.0Q132 82 96.0 165.0Q60 248 60 359Q60 469 96.5 551.0Q133 633 207.0 679.0Q281 725 394 725Q504 725 577.5 679.5Q651 634 688.0 551.5Q725 469 725 358ZM174 358Q174 230 227.0 156.0Q280 82 393 82Q507 82 559.0 156.0Q611 230 611 358Q611 486 559.5 559.0Q508 632 394 632Q280 632 227.0 559.0Q174 486 174 358Z"/><path fill="#BDEB73" transform="translate(126.345 101.000) scale(0.0170000 -0.0170000)" d="M352 549Q449 549 508.5 479.0Q568 409 568 270Q568 133 508.0 61.5Q448 -10 351 -10Q289 -10 250.5 12.5Q212 35 189 66H182Q185 48 187.0 23.5Q189 -1 189 -20V-240H83V539H169L184 467H189Q212 501 250.5 525.0Q289 549 352 549ZM327 462Q252 462 221.0 418.5Q190 375 189 287V271Q189 178 219.0 127.5Q249 77 329 77Q395 77 427.0 131.0Q459 185 459 272Q459 360 427.0 411.0Q395 462 327 462Z"/><path fill="#BDEB73" transform="translate(136.885 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(146.609 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(161.739 101.000) scale(0.0170000 -0.0170000)" d="M441 152Q441 73 383.0 31.5Q325 -10 222 -10Q165 -10 124.5 -1.5Q84 7 50 23V116Q85 99 132.5 85.5Q180 72 225 72Q285 72 311.5 91.0Q338 110 338 142Q338 160 328.0 174.5Q318 189 290.5 204.5Q263 220 210 240Q158 261 122.5 281.5Q87 302 68.0 330.5Q49 359 49 404Q49 474 105.5 511.5Q162 549 255 549Q304 549 347.5 539.0Q391 529 432 511L397 430Q362 445 325.0 455.5Q288 466 250 466Q202 466 177.0 451.0Q152 436 152 409Q152 390 164.0 376.0Q176 362 204.5 348.0Q233 334 283 314Q333 295 368.5 275.0Q404 255 422.5 226.0Q441 197 441 152Z"/><path fill="#BDEB73" transform="translate(169.967 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(178.297 101.000) scale(0.0170000 -0.0170000)" d="M137 744Q161 744 179.0 730.0Q197 716 197 683Q197 651 179.0 636.5Q161 622 137 622Q111 622 93.5 636.5Q76 651 76 683Q76 716 93.5 730.0Q111 744 137 744ZM189 539V0H83V539Z"/><path fill="#BDEB73" transform="translate(182.921 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(192.645 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(203.355 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(211.685 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(221.409 101.000) scale(0.0170000 -0.0170000)" d="M68 59Q68 98 87.5 114.0Q107 130 136 130Q164 130 184.5 114.0Q205 98 205 59Q205 20 184.5 3.0Q164 -14 136 -14Q107 -14 87.5 3.0Q68 20 68 59Z"/><path fill="#BDEB73" transform="translate(230.470 101.000) scale(0.0170000 -0.0170000)" d="M304 714Q440 714 510.5 674.0Q581 634 581 536Q581 473 547.5 431.5Q514 390 452 379V374Q494 367 528.5 348.0Q563 329 583.0 294.5Q603 260 603 204Q603 107 535.0 53.5Q467 0 351 0H95V714ZM322 416Q406 416 437.5 443.0Q469 470 469 523Q469 576 431.0 599.5Q393 623 310 623H203V416ZM203 328V90H334Q420 90 454.5 124.0Q489 158 489 214Q489 265 453.5 296.5Q418 328 327 328Z"/><path fill="#BDEB73" transform="translate(241.622 101.000) scale(0.0170000 -0.0170000)" d="M292 549Q393 549 443.5 504.5Q494 460 494 365V0H419L398 75H394Q359 31 320.5 10.5Q282 -10 214 -10Q141 -10 93.0 29.5Q45 69 45 153Q45 235 107.0 278.0Q169 321 298 325L390 328V358Q390 417 363.0 441.5Q336 466 287 466Q246 466 208.0 454.0Q170 442 135 425L101 502Q139 522 188.5 535.5Q238 549 292 549ZM317 257Q225 253 189.5 226.5Q154 200 154 152Q154 110 179.0 91.0Q204 72 244 72Q306 72 347.5 107.0Q389 142 389 212V259Z"/><path fill="#BDEB73" transform="translate(251.380 101.000) scale(0.0170000 -0.0170000)" d="M277 76Q298 76 320.0 79.5Q342 83 358 89V9Q340 1 311.5 -4.5Q283 -10 254 -10Q210 -10 173.0 5.0Q136 20 114.5 57.0Q93 94 93 160V458H18V506L97 546L134 660H199V539H353V458H199V162Q199 118 220.5 97.0Q242 76 277 76Z"/><path fill="#BDEB73" transform="translate(257.891 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(266.221 101.000) scale(0.0170000 -0.0170000)" d="M189 557Q189 531 187.0 506.5Q185 482 183 466H190Q216 508 259.5 528.0Q303 548 354 548Q449 548 499.5 501.0Q550 454 550 351V0H445V336Q445 462 334 462Q251 462 220.0 412.5Q189 363 189 271V0H83V760H189Z"/><path fill="#BDEB73" transform="translate(281.351 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(289.681 101.000) scale(0.0170000 -0.0170000)" d="M558 270Q558 136 489.0 63.0Q420 -10 303 -10Q230 -10 173.5 23.0Q117 56 84.5 118.5Q52 181 52 270Q52 404 120.0 476.5Q188 549 306 549Q380 549 436.5 516.5Q493 484 525.5 422.0Q558 360 558 270ZM161 270Q161 179 195.5 128.0Q230 77 305 77Q380 77 414.5 128.0Q449 179 449 270Q449 362 414.0 411.5Q379 461 304 461Q229 461 195.0 411.5Q161 362 161 270Z"/><path fill="#BDEB73" transform="translate(300.034 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(310.744 101.000) scale(0.0170000 -0.0170000)" d="M300 -10Q188 -10 120.0 56.5Q52 123 52 266Q52 366 85.0 428.0Q118 490 176.0 519.5Q234 549 308 549Q353 549 392.5 539.5Q432 530 458 518L426 432Q398 443 366.5 451.0Q335 459 307 459Q161 459 161 267Q161 175 197.0 127.0Q233 79 303 79Q348 79 382.5 89.0Q417 99 446 115V23Q417 6 383.0 -2.0Q349 -10 300 -10Z"/><path fill="#BDEB73" transform="translate(319.074 101.000) scale(0.0170000 -0.0170000)" d="M349 549Q363 549 379.5 547.5Q396 546 408 544L397 445Q371 452 343 452Q303 452 267.5 432.0Q232 412 210.5 374.5Q189 337 189 284V0H83V539H167L181 443H185Q211 486 252.0 517.5Q293 549 349 549Z"/><path fill="#BDEB73" transform="translate(326.299 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(336.023 101.000) scale(0.0170000 -0.0170000)" d="M277 76Q298 76 320.0 79.5Q342 83 358 89V9Q340 1 311.5 -4.5Q283 -10 254 -10Q210 -10 173.0 5.0Q136 20 114.5 57.0Q93 94 93 160V458H18V506L97 546L134 660H199V539H353V458H199V162Q199 118 220.5 97.0Q242 76 277 76Z"/><path fill="#BDEB73" transform="translate(342.534 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(356.678 101.000) scale(0.0170000 -0.0170000)" d="M292 549Q393 549 443.5 504.5Q494 460 494 365V0H419L398 75H394Q359 31 320.5 10.5Q282 -10 214 -10Q141 -10 93.0 29.5Q45 69 45 153Q45 235 107.0 278.0Q169 321 298 325L390 328V358Q390 417 363.0 441.5Q336 466 287 466Q246 466 208.0 454.0Q170 442 135 425L101 502Q139 522 188.5 535.5Q238 549 292 549ZM317 257Q225 253 189.5 226.5Q154 200 154 152Q154 110 179.0 91.0Q204 72 244 72Q306 72 347.5 107.0Q389 142 389 212V259Z"/><path fill="#BDEB73" transform="translate(366.436 101.000) scale(0.0170000 -0.0170000)" d="M356 549Q450 549 500.0 502.0Q550 455 550 351V0H445V336Q445 462 334 462Q251 462 220.0 413.0Q189 364 189 272V0H83V539H167L182 467H188Q214 509 259.5 529.0Q305 549 356 549Z"/><path fill="#BDEB73" transform="translate(377.146 101.000) scale(0.0170000 -0.0170000)" d="M1 539H115L227 233Q240 198 249.5 165.5Q259 133 264 102H268Q273 128 283.5 163.0Q294 198 307 234L413 539H527L296 -73Q267 -151 218.5 -195.5Q170 -240 92 -240Q67 -240 49.0 -237.5Q31 -235 18 -232V-148Q28 -150 44.0 -152.0Q60 -154 77 -154Q123 -154 151.0 -127.5Q179 -101 195 -58L217 0Z"/><path fill="#BDEB73" transform="translate(386.105 101.000) scale(0.0170000 -0.0170000)" d="M447 270Q439 296 430.5 330.0Q422 364 415.0 394.5Q408 425 404 441H400Q397 425 390.0 394.0Q383 363 374.5 329.0Q366 295 358 269L278 1H160L11 540H119L189 267Q200 225 209.5 177.5Q219 130 223 101H227Q230 118 235.5 146.0Q241 174 247.5 202.5Q254 231 260 249L346 540H462L546 249Q552 229 559.0 201.5Q566 174 571.5 147.5Q577 121 579 102H583Q585 118 590.0 146.0Q595 174 602.5 206.0Q610 238 617 267L689 540H796L645 1H524Z"/><path fill="#BDEB73" transform="translate(399.824 101.000) scale(0.0170000 -0.0170000)" d="M189 557Q189 531 187.0 506.5Q185 482 183 466H190Q216 508 259.5 528.0Q303 548 354 548Q449 548 499.5 501.0Q550 454 550 351V0H445V336Q445 462 334 462Q251 462 220.0 412.5Q189 363 189 271V0H83V760H189Z"/><path fill="#BDEB73" transform="translate(410.534 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(420.258 101.000) scale(0.0170000 -0.0170000)" d="M349 549Q363 549 379.5 547.5Q396 546 408 544L397 445Q371 452 343 452Q303 452 267.5 432.0Q232 412 210.5 374.5Q189 337 189 284V0H83V539H167L181 443H185Q211 486 252.0 517.5Q293 549 349 549Z"/><path fill="#BDEB73" transform="translate(427.483 101.000) scale(0.0170000 -0.0170000)" d="M295 549Q401 549 462.0 483.5Q523 418 523 305V247H161Q163 164 204.5 120.0Q246 76 321 76Q373 76 413.5 85.5Q454 95 497 114V26Q456 8 415.0 -1.0Q374 -10 317 -10Q238 -10 178.5 21.0Q119 52 85.5 113.5Q52 175 52 265Q52 356 82.5 419.0Q113 482 167.5 515.5Q222 549 295 549ZM295 467Q238 467 203.5 430.0Q169 393 163 325H417Q416 388 386.5 427.5Q357 467 295 467Z"/><path fill="#BDEB73" transform="translate(437.207 101.000) scale(0.0170000 -0.0170000)" d="M68 59Q68 98 87.5 114.0Q107 130 136 130Q164 130 184.5 114.0Q205 98 205 59Q205 20 184.5 3.0Q164 -14 136 -14Q107 -14 87.5 3.0Q68 20 68 59Z"/></svg><svg class="obwm nar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.9 115" aria-hidden="true"><g transform="translate(8 7) scale(.9)"><polygon fill="#BDEB73" points="50,4 94,29 77,39 50,24 23,39 6,29"/><polygon fill="#BDEB73" points="6,37 23,47 23,69 43,81 43,100 6,79"/><polygon fill="#BDEB73" points="94,37 94,79 57,100 57,81 77,69 77,47"/></g><path fill="#FFFFFF" transform="translate(111.000 72.000) scale(0.0312500 -0.0312500)" d="M765 -24C1166 -24 1468 270 1468 744C1468 1219 1166 1514 765 1514C364 1514 63 1219 63 744C63 272 364 -24 765 -24ZM765 248C535 248 373 428 373 744C373 1062 535 1242 765 1242C995 1242 1158 1062 1158 744C1158 428 995 248 765 248Z"/><path fill="#FFFFFF" transform="translate(158.194 72.000) scale(0.0312500 -0.0312500)" d="M104 -418H399V158H402C463 39 570 -22 709 -22C985 -22 1166 198 1166 529C1166 853 981 1078 711 1078C574 1078 463 1023 398 913H395V1056H104ZM633 218C484 218 385 340 385 529C385 717 484 840 633 840C776 840 869 727 869 529C869 331 776 218 633 218Z"/><path fill="#FFFFFF" transform="translate(195.794 72.000) scale(0.0312500 -0.0312500)" d="M586 -24C842 -24 1046 122 1085 332H816C789 250 710 197 595 197C440 197 350 298 345 454H1096V533C1096 855 887 1080 576 1080C273 1080 58 849 58 527C58 206 266 -24 586 -24ZM347 642C363 774 450 856 582 856C715 856 803 774 818 642Z"/><path fill="#FFFFFF" transform="translate(231.081 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C572 1078 465 1010 394 890V1056H104V0H399Z"/><path fill="#FFFFFF" transform="translate(267.900 72.000) scale(0.0312500 -0.0312500)" d="M111 0H742C1081 0 1264 171 1264 420C1264 632 1124 760 942 777V779C1106 820 1209 935 1209 1107C1209 1336 1029 1490 708 1490H111ZM412 242V639H704C859 639 950 561 950 437C950 313 857 242 699 242ZM412 871V1248H685C820 1248 903 1175 903 1059C903 944 820 871 685 871Z"/><path fill="#FFFFFF" transform="translate(308.500 72.000) scale(0.0312500 -0.0312500)" d="M427 -18C589 -18 680 46 736 149H740V0H1028V716C1028 942 862 1078 573 1078C283 1078 111 940 98 722H375C382 803 454 859 564 859C672 859 737 805 737 727V720C737 652 669 643 476 624C256 604 64 536 64 298C64 87 216 -18 427 -18ZM509 187C410 187 346 231 346 306C346 390 426 429 527 444C622 459 705 473 739 492V386C739 272 651 187 509 187Z"/><path fill="#FFFFFF" transform="translate(343.225 72.000) scale(0.0312500 -0.0312500)" d="M711 1056H495V1344H200V1056H18V825H200V280C200 88 307 0 539 0H711V231H598C518 231 495 254 495 326V825H711Z"/><path fill="#FFFFFF" transform="translate(366.169 72.000) scale(0.0312500 -0.0312500)" d="M588 -24C869 -24 1071 153 1084 397H797C778 286 711 214 592 214C444 214 355 335 355 527C355 720 443 842 592 842C710 842 784 769 799 661H1084C1065 907 866 1080 588 1080C271 1080 58 854 58 527C58 200 270 -24 588 -24Z"/><path fill="#FFFFFF" transform="translate(401.050 72.000) scale(0.0312500 -0.0312500)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/></svg></a><p style="margin-top:12px;max-width:36ch">Industry-led. Labor-informed. Science-backed. The people are the headline. The field performance is the proof. The science supports the work.</p></div>
-   <div><h4>Work</h4><a href="#/start">Where to start</a><a href="#/projects">Field projects</a><a href="#/field">Field Research</a><a href="#/field/phase2">Phase II plan</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/field-record">Field Record app</a></div>
+   <div><h4>Work</h4><a href="#/start">Where to start</a><a href="#/projects">Field projects</a><a href="#/field">Field Research</a><a href="#/field/phase2">Phase II plan</a><a href="#/constructability">Methodology</a><a href="#/products">Technology</a><a href="#/field-record">Field Record app</a><a href="#/field-record-guide">How Field Record works</a></div>
    <div><h4>Evidence</h4><a href="#/research">Research overview</a><a href="#/research/programs">Research Programs</a><a href="#/research/opportunities">Research Opportunities</a><a href="#/research/library">Research Library</a><a href="#/field/record">Field results</a><a href="#/field/carbon">Carbon methodology</a><a href="#/research/revisions">Revision history</a></div>
    <div><h4>People</h4><a href="#/partners/about">About &amp; Partners</a><a href="#/partners/join">Get Involved</a><a href="#/speaking">Education</a><a href="#/speaking/invite">Invite David to Speak</a><button class="flink" type="button" data-print-ovw>Print / Save as PDF</button></div>
   </div>
@@ -2167,8 +2420,8 @@ $('#spkCopy').addEventListener('click',()=>{const d=spkLines();OBform.copyDraft(
 })();
 
 /* ---------- router ---------- */
-const PAGES=['home','field','research','constructability','products','partners','speaking','library','rp'];
-const TITLES={home:'OpenBatch | Open science. Batch concrete anywhere.',field:'Field Research · OpenBatch',research:'Research & Publications · OpenBatch',constructability:'Methodology · OpenBatch',products:'Technology · OpenBatch',partners:'About & Partners · OpenBatch',speaking:'Education · OpenBatch',library:'Research Library · OpenBatch',rp:'Research Programs · OpenBatch'};
+const PAGES=['home','field','research','constructability','products','partners','speaking','library','rp','field-record-guide'];
+const TITLES={home:'OpenBatch | Open science. Batch concrete anywhere.',field:'Field Research · OpenBatch',research:'Research & Publications · OpenBatch',constructability:'Methodology · OpenBatch',products:'Technology · OpenBatch',partners:'About & Partners · OpenBatch',speaking:'Education · OpenBatch',library:'Research Library · OpenBatch',rp:'Research Programs · OpenBatch','field-record-guide':'How Field Record works · OpenBatch'};
 let cur=null;
 function route(){
  const parts=(location.hash.replace(/^#\/?/,'').split('?')[0]||'').split('/');
@@ -2803,6 +3056,8 @@ addEventListener('hashchange',render);render();
 }
 
 </script>
+<script src="field-guide/scene.js" defer></script>
+<script src="field-guide/guide.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="home-scene/motion.js" defer></script>
