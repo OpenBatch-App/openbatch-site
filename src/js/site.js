@@ -34,7 +34,8 @@ const measures=[
  ['4','Carbon','Its documented footprint','After reconciliation','Three-state accounting framework in place. Withdrawn estimate: 77.6%*, pending reconciliation of quantities, fiber use and benchmark.',true]];
 const mHtml=measures.map(m=>`<div class="ms${m[5]?' pend':''}"><div class="n">Measure ${m[0]}</div><h3>${m[1]}</h3><div class="q">${m[2]}</div><div class="v">${flg(m[3])}</div><div class="c">${flg(m[4])}</div></div>`).join('');
 put('#measuresCon',mHtml);
-put('#recTable tbody',P.record.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`).join(''));
+const REC_IDS={'Binder':'mixture','Fiber in the pavement':'fiber','Fresh slump':'fresh-tests'}; // rows the home page search links to
+put('#recTable tbody',P.record.map((r,i)=>`<tr${REC_IDS[r[0]]?` id="${REC_IDS[r[0]]}"`:''}><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`).join(''));
 put('#corrections','<h3 style="margin:32px 0 4px">Corrections, conflicts and withdrawn figures</h3>'+P.corrections.map(c=>`<div class="corr"><b><span class="wd">${esc(c[0])}</span>${flg(c[1])}</b> ${flg(c[2])}</div>`).join(''));
 /* timeline */
 {const max=190,pc=m=>(m/max*100).toFixed(2)+'%';

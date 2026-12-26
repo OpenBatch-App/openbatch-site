@@ -1185,7 +1185,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .obf{padding:0 max(5vw,16px) clamp(36px,4vw,56px)}
 .obf-in{max-width:1240px;margin:0 auto;border-top:1px solid #2F5A50;padding-top:clamp(28px,3vw,40px)}
 .obf h2{color:#fff}
-.obf form{position:relative;display:flex;align-items:center;gap:8px;max-width:640px;margin-top:16px;background:#F7F7F2;border-radius:999px;padding:6px 6px 6px 20px}
+.obf form{position:relative;display:flex;align-items:center;gap:8px;max-width:868px;margin-top:16px;background:#F7F7F2;border-radius:999px;padding:6px 6px 6px 20px}
 .obf form:focus-within{outline:3px solid #BDEB73;outline-offset:3px}
 .obf svg{flex:none}
 .obf input{flex:1;min-width:0;height:44px;border:0;background:none;outline:0;color:#182523;font:500 17px "Noto Sans",Arial,sans-serif}
@@ -1193,9 +1193,16 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .obf form button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#123B32;color:#fff;font:700 15px "Noto Sans",Arial,sans-serif;cursor:pointer}
 .obf ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
 .obf li a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4A6E66;color:#fff;font-size:15px;font-weight:600;text-decoration:none}
-.obf li a:hover,.obf li.top a{background:#BDEB73;border-color:#BDEB73;color:#182523}
+.obf li[hidden],.obf [hidden]{display:none}
+.obf h3{margin:24px 0 0;color:#DDE6E2;font-size:15px;font-weight:600}.obf h3+ul{margin-top:10px}
+.obf li.go a{border-color:#BDEB73;color:#BDEB73}
+@media(min-width:1378px){.obf ul:not(.act):not(.found) li{flex:1 0 auto}.obf ul:not(.act):not(.found) a{width:100%;justify-content:center}}
+.obf li a:hover,.obf li.best a{background:#BDEB73;border-color:#BDEB73;color:#182523}
 .obf p{margin:12px 0 0;color:#DDE6E2;font-size:15px}
 .obf p:empty{display:none}
+/* the Phase I record rows that search opens */
+@media(max-width:620px){#recTable .val{white-space:normal}#recTable tr{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:12px}}
+#recTable tr[id]{scroll-margin-top:150px}#recTable tr:target{background:#EAF6D3}
 /* home, Phase II: the cold-weather scene (cold-scene/scene.js) */
 .cw{display:grid;gap:32px}.cw-text{font-size:19px;max-width:62ch;margin:14px 0 20px;text-wrap:pretty}
 .cw-fig{margin:0;min-width:0}.cw-view{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#A9C2D0}.cw-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
