@@ -1,8 +1,8 @@
 /* Field Research, "What we learned": a small picture for each of the four findings, and the list of what is still needed.
-   The findings are written in index.html and stand alone without this script. The pictures play one after another, once, with the
+   The findings are written in src/pages/field.html and stand alone without this script. The pictures play one after another, once, with the
    player in explain-scene/scene.js; with reduced motion the finished pictures are shown.
    Every figure, asterisk and caution is drawn from the first frame: only bars, tools and pages move, so no figure is ever seen
-   without its mark. The strengths come from OB in index.html. Pages in the last picture never get a check mark while records are open.
+   without its mark. The strengths come from OB in src/js/data.js. Pages in the last picture never get a check mark while records are open.
    The first picture is a film (crew.mp4, still crew.webp) made by tools/film-learn.py. Colours come from home-scene/scene.js. */
 (()=>{
 const K=window.__obKit,player=window.__obPlayer,list=document.querySelector('#learned .learn'),home=document.querySelector('#homeScene defs');

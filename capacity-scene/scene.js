@@ -4,9 +4,8 @@
    carry no quantities. Figures, colours and trees come from home-scene/scene.js; the timelines use Anime.js 5
    (MIT, start-scene/vendor/). Every chapter also has a finished state, which is all that reduced motion shows. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('capScene'),grid=document.getElementById('capPoints'),home=document.querySelector('#homeScene defs');if(!K||!root||!grid||!home)return;
+const K=window.__obKit,root=document.getElementById('capScene'),grid=document.getElementById('capPoints'),home=document.querySelector('#homeScene defs');if(!K||!home)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K;
-const view=root.querySelector('.dc-view'),svg=view.querySelector('svg'),art=root.querySelector('.dc-art'),cap=root.querySelector('.dc-cap'),btn=root.querySelector('.pausebtn'),cells=[...grid.children];
 const TAU=2*Math.PI,GY=398,f=n=>Math.round(n*10)/10;
 let seed=57;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -28,6 +27,8 @@ const buggy=`<path d="M-78 -2Q0 -10 112 -3Q122 4 92 6H-78z" fill="url(#hs-cast)"
 <rect x="-62" y="-36" width="124" height="36" rx="18" fill="#1C2321"/><path id="hs-tread" d="M-44 -34.5H44A16.5 16.5 0 0 1 44 -1.5H-44A16.5 16.5 0 0 1 -44 -34.5z" fill="none" stroke="#46514D" stroke-width="4.4" stroke-dasharray="6 5"/>${[-43,43].map(x=>`<circle cx="${x}" cy="-18" r="11" fill="${G('steel')}"/><circle cx="${x}" cy="-18" r="4" fill="#59645F"/>`).join('')}${[-18,0,18].map(x=>`<circle cx="${x}" cy="-11" r="5" fill="#59645F"/>`).join('')}`;
 /* status-scene/ draws with the same plant and buggy */
 Object.assign(K,{plant,buggy});
+if(!root||!grid)return;/* the home page only needs the drawings above */
+const view=root.querySelector('.dc-view'),svg=view.querySelector('svg'),art=root.querySelector('.dc-art'),cap=root.querySelector('.dc-cap'),btn=root.querySelector('.pausebtn'),cells=[...grid.children];
 
 /* ---------- campus under construction ---------- */
 const frame=times(5,i=>`<path d="M${1186+i*38} 316V226" stroke="#74847F" stroke-width="4"/>`)+[226,270].map(y=>`<path d="M1184 ${y}H1340" stroke="#74847F" stroke-width="4"/>`).join('')+times(4,i=>`<path d="M${1186+i*38} 270l38 -44" stroke="#8E9C97" stroke-width="1.6"/>`);

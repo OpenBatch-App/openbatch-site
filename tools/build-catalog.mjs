@@ -23,15 +23,16 @@ const src = JSON.parse(read('data/src/catalog.json'));
 const ds = JSON.parse(read('data/ob-ds-pe1.json'));
 const problems = [];
 
-/* Published text: every HTML page of the main site, plus the dataset. */
-const SKIP = new Set(['.git', 'node_modules', 'catalog', 'platform', 'map', 'field-app', 'tools', 'data']);
+/* Published text: every built HTML page of the main site (_site/, from npm run build), plus the dataset. */
+const SKIP = new Set(['catalog', 'platform', 'map', 'field-app', 'data']);
+if (!fs.existsSync(path.join(ROOT, '_site'))) { console.error('Build the site first: npm run build'); process.exit(1); }
 const pages = [];
 (function walk(dir) {
   for (const d of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const p = path.join(dir, d.name);
     if (d.isDirectory()) { if (!SKIP.has(d.name)) walk(p); } else if (d.name.endsWith('.html')) pages.push(p);
   }
-})('');
+})('_site');
 const ENT = { amp: '&', nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', deg: '°' };
 const squash = s => s.replace(/<!--[\s\S]*?-->|<[a-z/][^>]*>/gi, '').replace(/&(\w+);/g, (m, k) => ENT[k] ?? m)
   .replace(/[’‘]/g, "'").replace(/\s+/g, '').toLowerCase();

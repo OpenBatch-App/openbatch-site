@@ -1,0 +1,12 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+apps: [/catalog/, /platform/, /map/]
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all | sort(false, true, "url") %}{% if not p.data.noindex %}
+<url><loc>{{ site.url }}{{ p.url }}</loc></url>{% endif %}{% endfor %}
+{%- for u in apps %}
+<url><loc>{{ site.url }}{{ u }}</loc></url>{% endfor %}
+</urlset>

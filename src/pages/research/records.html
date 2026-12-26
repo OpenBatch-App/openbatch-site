@@ -1,0 +1,7 @@
+---
+pagination: { data: records.library, size: 1, alias: v, addAllPagesToCollections: true }
+permalink: "/research/library/{{ v.id }}/"
+section: library
+eleventyComputed: { title: "{{ v.title | safe }}", description: "{{ v.description | safe }}", noindex: "{% if not v.listed %}yes{% endif %}", image: "{{ v.image }}" }
+---
+<section class="band" id="libDet" aria-labelledby="ldTitle"><div class="in" id="libDetIn" data-id="{{ v.id }}"></div></section>

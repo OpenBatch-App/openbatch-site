@@ -1,0 +1,38 @@
+---
+permalink: "/research/library/"
+section: "library"
+title: "Concrete Research Library"
+description: "Search field records, technical notes, graphics, standards and published research on low-carbon concrete, with sources, limitations and corrections."
+image: "/img/pe-specimens.jpg"
+scripts: []
+---
+<section class="hero" aria-labelledby="h-lib2">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
+  <div class="eyebrow"><a href="/research/" style="color:inherit">Research</a> · Public library</div>
+  <h1 id="h-lib2" tabindex="-1" style="margin-top:12px;max-width:20ch">Research Library</h1>
+  <p class="lede" style="max-width:62ch">A neutral, public resource for practitioners, engineers, researchers, contractors and the skilled trades. Findings are published with their limitations and corrections, including negative or inconclusive results. The library is independent of any product: nothing here requires a purchase or a licence.</p>
+ </div></div>
+</section>
+<section class="band" aria-labelledby="h-lib-find" id="libFind">
+ <div class="in">
+  <h2 id="h-lib-find" class="vh">Find a record</h2>
+  <label class="lsearch">Search the library<input type="search" id="lbQ" placeholder="Title, ID, topic or author" autocomplete="off"></label>
+  <div class="lshort" role="group" aria-label="Browse by collection" id="lbShort"></div>
+  <details class="lfilt" id="lbFilt"><summary id="lbFiltS">Filters</summary>
+   <div class="lbar">
+    <label>Collection<select id="lbCol"><option value="">All collections</option></select></label>
+    <label>Evidence type<select id="lbEv"><option value="">All evidence types</option></select></label>
+    <label>Project or phase<select id="lbPh"><option value="">All projects</option></select></label>
+    <label>Availability<select id="lbAv"><option value="">Any availability</option><option value="dl">Download or open a file</option><option value="view">View on this site</option><option value="soon">Coming soon</option><option value="req">Available on request</option><option value="plan">Planned titles</option></select></label>
+   </div>
+  </details>
+  <div class="lsub"><span id="lbCount" class="mut" role="status" aria-live="polite"></span><button class="sbtn" type="button" id="lbClear" hidden>Clear filters</button></div>
+  <div id="lbIntro">
+   <div class="lfeat"><h3>Featured resources</h3><div class="res3" id="lbFeat"></div></div>
+   <div class="lrecent"><h3>Recently updated</h3><ul id="lbRecent"></ul></div>
+   <h3 style="font-size:17px;margin:22px 0 10px">All records</h3>
+  </div>
+  <div class="lgrid" id="lbGrid"></div>
+  <p class="sm mut" style="margin-top:20px">Methods and results are kept as separate records. Each record shows its source type and, separately, whether a file is available. A primary laboratory report can exist without permission to redistribute it. Contact details here are limited to approved public contacts.</p>
+ </div>
+</section>

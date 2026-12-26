@@ -1,0 +1,15 @@
+---
+pagination: { data: views, size: 1, alias: v, addAllPagesToCollections: true }
+views:
+  - { path: programs, title: "Low-Carbon Concrete Research Programs", description: "Research programs that follow an alternative binder from the mixer to the finished pavement, question by question.", image: /img/pe-screeding.jpg }
+  - { path: questions, title: "Open Research Questions on Low-Carbon Concrete", description: "Every research question OpenBatch is working on, from cold-weather finishing to deicer scaling, with its current finding, stage and state of the evidence." }
+  - { path: binders, title: "Binder Technology Library", description: "Profiles of alternative concrete binders that separate the supplier’s name, the confirmed composition and the general research term, with sources." }
+  - { path: opportunities, title: "Concrete Research Opportunities", description: "Proposed low-carbon concrete studies where universities, laboratories, agencies, producers and crews could help." }
+  - { path: insights, title: "Technical Insights on Low-Carbon Concrete", description: "Short articles, published and planned, that test one idea about concrete against the science and the jobsite." }
+  - { path: notes, title: "Technical Notes, Methods and Data", description: "Methods, reports and data behind OpenBatch field research: the formal evidence behind the articles." }
+permalink: "/research/{{ v.path }}/"
+section: rp
+scripts: [home-scene/motion.js]
+eleventyComputed: { title: "{{ v.title | safe }}", description: "{{ v.description | safe }}" }
+---
+<div id="rpView" data-view="{{ v.path }}"></div>

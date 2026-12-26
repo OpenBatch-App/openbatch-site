@@ -2,7 +2,7 @@
    Cement is lifted into the plant, the plant fills a buggy, the buggy feeds the crew placing the slab, and finishers follow.
    The stones that carry the logos drop into place under it first, then the work lights come on one after another.
    Wide screens see the whole scene; on narrower ones the view follows the concrete. Choosing a stone jumps to its part.
-   The logos are never drawn, recoloured or moved by themselves: they are plain images on the stones in index.html.
+   The logos are never drawn, recoloured or moved by themselves: they are plain images on the stones (src/js/site.js).
    Figures and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; the stones and lights are timed
    with Anime.js 5 (MIT, start-scene/vendor/) and light and dust are added by scene-fx/fx.js. An illustration: no quantities or results. */
 (()=>{

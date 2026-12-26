@@ -1,6 +1,6 @@
-/* How Field Record works (#/field-record-guide): the phone screens and the page around the scenes.
+/* How Field Record works (/field-record-guide/): the phone screens and the page around the scenes.
    The screens are simplified drawings of the app in field-app/, filled with its fictional sample pour.
-   The page reads complete without this script: every step is plain text in index.html. */
+   The page reads complete without this script: every step is plain text in src/pages/field-record-guide.html. */
 (()=>{
 const page=document.querySelector('[data-page="field-record-guide"]');if(!page||!window.OBGuideScene)return;
 const S=OBGuideScene,D=S.D,$=(q,r=page)=>r.querySelector(q),$$=(q,r=page)=>[...r.querySelectorAll(q)];
@@ -71,7 +71,6 @@ function start(){if(stage||!active())return;tour=S.mount($('#gTourSvg'),{tags:tr
  layout();run();onScroll()}
 /* the numbered buttons go to the step itself; the address stays on this page */
 chips.forEach((b,i)=>b.addEventListener('click',()=>{const h=steps[i].querySelector('h3');steps[i].scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'});h.focus({preventScroll:true})}));
-const go=()=>{if(active()){start();run()}else{cancelAnimationFrame(raf);raf=0}};
-addEventListener('hashchange',()=>setTimeout(go,0));go();
+start();run();
 window.__obGuide={set(t,i){held=true;cancelAnimationFrame(raf);raf=0;clock=t;since=0;if(i!=null)choose(i),since=0;cam=null;run()},get act(){return act}};
 })();

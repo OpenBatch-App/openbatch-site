@@ -1,4 +1,4 @@
-/* How Field Record works (#/field-record-guide): ten jobsite scenes in one long landscape.
+/* How Field Record works (/field-record-guide/): ten jobsite scenes in one long landscape.
    The page mounts it twice: a slow tour across all ten, and a close-up that follows the step being read.
    Figures, colours, trees, the lab and the pickup match site-scene/scene.js and home-scene/scene.js
    and are copied here so that each page can change on its own. Everything shown is an illustration with sample data. */

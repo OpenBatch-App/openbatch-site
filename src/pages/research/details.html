@@ -1,0 +1,8 @@
+---
+pagination: { data: records.pages, size: 1, alias: v, addAllPagesToCollections: true }
+permalink: "/research/{{ v.path }}/"
+section: rp
+scripts: [home-scene/motion.js]
+eleventyComputed: { title: "{{ v.title | safe }}", description: "{{ v.description | safe }}" }
+---
+<div id="rpView" data-view="{{ v.path }}"></div>

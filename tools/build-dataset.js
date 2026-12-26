@@ -3,41 +3,27 @@
   Builds data/ob-ds-pe1.json, the one public dataset read by the platform at /platform/.
 
   Source of truth:
-    - index.html   the website's embedded OB object and its public library (window.OBLIB)
+    - src/js/data.js and src/js/library-data.js   the website's OB object and its public library (window.OBLIB)
     - data/src/platform-records.json   platform-only records (review items, carbon model inputs,
                                         extra measurements), which never repeat a site value
 
   Usage:
     node tools/build-dataset.js           write data/ob-ds-pe1.json
     node tools/build-dataset.js --check   exit 1 if data/ob-ds-pe1.json is out of date
-
-  Needs Playwright with Chromium (used to read the site's data exactly as the browser sees it).
-  The page is loaded from disk with all network requests blocked.
 */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { chromium } = require('playwright');
+const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'data', 'ob-ds-pe1.json');
 const EXT = path.join(ROOT, 'data', 'src', 'platform-records.json');
 
-async function readSite() {
-  const browser = await chromium.launch();
-  try {
-    const page = await browser.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    await page.route(/^https?:\/\//, r => r.abort());
-    await page.goto('file://' + path.join(ROOT, 'index.html'));
-    await page.waitForFunction(() => typeof OB === 'object' && window.OBLIB, null, { timeout: 15000 });
-    const data = await page.evaluate(() => JSON.parse(JSON.stringify({ OB, OBLIB: window.OBLIB })));
-    if (errors.length) throw new Error('Site script errors: ' + errors.join('; '));
-    return data;
-  } finally {
-    await browser.close();
-  }
+function readSite() {
+  const ctx = vm.createContext({ window: {} });
+  for (const f of ['data.js', 'library-data.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'src', 'js', f), 'utf8'), ctx, { filename: f });
+  return JSON.parse(vm.runInContext('JSON.stringify({ OB, OBLIB: window.OBLIB })', ctx));
 }
 
 function sha(o) { return crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 16); }
@@ -62,7 +48,7 @@ function validate(ds) {
 }
 
 async function build() {
-  const { OB, OBLIB } = await readSite();
+  const { OB, OBLIB } = readSite();
   const ext = JSON.parse(fs.readFileSync(EXT, 'utf8'));
   const ds = {
     schema: 'openbatch-public-dataset/1',
