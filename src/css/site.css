@@ -248,8 +248,13 @@ footer .fcontact a:hover{color:#fff}
 .philo .big span,.philo p span{display:inline-block}.philo .big .hl{color:var(--lime)}
 .philo p{color:#C9D8D2;font-size:clamp(17px,1.6vw,20px);max-width:none;margin:18px auto 0;text-wrap:balance}
 .spk-teaser{background:var(--sf2)}
-.spk-teaser .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.spk-teaser .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
 .spk-teaser .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.spk-by{display:flex;align-items:center;gap:28px}
+.spk-by img{width:128px;height:128px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--lime)}
+.spk-by>div{min-width:0}
+.spk-by p{margin-top:0}
+@media(max-width:620px){.spk-by{align-items:flex-start;gap:16px}.spk-by img{width:72px;height:72px}}
 .prof-id{display:flex;align-items:center;gap:20px;margin-bottom:24px}
 .prof-id img{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--lime)}
 .prof-id h2{margin:8px 0 0}
