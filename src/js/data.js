@@ -3,7 +3,7 @@
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.9',date:'2026-12-25',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.10',date:'2026-12-26',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -55,7 +55,7 @@ const OB={
    ['Fiber in strength cylinders and shrinkage prisms','None','rep','Clarified by David Landrey, December 2026. Compressive strength and linear shrinkage describe the fiber-free mixture.'],
    ['Fiber in the pavement','First panel none; later panels macrosynthetic fiber','rep','Euclid macrosynthetic fiber was added after the first panel was placed: 126 lb in total, reported by the project lead. Carbon accounting uses that quantity, not the full placement volume.'],
    ['Fiber in the ASTM C78 flexural beam','Awaiting data','open','Fiber content of the 14-day beam (430 psi) has not been confirmed.'],
-   ['Reported water/cement ratio, field','0.34–0.36','rep','Source wording; the binder and moisture basis are to be confirmed. Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record.'],
+   ['Reported water/cement ratio, field','0.34–0.36*','rep','Source wording; the binder and moisture basis are to be confirmed. Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record.'],
    ['Fresh slump','6.25 in.* — project summary\n7 in.* — MTC field sample','rep','We’re checking whether these readings came from the same batch and sampling point.'],
    ['Concrete temperature','64°F* — project summary\n65°F* — MTC field sample','rep','The two sources differ by 1°F. We’re checking whether they describe the same batch and sampling point.'],
    ['Air content','1.3%','prim','MTC field sample. Phase I mixture without air entrainment. Phase II air targets are listed separately in the Phase II plan.'],
@@ -84,7 +84,7 @@ const OB={
   method:'Three reporting states: (1) cement, from the actual binder mass and the applicable EPD; (2) mixed concrete, adding aggregate, water, transport and batching inputs; (3) placed pavement, adding the actual fiber quantity and placement and curing inputs.',
   status:'Inventory reconciliation in progress. No current carbon reduction is claimed.',
   range:{low:1596,high:1698,unit:'kg CO₂e',volumes:[26,28],text:'Model inventory for the placed pavement: about 1,596 to 1,698 kg CO₂e* at 26 to 28 yd³.',
-   note:'Cement and other mixed-concrete inputs are scaled to volume; placement, fiber (126 lb) and curing are held fixed. The materials weighed in point to about 30 yd³ and the pavement measurements to about 24 yd³. The project lead attributes the spread to variation in the subgrade; a 5 in. pavement gives 26 to 28 yd³.'},
+   note:'Cement and other mixed-concrete inputs are scaled to volume; placement, fiber (126 lb) and curing are held fixed. The materials weighed in point to about 30 yd³ and the pavement measurements to about 24 yd³. The project lead attributes the spread to variation in the subgrade; thickness measurements are needed to confirm that. The nominal 5 in. thickness over 1,860 ft² gives 28.7 yd³.'},
   withdrawn:['77.6%*','The earlier model used a 30 yd³ basis. The team is reconciling the actual quantities, fiber use and benchmark. No current reduction has been established.'],
   reconcile:['Actual yield and dimensions against the reported 26–28 yd³ and 1,860 ft²','Actual fiber quantity (first panel without added fibers; later panels with fiber)','Binder identity and EPD applicability to the delivered lot','System boundary for each state','Reference equivalence: same function, same reinforcement basis, same assessment period'],
   benchmark:'NRMCA Pacific Northwest 2022 regional benchmark, 4,000 psi: value, citation and boundaries to be attached before any mixed-concrete comparison is published',
@@ -129,6 +129,7 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['/constructability/','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.10','2026-12-26','Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed.','Evidence packet review, December 26, 2026'],
   ['1.9','2026-12-25','Wording: the shrinkage question no longer describes the reported value as low while its original readings and conditioning details are pending. Library labels for this dataset now follow its revision number. No measured value changed.','Website audit, December 25, 2026'],
   ['1.8','2026-12-23','Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.','Project lead; editorial review'],
   ['1.7','2026-12-23','Project lead answers: 14-day strength settled at 2,220 psi (earlier 2,100 psi note superseded); broom finishing given as about 2.5 hours (previously 2:30 to 2:45); fiber 126 lb, 176 kg CO₂e; Phase II targets January 2027, 5.5% air and 550 psi flexural at 14 days; Phase III 4,000 psi at 28 days. Model inventory shown at 26 and 28 yd³.','Project lead, December 23, 2026'],

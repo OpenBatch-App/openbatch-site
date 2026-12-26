@@ -2,8 +2,8 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.9",
-  "date": "2026-12-25",
+  "revision": "1.10",
+  "date": "2026-12-26",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
  },
@@ -402,7 +402,7 @@
    ],
    [
     "Reported water/cement ratio, field",
-    "0.34–0.36",
+    "0.34–0.36*",
     "rep",
     "Source wording; the binder and moisture basis are to be confirmed. Water adjusted for aggregate moisture. Laboratory formula (w/c 0.333) kept as a separate record."
    ],
@@ -574,7 +574,7 @@
     28
    ],
    "text": "Model inventory for the placed pavement: about 1,596 to 1,698 kg CO₂e* at 26 to 28 yd³.",
-   "note": "Cement and other mixed-concrete inputs are scaled to volume; placement, fiber (126 lb) and curing are held fixed. The materials weighed in point to about 30 yd³ and the pavement measurements to about 24 yd³. The project lead attributes the spread to variation in the subgrade; a 5 in. pavement gives 26 to 28 yd³."
+   "note": "Cement and other mixed-concrete inputs are scaled to volume; placement, fiber (126 lb) and curing are held fixed. The materials weighed in point to about 30 yd³ and the pavement measurements to about 24 yd³. The project lead attributes the spread to variation in the subgrade; thickness measurements are needed to confirm that. The nominal 5 in. thickness over 1,860 ft² gives 28.7 yd³."
   },
   "withdrawn": [
    "77.6%*",
@@ -608,7 +608,7 @@
   [
    "OB-DS-PE1",
    "Phase I dataset and carbon accounting",
-   "Rev 1.9 · 2026-12-25",
+   "Rev 1.10 · 2026-12-26",
    "OpenBatch (this site)",
    "pub"
   ],
@@ -1041,6 +1041,12 @@
   ]
  },
  "revisions": [
+  [
+   "1.10",
+   "2026-12-26",
+   "Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed.",
+   "Evidence packet review, December 26, 2026"
+  ],
   [
    "1.9",
    "2026-12-25",
@@ -2499,8 +2505,8 @@
    "t": "Phase I dataset (JSON)",
    "ph": 0,
    "au": "OpenBatch (this site)",
-   "d": "2026-12-25",
-   "v": "1.9",
+   "d": "2026-12-26",
+   "v": "1.10",
    "ev": "reported",
    "st": "public",
    "ap": "Public",
@@ -2516,6 +2522,10 @@
     "Download from Research"
    ],
    "hist": [
+    [
+     "2026-12-26",
+     "Revision 1.10: Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed."
+    ],
     [
      "2026-12-25",
      "Revision 1.9: Wording: the shrinkage question no longer describes the reported value as low while its original readings and conditioning details are pending. Library labels for this dataset now follow its revision number. No measured value changed."
@@ -3994,10 +4004,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.9",
+  "siteRevision": "1.10",
   "platformRevision": "1.1",
-  "revision": "1.9+p1.1",
-  "siteHash": "e2006f20311ac56c",
+  "revision": "1.10+p1.1",
+  "siteHash": "22f8843bf61bc7b3",
   "platformHash": "701f7491dddf8c49"
  }
 }
