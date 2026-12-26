@@ -1221,8 +1221,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .film-play[hidden]{display:none}.film-play span{font-weight:600}
 .film-play:focus-visible,.film video:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
 .film-in .film{margin-top:24px}
-.film-band .in{max-width:1080px}
-.film-in{max-width:1080px;padding-bottom:clamp(36px,4.5vw,60px)}.hero .film-in h1{max-width:none;margin:12px 0 24px}.film-in .lede{margin-top:22px}
+.film-band .in{max-width:1080px}.film-band .lede{text-wrap:balance}
+.film-in{max-width:1080px;padding-bottom:clamp(36px,4.5vw,60px)}.hero .film-in h1{max-width:none;margin:12px 0 24px}.film-in .lede{margin-top:22px;text-wrap:balance}
 .film-notes{max-width:1080px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px}.film-notes p{max-width:62ch;text-wrap:pretty}.film-notes h2{margin-bottom:16px}
 .hgrid .tlink a+a{margin-left:26px}
 @media(max-width:800px){.film-notes{grid-template-columns:minmax(0,1fr);gap:36px}.film-play{min-height:52px;padding:10px 20px;font-size:16px}.hgrid .tlink a{display:block}.hgrid .tlink a+a{margin:10px 0 0}}
