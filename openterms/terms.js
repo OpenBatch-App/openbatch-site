@@ -58,11 +58,18 @@ list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey
 $('otAdd').addEventListener('click',e=>{e.preventDefault();start($('otQ').value.trim().slice(0,110),'New term')});
 $('otAnswer').addEventListener('click',()=>start('Sticky','Field example'));
 document.querySelectorAll('.ot-hero .cta a[href="#contribute"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(picked&&!f('body').value.trim()){picked=null;f('term').value='';f('kind').value='New term'}$('contribute').scrollIntoView({behavior:reduce.matches?'auto':'smooth'});label();suggest();f('term').focus({preventScroll:true})}));
-form.addEventListener('reset',()=>{picked=null;setTimeout(()=>{label();suggest();clear()})});
-const need=[['ot-term',v=>v?'':'Please add the term.'],['ot-body',v=>v?'':'Please add a sentence or two.'],['ot-email',OBform.emailErr],['ot-consent',()=>f('consent').checked?'':'Please confirm this so we can read it.']];
+form.addEventListener('reset',()=>{picked=null;setTimeout(()=>{label();suggest();clear();credit()})});
+/* public credit: off unless someone asks for it; a link must be an ordinary web address */
+const who=$('otWho'),yes=()=>f('credit-yes').checked;
+const web=v=>{if(!v)return'';try{const u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(v)?v:'https://'+v);return /^https?:$/.test(u.protocol)&&!u.username&&/^([a-z0-9-]+\.)+[a-z]{2,24}$/i.test(u.hostname)?u.href:null}catch(e){return null}};
+const linkName=u=>/(^|\.)linkedin\.com$/i.test(new URL(u).hostname)?'LinkedIn':new URL(u).hostname.replace(/^www\./,'');
+function credit(){who.hidden=!yes();const p=$('otPrev'),n=f('cname').value.trim(),r=f('crole').value.trim(),u=web(f('clink').value.trim());p.textContent='';p.append('Preview: contributed by ');const b=document.createElement('b');b.textContent=(n||'Your name')+(r?', '+r:'');p.append(b);if(u){const s=document.createElement('span');s.textContent=linkName(u);p.append(' · ',s)}}
+form.querySelectorAll('[name=credit]').forEach(r=>r.addEventListener('change',()=>{credit();if(yes())f('cname').focus()}));
+who.addEventListener('input',e=>{const m=e.target.parentElement.querySelector('.ferr');if(m&&m.textContent){m.textContent='';e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby')}credit()});credit();
+const need=[['ot-term',v=>v?'':'Please add the term.'],['ot-body',v=>v?'':'Please add a sentence or two.'],['ot-email',OBform.emailErr],['ot-cname',v=>yes()&&!v?'Add the name to show, or choose to stay anonymous.':''],['ot-clink',v=>yes()&&web(v)===null?'Check the link. It should look like linkedin.com/in/yourname.':''],['ot-consent',()=>f('consent').checked?'':'Please confirm this so we can read it.']];
 function go(copy){if(!OBform.check(need,out))return;
  const v=id=>f(id).value.trim(),or=s=>s||'—',id=picked&&picked.term===v('term')?picked.id:'Unassigned',subject='OpenTerms / '+v('kind')+': '+v('term');
- const lines=['Contribution: '+v('kind'),'Term: '+v('term'),'Term ID: '+id,'Email: '+v('email'),'Trade, region or language: '+or(v('trade')),'Source: '+or(v('source')),'Public credit: '+(v('credit')||'None'),'Consent (research-1): '+$('otConsentT').textContent.trim(),'','Message:',v('body')];
+ const lines=['Contribution: '+v('kind'),'Term: '+v('term'),'Term ID: '+id,'Email: '+v('email'),'Trade, region or language: '+or(v('trade')),'Source: '+or(v('source')),...(yes()?['Public credit: Yes','Credit name: '+v('cname'),'Credit trade or company: '+or(v('crole')),'Credit link: '+or(web(v('clink')))]:['Public credit: No']),'Consent (research-1): '+$('otConsentT').textContent.trim(),'','Message:',v('body')];
  OBform.general(copy?'copy':'send',form,subject,lines,out)}
 form.addEventListener('submit',e=>{e.preventDefault();go(false)});$('otCopy').addEventListener('click',()=>go(true));
 
