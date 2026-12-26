@@ -193,7 +193,8 @@ audiences:
    <p class="sm inv"><b>What helps:</b> the audience, the format and the time available. If you’re not sure which topic fits, say so and David will suggest one.</p>
   </div>
   <div>
-   <form class="form" id="spkForm" novalidate>
+   <form class="form" id="spkForm" novalidate{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
+    {% if inquiry.key %}<input type="hidden" name="access_key" value="{{ inquiry.key }}"><input type="hidden" name="subject" value="Speaking inquiry"><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
     <label>Organizer name<input id="s-name" name="name" autocomplete="name" required></label>
     <label>Organization (optional)<input id="s-org" name="organization" autocomplete="organization"></label>
     <label class="full">Email<input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
@@ -204,8 +205,8 @@ audiences:
     <label class="full">Who will be in the audience<select id="s-aud" name="audience-type"><option value="">Select</option>{% for a in audiences %}<option>{{ a.name }}</option>{% endfor %}<option>A mix</option></select></label>
     <label class="full">Preferred topic<select id="s-topic" name="topic"><option value="">Select</option><option value="1">Beyond Compressive Strength: Are We Measuring What Really Matters?</option><option value="2">Less Clinker, Better Concrete?</option><option value="3">From Pilot-Ready to Project-Ready</option><option value="4">Water Starts the Clock</option><option value="5">Concrete Doesn't Read the Calendar</option><option value="6">The Missing Voice in Concrete Research: The Cement Mason</option><option value="7">Lessons from the Point Edwards Place Collaborative</option><option value="8">The Future of Low-Carbon Concrete</option><option value="0">Not sure yet: suggest one</option></select></label>
     <label class="full">Message<textarea id="s-msg" name="message" required rows="5" placeholder="Audience, session length, theme of the event, anything else David should know"></textarea></label>
-    <p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>
-    <div class="full btnrow"><button class="btn dark" type="submit">Open email draft</button><button class="btn line" type="button" id="spkCopy">Copy inquiry</button></div>
+    {% if inquiry.key %}<p class="full sm formnote">Your inquiry goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.</p>{% else %}<p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>{% endif %}
+    <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send inquiry{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="spkCopy">Copy inquiry</button></div>
     <div class="full" id="spkOut" role="status" aria-live="polite"></div>
    </form>
   </div>

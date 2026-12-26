@@ -1417,3 +1417,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:700px){.fp-on .fp-photos{position:sticky;top:59px;z-index:2;aspect-ratio:4/3}.fp-photos{grid-template-columns:minmax(0,1fr)}.fp-mark b{font-size:14px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){.fp *{transition:none!important}.fp-on .fp-q.on .fp-bar{transform:none}}
 @media print{.fp{background:none;color:#000}.fp canvas,.fp-marks,.fp-cap,.fp .pausebtn{display:none!important}.fp-a{visibility:visible!important;grid-template-rows:1fr!important}}
+/* inquiry forms */
+.form .trap{display:none}
+.form [type=submit]:disabled{opacity:.65;cursor:progress}
+.out-msg .sbtn{margin-top:10px}
