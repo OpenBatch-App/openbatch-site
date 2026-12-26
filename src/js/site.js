@@ -122,7 +122,7 @@ if($('#frPhone')){const ph=$('#frPhone'),links=$$('#frList a'),wide=matchMedia('
  mark();
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'300px'});io.observe(ph);
  wide.addEventListener('change',()=>{if(wide.matches){io.unobserve(ph);io.observe(ph)}mark()});
- links.forEach(a=>a.addEventListener('click',e=>{if(!wide.matches||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();want=a.dataset.fr;if(!fr)load();else{try{{const l=fr.contentWindow.location;l.replace(l.href.split('#')[0]+'/'+want)}}catch(_){fr.src='/field-app/?embed=1#/'+want}}mark()}))}
+ links.forEach(a=>a.addEventListener('click',e=>{if(!wide.matches||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();want=a.dataset.fr;if(!fr)load();else{try{{const l=fr.contentWindow.location;l.replace(l.href.split('#')[0]+'#/'+want)}}catch(_){fr.src='/field-app/?embed=1#/'+want}}mark()}))}
 
 /* ---------- printable one-page overview ---------- */
 {const OVERVIEW=`<div class="povw"><h1 style="font-size:20pt;margin:0 0 4pt">OpenBatch</h1><p style="margin:0 0 10pt"><b>Open science. Batch concrete anywhere.</b> · openbatch.app</p>
