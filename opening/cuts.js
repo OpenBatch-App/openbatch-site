@@ -4,7 +4,7 @@
 const BASE={first:'low carbon concrete',seattle:[-122.3,47.6],tagline:'Open science. Batch concrete anywhere.'};
 const quiet=(t,list)=>list.map(([text,lon,lat,at,phone],i)=>({text,place:[lon,lat],at,phone,quiet:true,in:t+i*.13,type:0}));
 
-// 8 seconds, played live on the front page
+// 8 seconds, the short website cut
 export const WEBSITE={...BASE,fade:.3,type:[.2,1.15],press:1.3,pull:[1.4,2.35],firstAt:[.27,.20],firstPhone:[.5,.17],firstOut:3.4,
   spin:[[0,-104],[1.4,-101],[2.4,-52],[4.2,-44]],flat:null,
   searches:[
@@ -28,3 +28,6 @@ export const FILM={...BASE,fade:1,type:[.5,1.5],press:1.62,pull:[1.75,2.65],firs
 
 // the same film with the question for a project delivery audience
 export const FILM_PLANT={...FILM,line:{...FILM.line,text:'What if the concrete plant came to us?',box:true}};
+
+// 10 seconds, played live on the front page: the short cut with the plant question held before the logo
+export const WEBSITE_PLANT={...WEBSITE,line:{text:'What if the concrete plant came to us?',in:3.55,full:4,out:5.7,box:true},rush:5.4,cast:6.8,go:8.9,end:9.9};

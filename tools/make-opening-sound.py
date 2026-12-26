@@ -67,7 +67,7 @@ def save(p,x): w=wave.open(p,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setf
 # How loud each layer peaks, in dB. The impact leads; a narration recorded afterwards sits above everything else.
 PEAK={'atmosphere':-21,'typing':-17,'pulses':-19,'gathering':-13,'impact':-3.5,'entry':-13}
 C=json.load(open(sys.argv[1]))
-for cut,name,dur in (('WEBSITE','website',8.0),('FILM','film',14.0),('FILM_PLANT','film-plant',14.0)):
+for cut,name,dur in (('WEBSITE','website',8.0),('WEBSITE_PLANT','website-plant',9.9),('FILM','film',14.0),('FILM_PLANT','film-plant',14.0)):
     L={k:v*10**(PEAK[k]/20)/np.abs(v).max() for k,v in score(C[cut],dur).items()}; mix=sum(L.values()); g=min(1,.70/np.abs(mix).max())
     for k,v in L.items(): save(f'{sys.argv[2]}/{name}-{k}.wav',v*g)
     save(f'{sys.argv[2]}/{name}-mix.wav',mix*g)

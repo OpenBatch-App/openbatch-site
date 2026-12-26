@@ -1,6 +1,6 @@
 // Plays the opening over the home page, then removes itself. src/_includes/opening-start.js decides whether it runs.
 import {create} from './search.js';
-import {WEBSITE} from './cuts.js'; // the words and timings; sound.mp3 is made to match them
+import {WEBSITE_PLANT} from './cuts.js'; // the words and timings; sound.mp3 is made to match them
 const html=document.documentElement;
 let now=null,ac=null,sound=null;
 
@@ -33,7 +33,7 @@ async function play(loud){
   addEventListener('keydown',key);addEventListener('resize',leave);root.addEventListener('wheel',leave,{passive:true});root.onclick=leave;
   try{
     const w=innerWidth,h=innerHeight,small=Math.min(w,h)<600;
-    fx=await create(cv,WEBSITE,{w,h,small,dpr:Math.min(devicePixelRatio||1,small?2:1.5)});if(done){fx.dispose();return}
+    fx=await create(cv,WEBSITE_PLANT,{w,h,small,dpr:Math.min(devicePixelRatio||1,small?2:1.5)});if(done){fx.dispose();return}
     const tick=n=>{if(done)return;
       if(!first){first=n;if(loud&&sound&&ac.state==='running'){src=ac.createBufferSource();src.buffer=sound;src.connect(ac.destination);src.start()}}
       const t=(n-first)/1000;if(t>=fx.duration){end(true);return}

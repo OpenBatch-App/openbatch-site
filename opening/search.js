@@ -106,7 +106,7 @@ export async function create(canvas,C,{w,h,dpr,small}){
       else{if(t<q.in-.05)continue;k=q.type?ramp(t,q.in+.05,q.in+.05+q.type):1;a=smooth(ramp(t,q.in,q.in+.18));fs*=lerp(.8,1,a);a*=q.quiet?.5:1}
       const gone=ramp(t,q.out,q.out+.16);if(gone<1)box(q,x,y,fs,k,t,a*(1-gone),hot);dissolve(q,x,y,fs,t)}
     // the line, whole by its full time and held
-    if(C.line){const L=C.line,out=smooth(ramp(t,L.out,L.out+.3)),fs=(L.box?46:57)*unit,y=h*.5;if(t>L.in&&out<1){
+    if(C.line){const L=C.line,out=smooth(ramp(t,L.out,L.out+.3)),fs=(wide?(L.box?46:57):15)*unit,y=h*.5;if(t>L.in&&out<1){
       if(L.box){const a=smooth(ramp(t,L.in,L.in+.25));box({text:L.text,ch:seg(L.text)},cx,y,fs*lerp(.9,1,a),1,t,a*(1-out),0)}
       else{const H=fs*2.6,s=g.createLinearGradient(0,y-H,0,y+H),a=smooth(ramp(t,L.in,L.full))*(1-out);s.addColorStop(0,'rgba(5,20,16,0)');s.addColorStop(.5,`rgba(5,20,16,${.82*a})`);s.addColorStop(1,'rgba(5,20,16,0)');g.fillStyle=s;g.fillRect(0,y-H,w,H*2);
         g.font=`700 ${fs}px ${FONT}`;g.textAlign='left';const W=L.text.split(' '),sp=g.measureText(' ').width,ws=W.map(x=>g.measureText(x).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(W.length-1);let x=cx-tot/2;
