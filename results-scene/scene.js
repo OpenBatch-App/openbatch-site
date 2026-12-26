@@ -1,8 +1,9 @@
-/* Home, "Phase I at a glance": six reported results, each with a small drawing that plays once when it comes into view.
+/* Home, "Phase I at a glance": six reported results. Strength holds the chart (drawn by
+   home-scene/motion.js); each of the others has a small drawing that plays once when it comes into view.
    The figures roll into place with NumberFlow (vendor/). Words, figures, asterisks and evidence labels come from
    OB.phase1.kpis in src/js/data.js and are in the page without this script. Every drawing is a function of p, from 0 to 1,
    and p=1 is the finished picture, shown at once when the device asks for reduced motion.
-   Drawn to scale: the strength bars and the volume range. Not to scale: the bend, the shrinkage and the road. A dashed
+   Drawn to scale: the volume range. Not to scale: the bend, the shrinkage and the road. A dashed
    outline marks a figure under review. When a record is settled, update data.js and the dashed outlines here. */
 (()=>{
 const root=document.getElementById('homeKpis');if(!root)return;
@@ -25,12 +26,6 @@ area:{ms:3400,box:'0 0 480 250',draw(p){
  <path d="${times(6,i=>{const y=Y([.32,.8,1.6,3,5.6,10][i]);return y<y1?`M${f(X(y,-1))} ${f(y)}H${f(X(y,1))}`:''})}" stroke="#6F736B" stroke-width="2" opacity="${f(fin)}"/>
  ${z>.004?`<path d="${quad(Math.max(y0,y1-(y1-H)*.09),y1)}" fill="#8F938A"/>`:''}
  <path d="M${f(X(y0,-1.02))} ${f(y0)}L${f(X(N,-1.02))} ${N}M${f(X(y0,1.02))} ${f(y0)}L${f(X(N,1.02))} ${N}" stroke="${WOOD}" stroke-width="6"/>`}},
-/* two bars to scale from zero, against the study target */
-strength:{ms:2600,box:'0 0 620 150',draw(p){
- const X=v=>84+v/4400*520,bar=(y,v,name,q)=>{const x=X(v*ease(q)),x0=X(0);return`${text(0,y+27,name,'class="rz-t"')}<path d="M${x0} ${y}H${X(4400)}v40H${x0}z" fill="#0D2E27"/>
-  <path d="M${x0} ${y}H${f(x)}v40H${x0}z" fill="${v>=4000?LIME:CON}"/><path d="${times(16,i=>{const gx=x0+14+i*31+(i%3)*5;return gx<x-6?`M${gx} ${y+9+(i*13)%24}h3`:''})}" stroke="${INK}" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
-  <path d="M${x0+1} ${y+1}H${f(Math.max(x0+1,x-1))}v38H${x0+1}z" fill="none" stroke="#123B32" stroke-width="2" stroke-dasharray="6 5"/>`},t=X(4000);
- return bar(38,3110,'28 days',part(p,0,.62))+bar(92,4050,'59 days',part(p,.2,.95))+`<path d="M${f(t)} 28V140" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>`+text(t+8,18,'4,000 psi study target','class="rz-t" text-anchor="end"')}},
 /* a beam on two supports, pressed at its third points until it cracks */
 flexure:{ms:2800,box:'0 0 300 130',draw(p){
  const d=16*(1-ease(part(p,0,.3))),s=9*soft(part(p,.3,.82)),c=ease(part(p,.8,.95)),y=54,h=24,at=x=>s*(1-Math.pow((x-150)/90,2));
@@ -72,7 +67,7 @@ const roll=n=>{if(!customElements.get('number-flow')||n.busy)return;n.busy=true;
  n.s.classList.add('rz-roll');n.s.append(e);const end=()=>{n.busy=false;e.remove();n.s.classList.remove('rz-roll')};
  e.update(0);requestAnimationFrame(()=>requestAnimationFrame(()=>e.update(n.v)));setTimeout(end,1750)};
 
-const cards=[...root.querySelectorAll('.rz-c')].map(el=>{const d=DRAW[el.dataset.pic],svg=el.querySelector('.rz-pic');svg.setAttribute('viewBox',d.box);
+const cards=[...root.querySelectorAll('.rz-c')].map(el=>{const d=DRAW[el.dataset.pic],svg=el.querySelector('.rz-pic');if(!d)return{el,raf:0,show(){},play(){}};svg.setAttribute('viewBox',d.box);svg.setAttribute('preserveAspectRatio','xMidYMax slice');
  const o={el,raf:0,show:p=>{svg.innerHTML=d.draw(p)}};
  o.play=()=>{cancelAnimationFrame(o.raf);const t0=performance.now(),step=t=>{const p=clamp((t-t0)/d.ms);o.show(p);if(p<1)o.raf=requestAnimationFrame(step);else o.raf=0};o.show(0);o.raf=requestAnimationFrame(step)};
  o.show(1);return o});
