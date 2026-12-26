@@ -4,9 +4,9 @@ eleventyExcludeFromCollections: true
 apps: [/catalog/, /platform/, /map/]
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 {%- for p in collections.all | sort(false, true, "url") %}{% if not p.data.noindex %}
-<url><loc>{{ site.url }}{{ p.url }}</loc></url>{% endif %}{% endfor %}
+<url><loc>{{ site.url }}{{ p.url }}</loc>{% if p.url == "/film/" %}<video:video><video:thumbnail_loc>{{ site.url }}{{ site.film.poster }}</video:thumbnail_loc><video:title>{{ site.film.name }}</video:title><video:description>{{ site.film.description }}</video:description><video:content_loc>{{ site.url }}{{ site.film.video }}</video:content_loc><video:duration>{{ site.film.seconds }}</video:duration><video:publication_date>{{ site.film.published }}</video:publication_date></video:video>{% endif %}</url>{% endif %}{% endfor %}
 {%- for u in apps %}
 <url><loc>{{ site.url }}{{ u }}</loc></url>{% endfor %}
 </urlset>

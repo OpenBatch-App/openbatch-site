@@ -1213,3 +1213,17 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .cw-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-top:12px;font-size:16px;line-height:1.45}.cw-line{font-weight:600}.cw-fig figcaption small{font-size:14px}
 @media(min-width:900px){.cw:has(.cw-fig:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
 @media print{.cw-view .pausebtn{display:none}}
+
+/* ---------- the introduction film: home page and /film/ ---------- */
+.film{position:relative;border-radius:12px;overflow:hidden;background:#0D2E27;aspect-ratio:16/9}
+.film video{display:block;width:100%;height:100%}
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:14px 26px;border:0;border-radius:8px;background:var(--lime);color:var(--graph);font:700 18px "Noto Sans",Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 24px rgba(8,26,22,.4)}
+.film-play[hidden]{display:none}.film-play span{font-weight:600}
+.film-play:focus-visible,.film video:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.film-in .film{margin-top:24px}
+.film-band .in{max-width:1080px}
+.film-in{max-width:1080px;padding-bottom:clamp(36px,4.5vw,60px)}.hero .film-in h1{max-width:none;margin:12px 0 24px}.film-in .lede{margin-top:22px}
+.film-notes{max-width:1080px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px}.film-notes p{max-width:62ch;text-wrap:pretty}.film-notes h2{margin-bottom:16px}
+.hgrid .tlink a+a{margin-left:26px}
+@media(max-width:800px){.film-notes{grid-template-columns:minmax(0,1fr);gap:36px}.film-play{min-height:52px;padding:10px 20px;font-size:16px}.hgrid .tlink a{display:block}.hgrid .tlink a+a{margin:10px 0 0}}
+@media print{.film-play{display:none}}
