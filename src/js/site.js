@@ -220,7 +220,7 @@ window.OBkit={$,$$,esc,toast,give};
 
 /* ---------- the introduction film: a large play button over the browser's own player ---------- */
 document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),b=f.querySelector('.film-play');if(!v||!b)return;b.hidden=false;v.controls=false;
-b.addEventListener('click',()=>{v.play().catch(()=>{});v.focus()});v.addEventListener('play',()=>{b.hidden=true;v.controls=true});v.addEventListener('ended',()=>{b.hidden=false})});
+b.addEventListener('click',()=>{v.play().catch(()=>{});v.focus()});v.addEventListener('play',()=>{b.hidden=true;v.controls=true;document.querySelectorAll('.film video').forEach(o=>o!==v&&o.pause())});v.addEventListener('ended',()=>{b.hidden=false})});
 
 /* ---------- "On this page" bar: marks the section being read. Idea from the in-page navigation in the U.S. Web Design System (public domain). ---------- */
 {const bar=document.querySelector('.jump .in');if(bar&&'IntersectionObserver'in window){

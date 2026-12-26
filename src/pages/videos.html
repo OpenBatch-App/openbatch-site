@@ -1,0 +1,28 @@
+---
+permalink: "/videos/"
+section: "videos"
+title: "Concrete Videos: Films, Shorts and Field Projects"
+description: "Every OpenBatch video in one place, by subject: the 80-second introduction film and short videos on how we judge a concrete mix on a real jobsite."
+image: "/media/film/openbatch-introduction-poster.jpg"
+scripts: []
+---
+{# The categories and videos are in src/_data/videos.json. A category shows once it has a video. #}
+<section class="hero" aria-labelledby="h-videos">
+ <div class="pad"><div class="in vd-top">
+  <div class="eyebrow">Videos</div>
+  <h1 id="h-videos" tabindex="-1">Watch OpenBatch</h1>
+  <p class="lede">Our films and short videos in one place, grouped by subject.</p>
+  <div class="cta"><a class="btn line" href="{{ site.youtube }}">OpenBatch on YouTube</a></div>
+ </div></div>
+</section>
+<nav class="jump" aria-label="On this page"><div class="in scroll">{% for c in videos %}{% if c.film or c.videos.length %}<a href="/videos/#{{ c.id }}">{{ c.name }}</a>{% endif %}{% endfor %}</div></nav>
+{% for c in videos %}{% if c.film or c.videos.length %}
+<section class="band vd-band" id="{{ c.id }}" aria-labelledby="h-vd-{{ c.id }}"><div class="in">
+ <div class="head"><h2 id="h-vd-{{ c.id }}">{{ c.name }}</h2><p class="lede">{{ c.text }}</p></div>
+ {% if c.film %}<div class="vd-lead">{% include "film.html" %}
+  <div><p class="vd-tag">Introduction<span>Narrated, with captions</span></p><h3>{{ site.film.name }}</h3><p>{{ site.film.description }}</p><p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p></div></div>{% endif %}
+ {% set wide = 0 %}{% set tall = 0 %}{% for v in c.videos %}{% if v.height > v.width %}{% set tall = tall + 1 %}{% else %}{% set wide = wide + 1 %}{% endif %}{% endfor %}
+ {% if wide %}<ul class="vd-grid">{% for v in c.videos %}{% if v.height <= v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% endif %}
+ {% if tall %}<ul class="vd-grid vd-tall">{% for v in c.videos %}{% if v.height > v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% endif %}
+ {% if c.more %}<p class="tlink"><a href="{{ c.more[1] }}">{{ c.more[0] }} →</a></p>{% endif %}
+</div></section>{% endif %}{% endfor %}
