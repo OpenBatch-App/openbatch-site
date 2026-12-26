@@ -1,0 +1,75 @@
+---
+layout: page.njk
+permalink: "/terms/"
+section: "openterms"
+title: "OpenTerms: The Language of Concrete"
+description: "Help OpenBatch document the language of concrete. Find a term, propose a definition or share how your crew uses it."
+image: "/img/pe-screeding.jpg"
+noindex: "yes"
+scripts: ["openterms/terms.js"]
+---
+{# The terms are in src/_data/openTerms.json: labels waiting for contributions, not definitions. Everything visible is counted from that file. #}
+<section class="hero ot-hero" aria-labelledby="h-ot">
+ <div class="pad"><div class="in">
+  <div>
+   <div class="eyebrow">Community pilot by OpenBatch</div>
+   <h1 id="h-ot" tabindex="-1">OpenTerms</h1>
+   <p class="pos">Concrete. Clearly defined.</p>
+   <p class="lede">What do you call it on your crew? A finisher, an engineer and a lab technician may use the same word differently. Help us document the language of concrete, from the plant to the pour.</p>
+   <div class="cta"><a class="btn lime" href="#contribute">Suggest a term</a><a class="btn line" href="#board">See the open requests</a></div>
+  </div>
+  <div class="ot-word" id="otWord" hidden>
+   <p>Do you know this one?</p>
+   <div class="ot-flip" aria-live="off"><b id="otWordT"></b><span id="otWordD"></span></div>
+   <div class="ot-wbtns"><a class="btn dark" id="otWordGo" href="#contribute">Help define it</a><button class="btn line" id="otWordNext" type="button">Another word</button></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="band" id="board" aria-labelledby="h-board">
+ <div class="in">
+  <div class="head"><h2 id="h-board">Terms needing your experience</h2><p class="lede">These are requests, not definitions. No entry is published until editors have checked its wording and sources.</p></div>
+  <div id="otTools" hidden>
+   <label class="lsearch" for="otQ">Search terms and abbreviations<input type="search" id="otQ" placeholder="Try Type S, slump or GWP" autocomplete="off"></label>
+   <div class="ot-chips" id="otChips" role="group" aria-label="Discipline"></div>
+   <p class="ot-count" id="otCount" role="status"></p>
+  </div>
+  <ul class="ot-list" id="otList">
+{%- for t in openTerms %}{% if t.status == "requested" %}
+   <li id="term-{{ t.slug }}" data-id="{{ t.id }}" data-area="{{ t.discipline }}" data-words="{{ t.aliases }}"><a href="#contribute"><b>{{ t.term }}</b>{% if t.aliases %}<span class="ot-al">{{ t.aliases }}</span>{% endif %}<small>{{ t.discipline }}</small><i>Help define<span class="sr"> {{ t.term }}</span></i></a></li>
+{%- endif %}{% endfor %}
+  </ul>
+  <button class="btn line" id="otMore" type="button" hidden></button>
+  <div class="ot-none" id="otNone" hidden><p>That term isn’t on the board yet.</p><a class="btn dark" id="otAdd" href="#contribute">Suggest this term</a></div>
+ </div>
+</section>
+
+<section class="band ot-share" id="contribute" aria-labelledby="h-ots">
+ <div class="in">
+  <div>
+   <h2 id="h-ots" tabindex="-1">Share what you know</h2>
+   <p>A term and a sentence about where you heard it are enough. Use your own words. You don’t need an account.</p>
+   <div class="ot-ask" id="otAsk"><b>This week’s question</b><p>When someone says a mix is sticky, what did you see under the tool?</p><small>Tell us your trade, region, the task and what you saw. An observation isn’t a diagnosis.</small><button class="btn lime" id="otAnswer" type="button" hidden>Answer this one</button></div>
+   <h3>What happens next</h3>
+   <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>Technical claims need a source. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only after review, and only with your permission.</span></li></ol>
+   <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerms is an OpenBatch project. It is not a standard and does not replace one.</p>
+  </div>
+  <div>
+   <p class="formnote" id="otFallback">You can <a href="/partners/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerms” and your term.</p>
+   <form class="form" id="otForm" novalidate hidden method="post" data-what="contribution" data-copy="Copy contribution" data-sent="Thanks. Your contribution was sent for editorial review. It isn’t public yet."{% if inquiry.key %} data-key="{{ inquiry.key }}" action="{{ inquiry.endpoint }}"{% endif %}>
+    {% if inquiry.key %}<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
+    <label class="full">What are you sending?<select id="ot-kind"><option>New term</option><option>Definition</option><option>Correction</option><option>Field example</option><option>Regional or translated usage</option><option>Reference</option><option>Volunteer to review</option></select></label>
+    <div class="full"><label><span id="otTermL">Term</span><input id="ot-term" maxlength="110" autocomplete="off" required></label><div class="ot-like" id="otLike" role="status"></div></div>
+    <label class="full">Your explanation, question or change<textarea id="ot-body" maxlength="1800" rows="5" required></textarea></label>
+    <label>Trade, region or language (optional)<input id="ot-trade" maxlength="100"></label>
+    <label>Source, edition and section (optional)<input id="ot-source" maxlength="320"></label>
+    <label>Your email, never published<input id="ot-email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+    <label>Public credit (optional)<input id="ot-credit" maxlength="80" placeholder="Blank means no credit"></label>
+    <div class="full"><label class="ot-ok"><input id="ot-consent" type="checkbox" required><span id="otConsentT">I wrote this or have permission to share it. OpenBatch may use it for editorial research and will ask me before publishing it.</span></label></div>
+    <p class="full sm formnote">{% if inquiry.key %}Your contribution goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.{% else %}This opens your email app. Review the draft and press Send there to complete your contribution.{% endif %}</p>
+    <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send for review{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="otCopy">Copy contribution</button></div>
+    <div class="full" id="otOut" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>

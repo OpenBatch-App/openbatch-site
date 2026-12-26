@@ -1,0 +1,482 @@
+[
+  {
+    "id": "CL-0234",
+    "term": "Accelerating admixture",
+    "slug": "accelerating-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type C",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0227",
+    "term": "Arching",
+    "slug": "arching",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0231",
+    "term": "Bin rash",
+    "slug": "bin-rash",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0240",
+    "term": "Bleeding",
+    "slug": "bleeding",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0241",
+    "term": "Bleeding capacity",
+    "slug": "bleeding-capacity",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0242",
+    "term": "Bleeding rate",
+    "slug": "bleeding-rate",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0258",
+    "term": "Blowpipe",
+    "slug": "blowpipe",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0229",
+    "term": "Cohesive arch",
+    "slug": "cohesive-arch",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0251",
+    "term": "Cold joint",
+    "slug": "cold-joint",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0276",
+    "term": "Cradle-to-gate",
+    "slug": "cradle-to-gate",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0277",
+    "term": "Cradle-to-grave",
+    "slug": "cradle-to-grave",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0248",
+    "term": "Curing",
+    "slug": "curing",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0249",
+    "term": "Curing blanket",
+    "slug": "curing-blanket",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0250",
+    "term": "Curing compound",
+    "slug": "curing-compound",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0262",
+    "term": "Cutting rod",
+    "slug": "cutting-rod",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0269",
+    "term": "Declared unit",
+    "slug": "declared-unit",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0271",
+    "term": "Environmental product declaration",
+    "slug": "environmental-product-declaration",
+    "discipline": "Carbon & circular materials",
+    "aliases": "EPD",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0230",
+    "term": "Expanded flow",
+    "slug": "expanded-flow",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0270",
+    "term": "Functional unit",
+    "slug": "functional-unit",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0225",
+    "term": "Funnel flow",
+    "slug": "funnel-flow",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0080",
+    "term": "Gillmore needles",
+    "slug": "gillmore-needles",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0275",
+    "term": "Global warming potential",
+    "slug": "global-warming-potential",
+    "discipline": "Carbon & circular materials",
+    "aliases": "GWP",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0266",
+    "term": "Grade NS sealant",
+    "slug": "grade-ns-sealant",
+    "discipline": "Joints, sealants & waterproofing",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0265",
+    "term": "Grade P sealant",
+    "slug": "grade-p-sealant",
+    "discipline": "Joints, sealants & waterproofing",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0259",
+    "term": "Guide wire",
+    "slug": "guide-wire",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "Shooting wire",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0237",
+    "term": "High-range water reducer",
+    "slug": "high-range-water-reducer",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "HRWR Type F",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0238",
+    "term": "High-range water-reducing and retarding admixture",
+    "slug": "high-range-water-reducing-and-retarding-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type G",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0228",
+    "term": "Interlocking arch",
+    "slug": "interlocking-arch",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0110",
+    "term": "Life cycle assessment (LCA)",
+    "slug": "life-cycle-assessment-lca",
+    "discipline": "Carbon & circular materials",
+    "aliases": "Life cycle assessment LCA",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0274",
+    "term": "Life cycle impact assessment",
+    "slug": "life-cycle-impact-assessment",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0273",
+    "term": "Life cycle inventory",
+    "slug": "life-cycle-inventory",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0280",
+    "term": "Manufacturing (A3)",
+    "slug": "manufacturing-a3",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0224",
+    "term": "Mass flow",
+    "slug": "mass-flow",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0256",
+    "term": "Overspray",
+    "slug": "overspray",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0281",
+    "term": "Primary data",
+    "slug": "primary-data",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0272",
+    "term": "Product category rules",
+    "slug": "product-category-rules",
+    "discipline": "Carbon & circular materials",
+    "aliases": "PCR",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0226",
+    "term": "Ratholing",
+    "slug": "ratholing",
+    "discipline": "Plant, silos & logistics",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0278",
+    "term": "Raw material supply (A1)",
+    "slug": "raw-material-supply-a1",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0233",
+    "term": "Retarding admixture",
+    "slug": "retarding-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type B",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0260",
+    "term": "Shadow",
+    "slug": "shadow",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "Bar shadow",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0253",
+    "term": "Shotcrete",
+    "slug": "shotcrete",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0255",
+    "term": "Shotcrete rebound",
+    "slug": "shotcrete-rebound",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "Rebound",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0254",
+    "term": "Shotcreter",
+    "slug": "shotcreter",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "Nozzle operator Nozzleman",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0261",
+    "term": "Sloughing",
+    "slug": "sloughing",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0243",
+    "term": "Slump",
+    "slug": "slump",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0244",
+    "term": "Slump cone",
+    "slug": "slump-cone",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0245",
+    "term": "Slump flow",
+    "slug": "slump-flow",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0246",
+    "term": "Slump loss",
+    "slug": "slump-loss",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0239",
+    "term": "Specific performance admixture",
+    "slug": "specific-performance-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type S admixture",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0279",
+    "term": "Transport to manufacturer (A2)",
+    "slug": "transport-to-manufacturer-a2",
+    "discipline": "Carbon & circular materials",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0264",
+    "term": "Type M sealant",
+    "slug": "type-m-sealant",
+    "discipline": "Joints, sealants & waterproofing",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0263",
+    "term": "Type S sealant",
+    "slug": "type-s-sealant",
+    "discipline": "Joints, sealants & waterproofing",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0268",
+    "term": "Use NT sealant",
+    "slug": "use-nt-sealant",
+    "discipline": "Joints, sealants & waterproofing",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0267",
+    "term": "Use T sealant",
+    "slug": "use-t-sealant",
+    "discipline": "Joints, sealants & waterproofing",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0252",
+    "term": "Water-cementitious materials ratio",
+    "slug": "water-cementitious-materials-ratio",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "w/cm",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0232",
+    "term": "Water-reducing admixture",
+    "slug": "water-reducing-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type A",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0236",
+    "term": "Water-reducing and accelerating admixture",
+    "slug": "water-reducing-and-accelerating-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type E",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0235",
+    "term": "Water-reducing and retarding admixture",
+    "slug": "water-reducing-and-retarding-admixture",
+    "discipline": "Cement chemistry & admixtures",
+    "aliases": "Type D",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0257",
+    "term": "Wet-mix shotcrete",
+    "slug": "wet-mix-shotcrete",
+    "discipline": "Shotcrete & ground support",
+    "aliases": "",
+    "status": "requested"
+  },
+  {
+    "id": "CL-0247",
+    "term": "Workability",
+    "slug": "workability",
+    "discipline": "Concrete, structures & fieldwork",
+    "aliases": "",
+    "status": "requested"
+  }
+]
