@@ -103,10 +103,10 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
     <a class="btn dark" href="/field/">Open the project record</a>
    </div>
   </article>
-  <h3 class="glance">Phase I at a glance</h3>
-  <div class="glgrid"><div><p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
-  <p class="strsum">The reported compressive strength was <b>3,110 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 28 days and <b>4,050 psi<sup class="fl" aria-hidden="true">*</sup><span class="sr"> (under review)</span></b> at 59 days. The study target was 4,000 psi. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. <a href="/research/library/MTC-CC-000001-04/">Test record</a></p></div>
-  {% include "strength-chart.html" %}</div>
+  <div class="gl-top"><h3 class="glance">Phase I at a glance</h3><p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p></div>
+  {# site.js moves this chart into the strength card #}
+  {% set chartNote = "Fiber-free cylinders, reported as MTC series 8843. The study target was 4,000 psi. The hollow marker is the 14-day result, 2,220 psi*. The lab’s cylinder report stays private until MTC approves publication. Straight lines imply no values between tests." %}
+  <div id="rzChart">{% include "strength-chart.html" %}</div>
   <div class="rz" id="homeKpis"></div>
   <div class="cta" style="margin-top:28px"><a class="btn dark" href="/field/">View the measurements and sources</a><button class="btn line" id="rzAgain" type="button" hidden>Replay</button><small class="rz-ill">Drawings are illustrations</small></div>
  </div>
