@@ -1,6 +1,6 @@
 // "What are you looking for?" on the home page. Using the box opens a panel of every topic, in groups; typing narrows it
 // to the best few, and Search or Enter opens the first. The links and the words they answer to (data-k) are in
-// src/pages/home.html. Arrow keys come from combobox-nav (vendor/). Nothing typed here is sent anywhere.
+// src/pages/home.html; a group with class "typed" is already on the page, so it shows only in results. Arrow keys come from combobox-nav (vendor/). Nothing typed here is sent anywhere.
 (()=>{
 const box=document.querySelector('.obf-find');if(!box)return;
 const here=document.currentScript.src.replace(/[^/]*$/,'');
@@ -23,7 +23,7 @@ const hide=()=>{if(!open)return;open=false;panel.hidden=true;inp.setAttribute('a
 const draw=()=>{const m=match(inp.value),found=m.length>0,typed=inp.value.trim().length>2;
   for(const i of items){i.home.append(i.a);i.a.classList.toggle('best',i===m[0]);i.tag.hidden=!found}
   if(found)top.append(...m.map(i=>i.a));
-  top.hidden=!found;groups.forEach(g=>{g.hidden=found});panel.classList.toggle('found',found);none.hidden=found||!typed;panel.scrollTop=0;
+  top.hidden=!found;groups.forEach(g=>{g.hidden=found||g.classList.contains('typed')});panel.classList.toggle('found',found);none.hidden=found||!typed;panel.scrollTop=0;
   note.textContent=found?`${m.length} suggestion${m.length>1?'s':''}. The first is ${m[0].a.firstChild.textContent}.`:typed?none.textContent:''};
 
 inp.addEventListener('focus',()=>{show();
