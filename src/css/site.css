@@ -1112,8 +1112,6 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .ln-pic{background:#0E2F28;color:#F7F7F2}.ln-pic>svg{display:block;width:100%;aspect-ratio:540/290}
 .ln-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:60px;padding:10px 8px 10px 20px;box-sizing:border-box}.ln-bar small{font-size:14px;line-height:1.4;color:#D3DED9}
 .ln-bar .pausebtn{position:static;flex:none;width:44px;padding:0;justify-content:center;background:#123B32}.ln-bar .pausebtn[hidden]{display:none}
-.ln-film{position:relative;aspect-ratio:540/290;background:#DAD8CF}.ln-film>img,.ln-film>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.ln-film>video{opacity:0}.ln-film>video.on{opacity:1}
-.ln-steps{position:absolute;left:14px;bottom:12px;margin:0;display:flex;gap:6px}.ln-steps span{padding:7px 12px;border-radius:6px;background:#123B32;color:#fff;font-size:15px;font-weight:700;line-height:1.2;transition:background-color .2s,color .2s}.ln-steps .on{background:var(--lime);color:#123B32}
 /* what is still needed: open rings in the text, and with the script a small drawing above each */
 .needs{list-style:none;margin:14px 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .needs li{position:relative;padding:0 0 0 26px;font-size:16px;line-height:1.4;text-wrap:balance}
@@ -1124,7 +1122,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .nd-key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mut)}.nd-key span::before{content:"";display:inline-block;width:18px;height:12px;margin-right:8px;box-sizing:border-box;border-radius:3px;background:#9DA49F;vertical-align:-1px}.nd-key span+span::before{background:none;border:2px dashed var(--amb)}
 @media(max-width:1000px){.needs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.needs{grid-template-columns:minmax(0,1fr);gap:12px}.needs.nd li{display:flex;align-items:center;gap:14px;padding:0}.needs svg{flex:none;width:45%;margin:0}}
-@media(prefers-reduced-motion:reduce){.ln-steps span,.needs svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.needs svg{transition:none}}
 /* motion (home-scene/motion.js) */
 .glgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start;margin-bottom:24px}
 @media(max-width:900px){.glgrid{grid-template-columns:minmax(0,1fr)}}
@@ -1164,3 +1162,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .obf li a:hover,.obf li.top a{background:#BDEB73;border-color:#BDEB73;color:#182523}
 .obf p{margin:12px 0 0;color:#DDE6E2;font-size:15px}
 .obf p:empty{display:none}
+/* home, Phase II: the cold-weather scene (cold-scene/scene.js) */
+.cw{display:grid;gap:32px}.cw-text{font-size:19px;max-width:62ch;margin:14px 0 20px;text-wrap:pretty}
+.cw-fig{margin:0;min-width:0}.cw-view{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#A9C2D0}.cw-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cw-view .pausebtn{right:12px;top:auto;bottom:12px;width:44px;padding:0;justify-content:center}
+.cw-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-top:12px;font-size:16px;line-height:1.45}.cw-line{font-weight:600}.cw-fig figcaption small{font-size:14px}
+@media(min-width:900px){.cw:has(.cw-fig:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
+@media print{.cw-view .pausebtn{display:none}}
