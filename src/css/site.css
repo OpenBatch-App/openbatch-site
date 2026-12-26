@@ -1373,3 +1373,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @keyframes aWave{0%{transform:translateX(-26px);opacity:0}}
 @keyframes aFloat{50%{transform:translate(34px,-6px)}}
 @media print{.tr-view,.tr .pausebtn{display:none!important}.room{background:none;color:#000}}
+
+/* inquiry forms */
+.form .trap{display:none}
+.form [type=submit]:disabled{opacity:.65;cursor:progress}
+.out-msg .sbtn{margin-top:10px}

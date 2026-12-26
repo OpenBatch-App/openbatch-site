@@ -79,7 +79,8 @@ scripts: ["explain-scene/scene.js"]
    </div>
   </div>
   <div>
-   <form class="form" id="joinForm" novalidate>
+   <form class="form" id="joinForm" novalidate{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
+    {% if inquiry.key %}<input type="hidden" name="access_key" value="{{ inquiry.key }}"><input type="hidden" name="subject" value="Website inquiry"><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
     <label class="full">What would you like to do?<select id="f-cat" name="category" required><option value="">Choose one</option><option value="placement">Propose a field placement</option><option value="constructability">Join a constructability evaluation</option><option value="phase2">Participate in Phase II</option><option value="data">Contribute data or testing</option><option value="technology">Propose a technology for evaluation</option><option value="carbon">Collaborate on carbon research</option><option value="speaker">Invite a speaker</option><option value="general">Ask a general question</option></select></label>
     <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
     <label>Organization (optional)<input id="f-org" name="organization" autocomplete="organization"></label>
@@ -87,8 +88,8 @@ scripts: ["explain-scene/scene.js"]
     <label>Research topic (optional)<select id="f-topic" name="topic"><option value="">None</option></select></label>
     <label>Location (optional)<input id="f-loc" name="location" autocomplete="address-level2"></label>
     <label class="full">Message<textarea id="f-msg" name="message" required rows="5"></textarea><span class="sm" style="font-weight:400">Please don’t include confidential mix designs or sensitive personal information.</span></label>
-    <p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>
-    <div class="full btnrow"><button class="btn dark" type="submit">Open email draft</button><button class="btn line" type="button" id="joinCopy">Copy inquiry</button></div>
+    {% if inquiry.key %}<p class="full sm formnote">Your inquiry goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.</p>{% else %}<p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>{% endif %}
+    <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send inquiry{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="joinCopy">Copy inquiry</button></div>
     <div class="full" id="formOut" role="status" aria-live="polite"></div>
    </form>
   </div>

@@ -39,7 +39,7 @@ Static website for OpenBatch, built with [Eleventy](https://github.com/11ty/elev
 - `img/merch/` holds the pictures on `/merch/`, the "Coming soon" merch page. They are design mockups, not photographs of products, and nothing on the page can be ordered.
 - `.nojekyll` tells GitHub Pages to serve the files as they are.
 
-The Join and Speaking forms open the visitor's email app with a message to the general inquiries inbox. Contact addresses are assembled in the browser only when a visitor clicks an email button, so they never appear in the page source. There is no server-side form handling.
+The Join and Speaking forms send through Web3Forms, using the access key in `src/_data/inquiry.json`. The key is an alias for the general inquiries inbox and is meant to be public. If the key is empty, or a send can't be confirmed, the forms offer an email draft instead. Contact addresses are assembled in the browser only when a visitor clicks an email button, so they never appear in the page source. The site has no server of its own.
 
 ## OpenBatch Platform (`/platform/`)
 
