@@ -166,7 +166,7 @@ function vOpp(id){const o=R.opportunities.find(x=>x.id===id);if(!o)return vOpps(
   <section class="qsec"><h2>Purpose</h2><p>${esc(o.purpose)}</p></section>
   <section class="qsec"><h2>Who can help</h2><ul>${o.who.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul><p class="sm mut">${esc(o.whoNote)}</p></section>
   <section class="qsec"><h2>Related questions and sources</h2><ul>${o.questions.map(qLink).join('')}${o.sources.map(libLink).join('')}</ul></section>
-  <section class="qsec"><h2>Contact</h2><p>The form opens a draft in your email app with the study ID filled in. Please don’t include confidential mix designs.</p><div class="cta"><a class="btn dark" href="/partners/?for=data&ref=${o.id}#join">${open?'Participate in this research':'Discuss this study'}</a><a class="btn line" href="/partners/?for=technology#join">Submit a technology</a></div></section>
+  <section class="qsec"><h2>Contact</h2><p>The inquiry form opens with this study already selected. Please don’t include confidential mix designs.</p><div class="cta"><a class="btn dark" href="/partners/?for=data&ref=${o.id}#join">${open?'Participate in this research':'Discuss this study'}</a><a class="btn line" href="/partners/?for=technology#join">Submit a technology</a></div></section>
  </div></section>`}
 function vPubs(kind){const ti=kind==='insights';
  const recs=LIB().filter(r=>ti?r.c==='ti':(r.c==='tn'||r.c==='meth'||r.id==='OB-DS-PE1'));
