@@ -1,0 +1,15 @@
+[
+  { "id": "start", "name": "Start here", "text": "What OpenBatch is and what we’re trying to find out.", "film": true, "videos": [] },
+  { "id": "how-we-test", "name": "How we judge a concrete mix", "text": "Short silent videos on the four questions we ask on every project. They are illustrations, and nothing in them is test data.",
+    "more": ["How the methodology works", "/constructability/"],
+    "videos": [
+      { "id": "constructability", "tag": "Constructability", "title": "Can crews place and finish it consistently?", "text": "Concrete goes into the form, the screed takes off the extra, then the surface is finished.", "video": "/questions-scene/place.mp4", "poster": "/questions-scene/place.webp", "width": 960, "height": 672, "seconds": 7, "sound": false },
+      { "id": "performance", "tag": "Performance", "title": "Does it meet the project requirements?", "text": "Weight goes on step by step, and the slab holds.", "video": "/questions-scene/load.mp4", "poster": "/questions-scene/load.webp", "width": 960, "height": 672, "seconds": 4, "sound": false },
+      { "id": "miss", "tag": "Performance", "title": "What if it misses?", "text": "The same slab under the same weights, when it doesn’t meet the requirement.", "video": "/questions-scene/miss.mp4", "poster": "/questions-scene/miss.webp", "width": 960, "height": 672, "seconds": 3, "sound": false },
+      { "id": "economics", "tag": "Economics", "title": "What does it cost to install?", "text": "Materials, delivery, crew hours, equipment, protection and production rate all count.", "video": "/questions-scene/cost.mp4", "poster": "/questions-scene/cost.webp", "width": 960, "height": 672, "seconds": 5, "sound": false },
+      { "id": "carbon", "tag": "Carbon", "title": "What emissions are associated with the completed work?", "text": "Start with the binder, then count the whole mix, then the installed pavement. The balls are not amounts.", "video": "/questions-scene/count.mp4", "poster": "/questions-scene/count.webp", "width": 960, "height": 672, "seconds": 6, "sound": false }
+    ] },
+  { "id": "field-projects", "name": "Field projects", "text": "Crews placing, finishing and testing concrete on working jobsites.", "more": ["See the project records", "/field/"], "videos": [] },
+  { "id": "concrete-explained", "name": "Concrete explained", "text": "Short answers to common questions about concrete.", "more": ["Read the research questions", "/research/questions/"], "videos": [] },
+  { "id": "talks", "name": "Talks", "text": "Recorded presentations and interviews.", "more": ["Book a speaker", "/speaking/"], "videos": [] }
+]
