@@ -202,7 +202,7 @@ const LAYERS=[['L2',.5],['L3',.8],['L4',1],['L5',1.3]].map(([k,v])=>[v,[...el[k]
 const rollers=[...svg.querySelectorAll('.rt-ro')];
 const smooth=x=>x*x*(3-2*x),soft=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,E={lin:x=>x,std:smooth,cam:soft,out:x=>1-Math.pow(1-x,3),in:x=>x*x};
 function K(k,t){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i];return a[1]+(b[1]-a[1])*E[b[2]||'std']((t-a[0])/(b[0]-a[0]))}return k[k.length-1][1]}
-const CAPS=['Methods, mix designs, carbon accounting and results are published','Cement masons and contractors place it on real jobs','Packaged dry concrete, traced to its batch. Concept only, not for sale','A mobile plant makes fresh concrete on site','Open knowledge for the industry, and products for those who build'];
+const CAPS=['Methods and results are published, with the evidence behind them','Cement masons and contractors place it on real jobs','Packaged dry concrete, traced to its batch. Concept only, not for sale','A mobile plant makes fresh concrete on site','Open knowledge for the industry, and products for those who build'];
 const CAM=[[0,122],[3.5,122],[4.5,362,'cam'],[7.5,362],[8.5,606,'cam'],[11.5,606],[12.5,866,'cam'],[14.9,866],[16.6,1084,'cam'],[20.1,1084],[LOOP,L+122,'cam']];
 const PUSH=62,BX=[[0,946],[14.9,946],[16.4,946+PUSH],[18.4,946+PUSH],[20.2,946]];
 let V=1200,TOP=112,HV=300,wide=true,lastCap=-2;

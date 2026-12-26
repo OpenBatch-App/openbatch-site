@@ -3,7 +3,7 @@
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.8',date:'2026-12-23',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.9',date:'2026-12-25',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -92,7 +92,7 @@ const OB={
  library:[
   ['OB-TN-001','Technical Note: Point Edwards Place, Phase I','Issued as OC-TN-001 · Dec 2026','David Landrey, Masons Supply','rev'],
   ['OB-PE1-ES','Phase I executive summary','Updated · Dec 2026','David Landrey, Masons Supply','rev'],
-  ['OB-DS-PE1','Phase I dataset and carbon accounting','Rev 1.3 · 2026-12-03','OpenBatch (this site)','pub'],
+  ['OB-DS-PE1','Phase I dataset and carbon accounting','','OpenBatch (this site)','pub'],
   ['MTC 26B168-MOR','Modulus of rupture, ASTM C78 (430 psi at 14 days)','000001-00 · Oct 2026','MTC Inc.','res'],
   ['MTC CC-000001-04','Compressive strength series 8843 (reported strength: 4,050 psi at 59 days)','-04 · 2026','MTC Inc.','pen'],
   ['PE-LAB-MIX','Final laboratory batch formula with specific gravities','Final · 2026','Masons Supply','res'],
@@ -129,9 +129,10 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['/constructability/','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.9','2026-12-25','Wording: the shrinkage question no longer describes the reported value as low while its original readings and conditioning details are pending. Library labels for this dataset now follow its revision number. No measured value changed.','Website audit, December 25, 2026'],
+  ['1.8','2026-12-23','Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.','Project lead; editorial review'],
   ['1.7','2026-12-23','Project lead answers: 14-day strength settled at 2,220 psi (earlier 2,100 psi note superseded); broom finishing given as about 2.5 hours (previously 2:30 to 2:45); fiber 126 lb, 176 kg CO₂e; Phase II targets January 2027, 5.5% air and 550 psi flexural at 14 days; Phase III 4,000 psi at 28 days. Model inventory shown at 26 and 28 yd³.','Project lead, December 23, 2026'],
   ['1.7','2026-12-23','Wording: cement factor renamed cement GWP factor (A1–A3); laboratory paste set separated from the crew timeline; EPD 607 labeled as a verified EPD for its declared product; fiber-free and Type IL terms made consistent. Graphics 03AR and 03BR and the percentage difference in shrinkage taken down until the comparison mixture has a verified test record; reported values unchanged.','Technical copy review'],
-  ['1.8','2026-12-23','Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.','Project lead; editorial review'],
   ['1.6','2026-12-22','Testing laboratory: the project lead confirmed that the compressive strength and linear shrinkage data were tested by MTC Inc. Sources updated to name MTC Inc. No measured value changed; the original reports are still pending.','Project lead, December 21, 2026'],
   ['1.5','2026-12-20','Display: figures that need source confirmation now carry an under-review marker and a note beside them. The 28-day result (3,110 psi) is shown with the 59-day result. The withdrawn 77.6% carbon estimate and the 4,505 psi transcription error are shown again, each with an explicit Withdrawn or Corrected label. No measured value changed. Structured results added to the data export.','Website revision brief'],
   ['1.4','2026-12-06','Strength: transcription error corrected; now reported as 4,050 psi at 59 days. 14-day value shown as conflicting 2,100 / 2,220 psi until the original C39 record is confirmed.','Project lead correction'],
@@ -146,6 +147,7 @@ const OB={
   ['1.3','2026-12-03','Phase II plan: 50 / 60 / 70°F curing, accelerator, air entrainer, curing blankets, 5.5% air target. Removed the reference to a possible Seattle test pour.','Project lead'],
   ['1.2','2026-12-02','Adopted EPD 607 cement factor (93.4 kg CO₂e/t), final laboratory batch formula and MTC modulus of rupture.','Primary evidence update']]
 };
+OB.library.find(r=>r[0]===OB.dataset.id)[2]=`Rev ${OB.dataset.revision} · ${OB.dataset.date}`; /* one revision number, set in OB.dataset */
 
 /* Reusable calculations (portable; no DOM) */
 const OBCalc={
@@ -282,7 +284,7 @@ OB.research={
    related:['VIS-30','PE-P1'],field:['/field/#monitoring','The pavement as a research instrument']},
   {id:'OB-RQ-010',title:'Does the mixture reduce shrinkage?',program:'alternative-binders',project:'point-edwards-phase-1',topics:['dim'],binderIds:['sulfated-slag'],stage:'field-demonstrated',verification:'under-review',evidence:'project-reported',
    display:'{shrinkage} reported at 56 days',measurementRefs:['shrinkage'],
-   answer:'Fiber-free prisms reported low shrinkage, but the comparison mixture’s data and conditioning details have not been reviewed.',
+   answer:'Not established yet. Shrinkage was reported for fiber-free prisms, but the original readings, conditioning details and comparison mixture’s data have not been reviewed.',
    why:'Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.',
    published:'Not yet reviewed for this binder.',
    observed:'0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type IL cement comparator at 0.065% under reportedly similar temperatures.',

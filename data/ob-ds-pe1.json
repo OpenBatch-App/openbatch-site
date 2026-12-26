@@ -2,8 +2,8 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.8",
-  "date": "2026-12-23",
+  "revision": "1.9",
+  "date": "2026-12-25",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
  },
@@ -608,7 +608,7 @@
   [
    "OB-DS-PE1",
    "Phase I dataset and carbon accounting",
-   "Rev 1.3 · 2026-12-03",
+   "Rev 1.9 · 2026-12-25",
    "OpenBatch (this site)",
    "pub"
   ],
@@ -1042,6 +1042,18 @@
  },
  "revisions": [
   [
+   "1.9",
+   "2026-12-25",
+   "Wording: the shrinkage question no longer describes the reported value as low while its original readings and conditioning details are pending. Library labels for this dataset now follow its revision number. No measured value changed.",
+   "Website audit, December 25, 2026"
+  ],
+  [
+   "1.8",
+   "2026-12-23",
+   "Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.",
+   "Project lead; editorial review"
+  ],
+  [
    "1.7",
    "2026-12-23",
    "Project lead answers: 14-day strength settled at 2,220 psi (earlier 2,100 psi note superseded); broom finishing given as about 2.5 hours (previously 2:30 to 2:45); fiber 126 lb, 176 kg CO₂e; Phase II targets January 2027, 5.5% air and 550 psi flexural at 14 days; Phase III 4,000 psi at 28 days. Model inventory shown at 26 and 28 yd³.",
@@ -1052,12 +1064,6 @@
    "2026-12-23",
    "Wording: cement factor renamed cement GWP factor (A1–A3); laboratory paste set separated from the crew timeline; EPD 607 labeled as a verified EPD for its declared product; fiber-free and Type IL terms made consistent. Graphics 03AR and 03BR and the percentage difference in shrinkage taken down until the comparison mixture has a verified test record; reported values unchanged.",
    "Technical copy review"
-  ],
-  [
-   "1.8",
-   "2026-12-23",
-   "Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed.",
-   "Project lead; editorial review"
   ],
   [
    "1.6",
@@ -1627,7 +1633,7 @@
     "measurementRefs": [
      "shrinkage"
     ],
-    "answer": "Fiber-free prisms reported low shrinkage, but the comparison mixture’s data and conditioning details have not been reviewed.",
+    "answer": "Not established yet. Shrinkage was reported for fiber-free prisms, but the original readings, conditioning details and comparison mixture’s data have not been reviewed.",
     "why": "Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.",
     "published": "Not yet reviewed for this binder.",
     "observed": "0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type IL cement comparator at 0.065% under reportedly similar temperatures.",
@@ -2460,12 +2466,12 @@
    "t": "Phase I dataset (JSON)",
    "ph": 0,
    "au": "OpenBatch (this site)",
-   "d": "2026-12-20",
-   "v": "1.5",
+   "d": "2026-12-25",
+   "v": "1.9",
    "ev": "reported",
    "st": "public",
    "ap": "Public",
-   "ab": "The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history.",
+   "ab": "The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history. The Platform shows the same number followed by its own suffix, such as +p1.1, for the extra records it adds.",
    "src": [
     "This site"
    ],
@@ -2478,12 +2484,32 @@
    ],
    "hist": [
     [
+     "2026-12-25",
+     "Revision 1.9: Wording: the shrinkage question no longer describes the reported value as low while its original readings and conditioning details are pending. Library labels for this dataset now follow its revision number. No measured value changed."
+    ],
+    [
+     "2026-12-23",
+     "Revision 1.8: Mobile plant model corrected to BlendPlant EO15 (previously O15), as confirmed by the project lead. Wording: carbon reporting no longer anticipates a reduction; Phase I described as having no chemical admixtures added during field batching. No measured value changed."
+    ],
+    [
+     "2026-12-23",
+     "Revision 1.7: Project lead answers: 14-day strength settled at 2,220 psi (earlier 2,100 psi note superseded); broom finishing given as about 2.5 hours (previously 2:30 to 2:45); fiber 126 lb, 176 kg CO₂e; Phase II targets January 2027, 5.5% air and 550 psi flexural at 14 days; Phase III 4,000 psi at 28 days. Model inventory shown at 26 and 28 yd³."
+    ],
+    [
+     "2026-12-23",
+     "Revision 1.7: Wording: cement factor renamed cement GWP factor (A1–A3); laboratory paste set separated from the crew timeline; EPD 607 labeled as a verified EPD for its declared product; fiber-free and Type IL terms made consistent. Graphics 03AR and 03BR and the percentage difference in shrinkage taken down until the comparison mixture has a verified test record; reported values unchanged."
+    ],
+    [
+     "2026-12-22",
+     "Revision 1.6: Testing laboratory: the project lead confirmed that the compressive strength and linear shrinkage data were tested by MTC Inc. Sources updated to name MTC Inc. No measured value changed; the original reports are still pending."
+    ],
+    [
      "2026-12-20",
-     "Revision 1.5: under-review markers, structured results with numeric values, withdrawn and corrected figures labeled."
+     "Revision 1.5: Display: figures that need source confirmation now carry an under-review marker and a note beside them. The 28-day result (3,110 psi) is shown with the 59-day result. The withdrawn 77.6% carbon estimate and the 4,505 psi transcription error are shown again, each with an explicit Withdrawn or Corrected label. No measured value changed. Structured results added to the data export."
     ],
     [
      "2026-12-06",
-     "Revision 1.4."
+     "Revision 1.4 and earlier: listed in the downloaded file and in the Platform’s revision history."
     ]
    ]
   },
@@ -3935,10 +3961,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.8",
+  "siteRevision": "1.9",
   "platformRevision": "1.1",
-  "revision": "1.8+p1.1",
-  "siteHash": "b90f01ecc513daca",
+  "revision": "1.9+p1.1",
+  "siteHash": "e2304a1fca1303fc",
   "platformHash": "701f7491dddf8c49"
  }
 }
