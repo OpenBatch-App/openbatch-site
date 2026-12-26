@@ -1164,3 +1164,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .obf li a:hover,.obf li.top a{background:#BDEB73;border-color:#BDEB73;color:#182523}
 .obf p{margin:12px 0 0;color:#DDE6E2;font-size:15px}
 .obf p:empty{display:none}
+/* home, Phase II: the cold-weather film */
+.cw{display:grid;gap:32px}.cw-text{font-size:19px;max-width:62ch;margin:14px 0 20px;text-wrap:pretty}
+.cw-fig{margin:0;min-width:0}.cw-pic{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#A9B8C4}.cw-pic img,.cw-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.cw-pic video{opacity:0;transition:opacity .35s}.cw-pic video.on{opacity:1}
+.cw-fig figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}.cw-fig figcaption p{margin:0;font-size:16px;line-height:1.45}.cw-line{display:block;font-weight:600}.cw-fig small{display:block;font-size:14px}
+.cw-play{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--graph);background:none;color:var(--graph);display:grid;place-items:center;cursor:pointer;padding:0}.cw-play[hidden]{display:none}.cw-play:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+@media(min-width:900px){.cw{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
+@media print{.cw-play{display:none}}
