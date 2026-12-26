@@ -20,10 +20,12 @@ module.exports = (html, url) => {
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(JS, f), 'utf8'), ctx, { filename: f });
 
   /* mark this page in the menus */
-  for (const a of document.querySelectorAll('.links a, .drawer a, .nmerch')) {
+  for (const a of document.querySelectorAll('.links a, .drawer a')) {
     const h = a.getAttribute('href');
     if (h === url || (RESEARCH.includes(h) && url.startsWith(h) && a.closest('.links')) || (h !== '/' && h !== '/research/' && url.startsWith(h) && a.closest('.drawer'))) a.setAttribute('aria-current', 'page');
   }
+  /* and the menu heading it sits under */
+  for (const d of document.querySelectorAll('.links .dd')) if (d.querySelector('.ddm [aria-current]') && !d.firstElementChild.hasAttribute('aria-current')) d.firstElementChild.setAttribute('aria-current', 'true');
   document.documentElement.removeAttribute('style');
   document.documentElement.dataset.built = '';
   const out = dom.serialize();

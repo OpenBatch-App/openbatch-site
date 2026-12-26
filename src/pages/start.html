@@ -1,0 +1,33 @@
+---
+permalink: "/start/"
+section: "start"
+title: "Where to Start: Owners, Engineers, Producers and Finishers"
+description: "Pick the work you do. Cities, engineers, concrete producers and finishers each get the records that matter most to them and a way to take part."
+image: "/img/pe-screeding.jpg"
+scripts: ["home-scene/scene.js", "start-scene/scene.js", "scene-fx/load.js"]
+---
+<section class="hero" aria-labelledby="h-sta">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.4vw,44px)">
+  <div class="eyebrow">Find your way in</div>
+  <h1 id="h-sta" tabindex="-1" style="margin-top:12px">Where to start</h1>
+  <p class="lede">Pick the work you do. Each path leads to the records that matter most to you and a way to take part.</p>
+ </div></div>
+</section>
+
+<section class="band" id="start" style="background:var(--sf2)" aria-labelledby="h-sta">
+ <div class="in">
+  <div class="ws" id="startScene" hidden>
+   <div class="ws-tabs" role="group" aria-label="See the pour from one point of view"><button class="ws-tab" type="button" aria-expanded="false" aria-controls="wsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Cities and owners</span></button><button class="ws-tab" type="button" aria-expanded="false" aria-controls="wsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Engineers and specifiers</span></button><button class="ws-tab" type="button" aria-expanded="false" aria-controls="wsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Producers</span></button><button class="ws-tab" type="button" aria-expanded="false" aria-controls="wsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Finishers and contractors</span></button></div>
+   <div class="ws-view"><svg role="img" aria-label="Illustration of one concrete pour with four people: a city owner with a clipboard beside finished pavement, an engineer with test cylinders, a producer beside a mobile batch plant, and a finisher floating fresh concrete." preserveAspectRatio="xMidYMax slice"></svg>
+   <button class="ws-back" type="button" hidden>All four questions</button>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button><small class="ws-ill">Illustration</small></div>
+   <div class="ws-panel" id="wsPanel" role="region" aria-label="Their question and the answer so far" aria-live="polite" hidden></div>
+  </div>
+  <div class="paths">
+   <div class="path" id="owners"><h2>Cities and owners</h2><p>See what was built, what we learned and what is still open before you try it on your own project.</p><ul><li><a href="/#projects">Completed and planned projects</a></li><li><a href="/field/#learned">What we learned in Phase I</a></li><li><a href="/field/#carbon">Where the carbon accounting stands</a></li></ul><a class="pgo" href="/partners/?for=placement#join">Propose a field placement</a></div>
+   <div class="path" id="engineers"><h2>Engineers and specifiers</h2><p>Check the test results, their sources and the limits of what they show.</p><ul><li><a href="/field/#record">Phase I measurements</a></li><li><a href="/research/library/">Test records and guidance</a></li><li><a href="/research/questions/">Open research questions</a></li></ul><a class="pgo" href="/partners/?for=data#join">Contribute data or testing</a></div>
+   <div class="path" id="producers"><h2>Producers</h2><p>Compare on-site mixing with ready-mix delivery, and see what the next trial has planned.</p><ul><li><a href="/products/">How each production method works</a></li><li><a href="/field/#phase2">Phase II ready-mix plan</a></li><li><a href="/research/binders/">Binder profiles</a></li></ul><a class="pgo" href="/partners/?for=phase2#join">Participate in Phase II</a></div>
+   <div class="path" id="finishers"><h2>Finishers and contractors</h2><p>Find out how long the concrete stayed workable, and how a crew’s judgment gets recorded.</p><ul><li><a href="/field/#worktime">How long the crew had to work it</a></li><li><a href="/constructability/#scorecard">Try the field scorecard</a></li><li><a href="/in-development/#field-record">Field Record app demo</a></li></ul><a class="pgo" href="/partners/?for=constructability#join">Join a constructability evaluation</a></div>
+  </div>
+ </div>
+</section>

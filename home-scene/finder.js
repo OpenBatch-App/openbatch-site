@@ -3,7 +3,7 @@
 // matches a search. Nothing typed here is sent anywhere.
 (()=>{
 const box=document.querySelector('.obf');if(!box)return;
-const inp=box.querySelector('input'),[topics,actions]=box.querySelectorAll('ul'),label=box.querySelector('h3'),note=box.querySelector('[role=status]');
+const inp=box.querySelector('input'),topics=box.querySelector('ul'),rest=box.querySelectorAll('ul.act,h3'),note=box.querySelector('[role=status]');
 const SKIP=/^(the|and|for|of|is|in|to|do|does|how|what|why|my|with|concrete|it|on|can|we|are)$/;
 const words=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!SKIP.test(w));
 const items=[...box.querySelectorAll('li')].map(li=>({li,home:li.parentNode,more:li.classList.contains('more'),a:li.querySelector('a'),name:words(li.textContent),k:words(li.dataset.k)}));
@@ -14,7 +14,7 @@ const match=t=>{const q=words(t);return items.map(i=>[score(q,i),i]).filter(x=>x
 inp.addEventListener('input',()=>{const m=match(inp.value),found=m.length>0;
   for(const i of items){i.li.hidden=found?!m.includes(i):i.more;i.li.classList.toggle('best',i===m[0]);if(!found)i.home.append(i.li)}
   if(found)topics.append(...m.map(i=>i.li));
-  topics.classList.toggle('found',found);actions.hidden=label.hidden=found;note.textContent=''});
+  topics.classList.toggle('found',found);rest.forEach(e=>{e.hidden=found});note.textContent=''});
 box.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const m=match(inp.value)[0];
   if(m)m.a.click();
   else if(inp.value.trim())note.textContent='We don’t have a page on that yet. These are the topics we cover.';
