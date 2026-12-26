@@ -1175,24 +1175,33 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 [data-page=missing] .in{padding-block:40px 80px}
 
 /* home: "What are you looking for?" */
-.obf{padding:0 max(5vw,16px) clamp(36px,4vw,56px)}
-.obf-in{max-width:1240px;margin:0 auto;border-top:1px solid #2F5A50;padding-top:clamp(28px,3vw,40px)}
+.obf{padding:0 max(5vw,16px) clamp(40px,4.5vw,64px)}
+.obf-in{max-width:1240px;margin:0 auto;border-top:1px solid #2F5A50;padding-top:clamp(32px,3.6vw,48px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px clamp(40px,6vw,96px);align-items:start}
 .obf h2{color:#fff}
-.obf form{position:relative;display:flex;align-items:center;gap:8px;max-width:868px;margin-top:16px;background:#F7F7F2;border-radius:999px;padding:6px 6px 6px 20px}
-.obf form:focus-within{outline:3px solid #BDEB73;outline-offset:3px}
+.obf form{position:relative;display:flex;align-items:center;gap:12px;margin-top:20px;background:#F7F7F2;border-radius:10px;padding:6px 6px 6px 18px}
+.obf form:focus-within{outline:3px solid #BDEB73;outline-offset:2px}
 .obf svg{flex:none}
-.obf input{flex:1;min-width:0;height:44px;border:0;background:none;outline:0;color:#182523;font:500 17px "Noto Sans",Arial,sans-serif}
-.obf input::placeholder{color:#52635D}
-.obf form button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#123B32;color:#fff;font:700 15px "Noto Sans",Arial,sans-serif;cursor:pointer}
-.obf ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
-.obf li a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4A6E66;color:#fff;font-size:15px;font-weight:600;text-decoration:none}
-.obf li[hidden],.obf [hidden]{display:none}
-.obf h3{margin:24px 0 0;color:#DDE6E2;font-size:15px;font-weight:600}.obf h3+ul{margin-top:10px}
-.obf li.go a{border-color:#BDEB73;color:#BDEB73}
-@media(min-width:1378px){.obf ul:not(.act):not(.found) li{flex:1 0 auto}.obf ul:not(.act):not(.found) a{width:100%;justify-content:center}}
-.obf li a:hover,.obf li.best a{background:#BDEB73;border-color:#BDEB73;color:#182523}
-.obf p{margin:12px 0 0;color:#DDE6E2;font-size:15px}
-.obf p:empty{display:none}
+.obf input{flex:1;min-width:0;height:48px;border:0;background:none;outline:0;color:#182523;font:500 17px "Noto Sans",Arial,sans-serif}
+.obf input::placeholder{color:#52635D;opacity:1}
+.obf form button{flex:none;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:#123B32;color:#fff;font:700 16px "Noto Sans",Arial,sans-serif;cursor:pointer}
+.obf form button:hover{background:#1D5146}
+.obf [hidden]{display:none}
+.obf-top{display:flex;flex-wrap:wrap;gap:0 22px;margin:14px 0 0;font-size:15px}.obf-top span,.obf-top a{display:inline-flex;align-items:center;min-height:44px}
+.obf-top span{color:#A9BDB5}.obf-top a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:#5E8379;text-underline-offset:5px}.obf-top a:hover{color:#BDEB73;text-decoration-color:currentColor}
+.obf-note{margin:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);position:absolute}
+.obf-panel{position:absolute;z-index:30;top:calc(100% + 8px);left:0;right:0;max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#182523;border-radius:10px;padding:8px;box-shadow:0 24px 56px -12px rgba(4,18,14,.6)}
+.obf-panel b{display:block;padding:14px 12px 4px;font-size:13px;font-weight:600;color:#52635D}
+.obf-panel a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:8px 12px;border-radius:6px;font-size:16px;font-weight:600;text-decoration:none}
+.obf-panel a small{font-size:13px;font-weight:500;color:#52635D}
+.obf-panel a:hover{background:#EEF1EA}.obf-panel a[aria-selected=true],.obf-panel.found:not(:has([aria-selected=true])) a.best{background:#DDF2B6}
+.obf-panel .obf-none{margin:0;padding:10px 12px;font-size:15px;color:#182523;border-bottom:1px solid #D9D8CF}
+.obf-who h3{color:#A9BDB5;font-size:15px;font-weight:500;letter-spacing:0;margin:10px 0 10px}
+.obf-who a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;border-top:1px solid #2F5A50;color:#fff;font-weight:600;font-size:16px;text-decoration:none}.obf-who a:last-child{border-bottom:1px solid #2F5A50}
+.obf-who a::after{content:"→";content:"→"/"";color:#BDEB73;transition:transform .18s}.obf-who a:hover{color:#BDEB73}.obf-who a:hover::after{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.obf-who a::after{transition:none}}
+@media(max-width:820px){.obf-in{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1000px){.obf-panel{max-height:none}.obf-panel:not(.found){columns:2;column-gap:8px}.obf-panel [role=group]{break-inside:avoid}.obf-panel .obf-none{column-span:all}.obf-panel a{min-height:40px;padding-block:6px}}
+@media(max-width:480px){.obf form{gap:10px;padding-left:14px}.obf form button{padding:0 16px}.obf-top{gap:0 18px}.obf-top span{flex-basis:100%;min-height:28px}}
 /* the Phase I record rows that search opens */
 @media(max-width:620px){#recTable .val{white-space:normal}#recTable tr{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:12px}}
 #recTable tr[id]{scroll-margin-top:150px}#recTable tr:target{background:#EAF6D3}
