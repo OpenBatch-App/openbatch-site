@@ -880,7 +880,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:1420px){.nmerch{display:inline-flex;align-items:center;justify-self:end;min-height:40px;padding:0 10px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.nmerch:hover{color:var(--lime)}.nmerch[aria-current=page]{color:var(--lime)}.nmerch:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:999px}.nav .in{grid-template-columns:auto minmax(0,1fr) auto auto}}
 @media(max-width:1080px){.nav .in{grid-template-columns:minmax(0,1fr) auto auto}}
 @media(max-width:480px){.nav .in{gap:6px}}
-@media(max-width:345px){.nmerch{display:none}}
+/* small screens: Get Involved stays beside Menu; on phones it takes Merch's place, and Merch leads the menu */
+@media(max-width:1080px){.nav .ncta{display:inline-flex}.nav .in{grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px}}
+@media(max-width:640px){.nmerch{display:none}.nav .in{grid-template-columns:minmax(0,1fr) auto auto}.nav .ncta{padding:0 14px}.nav .ncta svg{display:none}}
+@media(max-width:480px){.nav .logo .obwm{width:128px}.nav .in{gap:6px}.nav .ncta{padding:0 10px;font-size:14px}.menu{padding:0 10px}}
+@media(max-width:345px){.nav .ncta{display:none}}
 /* Technology page: the four points of the future direction (capacity-scene/scene.js). Without the script the four cells stand alone. */
 .dc{position:relative;scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr);margin-top:36px;border:1px solid #2F4842;border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden}.dc[hidden]{display:none}
 .dc-view{position:relative;height:clamp(230px,64vw,430px);background:#A9C7C5;overflow:hidden}.dc-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
