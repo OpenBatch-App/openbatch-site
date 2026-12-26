@@ -4,7 +4,7 @@ section: "speaking"
 title: "Low-Carbon Concrete Talks & Education with David Landrey"
 description: "Presentations on low-carbon concrete, materials science and jobsite practice by David Landrey. See the speaker profile and topics, or send an invitation."
 image: "/img/dave-landrey-portrait.jpg"
-scripts: []
+scripts: ["home-scene/scene.js", "talk-scene/art.js", "talk-scene/scene.js"]
 talks:
   - "Beyond Compressive Strength: Are We Measuring What Really Matters?"
   - "Less Clinker, Better Concrete?"
@@ -42,7 +42,7 @@ audiences:
   <div class="fhero">
    <div>
     <div class="eyebrow">Education · Speaking</div>
-    <h1 id="h-spk" tabindex="-1" style="margin-top:12px;max-width:21ch">Let's Talk About the Future of Concrete.</h1>
+    <h1 id="h-spk" tabindex="-1" style="margin-top:12px;max-width:21ch"><span style="--i:0">Let's</span> <span style="--i:1">Talk</span> <span style="--i:2">About</span> <span style="--i:3">the</span> <span style="--i:4">Future</span> <span style="--i:5">of</span> <span style="--i:6">Concrete.</span></h1>
     <p class="lede">Connecting materials science, construction experience and environmental responsibility.</p>
     <p class="spk-name"><b>David Landrey, CDT, LEED AP</b> · Technical Manager, Masons Supply and the OpenBatch project</p>
     <ul class="fmts" aria-label="Available formats"><li>Keynote presentations</li><li>Technical seminars</li><li>Educational workshops</li><li>Industry conferences</li><li>Webinars</li><li>Panel discussions</li></ul>
@@ -62,6 +62,44 @@ audiences:
    <li><div class="ap-top"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10l1.3 1.3L12 9M8.5 16l1.3 1.3L12 15M14.5 10.5h1.5M14.5 16.5h1.5"/></svg><span class="ap-no" aria-hidden="true">03</span></div><h3>Evidence &amp; Accountability</h3><p>Laboratory results, field observations and calculations, kept separate. Where the evidence is strong, where it’s uncertain and what needs more testing.</p></li>
    <li><div class="ap-top"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18.5C3.5 10 9.5 4.5 20.5 3.5c.5 10-5 17.5-14.5 15Z"/><path d="M3 21.5c2.5-5.5 6-9 10.5-11.5"/></svg><span class="ap-no" aria-hidden="true">04</span></div><h3>Carbon &amp; Economics</h3><p>Embodied carbon, sourcing, transport, cost and crew productivity, weighed alongside what the project needs the concrete to do.</p></li>
   </ul>
+ </div>
+</section>
+
+<section class="room" id="audience" aria-labelledby="h-aud">
+ <div class="tr" id="talkRoom">
+  <div class="tr-pad"><div class="in tr-pick">
+   <div class="eyebrow">Find the right talk</div>
+   <h2 id="h-aud">Who will be in the room?</h2>
+   <p class="aud-hint">Pick an audience. The seats fill, and the screen shows the talks that fit.</p>
+   <div class="aud-chips" role="group" aria-labelledby="h-aud" hidden>{% for a in audiences %}<button class="chip" type="button" aria-pressed="false" aria-controls="aud-{{ loop.index }}">{{ a.name }}</button>{% endfor %}</div>
+  </div></div>
+  <div class="tr-view"><svg aria-hidden="true"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></div>
+  <div class="tr-pad"><div class="in">
+   <div class="aud-out" aria-live="polite">{% for a in audiences %}
+    <div class="aud-p" id="aud-{{ loop.index }}" data-aud="{{ a.name }}">
+     <div><h4>What {{ a.name | lower }} would learn</h4><ul>{% for l in a.learn %}<li>{{ l }}</li>{% endfor %}</ul></div>
+     <div><h4>Talks that fit</h4><ol>{% for t in a.talks %}<li><span>{{ talks[t - 1] }}</span> <a class="ask" href="/speaking/#invite" data-topic="{{ t }}" aria-label="Request this talk: {{ talks[t - 1] | escape }}">Request this talk</a></li>{% endfor %}</ol></div>
+    </div>{% endfor %}
+   </div>
+  </div></div>
+ </div>
+</section>
+
+<section class="band" id="topics" aria-labelledby="h-top">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow">Signature presentations</div><h2 id="h-top" style="margin-top:8px">Eight topics, each tied to the research</h2></div><p class="lede">Each talk connects to an OpenBatch Technical Insights article, so the audience can read further afterward. Every talk can be adapted to the audience, the format and the time available.</p></div>
+  <div class="topics">
+   <article class="topic tp1"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 01</div><h3>Beyond Compressive Strength: Are We Measuring What Really Matters?</h3><p>Why a cylinder break doesn't tell the whole story. Flexural strength, shrinkage, cracking, finishability, working time and crew productivity, with Point Edwards Phase I as the worked example.</p><a class="ask" href="/speaking/#invite" data-topic="1">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-001/">OB-TI-001 · Beyond Compressive Strength</a></div></div></article>
+   <article class="topic tp2"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 02</div><h3>Less Clinker, Better Concrete?</h3><p>Why clinker drives cement's carbon footprint, how sulfate-activated slag systems differ, and what slower early strength means alongside later-age performance and shrinkage.</p><a class="ask" href="/speaking/#invite" data-topic="2">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-002/">OB-TI-002 · Less Clinker, Better Concrete?</a> <span class="st">Planned</span></div></div></article>
+   <article class="topic tp3"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 03</div><h3>From Pilot-Ready to Project-Ready</h3><p>How a promising material moves from laboratory evidence to something an owner can specify, and where field trials, documented placement and the skilled trades fit along the way.</p><a class="ask" href="/speaking/#invite" data-topic="3">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <b>OB-TI-000 · From Pilot-Ready to Project-Ready</b> <span class="st">Proposed</span></div></div></article>
+   <article class="topic tp4"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 04</div><h3>Water Starts the Clock</h3><p>Moving dry ingredients instead of fresh concrete: on-site batching, mobile production, transport economics and waste, and why the clock starts when the water goes in.</p><a class="ask" href="/speaking/#invite" data-topic="4">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-003/">OB-TI-003 · Water Starts the Clock</a> <span class="st">Planned</span></div></div></article>
+   <article class="topic tp5"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 05</div><h3>Concrete Doesn't Read the Calendar</h3><p>How temperature drives hydration, strength gain, bleeding and finishing windows, and what the Phase II cold-weather program is designed to test.</p><a class="ask" href="/speaking/#invite" data-topic="5">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-004/">OB-TI-004 · Concrete Doesn't Read the Calendar</a> <span class="st">Planned</span></div></div></article>
+   <article class="topic tp6"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 06</div><h3>The Missing Voice in Concrete Research: The Cement Mason</h3><p>Why the people who place and finish concrete belong in material evaluation, and how working time, bleeding, finishability and tooling were recorded at Point Edwards.</p><a class="ask" href="/speaking/#invite" data-topic="6">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <b>OB-TI-009</b> <span class="st">Proposed</span></div><div><span class="mut">Related reading:</span> <a href="/research/library/OB-TI-001/">OB-TI-001 · Beyond Compressive Strength</a></div></div></article>
+   <article class="topic tp7"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 07</div><h3>Lessons from the Point Edwards Place Collaborative</h3><p>What a deliberate baseline placement showed: on-site production, placement and finishing by a union crew, third-party testing, and what the next phases will change.</p><a class="ask" href="/speaking/#invite" data-topic="7">Request this topic</a><div class="art"><div><span class="mut">Evidence:</span> <a href="/field/">OB-TN-001 · Technical Note, Phase I</a></div><div><span class="mut">Related reading:</span> <a href="/research/insights/">OB-TI-001</a></div></div></article>
+   <article class="topic tp8"><div class="tk-art" aria-hidden="true"></div><div class="no">TOPIC 08</div><h3>The Future of Low-Carbon Concrete</h3><p>Where binders, manufacturing and carbon accounting are heading, and what contractors, engineers, owners and the trades need in order to adopt new materials with confidence.</p><a class="ask" href="/speaking/#invite" data-topic="8">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <b>OB-TI-010</b> <span class="st">Proposed</span></div><div><span class="mut">Related reading:</span> <a href="/research/library/OB-TI-002/">OB-TI-002 · Less Clinker, Better Concrete?</a> <span class="st">Planned</span></div><div><span class="mut">Related reading:</span> <a href="/research/library/OB-TI-005/">OB-TI-005 · From Cement to Finished Pavement</a> <span class="st">Planned</span></div></div></article>
+  </div>
+  <p class="xs mut" style="margin-top:16px">Article status is shown as it stands today. Planned and proposed articles are not yet published.</p>
+  <div class="kitrow"><a class="btn lime spk-btn" href="/speaking/#invite">Invite David to Speak</a></div>
  </div>
 </section>
 
@@ -129,35 +167,6 @@ audiences:
    <div><h3>Skilled-trades participation</h3><p>Cement masons are part of the research, not just the crew. At Point Edwards, their observations of working time, bleeding, finishability and tooling were recorded alongside the laboratory results.</p></div>
   </div>
   <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:flex-start"><a class="btn lime spk-btn" href="/speaking/#invite"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11Z" fill="currentColor"/></svg>Invite David to Speak</a></div>
- </div>
-</section>
-
-<section class="band" id="topics" aria-labelledby="h-top">
- <div class="in">
-  <div class="head"><div><div class="eyebrow">Signature presentations</div><h2 id="h-top" style="margin-top:8px">Eight topics, each tied to the research</h2></div><p class="lede">Each talk connects to an OpenBatch Technical Insights article, so the audience can read further afterward. Every talk can be adapted to the audience, the format and the time available.</p></div>
-  <div class="aud" id="audience">
-   <h3 id="h-aud">Who will be in the room?</h3>
-   <p class="mut aud-hint">Pick an audience to see what they’d learn and which talks fit best.</p>
-   <div class="aud-chips" role="group" aria-labelledby="h-aud" hidden>{% for a in audiences %}<button class="chip" type="button" aria-pressed="false" aria-controls="aud-{{ loop.index }}">{{ a.name }}</button>{% endfor %}</div>
-   <div class="aud-out" aria-live="polite">{% for a in audiences %}
-    <div class="aud-p" id="aud-{{ loop.index }}" data-aud="{{ a.name }}">
-     <div><h4>What {{ a.name | lower }} would learn</h4><ul>{% for l in a.learn %}<li>{{ l }}</li>{% endfor %}</ul></div>
-     <div><h4>Talks that fit</h4><ol>{% for t in a.talks %}<li><span>{{ talks[t - 1] }}</span> <a class="ask" href="/speaking/#invite" data-topic="{{ t }}" aria-label="Request this talk: {{ talks[t - 1] | escape }}">Request this talk</a></li>{% endfor %}</ol></div>
-    </div>{% endfor %}
-   </div>
-  </div>
-  <div class="topics">
-   <article class="topic"><div class="no">TOPIC 01</div><h3>Beyond Compressive Strength: Are We Measuring What Really Matters?</h3><p>Why a cylinder break doesn't tell the whole story. Flexural strength, shrinkage, cracking, finishability, working time and crew productivity, with Point Edwards Phase I as the worked example.</p><a class="ask" href="/speaking/#invite" data-topic="1">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-001/">OB-TI-001 · Beyond Compressive Strength</a></div></div></article>
-   <article class="topic"><div class="no">TOPIC 02</div><h3>Less Clinker, Better Concrete?</h3><p>Why clinker drives cement's carbon footprint, how sulfate-activated slag systems differ, and what slower early strength means alongside later-age performance and shrinkage.</p><a class="ask" href="/speaking/#invite" data-topic="2">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-002/">OB-TI-002 · Less Clinker, Better Concrete?</a> <span class="st">Planned</span></div></div></article>
-   <article class="topic"><div class="no">TOPIC 03</div><h3>From Pilot-Ready to Project-Ready</h3><p>How a promising material moves from laboratory evidence to something an owner can specify, and where field trials, documented placement and the skilled trades fit along the way.</p><a class="ask" href="/speaking/#invite" data-topic="3">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <b>OB-TI-000 · From Pilot-Ready to Project-Ready</b> <span class="st">Proposed</span></div></div></article>
-   <article class="topic"><div class="no">TOPIC 04</div><h3>Water Starts the Clock</h3><p>Moving dry ingredients instead of fresh concrete: on-site batching, mobile production, transport economics and waste, and why the clock starts when the water goes in.</p><a class="ask" href="/speaking/#invite" data-topic="4">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-003/">OB-TI-003 · Water Starts the Clock</a> <span class="st">Planned</span></div></div></article>
-   <article class="topic"><div class="no">TOPIC 05</div><h3>Concrete Doesn't Read the Calendar</h3><p>How temperature drives hydration, strength gain, bleeding and finishing windows, and what the Phase II cold-weather program is designed to test.</p><a class="ask" href="/speaking/#invite" data-topic="5">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <a href="/research/library/OB-TI-004/">OB-TI-004 · Concrete Doesn't Read the Calendar</a> <span class="st">Planned</span></div></div></article>
-   <article class="topic"><div class="no">TOPIC 06</div><h3>The Missing Voice in Concrete Research: The Cement Mason</h3><p>Why the people who place and finish concrete belong in material evaluation, and how working time, bleeding, finishability and tooling were recorded at Point Edwards.</p><a class="ask" href="/speaking/#invite" data-topic="6">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <b>OB-TI-009</b> <span class="st">Proposed</span></div><div><span class="mut">Related reading:</span> <a href="/research/library/OB-TI-001/">OB-TI-001 · Beyond Compressive Strength</a></div></div></article>
-   <article class="topic"><div class="no">TOPIC 07</div><h3>Lessons from the Point Edwards Place Collaborative</h3><p>What a deliberate baseline placement showed: on-site production, placement and finishing by a union crew, third-party testing, and what the next phases will change.</p><a class="ask" href="/speaking/#invite" data-topic="7">Request this topic</a><div class="art"><div><span class="mut">Evidence:</span> <a href="/field/">OB-TN-001 · Technical Note, Phase I</a></div><div><span class="mut">Related reading:</span> <a href="/research/insights/">OB-TI-001</a></div></div></article>
-   <article class="topic"><div class="no">TOPIC 08</div><h3>The Future of Low-Carbon Concrete</h3><p>Where binders, manufacturing and carbon accounting are heading, and what contractors, engineers, owners and the trades need in order to adopt new materials with confidence.</p><a class="ask" href="/speaking/#invite" data-topic="8">Request this topic</a><div class="art"><div><span class="mut">Companion article:</span> <b>OB-TI-010</b> <span class="st">Proposed</span></div><div><span class="mut">Related reading:</span> <a href="/research/library/OB-TI-002/">OB-TI-002 · Less Clinker, Better Concrete?</a> <span class="st">Planned</span></div><div><span class="mut">Related reading:</span> <a href="/research/library/OB-TI-005/">OB-TI-005 · From Cement to Finished Pavement</a> <span class="st">Planned</span></div></div></article>
-  </div>
-  <p class="xs mut" style="margin-top:16px">Article status is shown as it stands today. Planned and proposed articles are not yet published.</p>
-  <div class="kitrow"><a class="btn lime spk-btn" href="/speaking/#invite">Invite David to Speak</a></div>
  </div>
 </section>
 
