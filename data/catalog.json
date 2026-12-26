@@ -220,6 +220,37 @@
    ]
   },
   {
+   "id": "faq-acceptance",
+   "title": "What if a mix tests below its target at 28 days but passes later?",
+   "text": "A later result does not establish acceptance at an earlier age. That depends on the project’s own criteria. At Point Edwards, reported strength was 3,110 psi at 28 days (under review) and 4,050 psi at 59 days (under review), against a 4,000 psi study target. OpenBatch draws no acceptance conclusion from those results.",
+   "status": "under_review",
+   "page": "https://openbatch.app/#/research/questions/OB-RQ-002",
+   "evidence": [
+    "A later break does not establish acceptance at an earlier age. No acceptance conclusion is drawn without the governing project criteria."
+   ],
+   "statusLabel": "Under review",
+   "figures": [
+    {
+     "id": "strength-day-28",
+     "measure": "Compressive strength",
+     "value": 3110,
+     "unit": "psi",
+     "ageDays": 28,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    },
+    {
+     "id": "strength-day-59",
+     "measure": "Compressive strength",
+     "value": 4050,
+     "unit": "psi",
+     "ageDays": 59,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    }
+   ]
+  },
+  {
    "id": "faq-carbon",
    "title": "How much carbon does it save?",
    "text": "OpenBatch does not claim a reduction right now. An earlier estimate was withdrawn while the team checks the quantities, materials and comparison basis. The reconciled carbon inventory will be published even if it shows no reduction.",
@@ -312,6 +343,18 @@
      "source": "MTC Inc., as reported by the project lead"
     }
    ]
+  },
+  {
+   "id": "faq-sulfated-slag",
+   "title": "What is sulfated slag cement?",
+   "text": "OpenBatch uses the name for the Amrize binder placed at Point Edwards. The general research term is sulfate-activated slag. The supplier has not yet confirmed its exact composition, so OpenBatch does not classify it as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag.",
+   "status": "under_review",
+   "page": "https://openbatch.app/#/research/binders/sulfated-slag",
+   "evidence": [
+    "Generic research term: sulfate-activated slag.",
+    "This profile does not classify the product as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag"
+   ],
+   "statusLabel": "Under review"
   },
   {
    "id": "faq-binder",

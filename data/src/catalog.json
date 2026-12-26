@@ -160,6 +160,16 @@
    ]
   },
   {
+   "id": "faq-acceptance",
+   "title": "What if a mix tests below its target at 28 days but passes later?",
+   "text": "A later result does not establish acceptance at an earlier age. That depends on the project’s own criteria. At Point Edwards, reported strength was {strength-day-28} and {strength-day-59}, against a 4,000 psi study target. OpenBatch draws no acceptance conclusion from those results.",
+   "status": "under_review",
+   "page": "https://openbatch.app/#/research/questions/OB-RQ-002",
+   "evidence": [
+    "A later break does not establish acceptance at an earlier age. No acceptance conclusion is drawn without the governing project criteria."
+   ]
+  },
+  {
    "id": "faq-carbon",
    "title": "How much carbon does it save?",
    "text": "OpenBatch does not claim a reduction right now. An earlier estimate was withdrawn while the team checks the quantities, materials and comparison basis. The reconciled carbon inventory will be published even if it shows no reduction.",
@@ -223,6 +233,17 @@
    "page": "https://openbatch.app/#/field/specimens",
    "evidence": [
     "That is a laboratory result, not a measured reduction in field cracking."
+   ]
+  },
+  {
+   "id": "faq-sulfated-slag",
+   "title": "What is sulfated slag cement?",
+   "text": "OpenBatch uses the name for the Amrize binder placed at Point Edwards. The general research term is sulfate-activated slag. The supplier has not yet confirmed its exact composition, so OpenBatch does not classify it as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag.",
+   "status": "under_review",
+   "page": "https://openbatch.app/#/research/binders/sulfated-slag",
+   "evidence": [
+    "Generic research term: sulfate-activated slag.",
+    "This profile does not classify the product as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag"
    ]
   },
   {
