@@ -2460,6 +2460,39 @@
    ]
   },
   {
+   "id": "OB-FES-001",
+   "c": "field",
+   "kind": "Results",
+   "kd": "Evidence packet",
+   "t": "Point Edwards Place, Phase I: evidence packet (draft for review)",
+   "ph": 0,
+   "au": "OpenBatch",
+   "d": "2026-12-26",
+   "v": "Draft 2",
+   "ev": "reported",
+   "st": "public",
+   "ap": "Draft for review",
+   "ab": "A seven-page printable packet for engineers and owners. It gives the Phase I results on record, how each was obtained, what is still under review and what to settle before a pilot. It covers one placement and claims no carbon reduction.",
+   "src": [
+    "Phase I dataset OB-DS-PE1, revision 1.9"
+   ],
+   "rel": [
+    "OB-DS-PE1",
+    "PE-P1",
+    "EPD-607"
+   ],
+   "go": [
+    "/packets/OB-FES-001-Point-Edwards-Phase-I-draft-2.pdf",
+    "Open the packet (PDF)"
+   ],
+   "hist": [
+    [
+     "2026-12-26",
+     "Draft 2 published for review."
+    ]
+   ]
+  },
+  {
    "id": "OB-DS-PE1",
    "c": "field",
    "kind": "Results",
@@ -3964,7 +3997,7 @@
   "siteRevision": "1.9",
   "platformRevision": "1.1",
   "revision": "1.9+p1.1",
-  "siteHash": "e2304a1fca1303fc",
+  "siteHash": "e2006f20311ac56c",
   "platformHash": "701f7491dddf8c49"
  }
 }
