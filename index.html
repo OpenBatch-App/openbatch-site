@@ -862,7 +862,20 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .fr-scr iframe{width:390px;height:766px;transform:scale(var(--k));transform-origin:0 0;opacity:0;transition:opacity .25s}
 .fr-scr iframe.on{opacity:1}
 .fr-tap{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;padding-bottom:88px;text-decoration:none}
-@media(max-width:820px){.fr .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.fr .in>div:first-child{display:contents}.fr-phone{order:1;align-self:center;margin:28px 0 4px}.fr-list,.fr .cta,.fr-note{order:2}.fr-phone{--k:.7}.fr-scr iframe{display:none}.fr-tap{display:flex}.fr-tap:focus-visible{outline-offset:-6px}}
+.fr-on{grid-column:1/-1;border-top:1px solid #2F5A52;padding-top:32px}
+.fr-on h3{margin:0 0 18px;font-size:24px;color:#fff}
+.fr-on ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fr-on li{background:#0E2F28;border:1px solid #2F5A52;border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.fr-on .top2{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-bottom:14px}
+.fr-on svg{height:40px;width:auto;color:var(--lime);flex:none}
+.fr-on h4{margin:0 0 6px;font-size:19px;color:#fff}
+.fr-on p{margin:0;font-size:15.5px;line-height:1.5;color:#D3DED9}
+.fr-tag{border-radius:20px;padding:3px 11px;font-size:13.5px;font-weight:700;border:1.5px solid #7FA398;color:#E3EDE9;white-space:nowrap}
+.fr-tag.now{background:var(--lime);border-color:var(--lime);color:var(--graph)}
+.fr-on li a{color:var(--lime);font-weight:700;margin-top:12px;display:inline-flex;align-items:center;min-height:44px}
+.fr-on .today{margin-top:12px}.fr-on .today b{color:#fff}
+@media(max-width:1000px){.fr-on ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.fr-on{order:3;margin-top:36px}.fr .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.fr .in>div:first-child{display:contents}.fr-phone{order:1;align-self:center;margin:28px 0 4px}.fr-list,.fr .cta,.fr-note{order:2}.fr-phone{--k:.7}.fr-scr iframe{display:none}.fr-tap{display:flex}.fr-tap:focus-visible{outline-offset:-6px}}
 @media(prefers-reduced-motion:reduce){.fr-scr iframe{transition:none}}
 @media(max-width:1420px) and (min-width:1001px){.links{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}}
 .nmerch{display:none}
@@ -1232,6 +1245,15 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <p class="fr-note"><a href="#/partners/join/phase2">Ask to take part</a> in a pilot. What you enter in the demo stays in your browser. Nothing is sent to OpenBatch.</p>
   </div>
   <div class="fr-phone" id="frPhone"><div class="fr-scr"><div class="fr-bar" aria-hidden="true"><i></i></div><img src="img/field-record/clock.webp" alt="Field Record on a phone: a running clock for Truck 3, with Truck 1 and Truck 2 beside it" width="780" height="1532" loading="lazy"><a class="fr-tap" href="field-app/?demo=1#/clock"><span class="btn lime">Try the demo</span></a></div></div>
+  <!-- Icons: Tabler Icons (MIT), github.com/tabler/tabler-icons, adapted. No Apple or Google logos or store badges until the apps are listed. -->
+  <div class="fr-on">
+   <h3>Where you’ll be able to use it</h3>
+   <ul>
+    <li><div class="top2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span class="fr-tag now">Demo ready now</span></div><h4>Web</h4><p>Runs in the browser on a phone, tablet or computer, with nothing to download. Crew accounts are coming soon.</p><a href="field-app/?demo=1#/clock">Try the web demo</a></li>
+    <li><div class="top2"><svg viewBox="3 0 37 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M10.5 5.8h3"/><g transform="translate(18 0)"><path d="M18 3a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2l12 0"/><path d="M9 18h6"/></g></svg><span class="fr-tag">Coming soon</span></div><h4>App for iPhone and iPad</h4><p>We plan to offer Field Record on the App Store.</p><p class="today"><b>Until then:</b> open the web demo in Safari, tap Share, then Add to Home Screen. It opens from its own icon.</p></li>
+    <li><div class="top2"><svg viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M12 6v.01" stroke-width="2.4"/><path d="M10 18h4"/></svg><span class="fr-tag">Coming soon</span></div><h4>App for Android™</h4><p>We plan to offer Field Record on Google Play.</p><p class="today"><b>Until then:</b> open the web demo in Chrome, tap the menu, then Install and create shortcut. It opens from its own icon.</p></li>
+   </ul>
+  </div>
  </div>
 </section>
 
@@ -2273,7 +2295,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
    <div><h4>Evidence</h4><a href="#/research">Research overview</a><a href="#/research/programs">Research Programs</a><a href="#/research/opportunities">Research Opportunities</a><a href="#/research/library">Research Library</a><a href="#/field/record">Field results</a><a href="#/field/carbon">Carbon methodology</a><a href="#/research/revisions">Revision history</a><a href="catalog/">Facts and sources</a></div>
    <div><h4>People</h4><a href="#/partners/about">About &amp; Partners</a><a href="#/partners/join">Get Involved</a><a href="#/speaking">Education</a><a href="#/speaking/invite">Invite David to Speak</a><a href="#/merch">Merch (coming soon)</a><button class="flink" type="button" data-print-ovw>Print / Save as PDF</button></div>
   </div>
-  <div class="legal" id="legal">© 2026 OpenBatch. Partner names and logos indicate project participation only; logos are trademarks of their respective owners and do not imply endorsement of OpenBatch. Products shown are concepts and are not for sale.</div>
+  <div class="legal" id="legal">© 2026 OpenBatch. Partner names and logos indicate project participation only; logos are trademarks of their respective owners and do not imply endorsement of OpenBatch. Products shown are concepts and are not for sale. iPhone, iPad and App Store are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC. Neither company endorses OpenBatch.</div>
  </div>
 </footer>
 <dialog class="figdlg" id="figDlg" aria-labelledby="figDlgT"><div class="in"><button class="qv-x" id="figDlgX" type="button" aria-label="Close full-size view">×</button><img id="figDlgImg" alt=""><div class="cap" id="figDlgCap"></div></div></dialog>
