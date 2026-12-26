@@ -27,3 +27,5 @@ jobs:
         run: node tools/build-dataset.js --check
       - name: Browser acceptance tests (Chromium emulation, not physical devices)
         run: node --no-warnings field-server/test/e2e.cjs --devices
+      - name: Real pour on this phone only (blank start, offline reload, backup, restore)
+        run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2 && node field-server/test/phone-only.cjs

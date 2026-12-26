@@ -18,6 +18,7 @@ const AUTH_DB = 'obfr-auth';
 const PARAMS = new URLSearchParams(location.search);
 const EMBED = PARAMS.has('embed') && window.top !== window.self;
 const DEMO_DB = EMBED ? 'obfr-demo-embed-v1' : 'obfr-demo-v1';
+const LOCAL_DB = 'obfr-phone-v1'; // real pour recorded on this phone only: never sent, never reset
 const EMBED_FRESH_MS = 6 * 36e5; // the sample clocks are relative to when the demo was created
 
 const IC = {
@@ -33,7 +34,7 @@ const TABS = [['clock', 'Clock'], ['spec', 'Specimens'], ['read', 'Readings'], [
 const SPEC_TYPES = { cylinder: ['Cylinder', 'CYL', '4 × 8 in', 'ASTM C39'], beam: ['Beam', 'BEAM', '6 × 6 × 21 in', 'ASTM C78'], prism: ['Shrinkage prism', 'PRISM', '3 × 3 × 11.25 in', 'ASTM C157'], other: ['Other', 'OTH', '', 'Protocol (describe)'] };
 const FIBER = { none: 'No fiber', fiber: 'Contains fiber', unknown: 'Unknown — review required' };
 const CUSTODY = { cast: 'Cast', transfer: 'Transferred', lab_receipt: 'Received at lab', test: 'Tested', disposition: 'Disposed' };
-const SYNC_LABEL = { demo: 'Demo · on this device', pending: 'Pending sync', syncing: 'Syncing', synced: 'Synced', conflict: 'Conflict', failed: 'Failed — retry', refused: 'Refused by service' };
+const SYNC_LABEL = { local: 'On this phone only', demo: 'Demo · on this device', pending: 'Pending sync', syncing: 'Syncing', synced: 'Synced', conflict: 'Conflict', failed: 'Failed — retry', refused: 'Refused by service' };
 const MODULES = {
   finishing: { title: 'Finishing observations (Sheet 3)', fields: [['bleeding', 'Bleeding', 'select', [['', 'Not recorded'], 'Seen', 'None (watched)', 'Not watched (U)']], ['passes', 'Number of passes', 'number', ''], ['gap', 'Unobserved period (from–to)', 'text'], ['crusting', 'Crusting', 'select', [['', 'Not recorded'], 'N none', 'S slight', 'M moderate', 'X severe']], ['stickiness', 'Stickiness', 'select', [['', 'Not recorded'], 'N none', 'S slight', 'M moderate', 'X severe']], ['drag', 'Tool drag', 'select', [['', 'Not recorded'], 'N none', 'S slight', 'M moderate', 'X severe']], ['fibers', 'Exposed fibers', 'select', [['', 'Not recorded'], 'N none', 'S slight', 'M moderate', 'X severe']]] },
   curing: { title: 'Curing and temperature log', fields: [['purpose', 'Purpose', 'select', [['', 'Not recorded'], 'Moisture', 'Thermal']], ['method', 'Curing or protection method', 'select', [['', 'Not recorded'], 'Wet cure (water)', 'Wet burlap', 'Curing compound', 'Plastic sheet', 'Insulated blanket', 'Heated enclosure', 'None', 'Other']], ['startedAt', 'Curing started', 'datetime-local'], ['endedAt', 'Curing ended (blank if ongoing)', 'datetime-local'], ['minF', 'Minimum temperature', 'number', '°F'], ['maxF', 'Maximum temperature', 'number', '°F'], ['location', 'Where measured', 'text'], ['instrument', 'Sensor or logger ID', 'text'], ['rate', 'Rate + unit', 'text'], ['interruptions', 'Interruptions (area, period, cause)', 'text'], ['corrective', 'Corrective action + time', 'text']] },
@@ -56,8 +57,9 @@ const PK = kind => K(kind).filter(e => e.pourId === S.ctx.pourId);
 const byId = id => S.entries.find(e => e.id === id);
 const me = () => S.mode === 'demo'
   ? { userId: 'demo-' + S.demoRole, name: 'Demo ' + M.ROLES[S.demoRole].toLowerCase(), role: S.demoRole }
+  : S.mode === 'local' ? { userId: 'phone-' + S.demoRole, name: S.localName || 'Recorder on this phone', role: S.demoRole }
   : { userId: S.auth.user.id, name: S.auth.user.name, role: S.role };
-const role = () => S.mode === 'demo' ? S.demoRole : S.role;
+const role = () => S.mode === 'pilot' ? S.role : S.demoRole;
 const can = kind => M.can(role(), kind);
 const project = () => byId(S.projectId) || { name: S.mode === 'pilot' ? (S.auth.projects.find(p => p.id === S.projectId) || {}).name : 'Project', tz: DEVICE_TZ };
 const tz = () => project().tz || DEVICE_TZ;
@@ -143,6 +145,7 @@ async function boot() {
   setInterval(tick, 1000);
   const last = localStorage.getItem('obfr.mode');
   if (EMBED || last === 'demo' || (PARAMS.has('demo') && last !== 'pilot')) await startDemo(false);
+  else if (last === 'local') await startLocal();
   else if (last === 'pilot' && S.cfg.apiBase) await resumePilot();
   route();
 }
@@ -173,6 +176,74 @@ async function startDemo(fresh) {
   S.projectId = 'demo-project';
   await restoreCtx();
 }
+// Real pour on this phone only. Starts blank, never syncs, never resets itself. Paper stays the official record.
+async function startLocal() {
+  S.mode = 'local';
+  localStorage.setItem('obfr.mode', 'local');
+  S.store = await openStore(LOCAL_DB);
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch {}
+  await loadAll();
+  S.demoRole = await S.store.meta('demoRole', 'crew_lead');
+  S.localName = await S.store.meta('localName', '');
+  S.lastBackup = await S.store.meta('lastBackupAt', null);
+  S.projectId = await S.store.meta('projectId', null);
+  await restoreCtx();
+}
+async function setupLocal() {
+  const r = await ask({ title: 'Record a real pour on this phone', body: `<p class="sm">Everything is saved <b>only on this phone</b>. Nothing is sent, so it works with no signal. The only copy is here until you back it up, so back up before you leave the site. The paper record stays the official record.</p>
+    ${fld('name', 'Your name (shown on entries and prints)', S.localName || '', 'text', 'required autocomplete="name"')}${fld('project', 'Project', '', 'text', 'required placeholder="Project name"')}`,
+    buttons: [['cancel', 'Cancel'], ['ok', 'Start', 'p']], form: v => !v.name.trim() ? 'Enter your name.' : !v.project.trim() ? 'Name the project.' : null });
+  if (!r) { await leaveMode(); return false; }
+  S.localName = r.vals.name.trim(); await S.store.setMeta('localName', S.localName);
+  const pr = await record('project', { name: r.vals.project.trim(), tz: DEVICE_TZ, units: 'US', pourId: undefined }, { quiet: true });
+  S.projectId = pr.id; await S.store.setMeta('projectId', pr.id);
+  return true;
+}
+async function leaveMode() { if (!EMBED) localStorage.removeItem('obfr.mode'); if (S.store) S.store.close(); S.store = null; S.mode = null; location.hash = '#/start'; route(); }
+ACT.local = async () => {
+  await startLocal();
+  if (!S.projectId && !(await setupLocal())) return;
+  location.hash = '#/clock'; route();
+  if (!K('pour').length) ACT.newPour();
+};
+function backupDue() {
+  if (S.mode !== 'local' || !S.entries.length) return null;
+  const last = S.lastBackup ? Date.parse(S.lastBackup) : 0;
+  const newer = S.entries.filter(e => Date.parse(e.enteredAt || e.eventAt || 0) > last).length;
+  if (!newer) return null;
+  const mins = last ? Math.round((Date.now() - last) / 60e3) : null;
+  return mins == null || mins >= 30 ? { newer, mins } : null;
+}
+const toDataUrl = blob => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+ACT.backup = async () => {
+  const blobs = [];
+  for (const e of S.entries) for (const id of [e.blobId, e.photoBlobId].filter(Boolean)) { const b = await S.store.get('blobs', id); if (b) blobs.push({ id, mime: b.mime, dataUrl: await toDataUrl(b.blob) }); }
+  const data = { schema: 'openbatch.field-record.phone-backup/1', exportedAt: new Date().toISOString(), recorder: S.localName, projectId: S.projectId, entries: S.entries.map(strip), transitions: S.transitions, blobs };
+  const base = `field-record-PHONE-BACKUP-${(project().name || 'project').replace(/[^\w]+/g, '-').slice(0, 30)}-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}`;
+  download(base + '.json', JSON.stringify(data, null, 1), 'application/json');
+  S.lastBackup = data.exportedAt; await S.store.setMeta('lastBackupAt', S.lastBackup);
+  toast(`Backup saved: ${data.entries.length} entries, ${blobs.length} photos. Keep the file somewhere other than this phone.`); render();
+};
+ACT.restore = async () => {
+  const r = await ask({ title: 'Restore from a backup file', body: '<p class="sm">Adds the entries in the file to this phone. Entries already here are kept; nothing is overwritten.</p><label class="fld"><span>Backup file</span><input type="file" name="file" accept="application/json,.json"></label>', buttons: [['cancel', 'Cancel'], ['ok', 'Restore', 'p']], form: v => !(v.file && v.file.size) ? 'Choose the backup file.' : null });
+  if (!r) return;
+  let data; try { data = JSON.parse(await r.vals.file.text()); } catch { return toast('That file is not a Field Record backup.', true); }
+  if (!data || data.schema !== 'openbatch.field-record.phone-backup/1' || !Array.isArray(data.entries)) return toast('That file is not a Field Record backup.', true);
+  const have = new Set(S.entries.map(e => e.id));
+  const add = data.entries.filter(e => e && e.id && !have.has(e.id)).map(e => ({ ...e, _sync: 'local' }));
+  await S.store.putMany('entries', add);
+  for (const b of data.blobs || []) { if (await S.store.get('blobs', b.id)) continue; const blob = await (await fetch(b.dataUrl)).blob(); await S.store.put('blobs', { id: b.id, blob, mime: b.mime }); }
+  if (!S.projectId && data.projectId) { S.projectId = data.projectId; await S.store.setMeta('projectId', S.projectId); }
+  if (!S.localName && data.recorder) { S.localName = data.recorder; await S.store.setMeta('localName', S.localName); }
+  await loadAll(); await restoreCtx(); render();
+  toast(`Restored ${add.length} entr${add.length === 1 ? 'y' : 'ies'}; ${data.entries.length - add.length} were already here.`);
+};
+ACT.wipeLocal = async () => {
+  const r = await ask({ title: 'Delete the record on this phone?', body: `<p>This removes every entry and photo of the real pour from this phone. It cannot be undone. ${S.lastBackup ? 'Last backup ' + esc(dt(S.lastBackup)) + '.' : '<b>There is no backup yet.</b>'}</p>${fld('confirm', 'Type DELETE to confirm')}`, buttons: [['cancel', 'Cancel'], ['ok', 'Delete from this phone', 'danger']], form: v => v.confirm.trim() !== 'DELETE' ? 'Type DELETE to confirm.' : null });
+  if (!r) return;
+  S.store.close(); await deleteStore(LOCAL_DB); S.store = null; S.entries = []; S.projectId = null; S.lastBackup = null;
+  await leaveMode(); toast('Deleted from this phone');
+};
 async function seedDemo() {
   S.store.close(); await deleteStore(DEMO_DB); S.store = await openStore(DEMO_DB);
   const E = sampleEntries();
@@ -279,7 +350,7 @@ async function record(kind, fields, opts = {}) {
     e = { id: M.opaqueId(kind.slice(0, 3) + '_'), kind, projectId: S.projectId, pourId: S.ctx.pourId, createdBy: me(), eventAt: now, enteredAt: now, deviceTz: DEVICE_TZ, source: 'field', ...fields };
   }
   if (Math.abs(S.skew) > 60e3) e.deviceSkewMs = S.skew;
-  e._sync = S.mode === 'demo' ? 'demo' : 'pending';
+  e._sync = S.mode === 'pilot' ? 'pending' : S.mode;
   let op = null;
   if (S.mode === 'pilot') {
     const q = await S.store.queue();
@@ -296,7 +367,7 @@ async function record(kind, fields, opts = {}) {
   const i = S.entries.findIndex(x => x.id === e.id);
   if (i >= 0) S.entries[i] = e; else S.entries.push(e);
   await countQueue();
-  if (!opts.quiet) toast((opts.msg ? opts.msg + ' · ' : '') + (S.mode === 'demo' ? 'Saved on device (demo, never sent)' : 'Saved on device · Pending sync'));
+  if (!opts.quiet) toast((opts.msg ? opts.msg + ' · ' : '') + (S.mode === 'demo' ? 'Saved on device (demo, never sent)' : S.mode === 'local' ? 'Saved on this phone only' : 'Saved on device · Pending sync'));
   if (S.mode === 'pilot' && S.online) setTimeout(() => doSync(true), 300);
   return e;
 }
@@ -419,6 +490,7 @@ function renderLaunch() {
    ${S.locked ? `<p class="banner warn" role="alert">${esc(S.locked)}</p>` : ''}
    <div class="opts">
     <button class="opt" type="button" data-act="demo"><b>Try the sample pour</b><span>A resettable sandbox with fictional records. Nothing you enter is sent anywhere.</span></button>
+    ${EMBED ? '' : `<button class="opt" type="button" data-act="local"><b>Record a real pour on this phone</b><span>Starts blank and works with no signal. Saved only on this phone, never sent. Back up before you leave the site; paper stays the official record.</span></button>`}
     ${pilot ? `<form id="signin" class="opt" style="cursor:auto"><b>Crew sign-in</b><span>For authorized participants of a real project.</span>
       <div style="margin-top:12px">${fld('email', 'Email', '', 'email', 'autocomplete="username" required')}${fld('password', 'Password', '', 'password', 'autocomplete="current-password" required')}</div>
       <div class="err" id="siErr" hidden></div><button class="b l w" type="submit">Sign in</button></form>`
@@ -477,16 +549,18 @@ function paintTop() {
   const ld = d.load;
   const st = ld ? M.LOAD_STATUS_LABEL[M.loadStatus(ld, d.eff)] : '';
   const unsynced = S.queueN;
-  const net = S.mode === 'demo' ? `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="netinfo"><i></i>${S.online ? 'Online' : 'Offline'}<span class="wide"> · not sent</span></button>`
+  const net = S.mode === 'local' ? `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="netinfo"><i></i>${S.online ? 'Online' : 'Offline'}<span class="wide"> · this phone only</span></button>`
+    : S.mode === 'demo' ? `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="netinfo"><i></i>${S.online ? 'Online' : 'Offline'}<span class="wide"> · not sent</span></button>`
     : `<button class="net ${S.online ? 'on' : 'off'}" type="button" data-act="sync" aria-label="${S.online ? 'Online' : 'Offline'}. ${unsynced} unsynced. Sync now"><i></i>${S.syncing ? 'Syncing…' : (S.online ? 'Online' : 'Offline')} · ${unsynced} unsynced</button>`;
-  top.innerHTML = `<div class="r1"><a class="brand" href="${SITE}#/" aria-label="Back to OpenBatch">${MARK}<span class="sr">OpenBatch</span></a><span class="mode ${S.mode}" title="${S.mode === 'demo' ? 'Sample data, never sent' : 'Pilot: real project records'}">${S.mode === 'demo' ? 'DEMO' : 'PILOT'}</span><h1>${esc(TABS.find(x => x[0] === S.tab)?.[1] || 'Field Record')}</h1>${net}<button class="tbtn" type="button" data-act="menu" aria-haspopup="dialog">Menu</button></div>
+  top.innerHTML = `<div class="r1"><a class="brand" href="${SITE}#/" aria-label="Back to OpenBatch">${MARK}<span class="sr">OpenBatch</span></a><span class="mode ${S.mode}" title="${{ demo: 'Sample data, never sent', local: 'Real pour, saved on this phone only', pilot: 'Pilot: real project records' }[S.mode]}">${{ demo: 'DEMO', local: 'PHONE', pilot: 'PILOT' }[S.mode]}</span><h1>${esc(TABS.find(x => x[0] === S.tab)?.[1] || 'Field Record')}</h1>${net}<button class="tbtn" type="button" data-act="menu" aria-haspopup="dialog">Menu</button></div>
    <div class="ctx" role="group" aria-label="Recording context">
     <button type="button" class="pour" data-act="ctx" data-pick="pour"><span>${S.mode === 'demo' ? 'Sample data · ' : ''}${esc(project().name || '')}</span><b>${esc(d.pour ? d.pour.name : 'Choose a pour')}</b></button>
     <button type="button" class="load" data-act="ctx" data-pick="load"><span>Active load</span><b>${esc(loadName(ld))}${st ? ' · ' + st : ''}</b></button>
     <button type="button" data-act="ctx" data-pick="area"><span>Placement area</span><b>${esc(d.area ? d.area.name : 'None chosen')}</b></button>
-    <button type="button" data-act="ctx" data-pick="role"><span>${S.mode === 'demo' ? 'Demo role' : 'Signed in as'}</span><b>${esc(S.mode === 'pilot' ? S.auth.user.name + ' · ' : '')}${esc(M.ROLES[role()])}</b></button>
+    <button type="button" data-act="ctx" data-pick="role"><span>${{ demo: 'Demo role', local: 'Recorder', pilot: 'Signed in as' }[S.mode]}</span><b>${esc(S.mode === 'pilot' ? S.auth.user.name + ' · ' : S.mode === 'local' ? (S.localName || '') + ' · ' : '')}${esc(M.ROLES[role()])}</b></button>
    </div>
    ${S.banner ? `<div class="banner ${S.banner.kind === 'warn' ? 'warn' : ''}" role="status"><span>${esc(S.banner.text)}</span>${S.banner.act ? `<button class="b sm ${S.banner.kind === 'warn' ? '' : 'l'}" type="button" data-act="${S.banner.act}">${esc(S.banner.actText)}</button>` : ''}</div>` : ''}
+   ${(() => { const b = backupDue(); return b ? `<div class="banner warn" role="status"><span>The only copy of this record is on this phone. ${b.mins == null ? 'No backup yet' : 'Last backup ' + b.mins + ' min ago'}; ${b.newer} new entr${b.newer === 1 ? 'y' : 'ies'} since.</span><button class="b sm" type="button" data-act="backup">Back up now</button></div>` : ''; })()}
    ${S.mode === 'pilot' && (S.queueBy.conflict || S.queueBy.refused || S.queueBy.failed) ? `<div class="banner warn" role="status"><span>${[S.queueBy.conflict && S.queueBy.conflict + ' conflict', S.queueBy.refused && S.queueBy.refused + ' refused', S.queueBy.failed && S.queueBy.failed + ' failed'].filter(Boolean).join(' · ')}. Nothing was lost; each entry is still on this device.</span><button class="b sm" type="button" data-act="sync">Sync now</button></div>` : ''}`;
 }
 
@@ -741,6 +815,7 @@ VIEWS.rec = d => {
    <div class="row"><button class="b sm p" type="button" data-act="printSheets">Print in paper sheet order</button><button class="b sm" type="button" data-act="exportCSV">CSV (measurements)</button><button class="b sm" type="button" data-act="exportJSON" data-scope="internal">JSON, internal</button><button class="b sm" type="button" data-act="exportJSON" data-scope="public">JSON, public preview</button><button class="b sm" type="button" data-act="printReport">Printable report (PDF)</button></div>
    <details style="margin-top:10px"><summary class="sm"><b>Public export preview</b></summary><p class="xs mut">${S.mode === 'demo' ? 'Sample data: never for publication.' : 'Only a released revision is published, from the field service, never from this device.'} No names, cost or workforce data, unreleased photos or restricted reports.</p><pre>${esc(JSON.stringify(pub, null, 1))}</pre></details>
   </section>
+  ${S.mode === 'local' ? `<section class="card"><h2>This phone's record</h2><p class="sm">Saved only on this phone and never sent. ${S.lastBackup ? 'Last backup ' + esc(dt(S.lastBackup)) + '.' : '<b>No backup yet.</b>'} A backup file holds every entry and photo; keep it somewhere other than this phone. The paper record stays the official record.</p><div class="row"><button class="b sm p" type="button" data-act="backup">Back up now</button><button class="b sm" type="button" data-act="restore">Restore a backup</button><button class="b sm danger" type="button" data-act="wipeLocal">Delete from this phone</button></div></section>` : ''}
   ${S.mode === 'demo' ? `<section class="card"><h2>Demo</h2><p class="sm">All records here are fictional. Reset returns the sample pour to its starting point.</p><button class="b sm danger" type="button" data-act="resetDemo">Reset the sample pour</button></section>` : ''}`;
 };
 
@@ -922,7 +997,7 @@ document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && 
 ACT.demo = async () => { await startDemo(false); location.hash = '#/clock'; route(); };
 ACT.reload = () => location.reload();
 ACT.signout = () => signOut();
-ACT.netinfo = () => toast('Demo mode: entries are saved on this device only and are never sent, online or offline.');
+ACT.netinfo = () => S.mode === 'local' ? toast('Real pour on this phone only: entries are saved here and never sent. Back up from the menu before you leave the site.') : toast('Demo mode: entries are saved on this device only and are never sent, online or offline.');
 ACT.sync = () => doSync(false);
 ACT.scope = async b => { S.ctx.scope = b.dataset.v; await S.store.setMeta('ctx', S.ctx); render(); };
 ACT.pickLoad = b => setCtx({ loadId: b.dataset.id });
@@ -934,13 +1009,16 @@ ACT.menu = async () => {
   const items = [[SITE + '#/', 'Back to OpenBatch'], [SITE + '#/field', 'View field research'], [SITE + 'platform/#lab', 'OpenBatch Platform']];
   const r = await ask({
     title: 'OpenBatch Field Record', body: `<div class="pick">${items.map(([h, l]) => `<a class="b q" href="${h}">${l}</a>`).join('')}</div>
-    <p class="sm">${S.mode === 'demo' ? 'Demo mode: sample data on this device only.' : `Signed in as ${esc(S.auth.user.name)}. Offline sign-in lasts ${S.cfg.offlineAuthHours} h after the last check with the service.`}</p>
+    <p class="sm">${S.mode === 'local' ? `Real pour recorded by ${esc(S.localName)}, saved on this phone only and never sent. ${S.lastBackup ? 'Last backup ' + esc(dt(S.lastBackup)) + '.' : 'No backup yet.'}` : S.mode === 'demo' ? 'Demo mode: sample data on this device only.' : `Signed in as ${esc(S.auth.user.name)}. Offline sign-in lasts ${S.cfg.offlineAuthHours} h after the last check with the service.`}</p>
     ${EMBED ? '' : `<p class="xs mut">Install: ${S.installEvt ? 'use the Install button below.' : 'on iPhone, Share → Add to Home Screen; on Android, the browser menu → Install app.'} Once opened online, the app works offline.</p>`}`,
-    buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['pw', 'Change password'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
+    buttons: [['field', document.documentElement.classList.contains('fieldmode') ? 'Standard display' : 'Glove and sunlight mode', 'l'], ...(S.installEvt ? [['install', 'Install app', 'l']] : []), ...(S.mode === 'local' ? [['backup', 'Back up now', 'p'], ['restore', 'Restore a backup'], ['name', 'Change your name'], ['leave', 'Close (record stays on this phone)']] : S.mode === 'demo' ? [['leave', 'Leave demo']] : [['sync', 'Sync now', 'p'], ['pw', 'Change password'], ['out', 'Sign out', 'danger']]), ['cancel', 'Close']],
   });
   if (r === 'field') { const on = document.documentElement.classList.toggle('fieldmode'); localStorage.setItem('obfr.fieldMode', on ? '1' : ''); toast(on ? 'Glove and sunlight mode on: larger targets, higher contrast' : 'Standard display'); }
   if (r === 'install') { S.installEvt.prompt(); S.installEvt = null; }
-  if (r === 'leave') { if (!EMBED) localStorage.removeItem('obfr.mode'); S.store.close(); S.store = null; S.mode = null; location.hash = '#/start'; route(); }
+  if (r === 'leave') await leaveMode();
+  if (r === 'backup') ACT.backup();
+  if (r === 'restore') ACT.restore();
+  if (r === 'name') { const n = await ask({ title: 'Your name', body: fld('name', 'Name shown on new entries', S.localName), buttons: [['cancel', 'Cancel'], ['ok', 'Save', 'p']], form: v => !v.name.trim() ? 'Enter your name.' : null }); if (n) { S.localName = n.vals.name.trim(); await S.store.setMeta('localName', S.localName); render(); } }
   if (r === 'sync') doSync(false);
   if (r === 'out') signOut();
   if (r === 'pw') changePassword();
@@ -960,10 +1038,10 @@ ACT.ctx = async b => {
   if (k === 'pour') body = `<div class="pick">${K('pour').map(p => `<button type="button" value="${p.id}" data-pickv="${p.id}" aria-pressed="${p.id === S.ctx.pourId}"><span><b>${esc(p.name)}</b><br><span>${esc(M.localDate(p.date || p.eventAt, tz()))} · ${esc(M.STATE_LABEL[p.state || 'draft'])}</span></span></button>`).join('')}</div>${can('pour') ? '<button class="b sm" type="button" data-pickv="__new">Set up a new pour</button>' : ''}`;
   if (k === 'load') body = `<p class="sm mut">Every specimen, reading and event you save goes to the active load until you change it here.</p><div class="pick">${d.loads.map(l => `<button type="button" data-pickv="${l.id}" aria-pressed="${l.id === S.ctx.loadId}"><span><b>${esc(loadName(l))}</b><br><span>Ticket ${esc(l.ticketId || '—')} · batch ${esc(l.batchId || '—')}</span></span><span>${esc(M.LOAD_STATUS_LABEL[M.loadStatus(l, d.eff)])}</span></button>`).join('')}</div>`;
   if (k === 'area') body = `<p class="sm mut">One load can feed several areas and one area can take several loads.</p><div class="pick">${d.areas.map(a => `<button type="button" data-pickv="${a.id}" aria-pressed="${a.id === S.ctx.areaId}"><span><b>${esc(a.name)}</b><br><span>${esc(a.areaFt2)} ft² × ${esc(a.thicknessIn)} in · loads ${M.areaLoads(a.id, d.eff).map(id => loadName(loadById(id))).join(', ') || 'none yet'}</span></span></button>`).join('')}</div>${can('area') ? '<button class="b sm" type="button" data-pickv="__newArea">Add placement area</button>' : ''}`;
-  if (k === 'role') body = S.mode === 'demo'
-    ? `<p class="sm mut">Sandbox only. In a real project your role comes from your project membership and cannot be picked here.</p><div class="pick">${Object.entries(M.ROLES).map(([r, n]) => `<button type="button" data-pickv="${r}" aria-pressed="${r === S.demoRole}"><b>${esc(n)}</b></button>`).join('')}</div>`
+  if (k === 'role') body = S.mode !== 'pilot'
+    ? `<p class="sm mut">${S.mode === 'local' ? 'Pick the role you are recording as. Each role sees the entries it is allowed to make.' : 'Sandbox only. In a real project your role comes from your project membership and cannot be picked here.'}</p><div class="pick">${Object.entries(M.ROLES).map(([r, n]) => `<button type="button" data-pickv="${r}" aria-pressed="${r === S.demoRole}"><b>${esc(n)}</b></button>`).join('')}</div>`
     : `<p class="sm">${esc(S.auth.user.name)}</p><div class="pick">${S.auth.projects.flatMap(p => p.roles.map(r => `<button type="button" data-pickv="${p.id}|${r}" aria-pressed="${p.id === S.projectId && r === S.role}"><span><b>${esc(M.ROLES[r])}</b><br><span>${esc(p.name)}</span></span></button>`)).join('')}</div><p class="xs mut">Only roles granted to you for each project are listed.</p>`;
-  const dlg = ask({ title: { pour: 'Choose pour', load: 'Choose active load', area: 'Choose placement area', role: S.mode === 'demo' ? 'Demo role' : 'Project and role' }[k], body, buttons: [['cancel', 'Close']] });
+  const dlg = ask({ title: { pour: 'Choose pour', load: 'Choose active load', area: 'Choose placement area', role: { demo: 'Demo role', local: 'Your role' }[S.mode] || 'Project and role' }[k], body, buttons: [['cancel', 'Close']] });
   const el = $('dialog:last-of-type');
   el.addEventListener('click', async ev => {
     const p = ev.target.closest('[data-pickv]'); if (!p) return;
@@ -973,7 +1051,7 @@ ACT.ctx = async b => {
     if (k === 'pour') await setCtx({ pourId: v });
     if (k === 'load') await setCtx({ loadId: v });
     if (k === 'area') await setCtx({ areaId: v });
-    if (k === 'role' && S.mode === 'demo') { S.demoRole = v; await S.store.setMeta('demoRole', v); delete S.drafts.rating; render(); announce('Demo role: ' + M.ROLES[v]); }
+    if (k === 'role' && S.mode !== 'pilot') { S.demoRole = v; await S.store.setMeta('demoRole', v); delete S.drafts.rating; render(); announce('Demo role: ' + M.ROLES[v]); }
     if (k === 'role' && S.mode === 'pilot') { const [pid, r] = v.split('|'); S.auth.projectId = pid; S.auth.role = r; await saveAuth(S.auth); await enterPilot(pid, r); render(); doSync(true); }
   });
   await dlg;
@@ -1604,7 +1682,7 @@ ACT.printSheets = () => {
 };
 ACT.printReport = () => {
   const d = D(); const items = M.openItems(itemsInput(d));
-  const rev = S.mode === 'pilot' ? 'rev ' + (d.pour._rev || '—') : 'demo';
+  const rev = S.mode === 'pilot' ? 'rev ' + (d.pour._rev || '—') : S.mode === 'local' ? 'this phone only' : 'demo';
   printView(`<h1>${S.mode === 'demo' ? 'SAMPLE · ' : ''}${esc(d.pour.name)}</h1><p>${esc(project().name)}${d.pour.pourCode ? ' · Pour ID ' + esc(d.pour.pourCode) : ''} · ${esc(M.localDate(d.pour.date || d.pour.eventAt, tz()))} · ${esc(M.STATE_LABEL[d.pour.state || 'draft'])} · ${esc(rev)} · printed ${esc(dt(new Date().toISOString()))}</p>
    <p>Delivery: ${esc(d.pour.deliveryMode)} · Mix: ${esc(d.pour.mixRevision || '—')} · Methods: as listed per entry · Rubric ${esc(M.RUBRIC.id)} ${esc(M.RUBRIC.version)} (${esc(M.RUBRIC.status)})</p>
    <h2>Open items (${items.length})</h2><table><tr><th>Severity</th><th>Item</th></tr>${items.map(i => `<tr><td>${esc(i.severity)}</td><td>${esc(i.text)}</td></tr>`).join('')}</table>

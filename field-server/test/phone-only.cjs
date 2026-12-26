@@ -1,0 +1,41 @@
+const { chromium } = require('playwright'); const assert = require('node:assert/strict'); const fs = require('fs');
+const BASE = process.argv[2] || process.env.FIELD_BASE || 'http://127.0.0.1:8765'; const OUT = process.argv[3] || '';
+(async () => { const b = await chromium.launch(); const errs = [];
+ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: OUT ? 2 : 1, isMobile: true, hasTouch: true, acceptDownloads: true });
+ const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => { errs.push('native ' + d.message()); d.dismiss(); });
+ const dlg = () => p.locator('dialog[open]').last();
+ await p.goto(BASE + '/field-app/'); await p.click('text=Record a real pour on this phone'); await dlg().waitFor();
+ if (OUT) await p.screenshot({ path: OUT + '1-start.png' });
+ await dlg().locator('input[name=name]').fill('Kevin test'); await dlg().locator('input[name=project]').fill('Trial project'); await dlg().locator('button[value=ok]').click();
+ await dlg().waitFor(); assert.match(await dlg().innerText(), /Set up a pour/);
+ await dlg().locator('input[name=name]').fill('Monday trial pour'); await dlg().locator('input[name=areaName]').fill('Driveway'); await dlg().locator('input[name=areaFt2]').fill('600'); await dlg().locator('input[name=thicknessIn]').fill('5');
+ await dlg().locator('button[value=ok]').click(); await p.waitForTimeout(400);
+ assert.match(await p.locator('.mode').innerText(), /PHONE/);
+ assert.equal((await p.locator('body').innerText()).includes('Sample'), false, 'no sample data');
+ await p.click('[data-act=newLoad]'); await dlg().waitFor(); await dlg().locator('input[name=yd3]').fill('9'); await dlg().locator('button[value=ok]').click(); await p.waitForTimeout(300);
+ assert.match(await p.locator('.clock').innerText(), /Truck 1 · batch ID 1-1/);
+ await ctx.setOffline(true);
+ await p.reload(); await p.waitForSelector('#shell'); assert.match(await p.locator('.clock').innerText(), /Truck 1/, 'survives reload offline');
+ assert.match(await p.locator('.net').innerText(), /Offline/);
+ const banner = await p.locator('.banner.warn').innerText(); assert.match(banner, /only copy[\s\S]*No backup yet/);
+ if (OUT) await p.screenshot({ path: OUT + '2-clock-offline.png' });
+ const [dl] = await Promise.all([p.waitForEvent('download'), p.click('.banner.warn [data-act=backup]')]);
+ const path = await dl.path(); const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+ assert.equal(data.schema, 'openbatch.field-record.phone-backup/1'); assert.ok(data.entries.some(e => e.kind === 'load'));
+ await p.waitForTimeout(300); assert.equal(await p.locator('.banner.warn').count(), 0, 'banner gone after backup');
+ await ctx.setOffline(false);
+ // demo stays separate
+ await p.goto(BASE + '/field-app/?demo=1#/clock'); await p.waitForSelector('#shell'); assert.match(await p.locator('.mode').innerText(), /DEMO/);
+ await p.click('[data-act=menu]'); await dlg().locator('button[value=leave]').click(); await p.waitForTimeout(300);
+ await p.click('text=Record a real pour on this phone'); await p.waitForSelector('#shell'); assert.match(await p.locator('.clock').innerText(), /Truck 1/, 'real record kept after visiting the demo');
+ await p.goto(BASE + '/field-app/#/rec'); await p.waitForSelector('#shell');
+ if (OUT) { await p.locator('text=This phone\'s record').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -200)); await p.screenshot({ path: OUT + '3-record-backup.png' }); }
+ // restore into a wiped phone
+ await p.click('[data-act=wipeLocal]'); await dlg().locator('input[name=confirm]').fill('DELETE'); await dlg().locator('button[value=ok]').click(); await p.waitForTimeout(400);
+ await p.click('text=Record a real pour on this phone'); await dlg().waitFor(); await dlg().locator('input[name=name]').fill('Kevin test'); await dlg().locator('input[name=project]').fill('Trial project'); await dlg().locator('button[value=ok]').click();
+ await dlg().waitFor(); await dlg().locator('button[value=cancel]').click(); await p.waitForTimeout(200);
+ await p.click('[data-act=menu]'); await dlg().locator('button[value=restore]').click(); await dlg().waitFor();
+ await dlg().locator('input[name=file]').setInputFiles(path); await dlg().locator('button[value=ok]').click(); await p.waitForTimeout(600);
+ assert.ok((await p.locator('.toast').innerText()).match(/Restored \d+ entr/));
+ await p.goto(BASE + '/field-app/#/clock'); await p.waitForSelector('#shell'); assert.match(await p.locator('.clock').innerText(), /Truck 1/, 'restored');
+ console.log('OK', errs); await b.close(); })().catch(e => { console.error('FAIL', e.message.split('\n').slice(0, 4).join(' | ')); process.exit(1); });
