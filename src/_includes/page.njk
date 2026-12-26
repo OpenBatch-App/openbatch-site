@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={{ build.css }}">
-{% if section == "home" %}<script>try{if(sessionStorage.obSeen)document.documentElement.classList.add('mv-seen')}catch(e){}</script>
+{% if section == "home" %}<style>html.ob-cover{overflow:hidden}html.ob-cover::before{content:"";position:fixed;inset:0;z-index:8999;background:#06140F}</style><script>{% include "opening-start.js" %}</script>
+<script>try{if(sessionStorage.obSeen)document.documentElement.classList.add('mv-seen')}catch(e){}</script>
 {% endif %}</head>
 <body>
 {% include "header.html" %}

@@ -3,7 +3,7 @@ const prerender = require('./tools/prerender.js');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'img', 'media', 'catalog', 'map', 'platform', 'field-app',
-  'capacity-scene', 'cornerstone-scene', 'explain-scene', 'field-guide', 'glasses-scene', 'home-scene', 'learn-scene', 'merch-zoom', 'products-3d',
+  'capacity-scene', 'cornerstone-scene', 'explain-scene', 'field-guide', 'glasses-scene', 'home-scene', 'learn-scene', 'merch-zoom', 'opening', 'products-3d',
   'questions-scene', 'route-scene', 'scene-fx', 'site-scene', 'stages-scene', 'start-scene', 'status-scene'];
 
 module.exports = config => {

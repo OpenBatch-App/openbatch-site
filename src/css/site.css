@@ -1137,3 +1137,19 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @keyframes mvPan{from{transform:scale(1.09) translateX(1.5%)}}
 .ldt{font-size:clamp(24px,2.6vw,32px);margin:6px 0 12px}
 [data-page=missing] .in{padding-block:40px 80px}
+
+/* home: "What are you looking for?" */
+.obf{padding:0 max(5vw,16px) clamp(36px,4vw,56px)}
+.obf-in{max-width:1240px;margin:0 auto;border-top:1px solid #2F5A50;padding-top:clamp(28px,3vw,40px)}
+.obf h2{color:#fff}
+.obf form{position:relative;display:flex;align-items:center;gap:8px;max-width:640px;margin-top:16px;background:#F7F7F2;border-radius:999px;padding:6px 6px 6px 20px}
+.obf form:focus-within{outline:3px solid #BDEB73;outline-offset:3px}
+.obf svg{flex:none}
+.obf input{flex:1;min-width:0;height:44px;border:0;background:none;outline:0;color:#182523;font:500 17px "Noto Sans",Arial,sans-serif}
+.obf input::placeholder{color:#52635D}
+.obf form button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#123B32;color:#fff;font:700 15px "Noto Sans",Arial,sans-serif;cursor:pointer}
+.obf ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.obf li a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4A6E66;color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+.obf li a:hover,.obf li.top a{background:#BDEB73;border-color:#BDEB73;color:#182523}
+.obf p{margin:12px 0 0;color:#DDE6E2;font-size:15px}
+.obf p:empty{display:none}
