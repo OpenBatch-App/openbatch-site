@@ -8,5 +8,5 @@
   { "name": "Speaking", "url": "/speaking/", "links": [
     ["Speaker profile", "/speaking/#profile"], ["Presentation topics", "/speaking/#topics"], ["Invite David to Speak", "/speaking/#invite"] ] },
   { "name": "About", "url": "/partners/", "links": [
-    ["OpenBatch and partners", "/partners/#about"], ["Where to start", "/start/"], ["Videos", "/videos/"], ["Watch the film", "/film/"], ["Merch (coming soon)", "/merch/"], ["Get Involved", "/partners/#join"] ] }
+    ["OpenBatch and partners", "/partners/#about"], ["Where to start", "/start/"], ["Videos", "/videos/"], ["Watch the film", "/film/"], ["OpenMerch (coming soon)", "/merch/"], ["Get Involved", "/partners/#join"] ] }
 ]
