@@ -9,7 +9,7 @@
  ],
  "contact": "https://openbatch.app/partners/#join",
  "howChecked": "Every entry is matched by script to wording published on openbatch.app, and every test figure is read from the public dataset. That shows the entry agrees with OpenBatch’s own record. It is not an independent check of the test results.",
- "dataset": "OB-DS-PE1 revision 1.8",
+ "dataset": "OB-DS-PE1 revision 1.9",
  "usageRules": [
   "Give each figure with its test age and its status. “Under review” means the source record is still being checked.",
   "Do not state a carbon reduction for OpenBatch or Point Edwards. None is currently claimed.",
