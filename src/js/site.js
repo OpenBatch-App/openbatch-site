@@ -76,8 +76,14 @@ put('#contrib',OB.contributors.map(([n,r])=>`<div>${esc(n)}${r?`<span>${esc(r)}<
 /* ---------- speaking inquiry: opens the visitor's email app, addressed to SPEAK_TO ---------- */
 const SPEAK_TO=()=>OBaddr('g');
 $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.topic;setTimeout(()=>{$('#s-topic').value=v},0)}));
+/* audience picker: shows one panel at a time and notes the choice on the inquiry form */
+if($('#audience')){const chips=$$('.aud-chips .chip'),panels=$$('.aud-p');
+ $('.aud-chips').hidden=false;panels.forEach(p=>p.hidden=true);
+ chips.forEach((c,i)=>c.addEventListener('click',()=>{const on=c.getAttribute('aria-pressed')!=='true';
+  chips.forEach((x,k)=>x.setAttribute('aria-pressed',on&&k===i));panels.forEach((p,k)=>p.hidden=!(on&&k===i));
+  $('#s-aud').value=on?panels[i].dataset.aud:''}))}
 const spkLines=()=>{const f=id=>$('#'+id).value.trim();const sel=$('#s-topic');const topic=sel.value?sel.options[sel.selectedIndex].text:'';
- return {subject:'Speaking inquiry: '+(f('s-org')||f('s-name')),lines:['Name: '+f('s-name'),'Organization: '+(f('s-org')||'—'),'Email: '+f('s-email'),'Event date: '+(f('s-date')||'—'),'Location: '+(f('s-loc')||'—'),'Audience size: '+($('#s-size').value||'—'),'Format: '+($('#s-fmt').value||'—'),'Preferred topic: '+(topic||'—'),'','Message:',f('s-msg')]}};
+ return {subject:'Speaking inquiry: '+(f('s-org')||f('s-name')),lines:['Name: '+f('s-name'),'Organization: '+(f('s-org')||'—'),'Email: '+f('s-email'),'Event date: '+(f('s-date')||'—'),'Location: '+(f('s-loc')||'—'),'Audience: '+($('#s-aud').value||'—'),'Audience size: '+($('#s-size').value||'—'),'Format: '+($('#s-fmt').value||'—'),'Preferred topic: '+(topic||'—'),'','Message:',f('s-msg')]}};
 if($('#spkForm')){
 $('#spkForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#spkOut');
  if(!OBform.check([['s-name',v=>v?'':'Please add your name.'],['s-email',OBform.emailErr],['s-msg',v=>v?'':'Please add a short message about your event.']],out))return;
