@@ -48,10 +48,10 @@ scripts: ["openterms/terms.js"]
  <div class="in">
   <div>
    <h2 id="h-ots" tabindex="-1">Share what you know</h2>
-   <p>A term and a sentence about where you heard it are enough. Use your own words. You don’t need an account.</p>
+   <p>A term and a sentence about where you heard it are enough. Use your own words. You don’t need an account, and you can be credited by name if we publish it.</p>
    <div class="ot-ask" id="otAsk"><b>This week’s question</b><p>When someone says a mix is sticky, what did you see under the tool?</p><small>Tell us your trade, region, the task and what you saw. An observation isn’t a diagnosis.</small><button class="btn lime" id="otAnswer" type="button" hidden>Answer this one</button></div>
    <h3>What happens next</h3>
-   <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>Technical claims need a source. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only after review, and only with your permission.</span></li></ol>
+   <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>Technical claims need a source. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only after review, and only with your permission. Your name and link go beside the entry if you ask for credit.</span></li></ol>
    <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerms is an OpenBatch project. It is not a standard and does not replace one.</p>
   </div>
   <div>
@@ -63,8 +63,17 @@ scripts: ["openterms/terms.js"]
     <label class="full">Your explanation, question or change<textarea id="ot-body" maxlength="1800" rows="5" required></textarea></label>
     <label>Trade, region or language (optional)<input id="ot-trade" maxlength="100"></label>
     <label>Source, edition and section (optional)<input id="ot-source" maxlength="320"></label>
-    <label>Your email, never published<input id="ot-email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
-    <label>Public credit (optional)<input id="ot-credit" maxlength="80" placeholder="Blank means no credit"></label>
+    <label class="full">Your email, never published<input id="ot-email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+    <fieldset class="full ot-credit">
+     <legend>Would you like public credit if we publish it?</legend>
+     <div class="ot-pick"><label><input type="radio" name="credit" id="ot-credit-no" value="no" checked><span>No, keep me anonymous</span></label><label><input type="radio" name="credit" id="ot-credit-yes" value="yes"><span>Yes, credit me</span></label></div>
+     <div class="ot-who" id="otWho" hidden>
+      <label>Name to show<input id="ot-cname" maxlength="80" autocomplete="name"></label>
+      <label>Trade or company (optional)<input id="ot-crole" maxlength="80" placeholder="Cement finisher"></label>
+      <label class="full">LinkedIn or website link (optional)<input id="ot-clink" maxlength="200" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="linkedin.com/in/yourname"></label>
+      <p class="full ot-prev" id="otPrev"></p>
+     </div>
+    </fieldset>
     <div class="full"><label class="ot-ok"><input id="ot-consent" type="checkbox" required><span id="otConsentT">I wrote this or have permission to share it. OpenBatch may use it for editorial research and will ask me before publishing it.</span></label></div>
     <p class="full sm formnote">{% if inquiry.key %}Your contribution goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.{% else %}This opens your email app. Review the draft and press Send there to complete your contribution.{% endif %}</p>
     <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send for review{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="otCopy">Copy contribution</button></div>
