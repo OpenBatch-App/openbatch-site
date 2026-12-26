@@ -3,18 +3,14 @@
    player in explain-scene/scene.js; with reduced motion the finished pictures are shown.
    Every figure, asterisk and caution is drawn from the first frame: only bars, tools and pages move, so no figure is ever seen
    without its mark. The strengths come from OB in index.html. Pages in the last picture never get a check mark while records are open.
-   Figures, trees and colours come from home-scene/scene.js. */
+   The first picture is a film (crew.mp4, still crew.webp) made by tools/film-learn.py. Colours come from home-scene/scene.js. */
 (()=>{
 const K=window.__obKit,player=window.__obPlayer,list=document.querySelector('#learned .learn'),home=document.querySelector('#homeScene defs');
-const need=document.querySelector('#learned .needs');
+const here=document.currentScript.src.replace(/[^/]*$/,'');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
-/* what is still needed: the line reaches each open ring once, and the rings stay open */
-if(need&&'IntersectionObserver'in window&&!reduce.matches){need.classList.add('wait');
- new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();need.classList.replace('wait','go')}},{threshold:.5}).observe(need)}
-
 if(!K||!player||!list||!home)return;
-const{PAL,G,FIG,figure,pose}=K,W=540,H=290;
+const{G}=K,W=540,H=290;
 /* the kit draws with ids that start hs-; they are renamed because its own gradients are hidden with the home page */
 const own=s=>s.replaceAll('hs-','ln-');
 const f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
@@ -24,38 +20,27 @@ const text=(x,y,t,size,fill,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sa
 const mid='text-anchor="middle"',MARK='#EE9A63';
 const op=(e,v)=>e.setAttribute('opacity',f(clamp(v)*100)/100);
 
-/* ---------- 1: familiar finishing, one mason and three tools ---------- */
-const X0=150,X1=580,SF=262,SB=214,SK=40,MX=78,MY=268,MS=.95;
-const quad=(a,b)=>`M${f(a)} ${SF}H${f(b)}L${f(b+SK)} ${SB}H${f(a+SK)}z`;
-const STEPS=[['Float',16,84],['Edge',108,78],['Broom',194,96]];
-const crew={note:'Illustration',name:'finishing with familiar tools',
- label:'Animated illustration. As the sun moves across the sky, one mason finishes a fresh slab with three familiar long-handled tools in turn: a float, an edger and a broom.',
- start:{x:0,k:0,fl:0,ed:0,br:0,sun:0},end:{x:0,k:3,fl:1,ed:1,br:1,sun:1},
- art(){return`<rect width="${W}" height="${H}" fill="url(#hs-sky)"/><circle id="hs-sun" r="21" fill="#FFF3CC"/>${K.cloud(420,58,.5)}
-<path d="M0 176Q80 132 170 158T350 142T540 150V210H0z" fill="#93B0A4"/>${[18,150,186,300,352,392,470,522].map((x,i)=>`<g transform="translate(${x} 196)">${K.firArt([78,58,84,60,92,66,82,70][i],['#5F8A6B','#35594A'])}</g>`).join('')}
-<path d="M0 194H${W}V${H}H0z" fill="#B3A889"/>${times(46,()=>`<ellipse cx="${f(rr(0,W))}" cy="${f(rr(200,H))}" rx="${f(rr(1,3))}" ry="1.2" fill="${rnd()<.5?'#978C70':'#CDC3A6'}"/>`)}
-<path d="${quad(X0,X1)}" fill="#7F8984"/>${times(17,()=>{const u=rr(.1,.9),x=mix(X0,X1,rnd())+SK*u;return`<ellipse cx="${f(x)}" cy="${f(SF-(SF-SB)*u)}" rx="${f(rr(12,34))}" ry="${f(rr(1.6,3.6))}" fill="#C4DADB" opacity=".5"/>`})}
-<path id="hs-fin" fill="#BEC5BE"/><clipPath id="hs-brc"><path id="hs-brp"/></clipPath><g clip-path="url(#hs-brc)">${times(15,i=>{const y=SF-2-i*3.2;return`<path d="M${X0} ${f(y)}H${W}" stroke="${i%2?'#EEF1EB':'#8B958F'}" stroke-width="1.3" opacity=".75"/>`})}</g>
-<path d="M${X0+SK} ${SB}H${W}" stroke="${PAL.wood[2]}" stroke-width="3"/><path d="M${X0} ${SF}L${X0+SK} ${SB}" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M${X0-3} ${SF}H${W}V${SF+11}H${X0-3}z" fill="${G('wood')}"/><path d="M${X0-3} ${SF}H${W}" stroke="#F0CD9A" stroke-width="1.6"/><path id="hs-edge" stroke="#F7F9F4" stroke-width="4" stroke-linecap="round"/>
-<g id="hs-t0"><path d="M-24 15H-2L24 -15H2z" fill="${G('steel')}" stroke="#59645F" stroke-width="1.2"/></g>
-<g id="hs-t1"><path d="M-15 5H9L15 -5H-9z" fill="${G('steel')}" stroke="#59645F" stroke-width="1.2"/><path d="M-15 5H9v4H-15z" fill="#59645F"/></g>
-<g id="hs-t2"><path d="M-19 21L15 -19l5 2L-14 25z" fill="#3B2B1C"/><path d="M-19 14L15 -26l6 0L-13 17z" fill="${G('wood')}"/></g>
-<g transform="translate(${MX} ${MY}) scale(${MS})">${figure('ln1',1,{hat:1,glove:'glove',boots:'rubber',skin:'s2',pants:'denim',beard:1,hair:'#17110E'})}</g>
-${STEPS.map(([t,x,w],i)=>`<g id="hs-c${i}"><rect x="${x}" y="14" width="${w}" height="36" rx="7"/>${text(x+w/2,39.5,t,22,'currentColor',mid)}</g>`).join('')}`},
- wire(el){const g=k=>el['ln1'+k];FIG.ln1.el={root:el.ln1,t:g('t'),hd:g('hd'),ab:g('ab'),af:g('af'),lb:g('lb'),lf:g('lf'),hbe:g('hb'),hfe:g('hf'),fbe:g('fb'),ffe:g('ff'),sh:g('sh'),tool:g('tool')};
-  g('tool').innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>'},
- draw(s){const e=this.el,k=Math.min(2,Math.floor(s.k)),hx=mix(228,506,s.x),hy=k===1?257:238;
-  e.sun.setAttribute('transform',`translate(${f(mix(320,500,s.sun))} ${f(78-34*Math.sin(Math.PI*mix(.15,.8,s.sun)))})`);
-  const to=p=>mix(W+30,X0,p);
-  e.fin.setAttribute('d',s.fl>0?quad(to(s.fl),X1):'M0 0');e.edge.setAttribute('d',s.ed>0?`M${f(to(s.ed))} ${SF-2}H${W}`:'M0 0');
-  e.brp.setAttribute('d',s.br>0?quad(to(s.br),X1):'M0 0');
-  for(const i of[0,1,2]){e['t'+i].style.display=i===k?'':'none';e['t'+i].setAttribute('transform',`translate(${f(hx)} ${hy})`);
-   const on=s.k<3&&i===k,c=e['c'+i];c.firstChild.setAttribute('fill',on?'#BDEB73':'#123B32');c.setAttribute('color',on?'#123B32':'#FFFFFF')}
-  const P=[(hx-MX)/MS,(hy-MY-3)/MS],hd=[mix(30,50,s.x),mix(-96,-95,s.x)],dx=hd[0]-P[0],dy=hd[1]-P[1],n=Math.hypot(dx,dy),at=q=>[P[0]+dx/n*q,P[1]+dy/n*q],b=at(424);
-  for(const c of FIG.ln1.el.tool.children)c.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(b[0])} ${f(b[1])}`);
-  pose('ln1',{hip:[mix(0,10,s.x),-79],lean:mix(3,17,s.x),head:mix(5,-4,s.x),hf:at(n-8),hb:at(n+18),ff:[24,0],fb:[-20,-2]})},
- plan(tl){const T=(o,d,at,ease='inOutSine')=>tl.add(this.s,{...o,duration:d,ease},at);
-  T({sun:1},10200,300,'linear');['fl','ed','br'].forEach((v,i)=>{const t=400+i*3400;T({x:1},1300,t);T({x:0},1700,t+1350);T({[v]:1},1700,t+1350);T({k:i+1},10,t+3150,'linear')})}};
+/* ---------- 1: familiar finishing, one mason and three tools: a film rendered by tools/film-learn.py ---------- */
+const crew={label:'Animated illustration, a small model of the job. One mason finishes a fresh slab beside a hedge with three familiar long-handled tools in turn: a float, an edger and a broom.',
+ /* the label that lights from each second of the film on; these are the cuts in SHOTS in tools/film-learn.py */
+ steps:[['Float',0],['Edge',3.1],['Broom',5.7]]};
+const ICON={run:'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',wait:'M3 1.5v11l9.5-5.5z',held:'M3 1.5v11l9.5-5.5z',done:'M7 1.2V-1l4.2 3.4L7 5.8V3.4A3.9 3.9 0 1 0 10.9 7.3h2.2A6.1 6.1 0 1 1 7 1.2z'},WORD={run:'Pause',wait:'Play',held:'Play',done:'Replay'};
+/* takes its turn in the group like the drawn pictures; the still is the last frame, and stays if the film can't play */
+function film(o){let v=null,mode='wait',seen=false,near=false;const G=o.group,chips=[...o.view.querySelectorAll('.ln-steps span')];G.push(o);
+ const next=()=>{clearTimeout(G.t);G.t=setTimeout(()=>G.forEach(x=>x.auto()),200)};
+ const mark=()=>{o.btn.hidden=mode==='off';if(mode==='off')return;const m=mode==='wait'&&reduce.matches?'done':mode;o.btn.setAttribute('aria-label',`${WORD[m]} animation: finishing with familiar tools`);o.btn.querySelector('path').setAttribute('d',ICON[m])};
+ const light=t=>{let on=-1;if(t!==null)crew.steps.forEach((c,i)=>{if(t>=c[1])on=i});chips.forEach((c,i)=>c.classList.toggle('on',i===on))};
+ const tick=()=>{if(mode!=='run')return;light(v.currentTime);requestAnimationFrame(tick)};
+ const drop=()=>{if(v)v.remove();mode='off';light(null);mark();next()};
+ const load=()=>{if(v||mode==='off')return;v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.disableRemotePlayback=true;v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.src=here+'crew.mp4';
+  v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('ended',()=>{mode='done';light(null);mark();next()});v.addEventListener('error',drop);o.view.querySelector('img').after(v)};
+ const play=()=>{if(mode==='off')return;load();if(mode==='done')v.currentTime=0;mode='run';mark();v.play().then(tick).catch(()=>{if(mode==='run'){mode='held';mark();next()}})};
+ o.busy=()=>mode==='run'&&seen;o.auto=()=>{if(mode==='wait'&&near&&!reduce.matches&&!G.held&&!G.some(x=>x.busy()))play()};
+ o.btn.addEventListener('click',()=>{if(mode==='run'){v.pause();mode='held';G.held=true;mark()}else{seen=true;play()}});
+ mark();if(!('IntersectionObserver'in window))return;
+ new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!reduce.matches)load()}},{rootMargin:'700px'}).observe(o.view);
+ new IntersectionObserver(es=>{const r=es[es.length-1];seen=r.isIntersecting;near=r.intersectionRatio>=.55;if(mode==='run')seen?v.play().catch(()=>{}):v.pause();next()},{threshold:[0,.55]}).observe(o.view);
+ reduce.addEventListener('change',()=>{if(reduce.matches&&mode==='run'){v.pause();mode='held'}mark()})}
 
 /* ---------- 2: strength against the study target ---------- */
 const psi=OB.phase1.results.filter(r=>/^strength-day-(7|28|59)$/.test(r.id)),DX=d=>66+d*7.15,BY=242,PY=v=>BY-v*.0405,CW=27,num=n=>n.toLocaleString('en-US');
@@ -118,8 +103,45 @@ ${DOC.map((d,i)=>`${text(CXS[i],186,d[0],21,'#182523',mid)}${text(CXS[i],210,d[1
 const BTN='<button class="pausebtn" type="button" hidden aria-label="Play animation"><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor"/></svg></button>';
 const group=[];list.classList.add('ln');
 [crew,strength,prism,checks].forEach((sc,i)=>{const li=list.children[i],box=document.createElement('div');box.className='ln-pic';
- box.innerHTML=`<svg role="img" viewBox="0 0 ${W} ${H}"></svg><div class="ln-bar"><small>${sc.note}</small>${BTN}</div>`;
- const svg=box.firstChild;svg.setAttribute('aria-label',sc.label);svg.innerHTML=own((i?'':`<defs>${home.innerHTML}</defs>`)+sc.art());
- sc.el={};for(const e of svg.querySelectorAll('[id^="ln-"]'))sc.el[e.id.slice(3)]=e;if(sc.wire)sc.wire(sc.el);
- li.prepend(box);sc.view=svg;sc.btn=box.querySelector('button');sc.note=()=>{};sc.group=group;player(sc)});
+ box.innerHTML=(i?`<svg role="img" viewBox="0 0 ${W} ${H}"></svg>`:`<div class="ln-film"><img src="${here}crew.webp" width="1080" height="580" loading="lazy"><p class="ln-steps" aria-hidden="true">${crew.steps.map(c=>`<span>${c[0]}</span>`).join('')}</p></div>`)+`<div class="ln-bar"><small>${sc.note||'Illustration'}</small>${BTN}</div>`;
+ sc.view=box.firstChild;sc.btn=box.querySelector('button');sc.group=group;li.prepend(box);
+ if(!i){sc.view.firstChild.alt=sc.label;film(sc);return}
+ const svg=sc.view;svg.setAttribute('aria-label',sc.label);svg.innerHTML=own((i>1?'':`<defs>${home.innerHTML}</defs>`)+sc.art());
+ sc.el={};for(const e of svg.querySelectorAll('[id^="ln-"]'))sc.el[e.id.slice(3)]=e;sc.note=()=>{};player(sc)});
+
+/* ---------- still needed: five small drawings. Solid is what Phase I left us, dashed is missing.
+   Each one moves once, in order, and every dashed part is still dashed at the end: nothing here is ever drawn as done. ---------- */
+const need=document.querySelector('#learned .needs'),needBar=document.getElementById('needsH');
+if(need&&needBar){
+const INK='#123B32',GAP='#B15A26',ease=x=>{x=clamp(x);return x*x*(3-2*x)},part=(p,a,b)=>ease((p-a)/(b-a));
+const dash=`fill="none" stroke="${GAP}" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"`;
+const ask=(x,y,s=26)=>text(x,y,'?',s,GAP,mid),row=(x,y,w,c='')=>`<path class="${c}" d="M${x} ${y}h${w}" pathLength="1" stroke="#9AA69F" stroke-width="4" stroke-linecap="round"/>`;
+const tubeAt=(x,y,o)=>`M${x-16} ${y-50}V${y}A16 5 0 0 0 ${x+16} ${y}V${y-50}A16 5 0 0 0 ${x-16} ${y-50}A16 5 0 0 0 ${x+16} ${y-50}`;
+const flake=`<path d="M0 -7V7M-6 -3.5L6 3.5M-6 3.5L6 -3.5" stroke="#5F93A8" stroke-width="2.4" stroke-linecap="round"/>`,rain='<path d="M0 -8C4 -2 6 1 6 4A6 6 0 0 1 -6 4C-6 1 -4 -2 0 -8z" fill="#3E8DB5"/>';
+const move=(e,x,y,r=0,k=1)=>e.setAttribute('transform',`translate(${f(x)} ${f(y)})${r?` rotate(${f(r)})`:''}${k!==1?` scale(${k.toFixed(3)})`:''}`);
+const wobble=p=>1+.16*Math.sin(Math.PI*2*clamp(p))*(1-clamp(p));
+const ART=[
+ /* reports: the pages are written, the seal is still to come */
+ [`<path d="M66 28h64v84h-64z" fill="#E4E6DC" stroke="#9AA69F" stroke-width="1.6" transform="rotate(-7 98 70)"/><g><path d="M62 22h68v88h-68z" fill="#fff" stroke="#7F8C85" stroke-width="1.8"/><path d="M62 22h68v14h-68z" fill="#2F665C"/>${[48,59,70,81].map((y,i)=>row(72,y,i===3?26:48,'l')).join('')}</g><g class="seal"><circle r="21" fill="#EEF0E8"/><circle r="21" ${dash}/>${ask(0,9)}</g>`,
+  (q,p)=>{q('.l').forEach((e,i)=>{e.setAttribute('stroke-dasharray','1 1');e.setAttribute('stroke-dashoffset',(1-part(p,.04+i*.12,.2+i*.12)).toFixed(3))});const g=part(p,.6,.95);move(q('.seal')[0],mix(146,130,g),mix(80,100,g),mix(18,0,g),wobble((p-.7)/.3))}],
+ /* batches: one placement on hand, the repeats are outlines */
+ [`<path d="M14 104H186" stroke="#B9C0B5" stroke-width="3"/><path d="${tubeAt(38,98)}" fill="url(#nd-c)" stroke="#6C746F" stroke-width="1.4"/><ellipse cx="38" cy="48" rx="16" ry="5" fill="#E4E7E0"/>${[82,124,166].map(x=>`<g class="t"><path d="${tubeAt(x,98)}" ${dash}/></g>`).join('')}`,
+  (q,p)=>q('.t').forEach((e,i)=>{const a=part(p,.08+i*.26,.36+i*.26);move(e,0,-26*(1-a));op(e,.25+.75*a)})],
+ /* ages: a flag tries one age after another and does not settle */
+ [`<path d="M22 92H178" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>${[36,68,100,132,164].map(x=>`<path d="M${x} 84v16" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`).join('')}<g class="flag"><path d="M0 0V-54H34L26 -42L34 -30H0" ${dash}/>${ask(14,-34.5,20)}</g><path class="shade" d="M0 107h20" stroke="${GAP}" stroke-width="3" stroke-linecap="round"/>`,
+  (q,p)=>{const X=[36,100,164,132,84],n=Math.min(3,Math.floor(p*4)),u=ease(clamp((p*4-n)/.72)),x=mix(X[n],X[n+1],u);move(q('.flag')[0],x,80-22*Math.sin(Math.PI*u),8*Math.sin(Math.PI*2*u));q('.shade')[0].setAttribute('transform',`translate(${f(x-10)} 0)`)}],
+ /* durability: snow, melt and rain on a real slab; the record beside it is empty */
+ [`<g class="sky">${Array.from({length:9},(_,i)=>`<g class="d">${i%2?rain:flake}</g>`).join('')}</g><path d="M14 88L34 76H128L112 88z" fill="#D5D9D2"/><path d="M14 88H112V108H14z" fill="url(#nd-c)"/><path d="M112 88L128 76V96L112 108z" fill="#6F7772"/><path d="M142 34h44v74h-44z" ${dash}/>${ask(164,80,30)}`,
+  (q,p)=>q('.d').forEach((e,i)=>{const x=[30,58,84,108,44,70,98,122,18][i],u=(p*2.6+i*.37)%1,end=p<=0||p>=1,y=end?[22,38,20,40,60,58,62,20,48][i]:8+66*u;move(e,x,y,i%2?0:u*70);op(e,end?1:Math.min(1,u*6,(1-u)*6))})],
+ /* carbon: the same three boundaries on both sides, so they can be compared; only outlines so far */
+ [`${[0,1].map(s=>[0,1,2].map(k=>`<rect class="b" x="${24+s*96}" y="${82-k*28}" width="56" height="24" rx="4" ${dash}/>`).join('')).join('')}<path d="M16 110H88M112 110H184" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/><g class="q">${ask(0,9,28)}</g><path class="k" ${dash.replace('2.6','2')}/>`,
+  (q,p)=>{q('.b').forEach((e,i)=>{const k=i%3,s=i>2,a=part(p,.05+k*.2+(s?.1:0),.3+k*.2+(s?.1:0));e.setAttribute('transform',`translate(${f((s?12:-12)*(1-a))} 0)`);op(e,.25+.75*a)});move(q('.q')[0],100,66,0,wobble((p-.72)/.28))}]];
+const keys=['a','b','c','d','e'],items=[...need.children],zero=v=>Object.fromEntries(keys.map(k=>[k,v]));
+need.classList.add('nd');
+const pics=items.map((li,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('viewBox','0 0 200 124');g.setAttribute('aria-hidden','true');
+ g.innerHTML=(i?'':`<defs><linearGradient id="nd-c" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#C4C9C3"/><stop offset="1" stop-color="#858D88"/></linearGradient></defs>`)+ART[i][0];li.prepend(g);const seen={};return c=>seen[c]||(seen[c]=[...g.querySelectorAll(c)])});
+needBar.classList.add('nd-h');needBar.insertAdjacentHTML('beforeend',BTN);need.insertAdjacentHTML('afterend','<p class="nd-key"><span>From Phase I</span><span>Still needed</span></p>');
+player({view:need,btn:needBar.querySelector('button'),name:'what is still needed',group,note(){},start:zero(0),end:zero(1),
+ draw(s){keys.forEach((k,i)=>{ART[i][1](pics[i],s[k]);items[i].classList.toggle('on',s[k]>0&&s[k]<1)})},
+ plan(tl){keys.forEach((k,i)=>tl.add(this.s,{[k]:1,duration:2300,ease:'linear'},400+i*2350))}})}
 })();
