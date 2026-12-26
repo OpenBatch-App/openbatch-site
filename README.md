@@ -15,6 +15,7 @@ Static website for OpenBatch, built with [Eleventy](https://github.com/11ty/elev
 ## What each folder holds
 
 
+- `src/_includes/linkedin-icon.html` is the LinkedIn icon from Bootstrap Icons (MIT, https://github.com/twbs/icons), unmodified in shape. The page address is `linkedin` in `src/_data/site.json`.
 - `src/_data/menu.json` is the one list behind the header menu, the phone menu and the footer. Links to sections that left the home page are forwarded by `src/_includes/old-links.js`.
 - `home-scene/` holds the home page scripts: `scene.js` (the small animation) and `motion.js` (scroll and chart motion, off when the device asks for reduced motion).
 - `start-scene/` holds the "Where to start" scene on `/start/`. It draws with the figures in `home-scene/scene.js` and animates with Anime.js 5 (MIT, unmodified in `start-scene/vendor/`, loaded only when the section is near the screen). The figures on its cards repeat ones published elsewhere on the site, so update both.
