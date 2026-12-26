@@ -757,6 +757,23 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:820px){.res3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.q4{grid-template-columns:minmax(0,1fr)}.who b{display:block}}
 /* Field Record: working demo inside a phone */
+/* home: a scene on each of the four questions (questions-scene/scene.js). Without the script the cards show the finished pictures. */
+.q-band{background:#123B32;color:#F7F7F2}.q-band h2{color:#fff}.q-band .eyebrow{color:var(--lime)}.q-band .lede{color:#C9D6D1}.q-note{margin-top:20px;color:#C9D6D1}.q-note a{color:var(--lime)}
+.q-show .qc{padding:0;overflow:hidden;background:#0E2F28;border-color:#2B5A51;display:flex;flex-direction:column}
+.q-art{position:relative;aspect-ratio:20/17;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4A9080,#17463B 80%)}
+.q-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.q-art.live .p3-cv{opacity:1}.q-art.live .p3-lay{opacity:1}.q-art.live img{visibility:hidden}
+.q-key{display:flex;align-items:center;gap:8px;width:max-content;margin:12px 0 -6px 12px;font-weight:600;font-size:14px;line-height:1.3;color:#fff;opacity:0;transition:opacity .25s}.q-key.on{opacity:1}.q-key::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime)}.q-key.k2::before{background:#F4F3EC}.q-key.k3::before{background:#4C8A7B;box-shadow:0 0 0 1.5px #A9D2C8}
+.q-what{position:absolute;left:12px;top:12px;min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:var(--lime);color:#123B32;font:700 14.5px "Noto Sans",Arial,sans-serif;cursor:pointer}.q-what[hidden]{display:none}.q-what:hover{background:#D3F59A}.q-what:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.q-cap{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 18px;min-height:112px;box-sizing:border-box;background:#0A2620}.q-show .qc .q-cap p{margin:0;color:#F7F7F2;font-size:15px;line-height:1.4}
+.q-cap span{display:block;text-wrap:balance;border-left:3px solid var(--lime);padding-left:12px}.q-cap small{display:block;margin:4px 0 0 15px;color:#A9BDB5;font-size:13px}.q-cap .pausebtn{position:static;flex:none;width:44px;padding:0;justify-content:center;background:#123B32}
+.q-tx{padding:20px 20px 24px}.q-show .qc .n{color:#A9BDB5}.q-show .qc h3{color:#fff}.q-show .qc .qq{color:var(--lime)}.q-show .qc .q-tx p{color:#C9D6D1}
+@media(max-width:1000px){.q-cap{min-height:0}}
+/* Technology: what is done, planned and possible, drawn as solid, blueprint and dots (stages-scene/scene.js) */
+.panel.stg{padding:0;overflow:hidden;display:flex;flex-direction:column}.stg-tx{padding:22px 24px 26px}
+.stg-art{position:relative;aspect-ratio:8/5;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4A9080,#17463B 80%)}.stg-planned .stg-art{background:#123F4A}.stg-possible .stg-art{background:radial-gradient(circle at 50% 55%,#1D3B35,#0B1B17 85%)}
+.stg-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.stg-art.live .p3-cv,.stg-art.live .p3-lay{opacity:1}.stg-art.live img{visibility:hidden}
+.stg .p3-tag{transform:translate(-50%,-50%);font-size:13.5px;padding:6px 8px}.stg-planned .p3-tag{background:#123F4A;color:#D9F3F3;border:1.5px dashed #BDEB73}
+.tstat .stg .q-cap{min-height:92px}.tstat .stg .q-cap p{margin:0;color:#F7F7F2;font-size:15px;line-height:1.4}
 /* home: small scene in What is OpenBatch? (home-scene/scene.js) */
 .what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,5vw,72px);align-items:center}
 .hs{border-radius:12px;overflow:hidden;background:#0E2F28;color:#F7F7F2}
@@ -1261,11 +1278,11 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
  </div>
 </section>
 
-<section class="band" style="background:var(--sf2)" aria-labelledby="h-4m">
+<section class="band q-band" aria-labelledby="h-4m">
  <div class="in">
   <div class="head"><div><div class="eyebrow">How we evaluate</div><h2 id="h-4m" style="margin-top:8px">Four questions we ask on every project</h2></div><p class="lede">We report each result separately. A lower cost or carbon footprint cannot make up for a missed engineering requirement.</p></div>
-  <div class="q4" id="q4Home"></div>
-  <p class="sm mut" style="margin-top:16px">Phase I is a descriptive baseline. Crew observations were recorded, but formal crew scores and installed-cost data have not been collected yet. <a href="#/constructability">How the methodology works</a></p>
+  <div class="q4 q-show" id="q4Home"></div>
+  <p class="sm q-note">Phase I is a descriptive baseline. Crew observations were recorded, but formal crew scores and installed-cost data have not been collected yet. <a href="#/constructability">How the methodology works</a></p>
  </div>
 </section>
 <section class="band" aria-labelledby="h-cold">
@@ -1649,10 +1666,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 <section class="band" id="status" aria-labelledby="h-tstat">
  <div class="in">
   <h2 id="h-tstat" style="margin-bottom:20px">What’s demonstrated, planned and possible</h2>
-  <div class="res3 tstat">
-   <div class="panel"><div class="eyebrow">Demonstrated at Point Edwards</div><h3>Portable batching and dry-material handling</h3><p>In Phase I, a material handler loaded supersacks of dry material into a BlendPlants mobile plant. The concrete was mixed beside the pour and carried to the placement in buggies. Water was added at the plant beside the slab, so the working clock started at the pour. Finishing times were recorded as elapsed time from placement.</p></div>
-   <div class="panel"><div class="eyebrow">Planned trials</div><h3>Ready-mix delivery in colder weather</h3><p>Phase II is planned with conventional ready-mix trucks, an accelerator, air entrainment and curing protection. Water is added at the batch plant, so the working window includes transit. Batch, arrival and discharge times will be logged to measure it.</p></div>
-   <div class="panel"><div class="eyebrow">Future opportunities</div><h3>Packaged materials and dedicated capacity</h3><p>Pre-proportioned packaged concrete and dedicated on-site capacity are concepts. None is for sale, and no availability date has been set.</p></div>
+  <div class="res3 tstat" id="stageCards">
+   <div class="panel stg stg-done"><div class="stg-art"><img src="stages-scene/done.webp" width="800" height="500" loading="lazy" alt="Illustration: A material handler, a mobile concrete plant, a tracked buggy and a finished slab, drawn solid"></div><div class="q-cap"><p><span>Done at Point Edwards in Phase I</span><small>Illustration</small></p></div><div class="stg-tx"><div class="eyebrow">Demonstrated at Point Edwards</div><h3>Portable batching and dry-material handling</h3><p>In Phase I, a material handler loaded supersacks of dry material into a BlendPlants mobile plant. The concrete was mixed beside the pour and carried to the placement in buggies. Water was added at the plant beside the slab, so the working clock started at the pour. Finishing times were recorded as elapsed time from placement.</p></div></div>
+   <div class="panel stg stg-planned"><div class="stg-art"><img src="stages-scene/planned.webp" width="800" height="500" loading="lazy" alt="Illustration: A batch plant, a ready-mix truck and a slab under a curing blanket, drawn as blueprint lines"></div><div class="q-cap"><p><span>Batch, arrival and discharge times will be logged</span><small>Illustration</small></p></div><div class="stg-tx"><div class="eyebrow">Planned trials</div><h3>Ready-mix delivery in colder weather</h3><p>Phase II is planned with conventional ready-mix trucks, an accelerator, air entrainment and curing protection. Water is added at the batch plant, so the working window includes transit. Batch, arrival and discharge times will be logged to measure it.</p></div></div>
+   <div class="panel stg stg-possible"><div class="stg-art"><img src="stages-scene/possible.webp" width="800" height="500" loading="lazy" alt="Illustration: A pail, a supersack and a small plant, drawn as loose dots"></div><div class="q-cap"><p><span>None is for sale, and no availability date has been set</span><small>Illustration</small></p></div><div class="stg-tx"><div class="eyebrow">Future opportunities</div><h3>Packaged materials and dedicated capacity</h3><p>Pre-proportioned packaged concrete and dedicated on-site capacity are concepts. None is for sale, and no availability date has been set.</p></div></div>
   </div>
   <p class="sm" style="margin-top:18px">Have a production method or technology you’d like evaluated in the field? <a href="#/partners/join/technology">Propose a technology for evaluation</a></p>
  </div>
@@ -2608,7 +2625,10 @@ const P=OB.phase1,C=OB.carbon;
 $('#csStrip').innerHTML=[['Amrize','Develop'],['BlendPlants','Make'],['GLY Construction','Place'],['Local 528','Finish']].map(([n,verb])=>{const c=OB.cornerstone.find(o=>o.name===n);return`<li><i class="puff" aria-hidden="true"></i><button class="stone" type="button" aria-pressed="false"><div class="lt${c.sq?' sq':''}"><img src="${c.logo}" alt="${esc(c.name)}"></div><b>${verb}</b><span>${esc(c.short)}</span></button></li>`}).join('');
 $('#homeKpis').innerHTML=P.kpis.map((k,i)=>`<div class="kpi"><b aria-describedby="kn${i}">${kv(k.v)}</b><div class="l">${esc(k.l)}</div><div class="s" id="kn${i}">${flg(k.s)}${k.go?` <a href="${k.go[0]}">${esc(k.go[1])}</a>`:''}</div>${tag(k.t)}</div>`).join('');
 {const Q=[['Constructability','Can crews place and finish it consistently?','Working time, finishing effort, joint timing and rework.'],['Performance','Does it meet the project requirements?','Strength at specified ages, durability and serviceability.'],['Economics','What does it cost to install?','Materials, delivery, crew hours, equipment, protection and production rate.'],['Carbon','What emissions are associated with the completed work?','Binder, concrete and installed pavement with declared boundaries.']];
- const qh=Q.map((q,i)=>`<div class="qc"><div class="n">Question ${i+1}</div><h3>${q[0]}</h3><div class="qq">${q[1]}</div><p>${q[2]}</p></div>`).join('');$('#q4Home').innerHTML=qh;const qc=$('#q4Con');if(qc)qc.innerHTML=qh}
+ const card=(q,i)=>`<div class="n">Question ${i+1}</div><h3>${q[0]}</h3><div class="qq">${q[1]}</div><p>${q[2]}</p>`,qh=Q.map((q,i)=>`<div class="qc">${card(q,i)}</div>`).join('');
+ /* the home page adds a scene to each card (questions-scene/scene.js) */
+ const still=[['place','A screed has leveled fresh concrete in a wooden form','We look at time, effort and rework, not only the result'],['load','A concrete slab carries three round weights','A project meets its requirements or it does not'],['cost','Six blocks stacked on a platform: materials, delivery, crew hours, equipment, protection and production rate','No installed-cost data has been collected yet'],['count','Three nested boundaries, for the binder, the concrete and the installed pavement, each filled with small balls','We say which boundary each figure uses. The balls are not amounts']];
+ $('#q4Home').innerHTML=Q.map((q,i)=>`<div class="qc"><div class="q-art"><img src="questions-scene/${still[i][0]}.webp" width="596" height="507" loading="lazy" alt="Illustration: ${still[i][1]}"></div><div class="q-cap"><p><span>${still[i][2]}</span><small>Illustration</small></p></div><div class="q-tx">${card(q,i)}</div></div>`).join('');const qc=$('#q4Con');if(qc)qc.innerHTML=qh}
 $('#reportedObs').innerHTML=P.observations.map(o=>`<div><b>${esc(o[0])}</b>${esc(o[1])}</div>`).join('');
 const measures=[
  ['1','Constructability','How well it works','Scored from Phase II','Phase I is the descriptive baseline. Local 528 and GLY scoring starts in Phase II.',true],
@@ -3330,6 +3350,8 @@ addEventListener('hashchange',render);render();
 <script src="explain-scene/scene.js" defer></script>
 <script src="products-3d/scene.js" defer></script>
 <script src="home-scene/scene.js" defer></script>
+<script src="questions-scene/scene.js" defer></script>
+<script src="stages-scene/scene.js" defer></script>
 <script src="learn-scene/scene.js" defer></script>
 <script src="start-scene/scene.js" defer></script>
 <script src="glasses-scene/scene.js" defer></script>
