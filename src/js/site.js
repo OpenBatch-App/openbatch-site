@@ -88,7 +88,7 @@ const spkLines=()=>{const f=id=>$('#'+id).value.trim();const sel=$('#s-topic');c
 if($('#spkForm')){
 $('#spkForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#spkOut');
  if(!OBform.check([['s-name',v=>v?'':'Please add your name.'],['s-email',OBform.emailErr],['s-msg',v=>v?'':'Please add a short message about your event.']],out))return;
- const d=spkLines();OBform.open(SPEAK_TO(),d.subject,d.lines,out)});
+ const d=spkLines();OBform.submit(e.target,SPEAK_TO(),d.subject,d.lines,out)});
 $('#spkCopy').addEventListener('click',()=>{const d=spkLines();OBform.copyDraft(SPEAK_TO(),d.subject,d.lines,$('#spkOut'))});
 }
 
@@ -154,7 +154,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contai
 {const sk=document.querySelector('.skip');sk&&sk.addEventListener('click',e=>{e.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView({block:'start'})})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){dr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 
-/* ---------- inquiry forms: no server endpoint is configured, so each form builds an email draft ---------- */
+/* ---------- inquiry forms: sent through the service in src/_data/inquiry.json; with no key there, each form builds an email draft instead ---------- */
 /* contact addresses are kept in pieces so the full address is never in the page source */
 const OBaddr=k=>{const u={g:[98,117,105,108,100],t:[116,101,99,104,110,105,99,97,108]}[k];return String.fromCharCode(...u,64)+['openbatch','app'].join('.')};
 window.OBform=(()=>{
@@ -175,6 +175,19 @@ window.OBform=(()=>{
   say(out,'Your email app should open with a draft to '+to+'. Review it and press Send there. If nothing opened, or you use webmail, choose Copy inquiry and paste it into an email to '+to+'.');
   if(url.length>1800){const d=out.firstChild;d.textContent+=' Your message is long, so some email apps may shorten the draft. Copy inquiry keeps the full text.'}
   OBform.last=url;location.href=url}
+ /* sends the inquiry without leaving the page. Entries are cleared only after the service confirms; otherwise they stay and email is offered. */
+ async function submit(form,to,subject,lines,out){const key=form.dataset.key;if(!key){open(to,subject,lines,out);return}
+  if(form.getAttribute('aria-busy')==='true')return;
+  const cut=lines.indexOf('Message:'),data={access_key:key,subject,from_name:'OpenBatch website',botcheck:form.elements.botcheck.checked};
+  lines.slice(0,cut).forEach(l=>{const i=l.indexOf(': ');if(i<0)return;const k=l.slice(0,i),v=l.slice(i+2);if(v!=='—')data[k==='Name'||k==='Email'?k.toLowerCase():k]=v});
+  data.message=lines.slice(cut+1).join('\n');
+  const btn=form.querySelector('[type=submit]'),label=btn.textContent;form.setAttribute('aria-busy','true');btn.disabled=true;btn.textContent='Sending…';say(out,'Sending your inquiry…');
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);let ok=false,busy=false;
+  try{const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:stop.signal});busy=r.status===429;ok=r.ok&&(await r.json()).success===true}catch(e){}
+  clearTimeout(timer);form.removeAttribute('aria-busy');btn.disabled=false;btn.textContent=label;
+  if(ok){form.reset();const d=say(out,'Thank you. Your inquiry was sent, and we’ll reply to '+data.email+'.');d.tabIndex=-1;d.focus();return}
+  const d=say(out,(busy?'The form is busy right now, so your inquiry was not sent.':'We couldn’t confirm that your inquiry was sent.')+' Your entries are kept. Try again, or send it from your own email.',true);
+  const b=document.createElement('button');b.type='button';b.className='sbtn';b.textContent='Open email draft';b.addEventListener('click',()=>open(to,subject,lines,out));d.append(document.createElement('br'),b)}
  /* email buttons: each address is put together only when a visitor clicks */
  const toast=document.getElementById('mailToast');let tt;
  const note=(m,keep)=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),keep?9000:3200)};
@@ -182,7 +195,7 @@ window.OBform=(()=>{
   const a=OBaddr(m?m.dataset.mail:c.dataset.copymail);
   if(m){const u='mailto:'+a+(m.dataset.subj?'?subject='+encodeURIComponent(m.dataset.subj):'');OBform.lastMail=u;note('Opening your email app. If nothing opens, '+(m.dataset.subj?'use Copy address on the Get Involved page.':'choose Copy address.'));location.href=u;return}
   if(await copy(a))note('Email address copied');else note('Copying isn’t available here. The address is '+a,true)});
- return {emailErr,check,open,copyDraft}})();
+ return {emailErr,check,open,submit,copyDraft}})();
 
 const CAT=()=>{const s=$('#f-cat');return s.value?s.options[s.selectedIndex].text:''};
 const joinLines=()=>{const f=id=>$('#'+id).value.trim();const tp=f('f-topic');return {subject:CAT()+(tp?' · '+tp:'')+': '+f('f-name')+(f('f-org')?' ('+f('f-org')+')':''),lines:['Inquiry: '+CAT(),...(tp?['Research topic: '+$('#f-topic').options[$('#f-topic').selectedIndex].text]:[]),'Name: '+f('f-name'),'Organization: '+(f('f-org')||'—'),'Email: '+f('f-email'),'Location: '+(f('f-loc')||'—'),'','Message:',f('f-msg')]}};
@@ -194,7 +207,7 @@ if($('#joinForm')){
 $('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#formOut');
  if(!OBform.check([['f-cat',v=>v?'':'Please choose what you’d like to do.'],['f-name',v=>v?'':'Please add your name.'],['f-email',OBform.emailErr],['f-msg',v=>v?'':'Please add a short message.']],out))return;
  if($('#f-cat').value==='speaker'){}
- const d=joinLines();OBform.open(joinTo(),d.subject,d.lines,out)});
+ const d=joinLines();OBform.submit(e.target,joinTo(),d.subject,d.lines,out)});
 $('#joinCopy').addEventListener('click',()=>{const d=joinLines();OBform.copyDraft(joinTo(),d.subject,d.lines,$('#formOut'))});
 $('#f-cat').addEventListener('change',e=>{const out=$('#formOut');if(e.target.value==='speaker'){out.innerHTML='<div class="out-msg">For speaking requests, the <a href="/speaking/#invite">speaker invitation form</a> collects the event details. You can also continue here.</div>'}else if(out.querySelector('a[href="/speaking/#invite"]'))out.innerHTML=''});
 /* preselect the inquiry category from links like /partners/?for=phase2#join, and the study from &ref=OB-RQ-001 */
@@ -207,7 +220,7 @@ window.OBkit={$,$$,esc,toast,give};
 
 /* ---------- the introduction film: a large play button over the browser's own player ---------- */
 document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),b=f.querySelector('.film-play');if(!v||!b)return;b.hidden=false;v.controls=false;
-b.addEventListener('click',()=>{v.play().catch(()=>{});v.focus()});v.addEventListener('play',()=>{b.hidden=true;v.controls=true});v.addEventListener('ended',()=>{b.hidden=false})});
+b.addEventListener('click',()=>{v.play().catch(()=>{});v.focus()});v.addEventListener('play',()=>{b.hidden=true;v.controls=true;document.querySelectorAll('.film video').forEach(o=>o!==v&&o.pause())});v.addEventListener('ended',()=>{b.hidden=false})});
 
 /* ---------- "On this page" bar: marks the section being read. Idea from the in-page navigation in the U.S. Web Design System (public domain). ---------- */
 {const bar=document.querySelector('.jump .in');if(bar&&'IntersectionObserver'in window){

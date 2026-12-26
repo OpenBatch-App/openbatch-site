@@ -1424,3 +1424,19 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:700px){.fp-on .fp-photos{position:sticky;top:59px;z-index:2;aspect-ratio:4/3}.fp-photos{grid-template-columns:minmax(0,1fr)}.fp-mark b{font-size:14px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){.fp *{transition:none!important}.fp-on .fp-q.on .fp-bar{transform:none}}
 @media print{.fp{background:none;color:#000}.fp canvas,.fp-marks,.fp-cap,.fp .pausebtn{display:none!important}.fp-a{visibility:visible!important;grid-template-rows:1fr!important}}
+/* inquiry forms */
+.form .trap{display:none}
+.form [type=submit]:disabled{opacity:.65;cursor:progress}
+.out-msg .sbtn{margin-top:10px}
+/* ---------- /videos/: every video, by category (src/_data/videos.json) ---------- */
+.vd-top{padding-bottom:clamp(36px,4.5vw,60px)}.hero .vd-top h1{margin-top:12px;max-width:none}
+.vd-band+.vd-band{border-top:1px solid var(--line)}
+.vd-band[id]{scroll-margin-top:calc(var(--navh,73px) + 56px)}.vd{scroll-margin-top:calc(var(--navh,73px) + 72px)}
+.vd-lead{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:center}.vd-lead h3{font-size:clamp(22px,2vw,28px)}
+.vd-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}.vd-lead+.vd-grid,.vd-grid+.vd-grid{margin-top:40px}
+.vd-tall{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.vd p{color:var(--mut)}.vd .film video{width:calc(100% + 1px);object-fit:cover}.vd .film-play{left:12px;top:auto;bottom:12px;transform:none;min-height:44px;padding:8px 16px;font-size:16px;gap:8px}
+:is(.vd,.vd-lead) .vd-tag{display:flex;flex-wrap:wrap;gap:2px 12px;margin:14px 0 6px;font-size:14px;font-weight:700;color:var(--em)}.vd-tag span{font-weight:500;color:var(--mut)}
+.vd-grid+.tlink{margin-top:36px}
+@media(max-width:900px){.vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-lead{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:620px){.vd-grid{grid-template-columns:minmax(0,1fr);gap:36px}.vd-tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
