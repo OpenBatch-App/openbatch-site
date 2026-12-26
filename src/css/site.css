@@ -709,6 +709,12 @@ section[id],[id=join]{scroll-margin-top:72px}
 @media(max-width:620px){.lfilt .lbar{grid-template-columns:minmax(0,1fr)}}
 footer .flink{display:block;background:none;border:0;padding:3px 0;color:#C9D3CF;font:inherit;cursor:pointer;text-align:left;text-decoration:underline;min-height:32px}
 footer .flink:hover{color:var(--lime)}
+.liicon{flex:none;display:block}
+.mailbox .liicon{color:#000}
+footer .fsocial{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:#fff;font-weight:600}
+footer .fsocial .liicon{width:28px;height:28px}
+footer .fsocial span{text-decoration:underline;text-underline-offset:3px}
+footer .fsocial:hover span{color:var(--lime)}
 .hgrid .hlink-m{display:none}
 @media(max-width:1000px){.hgrid .hlink-d{display:none}.hgrid .hlink-m{display:block;margin-top:0}}
 .fl{font-size:.6em;vertical-align:super;line-height:0;margin-left:1px;font-weight:800}
@@ -741,6 +747,7 @@ a.rcard .rmeta{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;
 .who b{display:inline-block;min-width:14ch}
 .mailbox{display:grid;gap:10px;margin-top:18px;font-size:15.5px}
 .mailbox div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.mailbox a.sbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .mailbox .addr{font-weight:700;user-select:all;-webkit-user-select:all}
 .formnote{margin:0;padding:12px 14px;border-radius:8px;background:var(--sf2);font-weight:600}
 .btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
