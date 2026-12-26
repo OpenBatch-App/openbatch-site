@@ -2,7 +2,7 @@
   { "name": "Results", "url": "/field/", "links": [
     ["Point Edwards, Phase I", "/field/"], ["Phase II plan", "/field/#phase2"], ["Carbon accounting", "/field/#carbon"], ["Field projects", "/#projects"] ] },
   { "name": "Research", "url": "/research/", "links": [
-    ["Research overview", "/research/"], ["Research Library", "/research/library/"], ["Research Programs", "/research/programs/"], ["Research questions", "/research/questions/"], ["Binder profiles", "/research/binders/"], ["Technical Insights", "/research/insights/"], ["Technical Notes", "/research/notes/"], ["Research Opportunities", "/research/opportunities/"], ["Methodology", "/constructability/"], ["Facts and sources", "/catalog/"] ] },
+    ["Research overview", "/research/"], ["Research Library", "/research/library/"], ["OpenTerms", "/terms/"], ["Research Programs", "/research/programs/"], ["Research questions", "/research/questions/"], ["Binder profiles", "/research/binders/"], ["Technical Insights", "/research/insights/"], ["Technical Notes", "/research/notes/"], ["Research Opportunities", "/research/opportunities/"], ["Methodology", "/constructability/"], ["Facts and sources", "/catalog/"] ] },
   { "name": "Technology", "url": "/products/", "links": [
     ["Production methods", "/products/"], ["Launch Platform", "/platform/"], ["In development", "/in-development/"], ["Field Record app", "/in-development/#field-record"], ["How Field Record works", "/field-record-guide/"] ] },
   { "name": "Speaking", "url": "/speaking/", "links": [
