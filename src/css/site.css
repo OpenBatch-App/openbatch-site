@@ -1213,6 +1213,22 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .cw-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin-top:12px;font-size:16px;line-height:1.45}.cw-line{font-weight:600}.cw-fig figcaption small{font-size:14px}
 @media(min-width:900px){.cw:has(.cw-fig:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
 @media print{.cw-view .pausebtn{display:none}}
+/* home page: ways to take part */
+.gi-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gi-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:26px 24px 16px;background:var(--sf);border:1px solid var(--line);border-radius:8px;transition:border-color .18s ease,box-shadow .18s ease}
+.gi-card svg{color:var(--em);margin-bottom:16px}.gi-card p{margin:10px 0 0;font-size:16px;text-wrap:pretty}
+.gi-card .gi-for{margin-bottom:12px;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.gi-card a{margin-top:auto;padding-block:9px;font-weight:700;color:var(--em);text-underline-offset:4px}.gi-card a span{display:inline-block;margin-left:6px}.gi-card a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.gi-card a:focus-visible{outline:none}.gi-card:has(a:focus-visible){outline:3px solid var(--em);outline-offset:3px}
+@media(hover:hover){.gi-card:hover{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime)}}
+.gi-note{margin:20px 0 0;max-width:86ch;font-size:15px;color:var(--mut);text-wrap:pretty}
+.gi-now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;margin-top:36px;padding:clamp(24px,3.2vw,40px);border-radius:12px;background:var(--forest);color:#fff}
+.gi-now .eyebrow{color:var(--lime)}.gi-now h3{margin-top:10px;font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.02em}.gi-now p{margin:12px 0 0;max-width:62ch;color:#D3DED9;text-wrap:pretty}.gi-now .gi-who{font-size:15.5px}.gi-who b{color:#fff}
+.gi-act{display:flex;flex-direction:column;gap:12px}.gi-act .btn{justify-content:center}
+.gi-end{margin-top:clamp(44px,5vw,72px);text-align:center}.gi-end p{margin:0}.gi-end .gi-say{max-width:60ch;margin:0 auto 18px;font-size:clamp(20px,2vw,26px);line-height:1.4;font-weight:700;letter-spacing:-.01em;text-wrap:balance}.gi-end a{font-weight:700;color:var(--em);text-underline-offset:4px;display:inline-block;padding-block:10px}
+@media(max-width:1000px){.gi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.gi-now{grid-template-columns:minmax(0,1fr)}.gi-act{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:620px){.gi-grid{grid-template-columns:minmax(0,1fr);gap:14px}.gi-card{padding:20px 20px 10px}.gi-card svg{margin-bottom:12px}.gi-act .btn{flex:1 1 100%}}
 
 /* ---------- the introduction film: home page and /film/ ---------- */
 .film{position:relative;border-radius:12px;overflow:hidden;background:#0D2E27;aspect-ratio:16/9}

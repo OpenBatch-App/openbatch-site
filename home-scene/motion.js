@@ -17,7 +17,7 @@ const add=(el,play)=>{pending.set(el,{play,armed:false});io.observe(el)};
 
 /* sections and cards: a short rise, with neighbours slightly apart */
 const rise=delay=>el=>el.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:620,delay,easing:EASE,fill:'backwards'});
-if(home)home.querySelectorAll('.head,.hs,.ws,.what>div:first-child,.steps3>li,.path,.fr-list>li,.proj,.projnext,.glance,.kpis,.reported>div,.qc,.rcard,.hcold>div,.split>div,.join .in>div,.spk-teaser .in>div').forEach(el=>{
+if(home)home.querySelectorAll('.head,.hs,.ws,.what>div:first-child,.steps3>li,.path,.fr-list>li,.proj,.projnext,.glance,.kpis,.reported>div,.qc,.rcard,.hcold>div,.split>div,.join .in>div,.spk-teaser .in>div,.gi-card,.gi-now').forEach(el=>{
  const same=[...el.parentElement.children].filter(x=>x.className===el.className);
  add(el,rise(Math.min(same.indexOf(el),4)*80))});
 
