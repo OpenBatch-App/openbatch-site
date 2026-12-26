@@ -4,14 +4,8 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const home=document.querySelector('[data-page=home]');
 
-/* The home chart is a copy of the one on the Research page, so the figures live in one place. */
-const slot=document.getElementById('homeChart'),src=document.querySelector('[data-page=research] .rchart');
-if(slot&&src){const c=src.cloneNode(true);
- c.querySelector('svg').setAttribute('aria-labelledby','hchT hchD');c.querySelector('title').id='hchT';c.querySelector('desc').id='hchD';
- slot.replaceWith(c)}
-
-/* The opening movement plays once, not every time someone comes back to the home page. */
-addEventListener('hashchange',e=>{if(/^(#\/?)?$/.test(new URL(e.oldURL).hash))document.documentElement.classList.add('mv-seen')});
+/* The opening movement plays once a visit, not every time someone comes back to the home page. */
+if(home)addEventListener('pagehide',()=>{try{sessionStorage.obSeen=1}catch(e){}});
 
 if(!('IntersectionObserver' in window)||!Element.prototype.animate)return;
 const EASE='cubic-bezier(.2,.7,.2,1)',pending=new Map();
@@ -23,7 +17,7 @@ const add=(el,play)=>{pending.set(el,{play,armed:false});io.observe(el)};
 
 /* sections and cards: a short rise, with neighbours slightly apart */
 const rise=delay=>el=>el.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:620,delay,easing:EASE,fill:'backwards'});
-home.querySelectorAll('.head,.hs,.ws,.what>div:first-child,.steps3>li,.path,.fr-list>li,.proj,.projnext,.glance,.kpis,.reported>div,.qc,.rcard,.hcold>div,.split>div,.join .in>div,.spk-teaser .in>div').forEach(el=>{
+if(home)home.querySelectorAll('.head,.hs,.ws,.what>div:first-child,.steps3>li,.path,.fr-list>li,.proj,.projnext,.glance,.kpis,.reported>div,.qc,.rcard,.hcold>div,.split>div,.join .in>div,.spk-teaser .in>div').forEach(el=>{
  const same=[...el.parentElement.children].filter(x=>x.className===el.className);
  add(el,rise(Math.min(same.indexOf(el),4)*80))});
 
@@ -38,6 +32,6 @@ const charts=root=>root.querySelectorAll('.rchart svg:not([data-mv]),.rqchart sv
 charts(document);
 const rp=document.getElementById('rpView');if(rp)new MutationObserver(()=>charts(rp)).observe(rp,{childList:true});
 
-arm();addEventListener('hashchange',()=>requestAnimationFrame(arm));
+arm();
 reduce.addEventListener('change',()=>{if(reduce.matches)pending.forEach((o,el)=>finish(el,o,false))});
 })();

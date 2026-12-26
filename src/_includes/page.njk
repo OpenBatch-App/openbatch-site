@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>{% include "old-links.js" %}</script>
+{%- set t = fullTitle or (title + " | OpenBatch") %}
+{%- set img = image or "/img/pe-screeding.jpg" %}
+<title>{{ t }}</title>
+<meta name="description" content="{{ description }}">
+{% if noindex %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% endif %}<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#123B32">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBatch">
+<meta property="og:title" content="{{ t }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ img }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v={{ build.css }}">
+{% if section == "home" %}<script>try{if(sessionStorage.obSeen)document.documentElement.classList.add('mv-seen')}catch(e){}</script>
+{% endif %}</head>
+<body>
+{% include "header.html" %}
+<main id="main" tabindex="-1">
+<div data-page="{{ section }}" class="on">
+{{ content | safe }}
+</div>
+</main>
+
+{% include "footer.html" %}
+<script src="/assets/site.js?v={{ build.js }}"></script>
+{% if section == "constructability" %}<script src="/assets/scorecard.js?v={{ build.scorecard }}"></script>
+{% endif %}{% for s in scripts %}<script src="/{{ s }}" defer></script>
+{% endfor %}</body>
+</html>

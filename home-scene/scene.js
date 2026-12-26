@@ -3,7 +3,10 @@
    Figures are posed by their hands, hips and feet; elbows and knees are worked out from those.
    Illustration only: no times, strengths or other results are shown. */
 (()=>{
-const root=document.getElementById('homeScene');if(!root)return;
+let root=document.getElementById('homeScene');
+/* Scenes on other pages borrow this one's figures and gradients. Those pages get a hidden copy that never plays. */
+if(!root){root=document.createElement('div');root.id='homeScene';root.hidden=true;root.setAttribute('aria-hidden','true');
+ root.innerHTML='<div class="hs-view"><svg></svg><button class="pausebtn" type="button" hidden><svg><path/></svg></button></div><p class="hs-cap"><span></span></p>';document.body.append(root)}
 const svg=root.querySelector('svg'),view=root.querySelector('.hs-view'),cap=root.querySelector('.hs-cap span'),btn=root.querySelector('.pausebtn');
 const L=2400,LOOP=20,TAU=2*Math.PI,GY=398;
 let seed=23;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();

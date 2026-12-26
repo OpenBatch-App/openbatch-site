@@ -1,0 +1,12 @@
+/* Until December 2026 every page was one file with addresses like /#/field/carbon. Those links are in emails, posts and slides,
+   so they are sent to the page's own address before anything is drawn. */
+(function(){
+ if(location.hash.slice(0,2)!=='#/')return;
+ var s=location.hash.slice(2).split('?'),q=s[1]?'?'+s[1]:'',a=s[0].split('/').filter(Boolean),to='/',h='';
+ if(!a.length);
+ else if(!/^(field|research|constructability|products|partners|speaking|field-record-guide|merch)$/.test(a[0]))h=a[0];
+ else if(a[0]==='research'&&/^(library|programs|questions|binders|opportunities|insights|notes)$/.test(a[1])){to='/research/'+a[1]+'/'+(a[2]?a[2]+'/':'');h=a[3]}
+ else if(a[0]==='partners'&&a[1]==='join'&&a[2]){to='/partners/';q='?for='+a[2]+(a[3]?'&ref='+a[3]:'');h='join'}
+ else{to='/'+a[0]+'/';h=a[1]}
+ location.replace(to+q+(h?'#'+h:''));
+})();
