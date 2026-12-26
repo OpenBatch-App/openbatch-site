@@ -1,6 +1,6 @@
 // Plays the opening over the home page, then removes itself. src/_includes/opening-start.js decides whether it runs.
 import {create} from './search.js';
-const HIT=.75; // seconds into sound.mp3 where the thud lands
+import {WEBSITE} from './cuts.js'; // the words and timings; sound.mp3 is made to match them
 const html=document.documentElement;
 let now=null,ac=null,sound=null;
 
@@ -33,13 +33,14 @@ async function play(loud){
   addEventListener('keydown',key);addEventListener('resize',leave);root.addEventListener('wheel',leave,{passive:true});root.onclick=leave;
   try{
     const w=innerWidth,h=innerHeight,small=Math.min(w,h)<600;
-    fx=await create(cv,{w,h,small,dpr:Math.min(devicePixelRatio||1,small?2:1.5)});if(done){fx.dispose();return}
+    fx=await create(cv,WEBSITE,{w,h,small,dpr:Math.min(devicePixelRatio||1,small?2:1.5)});if(done){fx.dispose();return}
     const tick=n=>{if(done)return;
-      if(!first){first=n;if(loud&&sound&&ac.state==='running'){src=ac.createBufferSource();src.buffer=sound;src.connect(ac.destination);src.start(ac.currentTime+fx.hit-HIT)}}
+      if(!first){first=n;if(loud&&sound&&ac.state==='running'){src=ac.createBufferSource();src.buffer=sound;src.connect(ac.destination);src.start()}}
       const t=(n-first)/1000;if(t>=fx.duration){end(true);return}
       if(++frames<15&&t>1.3){leave();return} // a device that can't keep up goes straight to the page
       fx.frame(t);root.style.background='transparent';
-      if(!shown&&t>=fx.reveal){shown=true;root.querySelectorAll('button').forEach(b=>b.remove());
+      if(!shown&&t>=fx.reveal){shown=true;root.style.pointerEvents='none';html.classList.remove('ob-opening'); // the page answers from here on
+        root.querySelectorAll('button').forEach(b=>b.remove());
         const m=document.getElementById('main');m.style.transformOrigin=`50% ${innerHeight/2-m.getBoundingClientRect().top}px`;
         m.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:(fx.duration-t)*1000+250,easing:'cubic-bezier(.2,.7,.2,1)'})}
       raf=requestAnimationFrame(tick)};
