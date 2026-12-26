@@ -15,7 +15,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#123B32">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="OpenBatch">
+{% if section == "film" %}<meta property="og:video" content="{{ site.url }}{{ site.film.video }}">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+{% endif %}<meta property="og:site_name" content="OpenBatch">
 <meta property="og:title" content="{{ t }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">

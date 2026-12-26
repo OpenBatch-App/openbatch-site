@@ -1,0 +1,47 @@
+---
+permalink: "/film/"
+section: "film"
+title: "Watch: What If the Concrete Plant Could Go to the Project?"
+description: "An 80-second film on OpenBatch: why time matters for fresh concrete, how dry materials are mixed beside the pour, and what the first field project did."
+image: "/media/film/openbatch-introduction-poster.jpg"
+scripts: []
+---
+<section class="hero" aria-labelledby="h-film">
+ <div class="pad"><div class="in film-in">
+  <div class="eyebrow">Watch the film</div>
+  <h1 id="h-film" tabindex="-1">What if the plant could go to the project?</h1>
+  {% include "film.html" %}
+  <p class="lede">An 80-second introduction to OpenBatch: why time matters for fresh concrete, how dry materials can be mixed beside the pour, and what the first field project did.</p>
+  <div class="cta"><a class="btn lime" href="/field/">See the Point Edwards results</a><a class="btn line" href="/partners/#join">Become a partner</a></div>
+ </div></div>
+</section>
+
+<section class="band" aria-labelledby="h-script">
+ <div class="in film-notes">
+  <div>
+   <h2 id="h-script">What the film says</h2>
+   <p>In Woodway, Washington, a crew mixed concrete right beside the pour. Here’s why that matters.</p>
+   <p>Fresh concrete runs on a clock. On a remote project, the trip can take up valuable working time. On a big pour, nearby plants may struggle to keep up.</p>
+   <p>What if the plant could go to the project?</p>
+   <p>OpenBatch is an open field research program for concrete. In this approach, premeasured dry materials travel to the site. Water goes in near the pour. That may leave the crew more time to place the concrete.</p>
+   <p>We’re asking whether different binder combinations could reduce embodied carbon, while meeting the same performance requirements. We want to trace each batch from its ingredients to where it was placed, and link samples to test results.</p>
+   <p>At Point Edwards Place, in October 2026, the crew mixed, placed, and finished 1,860 square feet of concrete pavement on site.</p>
+   <p>Next, we plan to study ready-mix delivery in colder weather. Could several mobile plants serve a much larger pour? That’s still an open question. We’ll publish what works, and what doesn’t.</p>
+   <p>OpenBatch. Open science. Batch concrete anywhere.</p>
+  </div>
+  <aside aria-labelledby="h-shown">
+   <h2 id="h-shown">What you’re seeing</h2>
+   <p>The photographs show the Phase I crew and equipment at Point Edwards Place on October 2, 2026.</p>
+   <p>The drawn scenes explain the idea. The batch and sample numbers in them are examples. Several mobile plants on one large pour has not been demonstrated.</p>
+   <p>The voice, music and jobsite sounds were made on a computer.</p>
+   <p class="tlink"><a href="/field/">Read the project record →</a></p>
+  </aside>
+ </div>
+</section>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "VideoObject",
+  "name": {{ site.film.name | dump | safe }}, "description": {{ site.film.description | dump | safe }},
+  "thumbnailUrl": ["{{ site.url }}{{ site.film.poster }}"], "uploadDate": "{{ site.film.published }}", "duration": "PT1M20S",
+  "contentUrl": "{{ site.url }}{{ site.film.video }}", "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "OpenBatch", "url": "{{ site.url }}/" } }
+</script>
