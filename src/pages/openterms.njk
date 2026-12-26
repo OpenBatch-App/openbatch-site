@@ -28,7 +28,13 @@ scripts: ["openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2><p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p></div>
+  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2><p class="lede">Every term carries a label that says how far its definition has been checked. Find one you know and tell us what it means where you work.</p></div>
+  <ol class="ot-levels" id="otLevels" aria-label="What the labels mean, from least to most certain">
+{%- for v in termIndex.levels %}
+   <li class="lv-{{ v.id }}"><p class="lv">{{ v.icon | safe }}{{ v.name }}</p><p>{{ v.text }}</p><b>{{ v.shown }}<span> {{ "term" if v.count == 1 else "terms" }}</span></b></li>
+{%- endfor %}
+  </ol>
+  <p class="ot-lnote">If a definition is challenged or its source changes, its label goes back down while we check it.</p>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
    <label class="lsearch" for="otQ">Search terms and abbreviations<input type="search" id="otQ" placeholder="Try Type S, slump or GWP" autocomplete="off"></label>
@@ -42,7 +48,7 @@ scripts: ["openterms/terms.js"]
 {%- for g in termIndex.letters %}
    <section class="az-s" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}"><h3 id="h-{{ g.id }}">{{ g.l }}</h3><ul>
 {%- for t in g.terms %}
-<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}</a></li>
+<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}{% if t.status != "requested" %} data-s="{{ t.status }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}</a>{% if t.status != "requested" %}<div class="ot-def"><b>{{ termIndex.names[t.status] }}</b><p>{{ t.definition }}</p>{% if t.source %}<a href="{{ t.source.url }}">{{ t.source.title }}</a>{% endif %}{% if t.reviewed %}<time datetime="{{ t.reviewed }}">{{ t.reviewed }}</time>{% endif %}{% if t.checkedBy %}<span>{{ t.checkedBy }}</span>{% endif %}{% if t.credit %}<cite{% if t.credit.url %} data-u="{{ t.credit.url }}"{% endif %}>{{ t.credit.name }}{% if t.credit.role %}, {{ t.credit.role }}{% endif %}</cite>{% endif %}</div>{% endif %}</li>
 {%- endfor %}
    </ul></section>
 {%- endfor %}
@@ -53,7 +59,7 @@ scripts: ["openterms/terms.js"]
 <dialog class="ot-card" id="otCard" aria-labelledby="otCardT"><div class="ot-card-in">
  <button class="ot-x" id="otCardX" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
  <p class="ot-card-a" id="otCardA"></p><h2 id="otCardT"></h2><p class="ot-card-w" id="otCardW"></p>
- <div class="ot-card-d"><b>No reviewed definition yet</b><span>Do you use this word? Tell us what it means on your job, in your lab or in your specifications.</span></div>
+ <div class="ot-card-d" id="otCardD"></div>
  <div class="ot-wbtns"><button class="btn dark" id="otCardGo" type="button">Help define it</button><button class="btn line" id="otCardCopy" type="button">Copy link</button></div>
  <div class="ot-near" id="otNear"></div>
  <div class="ot-pn"><button type="button" id="otPrev1">← Previous</button><button type="button" id="otNext1">Next →</button></div>
@@ -66,7 +72,7 @@ scripts: ["openterms/terms.js"]
    <p>A term and a sentence about where you heard it are enough. Use your own words. You don’t need an account, and you can be credited by name if we publish it.</p>
    <div class="ot-ask" id="otAsk"><b>This week’s question</b><p>When someone says a mix is sticky, what did you see under the tool?</p><small>Tell us your trade, region, the task and what you saw. An observation isn’t a diagnosis.</small><button class="btn lime" id="otAnswer" type="button" hidden>Answer this one</button></div>
    <h3>What happens next</h3>
-   <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>Technical claims need a source. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only after review, and only with your permission. Your name and link go beside the entry if you ask for credit.</span></li></ol>
+   <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>With a source it can become Provisional. When a qualified reviewer confirms it, it becomes Verified. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only with your permission, and always with its label. Your name and link go beside the entry if you ask for credit.</span></li></ol>
    <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerms is an OpenBatch project. It is not a standard and does not replace one.</p>
   </div>
   <div>

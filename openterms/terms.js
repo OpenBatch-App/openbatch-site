@@ -7,7 +7,10 @@
 const $=id=>document.getElementById(id),az=$('otAz'),form=$('otForm');if(!az||!form||!window.OBform||!OBform.general){document.documentElement.classList.remove('ot-js');return}
 const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(prefers-reduced-motion: reduce)'),CAP=60,PAGE=120;
 const areas=JSON.parse(az.dataset.areas),fmt=n=>n.toLocaleString('en-US');
-const terms=[...az.querySelectorAll('li')].map((li,n)=>({li,n,id:li.dataset.i,term:li.firstChild.textContent,a:+li.dataset.a,area:areas[+li.dataset.a],also:li.dataset.w||'',slug:li.id.slice(5)}));
+const terms=[...az.querySelectorAll('li')].map((li,n)=>({li,n,id:li.dataset.i,term:li.firstChild.textContent.trim(),a:+li.dataset.a,area:areas[+li.dataset.a],also:li.dataset.w||'',slug:li.id.slice(5),s:li.dataset.s||'requested',def:li.querySelector('.ot-def')}));
+/* labels: names and icons come from the row that explains them, so there is one list (src/_data/termIndex.js) */
+const levels=new Map([...$('otLevels').children].map(x=>[x.className.slice(3),x.querySelector('.lv')])),badge=k=>{const b=levels.get(k).cloneNode(true),s=document.createElement('span');s.className='lv lv-'+k;s.append(...b.childNodes);return s};
+terms.forEach(t=>{if(t.s!=='requested'){const b=badge(t.s);b.lastChild.replaceWith(Object.assign(document.createElement('span'),{className:'sr',textContent:', '+b.textContent}));t.li.firstChild.append(b)}});
 const byId=new Map(terms.map(t=>[t.id,t])),bySlug=new Map(terms.map(t=>[t.slug,t]));
 
 /* ---------- search ---------- */
@@ -29,7 +32,7 @@ if(!reduce.matches)import(here+'vendor/auto-animate.min.js').then(({default:auto
  b.addEventListener('click',()=>{area=i-1;full=false;[...$('otChips').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()})});
 const inArea=t=>area<0||t.a===area;
 const cards=new Map();
-const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('small'),i=document.createElement('i');a.href='#term-'+t.slug;b.textContent=t.term;a.append(b);if(t.also){const w=document.createElement('span');w.className='ot-al';w.textContent=t.also;a.append(w)}s.textContent=t.area;i.textContent='Help define';a.append(s,i);li.append(a);cards.set(t.id,li);return li};
+const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('small'),i=document.createElement('i');a.href='#term-'+t.slug;b.textContent=t.term;a.append(b);if(t.also){const w=document.createElement('span');w.className='ot-al';w.textContent=t.also;a.append(w)}s.textContent=t.area;i.textContent=t.s==='requested'?'Help define':'Read it';if(t.s!=='requested')a.append(badge(t.s));a.append(s,i);li.append(a);cards.set(t.id,li);return li};
 function letters(){const n=groups.map(g=>g.terms.filter(inArea).length);if(!n[at])at=Math.max(0,n.findIndex(Boolean));
  const g=groups[at],on=g.terms.filter(inArea),cap=full?1/0:PAGE;
  groups.forEach((x,i)=>{x.s.classList.toggle('on',i===at);if(i===at)rail[i].setAttribute('aria-current','true');else rail[i].removeAttribute('aria-current');rail[i].classList.toggle('off',!n[i])});
@@ -53,6 +56,11 @@ $('azMore').addEventListener('click',()=>{const g=groups[at].terms.filter(inArea
 /* ---------- one term's card: opened from the list, a result or an address like /terms/#term-slump ---------- */
 const dlg=$('otCard');let now=null,back=null;
 function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;$('otCardCopy').textContent='Copy link';
+ const d=$('otCardD');d.replaceChildren(badge(t.s));const p=(c,x)=>{const e=document.createElement('p');e.className=c;e.append(x);d.append(e);return e},ask=t.s==='requested';
+ if(ask)p('','Do you use this word? Tell us what it means on your job, in your lab or in your specifications.');else{const q=x=>t.def.querySelector(x),src=q('a'),day=q('time'),by=q(':scope>span'),who=q('cite'),link=(u,x)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=x;return a};
+  p('ot-def-t',q('p').textContent);const m=[];if(src)m.push(['Source: ',link(src.href,src.textContent)]);if(by)m.push(['Checked by ',by.textContent]);if(day)m.push(['Checked on ',new Date(day.dateTime+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})]);if(who)m.push(['Contributed by ',who.dataset.u?link(who.dataset.u,who.textContent):who.textContent]);
+  m.forEach(([a,b])=>p('ot-def-m',a).append(b));if(!src)p('ot-def-m','No source given yet.')}
+ $('otCardGo').textContent=ask?'Help define it':'Suggest a change';
  const seen=new Set([t.id]),near=[];for(const w of cut(t.term).filter(w=>w.length>3).sort((a,b)=>b.length-a.length))for(const i of find(w).ids){if(near.length>4)break;if(!seen.has(i)){seen.add(i);near.push(byId.get(i))}}
  const box=$('otNear');box.replaceChildren();if(near.length){const h=document.createElement('span');h.textContent='Related words';box.append(h);near.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x.term;b.addEventListener('click',()=>open(x));box.append(b)})}
  $('otPrev1').disabled=!t.n;$('otNext1').disabled=t.n===terms.length-1;history.replaceState(null,'','#term-'+t.slug);if(!dlg.open)dlg.showModal();else dlg.scrollTop=0;
@@ -60,7 +68,7 @@ function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;$(
 dlg.addEventListener('close',()=>{if(location.hash.startsWith('#term-'))history.replaceState(null,'',location.pathname+location.search);if(back&&back.isConnected)back.focus({preventScroll:true});back=null});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});$('otCardX').addEventListener('click',()=>dlg.close());
 $('otPrev1').addEventListener('click',()=>open(terms[now.n-1]));$('otNext1').addEventListener('click',()=>open(terms[now.n+1]));
-$('otCardGo').addEventListener('click',()=>{const t=now;back=null;dlg.close();start(t.term,'Definition',t)});
+$('otCardGo').addEventListener('click',()=>{const t=now;back=null;dlg.close();start(t.term,t.s==='requested'?'Definition':'Correction',t)});
 $('otCardCopy').addEventListener('click',async()=>{const u=location.origin+location.pathname+'#term-'+now.slug;try{await navigator.clipboard.writeText(u);$('otCardCopy').textContent='Link copied'}catch(e){$('otCardCopy').textContent=u}});
 const pick=e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=bySlug.get(a.hash.slice(6));if(!t)return;e.preventDefault();open(t,a)};
 az.addEventListener('click',pick);hits.addEventListener('click',pick);
@@ -104,7 +112,7 @@ function sendIt(copy){if(!OBform.check(need,out))return;
 form.addEventListener('submit',e=>{e.preventDefault();sendIt(false)});$('otCopy').addEventListener('click',()=>sendIt(true));
 
 /* ---------- one word at a time ---------- */
-const deck=[...terms].map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter(t=>t.term.length<26).slice(0,60);let spot=0,left=reduce.matches?0:3,timer=0;
+const deck=[...terms].map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter(t=>t.term.length<26&&t.s==='requested').slice(0,60);let spot=0,left=reduce.matches?0:3,timer=0;
 const flip=$('otWord').querySelector('.ot-flip'),show=()=>{const t=deck[spot];$('otWordT').textContent=t.term;$('otWordD').textContent=t.area};
 const turn=()=>{spot=(spot+1)%deck.length;if(reduce.matches||!flip.animate){show();return}
  flip.animate([{transform:'none',opacity:1},{transform:'translateY(-14px) rotateX(50deg)',opacity:0}],{duration:170,easing:'ease-in'}).onfinish=()=>{show();flip.animate([{transform:'translateY(16px) rotateX(-50deg)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}};
