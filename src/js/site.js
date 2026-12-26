@@ -107,12 +107,19 @@ $('#spkCopy').addEventListener('click',()=>{const d=spkLines();OBform.copyDraft(
 
 {const nv=document.querySelector('.nav');const onS=()=>nv&&nv.classList.toggle('scrolled',window.scrollY>8);window.addEventListener('scroll',onS,{passive:true});onS()}
 
+/* scenes above a linked section can grow just after load, so keep it in place until the visitor moves or 3 s pass */
+{const el=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+ if(el&&(performance.getEntriesByType('navigation')[0]||{type:'navigate'}).type==='navigate'){const ro=new ResizeObserver(()=>el.scrollIntoView({block:'start',behavior:'instant'})),ev=['wheel','touchstart','keydown','pointerdown'];
+  const drop=()=>{ro.disconnect();clearTimeout(t);ev.forEach(n=>removeEventListener(n,drop))},t=setTimeout(drop,3000);
+  ev.forEach(n=>addEventListener(n,drop,{passive:true}));ro.observe(document.getElementById('main'))}}
+
 /* ---------- Field Record demo in the phone (wide screens; phones open it full screen) ---------- */
 if($('#frPhone')){const ph=$('#frPhone'),links=$$('#frList a'),wide=matchMedia('(min-width:821px)');let fr=null,want='clock';
- const mark=()=>links.forEach(a=>{if(fr&&wide.matches&&a.dataset.fr===want)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ const mark=()=>links.forEach(a=>{if(wide.matches&&a.dataset.fr===want)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
  const load=()=>{if(fr||!wide.matches)return;fr=document.createElement('iframe');fr.title='OpenBatch Field Record, working demo with sample data';fr.src='/field-app/?embed=1#/'+want;
   fr.addEventListener('load',()=>{fr.classList.add('on');try{const w=fr.contentWindow;w.addEventListener('hashchange',()=>{const t=w.location.hash.replace(/^#\/?/,'').split('?')[0];if(links.some(a=>a.dataset.fr===t)){want=t;mark()}})}catch(_){}});
   ph.querySelector('.fr-scr').appendChild(fr);mark()};
+ mark();
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'300px'});io.observe(ph);
  wide.addEventListener('change',()=>{if(wide.matches){io.unobserve(ph);io.observe(ph)}mark()});
  links.forEach(a=>a.addEventListener('click',e=>{if(!wide.matches||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();want=a.dataset.fr;if(!fr)load();else{try{{const l=fr.contentWindow.location;l.replace(l.href.split('#')[0]+'/'+want)}}catch(_){fr.src='/field-app/?embed=1#/'+want}}mark()}))}
