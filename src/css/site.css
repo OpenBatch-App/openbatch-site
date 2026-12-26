@@ -866,6 +866,12 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(min-width:821px) and (min-height:860px){.fr-phone{--k:.8}}
 @media(min-width:821px) and (max-height:775px){.fr-phone{--k:.67}.fr h2{margin-top:10px}.fr .lede{margin-block:10px 0}.fr-list{margin-top:14px}.fr-list a{padding-block:7px}.fr .cta{margin-top:18px}.fr-on{margin-top:20px}}
 @media(min-width:821px) and (max-height:705px){.fr-phone{--k:.61}.fr h2{font-size:32px}.fr .lede{font-size:17px}.fr-list a{padding-block:5px}.fr-list b{font-size:16.5px}.fr .cta{margin-top:14px}.fr .btn{min-height:44px;padding-block:9px}.fr-on{margin-top:16px}}
+/* the green area fills the window under the menu bar, and the phone grows with it (up to life size, 390 x 844) */
+@media(min-width:821px){.band.fr{--pad:clamp(18px,3.4vh,44px);scroll-margin-top:62px;min-height:calc(100svh - 62px);display:grid;align-items:center;padding-block:var(--pad)}.fr .in{width:100%}}
+@supports(width:calc(1px*tan(atan2(1vh,1px)))){@media(min-width:821px){.fr-phone{--k:clamp(.6,tan(atan2(100svh - 82px - 2*var(--pad),844px)),1)}}
+@media(min-width:821px) and (max-width:1100px){.fr-phone{--k:clamp(.6,tan(atan2(100svh - 82px - 2*var(--pad),844px)),.8)}}
+@media(min-width:821px) and (max-width:1100px) and (max-height:760px){.fr-phone{--k:.61}}}
+@media(min-width:1101px) and (min-height:860px){.fr .in{row-gap:0}.fr h2{font-size:clamp(38px,3vw,48px)}.fr-list{margin-top:28px}.fr-list a{padding-block:13px}.fr-list b{font-size:19px}.fr-list a::before{margin-top:10px}.fr-list a[aria-current=true]>span{font-size:16.5px}.fr .cta{margin-top:30px}.fr-note{margin-top:16px}.fr-on{margin-top:34px}}
 @media(max-width:820px){.fr-on{order:3;margin-top:26px;flex-direction:column}.fr-list{margin-top:16px}.fr-list a{padding-block:10px;min-height:44px}.fr-list a>span{font-size:0}.fr .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.fr .in>div:first-child{display:contents}.fr-phone{order:1;align-self:center;margin:28px 0 4px}.fr-list,.fr .cta,.fr-note{order:2}.fr-phone{--k:.62}.fr-scr iframe{display:none}.fr-tap{display:flex}.fr-tap:focus-visible{outline-offset:-6px}}
 @media(prefers-reduced-motion:reduce){.fr-scr iframe{transition:none}}
 @media(max-width:1420px) and (min-width:1001px){.links{display:none}.menu{display:inline-flex;align-items:center}.drawer.open{display:block}}
