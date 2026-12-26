@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 const OUT = path.join(__dirname, '..', '_site'), SITE = 'https://openbatch.app';
 
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-const APPS = /^\/(platform|map|field-app)\//;
+const APPS = /^\/(catalog|platform|map|field-app)\//;
 const pages = new Map();
 for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   const url = '/' + path.relative(OUT, f).split(path.sep).join('/').replace(/index\.html$/, '');

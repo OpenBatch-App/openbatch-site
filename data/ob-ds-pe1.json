@@ -151,7 +151,7 @@
     "s": "No laboratory report is on file yet for the 59-day result. Both results are reported for fiber-free cylinders.",
     "t": "tp",
     "go": [
-     "#/research/library/MTC-CC-000001-04",
+     "/research/library/MTC-CC-000001-04/",
      "Test record"
     ]
    },
@@ -710,7 +710,7 @@
    ],
    "note": "The full note will be posted here once it is released.",
    "go": [
-    "#/field",
+    "/field/",
     "See the Phase I record"
    ]
   },
@@ -730,7 +730,7 @@
    ],
    "note": "Contents will be summarized here once released.",
    "go": [
-    "#/",
+    "/",
     "Home page summary"
    ]
   },
@@ -739,7 +739,7 @@
    "dataset": true,
    "note": "Download the full JSON below.",
    "go": [
-    "#/field",
+    "/field/",
     "Where the figures appear"
    ]
   },
@@ -774,7 +774,7 @@
    ],
    "note": "The original report stays private until MTC approves publication. The values above are already published in the Phase I record.",
    "go": [
-    "#/field",
+    "/field/",
     "In the Phase I record"
    ]
   },
@@ -809,7 +809,7 @@
    ],
    "note": "* Under review: as reported by the project lead. The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for the 59-day result. Corrected: an earlier 4,505 psi figure was a transcription error and is withdrawn.",
    "go": [
-    "#/field",
+    "/field/",
     "In the Phase I record"
    ]
   },
@@ -849,7 +849,7 @@
    ],
    "note": "The source file stays with Masons Supply. The field w/c (0.34–0.36) is a separate record.",
    "go": [
-    "#/field",
+    "/field/",
     "In the Phase I record"
    ]
   },
@@ -889,7 +889,7 @@
    ],
    "note": "Available from the program operator, ASTM International. Matching it to the delivered product lot is still open.",
    "go": [
-    "#/field",
+    "/field/",
     "Carbon accounting"
    ]
   },
@@ -904,7 +904,7 @@
    ],
    "note": "The documentation will be linked when supplied.",
    "go": [
-    "#/field",
+    "/field/",
     "Carbon accounting"
    ]
   },
@@ -919,7 +919,7 @@
    ],
    "note": "The mixed-concrete comparison will not be published until the citation is attached.",
    "go": [
-    "#/field",
+    "/field/",
     "Carbon accounting"
    ]
   },
@@ -928,7 +928,7 @@
    "photos": true,
    "note": "Shown on this site as project photographs. Releases for identifiable people, and for reuse outside this site, are being confirmed.",
    "go": [
-    "#/field",
+    "/field/",
     "On the job"
    ]
   },
@@ -953,7 +953,7 @@
    ],
    "note": "Phase II plan.",
    "go": [
-    "#/field/phase2",
+    "/field/#phase2",
     "Phase II plan"
    ]
   },
@@ -983,7 +983,7 @@
    ],
    "note": "Not yet published or distributed.",
    "go": [
-    "#/research/insights",
+    "/research/insights/",
     "About the series"
    ]
   },
@@ -1013,7 +1013,7 @@
    ],
    "note": "Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.",
    "go": [
-    "#/constructability",
+    "/constructability/",
     "Open the field scorecard"
    ]
   }
@@ -1282,7 +1282,7 @@
     "related": {
      "binder": "sulfated-slag",
      "field": [
-      "#/field",
+      "/field/",
       "Point Edwards Phase I record"
      ],
      "article": "OB-TI-001",
@@ -1331,7 +1331,7 @@
      "VIS-29R"
     ],
     "field": [
-     "#/field/record",
+     "/field/#record",
      "Production record"
     ]
    },
@@ -1371,7 +1371,7 @@
      "EXT-NCSEA"
     ],
     "field": [
-     "#/field/specimens",
+     "/field/#specimens",
      "Strength on the Field page"
     ]
    },
@@ -1405,7 +1405,7 @@
      "EXT-SSC-ALK"
     ],
     "field": [
-     "#/field/phase2",
+     "/field/#phase2",
      "Phase II plan"
     ]
    },
@@ -1438,7 +1438,7 @@
      "OB-FCI-001"
     ],
     "field": [
-     "#/field/worktime",
+     "/field/#worktime",
      "Phase I working window"
     ]
    },
@@ -1472,7 +1472,7 @@
      "OB-P2-PROT"
     ],
     "field": [
-     "#/field/phase2",
+     "/field/#phase2",
      "Phase II plan"
     ]
    },
@@ -1505,7 +1505,7 @@
      "PE-P2"
     ],
     "field": [
-     "#/field/phase2",
+     "/field/#phase2",
      "Phase II plan"
     ]
    },
@@ -1538,7 +1538,7 @@
      "PE-P1"
     ],
     "field": [
-     "#/field/monitoring",
+     "/field/#monitoring",
      "Proposed monitoring"
     ]
    },
@@ -1570,7 +1570,7 @@
      "VIS-14R"
     ],
     "field": [
-     "#/field/carbon",
+     "/field/#carbon",
      "Carbon accounting"
     ]
    },
@@ -1605,7 +1605,7 @@
      "PE-P1"
     ],
     "field": [
-     "#/field/monitoring",
+     "/field/#monitoring",
      "The pavement as a research instrument"
     ]
    },
@@ -1640,7 +1640,7 @@
      "VIS-32"
     ],
     "field": [
-     "#/field/specimens",
+     "/field/#specimens",
      "Fiber-free specimens"
     ]
    },
@@ -1672,7 +1672,7 @@
      "VIS-33"
     ],
     "field": [
-     "#/constructability",
+     "/constructability/",
      "Methodology"
     ]
    }
@@ -1987,7 +1987,7 @@
     "PE-P2"
    ],
    "go": [
-    "#/field",
+    "/field/",
     "Open the Phase I record"
    ],
    "hist": [
@@ -2023,7 +2023,7 @@
     "PE-P1"
    ],
    "go": [
-    "#/field/phase2",
+    "/field/#phase2",
     "Phase II on the Field page"
    ],
    "hist": [
@@ -2373,7 +2373,7 @@
     "PE-P2"
    ],
    "go": [
-    "#/constructability",
+    "/constructability/",
     "Open the field scorecard"
    ],
    "hist": []
@@ -2443,7 +2443,7 @@
     "OB-TI-005"
    ],
    "go": [
-    "#/field",
+    "/field/",
     "Carbon accounting on the Field page"
    ],
    "hist": [
@@ -2473,7 +2473,7 @@
     "PE-P1"
    ],
    "go": [
-    "#/research",
+    "/research/",
     "Download from Research"
    ],
    "hist": [
@@ -2669,7 +2669,7 @@
     "VIS-29R"
    ],
    "go": [
-    "#/speaking",
+    "/speaking/",
     "Speaking & Education"
    ],
    "hist": []
@@ -2692,7 +2692,7 @@
     "OB-SPK"
    ],
    "go": [
-    "#/speaking/profile",
+    "/speaking/#profile",
     "Speaker profile"
    ],
    "hist": []
@@ -3938,7 +3938,7 @@
   "siteRevision": "1.8",
   "platformRevision": "1.1",
   "revision": "1.8+p1.1",
-  "siteHash": "b9f78884d9fa600f",
+  "siteHash": "b90f01ecc513daca",
   "platformHash": "701f7491dddf8c49"
  }
 }

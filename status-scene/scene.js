@@ -1,7 +1,7 @@
 /* Technology page, "What exists today, and what's planned": one picture per card.
    All six are drawn first as dashed plans. Only what is real then turns to full colour and moves: Science, the Phase I mobile
    production and, on the Intelligence card, the field scorecard alone. The planned cards stay as still outlines. When something
-   ships, give its drawing a colour layer here and change its badge in index.html.
+   ships, give its drawing a colour layer here and change its badge in src/pages/products.html.
    Plays once as the cards are reached, with pause and replay. Reduced motion, or no Anime.js, shows the finished pictures.
    Figures, landscape and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; timing is
    Anime.js 5 (MIT, start-scene/vendor/). Illustrations only: no strengths, times or carbon figures; the ratings are an example. */

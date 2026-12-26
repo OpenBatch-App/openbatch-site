@@ -1,0 +1,16 @@
+# Working on openbatch.app
+
+The site is built with Eleventy. Edit `src/`; never edit `_site/`, which is generated and not committed. There is no `index.html` at the top of the repository any more.
+
+- One page, one file: `src/pages/*.html`. The lines between `---` at the top hold its address, title, description, share picture and scene scripts.
+- Header, footer and `<head>`: `src/_includes/`. Styles: `src/css/site.css`. Figures and records: `src/js/data.js` and `src/js/library-data.js`.
+- Research questions, binder profiles, opportunities and library records get their own pages from those records. Adding a record adds the page and its sitemap entry.
+- Links are real addresses with a trailing slash, such as `/field/` or `/field/#carbon`. Never write `#/` links. Old ones are redirected by `src/_includes/old-links.js`.
+- Paths to pictures and scripts start with `/`, because pages sit at different depths.
+- A script shared by every page (`src/js/site.js`) must not assume a section exists: use `put()` or check first.
+- A new page needs its own title and a description of up to 165 characters, written for someone reading a search result.
+- A new top-level folder that should be public must be added to `AS_IS` in `eleventy.config.js`.
+
+Before committing: `npm ci` once, then `npm run build`. It fails on broken links, missing sections, repeated titles and pages missing from the sitemap. After changing data or wording also run `node tools/build-dataset.js`, then `npm run build` and `node tools/build-catalog.mjs`.
+
+See `README.md` for what each folder holds.

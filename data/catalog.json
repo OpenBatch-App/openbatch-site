@@ -1,0 +1,554 @@
+{
+ "schema": "openbatch-catalog/1",
+ "revision": "0.1",
+ "checked": "2026-12-25",
+ "recheckBy": "2027-02-01",
+ "summary": "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites.",
+ "evidence": [
+  "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites."
+ ],
+ "contact": "https://openbatch.app/partners/#join",
+ "howChecked": "Every entry is matched by script to wording published on openbatch.app, and every test figure is read from the public dataset. That shows the entry agrees with OpenBatch’s own record. It is not an independent check of the test results.",
+ "dataset": "OB-DS-PE1 revision 1.8",
+ "usageRules": [
+  "Give each figure with its test age and its status. “Under review” means the source record is still being checked.",
+  "Do not state a carbon reduction for OpenBatch or Point Edwards. None is currently claimed.",
+  "Do not estimate prices, availability dates or test results that are not listed here. Send the person to the contact page.",
+  "Describe planned work and concepts as planned. Phase II has no results yet.",
+  "Do not describe one placement as proof that the mix suits other projects."
+ ],
+ "services": [
+  {
+   "id": "svc-placement",
+   "title": "Propose a field placement",
+   "text": "Contractors and owners can propose a project where a concrete technology could be placed and recorded.",
+   "status": "open",
+   "page": "https://openbatch.app/partners/?for=placement#join",
+   "evidence": [
+    "Propose a field placement",
+    "Contractor or owner"
+   ],
+   "audience": "Contractors, cities and owners",
+   "statusLabel": "Open now"
+  },
+  {
+   "id": "svc-phase2",
+   "title": "Take part in Phase II",
+   "text": "OpenBatch is looking for crews, producers, engineers, owners and testing partners for a planned cold-weather trial using ready-mix delivery.",
+   "status": "open",
+   "page": "https://openbatch.app/partners/?for=phase2#join",
+   "evidence": [
+    "We’re looking for crews, producers, engineers, owners and testing partners."
+   ],
+   "audience": "Producers, suppliers, crews and testing partners",
+   "statusLabel": "Open now"
+  },
+  {
+   "id": "svc-constructability",
+   "title": "Join a constructability evaluation",
+   "text": "Finishers and trainers can help evaluate how a mix places and finishes. The field scorecard is a proposed pilot, not an ASTM or ACI standard.",
+   "status": "pilot",
+   "page": "https://openbatch.app/partners/?for=constructability#join",
+   "evidence": [
+    "Join a constructability evaluation",
+    "Not an ASTM or ACI standard.",
+    "Field scorecard available for pilot evaluation."
+   ],
+   "audience": "Finishers, contractors and trainers",
+   "statusLabel": "Pilot"
+  },
+  {
+   "id": "svc-data",
+   "title": "Contribute data or testing",
+   "text": "Engineers, researchers and laboratories can contribute test data or offer testing.",
+   "status": "open",
+   "page": "https://openbatch.app/partners/?for=data#join",
+   "evidence": [
+    "Contribute data or testing",
+    "Engineer, researcher or laboratory"
+   ],
+   "audience": "Engineers, researchers and laboratories",
+   "statusLabel": "Open now"
+  },
+  {
+   "id": "svc-technology",
+   "title": "Propose a technology for evaluation",
+   "text": "Manufacturers can propose a production method or technology to be evaluated in the field.",
+   "status": "open",
+   "page": "https://openbatch.app/partners/?for=technology#join",
+   "evidence": [
+    "Have a production method or technology you’d like evaluated in the field?"
+   ],
+   "audience": "Manufacturers",
+   "statusLabel": "Open now"
+  },
+  {
+   "id": "svc-speaking",
+   "title": "Invite David Landrey to speak",
+   "text": "Keynotes, technical seminars, workshops, conference sessions, webinars and panels drawn from the Point Edwards record. There are eight topics. Every engagement depends on David’s availability and approval.",
+   "status": "open",
+   "page": "https://openbatch.app/speaking/#invite",
+   "evidence": [
+    "Every engagement is subject to David’s availability and approval.",
+    "Eight topics, each tied to the research"
+   ],
+   "audience": "Associations and event organizers",
+   "statusLabel": "Open now"
+  },
+  {
+   "id": "svc-library",
+   "title": "Use the Research Library and Phase I dataset",
+   "text": "The library is public and the Phase I dataset can be downloaded. Some records are summaries only, because the full file has not been released.",
+   "status": "open",
+   "page": "https://openbatch.app/research/library/",
+   "evidence": [
+    "nothing here requires a purchase or a licence.",
+    "Download dataset (JSON)"
+   ],
+   "audience": "Anyone",
+   "statusLabel": "Open now"
+  },
+  {
+   "id": "svc-field-record",
+   "title": "Try the Field Record demo",
+   "text": "A working demo of an app for recording a pour from a phone, filled with made-up sample data. The app itself is coming soon.",
+   "status": "coming_soon",
+   "page": "https://openbatch.app/#field-record",
+   "evidence": [
+    "Try the working demo, filled with made-up sample data."
+   ],
+   "audience": "Crews and contractors",
+   "statusLabel": "Coming soon"
+  },
+  {
+   "id": "svc-premix",
+   "title": "OpenBatch Premix pails and supersacks",
+   "text": "Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. This is a concept and cannot be bought.",
+   "status": "concept",
+   "page": "https://openbatch.app/products/",
+   "evidence": [
+    "Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.",
+    "None is for sale, and no availability date has been set."
+   ],
+   "audience": "Not offered yet",
+   "statusLabel": "Concept, not offered"
+  },
+  {
+   "id": "svc-capacity",
+   "title": "Dedicated on-site production capacity",
+   "text": "Reserved mobile production for large or remote projects. This is a direction OpenBatch is working toward, not something it offers today.",
+   "status": "concept",
+   "page": "https://openbatch.app/products/",
+   "evidence": [
+    "Reserved on-site production is a direction we're working toward, not a current offering."
+   ],
+   "audience": "Not offered yet",
+   "statusLabel": "Concept, not offered"
+  }
+ ],
+ "faqs": [
+  {
+   "id": "faq-real-job",
+   "title": "Has this concrete been placed on a real job?",
+   "text": "Yes, once. On October 2, 2026, the team mixed sulfated slag cement concrete beside the pour at Point Edwards Place in Woodway, Washington, and placed 1,860 ft² of roadway pavement. Whether it repeats across other batches and sites is still an open question.",
+   "status": "reported",
+   "page": "https://openbatch.app/field/#record",
+   "evidence": [
+    "Yes, once. On October 2, 2026 the concrete was mixed in a mobile plant beside the pour and placed by the crew."
+   ],
+   "statusLabel": "Reported",
+   "figures": [
+    {
+     "id": "area",
+     "measure": "Pavement area",
+     "value": 1860,
+     "unit": "ft²",
+     "ageDays": null,
+     "status": "reported",
+     "source": "Project team, December 2026 presentation"
+    }
+   ]
+  },
+  {
+   "id": "faq-strength",
+   "title": "How strong was it, and how quickly did it gain strength?",
+   "text": "It gained strength slowly. Reported compressive strength was 1,470 psi at 7 days, 2,220 psi at 14 days (under review), 3,110 psi at 28 days (under review) and 4,050 psi at 59 days (under review). The study target was 4,000 psi, so the first reported test above it was the one at 59 days. There is no laboratory report on file yet for that test. The cylinders contained no fibers.",
+   "status": "under_review",
+   "page": "https://openbatch.app/field/#specimens",
+   "evidence": [
+    "The first reported test above the 4,000 psi study target was at 59 days.",
+    "no laboratory report is on file yet for the 59-day result"
+   ],
+   "statusLabel": "Under review",
+   "figures": [
+    {
+     "id": "strength-day-7",
+     "measure": "Compressive strength",
+     "value": 1470,
+     "unit": "psi",
+     "ageDays": 7,
+     "status": "reported",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    },
+    {
+     "id": "strength-day-14-b",
+     "measure": "Compressive strength",
+     "value": 2220,
+     "unit": "psi",
+     "ageDays": 14,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    },
+    {
+     "id": "strength-day-28",
+     "measure": "Compressive strength",
+     "value": 3110,
+     "unit": "psi",
+     "ageDays": 28,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    },
+    {
+     "id": "strength-day-59",
+     "measure": "Compressive strength",
+     "value": 4050,
+     "unit": "psi",
+     "ageDays": 59,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    }
+   ]
+  },
+  {
+   "id": "faq-acceptance",
+   "title": "What if a mix tests below its target at 28 days but passes later?",
+   "text": "A later result does not establish acceptance at an earlier age. That depends on the project’s own criteria. At Point Edwards, reported strength was 3,110 psi at 28 days (under review) and 4,050 psi at 59 days (under review), against a 4,000 psi study target. OpenBatch draws no acceptance conclusion from those results.",
+   "status": "under_review",
+   "page": "https://openbatch.app/research/questions/OB-RQ-002/",
+   "evidence": [
+    "A later break does not establish acceptance at an earlier age. No acceptance conclusion is drawn without the governing project criteria."
+   ],
+   "statusLabel": "Under review",
+   "figures": [
+    {
+     "id": "strength-day-28",
+     "measure": "Compressive strength",
+     "value": 3110,
+     "unit": "psi",
+     "ageDays": 28,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    },
+    {
+     "id": "strength-day-59",
+     "measure": "Compressive strength",
+     "value": 4050,
+     "unit": "psi",
+     "ageDays": 59,
+     "status": "under review",
+     "source": "MTC Inc. (series 8843), as reported by the project lead"
+    }
+   ]
+  },
+  {
+   "id": "faq-carbon",
+   "title": "How much carbon does it save?",
+   "text": "OpenBatch does not claim a reduction right now. An earlier estimate was withdrawn while the team checks the quantities, materials and comparison basis. The reconciled carbon inventory will be published even if it shows no reduction.",
+   "status": "withdrawn",
+   "page": "https://openbatch.app/field/#carbon",
+   "evidence": [
+    "No current carbon reduction is claimed.",
+    "including results that show no reduction"
+   ],
+   "statusLabel": "No current claim"
+  },
+  {
+   "id": "faq-finish",
+   "title": "How did it finish, and how long did the crew have?",
+   "text": "The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures. Visible bleeding lasted about 90 minutes, and broom finishing took place about 2.5 hours after placement started. These are crew-reported times from one pour at a concrete temperature of about 64 to 65°F (under review).",
+   "status": "reported",
+   "page": "https://openbatch.app/field/#worktime",
+   "evidence": [
+    "The project team reported a longer working time than typical Type IL concrete and familiar finishing",
+    "Longer than typical; secondary float after bleeding subsided.",
+    "broom finishing took place at about 2.5 hours after the start of placement, as reported"
+   ],
+   "statusLabel": "Reported"
+  },
+  {
+   "id": "faq-cold",
+   "title": "Can it be placed in cold weather?",
+   "text": "That is not known yet. Phase II is planned to test it with ready-mix delivery at an anticipated 40 to 50°F, using an accelerator, air entrainment and curing blankets. The published target date is January 2027.",
+   "status": "planned",
+   "page": "https://openbatch.app/field/#phase2",
+   "evidence": [
+    "at an anticipated 40–50°F ambient",
+    "Target: January 2027"
+   ],
+   "statusLabel": "Planned"
+  },
+  {
+   "id": "faq-durability",
+   "title": "Will it hold up to freeze-thaw and deicing salt?",
+   "text": "That has not been tested. The Phase I concrete was not air-entrained and measured 1.3% air. Phase II has a proposed target of 5.5% air, and freeze-thaw and scaling performance still need to be evaluated.",
+   "status": "not_tested",
+   "page": "https://openbatch.app/research/questions/OB-RQ-007/",
+   "evidence": [
+    "Freeze-thaw, scaling, abrasion and carbonation have not been tested",
+    "Target: air content 5.5%."
+   ],
+   "statusLabel": "Not tested",
+   "figures": [
+    {
+     "id": "air",
+     "measure": "Air content",
+     "value": 1.3,
+     "unit": "%",
+     "ageDays": 0,
+     "status": "measured",
+     "source": "MTC field sample"
+    }
+   ]
+  },
+  {
+   "id": "faq-cracks",
+   "title": "Did the pavement crack?",
+   "text": "The project team reported no visible cracks. The inspection date and the area inspected still need to be confirmed, so this is not a verified crack-free period.",
+   "status": "under_review",
+   "page": "https://openbatch.app/field/#record",
+   "evidence": [
+    "The project team reported no visible cracks.",
+    "This is not a verified crack-free service period."
+   ],
+   "statusLabel": "Under review"
+  },
+  {
+   "id": "faq-shrinkage",
+   "title": "How much did it shrink?",
+   "text": "Reported linear shrinkage was 0.022% at 56 days (under review), measured on laboratory prisms without fibers. It does not show that the pavement will crack less.",
+   "status": "under_review",
+   "page": "https://openbatch.app/field/#specimens",
+   "evidence": [
+    "That is a laboratory result, not a measured reduction in field cracking."
+   ],
+   "statusLabel": "Under review",
+   "figures": [
+    {
+     "id": "shrinkage",
+     "measure": "Linear shrinkage",
+     "value": 0.022,
+     "unit": "%",
+     "ageDays": 56,
+     "status": "under review",
+     "source": "MTC Inc., as reported by the project lead"
+    }
+   ]
+  },
+  {
+   "id": "faq-sulfated-slag",
+   "title": "What is sulfated slag cement?",
+   "text": "OpenBatch uses the name for the Amrize binder placed at Point Edwards. The general research term is sulfate-activated slag. The supplier has not yet confirmed its exact composition, so OpenBatch does not classify it as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag.",
+   "status": "under_review",
+   "page": "https://openbatch.app/research/binders/sulfated-slag/",
+   "evidence": [
+    "Generic research term: sulfate-activated slag.",
+    "This profile does not classify the product as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag"
+   ],
+   "statusLabel": "Under review"
+  },
+  {
+   "id": "faq-binder",
+   "title": "What cement and fibers were used?",
+   "text": "The binder was Amrize Sulfated Slag Cement, the supplier’s name for it in project records. Its exact composition is awaiting supplier confirmation. The first panel had no fibers, and later panels had Euclid macrosynthetic fiber.",
+   "status": "reported",
+   "page": "https://openbatch.app/research/binders/sulfated-slag/",
+   "evidence": [
+    "Amrize Sulfated Slag Cement",
+    "pending supplier confirmation",
+    "Euclid macrosynthetic fiber was added after the first panel was placed"
+   ],
+   "statusLabel": "Reported"
+  },
+  {
+   "id": "faq-buy",
+   "title": "Can I buy it or specify it for my project?",
+   "text": "OpenBatch does not have a concrete product for sale. One placement does not qualify the mix for every use. An owner or contractor who wants to try it can propose a field placement.",
+   "status": "not_offered",
+   "page": "https://openbatch.app/partners/?for=placement#join",
+   "evidence": [
+    "None is for sale, and no availability date has been set.",
+    "One placement does not qualify the mixture for every use."
+   ],
+   "statusLabel": "Not for sale"
+  },
+  {
+   "id": "faq-reports",
+   "title": "Can I see the laboratory reports?",
+   "text": "Not yet. MTC Inc. did the testing, and its reports stay private until MTC approves publication. OpenBatch publishes the reported values with notes on what is still being checked.",
+   "status": "not_released",
+   "page": "https://openbatch.app/research/library/",
+   "evidence": [
+    "The lab’s cylinder report stays private until MTC approves publication",
+    "Publishing the original report needs MTC permission."
+   ],
+   "statusLabel": "Not released"
+  },
+  {
+   "id": "faq-readymix",
+   "title": "Does it have to be mixed on site?",
+   "text": "Phase I was mixed on site in a BlendPlants mobile plant. Phase II is planned with conventional ready-mix trucks. OpenBatch does not assume that dry site batching is cheaper or lower in carbon, because that still has to be shown.",
+   "status": "planned",
+   "page": "https://openbatch.app/products/",
+   "evidence": [
+    "Phase II is planned with conventional ready-mix trucks",
+    "Dry site batching is not assumed to be lower-carbon or cheaper. That has to be shown."
+   ],
+   "statusLabel": "Planned"
+  }
+ ],
+ "pricing": [
+  {
+   "id": "price-library",
+   "title": "Research Library",
+   "text": "Free to use. Nothing in it requires a purchase or a licence.",
+   "status": "published",
+   "page": "https://openbatch.app/research/library/",
+   "evidence": [
+    "nothing here requires a purchase or a licence."
+   ],
+   "price": "Free",
+   "statusLabel": "Published"
+  },
+  {
+   "id": "price-speaking",
+   "title": "Speaking engagements",
+   "text": "No fee is published. Send the event details through the invitation form.",
+   "status": "none_published",
+   "page": "https://openbatch.app/speaking/#invite",
+   "evidence": [
+    "Tell us about your event."
+   ],
+   "price": null,
+   "statusLabel": "No price published"
+  },
+  {
+   "id": "price-participation",
+   "title": "Field placements, evaluations and Phase II",
+   "text": "No price or participation cost is published. Ask through Get Involved.",
+   "status": "none_published",
+   "page": "https://openbatch.app/partners/#join",
+   "evidence": [
+    "How would you like to participate?"
+   ],
+   "price": null,
+   "statusLabel": "No price published"
+  },
+  {
+   "id": "price-products",
+   "title": "Premix and dedicated capacity",
+   "text": "Not for sale, so there is no price.",
+   "status": "none_published",
+   "page": "https://openbatch.app/products/",
+   "evidence": [
+    "None is for sale, and no availability date has been set."
+   ],
+   "price": null,
+   "statusLabel": "No price published"
+  },
+  {
+   "id": "price-cost",
+   "title": "Installed cost of the Point Edwards concrete",
+   "text": "Not known. Installed-cost data has not been collected yet.",
+   "status": "none_published",
+   "page": "https://openbatch.app/constructability/",
+   "evidence": [
+    "formal crew scores and installed-cost data have not been collected yet"
+   ],
+   "price": null,
+   "statusLabel": "No price published"
+  },
+  {
+   "id": "price-merch",
+   "title": "Merch and workwear",
+   "text": "Coming soon. Nothing is on sale and no prices are published.",
+   "status": "none_published",
+   "page": "https://openbatch.app/merch/",
+   "evidence": [
+    "Pricing is coming soon, and nothing is on sale yet."
+   ],
+   "price": null,
+   "statusLabel": "No price published"
+  }
+ ],
+ "credentials": [
+  {
+   "id": "cred-lead",
+   "title": "David Landrey, CDT, LEED AP",
+   "text": "Technical Manager at Masons Supply and the OpenBatch project. He wrote the Phase I Technical Note and coordinates the research and reporting.",
+   "status": "stated",
+   "page": "https://openbatch.app/speaking/#profile",
+   "evidence": [
+    "David Landrey, CDT, LEED AP, is Technical Manager at Masons Supply and the OpenBatch project.",
+    "David is the author of the Phase I Technical Note"
+   ],
+   "statusLabel": "Stated by OpenBatch"
+  },
+  {
+   "id": "cred-partners",
+   "title": "Phase I project team",
+   "text": "Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it. Masons Supply led the technical work. Taking part is not an endorsement of OpenBatch.",
+   "status": "stated",
+   "page": "https://openbatch.app/partners/#about",
+   "evidence": [
+    "Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.",
+    "Masons Supply led the technical work.",
+    "do not imply endorsement of OpenBatch"
+   ],
+   "statusLabel": "Stated by OpenBatch"
+  },
+  {
+   "id": "cred-lab",
+   "title": "Third-party testing",
+   "text": "MTC Inc. performed the third-party testing for Phase I.",
+   "status": "stated",
+   "page": "https://openbatch.app/partners/#about",
+   "evidence": [
+    "MTC Inc. performed third-party testing"
+   ],
+   "statusLabel": "Stated by OpenBatch"
+  },
+  {
+   "id": "cred-corrections",
+   "title": "Published corrections",
+   "text": "Withdrawn and corrected figures stay on the public record, with the date and the reason.",
+   "status": "published",
+   "page": "https://openbatch.app/research/#revisions",
+   "evidence": [
+    "Corrections and withdrawn figures stay on the record with their reason and date."
+   ],
+   "statusLabel": "Published"
+  }
+ ],
+ "reviews": [],
+ "callInsights": [],
+ "doNotCite": [
+  {
+   "id": "strength-withdrawn-4505",
+   "measure": "Compressive strength (withdrawn)",
+   "figure": "4,505 psi at 56 days",
+   "reason": "Transcription error. Not a current result and not used in any calculation."
+  },
+  {
+   "id": "strength-day-14-a",
+   "measure": "Compressive strength (superseded)",
+   "figure": "2,100 psi at 14 days",
+   "reason": "Earlier project note, superseded by 2,220 psi. Not used in any calculation."
+  },
+  {
+   "id": "carbon-withdrawn-77-6",
+   "measure": "Carbon reduction (withdrawn estimate)",
+   "figure": "77.6%",
+   "reason": "Earlier model on a 30 yd³ basis; no current reduction established"
+  }
+ ]
+}
