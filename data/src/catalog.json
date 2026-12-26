@@ -38,7 +38,7 @@
    "status": "open",
    "page": "https://openbatch.app/partners/?for=phase2#join",
    "evidence": [
-    "We’re looking for crews, producers, engineers, owners and testing partners."
+    "Looking for crews, concrete producers, contractors, engineers, owners, testing laboratories, material suppliers and researchers"
    ],
    "audience": "Producers, suppliers, crews and testing partners"
   },
@@ -107,7 +107,7 @@
    "title": "Try the Field Record demo",
    "text": "A working demo of an app for recording a pour from a phone, filled with made-up sample data. The app itself is coming soon.",
    "status": "coming_soon",
-   "page": "https://openbatch.app/#field-record",
+   "page": "https://openbatch.app/in-development/#field-record",
    "evidence": [
     "Try the working demo, filled with made-up sample data."
    ],

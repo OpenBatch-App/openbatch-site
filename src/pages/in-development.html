@@ -1,0 +1,129 @@
+---
+permalink: "/in-development/"
+section: "in-development"
+title: "In Development: Field Record, Premix and Other Concepts"
+description: "What OpenBatch is working on after its first completed pour: the Field Record app demo, smart glasses, premix formats, on-site capacity and workwear."
+image: "/img/pe-blendplant.jpg"
+scripts: ["home-scene/scene.js", "glasses-scene/scene.js", "glasses-scene/load.js", "products-3d/scene.js", "capacity-scene/scene.js", "status-scene/scene.js", "scene-fx/load.js"]
+---
+<section class="hero" aria-labelledby="h-dev">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.4vw,44px)">
+  <div class="eyebrow">In development</div>
+  <h1 id="h-dev" tabindex="-1" style="margin-top:12px;max-width:20ch">What we’re working on next</h1>
+  <p class="lede">One pour is complete, and its results come first. This page holds what may follow: a demo you can open, plans and concepts. Each is labeled, and nothing here is for sale yet.</p>
+  <div class="cta" style="margin-top:22px"><a class="btn lime" href="/field/">See the Point Edwards results</a></div>
+ </div></div>
+</section>
+
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/in-development/#status">What exists today</a><a href="/in-development/#field-record">Field Record app</a><a href="/in-development/#smart-glasses">Smart glasses</a><a href="/in-development/#premix">Premix</a><a href="/in-development/#capacity">Dedicated capacity</a><a href="/in-development/#merch-home">Merch</a></div></nav>
+
+<section class="band" id="status" aria-labelledby="h-brands">
+ <div class="in">
+  <div class="head"><h2 id="h-brands">What exists today, and what's planned</h2><p class="lede">OpenBatch Science exists today, and mobile production was demonstrated in Phase I. The Platform and a Field Record demo are open to try now, and the field scorecard is available for pilot evaluation. The rest is planned.</p></div>
+  <div class="brands" id="statusCards">
+   <div class="brand real" data-part="science"><div class="art"></div><p class="sx-st">Exists today</p><div class="nm">OpenBatch <span>Science</span></div><p>Open research, test methods, reported results and technical publications.</p></div>
+   <div class="brand real" data-part="mobile"><div class="art"></div><p class="sx-st">Exists today · Phase I</p><div class="nm">OpenBatch <span>Mobile</span></div><p>On-site production with BlendPlants equipment. Demonstrated in Phase I.</p></div>
+   <div class="brand pilot" data-part="intelligence"><div class="art"></div><p class="sx-st">Public demo · Scorecard for pilots</p><div class="nm">OpenBatch <span>Intelligence</span></div><p>Field data, batch traceability and carbon accounting. Try the <a href="/platform/">Platform</a> or the <a href="/in-development/#field-record">Field Record demo</a>. Field scorecard available for pilot evaluation.</p></div>
+   <div class="brand" data-part="premix"><div class="art"></div><p class="sx-st">Planned</p><div class="nm">OpenBatch <span>Premix</span></div><p>Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.</p></div>
+   <div class="brand" data-part="training"><div class="art"></div><p class="sx-st">Planned</p><div class="nm">OpenBatch <span>Training</span></div><p>Workforce development and field evaluation with the trades.</p></div>
+   <div class="brand" data-part="enterprise"><div class="art"></div><p class="sx-st">Planned</p><div class="nm">OpenBatch <span>Enterprise</span></div><p>Dedicated production capacity for major projects. Future direction.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band fr" id="field-record" aria-labelledby="h-frec">
+ <div class="in">
+  <div>
+   <div class="eyebrow">OpenBatch Field Record <span class="fr-soon">Coming soon</span></div>
+   <h2 id="h-frec">The whole pour, recorded from your phone</h2>
+   <p class="lede">We’re building an app for crews to record a pour as it happens. Try the working demo, filled with made-up sample data.</p>
+   <ul class="fr-list" id="frList">
+    <li><a href="/field-app/?demo=1#/clock" data-fr="clock"><span><b>Time every truck</b>The clock starts when water meets cement. Tap to stamp arrival, discharge, placement and finishing.</span></a></li>
+    <li><a href="/field-app/?demo=1#/spec" data-fr="spec"><span><b>Follow every test specimen</b>Label cylinders, beams and prisms, then track each one from casting to its lab result.</span></a></li>
+    <li><a href="/field-app/?demo=1#/read" data-fr="read"><span><b>Log readings and tickets</b>Record slump, air, temperature and weather, or read a batch ticket from a photo.</span></a></li>
+    <li><a href="/field-app/?demo=1#/rate" data-fr="rate"><span><b>Rate how the mix worked</b>The crew scores the material, never each other.</span></a></li>
+    <li><a href="/field-app/?demo=1#/rec" data-fr="rec"><span><b>See what’s still open</b>Missing or conflicting numbers stay flagged until someone resolves them.</span></a></li>
+   </ul>
+   <div class="cta"><a class="btn lime" href="/field-app/?demo=1#/clock">Open the demo full screen</a><a class="btn line" href="/field-record-guide/">See how it works, step by step</a></div>
+   <p class="fr-note"><button type="button" popovertarget="frHow">Put the demo on your phone</button> or <a href="/partners/?for=phase2#join">ask to take part</a> in a pilot. What you enter stays in your browser.</p>
+   <!-- Icons: Tabler Icons (MIT), github.com/tabler/tabler-icons, adapted. No Apple or Google logos or store badges until the apps are listed. -->
+   <ul class="fr-on" aria-label="Where you’ll be able to use it">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><div><b>Web</b><span class="now">Demo ready now</span></div></li>
+    <li><svg viewBox="3 0 37 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M10.5 5.8h3"/><g transform="translate(18 0)"><path d="M18 3a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2l12 0"/><path d="M9 18h6"/></g></svg><div><b>iPhone and iPad</b><span>App coming soon</span></div></li>
+    <li><svg viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M12 6v.01" stroke-width="2.4"/><path d="M10 18h4"/></svg><div><b>Android™</b><span>App coming soon</span></div></li>
+   </ul>
+  </div>
+  <div class="fr-phone" id="frPhone"><div class="fr-scr"><div class="fr-bar" aria-hidden="true"><i></i></div><img src="/img/field-record/clock.webp" alt="Field Record on a phone: a running clock for Truck 3, with Truck 1 and Truck 2 beside it" width="780" height="1592" loading="lazy"><a class="fr-tap" href="/field-app/?demo=1#/clock"><span class="btn lime">Try the demo</span></a></div></div>
+  <div class="fr-how" id="frHow" popover aria-labelledby="frHowT"><h3 id="frHowT">Put the demo on your phone</h3><p><b>iPhone or iPad:</b> open <b>openbatch.app/field-app</b> in Safari, tap Share, then Add to Home Screen.</p><p><b>Android phone:</b> open the same address in Chrome, tap the menu, then Install and create shortcut.</p><p>It opens from its own icon. The App Store and Google Play versions are coming soon.</p><button class="btn lime" type="button" popovertarget="frHow" popovertargetaction="hide">Close</button></div>
+ </div>
+</section>
+
+<section class="band sg" id="smart-glasses" style="background:var(--sf2)" aria-labelledby="h-glass">
+ <div class="in">
+  <div class="head sg-head"><div class="sg-intro"><div class="eyebrow">Field Record on smart glasses <span class="fr-soon">Concept</span></div><h2 id="h-glass">Record the pour without letting go of the tools</h2><p class="lede">The times that matter most come while a finisher’s hands are full. We’re exploring Field Record on smart glasses, so a time can be saved the moment it happens.</p></div>
+   <figure class="sg-fig" id="glasses3d"><div class="sg-img"><img src="/glasses-scene/glasses.webp" width="1176" height="1008" loading="lazy" alt="Green concept smart glasses with the OpenBatch logo on the arm, a camera at the corner of the frame and small microphone holes in the arm.">
+    <svg viewBox="0 0 490 420" aria-hidden="true"><path class="sg-beam" d="M6.0 132.0L144.0 132.0L108.7 250.9L67.8 233.4z"/><path class="sg-line" d="M327.0 44.0L262.9 247.5M327.0 377.0L304.6 265.3" vector-effect="non-scaling-stroke"/></svg>
+    <p class="sg-l1"><b>Lens display</b>The time and the next step</p><p class="sg-hud">Time since water<b>2:17</b>Next: start floating</p><p class="sg-l2"><b>Camera</b>Photos for the record</p><p class="sg-l3"><b>Microphone</b>Say it to save it</p></div>
+    <figcaption><span>Concept, not a product yet</span></figcaption></figure></div>
+  <div class="sg-box" id="glassesScene" hidden>
+   <p class="sr">Animated comparison with made-up sample times. Two finishers work the same pour. Without glasses, one finishes the work first, then writes down when the bleed water went and when floating started, from memory: about 11:30 and about 11:45. With smart glasses, the other saves each time as it happens, by a finger pinch, by voice and with a photo: 11:24, 11:40 and 12:10.</p>
+   <div class="sg-pair" aria-hidden="true"></div>
+   <div class="sg-prog" aria-hidden="true"><i></i></div>
+   <div class="sg-foot"><b class="sg-clock" aria-hidden="true"></b><p class="sg-cap" aria-hidden="true"></p><button class="sg-btn" type="button"><svg width="14" height="14" viewBox="0 0 14 14" overflow="visible" aria-hidden="true"><path fill="currentColor"/></svg><span>Pause</span></button></div>
+  </div>
+  <div class="sg-two">
+   <div><h3>What it would do</h3><ul><li><b>Show what’s next</b>Time since water was added and the next check, in the corner of your view.</li><li><b>Save a time without stopping</b>A finger pinch or a few spoken words marks the step.</li><li><b>Take a photo of what you see</b>The picture goes into the record beside the time it was taken.</li></ul></div>
+   <div><h3>What we need to find out first</h3><ul><li>Can a crew read it in sun and rain, and use it with wet gloves on?</li><li>Does it work with the eye protection the jobsite requires?</li><li>Is everyone on site comfortable with a camera, and can they tell when it’s on?</li><li>Are the times really better than the ones from a phone or paper form?</li></ul></div>
+  </div>
+  <div class="cta"><a class="btn dark" href="/partners/#join">Ask to help test it</a><a class="btn line" href="/field-app/?demo=1#/clock">Try Field Record on a phone</a></div>
+  <p class="sg-note">This is a concept. It hasn’t been built or tried on a jobsite yet. The times in the animation are made up.</p>
+ </div>
+</section>
+
+<section class="band prod" id="premix" aria-labelledby="h-prod">
+ <div class="in">
+  <div class="head"><h2 id="h-prod">Products come after the proof</h2><p class="lede">One formulation, three planned formats. None is for sale. We'll publish water addition, yield, shelf life and performance as each one qualifies.</p></div>
+  <div class="pcards" id="pcards">
+   <div class="pcard" data-format="pail"><div class="art"><img src="/products-3d/pail.webp" alt="A white pail with a green lid and an OpenBatch Premix 65 lb label, ringed by two arrows" width="960" height="640" loading="lazy"><span class="p3-badge">Concept</span></div>
+    <div class="pcap"><p><span>The empty pail would go back to be refilled</span><small>Illustration</small></p></div>
+    <div class="tx"><h3>OpenBatch Premix 65 lb pail</h3><p>A pre-proportioned concrete concept for repairs, small pours and specialty contractors, being developed with a lower-carbon objective. Performance and carbon comparisons remain to be established. Planned as a returnable, refillable pail.</p><div class="st">Concept · not for sale</div></div></div>
+   <div class="pcard" data-format="sack"><div class="art"><img src="/products-3d/sack.webp" alt="A white supersack on a pallet, cut away to show dry mix, with three probes at the top, middle and bottom" width="960" height="640" loading="lazy"><span class="p3-badge">Concept</span></div>
+    <div class="pcap"><p><span>No moisture results are published yet</span><small>Illustration</small></p></div>
+    <div class="tx"><h3>OpenBatch Premix 3,000 lb supersack</h3><p>Commercial-scale pre-proportioned concrete for on-site mixing. Top, middle and bottom moisture is profiled as part of qualification.</p><div class="st">Concept · not for sale</div></div></div>
+   <div class="pcard" data-format="mobile"><div class="art"><img src="/products-3d/mobile.webp" alt="A mobile concrete plant beside a tracked buggy and a freshly filled slab" width="960" height="640" loading="lazy"><div class="p3-rec" aria-hidden="true"><b>Batch record</b><ul><li class="on">Batch 1</li><li class="on">Batch 2</li><li class="on">Batch 3</li></ul></div><span class="p3-badge real">Phase I</span></div>
+    <div class="pcap"><p><span>Each batch gets its own line in the record</span><small>Illustration</small></p></div>
+    <div class="tx"><h3>OpenBatch Mobile production</h3><p>Fresh concrete made beside the pour with qualified local aggregate where practical, documented batch by batch.</p><div class="st">Demonstrated in Phase I · with BlendPlants</div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band future" id="capacity" aria-labelledby="h-fut">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow" style="color:var(--lime)">Future direction · after Phase II and III</div><h2 id="h-fut" style="margin-top:8px">Dedicated capacity where supply runs thin</h2></div><p class="lede">Large campuses, data centers and remote infrastructure need high daily volumes far from established plants. Reserved on-site production is a direction we're working toward, not a current offering.</p></div>
+  <div class="dc" id="capScene" hidden>
+   <div class="dc-view" role="img" aria-label="Concept illustration of a large campus under construction, far from town. Three mobile concrete plants arrive one after another. A tracked buggy carries each batch a few steps from the plant to the forms, where a mason spreads it. Nearby, one person labels test cylinders while another reads the batch record on a tablet."><svg preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+   <div class="dc-side"><p class="dc-ill">Concept, not a current offering</p><svg class="dc-art" viewBox="0 0 330 176" aria-hidden="true"></svg><p class="dc-cap"></p></div>
+   <button class="pausebtn" type="button" aria-label="Pause animation" hidden><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><span>Pause</span></button>
+  </div>
+  <div class="egrid" id="capPoints">
+   <div><b>Dedicated capacity</b><p>Mobile plants sized to peak daily demand.</p></div>
+   <div><b>Schedule reliability</b><p>Batching beside the pour cuts road time after mixing. Production, handling and placing times still need managing.</p></div>
+   <div><b>Documented carbon</b><p>Three-state accounting, batch by batch.</p></div>
+   <div><b>Digital QA</b><p>Traceability, moisture corrections and test records together.</p></div>
+  </div>
+  <p class="sm" style="color:#C9D3CF;margin-top:20px">Structural applications and strength acceptance ages will be agreed with each project's engineer of record.</p>
+ </div>
+</section>
+
+<section class="band mh mh-lt" id="merch-home" aria-labelledby="h-mh">
+ <div class="in">
+  <div class="mh-head"><div><div class="eyebrow">OpenBatch merch <span class="fr-soon">Coming soon</span></div><h2 id="h-mh">Workwear and merch for concrete people</h2><p class="lede">Hi-vis, warm layers, shirts and field gear. Pricing is coming soon.</p></div><a class="btn dark" href="/merch/">See all 32 designs</a></div>
+  <ul class="mh-grid">
+   <li><a href="/merch/#merch-crew"><span class="mc-pic"><img src="/img/merch/finisher.webp" width="720" height="720" loading="lazy" alt="Back of a graphite T-shirt reading Ask the finisher."></span><b>Shirts</b></a></li>
+   <li><a href="/merch/#merch-workwear"><span class="mc-pic"><img src="/img/merch/vest.webp" width="570" height="720" loading="lazy" alt="Hi-vis yellow safety vest with the OpenBatch logo"></span><b>Hi-vis</b></a></li>
+   <li><a href="/merch/#merch-workwear"><span class="mc-pic"><img src="/img/merch/duck.webp" width="720" height="671" loading="lazy" alt="Brown duck canvas work jacket with the OpenBatch logo"></span><b>Cold-weather gear</b></a></li>
+   <li><a href="/merch/#merch-gear"><span class="mc-pic"><img src="/img/merch/cap.webp" width="720" height="640" loading="lazy" alt="Forest green cap with the OpenBatch logo"></span><b>Field gear</b></a></li>
+  </ul>
+  <p class="mh-note">Design mockups. Final garments may differ.</p>
+ </div>
+</section>

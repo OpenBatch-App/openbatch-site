@@ -1,6 +1,10 @@
 /* Until December 2026 every page was one file with addresses like /#/field/carbon. Those links are in emails, posts and slides,
    so they are sent to the page's own address before anything is drawn. */
 (function(){
+ /* sections that left the home page in December 2026 for a page of their own */
+ var moved={start:'/start/','field-record':'/in-development/#field-record','smart-glasses':'/in-development/#smart-glasses','merch-home':'/merch/','platform-entry':'/platform/'},
+  was=location.pathname==='/'&&moved[location.hash.replace(/^#\/?/,'')];
+ if(was){location.replace(was);return}
  if(location.hash.slice(0,2)!=='#/')return;
  var s=location.hash.slice(2).split('?'),q=s[1]?'?'+s[1]:'',a=s[0].split('/').filter(Boolean),to='/',h='';
  if(!a.length);

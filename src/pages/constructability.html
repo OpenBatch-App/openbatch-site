@@ -4,7 +4,7 @@ section: "constructability"
 title: "How We Evaluate Concrete Constructability in the Field"
 description: "Four questions for every concrete project: constructability, performance, economics and carbon. Includes a proposed field scorecard for finishing crews."
 image: "/img/pe-screeding.jpg"
-scripts: ["explain-scene/scene.js"]
+scripts: ["explain-scene/scene.js", "questions-scene/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-con">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -18,14 +18,18 @@ scripts: ["explain-scene/scene.js"]
   </div>
  </div></div>
 </section>
-<section class="band" aria-labelledby="h-q4c">
+
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/constructability/#questions">Four questions</a><a href="/constructability/#recording">Who records what</a><a href="/constructability/#cracking">Cracking</a><a href="/constructability/#standing">Where Phase I stands</a><a href="/constructability/#scorecard">Field scorecard</a><a href="/constructability/#fieldlog">Field log</a></div></nav>
+
+<section class="band q-band" id="questions" aria-labelledby="h-4m">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">The evaluation framework</div><h2 id="h-q4c" style="margin-top:8px">Four questions we ask on every project</h2></div><p class="lede">We report each result separately. A lower cost or carbon footprint cannot make up for a missed engineering requirement.</p></div>
-  <div class="q4" id="q4Con"></div>
+  <div class="head"><div><div class="eyebrow">The evaluation framework</div><h2 id="h-4m" style="margin-top:8px">Four questions we ask on every project</h2></div><p class="lede">We report each result separately. A lower cost or carbon footprint cannot make up for a missed engineering requirement.</p></div>
+  <ol class="fq" id="q4Home"></ol>
+  <p class="sm q-note">Phase I is a descriptive baseline. Crew observations were recorded, but formal crew scores and installed-cost data have not been collected yet.</p>
  </div>
 </section>
 
-<section class="band" style="background:var(--sf2)" id="recording" aria-labelledby="h-who">
+<section class="band" id="recording" aria-labelledby="h-who">
  <div class="in two">
   <div><h2 id="h-who">Who records what, and how conflicts are handled</h2><p class="lede">Phase I observations and proposed Phase II scoring are kept apart.</p></div>
   <div>
@@ -37,7 +41,7 @@ scripts: ["explain-scene/scene.js"]
  </div>
 </section>
 
-<section class="band" aria-labelledby="h-dc">
+<section class="band" id="cracking" style="background:var(--sf2)" aria-labelledby="h-dc">
  <div class="in libentry">
   <div>
    <div class="eyebrow">Cracking</div>
@@ -48,21 +52,21 @@ scripts: ["explain-scene/scene.js"]
   <div data-explain="32"><div data-vis="32"></div></div>
  </div>
 </section>
-<section class="band" style="background:var(--sf2)" aria-labelledby="h-4m2">
+<section class="band" id="standing" aria-labelledby="h-4m2">
  <div class="in">
   <h2 id="h-4m2" style="margin-bottom:16px">Where Phase I stands on each question</h2>
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <div class="measures" id="measuresCon"></div>
  </div>
 </section>
-<section class="band" id="scorecard" aria-labelledby="h-tool">
+<section class="band" id="scorecard" style="background:var(--sf2)" aria-labelledby="h-tool">
  <div class="in">
   <div class="head"><div><h2 id="h-tool">Try the field scorecard</h2><p class="sm" style="margin-top:12px"><span class="notlive">Pilot · saves stay on this device</span></p></div><p class="lede">Fill it in on a phone at the pour. Scorecards save on this device and export as CSV, JSON or a printable report.</p></div>
   <div class="fci" id="fci"></div>
   <p class="xs mut" style="margin-top:12px">Pilot protocol, OB-FCI-001 v0.1. Not an ASTM or ACI standard. A constructability rating never overrides a failed or pending project acceptance requirement. Phase I is not rated after the fact.</p>
  </div>
 </section>
-<section class="band" style="background:var(--sf2)" id="fieldlog" aria-labelledby="h-flog">
+<section class="band" id="fieldlog" aria-labelledby="h-flog">
  <div class="in">
   <div class="head"><div><div class="eyebrow">Proposed template · no data</div><h2 id="h-flog" style="margin-top:8px">Example field log</h2></div><p class="lede">A proposed record sheet for each batch in Phase II. The entries are blank on purpose: this is a template, not a measurement.</p></div>
   <div class="scroll"><table class="rtable flog"><thead><tr><th>Field</th><th>Entry</th><th>How it’s recorded</th></tr></thead><tbody>

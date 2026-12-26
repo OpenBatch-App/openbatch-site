@@ -208,3 +208,11 @@ window.OBkit={$,$$,esc,toast,give};
 /* ---------- the introduction film: a large play button over the browser's own player ---------- */
 document.querySelectorAll('.film').forEach(f=>{const v=f.querySelector('video'),b=f.querySelector('.film-play');if(!v||!b)return;b.hidden=false;v.controls=false;
 b.addEventListener('click',()=>{v.play().catch(()=>{});v.focus()});v.addEventListener('play',()=>{b.hidden=true;v.controls=true});v.addEventListener('ended',()=>{b.hidden=false})});
+
+/* ---------- "On this page" bar: marks the section being read. Idea from the in-page navigation in the U.S. Web Design System (public domain). ---------- */
+{const bar=document.querySelector('.jump .in');if(bar&&'IntersectionObserver'in window){
+const links=[...bar.querySelectorAll('a')],at=new Map(links.map(a=>[document.getElementById(a.hash.slice(1)),a])),seen=new Set();let now=null;
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));
+ const a=at.get([...at.keys()].find(s=>seen.has(s)))||null;if(a===now)return;if(now)now.removeAttribute('aria-current');now=a;if(!a)return;
+ a.setAttribute('aria-current','location');bar.scrollLeft=a.offsetLeft-bar.offsetLeft-24},{rootMargin:'-30% 0px -69% 0px'});
+at.forEach((a,s)=>s&&io.observe(s))}}
