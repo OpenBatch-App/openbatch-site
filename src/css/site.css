@@ -712,7 +712,8 @@ footer .flink{display:block;background:none;border:0;padding:3px 0;color:#C9D3CF
 footer .flink:hover{color:var(--lime)}
 .liicon{flex:none;display:block}
 .mailbox .liicon{color:#000}
-footer .fsocial{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:#fff;font-weight:600}
+footer .fsocial{display:flex;width:fit-content;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:#fff;font-weight:600}
+footer .fsocial+.fsocial{margin-top:2px}
 footer .fsocial .liicon{width:28px;height:28px}
 footer .fsocial span{text-decoration:underline;text-underline-offset:3px}
 footer .fsocial:hover span{color:var(--lime)}
