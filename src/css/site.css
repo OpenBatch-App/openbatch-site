@@ -68,6 +68,8 @@ a{color:inherit}
 .stations b{display:block;color:var(--lime);font-size:16px;margin-bottom:2px}
 .head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:36px}
 .head .lede{margin:0;text-wrap:pretty}
+/* intro set to the width of its heading, in even lines */
+.head.fit{width:fit-content;max-width:100%}.head.fit .lede{width:0;min-width:100%;max-width:none;text-wrap:balance}
 .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
 .route::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:4px;background:var(--forest);border-radius:2px}
 .stop{position:relative;padding-right:18px}
@@ -224,7 +226,8 @@ footer .fcontact a:hover{color:#fff}
 .ap-top{display:flex;justify-content:space-between;align-items:center;color:var(--em);margin-bottom:20px}
 .ap-no{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.04em;color:light-dark(#DCDDD3,#34504A)}
 .approach h3{font-size:22px;margin-bottom:10px}
-.approach p{margin:0;color:var(--mut);font-size:16px}
+.approach p{margin:0;color:var(--mut);font-size:16px;text-wrap:pretty}
+@media(min-width:1001px){.approach h3{min-height:2.4em}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.approach li:hover{transform:translateY(-3px);border-top-color:#8FC63F;box-shadow:0 14px 26px -18px rgba(8,26,22,.5)}}
 .podium{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .pod-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
