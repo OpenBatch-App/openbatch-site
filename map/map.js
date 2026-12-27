@@ -1,28 +1,35 @@
 /* OpenMap, the OpenBatch map of the concrete industry.
-   locations.csv: entries checked by hand. directory.csv: listings from open business data.
+   locations.csv: entries checked by hand. directory.csv: listings from open business data and from OpenBatch's mapping sheet.
+   reference.csv: organizations listed without a pin.
    The base map is basemap.pmtiles. */
 (() => {
 'use strict';
 
-/* `start` marks the groups that are on when the page opens. */
+/* Projects, then the nine categories, with the names used in directory.csv. */
 const LAYERS = [
-  { id: 'projects', name: 'Projects', heading: 'Reported lower-carbon concrete projects', start: true },
-  { id: 'aggregates', name: 'Aggregates', heading: 'Quarries, sand and gravel', start: true },
-  { id: 'cement', name: 'Cement and slag', heading: 'Cement, slag cement and admixtures', start: true },
-  { id: 'readymix', name: 'Ready-mix and on-site', heading: 'Ready-mix and on-site batching', start: true },
-  { id: 'precast', name: 'Precast and block', heading: 'Precast, pipe and block', start: true },
-  { id: 'equipment', name: 'Supply and equipment', heading: 'Supply, rebar and equipment' },
-  { id: 'contractors', name: 'Contractors', heading: 'Contractors' },
-  { id: 'design', name: 'Architects and engineers', heading: 'Architects and engineers' },
-  { id: 'labs', name: 'Testing labs', heading: 'Testing and inspection', start: true },
-  { id: 'sustainability', name: 'Sustainability', heading: 'Sustainability and recycling', start: true },
-  { id: 'agencies', name: 'Owners and agencies', heading: 'Owners, ports, transport and public works' },
-  { id: 'knowledge', name: 'Associations and training', heading: 'Associations, unions and universities' }
+  { id: 'projects', name: 'Projects', heading: 'Reported lower-carbon concrete projects' },
+  { id: 'materials', name: 'Materials' },
+  { id: 'producers', name: 'Producers' },
+  { id: 'distributors', name: 'Distributors and equipment' },
+  { id: 'builders', name: 'Builders' },
+  { id: 'designers', name: 'Designers' },
+  { id: 'testing', name: 'Testing' },
+  { id: 'sustainability', name: 'Sustainability' },
+  { id: 'owners', name: 'Owners and agencies' },
+  { id: 'knowledge', name: 'Knowledge and labor' }
 ];
+const LAYER_OF = Object.fromEntries(LAYERS.map(l => [l.name, l.id]));
+const CHECKED_LAYERS = { cement: 'materials', readymix: 'producers', onsite: 'producers', labs: 'testing' };  /* the groups in locations.csv */
+const REGIONS = ['Northern CA', 'Central CA', 'Southern CA'];
 const STATES = {
   WA: { name: 'Washington', box: [[-124.8, 45.5], [-116.9, 49.05]] },
   OR: { name: 'Oregon', box: [[-124.6, 41.95], [-116.4, 46.3]] },
-  ID: { name: 'Idaho', box: [[-117.3, 41.95], [-111, 49.05]] }
+  ID: { name: 'Idaho', box: [[-117.3, 41.95], [-111, 49.05]] },
+  MT: { name: 'Montana', box: [[-116.1, 44.3], [-104, 49.05]] },
+  UT: { name: 'Utah', box: [[-114.1, 36.95], [-109, 42.05]] },
+  NV: { name: 'Nevada', box: [[-120.05, 35], [-114, 42.05]] },
+  CA: { name: 'California', box: [[-124.45, 32.5], [-114.1, 42.05]] },
+  AK: { name: 'Alaska', box: [[-152.5, 60], [-146.5, 65.3]] }  /* where the listings are, not the whole state */
 };
 /* The hand-checked entries use shorter type names than the directory does. */
 const TYPES = {
@@ -31,22 +38,20 @@ const TYPES = {
   'Testing lab': 'Materials testing and inspection', 'Testing office': 'Materials testing and inspection'
 };
 const PAGE = 30;
-const HOME = [[-124.6, 42.0], [-111.1, 49.0]];
-const LIMITS = [[-128.5, 40.2], [-107.5, 50.6]];
+const HOME = [[-124.8, 32.5], [-109, 49.05]];
+const LIMITS = [[-172, 28], [-100, 72]];
 
 /* Marker shapes differ as well as colours, so layers can be told apart without colour. */
 const SHAPES = {
   projects: '<circle cx="12" cy="12" r="9" fill="#BDEB73" stroke="#123B32" stroke-width="3.5"/><circle cx="12" cy="12" r="3" fill="#123B32"/>',
-  aggregates: '<path d="M7.5 4h9L21 12l-4.5 8h-9L3 12Z" fill="#52635D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
-  cement: '<rect x="4" y="4" width="16" height="16" fill="#182523" stroke="#fff" stroke-width="2"/>',
-  readymix: '<circle cx="12" cy="12" r="8" fill="#3D7563" stroke="#fff" stroke-width="2"/>',
-  precast: '<rect x="2" y="6.5" width="20" height="11" fill="#123B32" stroke="#fff" stroke-width="2"/>',
-  equipment: '<path d="M12 20.5 21.5 4h-19Z" fill="#52635D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
-  contractors: '<circle cx="12" cy="12" r="7" fill="#fff" stroke="#123B32" stroke-width="3"/>',
-  design: '<path d="M12 3 21 12 12 21 3 12Z" fill="#fff" stroke="#123B32" stroke-width="2.5" stroke-linejoin="round"/>',
-  labs: '<path d="M12 3.5 21.5 20h-19Z" fill="#fff" stroke="#182523" stroke-width="2.5" stroke-linejoin="round"/>',
+  materials: '<path d="M7.5 4h9L21 12l-4.5 8h-9L3 12Z" fill="#52635D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  producers: '<circle cx="12" cy="12" r="8" fill="#3D7563" stroke="#fff" stroke-width="2"/>',
+  distributors: '<path d="M12 20.5 21.5 4h-19Z" fill="#52635D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  builders: '<circle cx="12" cy="12" r="7" fill="#fff" stroke="#123B32" stroke-width="3"/>',
+  designers: '<path d="M12 3 21 12 12 21 3 12Z" fill="#fff" stroke="#123B32" stroke-width="2.5" stroke-linejoin="round"/>',
+  testing: '<path d="M12 3.5 21.5 20h-19Z" fill="#fff" stroke="#182523" stroke-width="2.5" stroke-linejoin="round"/>',
   sustainability: '<path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="#BDEB73" stroke="#123B32" stroke-width="2.5" stroke-linejoin="round"/>',
-  agencies: '<path d="M12 2.5 21.5 10v11h-19V10Z" fill="#182523" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  owners: '<path d="M12 2.5 21.5 10v11h-19V10Z" fill="#182523" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
   knowledge: '<path d="M8.5 3h7v5.5H21v7h-5.5V21h-7v-5.5H3v-7h5.5Z" fill="#fff" stroke="#123B32" stroke-width="2.5" stroke-linejoin="round"/>'
 };
 const svg = id => `<svg xmlns="http://www.w3.org/2000/svg" class="key" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${SHAPES[id]}</svg>`;
@@ -56,9 +61,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const isWeb = u => /^https?:\/\//.test(u);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-let places = [], shown = [], selected = null, map = null, mapReady = false;
-const on = new Set(LAYERS.filter(l => l.start).map(l => l.id));
+let places = [], references = [], shown = [], selected = null, map = null, mapReady = false;
+const on = new Set(LAYERS.map(l => l.id));
 const open = new Set();
+const list = cell => (cell || '').split(';').map(s => s.trim()).filter(Boolean);
 const count = n => n.toLocaleString('en-US');
 
 function parseCSV(text) {
@@ -90,14 +96,21 @@ function drawLayers() {
   });
   $('kind').insertAdjacentHTML('beforeend', LAYERS.map(l => {
     const kinds = [...new Set(places.filter(p => p.layer === l.id).map(p => p.kind))].sort();
-    return kinds.length > 1 ? `<optgroup label="${esc(l.name)}">${kinds.map(k => `<option value="${l.id}|${esc(k)}">${esc(k)}</option>`).join('')}</optgroup>` : '';
-  }).join(''));
+    return kinds.length > 1 ? `<optgroup label="${l.name}">${kinds.map(k => `<option value="${l.id}|${esc(k)}">${esc(k)}</option>`).join('')}</optgroup>` : '';
+  }).join('') + `<optgroup label="Tags">${[...new Set(places.flatMap(p => p.tags))].sort().map(t => `<option value="tag|${esc(t)}">${esc(t)}</option>`).join('')}</optgroup>`);
   $('kind').addEventListener('change', e => {
-    const id = e.target.value.split('|')[0];
-    if (id && !on.has(id)) turn([id], true);
+    const [id, value] = e.target.value.split('|');
+    const hidden = id === 'tag' ? places.filter(p => p.tags.includes(value) && !p.layers.some(l => on.has(l))).map(p => p.layer) : id ? [id] : [];
+    turn(hidden, true);
     refresh();
   });
-  $('states').addEventListener('change', e => {
+  $('region').insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r}">${r.replace('CA', 'California')}</option>`).join(''));
+  $('region').addEventListener('change', refresh);
+  $('unconfirmed').addEventListener('change', () => { stack(); refresh(); });
+  $('state').insertAdjacentHTML('beforeend', Object.entries(STATES).map(([id, s]) => `<option value="${id}">${s.name}</option>`).join(''));
+  $('state').addEventListener('change', e => {
+    $('region').hidden = e.target.value !== 'CA';
+    $('region').value = '';
     refresh();
     if (mapReady) map.fitBounds(STATES[e.target.value]?.box || HOME, { padding: 12, duration: calm.matches ? 0 : 700 });
   });
@@ -111,14 +124,21 @@ function turn(ids, state) {
   }
 }
 
+/* The map opens on the checked places. Listings from open business data wait behind the switch. */
+const listed = p => !p.listing || $('unconfirmed').checked;
+
 function refresh() {
   const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
-  const state = $('states').querySelector(':checked').value;
+  const state = $('state').value;
   const [kindLayer, kind] = $('kind').value.split('|');
-  const found = places.filter(p => (!state || p.state === state) && (!kind || (p.layer === kindLayer && p.kind === kind)) && words.every(w => p.text.includes(w)));
-  shown = found.filter(p => on.has(p.layer));
+  const region = $('region').value;
+  const here = p => (!state || p.state === state) && (!region || p.region === region) && words.every(w => p.text.includes(w));
+  const every = places.filter(p => here(p) && (!kind || (kindLayer === 'tag' ? p.tags.includes(kind) : p.layer === kindLayer && p.kind === kind)));
+  const found = every.filter(listed);
+  $('unconfirmed-count').textContent = count(every.filter(p => p.listing).length);
+  shown = found.filter(p => p.layers.some(l => on.has(l)));
   const total = Object.fromEntries(LAYERS.map(l => [l.id, 0]));
-  for (const p of found) total[p.layer]++;
+  for (const p of found) for (const l of p.layers) total[l]++;
   const narrowed = words.length || kind;
   for (const l of LAYERS) {
     const label = $('layer-' + l.id).parentElement;
@@ -129,16 +149,33 @@ function refresh() {
   const off = found.length - shown.length;
   $('total').textContent = `${count(shown.length)} ${shown.length === 1 ? 'location' : 'locations'} shown` + (off ? `, ${count(off)} more in groups that are off` : '');
   drawList();
+  drawReferences(references.filter(here));
   if (mapReady) map.getSource('places').setData(geojson());
 }
 
+/* A place is listed once, under its main category, or under another of its categories when the main one is off. */
+const under = p => p.layers.find(l => on.has(l));
+
 function drawList() {
   $('list').innerHTML = LAYERS.map(l => {
-    const items = shown.filter(p => p.layer === l.id), first = open.has(l.id) ? items : items.slice(0, PAGE);
-    return items.length ? `<h2>${l.heading}</h2><ul>${first.map(p =>
-      `<li><button type="button" data-id="${esc(p.id)}">${svg(l.id)}<strong>${esc(p.name)}</strong><span>${esc(p.kind)} · ${esc(p.city)}, ${p.state}</span></button></li>`).join('')}</ul>${
+    const items = shown.filter(p => under(p) === l.id), first = open.has(l.id) ? items : items.slice(0, PAGE);
+    return items.length ? `<h2>${l.heading || l.name}</h2><ul>${first.map(p =>
+      `<li><button type="button" data-id="${esc(p.id)}">${svg(p.layer)}<strong>${esc(p.name)}</strong><span>${esc(p.kind)} · ${esc(p.city)}, ${p.state}${p.listing ? ' · Not confirmed' : ''}</span></button></li>`).join('')}</ul>${
       first.length < items.length ? `<button type="button" class="more" data-more="${l.id}">Show all ${count(items.length)}</button>` : ''}` : '';
-  }).join('') || '<p class="empty">Nothing matches in the groups that are on. Try another word, or show all groups.</p>';
+  }).join('') || `<p class="empty">Nothing matches here. Try another word, show all groups${$('unconfirmed').checked ? '' : ', or show unconfirmed listings'}.</p>`;
+}
+
+/* Associations, universities, dispatch lines and mailing addresses. They have no coordinates and never become pins. */
+function drawReferences(items) {
+  $('reference').hidden = !items.length;
+  $('reference-count').textContent = count(items.length);
+  $('reference-list').innerHTML = LAYERS.map(l => {
+    const rows = items.filter(p => p.layer === l.id);
+    return rows.length ? `<h3>${l.name}</h3><ul>${rows.map(p => `<li>
+      <strong>${isWeb(p.website) ? `<a href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</strong>
+      <span>${esc([p.type, [p.address, p.city, STATES[p.state]?.name].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span>
+      ${p.about ? `<span>${esc(p.about)}</span>` : ''}${p.phone ? `<span>${esc(p.phone)}</span>` : ''}${p.confirmed ? '' : '<span>Details not confirmed.</span>'}</li>`).join('')}</ul>` : '';
+  }).join('');
 }
 
 function drawDetail(p) {
@@ -146,7 +183,7 @@ function drawDetail(p) {
   const link = (name, url) => isWeb(url) || url === 'NOTICES.txt' ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
   const sources = [[p.source_name, p.source_url], [p.source2_name, p.source2_url]].filter(s => s[0]).map(s => link(...s)).join('<br>');
   const query = p.address && p.pin === 'exact' ? `${p.address}, ${p.city}, ${p.state}` : `${p.lat},${p.lon}`;
-  const where = [p.address, p.city, p.county ? `${p.county} County` : [STATES[p.state].name, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  const where = [p.address, p.city, p.county && p.state !== 'AK' ? `${p.county} County` : '', [STATES[p.state].name, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('detail').innerHTML = `
     <button type="button" class="close" id="close">Back to the list</button>
     <p class="kind">${svg(p.layer)}${esc(p.kind)}</p>
@@ -154,10 +191,13 @@ function drawDetail(p) {
     <p class="where">${esc(where)}${p.pin === 'approximate' ? '. The pin shows the general area.' : ''}</p>
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
     <a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>
+    ${p.neighbors.length ? `<div class="beside"><h3>Also at this address</h3>${p.neighbors.map(n => `<button type="button" data-id="${esc(n.id)}">${svg(n.layer)}${esc(n.name)}</button>`).join('')}</div>` : ''}
     <dl>
+      ${row('Categories', p.layers.length > 1 ? p.layers.map(id => LAYERS.find(l => l.id === id).name).join(', ') : '')}
       ${row('What they do here', esc(p.about))}
       ${row('Low-carbon work', esc(p.lowcarbon))}
       ${row('Phone', esc(p.phone))}
+      ${row('Tags', esc(p.tags.join(', ')))}
       ${row('When', esc(p.date))}
       ${row('Mix', esc(p.mix))}
       ${row('Size and results', esc(p.results))}
@@ -168,6 +208,7 @@ function drawDetail(p) {
     </dl>
     <p><a href="https://openbatch.app/partners/#join">Correct this entry</a></p>`;
   $('close').addEventListener('click', () => select(null));
+  $('detail').querySelectorAll('.beside button').forEach(b => b.addEventListener('click', () => select(b.dataset.id)));
 }
 
 const day = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); };
@@ -199,12 +240,31 @@ function select(id, { move = true, focus = true } = {}) {
 
 /* ---------- map ---------- */
 
-const feature = list => ({
+/* Pins at the same spot stand in a ring around it, so none covers another. `slot` is the place's turn on one of the rings. */
+const RINGS = [13, 24, 40], TURNS = 24;
+const ringSpot = slot => { const r = RINGS[Math.floor(slot / TURNS)], a = slot % TURNS / TURNS * 2 * Math.PI; return [Math.round(-r * Math.cos(a)), Math.round(r * Math.sin(a))]; };
+function stack() {
+  const spots = new Map();
+  for (const p of places) p.slot = -1;
+  for (const p of places.filter(listed)) {
+    const at = p.lat.toFixed(4) + p.lon.toFixed(4);
+    spots.has(at) ? spots.get(at).push(p) : spots.set(at, [p]);
+  }
+  for (const group of spots.values()) {
+    const ring = group.length < 5 ? 0 : group.length < 10 ? 1 : 2;
+    group.forEach((p, i) => {
+      if (group.length > 1) p.slot = ring * TURNS + Math.round(i * TURNS / group.length) % TURNS;
+      p.neighbors = p.address && p.pin === 'exact' ? group.filter(q => q !== p && q.address && q.pin === 'exact') : [];
+    });
+  }
+}
+
+const feature = items => ({
   type: 'FeatureCollection',
-  features: list.map(p => ({
+  features: items.map(p => ({
     type: 'Feature',
     geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
-    properties: { id: p.id, name: p.name, layer: p.layer, rank: p.layer === 'projects' ? 3 : p.listing ? 1 : 2 }
+    properties: { id: p.id, name: p.name, layer: p.layer, slot: p.slot, rank: p.layer === 'projects' ? 3 : p.listing ? 1 : 2 }
   }))
 });
 const geojson = () => feature(shown);
@@ -261,7 +321,7 @@ function baseStyle(url) {
       text('water-name', 'water_name', null, { 'text-size': 12, 'text-max-width': 7 }, { 'text-color': '#47685D', 'text-halo-color': '#BFD2CB' }),
       text('city-name', 'place', ['>', ['get', 'pop'], 190000], {
         'text-size': ['interpolate', ['linear'], ['zoom'], 6, 14, 12, 22], 'text-justify': 'auto', 'text-padding': 2,
-        'text-variable-anchor-offset': ['center', [0, 0], 'right', [-1.3, .9], 'right', [-1.6, 1.1], 'right', [-1.6, 0], 'right', [-2.2, .6]], 'text-overlap': 'always'
+        'text-variable-anchor-offset': ['center', [0, 0], 'right', [-1.3, .9], 'right', [-1.6, 1.1], 'right', [-1.6, 0], 'right', [-2.2, .6]], 'symbol-sort-key': ['-', 0, ['get', 'pop']]
       }, { 'text-color': '#182523' }, { maxzoom: 13 }),
       text('place-name', 'place', ['<=', ['get', 'pop'], 190000], {
         'text-size': ['interpolate', ['linear'], ['zoom'], 6, 11, 12, ['case', ['>', ['get', 'pop'], 30000], 17, 13]],
@@ -288,7 +348,7 @@ async function startMap() {
 
   map = new maplibregl.Map({
     container: 'map', style: baseStyle(url), bounds: HOME, fitBoundsOptions: { padding: innerWidth > 800 ? 24 : 4 }, maxBounds: LIMITS,
-    minZoom: 4, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false
+    minZoom: 3, maxZoom: 18, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false
   });
   const styled = new Promise(r => map.once('style.load', r));
   map.touchZoomRotate.disableRotation();
@@ -311,16 +371,17 @@ async function startMap() {
   const single = ['!', ['has', 'point_count']];
   const size = grow => ['interpolate', ['linear'], ['zoom'],
     6.5, ['match', ['get', 'layer'], 'projects', .8 * grow, .62 * grow], 8, ['match', ['get', 'layer'], 'projects', 1 * grow, .72 * grow], 11, ['match', ['get', 'layer'], 'projects', 1.35 * grow, .95 * grow]];
-  const icon = { 'icon-image': ['concat', 'pin-', ['get', 'layer']], 'icon-allow-overlap': true };
+  const icon = { 'icon-image': ['concat', 'pin-', ['get', 'layer']], 'icon-allow-overlap': true,
+    'icon-offset': ['match', ['get', 'slot'], ...Array.from({ length: RINGS.length * TURNS }, (_, i) => [i, ['literal', ringSpot(i)]]).flat(), ['literal', [0, 0]]] };
   map.addLayer({ id: 'places', type: 'symbol', source: 'places', filter: single,
     layout: { ...icon, 'icon-size': size(1), 'symbol-sort-key': ['get', 'rank'] } });
   map.addLayer({ id: 'place-names', type: 'symbol', source: 'places', minzoom: 11.5, filter: single,
-    layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans'], 'text-size': 13, 'text-max-width': 11, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.2, 'text-justify': 'auto', 'symbol-sort-key': ['-', 0, ['get', 'rank']] },
+    layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans'], 'text-size': 13, 'text-max-width': 11, 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': ['case', ['<', ['get', 'slot'], 0], 1.2, 2.2], 'text-justify': 'auto', 'symbol-sort-key': ['-', 0, ['get', 'rank']] },
     paint: { 'text-color': '#123B32', 'text-halo-color': '#F7F7F2', 'text-halo-width': 2 } });
   map.addLayer({ id: 'cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'],
     paint: { 'circle-color': '#123B32', 'circle-stroke-color': '#F7F7F2', 'circle-stroke-width': 2, 'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 12, 50, 17, 500, 25] } });
   map.addLayer({ id: 'cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'],
-    layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans'], 'text-size': 13, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
+    layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans'], 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': '#fff' } });
   /* The selected place has its own source, so it shows even when it is inside a cluster or its group is off. */
   map.addSource('picked', { type: 'geojson', data: feature([]) });
   map.addLayer({ id: 'place-selected', type: 'circle', source: 'picked',
@@ -333,7 +394,7 @@ async function startMap() {
   const near = e => {
     const pad = matchMedia('(pointer: coarse)').matches ? 14 : 5;
     const hits = map.queryRenderedFeatures([[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]], { layers: ['places', 'cluster'] });
-    const away = f => { const q = map.project(f.geometry.coordinates); return Math.hypot(q.x - e.point.x, q.y - e.point.y); };
+    const away = f => { const q = map.project(f.geometry.coordinates), [x, y] = f.properties.slot >= 0 ? ringSpot(f.properties.slot) : [0, 0]; return Math.hypot(q.x + x - e.point.x, q.y + y - e.point.y); };
     return hits.sort((a, b) => away(a) - away(b))[0];
   };
   map.on('mousemove', e => {
@@ -360,7 +421,7 @@ $('list').addEventListener('click', e => {
     const rows = b.previousElementSibling, at = rows.children.length;
     open.add(b.dataset.more);
     drawList();
-    $('list').querySelector(`[data-id="${CSS.escape(shown.filter(p => p.layer === b.dataset.more)[at].id)}"]`).focus();
+    $('list').querySelector(`[data-id="${CSS.escape(shown.filter(p => under(p) === b.dataset.more)[at].id)}"]`).focus();
   } else if (b) select(b.dataset.id);
 });
 $('q').addEventListener('input', refresh);
@@ -371,13 +432,18 @@ addEventListener('claude:export', e => e.detail.setRows('#list', places.map(p =>
 
 const read = file => fetch(file).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.text(); }).then(parseCSV);
 
-Promise.all([read('locations.csv'), read('directory.csv')]).then(([checked, listed]) => {
+const words = (p, ...more) => [p.name, p.address, p.city, p.county, STATES[p.state]?.name, p.zip, p.about, p.region, ...p.tags, ...more].join(' ').toLowerCase();
+/* `layers` holds the main category first, then the others that also apply. */
+const sorted = p => { const main = LAYER_OF[p.category]; return { layer: main, layers: [...new Set([main, ...list(p.also).map(c => LAYER_OF[c])])], tags: list(p.tags) }; };
+
+Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv')]).then(([checked, sheet, unpinned]) => {
   places = [
-    ...checked.map(p => ({ ...p, layer: p.layer === 'onsite' ? 'readymix' : p.layer, kind: TYPES[p.type] || p.type, state: 'WA', website: '' })),
-    ...listed.map(p => ({ ...p, layer: p.group, kind: p.type, listing: p.source.startsWith('Overture'), source_name: isWeb(p.source) ? new URL(p.source).hostname : p.source,
+    ...checked.map(p => { const layer = CHECKED_LAYERS[p.layer] || p.layer; return { ...p, layer, layers: [layer], tags: [], kind: TYPES[p.type] || p.type, state: 'WA', website: '' }; }),
+    ...sheet.map(p => ({ ...p, ...sorted(p), kind: p.type, listing: p.source.startsWith('Overture'), source_name: isWeb(p.source) ? new URL(p.source).hostname : p.source,
       source_url: p.source.startsWith('Overture') ? 'NOTICES.txt' : p.source }))
-  ].map(p => ({ ...p, lat: +p.lat, lon: +p.lon,
-    text: [p.name, p.kind, p.address, p.city, p.county, STATES[p.state].name, p.zip, p.mix, p.note, p.about, p.lowcarbon].join(' ').toLowerCase() }));
+  ].map(p => ({ ...p, lat: +p.lat, lon: +p.lon, text: words(p, p.kind, p.mix, p.note, p.lowcarbon) }));
+  references = unpinned.map(p => ({ ...p, ...sorted(p) })).map(p => ({ ...p, text: words(p, p.type) }));
+  stack();
   drawLayers();
   refresh();
   if (location.hash.length > 1) select(location.hash.slice(1), { focus: false });

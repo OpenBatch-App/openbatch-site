@@ -18,14 +18,14 @@ import collections, csv, math, os, re, statistics, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "map", "directory.csv")
 CURATED = os.path.join(HERE, "..", "map", "locations.csv")
-ADDITIONS = os.path.join(HERE, "directory-additions.csv")  # written by merge-directory.py
+ADDITIONS = os.path.join(HERE, "directory-additions.csv")  # written by ingest-mapping.py
 RELEASE = "2026-12-16.0"
 CHECKED = "2026-12-27"
 BOX = (-124.95, 41.95, -110.9, 49.1)
-FIELDS = ["id", "group", "type", "name", "address", "city", "state", "zip",
+FIELDS = ["id", "category", "type", "name", "address", "city", "state", "zip",
           "lat", "lon", "pin", "website", "source", "checked",
-          # filled in only by merge-directory.py
-          "county", "phone", "about", "lowcarbon"]
+          # filled in only by ingest-mapping.py
+          "county", "phone", "about", "lowcarbon", "also", "tags", "region"]
 COLUMNS = ["id", "confidence", "names", "addresses", "websites", "sources",
            "operating_status", "taxonomy", "bbox"]
 
@@ -66,6 +66,19 @@ def cat(*names):
 
 
 # ---------------------------------------------------------------- the groups
+# The map's nine categories, and the one each group below belongs to.
+CATEGORIES = ["Materials", "Producers", "Distributors and equipment", "Builders", "Designers",
+              "Testing", "Sustainability", "Owners and agencies", "Knowledge and labor"]
+CATEGORY = {"aggregates": "Materials", "cement": "Materials", "readymix": "Producers", "precast": "Producers",
+            "equipment": "Distributors and equipment", "contractors": "Builders", "design": "Designers", "labs": "Testing",
+            "sustainability": "Sustainability", "agencies": "Owners and agencies", "knowledge": "Knowledge and labor"}
+
+
+def category(group, kind):
+    """Reinforcing steel is a material, and pumping firms bring equipment, whichever group the name matched."""
+    return {"Reinforcing steel": "Materials", "Concrete pumping": "Distributors and equipment"}.get(kind) or CATEGORY[group]
+
+
 # (group, type, test). First match wins, so the specific kinds come first.
 CONCRETE_WORK = ("contractor|construction|masonry|cement|paving|concrete|industrial|building|home_|engineer|"
                  "professional|excavat|floor|manufactur|b2b|rental|commercial|corporate|machine|handyman|remodel|foundation")
@@ -310,6 +323,12 @@ def merge(rows):
     return kept
 
 
+# Listings in the open data that turned out to be closed, with the reason and the date it was found.
+CLOSED = {
+    "ov-cbd3caea9096": "Harris Rebar, Auburn WA: state stormwater permit ended Aug 2026, site reported empty (Dec 2026)",
+}
+
+
 def short_id(r):
     return "ov-" + r["id"].replace("-", "")[:12]
 
@@ -327,7 +346,7 @@ def already_listed(rows):
     same = lambda a, b: (a["key"] == b["key"] or a["key"][:7] == b["key"][:7]) and metres(a, b) < 1500 \
         or (len(street(a["addr"])) > 9 and street(a["addr"]) == street(b["addr"]) and metres(a, b) < 800)
     taken = {o["id"] for o in ours}
-    return [r for r in rows if short_id(r) not in taken and not any(same(o, r) for o in ours)]
+    return [r for r in rows if short_id(r) not in taken and short_id(r) not in CLOSED and not any(same(o, r) for o in ours)]
 
 
 def soften(r):
@@ -367,15 +386,14 @@ def build(path, floor=.6):
 
 
 def write(rows, out=OUT):
-    order = {g: i for i, g in enumerate(dict.fromkeys(g for g, _, _ in RULES))}
-    rows.sort(key=lambda r: (order[r["group"]], r["type"], r["state"], r["name"].lower(), r["city"], r["id"]))
+    rows.sort(key=lambda r: (CATEGORIES.index(category(r["group"], r["type"])), r["type"], r["state"], r["name"].lower(), r["city"], r["id"]))
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(FIELDS)
         for r in rows:
             city = r["city"].title() if r["city"].isupper() or r["city"].islower() else r["city"]
-            w.writerow([short_id(r), r["group"], r["type"], r["name"], r["addr"], city, r["state"], r["zip"][:5],
-                        f"{r['lat']:.5f}", f"{r['lon']:.5f}", r["pin"], r["site"], "Overture Maps, " + {"meta": "Meta"}.get(r["set"], str(r["set"])), CHECKED, "", "", "", ""])
+            w.writerow([short_id(r), category(r["group"], r["type"]), r["type"], r["name"], r["addr"], city, r["state"], r["zip"][:5],
+                        f"{r['lat']:.5f}", f"{r['lon']:.5f}", r["pin"], r["site"], "Overture Maps, " + {"meta": "Meta"}.get(r["set"], str(r["set"])), CHECKED] + [""] * 7)
         if os.path.exists(ADDITIONS):
             w.writerows([r[k] for k in FIELDS] for r in csv.DictReader(open(ADDITIONS, encoding="utf-8")))
 
