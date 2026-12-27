@@ -1803,9 +1803,10 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 .ft-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--ink)}.ft-notes>div{padding:20px 28px 0 0}.ft-notes>div+div{padding-left:28px;border-left:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.ft-notes h3{margin:0;font-size:20px}.ft-notes p{margin:10px 0 0;font-size:17px;line-height:1.6;text-wrap:pretty}
 .ft-first{list-style:none;margin:10px 0 0;padding:0}.ft-first li{position:relative;padding:4px 0 4px 34px;font-size:17px;line-height:1.5}.ft-first svg{position:absolute;left:0;top:3px}.ft-first path{fill:none;stroke:#5E8A2A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){.js .ft-first path{stroke-dasharray:32}.ft-first path{stroke-dasharray:32;stroke-dashoffset:32}.ft-first.seen path{stroke-dashoffset:0;transition:stroke-dashoffset .5s}.ft-first.seen li:nth-child(2) path{transition-delay:.35s}.ft-first.seen li:nth-child(3) path{transition-delay:.7s}.ft-first.seen li:nth-child(4) path{transition-delay:1.05s}}
-@media(max-width:1000px){.ft-box{grid-template-columns:minmax(0,1fr)}.ft-view{position:sticky;top:62px;z-index:2;aspect-ratio:4/3;border-radius:11px 11px 0 0}.ft-steps{grid-template-rows:none}.ft-steps li,.ft-steps li:first-child,.ft-steps li:last-child{padding:20px 20px 20px 74px;border-radius:0}.ft-steps li:last-child{border-radius:0 0 11px 11px}.ft-steps li::before{left:16px}}
-@media(min-width:560px) and (max-width:1000px){.ft-view{aspect-ratio:2/1}}
+@media(max-width:1180px){.ft-box{grid-template-columns:minmax(0,1fr)}.ft-view{position:sticky;top:62px;z-index:2;aspect-ratio:4/3;border-radius:11px 11px 0 0}.ft-steps{grid-template-rows:none}.ft-steps li,.ft-steps li:first-child,.ft-steps li:last-child{padding:20px 20px 20px 74px;border-radius:0}.ft-steps li:last-child{border-radius:0 0 11px 11px}.ft-steps li::before{left:16px}}
+@media(min-width:560px) and (max-width:1180px){.ft-view{aspect-ratio:2/1}}
 @media(max-width:820px){.ft-notes{grid-template-columns:minmax(0,1fr)}.ft-notes>div,.ft-notes>div+div{padding:20px 0;border-left:0}.ft-notes>div+div{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}}
+@media(min-width:821px) and (max-width:1180px){.ft-view{aspect-ratio:3/1}}
 @media print{.ft-view{display:none}.ft-box,.ft-steps p,.ft-steps h3 button{background:none!important;color:#000}.ft-first path{stroke-dashoffset:0!important}}
 
 /* OpenMaterials, "It takes more than a material" (people-scene/) */

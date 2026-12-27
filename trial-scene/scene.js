@@ -98,7 +98,7 @@ const s_=[];
 let lit=-1;function light(k){if(k===lit)return;lit=k;steps.forEach((e,i)=>e.classList.toggle('on',i===k));for(let i=0;i<5;i++){el['n'+i].setAttribute('fill',i===k?LIME:INK);el['t'+i].setAttribute('fill',i===k?INK:'#fff')}}
 
 /* ---------- play, pause, camera ---------- */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)'),phone=matchMedia('(max-width:1000px)');let raf=0,prev=0,seen=false,stopped=false,rest=0,next=.2,cy=0,want=0,vh=H;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),phone=matchMedia('(max-width:1180px)');let raf=0,prev=0,seen=false,stopped=false,rest=0,next=.2,cy=0,want=0,vh=H;
 const frame=()=>svg.setAttribute('viewBox',`0 ${f(cy)} ${W} ${f(vh)}`);
 function draw(){people(M?b:[.8,.8,.8,.8,.8],M?T:1.4,bad);for(const s of bags)s.g.setAttribute('transform',put(s.b.position.x,s.b.position.y,s.b.angle*180/Math.PI,s.o));for(let k=0;k<5;k++)el['belt'+k].setAttribute('stroke-dashoffset',f(-DIR[k]*T*60%14));frame()}
 function tick_(t){raf=0;const d=clamp((t-prev)/1000,0,.05);prev=t;T+=d;rest+=d;if((next-=d)<=0){drop();next=4.4}for(let i=0;rest>=1/60&&i<3;i++){rest-=1/60;physics(1/60)}if(rest>.1)rest=0;cy+=(want-cy)*Math.min(1,d*5);draw();run()}
