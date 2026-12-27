@@ -8,7 +8,7 @@ const sectionRow = require('./tools/section-row.js');
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'field-app', 'packets', 'people-scene',
   'assist-scene', 'binder-lab', 'binder-scene', 'capacity-scene', 'cold-scene', 'cornerstone-scene', 'epd-assist', 'explain-scene', 'field-guide', 'field-voice', 'glasses-scene', 'grant-scene', 'home-scene', 'learn-scene', 'merch-zoom', 'opening', 'products-3d',
-  'questions-scene', 'openterms', 'opencalendar', 'film-theater', 'results-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'field-photos', 'footer-menu'];
+  'questions-scene', 'openterms', 'opencalendar', 'film-theater', 'results-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'field-photos', 'footer-menu'];
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
