@@ -44,14 +44,13 @@ scripts: ["explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js
 
 <section class="band" id="record" aria-labelledby="h-rec">
  <div class="in">
-  <div class="head"><h2 id="h-rec">The Phase I record</h2><p class="lede">Lab results, field reports and calculations are labeled separately. When two sources disagree, we show both.</p></div>
+  <div class="head"><h2 id="h-rec">The Phase I record</h2><p class="lede">Lab results, field reports and calculations are labeled separately. When two sources disagree, we show both. Open a part to see each result with its evidence and source.</p></div>
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
-  <div class="scroll"><table class="rtable" id="recTable"><thead><tr><th>Measure</th><th>Result</th><th>Evidence</th><th>Source and notes</th></tr></thead><tbody></tbody></table></div>
+  <div id="recParts"></div>
   <div id="corrections"></div>
-  <div class="panel" id="packet" style="margin-top:28px"><div class="eyebrow">Draft for review</div><h3 style="margin-top:8px">Printable evidence packet</h3>
-   <p>Seven pages for engineers and owners: the results on record, how each was obtained, what is still under review and what to settle before a pilot. This is a draft, so figures and wording may change.</p>
-   <p style="margin-top:14px"><a class="btn dark" href="/packets/OB-FES-001-Point-Edwards-Phase-I-draft-2.pdf" target="_blank" rel="noopener">Open the packet (PDF)<span class="sr"> (opens in a new tab)</span></a></p>
-   <p class="sm" style="margin-top:12px"><a href="/research/library/OB-FES-001/">Library record</a></p></div>
+  <div class="panel pkt" id="packet"><div><h3>Printable evidence packet <span class="tag">Draft for review</span></h3>
+   <p>Seven pages for engineers and owners: the results on record, how each was obtained, what is still under review and what to settle before a pilot. This is a draft, so figures and wording may change.</p></div>
+   <p class="pkt-go"><a class="btn dark" href="/packets/OB-FES-001-Point-Edwards-Phase-I-draft-2.pdf" target="_blank" rel="noopener">Open the packet (PDF)<span class="sr"> (opens in a new tab)</span></a><a href="/research/library/OB-FES-001/">Library record</a></p></div>
  </div>
 </section>
 
@@ -66,7 +65,7 @@ scripts: ["explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js
  <div class="in">
   <div class="head"><h2 id="h-win">How long the crew had to work it</h2><p class="lede">Elapsed times from the start of placement, as reported by the crew. Laboratory paste set is a different measurement on a different clock, so it is listed separately below.</p></div>
   <div class="panel"><div class="tl" id="timeline" role="img" aria-label="Crew-reported timeline from 0:00 to 3:00 after the start of placement: screeding within 1:00, visible bleeding until about 1:30, floating 1:30 to 2:00, edging at 2:15, broom finishing at about 2:30"></div></div>
-  <div class="panel" style="margin-top:20px"><h3>Laboratory paste set (Vicat), reported</h3><p>Initial set 2:45, final set 4:30 (h:mm).</p><p class="sm mut">Standard setting time is counted from when water is added to the cement, not from the start of placement, so don’t line these times up with the crew’s. The laboratory record is still to be confirmed. Paste set is not the concrete’s set.</p></div>
+  <details class="more"><summary>Laboratory paste set (Vicat), reported: initial 2:45, final 4:30 (h:mm)</summary><p class="sm mut">Standard setting time is counted from when water is added to the cement, not from the start of placement, so don’t line these times up with the crew’s. The laboratory record is still to be confirmed. Paste set is not the concrete’s set.</p></details>
  </div>
 </section>
 
