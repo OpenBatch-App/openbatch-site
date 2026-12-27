@@ -1617,3 +1617,8 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 .futil{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:34px;padding-top:18px;border-top:1px solid #ffffff1f}footer .futil a,footer .futil .flink{min-height:32px;padding:3px 0;text-decoration:none}
 @media(max-width:1000px){footer .fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.fmenu{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #ffffff1f}.fmenu details{border-bottom:1px solid #ffffff1f}.fmenu summary{min-height:52px;margin:0;font-size:17px}.fmenu .flist{padding-bottom:12px}footer .fmenu a{display:flex;align-items:center;min-height:44px}}
+
+/* Speaking: David's portrait beside the invitation form, words underneath */
+#invite .inv-por{display:block;width:calc(100% - 16px);max-width:420px;height:auto;border-radius:12px;box-shadow:16px 16px 0 var(--forest);margin:0 0 44px}
+@media(max-width:1000px) and (min-width:641px){#invite .inv-who{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:center}#invite .inv-por{width:260px;margin:0 0 16px}}
+@media(max-width:640px){#invite .inv-por{max-width:320px;box-shadow:12px 12px 0 var(--forest);margin-bottom:36px}}
