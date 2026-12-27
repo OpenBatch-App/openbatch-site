@@ -160,3 +160,13 @@ test('cited pages the network blocked are opened later without a new search', as
   assert.equal(s.access_state, 'accessible'); assert.equal(s.passages.length, 1); assert.equal((await run()).calls, before.calls);
   await t.db.close();
 });
+
+test('robots.txt is obeyed', async () => {
+  const { robotsAllow, readPage } = await import('../lib/sources.mjs');
+  const rules = 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /private\nAllow: /private/open\nDisallow: /*.pdf$\n';
+  assert.deepEqual(['/a', '/private/x', '/private/open/x', '/a.pdf', '/a.pdf?x'].map(p => robotsAllow(rules, p)), [true, false, true, false, true]);
+  assert.equal(robotsAllow('User-agent: *\nDisallow:', '/a'), true);
+  const asked = [], get = async u => { asked.push(u.pathname); return { status: 200, headers: { 'content-type': 'text/plain' }, body: u.pathname === '/robots.txt' ? rules : 'Text' } };
+  const p = await readPage('https://www.example.org/private/x', { lookup: async () => [{ address: '93.184.216.34' }], get, robots: true });
+  assert.match(p.limitations, /asks robots not to/); assert.deepEqual(asked, ['/robots.txt']);
+});

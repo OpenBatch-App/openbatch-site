@@ -2,7 +2,7 @@
    books before it is made, and the database itself refuses to go past the call limit or the budget. */
 import { createHash, randomUUID } from 'node:crypto';
 import { PROMPT_VERSION, POLICY_VERSION, query, followUp } from './providers.mjs';
-import { gather, passages, readPage } from './sources.mjs';
+import { gather, passages, readPage, tier } from './sources.mjs';
 import { assess } from './assess.mjs';
 
 const LEASE = '5 minutes', TRIES = 3, TROUBLE = 5;
@@ -130,11 +130,12 @@ export async function save(db, { job, term, provider, queries, evidence, draft }
 /* tries again the cited pages that couldn't be opened, without a new search. Returns the hosts that still can't be reached. */
 export async function reopen(db, runId, read = readPage) {
   const rows = (await db.query('select r.id, r.evidence, t.label, t.aliases from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id join openterms.terms t on t.id = r.term_id where j.run_id = $1 order by j.position', [runId])).rows;
+  const again = s => s.access_state === 'unavailable';
   let opened = 0; const shut = new Map();
   for (const r of rows) {
-    if (!r.evidence.sources.some(s => s.access_state === 'unavailable')) continue;
+    if (!r.evidence.sources.some(again)) continue;
     const sources = await Promise.all(r.evidence.sources.map(async s => {
-      if (s.access_state !== 'unavailable') return s;
+      if (!again(s)) return s;
       const p = await read(s.url); if (p.access_state === 'accessible') opened++; else if (p.access_state === 'unavailable') { const h = new URL(s.url).hostname; shut.set(h, p.limitations) }
       return { ...s, title: p.title || s.title, access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, passages: passages(p.text || '', [r.label, r.aliases]) };
     }));
@@ -148,7 +149,7 @@ export async function addDraft(db, termId, draft, read = readPage) {
   const r = await one(db.query, `select r.evidence, r.result, j.* from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id where r.term_id = $1 and not r.is_fixture order by r.updated_at desc limit 1`, [termId]);
   if (!r) throw new Error(`${termId} has no live research to write from.`);
   const term = await one(db.query, 'select * from openterms.terms where id = $1', [termId]);
-  const sources = await Promise.all(r.evidence.sources.map(async s => { const p = await read(s.url); return { ...s, access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, text: p.text || '' } }));
+  const sources = await Promise.all(r.evidence.sources.map(async s => { const p = await read(s.url); return { ...s, tier: p.tier || tier(new URL(s.url).hostname), access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, text: p.text || '' } }));
   const result = await save(db, { job: r, term, provider: r.result.research.provider, queries: r.result.research.queries, evidence: { ...r.evidence, sources }, draft });
   await db.query('update openterms.research_jobs set state = $2, updated_at = now() where id = $1', [r.id, result.outcome === 'supported_draft' ? 'complete' : 'needs_review']);
   return result;

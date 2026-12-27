@@ -78,7 +78,7 @@ export function assess({ term, research, draft, evidence, known = new Map(), sam
   base.sources.forEach(s => { if (used.has(s.source_id)) s.verification_state = used.get(s.source_id) ? 'claim_support_checked' : 'partial_support' });
 
   const checked = [...used].filter(([, ok]) => ok).map(([id]) => usable.get(id)), owners = new Set(checked.map(s => s.owner)), trusted = checked.some(s => !['manufacturer', 'trade', 'other'].includes(s.tier));
-  const names = [term.label, ...(term.aliases ? [term.aliases] : [])].map(n => flat(n.replace(/\s*\([^)]*\)\s*$/, ''))), domain = checked.some(s => names.some(n => flat(s.text).includes(n)));
+  const names = [term.label, ...(term.aliases ? [term.aliases] : [])].map(n => flat(n.replace(/\s*\([^)]*\)\s*$/, ''))), plain = t => t.replace(/[\s/-]+/g, ' '), domain = checked.some(s => names.some(n => plain(flat(s.text)).includes(plain(n))));
   const all = [draft.definition, draft.plain_language, ...senses.map(s => s.meaning)].filter(Boolean).join(' ');
   const original = ![...checked.map(s => s.text), evidence.answer || ''].some(t => copied(all, t));
   const stray = numbers(draft.definition).filter(n => !backed.some(c => numbers(c.out.text).includes(n)));

@@ -74,7 +74,7 @@ There is no path from an AI answer straight to a published definition, and no qu
 
 Prices: https://serpapi.com/pricing. Google's own terms don't allow automated access, and SerpApi works by doing exactly that, so using it is the project owner's decision.
 
-ACI and ASTM pages are never opened by the runner. ACI's copyright page bars robots and AI analysis without written consent. A person can open them and cite them by hand. Pages that refuse robots and PDF files aren't read either.
+ACI and ASTM pages are never opened by the runner. ACI's copyright page bars robots and AI analysis without written consent. A person can open them and cite them by hand. The runner obeys `robots.txt`, and pages that refuse robots aren't read either. It reads PDFs that contain text; scanned ones need a person.
 
 ## Turning on the community features
 

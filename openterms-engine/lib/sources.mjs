@@ -6,7 +6,7 @@ import https from 'node:https';
 import net from 'node:net';
 import tls from 'node:tls';
 
-const MAX_BYTES = 3e6, TIMEOUT = 15000, HOPS = 4;
+const MAX_BYTES = 25e6, TIMEOUT = 15000, HOPS = 4;
 
 /* Sites whose own terms bar automated reading. They are never fetched: a person opens them. Checked December 27, 2026. */
 export const BY_HAND = [
@@ -19,7 +19,7 @@ const TIERS = [
   ['agency', ['.gov', '.mil', 'gc.ca']],
   ['university', ['.edu', '.ac.uk']],
   ['peer_reviewed', ['sciencedirect.com', 'springer.com', 'mdpi.com', 'nature.com', 'tandfonline.com', 'ascelibrary.org', 'wiley.com', 'onlinelibrary.wiley.com', 'trid.trb.org']],
-  ['industry', ['cement.org', 'nrmca.org', 'icri.org', 'shotcrete.org', 'slagcement.org', 'pci.org', 'crsi.org', 'post-tensioning.org', 'swrionline.org', 'gccassociation.org', 'cptechcenter.org', 'worldcement.org', 'masonrysociety.org']],
+  ['industry', ['cement.org', 'nrmca.org', 'icri.org', 'shotcrete.org', 'slagcement.org', 'pci.org', 'crsi.org', 'post-tensioning.org', 'swrionline.org', 'gccassociation.org', 'cptechcenter.org', 'concrete.org.uk', 'ascconline.org', 'ita-aites.org', 'worldcement.org', 'masonrysociety.org']],
   ['manufacturer', ['sika.com', 'master-builders-solutions.com', 'chryso.com', 'euclidchemical.com', 'mapei.com', 'holcim.com', 'cemex.com', 'heidelbergmaterials.com', 'flsmidth.com', 'dow.com', 'tremcosealants.com']],
   ['trade', ['forconstructionpros.com', 'concreteconstruction.net', 'concretenetwork.com', 'theconstructor.org']]
 ];
@@ -59,12 +59,12 @@ const request = async (u, ip) => {
   if (by) { u = new URL(u); u.protocol = 'https:' }
   return new Promise((done, fail) => {
   const req = (u.protocol === 'https:' ? https : http).request(u, {
-    ...(by ? { createConnection: () => by } : {}), lookup: (h, o, cb) => o.all ? cb(null, [{ address: ip, family: net.isIP(ip) }]) : cb(null, ip, net.isIP(ip)), agent: false,
-    headers: { 'user-agent': 'OpenTermsSourceCheck/1.0', accept: 'text/html,text/plain;q=0.9', 'accept-encoding': 'identity' }
+    ...(by ? { createConnection: () => by } : { agent: false }), lookup: (h, o, cb) => o.all ? cb(null, [{ address: ip, family: net.isIP(ip) }]) : cb(null, ip, net.isIP(ip)),
+    headers: { 'user-agent': 'OpenTermsSourceCheck/1.0', accept: 'text/html,application/pdf,text/plain;q=0.9', 'accept-encoding': 'identity' }
   }, res => {
     const chunks = []; let n = 0;
     res.on('data', c => { n += c.length; if (n > MAX_BYTES) { req.destroy(new Error('too large')) } else chunks.push(c) });
-    res.on('close', () => by?.destroy()); res.on('end', () => done({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }));
+    res.on('close', () => by?.destroy()); res.on('end', () => done({ status: res.statusCode, headers: res.headers, ...(b => ({ raw: b, body: /pdf/i.test(res.headers['content-type']) ? '' : b.toString('utf8') }))(Buffer.concat(chunks)) }));
     res.on('error', fail);
   });
   const timer = setTimeout(() => req.destroy(new Error('timeout')), TIMEOUT);
@@ -77,8 +77,24 @@ export const htmlText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<
   .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => { if (e[0] !== '#') return ENT[e.toLowerCase()] ?? m; const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ' ' })
   .replace(/[ \t\r\f\v\u00a0]+/g, ' ').replace(/ *\n[ \n]*/g, '\n').trim();
 
+/* robots.txt: the rules for everyone ("*") or for this program by name. The longest matching rule wins; Allow wins a tie. */
+export function robotsAllow(txt, path, agent = 'opentermssourcecheck') {
+  const groups = []; let g = null, last = '';
+  for (const line of txt.split(/\r?\n/)) {
+    const m = /^\s*(user-agent|allow|disallow)\s*:\s*([^#]*)/i.exec(line); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === 'user-agent') { if (last !== k || !g) groups.push(g = { who: [], rules: [] }); g.who.push(v.toLowerCase()) } else if (g && v) g.rules.push([k === 'allow', v]);
+    last = k;
+  }
+  const named = groups.filter(x => x.who.some(w => w !== '*' && w && agent.includes(w))), mine = named.length ? named : groups.filter(x => x.who.includes('*'));
+  const hits = mine.flatMap(x => x.rules).filter(([, v]) => new RegExp('^' + v.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*+/g, '.*').replace(/\$(?!$)/g, '\\$')).test(path));
+  hits.sort((a, b) => b[1].length - a[1].length || b[0] - a[0]);
+  return !hits.length || hits[0][0];
+}
+const pdfText = async raw => { const { extractText, getDocumentProxy, getMeta } = await import('unpdf'); const doc = await getDocumentProxy(new Uint8Array(raw)), { text } = await extractText(doc, { mergePages: false }), meta = await getMeta(doc).catch(() => null); return { title: meta?.info?.Title || '', text: text.join('\n').replace(/[ \t]+/g, ' ').replace(/(\p{L})- ?\n ?(\p{Ll})/gu, '$1$2').trim() } };
+
 /* { access_state, text, title, final, limitations } */
-export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true }), get = request } = {}) {
+export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true }), get = request, robots = get === request } = {}) {
   let u = safeUrl(raw);
   if (!u) return { access_state: 'not_checked', unsafe: true, limitations: 'This address isn’t an ordinary public web page.' };
   try {
@@ -88,6 +104,10 @@ export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true })
       /* behind a proxy, names may only be known to the proxy; it makes the connection and guards its own network */
       const ips = await lookup(u.hostname).then(l => l.map(a => a.address), e => { if (get === request && viaProxy()) return null; throw e });
       if (ips && (!ips.length || !ips.every(publicIp))) return { access_state: 'not_checked', unsafe: true, limitations: 'This address leads to a private network.' };
+      if (robots) {
+        const f = await get(new URL('/robots.txt', u), ips?.[0]).catch(e => { if (e.message === NO_WAY) throw e; return null });
+        if (f?.status === 200 && !/html/i.test(f.headers['content-type'] || '') && !robotsAllow(f.body, u.pathname + u.search)) return { access_state: 'not_checked', final: u.href, limitations: 'The site asks robots not to read this page. A person has to open it.' };
+      }
       const r = await get(u, ips?.[0]);
       if (r.status >= 300 && r.status < 400 && r.headers.location) {
         u = safeUrl(new URL(r.headers.location, u).href);
@@ -97,7 +117,11 @@ export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true })
       if ([401, 402, 403].includes(r.status)) return { access_state: 'paywalled', final: u.href, limitations: `The site refused automated reading (${r.status}). A person has to open it.` };
       if (r.status !== 200) return { access_state: 'unavailable', final: u.href, limitations: `The page answered with ${r.status}.` };
       const type = r.headers['content-type'] || '';
-      if (/pdf/i.test(type)) return { access_state: 'not_checked', final: u.href, limitations: 'This is a PDF. The engine doesn’t read PDFs yet, so a person has to open it.' };
+      if (/pdf/i.test(type) && r.raw) {
+        const p = await pdfText(r.raw).catch(() => null);
+        if (!p || p.text.length < 200) return { access_state: 'not_checked', final: u.href, limitations: 'This PDF has no readable text. A person has to open it.' };
+        return { access_state: 'accessible', final: u.href, title: p.title.slice(0, 300), text: p.text.slice(0, 1500000) };
+      }
       if (!/html|text\/plain/i.test(type)) return { access_state: 'not_checked', final: u.href, limitations: 'This isn’t a readable page.' };
       return { access_state: 'accessible', final: u.href, title: htmlText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(r.body)?.[1] || '').slice(0, 300), text: htmlText(r.body).slice(0, 400000) };
     }
@@ -109,7 +133,7 @@ export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true })
 export function passages(text, names, max = 4) {
   const out = [], low = text.toLowerCase();
   for (const name of names.filter(Boolean)) {
-    const re = new RegExp(`(?<![a-z0-9])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[\s-]+/g, '[\\s–-]+')}(?![a-z0-9])`, 'g');
+    const re = new RegExp(`(?<![a-z0-9])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[\s-]+/g, '[\\s/–-]+')}(?:e?s)?(?![a-z0-9])`, 'g');
     for (let m; out.length < max && (m = re.exec(low));) {
       const a = Math.max(0, Math.max(text.lastIndexOf('\n', m.index), text.lastIndexOf('. ', m.index)) + 1);
       const bit = text.slice(a, a + 500).split('\n')[0].trim();
