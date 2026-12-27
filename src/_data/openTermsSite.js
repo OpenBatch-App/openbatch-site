@@ -9,7 +9,7 @@ const drafts = practice ? { entries: [] } : process.env.OPENTERMS_AI ? JSON.pars
 const service = practice ? { url: '/practice', key: 'practice' } : require('./openTermsService.json');
 const names = new Map(require('./openTerms.json').map(t => [t.id, t]));
 /* the four small marks beside a term, in the order they are explained on /terms/. "ai" covers every definition AI wrote, credited or not. */
-const MARKS = [['ai', 'AI', 'Written by AI, not confirmed yet'], ['discussed', 'Discussed', 'People have weighed in'], ['community', 'Community', 'Written by a person'], ['confirmed', 'Confirmed', 'Checked by a reviewer']];
+const MARKS = [['community', 'Community', 'Written by a person'], ['discussed', 'Discussed', 'People have weighed in'], ['confirmed', 'Confirmed', 'Checked by a reviewer'], ['ai', 'AI', 'First draft, open to your input']];
 const markOf = (v, votes) => v.reviewed ? 'confirmed' : v.provenance !== 'ai_research' ? 'community' : votes?.total ? 'discussed' : 'ai';
 const USAGE = { standardized: 'Standard term', technical_common: 'Common technical use', trade_field: 'Field use', regional: 'Regional use', product_specific: 'Product use', unverified: 'Not confirmed' };
 const REL = { related: 'Related', broader: 'Wider term', narrower: 'Narrower term', often_confused_with: 'Not the same as' };

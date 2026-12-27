@@ -6,7 +6,7 @@ title: "OpenTerminology: The Language of Concrete"
 description: "Help OpenBatch document the language of concrete. Find a term, propose a definition or share how your crew uses it."
 image: "/img/pe-screeding.jpg"
 noindex: "yes"
-scripts: ["openterms/community.js", "openterms/terms.js"]
+scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.min.js", "openterms/community.js", "openterms/terms.js"]
 ---
 {# The names are in src/_data/openTerms.json and the published definitions in src/_data/openTermsPublished.json. src/_data/termIndex.js sorts them by letter. #}
 {% include "openterms-service.html" %}
@@ -15,7 +15,7 @@ scripts: ["openterms/community.js", "openterms/terms.js"]
   <div>
    <div class="eyebrow">Community pilot by OpenBatch</div>
    <h1 id="h-ot" tabindex="-1">OpenTerminology</h1>
-   <p class="pos">{% if openTermsSite.counts.ai or openTermsSite.counts.generated %}Researched by AI. Refined by the industry.{% else %}Concrete. Clearly defined.{% endif %}</p>
+   <p class="pos">{% if openTermsSite.counts.ai or openTermsSite.counts.generated %}Knowledge refined by the industry.{% else %}Concrete. Clearly defined.{% endif %}</p>
    <p class="lede">What do you call it on your crew? A finisher, an engineer and a lab technician may use the same word differently. Help us document the language of concrete, from the plant to the pour.</p>
    <div class="cta"><a class="btn lime" href="#contribute">Suggest a term</a><a class="btn line" href="#board">Browse the terms</a></div>
   </div>
@@ -29,14 +29,21 @@ scripts: ["openterms/community.js", "openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">{% if openTermsSite.counts.generated %}AI wrote the first draft of most definitions here. A small mark beside each term shows where its definition stands. Open any word to read the rest and tell us whether we got it right.{% else %}Every definition shows its sources and says how it has been checked. Find a term you know and tell us if we got it right.{% endif %}</p>
+  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">An interactive directory of concrete industry terminology. Look up a word, see what it means, and add what you know from the plant, the lab or the pour.</p>
   <ul class="ot-key" aria-label="What the small marks mean">{% for m in openTermsSite.marks %}<li><i class="ot-m {{ m.key }}">{{ m.name }}</i><span>{% if m.key != "ai" %}<b>{{ m.name }}.</b> {% endif %}{{ m.means }}</span></li>{% endfor %}</ul>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
-   <label class="lsearch" for="otQ">Search terms and abbreviations<input type="search" id="otQ" placeholder="Try Type S, slump or GWP" autocomplete="off"></label>
-   <div class="ot-chips" id="otChips" role="group" aria-label="Discipline"></div>
-   {% if openTermsSite.counts.defined %}<label class="ot-show">Show <select id="otShow"><option value="">All terms</option><option value="defined">With a definition</option>{% for m in openTermsSite.marks %}{% if m.count %}<option value="{{ m.key }}">{{ m.name }} ({{ m.count.toLocaleString("en-US") }})</option>{% endif %}{% endfor %}<option value="awaiting">Awaiting definition ({{ openTermsSite.counts.awaiting.toLocaleString("en-US") }})</option></select></label>{% endif %}
-   <p class="ot-count" id="otCount" role="status"></p>
+   <div class="ot-bar">
+    <div class="ot-find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="vh" for="otQ">Search terms and abbreviations</label><input type="search" id="otQ" placeholder="Search {{ termIndex.total }} terms" autocomplete="off"><button type="button" id="otQx" aria-label="Clear the search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+{# The two menus are Basecoat's select (openterms/vendor/), with this site's own styles. #}
+    <div class="select" id="otTopic"><button type="button" aria-label="Topic" aria-haspopup="listbox" aria-expanded="false" aria-controls="otTopicL"><span>All topics</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+     <div data-popover aria-hidden="true"><div role="listbox" id="otTopicL" aria-label="Topic"><div role="option" data-value="" data-label="All topics" aria-selected="true"><b>All topics</b><i>{{ termIndex.total }}</i></div>{% for a in termIndex.topics %}<div role="option" data-value="{{ loop.index0 }}" data-label="{{ a.name }}"><b>{{ a.name }}</b><i>{{ a.count.toLocaleString("en-US") }}</i></div>{% endfor %}</div></div>
+     <input type="hidden" value=""></div>
+    {% if openTermsSite.counts.defined %}<div class="select" id="otShow"><button type="button" aria-label="Status" aria-haspopup="listbox" aria-expanded="false" aria-controls="otShowL"><span>Any status</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+     <div data-popover aria-hidden="true"><div role="listbox" id="otShowL" aria-label="Status"><div role="option" data-value="" data-label="Any status" aria-selected="true"><b>Any status</b><i>{{ termIndex.total }}</i></div>{% for m in openTermsSite.marks %}{% if m.count %}<div role="option" data-value="{{ m.key }}" data-label="{% if m.key == "ai" %}AI first draft{% else %}{{ m.name }}{% endif %}"><b>{% if m.key == "ai" %}AI first draft{% else %}{{ m.name }}{% endif %}</b><i>{{ m.count.toLocaleString("en-US") }}</i></div>{% endif %}{% endfor %}<div role="option" data-value="awaiting" data-label="Needs a definition"><b>Needs a definition</b><i>{{ openTermsSite.counts.awaiting.toLocaleString("en-US") }}</i></div></div></div>
+     <input type="hidden" value=""></div>{% endif %}
+   </div>
+   <div class="ot-res" id="otRes"><p id="otCount" role="status"></p><button type="button" id="otClear" hidden>Clear filters</button></div>
   </div>
   <ul class="ot-list" id="otHits" aria-label="Search results"></ul>
   <div class="ot-none" id="otNone" hidden><p id="otNoneT">That term isn’t on the list yet.</p><a class="btn dark" id="otAdd" href="#contribute">Suggest this term</a></div>

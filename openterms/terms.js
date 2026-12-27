@@ -25,9 +25,12 @@ import(here+'vendor/minisearch.min.js').then(({default:M})=>{const x=new M({fiel
 const groups=[...az.querySelectorAll('.az-s')].map(s=>({s,id:s.id,l:s.querySelector('h3').textContent,terms:terms.filter(t=>t.li.closest('.az-s')===s)})),rail=[...$('azRail').children];
 let area=-1,at=0,full=false;const hits=$('otHits');
 if(!reduce.matches)import(here+'vendor/auto-animate.min.js').then(({default:auto})=>auto(hits,{duration:220})).catch(()=>{});
-['All',...areas].forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',String(!i));const n=document.createElement('span');n.textContent=fmt(i?terms.filter(t=>t.a===i-1).length:terms.length);b.append(name,n);$('otChips').append(b);
- b.addEventListener('click',()=>{area=i-1;full=false;[...$('otChips').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()})});
-const show=$('otShow'),shown=t=>{const w=show?show.value:'';return !w||(w==='defined'?!!t.s:w==='awaiting'?!t.s:t.s===w)};
+/* the topic and status menus are Basecoat's select (vendor/): each fires "change" with its value */
+const chosen=id=>{const e=$(id);return e?e.querySelector('input').value:''},shown=t=>{const w=chosen('otShow');return !w||(w==='awaiting'?!t.s:t.s===w)};
+['otTopic','otShow'].forEach(id=>{const e=$(id);if(e)e.addEventListener('change',()=>{const v=chosen('otTopic');area=v===''?-1:+v;full=false;e.classList.toggle('set',chosen(id)!=='');draw()})});
+const reset=()=>['otTopic','otShow'].forEach(id=>{if(chosen(id)!=='')$(id).select('')});
+$('otClear').addEventListener('click',()=>{reset();$('otQ').focus({preventScroll:true})});
+$('otQx').addEventListener('click',()=>{$('otQ').value='';draw();$('otQ').focus({preventScroll:true})});
 const inArea=t=>(area<0||t.a===area)&&shown(t);
 const cards=new Map();
 const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=t.li.cloneNode(true);li.removeAttribute('id');li.hidden=false;shut(li);if(t.also){const w=document.createElement('span');w.className='ot-al';w.textContent=t.also;li.firstChild.append(' ',w)}cards.set(t.id,li);return li};
@@ -40,22 +43,24 @@ function toggle(li,t){const go=!li.classList.contains('open');li.classList.toggl
 const act=t=>t.s&&!t.pub?'Confirm or correct it':t.s?'Suggest a change':'Help define it';
 const contribute=t=>start(t.term,t.s&&!t.pub?'Confirm or correct an AI definition':t.s?'Correction':'Definition',t);
 terms.forEach(t=>t.li.firstElementChild.setAttribute('aria-expanded','false'));
+const filtered=()=>area>=0||!!chosen('otShow');
 function letters(){const n=groups.map(g=>g.terms.filter(inArea).length);if(!n[at])at=Math.max(0,n.findIndex(Boolean));$('otNone').hidden=true;
  const g=groups[at],on=g.terms.filter(inArea),cap=full?1/0:PAGE;
  groups.forEach((x,i)=>{x.s.classList.toggle('on',i===at);if(i===at)rail[i].setAttribute('aria-current','true');else rail[i].removeAttribute('aria-current');rail[i].classList.toggle('off',!n[i])});
  g.terms.forEach(t=>{t.li.hidden=!inArea(t)});on.forEach((t,i)=>{if(i>=cap)t.li.hidden=true});
  const next=groups.findIndex((x,i)=>i>at&&n[i]);$('azNext').hidden=next<0;if(next>=0){$('azNext').textContent='Go to '+groups[next].l;$('azNext').dataset.to=next}
  $('azMore').hidden=on.length<=cap;$('azMore').textContent=`Show all ${on.length} under ${g.l}`;$('azFoot').hidden=false;
- $('otCount').textContent=`${g.l}: ${on.length===1?'1 term':fmt(on.length)+' terms'}${area<0?'':' in '+areas[area]}`}
+ /* the count shows only when a filter is on; screen readers always hear which letter opened */
+ const all=n.reduce((a,b)=>a+b,0),c=$('otCount');c.classList.toggle('vh',!filtered());c.textContent=filtered()?(!all?'No terms with these filters.':(all===1?'1 term':fmt(all)+' terms')+(area<0?'':' in '+areas[area])):`Terms under ${g.l}`}
 function go(i,focus){at=i;full=false;draw();if(!reduce.matches&&groups[at].s.animate)groups[at].s.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});if(focus){az.scrollIntoView({block:'start',behavior:'instant'});const h=groups[at].s.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true})}}
 function draw(){
- const q=$('otQ').value.trim(),words=cut(q).length;az.hidden=!!words;
+ const q=$('otQ').value.trim(),words=cut(q).length;az.hidden=!!words;$('otQx').hidden=!$('otQ').value;$('otClear').hidden=!filtered();
  if(!words){hits.replaceChildren();$('otNone').hidden=true;letters();return}
  const r=find(q),all=r.ids.map(i=>byId.get(i)),hit=all.filter(inArea),other=all.length-hit.length,n=hit.length;
  const want=hit.slice(0,CAP).map(card),keep=new Set(want);[...hits.children].forEach(c=>keep.has(c)||c.remove());want.forEach((c,i)=>{if(hits.children[i]!==c)hits.insertBefore(c,hits.children[i]||null)});
- $('otCount').textContent=!n?(other?`Nothing in ${areas[area]}. ${fmt(other)} outside these filters.`:'No match.'):r.near?`No exact match. Did you mean ${n===1?'this':'one of these'}?`:n>CAP?`Showing the closest ${CAP} of ${fmt(n)} terms`:n===1?'1 term':n+' terms';
+ $('otCount').classList.remove('vh');$('otCount').textContent=!n?(other?`Nothing with these filters. ${fmt(other)} without them.`:'No match.'):r.near?`No exact match. Did you mean ${n===1?'this':'one of these'}?`:n>CAP?`Showing the closest ${CAP} of ${fmt(n)} terms`:n===1?'1 term':n+' terms';
  $('otNone').hidden=!(!n&&!other||r.near);$('otNoneT').textContent=r.near?'Not what you meant?':'That term isn’t on the list yet.';$('otAdd').textContent=`Suggest “${q.slice(0,60)}”`}
-$('otQ').addEventListener('input',draw);if(show)show.addEventListener('change',()=>{full=false;draw()});
+$('otQ').addEventListener('input',draw);
 $('azRail').addEventListener('click',e=>{const i=rail.indexOf(e.target.closest('a'));if(i<0)return;e.preventDefault();if(!rail[i].classList.contains('off'))go(i)});
 $('azNext').addEventListener('click',()=>go(+$('azNext').dataset.to,true));
 $('azMore').addEventListener('click',()=>{const g=groups[at].terms.filter(inArea);full=true;draw();g[PAGE].li.firstChild.focus({preventScroll:true})});
