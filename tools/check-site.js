@@ -44,6 +44,12 @@ for (const [url, doc] of pages) {
   own.forEach((src, i) => { const code = fs.readFileSync(path.join(OUT, src), 'utf8');
     for (const [tool, from] of Object.entries(TOOLS)) if (src !== from && code.includes(`window.${tool}`) && !own.slice(0, i).includes(from)) bad.push(`${url}  loads ${src} without ${from} before it`) });
 }
+/* The search page's topics: each one's words are on the page it suggests first, and that page and section exist */
+for (const t of require('../src/_data/searchTopics.json').flatMap(g => g.topics)) {
+  const u = new URL(t.url, SITE), doc = pages.get(u.pathname), text = doc?.querySelector('main').textContent.toLowerCase();
+  if (!doc || (u.hash && !doc.getElementById(u.hash.slice(1)))) bad.push(`searchTopics.json  "${t.q}" suggests ${t.url}, which doesn't exist`);
+  else for (const w of t.q.toLowerCase().split(/[ -]/)) if (!text.includes(w.replace(/s$/, ''))) bad.push(`searchTopics.json  "${t.q}" suggests ${t.url}, which never says "${w}"`);
+}
 const map = [...fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
 for (const u of map) if (!fs.existsSync(path.join(OUT, u, 'index.html'))) bad.push(`sitemap lists ${u}, which is not built`);
 for (const [url, doc] of pages) if (map.includes(url) === !!doc.querySelector('meta[name=robots]')) bad.push(`${url}  sitemap and search setting disagree`);
