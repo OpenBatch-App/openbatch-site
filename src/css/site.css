@@ -2018,3 +2018,8 @@ details.more>summary+p{margin-top:4px}
 @media(max-width:480px){.nav .in{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:6px}.nav .nsearch{display:inline-grid;width:44px;height:44px}.nav .logo svg{width:112px;height:auto}.nav .menu,.nav .ncta{padding-inline:12px}}
 .rtable tr[id]{scroll-margin-top:140px}
 .topic .nw{white-space:nowrap}
+/* the section's row of pills, right under the menu on every page of a section */
+.rsub{border-top:0;padding-inline:max(5vw,16px)}.rsub .in{scrollbar-width:none}.rsub .in::-webkit-scrollbar{display:none}.rsub a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.rsub .r{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.rsub .l{mask-image:linear-gradient(90deg,transparent,#000 44px)}.rsub .l.r{mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+/* small laptops: the menu's arrows step aside so the logo and the search button keep clear of it */
+@media(min-width:1241px) and (max-width:1360px){.links>.dd>a .ddc{display:none}}

@@ -8,7 +8,6 @@ eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.descriptio
 ---
 {% from "scm-icons.njk" import icon %}
 {% macro refs(list) %}{% for n in list %}<a class="sc-ref" href="#source-{{ n }}" aria-label="Source {{ n }}">{{ n }}</a>{% endfor %}{% endmacro %}
-<div data-rsub="scm"></div>
 <section class="hero" aria-labelledby="h-sm">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
   <div class="fhero">
