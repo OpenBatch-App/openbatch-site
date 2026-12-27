@@ -186,11 +186,14 @@ audiences:
 
 <section class="band join" id="invite" aria-labelledby="h-inv">
  <div class="in two">
-  <div>
+  <div class="inv-who">
+   <img class="inv-por" src="/img/dave-landrey-portrait.jpg" width="560" height="700" alt="David Landrey, smiling, in a navy suit and patterned tie" loading="lazy" decoding="async">
+   <div>
    <div class="eyebrow" style="color:var(--forest)">Speaking inquiry</div>
    <h2 id="h-inv" style="margin-top:8px">Invite David to Speak</h2>
    <p class="inv" style="font-size:19px">Tell us about your event. Speaking inquiries go to our general inquiries inbox. Every engagement is subject to David’s availability and approval.</p>
    <p class="sm inv"><b>What helps:</b> the audience, the format and the time available. If you’re not sure which topic fits, say so and David will suggest one.</p>
+   </div>
   </div>
   <div>
    <form class="form" id="spkForm" novalidate{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
