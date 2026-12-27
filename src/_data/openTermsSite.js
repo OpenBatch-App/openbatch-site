@@ -8,7 +8,9 @@ const published = practice ? JSON.parse(require('fs').readFileSync(process.env.O
 const drafts = practice ? { entries: [] } : process.env.OPENTERMS_AI ? JSON.parse(require('fs').readFileSync(process.env.OPENTERMS_AI, 'utf8')) : require('./openTermsAi.json');
 const service = practice ? { url: '/practice', key: 'practice' } : require('./openTermsService.json');
 const names = new Map(require('./openTerms.json').map(t => [t.id, t]));
-const LABELS = { ai_research: 'AI-researched', community: 'Community-contributed', editor: 'Written by an editor' };
+/* the four small marks beside a term, in the order they are explained on /terms/. "ai" covers every definition AI wrote, credited or not. */
+const MARKS = [['ai', 'AI', 'Written by AI, not confirmed yet'], ['discussed', 'Discussed', 'People have weighed in'], ['community', 'Community', 'Written by a person'], ['confirmed', 'Confirmed', 'Checked by a reviewer']];
+const markOf = (v, votes) => v.reviewed ? 'confirmed' : v.provenance !== 'ai_research' ? 'community' : votes?.total ? 'discussed' : 'ai';
 const USAGE = { standardized: 'Standard term', technical_common: 'Common technical use', trade_field: 'Field use', regional: 'Regional use', product_specific: 'Product use', unverified: 'Not confirmed' };
 const REL = { related: 'Related', broader: 'Wider term', narrower: 'Narrower term', often_confused_with: 'Not the same as' };
 const day = d => d && new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -16,12 +18,14 @@ const cut = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '
 const entries = published.entries.map(e => {
   const t = names.get(e.id), v = e.version, related = v.related.map(r => ({ ...r, slug: names.get(r.id)?.slug, kind: REL[r.relationship] || 'Related' }));
   return { ...e, ...v, id: e.id, versionId: v.id, term: t?.term, slug: t?.slug, discipline: t?.discipline, also: [...new Set([t?.aliases, ...v.aliases.map(a => a.label)].filter(Boolean))].join(', '),
-    status: v.reviewed ? 'reviewed' : v.provenance, label: v.reviewed ? 'Technically reviewed' : LABELS[v.provenance], reviewedOn: day(v.reviewed?.on), publishedOn: day(v.published), researchedOn: day(v.researched),
+    mark: markOf(v, e.votes), published: true, reviewedOn: day(v.reviewed?.on), publishedOn: day(v.published), researchedOn: day(v.researched),
     senses: v.senses.map(s => ({ ...s, usageName: USAGE[s.usage] || 'Not confirmed' })), related: related.filter(r => r.relationship !== 'often_confused_with'), confused: related.filter(r => r.relationship === 'often_confused_with'),
     sources: v.sources.map(s => ({ ...s, accessedOn: day(s.accessed) })), history: (e.history || []).map(h => ({ ...h, createdOn: day(h.created) })), title: `${t?.term}: Concrete Term`, description: cut(`${t?.term}: ${v.definition}`, 160) };
 });
 const byId = Object.fromEntries(entries.map(e => [e.id, e])), ai = drafts.entries.filter(d => !byId[d.id] && names.has(d.id));
-for (const d of ai) byId[d.id] = { id: d.id, definition: d.definition, sources: d.sources || [], status: 'ai', label: 'AI-generated' };
+for (const d of ai) byId[d.id] = { id: d.id, definition: d.definition, sources: d.sources || [], mark: 'ai' };
+for (const e of Object.values(byId)) e.markName = MARKS.find(m => m[0] === e.mark)[1];
 const on = !!(service.url && service.key);
 module.exports = { practice, service: on ? service : null, desk: on ? ['desk'] : [], entries, byId, refreshed: published.refreshed,
-  counts: { total: names.size, defined: entries.length + ai.length, generated: ai.length, awaiting: names.size - entries.length - ai.length, ai: entries.filter(e => e.provenance === 'ai_research').length, reviewed: entries.filter(e => e.reviewed).length } };
+  marks: MARKS.map(([key, name, means]) => ({ key, name, means, count: Object.values(byId).filter(e => e.mark === key).length })),
+  counts: { total: names.size, defined: entries.length + ai.length, generated: ai.length, awaiting: names.size - entries.length - ai.length, ai: entries.filter(e => e.provenance === 'ai_research').length } };

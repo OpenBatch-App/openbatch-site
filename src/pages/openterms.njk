@@ -29,13 +29,13 @@ scripts: ["openterms/community.js", "openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">{% if openTermsSite.counts.generated %}AI wrote many of these definitions, and nobody in the industry has confirmed them yet. Where we found a good source, we credit it. If you know the word, tell us whether we got it right.{% else %}Every definition shows its sources and says how it has been checked. Find a term you know and tell us if we got it right.{% endif %}</p>
-  <dl class="ot-prog"><div><dt>Awaiting definition</dt><dd>{{ openTermsSite.counts.awaiting.toLocaleString("en-US") }}</dd></div>{% if openTermsSite.counts.generated %}<div><dt>AI-generated, not confirmed</dt><dd>{{ openTermsSite.counts.generated.toLocaleString("en-US") }}</dd></div>{% endif %}{% if openTermsSite.counts.ai or not openTermsSite.counts.generated %}<div><dt>AI-researched</dt><dd>{{ openTermsSite.counts.ai }}</dd></div>{% endif %}<div><dt>Technically reviewed</dt><dd>{{ openTermsSite.counts.reviewed }}</dd></div></dl>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
+  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">{% if openTermsSite.counts.generated %}AI wrote the first draft of most definitions here. A small mark beside each term shows where its definition stands. Open any word to read the rest and tell us whether we got it right.{% else %}Every definition shows its sources and says how it has been checked. Find a term you know and tell us if we got it right.{% endif %}</p>
+  <ul class="ot-key" aria-label="What the small marks mean">{% for m in openTermsSite.marks %}<li><i class="ot-m {{ m.key }}">{{ m.name }}</i><span>{% if m.key != "ai" %}<b>{{ m.name }}.</b> {% endif %}{{ m.means }}</span></li>{% endfor %}</ul>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
    <label class="lsearch" for="otQ">Search terms and abbreviations<input type="search" id="otQ" placeholder="Try Type S, slump or GWP" autocomplete="off"></label>
    <div class="ot-chips" id="otChips" role="group" aria-label="Discipline"></div>
-   {% if openTermsSite.counts.defined %}<label class="ot-show">Show <select id="otShow"><option value="">All terms</option><option value="defined">With a definition</option>{% if openTermsSite.counts.generated %}<option value="ai">AI-generated, not confirmed</option>{% endif %}<option value="reviewed">Technically reviewed</option><option value="awaiting">Awaiting definition</option></select></label>{% endif %}
+   {% if openTermsSite.counts.defined %}<label class="ot-show">Show <select id="otShow"><option value="">All terms</option><option value="defined">With a definition</option>{% for m in openTermsSite.marks %}{% if m.count %}<option value="{{ m.key }}">{{ m.name }} ({{ m.count.toLocaleString("en-US") }})</option>{% endif %}{% endfor %}<option value="awaiting">Awaiting definition ({{ openTermsSite.counts.awaiting.toLocaleString("en-US") }})</option></select></label>{% endif %}
    <p class="ot-count" id="otCount" role="status"></p>
   </div>
   <ul class="ot-list" id="otHits" aria-label="Search results"></ul>
@@ -45,7 +45,7 @@ scripts: ["openterms/community.js", "openterms/terms.js"]
 {%- for g in termIndex.letters %}
    <section class="az-s" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}"><h3 id="h-{{ g.id }}">{{ g.l }}</h3><ul>
 {%- for t in g.terms %}
-<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}</a>{% if t.p %}<div class="ot-pre" data-s="{{ t.p.status }}"><b>{{ t.p.label }}</b><p>{{ t.p.definition }}</p>{% if t.p.status == "ai" and t.p.sources.length %}<small>{% for s in t.p.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a>{% endfor %}</small>{% endif %}</div>{% endif %}</li>
+<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}{% if t.p %} <i class="ot-m {{ t.p.mark }}">{{ t.p.markName }}</i>{% endif %}</a>{% if t.p %}<div class="ot-pre"{% if t.p.published %} data-p{% endif %}><p>{{ t.p.definition }}</p>{% if not t.p.published and t.p.sources.length %}<small>{% for s in t.p.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a>{% endfor %}</small>{% endif %}</div>{% endif %}</li>
 {%- endfor %}
    </ul></section>
 {%- endfor %}
