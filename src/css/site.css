@@ -1722,7 +1722,12 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 @media(max-width:760px){.rw-first{grid-template-columns:minmax(0,1fr)}.rw-first .photo img{height:340px}}
 @media(max-width:620px){.rw-where img{width:calc(100% + 40px);margin:-20px -20px 16px}.rw-day li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .rw-two .lede{margin-top:16px}
-[data-page=roadways] .lede,.rw-home .lede{text-wrap:balance}[data-page=roadways] .lede .keep,.rw-home .lede .keep{white-space:normal}
+[data-page=open-grants] .lede,[data-page=roadways] .lede,.rw-home .lede{text-wrap:balance}[data-page=open-grants] .lede .keep,[data-page=roadways] .lede .keep,.rw-home .lede .keep{white-space:normal}
 @media(min-width:1001px){.fmenu{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}}
 /* seven tabs: closer together on small laptops */
 @media(min-width:1241px) and (max-width:1420px){.links>a,.links>.dd>a{padding:0 7px}}
+
+/* OpenGrants */
+.og-roles .panel svg{color:var(--em);margin-bottom:14px}.og-roles .panel p{margin:10px 0 0;text-wrap:pretty}
+.og-roles .og-join{background:var(--bg);border-color:var(--em)}
+.og-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
