@@ -38,7 +38,7 @@ The website needs only the project address and its **publishable** key, in `src/
 
 ```
 node cli.mjs setup
-node cli.mjs import                    # 3,028 names; safe to repeat
+node cli.mjs import                    # 4,315 names; safe to repeat
 node cli.mjs estimate --price 0.015
 node cli.mjs run --pilot --dry-run     # shows the question, searches nothing
 node cli.mjs run --pilot               # practice, no network, no cost
@@ -74,7 +74,11 @@ node cli.mjs ai FILE              # lines such as CL-0243|How far fresh concrete
 node cli.mjs ai FILE --to PATH    # the same, somewhere else, for a private preview
 ```
 
-It writes `src/_data/openTermsAi.json`: the lines in `FILE`, plus every checked draft with a credit and link to the sources that support it. It refuses wording that copies nine words in a row from the AI answer. `/terms/` puts the small "AI" mark beside each one, says it is not confirmed yet when the word is opened, and asks the reader to confirm or correct it. They get no page of their own, never count as reviewed, and disappear when an editor publishes a real definition for the term. To preview without touching the site's data, build with `OPENTERMS_AI=PATH`. The file in the repository stays empty until the project owner approves publishing it.
+It writes `src/_data/openTermsAi.json`: the lines in `FILE`, plus every checked draft with a credit and link to the sources that support it. It refuses wording that copies nine words in a row from the AI answer. `/terms/` puts the small "AI" mark beside each one, says it is not confirmed yet when the word is opened, and asks the reader to confirm or correct it. They get no page of their own, never count as reviewed, and disappear when an editor publishes a real definition for the term. To preview without touching the site's data, build with `OPENTERMS_AI=PATH`. 
+
+### Industry lists
+
+`"basis": ["aci"]` on an entry in `openTermsAi.json` means the definition follows ACI Concrete Terminology (ACI CT-25, 2025). The names and links are in `LISTS` in `src/_data/openTermsSite.js`. The words are ours: never paste ACI's text, and keep the document and anything extracted from it out of this repository, which is public. Opened words show a small "ACI" mark and a credit line, the status menu can show only those words, and a note under the list credits ACI. ACI takes precedence over anything found on the web. To take the ACI-based entries down, delete the entries that carry the basis.
 
 ### Cost and limits (checked December 27, 2026)
 
