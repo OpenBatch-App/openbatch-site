@@ -37,15 +37,24 @@ const measures=[
 const mHtml=measures.map(m=>`<div class="ms${m[5]?' pend':''}"><div class="n">Measure ${m[0]}</div><h3>${m[1]}</h3><div class="q">${m[2]}</div><div class="v">${flg(m[3])}</div><div class="c">${flg(m[4])}</div></div>`).join('');
 put('#measuresCon',mHtml);
 const REC_IDS={'Binder':'mixture','Fiber in the pavement':'fiber','Fresh slump':'fresh-tests'}; // rows the home page search links to
-put('#recTable tbody',P.record.map((r,i)=>`<tr${REC_IDS[r[0]]?` id="${REC_IDS[r[0]]}"`:''}><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`).join(''));
-put('#corrections','<h3 style="margin:32px 0 4px">Corrections, conflicts and withdrawn figures</h3>'+P.corrections.map(c=>`<div class="corr"><b><span class="wd">${esc(c[0])}</span>${flg(c[1])}</b> ${flg(c[2])}</div>`).join(''));
+/* the record in five parts that fold; each part's line shows its main results */
+const recRow=(r,i)=>`<tr${REC_IDS[r[0]]?` id="${REC_IDS[r[0]]}"`:''}><td>${esc(r[0])}</td><td class="val" aria-describedby="rn${i}">${r[1].split('\n').map(flg).join('<br>')}</td><td>${tag(r[2])}</td><td id="rn${i}">${flg(r[3])}</td></tr>`;
+{const at=n=>P.record.findIndex(r=>r[0]===n),v=n=>flg(P.record[at(n)][1].split('\n')[0]);
+const parts=[['Placement and production','Pavement area',()=>`${v('Pavement area')} · ${v('Production volume')}`],
+ ['Mixture and fiber','Binder',()=>`${v('Binder')} · no chemical admixtures, as reported`],
+ ['Fresh concrete and finishing','Fresh slump',()=>`Air ${v('Air content')} · broom finish at ${v('Broom finishing').toLowerCase()}`],
+ ['Strength','Compressive strength, 7 days',()=>`${v('Compressive strength, 28 days')} at 28 days · ${v('Compressive strength, 59 days')} at 59 days`],
+ ['Shrinkage, cracking and constructability','Linear shrinkage',()=>`${v('Linear shrinkage')} · visible cracks reported: ${v('Visible cracks reported')}`]];
+put('#recParts',parts.map((p,k)=>{const a=at(p[1]),z=k+1<parts.length?at(parts[k+1][1]):P.record.length;
+ return `<details class="rfold"${p[0]==='Strength'?' open':''}><summary><h3>${p[0]}</h3><span>${p[2]()}</span><small>${z-a} records</small></summary><div class="scroll"><table class="rtable"><caption class="sr">${p[0]}</caption><thead><tr><th>Measure</th><th>Result</th><th>Evidence</th><th>Source and notes</th></tr></thead><tbody>${P.record.slice(a,z).map((r,j)=>recRow(r,a+j)).join('')}</tbody></table></div></details>`}).join(''))}
+put('#corrections',`<details class="rfold"><summary><h3>Corrections, conflicts and withdrawn figures</h3><span>Withdrawn: 4,505 psi and the ${flg(C.withdrawn[0])} carbon reduction</span><small>${P.corrections.length} entries</small></summary>${P.corrections.map(c=>`<div class="corr"><b><span class="wd">${esc(c[0])}</span>${flg(c[1])}</b> ${flg(c[2])}</div>`).join('')}</details>`);
 /* timeline */
 {const max=190,pc=m=>(m/max*100).toFixed(2)+'%';
  let h='<div class="ticks" aria-hidden="true">'+[0,30,60,90,120,150,180].map(m=>`<span style="left:${pc(m)}">${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}</span>`).join('')+'</div><div class="ax"></div>';
  h+=P.timeline.map(([l,a,b,k])=>{const left=a/max*100,w=Math.max((b-a)/max*100,.6);const right=left+w>62;return `<div class="row"><i class="${k}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%"></i><em style="${right?`right:${(100-left+1).toFixed(2)}%`:`left:${(left+w+1).toFixed(2)}%`}">${esc(l)}</em></div>`}).join('');
  put('#timeline',h)}
 /* carbon */
-put('#carbonHead',`<div class="corr" style="margin-top:16px"><b><span class="wd">Withdrawn estimate</span>${flg(C.withdrawn[0])} reduction.</b> ${esc(C.withdrawn[1])}</div><p style="margin-top:18px">${esc(C.method)}</p><div class="corr" style="margin-top:16px"><b>${flg(C.range.text)}</b>${esc(C.range.note)}</div><div class="corr" style="margin-top:16px"><b>${esc(C.status)}</b>Before any comparison is published we will confirm:</div><ul class="sm" style="padding-left:20px;margin:8px 0 0">${C.reconcile.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="xs mut" style="margin-top:12px">${esc(C.benchmark)}. ${esc(C.notLCA)} Cement GWP factor (A1–A3) ${tag('epd')} EPD 607, 93.4 kg CO₂e/t for its declared product; match to the delivered binder is still open.</p>`);
+put('#carbonHead',`<div class="corr" style="margin-top:16px"><b><span class="wd">Withdrawn estimate</span>${flg(C.withdrawn[0])} reduction.</b> ${esc(C.withdrawn[1])}</div><p style="margin-top:18px">${esc(C.method)}</p><div class="corr" style="margin-top:16px"><b>${flg(C.range.text)}</b>${esc(C.range.note)}</div><div class="corr" style="margin-top:16px"><b>${esc(C.status)}</b></div><details class="more"><summary>What we’ll confirm before publishing a comparison</summary><ul class="sm" style="padding-left:20px;margin:8px 0 0">${C.reconcile.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details><p class="xs mut" style="margin-top:12px">${esc(C.benchmark)}. ${esc(C.notLCA)} Cement GWP factor (A1–A3) ${tag('epd')} EPD 607, 93.4 kg CO₂e/t for its declared product; match to the delivered binder is still open.</p>`);
 /* library + quick view */
 if($('#libTable')){const tb=$('#libTable tbody');let f='all';
  const draw=()=>{tb.innerHTML=OB.library.filter(r=>OB.releases[r[4]][0]==='pub').map(r=>{const rel=OB.releases[r[4]];return `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="rel ${rel[0]}">${rel[1]}</span> <button class="sbtn qvb" data-qv="${esc(r[0])}" type="button" aria-haspopup="dialog">Quick view</button></td></tr>`}).join('');
@@ -72,7 +81,7 @@ window.OBdl=dlData;
 {const b=$('#dlData');if(b)b.onclick=dlData}
 put('#dsMeta',`<b>${esc(OB.dataset.id)}</b> · revision ${esc(OB.dataset.revision)} · ${esc(OB.dataset.date)}<br><span class="mut">${esc(OB.dataset.owner)}</span>`);
 put('#legend',['prim','epd','tp','rep','calc','obs','open'].map(k=>`<div>${tag(k)} ${esc(OB.tags[k][2])}</div>`).join(''));
-put('#revTable tbody',OB.revisions.map(r=>`<tr><td class="val">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join(''));
+{const row=r=>`<tr><td class="val">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`;put('#revTable tbody',OB.revisions.slice(0,3).map(row).join(''));put('#revOld tbody',OB.revisions.slice(3).map(row).join(''));put('#revMore',`Show ${OB.revisions.length-3} earlier revisions`)}
 put('#partBig',OB.cornerstone.map(c=>`<div class="part"><div class="lt big${c.sq?' sq':''}"><img src="/${c.logo}" alt="${esc(c.name)} logo"></div><b>${esc(c.name)}</b><p style="font-size:16px;color:var(--ink)">${esc(c.role)}</p></div>`).join(''));
 put('#contrib',OB.contributors.map(([n,r])=>`<div>${esc(n)}${r?`<span>${esc(r)}</span>`:''}</div>`).join(''));
 
@@ -248,6 +257,11 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add'
  const a=at.get([...at.keys()].find(s=>seen.has(s)))||null;if(a===now)return;if(now)now.removeAttribute('aria-current');now=a;if(!a)return;
  a.setAttribute('aria-current','location');bar.scrollLeft=a.offsetLeft-bar.offsetLeft-24},{rootMargin:'-30% 0px -69% 0px'});
 at.forEach((a,s)=>s&&io.observe(s))}}
+/* a link to something inside a folded part opens it first; printing opens every part */
+{const show=h=>{const e=h.length>1&&document.getElementById(h.slice(1));let d=e&&e.closest('main details'),shut=false;for(;d;d=d.parentElement.closest('details'))if(!d.open)d.open=shut=true;if(shut)e.scrollIntoView()};
+const first=location.hash;show(first);if(first)addEventListener('load',()=>{const e=document.getElementById(first.slice(1));if(e&&e.closest('main details'))e.scrollIntoView()},{once:true});addEventListener('hashchange',()=>show(location.hash));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname)setTimeout(show,0,a.hash)});
+let shut=[];addEventListener('beforeprint',()=>{shut=[...document.querySelectorAll('main details:not([open])')];shut.forEach(d=>{d.open=true})});addEventListener('afterprint',()=>shut.forEach(d=>{d.open=false}))}
 /* the footer lists don't fold on computers, so their headings aren't stops for the Tab key there */
 {const f=document.querySelector('.fmenu'),wide=window.matchMedia('(min-width:641px)'),stops=()=>f.querySelectorAll('summary').forEach(s=>wide.matches&&f.dataset.lists!=='always'?s.tabIndex=-1:s.removeAttribute('tabindex'));
 if(f){stops();wide.addEventListener('change',stops)}}

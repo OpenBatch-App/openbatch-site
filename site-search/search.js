@@ -12,7 +12,8 @@ const topic=q=>{const t=q.toLowerCase(),cap=caps.find(c=>c.textContent.toLowerCa
  const first=cap&&cap.closest('.sr-g');groups.append(...(first?[first,...order.filter(g=>g!==first)]:order));
  start.hidden=!cap;if(cap){start.href=cap.dataset.url;start.querySelector('b').textContent=cap.dataset.page}};
 const add=async id=>{const next=await Promise.all(hits.slice(shown,shown+10).map(h=>h.data()));if(id!==run)return;shown+=next.length;
- for(const d of next){const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=d.url;a.textContent=(d.meta.title||d.url).replace(/ \| OpenBatch$/,'');p.innerHTML=d.excerpt;li.append(a,p);list.append(li)}
+ for(const d of next){const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=d.url;a.textContent=(d.meta.title||d.url).replace(/ \| OpenBatch$/,'');p.innerHTML=d.excerpt;li.append(a);
+  if(d.meta.kind){const k=document.createElement('span');k.className='sr-k';k.textContent=d.meta.kind;li.append(k)}li.append(p);list.append(li)}
  more.hidden=shown>=hits.length};
 const search=async()=>{const q=inp.value.trim(),id=++run;history.replaceState(null,'',q?'?q='+encodeURIComponent(q):location.pathname);topic(q);note.hidden=!q;
  if(!q){list.textContent='';more.hidden=true;note.textContent='';return}

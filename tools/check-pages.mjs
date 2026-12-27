@@ -54,6 +54,9 @@ for (const cat of await (async () => { const p = await browser.newPage(); await 
   await step(`The form opens on "${cat}" from a link`, 1440, `/get-involved/?for=${cat}#join`, p => p.evaluate(c => document.getElementById('f-cat').value === c, cat));
 await step('A study in the link is chosen', 1440, '/get-involved/?for=data&ref=OB-RO-001#join', p => p.evaluate(() => { const t = document.getElementById('f-topic'); return t.value === 'OB-RO-001' && t.offsetHeight > 0 }));
 await step('A library search comes back after a refresh', 1440, '/research/library/', async p => { await p.fill('#lbQ', 'strength'); const n = await p.textContent('#lbCount'); await p.reload(); return await p.inputValue('#lbQ') === 'strength' && await p.textContent('#lbCount') === n });
+await step('A link to a folded record opens its part', 390, '/field/#fiber', p => p.evaluate(() => { const r = document.getElementById('fiber'), at = r.getBoundingClientRect(); return r.closest('details').open && at.top >= 0 && at.top < innerHeight }));
+await step('A talk fills in the topic on the form', 1440, '/speaking/', async p => { await p.locator('.topic .ask').nth(3).click(); await p.waitForFunction(() => document.getElementById('s-topic').value === '4', null, { timeout: 5000 }); return true });
+await step('Search results say what kind of page each is', 1440, '/search/?q=strength', async p => { await p.waitForSelector('.sr-k', { timeout: 8000 }); return true });
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();
