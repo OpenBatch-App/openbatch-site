@@ -262,6 +262,8 @@ at.forEach((a,s)=>s&&io.observe(s))}}
 const first=location.hash;show(first);if(first)addEventListener('load',()=>{const e=document.getElementById(first.slice(1));if(e&&e.closest('main details'))e.scrollIntoView()},{once:true});addEventListener('hashchange',()=>show(location.hash));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname)setTimeout(show,0,a.hash)});
 let shut=[];addEventListener('beforeprint',()=>{shut=[...document.querySelectorAll('main details:not([open])')];shut.forEach(d=>{d.open=true})});addEventListener('afterprint',()=>shut.forEach(d=>{d.open=false}))}
+/* the section's row of pills starts with this page's pill in sight, and fades where there is more to the side */
+{const r=document.querySelector('.rsub .in'),a=r&&r.querySelector('[aria-current]');if(a){r.scrollLeft=a.offsetLeft-r.offsetLeft-(r.clientWidth-a.offsetWidth)/2;const ends=()=>{r.classList.toggle('l',r.scrollLeft>4);r.classList.toggle('r',r.scrollLeft+r.clientWidth<r.scrollWidth-4)};ends();r.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends)}}
 /* the footer lists don't fold on computers, so their headings aren't stops for the Tab key there */
 {const f=document.querySelector('.fmenu'),wide=window.matchMedia('(min-width:641px)'),stops=()=>f.querySelectorAll('summary').forEach(s=>wide.matches&&f.dataset.lists!=='always'?s.tabIndex=-1:s.removeAttribute('tabindex'));
 if(f){stops();wide.addEventListener('change',stops)}}

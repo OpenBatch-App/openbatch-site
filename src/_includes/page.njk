@@ -37,6 +37,7 @@
 <body>
 {% include "header.html" %}
 <main id="main" tabindex="-1">
+{{ page.url | sectionRow | safe }}
 <div data-page="{{ section }}" class="on"{% if section != "search" %} data-pagefind-body{% if title %} data-pagefind-meta="title:{{ title | replace('"', "&quot;") | safe }}"{% endif %}{% endif %}>
 {% if kinds[page.url] %}<meta data-pagefind-meta="kind[content]" content="{{ kinds[page.url] }}">
 {% endif %}{{ content | safe }}
