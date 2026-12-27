@@ -4,7 +4,7 @@ section: "products"
 title: "On-Site Mixing vs. Ready-Mix: Concrete Technology"
 description: "How dry-batched, site-mixed and ready-mix concrete reach the crew, what OpenBatch has demonstrated so far, and what is planned or still a concept."
 image: "/img/pe-blendplant.jpg"
-scripts: ["site-scene/scene.js", "explain-scene/scene.js", "home-scene/scene.js", "stages-scene/scene.js", "route-scene/scene.js", "scene-fx/load.js"]
+scripts: ["site-scene/scene.js", "explain-scene/scene.js", "home-scene/scene.js", "capacity-scene/scene.js", "stages-scene/scene.js", "route-scene/scene.js", "scene-fx/load.js", "yard/load.js"]
 ---
 <section class="hero" aria-labelledby="h-pm">
  <div class="pad"><div class="in" style="padding-bottom:28px">
@@ -94,12 +94,16 @@ scripts: ["site-scene/scene.js", "explain-scene/scene.js", "home-scene/scene.js"
 <section class="band" id="models" style="background:var(--sf2)" aria-labelledby="h-mdl">
  <div class="in">
   <div class="head"><h2 id="h-mdl">Four ways on-site production could be set up</h2><p class="lede">Phase I was produced on site. These four set-ups are proposals we want to compare, not services we offer today.</p></div>
-  <table class="rtable wa-t"><thead><tr><th>Set-up</th><th>What it could look like</th><th>Where it might fit</th></tr></thead><tbody>
-   <tr><td>Portable</td><td data-l="What it could look like">A mixer brought to the site for one pour, with dry materials delivered in bulk bags</td><td data-l="Where it might fit">Small pours, roadway repairs, sites far from a plant</td></tr>
-   <tr><td>Modular</td><td data-l="What it could look like">A compact plant set up on site for weeks or months, then moved</td><td data-l="Where it might fit">Campuses and multi-phase projects</td></tr>
-   <tr><td>Industrial</td><td data-l="What it could look like">A dedicated, higher-volume plant serving one large site. <a href="/in-development/#h-fut">Dedicated capacity</a></td><td data-l="Where it might fit">Large projects where nearby supply runs thin</td></tr>
-   <tr><td>Hybrid</td><td data-l="What it could look like">Site batching for some elements and ready-mix trucks for others</td><td data-l="Where it might fit">Projects within reach of an existing plant</td></tr>
-  </tbody></table>
+  <!-- The picture is yard/setups.js, loaded by yard/load.js when this section comes near. -->
+  <div class="pp yd yp" data-yard="setups">
+   <figure class="yd-view" role="img" aria-label="Illustration of one jobsite that changes between four set-ups: a mobile plant with bulk bags, a compact plant of modules, a large plant with silos and trucks, and a mobile plant working beside a ready-mix truck"><svg viewBox="0 0 1320 436" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><small>Proposals, not current services</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+   <ul class="pp-who">
+    <li><h3><button type="button" aria-pressed="false" disabled>Portable</button></h3><dl><dt>What it could look like</dt><dd>A mixer brought to the site for one pour, with dry materials delivered in bulk bags</dd><dt>Where it might fit</dt><dd>Small pours, roadway repairs, sites far from a plant</dd></dl></li>
+    <li><h3><button type="button" aria-pressed="false" disabled>Modular</button></h3><dl><dt>What it could look like</dt><dd>A compact plant set up on site for weeks or months, then moved</dd><dt>Where it might fit</dt><dd>Campuses and <span class="keep" style="white-space:nowrap">multi-phase</span> projects</dd></dl></li>
+    <li><h3><button type="button" aria-pressed="false" disabled>Industrial</button></h3><dl><dt>What it could look like</dt><dd>A dedicated, higher-volume plant serving one large site. <a href="/in-development/#h-fut">Dedicated capacity</a></dd><dt>Where it might fit</dt><dd>Large projects where nearby supply runs thin</dd></dl></li>
+    <li><h3><button type="button" aria-pressed="false" disabled>Hybrid</button></h3><dl><dt>What it could look like</dt><dd>Site batching for some elements and ready-mix trucks for others</dd><dt>Where it might fit</dt><dd>Projects within reach of an existing plant</dd></dl></li>
+   </ul>
+  </div>
   <p class="sm mut" style="margin-top:14px">Each set-up still has to pass the same four tests: constructability, performance, economics and carbon. <a href="/partners/#mission">Why OpenBatch exists</a></p>
  </div>
 </section>

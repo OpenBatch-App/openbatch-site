@@ -4,7 +4,7 @@ section: "partners"
 title: "About OpenBatch & Partners"
 description: "Who is behind OpenBatch, how Amrize, BlendPlants, GLY Construction and Local 528 took part at Point Edwards, and how the research is reviewed."
 image: "/img/pe-finished.jpg"
-scripts: ["explain-scene/scene.js"]
+scripts: ["explain-scene/scene.js", "home-scene/scene.js", "capacity-scene/scene.js", "yard/load.js"]
 ---
 <section class="hero" id="about" aria-labelledby="h-par">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -26,19 +26,23 @@ scripts: ["explain-scene/scene.js"]
    <div><div class="eyebrow">Mission</div><p class="msn-st">Make lower-carbon concrete practical by testing it on real jobsites, with real crews, and putting every result on record.</p></div>
    <div><div class="eyebrow">Vision</div><p class="msn-st">Concrete made with less carbon, closer to where it’s needed, backed by evidence anyone can read.</p></div>
   </div>
-  <h3 class="msn-h">Three areas of work</h3>
-  <ul class="gi-grid msn-p">
-   <li class="gi-card"><h3>Material innovation</h3><p>New binders and admixtures, compared with the mixes they would replace.</p></li>
-   <li class="gi-card"><h3>Distributed production</h3><p>Making concrete beside the pour or near it, compared openly with ready-mix delivery.</p></li>
-   <li class="gi-card"><h3>Field validation</h3><p>Real placements by working crews, with laboratory results and project records published together.</p></li>
-  </ul>
-  <h3 class="msn-h">Four questions for every idea</h3>
-  <ul class="msn-q">
-   <li><b>Constructability</b><span>Can crews produce, place and finish it?</span></li>
-   <li><b>Performance</b><span>Does it meet the strength and durability the job needs?</span></li>
-   <li><b>Economics</b><span>Can it be done at a reasonable cost, more than once?</span></li>
-   <li><b>Carbon</b><span>Does it lower emissions against an equivalent mix?</span></li>
-  </ul>
+  <!-- The picture is yard/why.js, loaded by yard/load.js when this section comes near. -->
+  <div class="pp yd msn-y" data-yard="why">
+   <figure class="yd-view" role="img" aria-label="Illustration of a jobsite: a small lab where a new mix is compared with the usual one, a mobile plant sending batch after batch to a slab, and a mason finishing it while a colleague writes the record"><svg viewBox="0 0 1320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><small>Illustration</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+   <h3 class="msn-yh">Three areas of work</h3>
+   <ul class="pp-who">
+    <li><h4><button type="button" aria-pressed="false" disabled>Material innovation</button></h4><p>New binders and admixtures, compared with the mixes they would replace.</p></li>
+    <li><h4><button type="button" aria-pressed="false" disabled>Distributed production</button></h4><p>Making concrete beside the pour or near it, compared openly with <span style="white-space:nowrap">ready-mix</span> delivery.</p></li>
+    <li><h4><button type="button" aria-pressed="false" disabled>Field validation</button></h4><p>Real placements by working crews, with laboratory results and project records published together.</p></li>
+   </ul>
+   <h3 class="msn-yh">Four questions for every idea</h3>
+   <ul class="msn-yq">
+    <li><h4><button type="button" aria-pressed="false" disabled>Constructability</button></h4><p>Can crews produce, place and finish it?</p></li>
+    <li><h4><button type="button" aria-pressed="false" disabled>Performance</button></h4><p>Does it meet the strength and durability the job needs?</p></li>
+    <li><h4><button type="button" aria-pressed="false" disabled>Economics</button></h4><p>Can it be done at a reasonable cost, more than once?</p></li>
+    <li><h4><button type="button" aria-pressed="false" disabled>Carbon</button></h4><p>Does it lower emissions against an equivalent mix?</p></li>
+   </ul>
+  </div>
  </div>
 </section>
 <section class="band" id="review" aria-labelledby="h-rvw">
