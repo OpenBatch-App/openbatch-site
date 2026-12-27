@@ -4,7 +4,7 @@ section: "research"
 title: "Low-Carbon Concrete Research"
 description: "Open questions, programs, records and sources on low-carbon concrete, from the published literature to a working jobsite, with every revision on record."
 image: "/img/pe-specimens.jpg"
-scripts: ["home-scene/motion.js"]
+scripts: ["home-scene/motion.js", "home-scene/scene.js", "research-scene/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-res">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -14,30 +14,63 @@ scripts: ["home-scene/motion.js"]
   <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn lime" href="/research/questions/">See the open questions</a><a class="btn line" href="/research/library/">Search the records</a></div>
  </div></div>
 </section>
-<section class="band" id="programs-intro" aria-labelledby="h-progent">
+<section class="band rs" id="programs-intro" aria-labelledby="h-progent">
  <div class="in">
-  <div class="head"><h2 id="h-progent">Discover. Validate. Share.</h2><p class="lede">We work in three steps. Start with the one that fits what you need.</p></div>
-  <div class="rh3">
-   <div><h3>Discover</h3><p>What is known, and what isn’t.</p><ul><li><a href="/research/questions/">OpenQuestions</a><small>What is still being studied</small></li><li><a href="/research/library/">OpenLibrary</a><small>Records, methods and outside sources</small></li><li><a href="/research/binders/">OpenBinder</a><small>How eleven binders work</small></li></ul></div>
-   <div><h3>Validate</h3><p>What happens when a crew places it.</p><ul><li><a href="/research/programs/">Research Programs</a><small>Questions grouped into one plan</small></li><li><a href="/field/">Point Edwards record</a><small>Phase I results and their sources</small></li><li><a href="/open-scm/">OpenSCM</a><small>From lab tests to a field trial</small></li></ul></div>
-   <div><h3>Share</h3><p>What we found, and how to add to it.</p><ul><li><a href="/research/publications/">Publications</a><small>Technical notes and articles</small></li><li><a href="/research/opportunities/">Research opportunities</a><small>Proposed studies and what they need</small></li><li><a href="/catalog/">Facts and sources</a><small>Short answers, each with its source</small></li></ul></div>
+  <div class="head"><h2 id="h-progent"><span class="rs-w">Discover.</span> <span class="rs-w">Validate.</span> <span class="rs-w">Share.</span></h2><p class="lede">We work in three steps. Start with the one that fits what you need.</p></div>
+  <div class="rs-three" id="stepsScene">
+   <div class="rs-card">
+    <figure class="rs-view" role="img" aria-label="Illustration of a person searching a dark concrete wall with a flashlight. Some of the stones in it carry a check mark, and others a question mark"><svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="rs-bar"><a class="rs-say" href="/research/questions/">See the open questions</a><button class="rs-act" type="button" hidden>Find another</button></div>
+    <h3>Discover</h3><p>What is known, and what isn’t.</p>
+    <ul>
+     <li><a href="/research/questions/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M4 5h24v17H15l-7 6v-6H4z"/><path d="M4 5h24v17H15l-7 6v-6H4z"/><path d="M12.5 11.500q.5-3 3.7-3 3.3 0 3.3 2.7 0 2-3.3 3.300v1.200M16.2 18.500v.1"/></svg><span><b>OpenQuestions</b> <small>What is still being studied</small></span></a></li>
+     <li><a href="/research/library/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M5 6h6v21H5z"/><path d="M5 6h6v21H5zM11 9h6v18h-6zM18.5 9.500l5.5-1.5 4.5 17.5-5.5 1.500zM5 11h6M11 22h6"/></svg><span><b>OpenLibrary</b> <small>Records, methods and outside sources</small></span></a></li>
+     <li><a href="/research/binders/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M8 9h16v18H8z"/><path d="M8 9q-2 9 0 18h16q2-9 0-18zM8 9l2-4h12l2 4M12 15h8M12 20h8"/></svg><span><b>OpenBinder</b> <small>How eleven binders work</small></span></a></li>
+    </ul>
+   </div>
+   <div class="rs-card">
+    <figure class="rs-view" role="img" aria-label="Illustration of a slump test on a jobsite. A mason lifts a metal cone off fresh concrete, and a second person measures how far the concrete settles"><svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="rs-bar"><span class="rs-say">The slump test shows how far fresh concrete settles.</span><button class="rs-act" type="button" hidden>Lift the cone</button></div>
+    <h3>Validate</h3><p>What happens when a crew places it.</p>
+    <ul>
+     <li><a href="/research/programs/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M4 5h9v8H4z"/><path d="M4 5h9v8H4zM19 5h9v8h-9zM11.5 20h9v8h-9zM8.5 13v3.500h15V13M16 16.500V20"/></svg><span><b>Research Programs</b> <small>Questions grouped into one plan</small></span></a></li>
+     <li><a href="/field/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M3 25l6-9h20l-5 9z"/><path d="M3 25l6-9h20l-5 9zM13 16l-5 9M20 16l-5 9M16 12V4l7 3-7 3"/></svg><span><b>Point Edwards record</b> <small>Phase I results and their sources</small></span></a></li>
+     <li><a href="/open-scm/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M9 21h14l3.5 6h-21z"/><path d="M13 4v9L5.5 27h21L19 13V4M11 4h10M9 21h14"/></svg><span><b>OpenSCM</b> <small>From lab tests to a field trial</small></span></a></li>
+    </ul>
+   </div>
+   <div class="rs-card">
+    <figure class="rs-view" role="img" aria-label="Illustration of a person sending copies of a record to a mason and a scientist as paper planes. One of them sends back a note, which is added to the board"><svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="rs-bar"><span class="rs-say">Records go out, and notes and corrections come back.</span><button class="rs-act" type="button" hidden>Pass it on</button></div>
+    <h3>Share</h3><p>What we found, and how to add to it.</p>
+    <ul>
+     <li><a href="/research/publications/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M16 9q-5-4-12-3v18q7-1 12 3z"/><path d="M16 9q-5-4-12-3v18q7-1 12 3 5-4 12-3V6q-7-1-12 3zM16 9v18"/></svg><span><b>Publications</b> <small>Technical notes and articles</small></span></a></li>
+     <li><a href="/research/opportunities/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24z"/><path d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM16 10.500v11M10.5 16h11"/></svg><span><b>Research opportunities</b> <small>Proposed studies and what they need</small></span></a></li>
+     <li><a href="/catalog/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="var(--lime)" d="M6 4h14l6 6v18H6z"/><path d="M6 4h14l6 6v18H6zM20 4v6h6M11 18l3.5 3.5 6.5-7.5"/></svg><span><b>Facts and sources</b> <small>Short answers, each with its source</small></span></a></li>
+    </ul>
+   </div>
   </div>
  </div>
 </section>
-<section class="band" style="background:var(--sf2)" id="programs-now" aria-labelledby="h-now">
+<section class="band rs" style="background:var(--sf2)" id="programs-now" aria-labelledby="h-now">
  <div class="in">
   <div class="head"><h2 id="h-now">What we’re working on</h2></div>
-  <div class="hcold">
-   <div><h3 class="rh-t">Alternative Binder Validation</h3><p class="lede">Our first program connects the Point Edwards placement to a binder profile, a question dashboard and a proposed study.</p></div>
-   <div class="cta rh-c"><a class="btn dark" href="/research/programs/alternative-binders/">Explore the program</a><a class="btn line" href="/field/">View the field record</a></div>
-  </div>
-  <div class="hcold rh-n">
-   <div><h3 class="rh-t">What happens when the weather turns cold?</h3><p class="lede">Follow the Point Edwards team’s questions about strength gain, finishing time and winter durability.</p></div>
-   <div class="cta rh-c"><a class="btn line" href="/research/questions/?topic=cold">See the cold-weather questions</a></div>
-  </div>
-  <div class="hcold rh-n">
-   <div><h3 class="rh-t">OpenGrants: help fund the next trials</h3><p class="lede">We’re looking for volunteers to find grants, write applications and review them. You don’t need to know concrete.</p></div>
-   <div class="cta rh-c"><a class="btn line" href="/open-grants/">See how to help</a></div>
+  <div class="rs-work" id="workScene">
+   <div class="rs-job rs-wide">
+    <figure class="rs-view" role="img" aria-label="Illustration of a mixer truck on a winding road that joins four places: the Point Edwards placement, a sack of binder, a board of questions and a staked-out study that hasn’t been built"><svg viewBox="0 -44 640 434" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="rs-txt"><h3>Alternative Binder Validation</h3><p>Our first program connects the Point Edwards placement to a binder profile, a question dashboard and a proposed study.</p>
+     <ol class="rs-stops"><li><a href="/field/">Point Edwards field record</a></li><li><a href="/research/binders/sulfated-slag/">Binder profile</a></li><li><a href="/research/questions/">Question dashboard</a></li><li><a href="/research/opportunities/OB-RO-001/">Proposed study</a></li></ol>
+     <a class="btn lime" href="/research/programs/alternative-binders/">Explore the program</a></div>
+   </div>
+   <div class="rs-job">
+    <figure class="rs-view" role="img" aria-label="Illustration of a mason finishing a slab. As the weather turns cold, an insulated blanket covers the slab before snow falls"><svg viewBox="0 0 440 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="rs-bar rs-temp" hidden><label for="rsCold">Turn the weather cold</label><span><i aria-hidden="true">Mild</i><input id="rsCold" type="range" min="0" max="100" value="10" aria-valuetext="Mild"><i aria-hidden="true">Freezing</i></span></div>
+    <div class="rs-txt"><h3>What happens when the weather turns cold?</h3><p>Follow the Point Edwards team’s questions about strength gain, finishing time and winter durability.</p><a class="btn line" href="/research/questions/?topic=cold">See the cold-weather questions</a></div>
+   </div>
+   <div class="rs-job">
+    <figure class="rs-view" role="img" aria-label="Illustration of volunteers pulling a rope together to lift a sack marked Next trial. One finds grants, one writes and one reviews"><svg viewBox="0 0 440 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="rs-bar"><span class="rs-say">Every volunteer makes the next trial easier to lift.</span><button class="rs-act" type="button" hidden>Add a volunteer</button></div>
+    <div class="rs-txt"><h3>OpenGrants: help fund the next trials</h3><p>We’re looking for volunteers to find grants, write applications and review them. You don’t need to know concrete.</p><a class="btn line" href="/open-grants/">See how to help</a></div>
+   </div>
   </div>
  </div>
 </section>
