@@ -2,11 +2,12 @@
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const prerender = require('./tools/prerender.js');
+const siteMenu = require('./tools/site-menu.js');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'img', 'media', 'catalog', 'map', 'platform', 'field-app', 'packets',
   'capacity-scene', 'cold-scene', 'cornerstone-scene', 'explain-scene', 'field-guide', 'glasses-scene', 'home-scene', 'learn-scene', 'merch-zoom', 'opening', 'products-3d',
-  'questions-scene', 'openterms', 'opencalendar', 'film-theater', 'results-scene', 'route-scene', 'scene-fx', 'site-scene', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'field-photos'];
+  'questions-scene', 'openterms', 'opencalendar', 'film-theater', 'results-scene', 'route-scene', 'scene-fx', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'field-photos'];
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
@@ -23,6 +24,8 @@ module.exports = config => {
     const html = fs.readFileSync('map/index.html', 'utf8'), tag = '<script src="map.js">';
     if (!html.includes(tag)) throw new Error('map/index.html no longer loads map.js the way the version stamp expects');
     fs.writeFileSync(page, html.replace(tag, `<script src="map.js?v=${hash.digest('hex').slice(0, 10)}">`));
+    /* pages with a layout of their own still get the site's menu */
+    for (const app of ['map', 'platform', 'catalog']) siteMenu(`${dir.output}/${app}/index.html`, `/${app}/`);
   });
   return { dir: { input: 'src', output: '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
 };

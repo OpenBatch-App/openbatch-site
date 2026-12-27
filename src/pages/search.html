@@ -1,0 +1,18 @@
+---
+permalink: "/search/"
+section: "search"
+title: "Search the Site"
+description: "Search every OpenBatch page: field results, research records, tools, events and videos."
+image: "/img/pe-screeding.jpg"
+noindex: "yes"
+scripts: ["site-search/search.js"]
+---
+<section class="hero" aria-labelledby="h-sr">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
+  <h1 id="h-sr" tabindex="-1">Search</h1>
+  <form class="sr-form" role="search" action="/search/"><input id="srQ" name="q" type="search" aria-label="Search every page" placeholder="Try shrinkage, ready-mix or Spokane" autocomplete="off"><button class="btn lime">Search</button></form>
+ </div></div>
+</section>
+<section class="band" aria-label="Results">
+ <div class="in"><p id="srNote" role="status">Type a word to search every page.</p><ol class="sr-list" id="srList"></ol><button class="btn line" id="srMore" type="button" hidden>Show more</button></div>
+</section>

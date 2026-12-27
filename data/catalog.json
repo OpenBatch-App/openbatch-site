@@ -7,7 +7,7 @@
  "evidence": [
   "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites."
  ],
- "contact": "https://openbatch.app/partners/#join",
+ "contact": "https://openbatch.app/get-involved/",
  "howChecked": "Every entry is matched by script to wording published on openbatch.app, and every test figure is read from the public dataset. That shows the entry agrees with OpenBatch’s own record. It is not an independent check of the test results.",
  "dataset": "OB-DS-PE1 revision 1.10",
  "usageRules": [
@@ -23,7 +23,7 @@
    "title": "Propose a field placement",
    "text": "Contractors and owners can propose a project where a concrete technology could be placed and recorded.",
    "status": "open",
-   "page": "https://openbatch.app/partners/?for=placement#join",
+   "page": "https://openbatch.app/get-involved/?for=placement#join",
    "evidence": [
     "Propose a field placement",
     "Contractor or owner"
@@ -36,7 +36,7 @@
    "title": "Take part in Phase II",
    "text": "OpenBatch is looking for crews, producers, engineers, owners and testing partners for a planned cold-weather trial using ready-mix delivery.",
    "status": "open",
-   "page": "https://openbatch.app/partners/?for=phase2#join",
+   "page": "https://openbatch.app/get-involved/?for=phase2#join",
    "evidence": [
     "Looking for crews, concrete producers, contractors, engineers, owners, testing laboratories, material suppliers and researchers"
    ],
@@ -48,7 +48,7 @@
    "title": "Join a constructability evaluation",
    "text": "Finishers and trainers can help evaluate how a mix places and finishes. The field scorecard is a proposed pilot, not an ASTM or ACI standard.",
    "status": "pilot",
-   "page": "https://openbatch.app/partners/?for=constructability#join",
+   "page": "https://openbatch.app/get-involved/?for=constructability#join",
    "evidence": [
     "Join a constructability evaluation",
     "Not an ASTM or ACI standard.",
@@ -62,7 +62,7 @@
    "title": "Contribute data or testing",
    "text": "Engineers, researchers and laboratories can contribute test data or offer testing.",
    "status": "open",
-   "page": "https://openbatch.app/partners/?for=data#join",
+   "page": "https://openbatch.app/get-involved/?for=data#join",
    "evidence": [
     "Contribute data or testing",
     "Engineer, researcher or laboratory"
@@ -75,7 +75,7 @@
    "title": "Propose a technology for evaluation",
    "text": "Manufacturers can propose a production method or technology to be evaluated in the field.",
    "status": "open",
-   "page": "https://openbatch.app/partners/?for=technology#join",
+   "page": "https://openbatch.app/get-involved/?for=technology#join",
    "evidence": [
     "Have a production method or technology you’d like evaluated in the field?"
    ],
@@ -374,7 +374,7 @@
    "title": "Can I buy it or specify it for my project?",
    "text": "OpenBatch does not have a concrete product for sale. One placement does not qualify the mix for every use. An owner or contractor who wants to try it can propose a field placement.",
    "status": "not_offered",
-   "page": "https://openbatch.app/partners/?for=placement#join",
+   "page": "https://openbatch.app/get-involved/?for=placement#join",
    "evidence": [
     "None is for sale, and no availability date has been set.",
     "One placement does not qualify the mixture for every use."
@@ -436,7 +436,7 @@
    "title": "Field placements, evaluations and Phase II",
    "text": "No price or participation cost is published. Ask through Get Involved.",
    "status": "none_published",
-   "page": "https://openbatch.app/partners/#join",
+   "page": "https://openbatch.app/get-involved/",
    "evidence": [
     "How would you like to participate?"
    ],

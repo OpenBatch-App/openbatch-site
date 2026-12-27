@@ -39,6 +39,12 @@ for (const [url, doc] of pages) {
 const map = [...fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
 for (const u of map) if (!fs.existsSync(path.join(OUT, u, 'index.html'))) bad.push(`sitemap lists ${u}, which is not built`);
 for (const [url, doc] of pages) if (map.includes(url) === !!doc.querySelector('meta[name=robots]')) bad.push(`${url}  sitemap and search setting disagree`);
+/* Every public page can be reached: it is in the menu, or a page's own text links to it. The search box doesn't count. */
+const menu = require('../src/_data/menu.json').flatMap(m => [m.url, ...m.links.map(l => l[1])]).map(u => u.split('#')[0]);
+const linked = new Set(['/', '/get-involved/', ...menu]);
+for (const [url, doc] of pages) for (const a of doc.querySelectorAll('main a[href^="/"]:not(.obf a)')) { const to = a.getAttribute('href').split(/[?#]/)[0]; if (to !== url) linked.add(to) }
+for (const u of map) if (!linked.has(u)) bad.push(`${u}  is not in the menu and no page links to it`);
+for (const app of ['map', 'platform', 'catalog']) if (!fs.readFileSync(path.join(OUT, app, 'index.html'), 'utf8').includes('aria-label="Main"')) bad.push(`/${app}/  has lost the site menu`);
 /* OpenTerms: only these fields may be public, and nothing goes out as more than a request until entries have a review step */
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';
 for (const t of terms) if (Object.keys(t).join() !== FIELDS || t.status !== 'requested' || !/^CL-\d{4}$/.test(t.id) || !/^[a-z0-9-]+$/.test(t.slug)) bad.push(`openTerms.json  ${t.id || t.term} has a field, status, ID or slug that isn't allowed`);

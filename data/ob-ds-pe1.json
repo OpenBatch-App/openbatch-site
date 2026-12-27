@@ -983,7 +983,7 @@
    ],
    "note": "Not yet published or distributed.",
    "go": [
-    "/research/insights/",
+    "/research/publications/#insights",
     "About the series"
    ]
   },
@@ -4007,7 +4007,7 @@
   "siteRevision": "1.10",
   "platformRevision": "1.1",
   "revision": "1.10+p1.1",
-  "siteHash": "22f8843bf61bc7b3",
+  "siteHash": "e93041b98cb1524c",
   "platformHash": "701f7491dddf8c49"
  }
 }

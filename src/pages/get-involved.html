@@ -1,0 +1,47 @@
+---
+permalink: "/get-involved/"
+section: "get-involved"
+title: "Get Involved in Low-Carbon Concrete Field Research"
+description: "Propose a field placement, join a constructability evaluation, contribute testing or a technology, invite a speaker, or ask OpenBatch a question."
+image: "/img/pe-finished.jpg"
+---
+<section class="band join" id="join" aria-labelledby="h-join">
+ <div class="in two">
+  <div>
+   <div class="eyebrow" style="color:var(--forest)">Get Involved</div>
+   <h1 id="h-join" tabindex="-1" style="margin-top:8px;font-size:clamp(34px,4vw,54px)">How would you like to participate?</h1>
+   <p style="font-size:19px;max-width:48ch">Tell us what you’d like to test, contribute or learn. You can propose a placement, share research, help evaluate constructability or invite a speaker.</p>
+   <ul class="who" aria-label="Ways to take part">
+    <li><b>Contractor or owner</b> <a href="/get-involved/?for=placement#join" data-cat="placement">Propose a field placement</a></li>
+    <li><b>Finisher or trainer</b> <a href="/get-involved/?for=constructability#join" data-cat="constructability">Join a constructability evaluation</a></li>
+    <li><b>Producer or supplier</b> <a href="/get-involved/?for=phase2#join" data-cat="phase2">Participate in Phase II</a></li>
+    <li><b>Engineer, researcher or laboratory</b> <a href="/get-involved/?for=data#join" data-cat="data">Contribute data or testing</a></li>
+    <li><b>Manufacturer</b> <a href="/get-involved/?for=technology#join" data-cat="technology">Propose a technology for evaluation</a></li>
+    <li><b>Carbon specialist</b> <a href="/get-involved/?for=carbon#join" data-cat="carbon">Collaborate on carbon research</a></li>
+    <li><b>Association or event organizer</b> <a href="/speaking/#invite">Invite a speaker</a></li>
+    <li><b>Other visitor</b> <a href="/get-involved/?for=general#join" data-cat="general">Ask a general question</a></li>
+   </ul>
+   <p class="sm">Looking for a study to join? <a href="/research/opportunities/">See proposed research</a>. No calls are open right now.</p>
+   <div class="mailbox" aria-label="Project contacts">
+    <div><b>General inquiries</b> <button class="sbtn" type="button" data-mail="g">✉ Email us</button> <button class="sbtn" type="button" data-copymail="g" aria-label="Copy general inquiries email address">Copy address</button></div>
+    <div><b>Technical inquiries</b> <button class="sbtn" type="button" data-mail="t">✉ Email technical services</button> <button class="sbtn" type="button" data-copymail="t" aria-label="Copy technical inquiries email address">Copy address</button></div>
+    <div><b>Follow our work</b> <a class="sbtn" href="{{ site.linkedin }}" target="_blank" rel="noopener">{% include "linkedin-icon.html" %}OpenBatch on LinkedIn</a> <a class="sbtn" href="{{ site.youtube }}" target="_blank" rel="noopener">{% include "youtube-icon.html" %}OpenBatch on YouTube</a></div>
+   </div>
+  </div>
+  <div>
+   <form class="form" id="joinForm" novalidate{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
+    {% if inquiry.key %}<input type="hidden" name="access_key" value="{{ inquiry.key }}"><input type="hidden" name="subject" value="Website inquiry"><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
+    <label class="full">What would you like to do?<select id="f-cat" name="category" required><option value="">Choose one</option><option value="placement">Propose a field placement</option><option value="constructability">Join a constructability evaluation</option><option value="phase2">Participate in Phase II</option><option value="data">Contribute data or testing</option><option value="technology">Propose a technology for evaluation</option><option value="carbon">Collaborate on carbon research</option><option value="speaker">Invite a speaker</option><option value="general">Ask a general question</option></select></label>
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Organization (optional)<input id="f-org" name="organization" autocomplete="organization"></label>
+    <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <label>Research topic (optional)<select id="f-topic" name="topic"><option value="">None</option></select></label>
+    <label>Location (optional)<input id="f-loc" name="location" autocomplete="address-level2"></label>
+    <label class="full">Message<textarea id="f-msg" name="message" required rows="5"></textarea><span class="sm" style="font-weight:400">Please don’t include confidential mix designs or sensitive personal information.</span></label>
+    {% if inquiry.key %}<p class="full sm formnote">Your inquiry goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.</p>{% else %}<p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>{% endif %}
+    <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send inquiry{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="joinCopy">Copy inquiry</button></div>
+    <div class="full" id="formOut" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>

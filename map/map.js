@@ -209,7 +209,7 @@ function drawDetail(p) {
       ${row(p.source2_name ? 'Sources' : 'Source', sources)}
       ${row('Checked', p.listing ? `Taken from open business data on ${day(p.checked)}. Not confirmed by hand yet.` : day(p.checked))}
     </dl>
-    <p><a href="https://openbatch.app/partners/#join">Correct this entry</a></p>`;
+    <p><a href="https://openbatch.app/get-involved/">Correct this entry</a></p>`;
   $('close').addEventListener('click', () => select(null));
   $('detail').querySelectorAll('.beside button').forEach(b => b.addEventListener('click', () => select(b.dataset.id)));
 }

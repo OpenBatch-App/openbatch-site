@@ -2,7 +2,7 @@
 permalink: "/partners/"
 section: "partners"
 title: "About OpenBatch & Partners"
-description: "Who is behind OpenBatch, how Amrize, BlendPlants, GLY Construction and Local 528 took part at Point Edwards, and how to get involved."
+description: "Who is behind OpenBatch, how Amrize, BlendPlants, GLY Construction and Local 528 took part at Point Edwards, and how the research is reviewed."
 image: "/img/pe-finished.jpg"
 scripts: ["explain-scene/scene.js"]
 ---
@@ -19,7 +19,7 @@ scripts: ["explain-scene/scene.js"]
   </div>
  </div></div>
 </section>
-<section class="band" aria-labelledby="h-cor">
+<section class="band" id="organizations" aria-labelledby="h-cor">
  <div class="in">
   <h2 id="h-cor" style="margin-bottom:24px">Cornerstone organizations</h2>
   <div class="partbig" id="partBig"></div>
@@ -57,42 +57,9 @@ scripts: ["explain-scene/scene.js"]
  </div>
 </section>
 
-<section class="band join" id="join" aria-labelledby="h-join">
- <div class="in two">
-  <div>
-   <div class="eyebrow" style="color:var(--forest)">Get Involved</div>
-   <h2 id="h-join" style="margin-top:8px">How would you like to participate?</h2>
-   <p style="font-size:19px;max-width:48ch">Tell us what you’d like to test, contribute or learn. You can propose a placement, share research, help evaluate constructability or invite a speaker.</p>
-   <ul class="who" aria-label="Ways to take part">
-    <li><b>Contractor or owner</b> <a href="/partners/?for=placement#join" data-cat="placement">Propose a field placement</a></li>
-    <li><b>Finisher or trainer</b> <a href="/partners/?for=constructability#join" data-cat="constructability">Join a constructability evaluation</a></li>
-    <li><b>Producer or supplier</b> <a href="/partners/?for=phase2#join" data-cat="phase2">Participate in Phase II</a></li>
-    <li><b>Engineer, researcher or laboratory</b> <a href="/partners/?for=data#join" data-cat="data">Contribute data or testing</a></li>
-    <li><b>Manufacturer</b> <a href="/partners/?for=technology#join" data-cat="technology">Propose a technology for evaluation</a></li>
-    <li><b>Carbon specialist</b> <a href="/partners/?for=carbon#join" data-cat="carbon">Collaborate on carbon research</a></li>
-    <li><b>Association or event organizer</b> <a href="/speaking/#invite">Invite a speaker</a></li>
-    <li><b>Other visitor</b> <a href="/partners/?for=general#join" data-cat="general">Ask a general question</a></li>
-   </ul>
-   <div class="mailbox" aria-label="Project contacts">
-    <div><b>General inquiries</b> <button class="sbtn" type="button" data-mail="g">✉ Email us</button> <button class="sbtn" type="button" data-copymail="g" aria-label="Copy general inquiries email address">Copy address</button></div>
-    <div><b>Technical inquiries</b> <button class="sbtn" type="button" data-mail="t">✉ Email technical services</button> <button class="sbtn" type="button" data-copymail="t" aria-label="Copy technical inquiries email address">Copy address</button></div>
-    <div><b>Follow our work</b> <a class="sbtn" href="{{ site.linkedin }}" target="_blank" rel="noopener">{% include "linkedin-icon.html" %}OpenBatch on LinkedIn</a> <a class="sbtn" href="{{ site.youtube }}" target="_blank" rel="noopener">{% include "youtube-icon.html" %}OpenBatch on YouTube</a></div>
-   </div>
-  </div>
-  <div>
-   <form class="form" id="joinForm" novalidate{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
-    {% if inquiry.key %}<input type="hidden" name="access_key" value="{{ inquiry.key }}"><input type="hidden" name="subject" value="Website inquiry"><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
-    <label class="full">What would you like to do?<select id="f-cat" name="category" required><option value="">Choose one</option><option value="placement">Propose a field placement</option><option value="constructability">Join a constructability evaluation</option><option value="phase2">Participate in Phase II</option><option value="data">Contribute data or testing</option><option value="technology">Propose a technology for evaluation</option><option value="carbon">Collaborate on carbon research</option><option value="speaker">Invite a speaker</option><option value="general">Ask a general question</option></select></label>
-    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
-    <label>Organization (optional)<input id="f-org" name="organization" autocomplete="organization"></label>
-    <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
-    <label>Research topic (optional)<select id="f-topic" name="topic"><option value="">None</option></select></label>
-    <label>Location (optional)<input id="f-loc" name="location" autocomplete="address-level2"></label>
-    <label class="full">Message<textarea id="f-msg" name="message" required rows="5"></textarea><span class="sm" style="font-weight:400">Please don’t include confidential mix designs or sensitive personal information.</span></label>
-    {% if inquiry.key %}<p class="full sm formnote">Your inquiry goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.</p>{% else %}<p class="full sm formnote">This opens your email app. Review the draft and press Send there to complete your inquiry.</p>{% endif %}
-    <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send inquiry{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="joinCopy">Copy inquiry</button></div>
-    <div class="full" id="formOut" role="status" aria-live="polite"></div>
-   </form>
-  </div>
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-take">
+ <div class="in">
+  <div class="head"><h2 id="h-take">Work with us</h2><p class="lede">Bring a project, a material, test data or field experience.</p></div>
+  <div class="cta"><a class="btn dark" href="/get-involved/">Get Involved</a><a class="btn line" href="/start/">Find where to start</a></div>
  </div>
 </section>

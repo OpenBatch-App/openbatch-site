@@ -214,7 +214,7 @@ $('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#fo
  const d=joinLines();OBform.submit(e.target,joinTo(),d.subject,d.lines,out)});
 $('#joinCopy').addEventListener('click',()=>{const d=joinLines();OBform.copyDraft(joinTo(),d.subject,d.lines,$('#formOut'))});
 $('#f-cat').addEventListener('change',e=>{const out=$('#formOut');if(e.target.value==='speaker'){out.innerHTML='<div class="out-msg">For speaking requests, the <a href="/speaking/#invite">speaker invitation form</a> collects the event details. You can also continue here.</div>'}else if(out.querySelector('a[href="/speaking/#invite"]'))out.innerHTML=''});
-/* preselect the inquiry category from links like /partners/?for=phase2#join, and the study from &ref=OB-RQ-001 */
+/* preselect the inquiry category from links like /get-involved/?for=phase2#join, and the study from &ref=OB-RQ-001 */
 const ask=new URLSearchParams(location.search),sel=$('#f-cat'),ts=$('#f-topic');
 if([...sel.options].some(o=>o.value&&o.value===ask.get('for'))){sel.value=ask.get('for');sel.dispatchEvent(new Event('change'))}
 if([...ts.options].some(o=>o.value&&o.value===ask.get('ref')))ts.value=ask.get('ref');

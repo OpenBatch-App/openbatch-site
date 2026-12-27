@@ -11,6 +11,7 @@ const files = require('../src/site-scripts.js');
 const RESEARCH = ['/research/'];
 
 module.exports = (html, url) => {
+  if (html.includes('http-equiv="refresh"')) return html; /* a moved page only forwards */
   const console_ = new VirtualConsole();
   const dom = new JSDOM(html, { url: 'https://openbatch.app' + url, runScripts: 'outside-only', virtualConsole: console_, pretendToBeVisual: false });
   const { window } = dom, { document } = window;

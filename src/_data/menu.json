@@ -1,12 +1,14 @@
 [
-  { "name": "Results", "url": "/field/", "links": [
-    ["Point Edwards, Phase I", "/field/"], ["Phase II plan", "/field/#phase2"], ["Carbon accounting", "/field/#carbon"], ["Field projects", "/#projects"] ] },
+  { "name": "Field Projects", "url": "/field/", "links": [
+    ["Point Edwards, Phase I", "/field/"], ["Phase II plan", "/field/#phase2"], ["Carbon accounting (under review)", "/field/#carbon"], ["How we test", "/constructability/"], ["Explore the data", "/platform/"] ] },
   { "name": "Research", "url": "/research/", "links": [
-    ["Research overview", "/research/"], ["Research Library", "/research/library/"], ["OpenTerms", "/terms/"], ["Research Programs", "/research/programs/"], ["Research questions", "/research/questions/"], ["Binder profiles", "/research/binders/"], ["Technical Insights", "/research/insights/"], ["Technical Notes", "/research/notes/"], ["Research Opportunities", "/research/opportunities/"], ["Methodology", "/constructability/"], ["Facts and sources", "/catalog/"] ] },
+    ["Research overview", "/research/"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["Research Programs", "/research/programs/"], ["Binder profiles", "/research/binders/"], ["Publications", "/research/publications/"], ["Facts and sources", "/catalog/"] ] },
   { "name": "Technology", "url": "/products/", "links": [
-    ["Production methods", "/products/"], ["Launch Platform", "/platform/"], ["In development", "/in-development/"], ["Field Record app", "/in-development/#field-record"], ["How Field Record works", "/field-record-guide/"] ] },
-  { "name": "Speaking", "url": "/speaking/", "links": [
-    ["Speaker profile", "/speaking/#profile"], ["Presentation topics", "/speaking/#topics"], ["Invite David to Speak", "/speaking/#invite"] ] },
+    ["Production methods", "/products/"], ["Field Record app", "/in-development/#field-record"], ["In development", "/in-development/"] ] },
+  { "name": "OpenTools", "url": "/tools/", "links": [
+    ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerms", "/terms/", "Look up or add a term"] ] },
+  { "name": "Talks & Videos", "url": "/speaking/", "links": [
+    ["Invite David to Speak", "/speaking/#invite"], ["Presentation topics", "/speaking/#topics"], ["Speaker profile", "/speaking/#profile"], ["All videos", "/videos/"], ["Watch the film", "/film/"] ] },
   { "name": "About", "url": "/partners/", "links": [
-    ["OpenBatch and partners", "/partners/#about"], ["Where to start", "/start/"], ["OpenCalendar (industry events)", "/calendar/"], ["Videos", "/videos/"], ["Watch the film", "/film/"], ["OpenMerch (coming soon)", "/merch/"], ["Get Involved", "/partners/#join"] ] }
+    ["About OpenBatch", "/partners/"], ["Partners", "/partners/#organizations"], ["How research is reviewed", "/partners/#review"], ["Where to start", "/start/"], ["OpenMerch", "/merch/", "Coming soon"] ] }
 ]

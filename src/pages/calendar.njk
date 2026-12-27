@@ -96,7 +96,7 @@ scripts: ["opencalendar/calendar.js"]
    <p class="sm mut">Listing an event isn’t an endorsement, and organizers don’t pay to appear. OpenCalendar is an OpenBatch project and isn’t run by the organizers it lists.</p>
   </div>
   <div>
-   <p class="formnote" id="ocFallback">You can <a href="/partners/#join">send an event through our inquiry form</a>. Include “OpenCalendar” and the event’s web page.</p>
+   <p class="formnote" id="ocFallback">You can <a href="/get-involved/">send an event through our inquiry form</a>. Include “OpenCalendar” and the event’s web page.</p>
    <form class="form oc-form" id="ocForm" novalidate hidden method="post" data-what="event" data-copy="Copy event" data-sent="Thanks. Your event was sent. We’ll check it with the organizer before we list it."{% if inquiry.key %} data-key="{{ inquiry.key }}" action="{{ inquiry.endpoint }}"{% endif %}>
     {% if inquiry.key %}<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
     <label class="full">What are you sending?<select id="oc-kind"><option>New event</option><option>Date or place change</option><option>Cancellation</option><option>Organization to watch</option></select></label>

@@ -1,0 +1,9 @@
+---
+pagination: { data: old, size: 1, alias: o }
+old: [ { from: insights, to: "/research/publications/#insights" }, { from: notes, to: "/research/publications/#notes" } ]
+permalink: "/research/{{ o.from }}/"
+layout: false
+noindex: "yes"
+eleventyExcludeFromCollections: true
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to Publications ({{ o.from }}) | OpenBatch</title><meta name="description" content="This page moved to Publications: {{ o.from }}."><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={{ o.to }}"><link rel="canonical" href="https://openbatch.app/research/publications/"></head><body><main><h1>This page moved</h1><p><a href="{{ o.to }}">Go to Publications</a></p></main></body></html>
