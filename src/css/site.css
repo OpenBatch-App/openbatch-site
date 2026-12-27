@@ -2035,6 +2035,20 @@ details.more>summary+p{margin-top:4px}
 .rsub .r{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.rsub .l{mask-image:linear-gradient(90deg,transparent,#000 44px)}.rsub .l.r{mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
 /* small laptops: the menu's arrows step aside so the logo and the search button keep clear of it */
 @media(min-width:1241px) and (max-width:1360px){.links>.dd>a .ddc{display:none}}
+
+/* Roadways, "What a road has to prove" (road-scene/): the drive stays in view while the table below moves the truck */
+.rv{margin-top:8px}.rv-view{display:none}
+.rv.js .rv-view{display:block;position:sticky;top:calc(var(--navh,73px) + 8px);z-index:3;height:min(44vh,400px);min-height:250px;overflow:hidden;border-radius:12px;border:1px solid #24504A;background:#B4CDC8;box-shadow:0 0 0 9px var(--sf2)}
+.rv-view figure{margin:0;height:100%}.rv-view figure svg{display:block;width:100%;height:100%}
+.rv-bar{position:absolute;inset:auto 12px 12px;display:flex;align-items:center;gap:8px}.rv-bar small{margin-right:auto;padding:3px 9px;border-radius:4px;background:rgba(8,26,22,.72);color:#fff;font-size:12.5px;pointer-events:none}
+.rv-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;border:0;border-radius:6px;cursor:pointer}.rv-bar .pausebtn{position:static;width:44px;padding:0}.rv-bar .pausebtn[hidden]{display:none}
+.rv-go{padding:8px 18px;background:var(--lime);color:#12382F;font:700 15px/1.2 "Noto Sans",Arial,sans-serif}.rv-go:hover{background:#D5F5A0}.rv-back{padding:0;background:#fff;color:#12382F}.rv-back:disabled{opacity:.55;cursor:default}.rv-bar button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #123B32}
+.rv.js .rtable{margin-top:20px;counter-reset:rv}.rv.js tbody tr{counter-increment:rv;cursor:pointer;transition:background .3s,box-shadow .3s}.rv.js tbody td{padding-block:18px;text-wrap:balance}.rv-go{white-space:nowrap}.rv.js tbody td:first-child{position:relative;padding-left:58px}
+.rv.js tbody td:first-child::before{content:counter(rv);position:absolute;left:14px;top:15px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--forest);color:#fff;font-size:15px;font-weight:700;transition:background .3s,color .3s}
+.rv.js tbody tr.on{background:var(--sf);box-shadow:inset 5px 0 0 var(--em)}.rv.js tbody tr.on td:first-child::before{background:var(--lime);color:#12382F}.rv.js thead th:first-child{padding-left:14px}
+@media(max-width:620px){.rv.js .rv-view{height:250px;min-height:0;top:calc(var(--navh,62px) + 6px)}.rv.js .wa-t tr{padding:18px 14px}.rv.js tbody td{padding-block:3px}.rv.js .wa-t tbody td:first-child{padding:4px 0 8px 42px;font-size:17px}.rv.js tbody td:first-child::before{left:0;top:1px}.rv-bar{inset:auto 8px 8px}}
+@media(max-height:560px){.rv.js .rv-view{position:relative;top:0}}
+@media print{.rv.js .rv-view{display:none}.rv.js tbody tr.on{background:none;box-shadow:none}}
 /* Research page: the three steps and the work under way, each with a small scene (research-scene/) */
 .rs-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}.rs-card,.rs-job{display:flex;flex-direction:column;border-radius:12px;background:var(--sf);border:1px solid var(--line);overflow:hidden}
 .rs-card{transition:box-shadow .3s,border-color .3s}.rs-card.on{border-color:#7FA947;box-shadow:0 0 0 1px #7FA947,0 18px 36px -24px rgba(18,59,50,.6)}
