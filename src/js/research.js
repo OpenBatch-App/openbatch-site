@@ -23,9 +23,11 @@ const qHref=id=>'/research/questions/'+id+'/';
 const stageTag=k=>`<span class="rstage">${esc(R.stages[k]||k)}</span>`;
 const verTag=k=>`<span class="rver ${k}">${flg(R.verification[k]||k)}</span>`;
 const crumb=a=>`<nav class="rcrumb" aria-label="Breadcrumb"><ol>${a.map(([h,l],i)=>i<a.length-1?`<li><a href="${h}">${esc(l)}</a></li>`:`<li aria-current="page">${esc(l)}</li>`).join('')}</ol></nav>`;
-const SUB=[['/research/','Overview','overview'],['/research/programs/','Programs','programs'],['/research/questions/','OpenQuestions','questions'],['/research/binders/','Binders','binders'],['/research/library/','OpenLibrary','library'],['/research/publications/','Publications','publications']];
+const SUB=[['/research/','Overview','overview'],['/research/programs/','Programs','programs'],['/research/questions/','OpenQuestions','questions'],['/research/binders/','OpenBinder','binders'],['/research/library/','OpenLibrary','library'],['/research/publications/','Publications','publications']];
 const subnav=cur=>`<nav class="rsub" aria-label="Research sections"><div class="in">${SUB.map(([h,l,k])=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('')}</div></nav>`;
 window.OBRPsub=subnav;
+/* pages written as plain HTML ask for the same row of links: <div data-rsub="binders"> */
+$$('[data-rsub]').forEach(e=>{e.outerHTML=subnav(e.dataset.rsub)});
 const legend=`<p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside each figure explains what we’re checking.</p>`;
 const libLink=id=>{const r=lib(id);return r?`<li><a href="${libHref(id)}">${esc(r.t)}</a> <span class="xs mut">${esc(id)} · ${esc((window.OBavail?window.OBavail(r)[1]:''))}</span></li>`:''};
 const qLink=id=>byQ[id]?`<li><a href="${qHref(id)}">${esc(byQ[id].title)}</a> <span class="xs mut">${id}</span></li>`:'';
@@ -140,20 +142,15 @@ function vQuestion(id){const x=byQ[id];
   ${blk('Contribute evidence',`<p>Have data, a method or field experience that bears on this question? Describe it without confidential mix designs.</p><div class="cta">${op?`<a class="btn dark" href="/research/opportunities/${op.id}/">See proposed study ${op.id}</a>`:''}<a class="btn ${op?'line':'dark'}" href="/get-involved/?for=data&ref=${x.id}#join">Contribute evidence</a></div>`)}
   <p class="sm"><a href="/research/programs/${x.program}/#dashboard">← All questions in ${esc(prog.title)}</a></p>
  </div></section>`}
-function vBinders(){const b=R.binders[0];
- return `${subnav('binders')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Binders']])}<div class="eyebrow">Binder Technology Library</div><h1 id="rpH" tabindex="-1">Binder profiles</h1><p class="lede">Each profile separates the supplier’s designation, the confirmed composition and the general research term, and links every value to its source.</p></div></div></section>
- <section class="band"><div class="in"><div class="themes"><a class="rcard" href="/research/binders/${b.id}/"><span class="li">${esc(b.kind)} · ${esc(b.status)}</span><h3>${esc(b.title)}</h3><p>${esc(b.aliases[0])}.</p><span class="rmeta">${b.questions.length} linked questions</span></a></div>
-  <h2 style="margin-top:40px">Compare binders</h2><p class="sm">A side-by-side comparison opens once two reviewed profiles exist. Values will be matched on age, test method, curing, specimen type, exposure and carbon unit; rows measured differently will be labeled “Different test conditions.” No rankings across incompatible records.</p>
-  <h2 style="margin-top:40px">Backlog</h2><p class="sm mut">Listed so researchers know what is planned. These have not been researched and have no profile pages yet.</p>
-  <ul class="backlog">${R.binderBacklog.map(([t,k])=>`<li><b>${esc(t)}</b><span class="xs mut">${esc(k)} · not yet researched</span></li>`).join('')}</ul></div></section>`}
-function vBinder(id){const b=R.binders.find(x=>x.id===id);if(!b)return vBinders();
+function vBinder(id){const b=R.binders.find(x=>x.id===id);if(!b)return '';
  const grp=(h,ids)=>`<h3>${h}</h3><ul class="sm">${ids.map(libLink).join('')||'<li>None linked yet.</li>'}</ul>`;
- return `${subnav('binders')}<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/binders/','Binders'],['',b.title]])}
+ return `${subnav('binders')}<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/binders/','OpenBinder'],['',b.title]])}
   <div class="qv-id">${esc(b.kind)} · ${esc(b.status)}</div><h1 id="rpH" tabindex="-1">${esc(b.title)}</h1><p class="qans">${esc(b.identity)}</p>
   <h2 style="font-size:20px">Identity and aliases</h2><ul>${b.aliases.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>${legend}</div></section>
  <section class="band" style="padding-top:8px"><div class="in"><div class="bgrid">${b.sections.map(([h,t,k])=>`<section class="bsec ${k}"><h2>${esc(h)}</h2><p>${flg(fill(t))}</p></section>`).join('')}</div>
   <div class="two" style="margin-top:32px"><div>${grp('Supplier documents',b.supplier)}${grp('Independent measurements',b.independent)}${grp('Project records',b.project)}${grp('References',b.references)}</div>
-  <div class="panel"><h3>Questions about this binder</h3><ul class="sm">${b.questions.map(qLink).join('')}</ul><p class="sm"><a href="/research/questions/?binder=${b.id}">All questions for this binder →</a></p></div></div></div></section>`}
+  <div class="panel"><h3>Questions about this binder</h3><ul class="sm">${b.questions.map(qLink).join('')}</ul><p class="sm"><a href="/research/questions/?binder=${b.id}">All questions for this binder →</a></p>
+   <h3 style="margin-top:28px">Related on OpenBinder</h3><ul class="sm"><li><a href="/research/binders/supersulfated-cement/">Supersulfated cement</a></li><li><a href="/research/binders/sulfate-activated/">Sulfate-activated binders</a></li><li><a href="/research/binders/slag-cement/">Slag cement</a></li></ul><p class="sm">These are related technologies, not descriptions of this product. <a href="/research/binders/">See all eleven binders</a></p></div></div></div></section>`}
 function vOpps(){
  return `${subnav('opportunities')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Opportunities']])}<div class="eyebrow">Research Opportunities</div><h1 id="rpH" tabindex="-1">Research opportunities</h1><p class="lede">Studies where outside expertise could help. Only approved calls are shown as open; there are no open calls right now.</p></div></div></section>
  <section class="band"><div class="in"><div class="themes">${R.opportunities.map(o=>`<a class="rcard" href="/research/opportunities/${o.id}/"><span class="li">${o.id} · ${esc(o.statusLabel)}</span><h3>${esc(o.title)}</h3><p>${esc(o.question)}</p></a>`).join('')}</div>
@@ -183,7 +180,7 @@ function vPubs(){
 /* the page says which view it is: <div id="rpView" data-view="questions/OB-RQ-002"> */
 function render(){const box=$('#rpView');if(!box)return;
  const [v,id]=box.dataset.view.split('/');
- if(!box.firstElementChild)box.innerHTML=v==='programs'?(id?vProgram():vPrograms()):v==='questions'?(id?vQuestion(id):vQuestions()):v==='binders'?(id?vBinder(id):vBinders()):v==='opportunities'?(id?vOpp(id):vOpps()):vPubs();
+ if(!box.firstElementChild)box.innerHTML=v==='programs'?(id?vProgram():vPrograms()):v==='questions'?(id?vQuestion(id):vQuestions()):v==='binders'?vBinder(id):v==='opportunities'?(id?vOpp(id):vOpps()):vPubs();
  wireDash();
  $$('#rpView [data-filt]').forEach(b=>b.onclick=()=>{$('#dTopic').value=b.dataset.filt;drawDash();$('#dashboard').scrollIntoView({block:'start'});$('#h-dash').focus({preventScroll:true})})}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-rpprint]'))return;const pa=document.getElementById('printArea');pa.dataset.custom='1';

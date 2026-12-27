@@ -1780,48 +1780,6 @@
     ]
    }
   ],
-  "binderBacklog": [
-   [
-    "Portland limestone cement",
-    "Reference binder"
-   ],
-   [
-    "GGBFS",
-    "Constituent"
-   ],
-   [
-    "Supersulfated cement",
-    "Related research topic"
-   ],
-   [
-    "Sulfate-activated systems",
-    "Related research topic"
-   ],
-   [
-    "Calcined clay",
-    "Constituent"
-   ],
-   [
-    "LC3 (limestone calcined clay cement)",
-    "Complete binder"
-   ],
-   [
-    "Vaterite-based cement",
-    "Complete binder"
-   ],
-   [
-    "Alkali-activated materials",
-    "Complete binder"
-   ],
-   [
-    "Natural pozzolans",
-    "Constituent"
-   ],
-   [
-    "Recycled cementitious materials",
-    "Constituent"
-   ]
-  ],
   "opportunities": [
    {
     "id": "OB-RO-001",
@@ -4007,7 +3965,7 @@
   "siteRevision": "1.10",
   "platformRevision": "1.1",
   "revision": "1.10+p1.1",
-  "siteHash": "e93041b98cb1524c",
+  "siteHash": "84fda84299439d8c",
   "platformHash": "701f7491dddf8c49"
  }
 }

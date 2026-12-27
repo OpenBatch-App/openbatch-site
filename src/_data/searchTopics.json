@@ -26,7 +26,10 @@
    {"q": "Admixtures", "url": "/research/questions/OB-RQ-005/", "page": "Can an accelerator improve early strength?"},
    {"q": "New materials", "url": "/open-materials/", "page": "Propose a material with OpenMaterials"},
    {"q": "Recycled aggregate", "url": "/open-materials/#materials", "page": "Materials we’d like to look at"},
-   {"q": "Portland cement", "url": "/research/binders/", "page": "Binder Technology Library"},
+   {"q": "Portland cement", "url": "/research/binders/portland-limestone/", "page": "Portland-limestone cement (Type IL)"},
+   {"q": "Low-carbon cement", "url": "/research/binders/", "page": "OpenBinder: eleven ways to bind concrete"},
+   {"q": "Geopolymer", "url": "/research/binders/alkali-activated/", "page": "Alkali-activated binders and geopolymers"},
+   {"q": "LC3", "url": "/research/binders/lc3/", "page": "LC3: limestone calcined clay cement"},
    {"q": "Water-cement ratio", "url": "/field/#record", "page": "The Phase I field record"}
   ]
  },

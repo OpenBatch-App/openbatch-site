@@ -1,0 +1,73 @@
+---
+pagination: { data: binders.pages, size: 1, alias: b, addAllPagesToCollections: true }
+permalink: "/research/binders/{{ b.id }}/"
+section: "open-binder"
+image: "/img/pe-screeding.jpg"
+scripts: ["scm-lens/load.js", "binder-lab/load.js"]
+eleventyComputed: { title: "{{ b.title | safe }}", description: "{{ b.description | safe }}" }
+---
+{% macro refs(list) %}{% for n in list %}<a class="sc-ref" href="#source-{{ n }}" aria-label="Source {{ n }}">{{ n }}</a>{% endfor %}{% endmacro %}
+<div data-rsub="binders"></div>
+<section class="hero" aria-labelledby="h-bp">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
+  <div class="fhero">
+   <div>
+    <nav class="rcrumb" aria-label="Breadcrumb"><ol><li><a href="/research/">Research</a></li><li><a href="/research/binders/">OpenBinder</a></li><li aria-current="page">{{ b.name }}</li></ol></nav>
+    <h1 id="h-bp" tabindex="-1" style="max-width:18ch">{{ b.name }}</h1>
+    <p class="obd-also">{{ b.aka }}</p>
+    <p class="lede">{{ b.card }}</p>
+    <p class="obd-facts"><span>{{ b.roleName }}</span><span>{{ b.stageName }}</span></p>
+    <div class="cta"><a class="btn lime" href="/research/binders/?with={{ b.id }}#compare">Compare it</a><a class="btn line" href="#hardens">See how it hardens</a></div>
+   </div>
+   <figure class="sc-big">{{ b.picture | safe }}<figcaption><span>Illustration, not to scale<span class="sc-hint">. Move over it to look around</span></span><button class="sc-still" type="button" hidden>Pause motion</button></figcaption></figure>
+  </div>
+ </div></div>
+</section>
+
+<section class="band" id="about" aria-labelledby="h-bp-a">
+ <div class="in obd-about">
+  <div><h2 id="h-bp-a">What it is</h2><p class="sc-offer">{{ b.what }}{{ refs(b.refs.what) }}</p>
+{%- if b.role2 %}<p>{{ b.role2 }}</p>{% endif %}
+{%- if b.scm %}<p><a href="/open-scm/{{ b.scm[0] }}/">{{ b.scm[1] }}</a> covers strength, handling and field trials.{% if b.scm2 %} So does <a href="/open-scm/{{ b.scm2[0] }}/">{{ b.scm2[1] }}</a>.{% endif %}</p>{% endif %}
+  </div>
+  <div class="panel obd-bag"><h3>What’s in it</h3>
+{%- if b.sack %}
+   <div class="obd-bagrow">{{ b.sack | safe }}<ul>{% for p in b.partsList | reverse %}<li><i style="background:{{ p.color }}"></i><b>{{ p.share }}</b><span>{{ p.name }}</span></li>{% endfor %}</ul></div><p class="sm mut">{{ b.partsNote }}{{ refs(b.refs.parts) }}</p>
+{%- else %}
+   <ul class="obd-list">{% for m in b.makesList %}<li><i style="background:{{ m.color }}"></i>{{ m.name }}</li>{% endfor %}</ul>{% if b.makesNote %}<p class="sm mut">{{ b.makesNote }}.</p>{% endif %}
+{%- endif %}
+  </div>
+ </div>
+</section>
+
+<section class="band obd-dark" id="hardens" aria-labelledby="h-bp-h">
+ <div class="in obd-harden">
+  <div><h2 id="h-bp-h">How it hardens</h2><ol class="obd-steps">{% for h in b.hardList %}<li>{{ h.text }}{{ refs(h.refs) }}</li>{% endfor %}</ol></div>
+  {% set onlyPaste = b.paste %}{% include "paste-lab.html" %}
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-bp-w">
+ <div class="in sc-pair">
+  <div class="panel"><h2 id="h-bp-w">What the research says</h2><ul>{% for w in b.watchList %}<li>{{ w.text }}{{ refs(w.refs) }}</li>{% endfor %}</ul></div>
+  <div class="panel sc-field"><h2>What to find out on site</h2><ul>{% for q in b.site %}<li>{{ q }}</li>{% endfor %}</ul></div>
+ </div>
+ <div class="in"><dl class="obd-dl"><div><dt>Standard</dt><dd>{{ b.standard }}{{ refs(b.refs.standard) }}</dd></div><div><dt>Evidence so far</dt><dd>{{ b.proof }}{{ refs(b.refs.evidence) }}</dd></div><div><dt>OpenBatch results</dt><dd>None. We haven’t placed this binder.</dd></div></dl>
+  <p class="gi-note">A standard covers a specific product, not a whole type. Ask the supplier for its certificate, and the project’s engineer for approval.</p></div>
+</section>
+
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-bp-s">
+ <div class="in two">
+  <div>
+   <h2 id="h-bp-s">Sources</h2>
+   <ol class="sc-src">{% for s in b.sources %}<li id="source-{{ loop.index }}"><a href="{{ s[2] }}" target="_blank" rel="noopener">{{ s[0] }}</a><br>{{ s[1] }}</li>{% endfor %}</ol>
+   <p class="sm mut">This page sums up other people’s published work, checked in December 2026. Results from one source or mix may not carry over to another. Spotted a mistake? <a href="/get-involved/?for=data#join">Tell us</a></p>
+  </div>
+  <div>
+   <h2>Related binders</h2>
+   <p class="sc-more">{% for r in b.relatedList %}<a class="sr-cap" href="/research/binders/{{ r.id }}/">{{ r.name }}</a>{% endfor %}</p>
+   <p style="margin-top:20px"><a href="/research/binders/">See all eleven binders</a></p>
+   <div class="panel" style="margin-top:28px"><h3>Do you make or test one of these?</h3><p>Tell us what the lab has shown and what you’d like to learn from a pour. Please leave out confidential formulas.</p><p><a class="btn dark" href="/get-involved/?for=materials#join">Tell us about it</a></p></div>
+  </div>
+ </div>
+</section>
