@@ -1773,6 +1773,13 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 /* seven tabs: closer together on small laptops */
 @media(min-width:1241px) and (max-width:1420px){.links>a,.links>.dd>a{padding:0 7px}}
 
+/* About: mission, vision, areas of work, four questions */
+.msn-mv{margin-top:8px;gap:28px}.msn-st{font-size:clamp(19px,1.9vw,23px);font-weight:600;line-height:1.4;margin:8px 0 0;text-wrap:balance;max-width:34ch}
+.msn-h{margin:40px 0 16px;font-size:20px}.msn-p .gi-card{padding-bottom:22px}.msn-p h3{margin:0;font-size:19px}
+.msn-q{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.msn-q li{padding:14px 16px 4px 0}.msn-q b{display:block;font-size:17px}.msn-q span{display:block;margin-top:4px;font-size:15.5px;color:var(--mut);text-wrap:pretty}
+@media(max-width:900px){.msn-q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.msn-q{grid-template-columns:minmax(0,1fr)}.msn-q li{border-bottom:1px solid var(--line);padding:12px 0}}
 /* OpenGrants */
 .og-roles .panel svg{color:var(--em);margin-bottom:14px}.og-roles .panel p{margin:10px 0 0;text-wrap:pretty}
 .og-roles .og-join{background:var(--bg);border-color:var(--em)}
