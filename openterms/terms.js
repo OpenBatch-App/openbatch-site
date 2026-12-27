@@ -35,7 +35,7 @@ const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=t.li.cloneNode
 function shut(li){li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false')}
 function toggle(li,t){const go=!li.classList.contains('open');li.classList.toggle('open',go);li.firstElementChild.setAttribute('aria-expanded',String(go));if(!go||li.querySelector('.ot-more'))return;
  const d=document.createElement('div'),p=document.createElement('p'),a=document.createElement('button'),b=document.createElement('button');d.className='ot-more';
- p.textContent=!t.s?'Nobody has defined this one yet. Do you use this word?':t.pub?'Did we get this right?':'Written by AI, not confirmed yet. Is this how you use the word?';
+ p.textContent=!t.s?'Nobody has defined this one yet. Do you use this word?':t.pub?'Did we get this right?':'Not confirmed yet. Is this how you use the word?';
  a.type=b.type='button';a.className='sbtn';a.textContent=act(t);a.addEventListener('click',()=>contribute(t));b.className='sbtn';b.textContent='More';b.setAttribute('aria-label','More about '+t.term);b.addEventListener('click',()=>open(t,b));d.append(p,a,b);li.append(d)}
 const act=t=>t.s&&!t.pub?'Confirm or correct it':t.s?'Suggest a change':'Help define it';
 const contribute=t=>start(t.term,t.s&&!t.pub?'Confirm or correct an AI definition':t.s?'Correction':'Definition',t);
@@ -64,7 +64,7 @@ $('azMore').addEventListener('click',()=>{const g=groups[at].terms.filter(inArea
 const dlg=$('otCard');let now=null,back=null;
 /* the definition if there is one, then votes and contributions when that service is on (openterms/community.js) */
 function meaning(t){const d=$('otCardD'),s=document.createElement('span');d.replaceChildren(s);if(!t.s){const b=document.createElement('b');b.textContent='Awaiting definition';d.prepend(b)}s.textContent=t.s?t.def:'Do you use this word? Tell us what it means on your job, in your lab or in your specifications.';
- if(t.s&&!t.pub){const n=document.createElement('p');n.className='ot-ain';n.textContent='Written by AI, not confirmed yet. Is this how you use the word?';d.append(n);
+ if(t.s&&!t.pub){const n=document.createElement('p');n.className='ot-ain';n.textContent='Not confirmed yet. Is this how you use the word?';d.append(n);
   if(t.from.length){const p=document.createElement('p');p.className='ot-aif';p.append(t.from.length>1?'Sources: ':'Source: ');t.from.forEach((a,i)=>{if(i)p.append(', ');p.append(a.cloneNode(true))});d.append(p)}}
  else if(t.s){const a=document.createElement('a');a.href='/terms/'+t.slug+'/';a.textContent='Sources and history';d.append(a)}
  $('otCardGo').textContent=act(t);if(window.OTcommunity)OTcommunity.mount($('otCom'),{id:t.id,term:t.term,def:t.def})}
