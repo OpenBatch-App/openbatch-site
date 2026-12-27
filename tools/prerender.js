@@ -8,7 +8,6 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 
 const JS = path.join(__dirname, '..', 'src', 'js');
 const files = require('../src/site-scripts.js');
-const RESEARCH = ['/research/'];
 
 module.exports = (html, url) => {
   if (html.includes('http-equiv="refresh"')) return html; /* a moved page only forwards */
@@ -21,10 +20,9 @@ module.exports = (html, url) => {
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(JS, f), 'utf8'), ctx, { filename: f });
 
   /* mark this page in the menus */
-  for (const a of document.querySelectorAll('.links a, .drawer a')) {
-    const h = a.getAttribute('href');
-    if (h === url || (RESEARCH.includes(h) && url.startsWith(h) && a.closest('.links')) || (h !== '/' && h !== '/research/' && url.startsWith(h) && a.closest('.drawer'))) a.setAttribute('aria-current', 'page');
-  }
+  const inMenu = [...document.querySelectorAll('.links a, .nact .ddm a, .drawer a')], at = a => a.getAttribute('href');
+  const best = inMenu.map(at).filter(h => h === url || (h !== '/' && url.startsWith(h))).sort((x, y) => y.length - x.length)[0];
+  for (const a of inMenu) if (at(a) === best) a.setAttribute('aria-current', 'page');
   /* and the menu heading it sits under */
   for (const d of document.querySelectorAll('.links .dd')) if (d.querySelector('.ddm [aria-current]') && !d.firstElementChild.hasAttribute('aria-current')) d.firstElementChild.setAttribute('aria-current', 'true');
   /* keep the last few words of an intro together, so its last line is never one stray word */

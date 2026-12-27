@@ -25,7 +25,15 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
    <div class="cta"><a class="btn lime" href="/field/">See the Point Edwards results</a><a class="btn line" href="/get-involved/">Become a partner</a></div>
   </div>
  </div></div>
- <div class="obf"><div class="obf-in">
+ <div class="obf">
+  {# The four things people come to do. Icons: Lucide (lucide.dev), ISC License #}
+  <nav class="hr" aria-label="Start here">
+   <a href="/field/"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4"/><path d="M12 5V3"/><path d="M12 9v3"/><path d="M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z"/></svg><span><b>See the field results</b><small>What was placed, tested and still being checked</small></span></a>
+   <a href="/research/"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><span><b>Explore the research</b><small>Open questions, records and sources</small></span></a>
+   <a href="/get-involved/#offer"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span><b>Propose a material or project</b><small>Bring it to a field trial</small></span></a>
+   <a href="/tools/"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span><b>Look something up</b><small>Companies, events, terms and EPDs</small></span></a>
+  </nav>
+  <div class="obf-in">
   <div class="obf-find" role="search">
    <h2 id="obfH">What are you looking for?</h2>
    <form><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#123B32" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><input id="obfQ" type="text" enterkeyhint="search" autocomplete="off" aria-labelledby="obfH" placeholder="Search topics and results"><button>Search</button>
@@ -46,6 +54,7 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
       <a role="option" tabindex="-1" id="obf-slag-cement" href="/research/binders/sulfated-slag/" data-k="slag cement sulfated supersulfated binder scm supplementary cementitious materials ggbfs portland replacement clinker cement alternatives amrize">Slag cement</a>
       <a role="option" tabindex="-1" id="obf-binders" href="/research/binders/" data-k="openbinder binder cement types portland limestone type il lc3 calcined clay geopolymer alkali activated vaterite pozzolan compare">Binders and cements</a>
       <a role="option" tabindex="-1" id="obf-concrete-durability" href="/research/questions/OB-RQ-009/" data-k="durability durable cracking cracks crack long term life service pavement performance monitoring wear">Concrete durability</a>
+      <a role="option" tabindex="-1" id="obf-cold-weather-finishing" href="/research/questions/OB-RQ-004/" data-k="cold weather winter finishing finish temperature crew trowel broom protection curing blankets">Finishing in cold weather</a>
       <a role="option" tabindex="-1" id="obf-cold-weather-and-road-salt" href="/research/questions/OB-RQ-007/" data-k="cold weather winter freeze thaw frost road salt deicer deicing scaling ice">Cold weather and road salt</a>
       <a role="option" tabindex="-1" id="obf-concrete-shrinkage" href="/research/questions/OB-RQ-010/" data-k="shrinkage shrink drying cracking cracks prisms dimensional">Concrete shrinkage</a>
       <a role="option" tabindex="-1" id="obf-performance-specifications" href="/research/library/EXT-NCSEA/" data-k="performance specification specifications specs spec specify specifier engineer class table ncsea">Performance specifications</a>
@@ -54,10 +63,13 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
       <a role="option" tabindex="-1" id="obf-washington-project-map" href="/map/" data-k="openmap open map concrete industry map washington oregon idaho seattle portland boise utah montana nevada california alaska projects near me local company companies supplier suppliers plants quarries ready-mix precast contractors architects engineers labs directory pacific northwest puget sound">OpenMap: find a company or project</a>
       <a role="option" tabindex="-1" id="obf-opencalendar" href="/calendar/" data-k="opencalendar open calendar event events conference convention meeting dinner class classes course training workshop webinar certification certify exam date dates schedule aci upcoming">OpenCalendar: find an event or class</a>
       <a role="option" tabindex="-1" id="obf-openterms" href="/terms/" data-k="openterminology open terminology openterms open terms glossary vocabulary dictionary abbreviation acronym terminology meaning definition define word words language slang">OpenTerminology: look up or add a term</a>
+      <a role="option" tabindex="-1" id="obf-epd-assist" href="/epd-assist/" data-k="epd assist environmental product declaration compare read prepare pcr gwp verification carbon">OpenBatch EPD Assist: read or compare an EPD</a>
       <a role="option" tabindex="-1" id="obf-sitereach" href="/site-reach/" data-k="sitereach site reach haul hauling distance travel time truck trucks truckloads mixer fleet calculator ready mix ready-mix delivery remote how many trucks 90 minutes time limit">OpenBatch SiteReach: work out a ready-mix haul</a>
       <a role="option" tabindex="-1" id="obf-openwidgets" href="/widgets/" data-k="openwidgets open widgets widget app apps phone iphone android home screen install calculator small tools">OpenWidgets: small tools for your phone</a>
      </div>
-     <div role="group" aria-labelledby="obfG2"><b id="obfG2">Technology</b>
+     <div role="group" aria-labelledby="obfG2"><b id="obfG2">Materials and technology</b>
+      <a role="option" tabindex="-1" id="obf-openscm" href="/open-scm/" data-k="openscm open scm supplementary cementitious material fly ash calcined clay ground glass silica fume zeolite pumice pozzolan field trial">OpenSCM: test a cement replacement</a>
+      <a role="option" tabindex="-1" id="obf-openmaterials" href="/open-materials/" data-k="openmaterials open materials recycled aggregate fiber admixture binder propose submit new material supplier">OpenMaterials: propose a material</a>
       <a role="option" tabindex="-1" id="obf-on-site-batching" href="/products/" data-k="on site batching mobile batch plant mixer supersack premix volumetric remote ready mix equipment buy supply location data center">On-site batching</a>
       <a role="option" tabindex="-1" id="obf-record-a-pour" href="/in-development/#field-record" data-k="field record app log form ticket track phone ipad inspection">Record a pour</a>
      </div>
@@ -76,10 +88,13 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
       <a role="option" tabindex="-1" id="obf-engineer-or-specifier" href="/start/#engineers" data-k="engineer engineers specifier specifiers architect designer">Engineer or specifier</a>
       <a role="option" tabindex="-1" id="obf-producer" href="/start/#producers" data-k="producer producers ready mix supplier plant operator">Producer</a>
       <a role="option" tabindex="-1" id="obf-finisher-or-contractor" href="/start/#finishers" data-k="finisher finishers cement mason masons contractor contractors crew foreman">Finisher or contractor</a>
+      <a role="option" tabindex="-1" id="obf-researcher" href="/start/#researchers" data-k="researcher researchers university laboratory lab student professor">Researcher or laboratory</a>
+      <a role="option" tabindex="-1" id="obf-material-developer" href="/start/#developers" data-k="material developer supplier manufacturer startup inventor">Material developer</a>
      </div>
      <div role="group" aria-labelledby="obfG4"><b id="obfG4">Get involved</b>
       <a role="option" tabindex="-1" id="obf-work-with-us" href="/get-involved/" data-k="partner join contact email project owner contractor engineer sponsor help university researcher">Work with us</a>
       <a role="option" tabindex="-1" id="obf-book-a-speaker" href="/speaking/" data-k="speaker speaking education talk course lunch training david landrey dave">Book a speaker</a>
+      <a role="option" tabindex="-1" id="obf-opengrants" href="/open-grants/" data-k="opengrants open grants grant writer writing funding volunteer volunteers">Volunteer with OpenGrants</a>
      </div>
      <div role="group" aria-labelledby="obfG5"><b id="obfG5">Watch</b>
       <a role="option" tabindex="-1" id="obf-watch-the-film" href="/film/" data-k="video film movie watch introduction intro overview explainer what is openbatch">Watch the film</a>
@@ -87,7 +102,7 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
      </div>
     </div>
    </form>
-   <p class="obf-top"><span>Popular</span><a href="/field/#specimens">Strength results</a><a href="/research/binders/sulfated-slag/">Slag cement</a><a href="/research/questions/OB-RQ-007/">Cold weather</a><a href="/products/">On-site batching</a></p>
+   <p class="obf-top"><span>Popular</span><a href="/field/#specimens">Strength results</a><a href="/research/binders/sulfated-slag/">Slag cement</a><a href="/research/questions/OB-RQ-004/">Cold weather</a><a href="/products/">On-site batching</a></p>
    <p class="obf-note" role="status"></p>
    <div class="hx">
     <a class="hx-c hx-film" href="/#film"><span class="hx-pic"><img src="/film-theater/preview.webp" width="264" height="176" alt=""><i><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M5 2.5v17L19.5 11z"/></svg></i></span><span class="hx-t"><b>Watch the film</b><small>80 seconds, with captions</small></span></a>
@@ -96,7 +111,7 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
   </div>
   <nav class="obf-who" aria-labelledby="obfR">
    <h3 id="obfR">Start from the work you do</h3>
-   <a href="/start/#owners">City or owner</a><a href="/start/#engineers">Engineer or specifier</a><a href="/start/#producers">Producer</a><a href="/start/#finishers">Finisher or contractor</a>
+   <a href="/start/#owners">City or owner</a><a href="/start/#engineers">Engineer or specifier</a><a href="/start/#producers">Producer</a><a href="/start/#finishers">Finisher or contractor</a><a href="/start/#researchers">Researcher or laboratory</a><a href="/start/#developers">Material developer</a><a href="/start/#volunteers">Grant volunteer</a>
   </nav>
  </div></div>
 </section>
@@ -147,18 +162,6 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
  </div>
 </section>
 
-<section class="band rw-home" id="roadways" aria-labelledby="h-rw-home">
- <div class="in rw-two">
-  <div>
-   <div class="eyebrow">Roadways</div>
-   <h2 id="h-rw-home" style="margin-top:8px">Low-carbon concrete for roads</h2>
-   <p class="lede">Our first project was a roadway. Now we’re looking for road builders and owners to help place the next ones and put the results on record.</p>
-   <div class="cta"><a class="btn dark" href="/roadways/">Explore roadways</a><a class="btn line" href="/get-involved/?for=roadway#join">Propose a roadway</a></div>
-  </div>
-  {% include "road-film.html" %}
- </div>
-</section>
-
 <section class="hero cs-band" aria-labelledby="h-cs">
  <div class="cornerstone">
   <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Foundational organizations</h2><p class="lede">In Phase I at Point Edwards, Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</p></div></div>
@@ -168,14 +171,6 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
    <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
    <ul class="stones" id="csStrip"></ul>
   </div>
- </div>
-</section>
-
-<section class="band film-band" id="film" aria-labelledby="h-film-home">
- <div class="in">
-  <div class="head"><div><div class="eyebrow">Watch the film</div><h2 id="h-film-home" style="margin-top:8px">What if the plant could go to the project?</h2></div><p class="lede">Why time matters for fresh concrete, how dry materials can be mixed beside the pour, and what the first field project did.</p></div>
-  {% include "film.html" %}
-  <p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p>
  </div>
 </section>
 
@@ -207,10 +202,42 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
  </div>
 </section>
 
+<section class="band rw-home" id="roadways" aria-labelledby="h-rw-home">
+ <div class="in rw-two">
+  <div>
+   <div class="eyebrow">Roadways</div>
+   <h2 id="h-rw-home" style="margin-top:8px">Low-carbon concrete for roads</h2>
+   <p class="lede">Our first project was a roadway. Now we’re looking for road builders and owners to help place the next ones and put the results on record.</p>
+   <div class="cta"><a class="btn dark" href="/roadways/">Explore roadways</a><a class="btn line" href="/get-involved/?for=roadway#join">Propose a roadway</a></div>
+  </div>
+  {% include "road-film.html" %}
+ </div>
+</section>
+
+<section class="band" id="materials" aria-labelledby="h-mats">
+ <div class="in">
+  <div class="head"><div class="eyebrow">Materials &amp; Technology</div><h2 id="h-mats" style="margin-top:8px">From a new material to a working slab</h2><p class="lede">Read what the published research says about a material, then bring yours forward for a field trial.</p></div>
+  <ul class="gi-grid">
+   <li class="gi-card"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><h3>Understand a binder</h3><p class="tl-n">OpenBinder</p><p>Eleven binder profiles: what goes in, how each one hardens and what still needs a jobsite test.</p><p class="gi-for">For engineers, producers and students</p><a href="/research/binders/">Explore the binders<span aria-hidden="true"> →</span></a></li>
+   <li class="gi-card"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><h3>Take an SCM to the field</h3><p class="tl-n">OpenSCM</p><p>Eight kinds of cement replacement, and a path from lab results to a trial with a working crew.</p><p class="gi-for">For makers of supplementary cementitious materials</p><a href="/open-scm/">See how a trial works<span aria-hidden="true"> →</span></a></li>
+   <li class="gi-card"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4"/><path d="M12 5V3"/><path d="M12 9v3"/><path d="M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z"/></svg><h3>Propose any other material</h3><p class="tl-n">OpenMaterials</p><p>Recycled aggregate, fiber, admixtures, new binders and more. See what has to be known before a crew can place it.</p><p class="gi-for">For material suppliers and developers</p><a href="/open-materials/">See the steps<span aria-hidden="true"> →</span></a></li>
+  </ul>
+  <p class="gi-note">These pages sum up published research. They are kept apart from <a href="/field/">our own test results</a>, and a proposal isn’t a promise of a placement. Making the concrete is covered under <a href="/products/">Production technology</a>.</p>
+ </div>
+</section>
+
 <section class="band" id="tools" style="background:var(--sf2)" aria-labelledby="h-tools">
  <div class="in">
   <div class="head"><div class="eyebrow">OpenTools</div><h2 id="h-tools" style="margin-top:8px">Look it up before you pour</h2><p class="lede">Free tools for anyone who works with concrete. No account needed.</p></div>
   {% set cardTag = "h3" %}{% include "tool-cards.html" %}
+ </div>
+</section>
+
+<section class="band film-band" id="film" aria-labelledby="h-film-home">
+ <div class="in">
+  <div class="head"><div><div class="eyebrow">Watch the film</div><h2 id="h-film-home" style="margin-top:8px">What if the plant could go to the project?</h2></div><p class="lede">Why time matters for fresh concrete, how dry materials can be mixed beside the pour, and what the first field project did.</p></div>
+  {% include "film.html" %}
+  <p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p>
  </div>
 </section>
 

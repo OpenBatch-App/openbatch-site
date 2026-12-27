@@ -89,8 +89,8 @@ async function grid(){if(cal)return;
 async function show(v){view=v;$('ocList').setAttribute('aria-pressed',String(v==='list'));$('ocMonth').setAttribute('aria-pressed',String(v==='month'));draw();
  if(v==='month')try{await grid()}catch(e){loading=null;$('ocCount').textContent='The month view couldn’t load. Here is the list.';view='list';$('ocList').setAttribute('aria-pressed','true');$('ocMonth').setAttribute('aria-pressed','false');rows.hidden=false;$('ocGrid').hidden=true}}
 $('ocList').addEventListener('click',()=>show('list'));$('ocMonth').addEventListener('click',()=>show('month'));
-/* a link to one event shows it, whatever the filters or view were */
-const fromUrl=()=>{const e=location.hash.startsWith('#event-')&&byId.get(location.hash.slice(7));if(!e)return;if(!shown.includes(e)){if(onlyMine)tab(false);reset()}if(view!=='list')show('list');month=e.month;if(paged())limit=Math.max(limit,shown.indexOf(e)+1);draw();e.unfold();events.forEach(x=>x.li.classList.toggle('on',x===e));e.li.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});const a=e.li.querySelector('a');a.focus({preventScroll:true})};
+/* a link to one event shows it, whatever the filters or view were. An event that has ended is on the past events page. */
+const fromUrl=()=>{if(!location.hash.startsWith('#event-'))return;const e=byId.get(location.hash.slice(7));if(!e){location.replace('/calendar/past/'+location.hash);return}if(!shown.includes(e)){if(onlyMine)tab(false);reset()}if(view!=='list')show('list');month=e.month;if(paged())limit=Math.max(limit,shown.indexOf(e)+1);draw();e.unfold();events.forEach(x=>x.li.classList.toggle('on',x===e));e.li.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});const a=e.li.querySelector('a');a.focus({preventScroll:true})};
 addEventListener('hashchange',fromUrl);$('ocSoon').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();fromUrl()}});
 
 /* ---------- subscribe ---------- */

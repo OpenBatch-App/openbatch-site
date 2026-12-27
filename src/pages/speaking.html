@@ -77,8 +77,8 @@ audiences:
   <div class="tr-pad"><div class="in">
    <div class="aud-out" aria-live="polite">{% for a in audiences %}
     <div class="aud-p" id="aud-{{ loop.index }}" data-aud="{{ a.name }}">
-     <div><h4>What {{ a.name | lower }} would learn</h4><ul>{% for l in a.learn %}<li>{{ l }}</li>{% endfor %}</ul></div>
-     <div><h4>Talks that fit</h4><ol>{% for t in a.talks %}<li><span>{{ talks[t - 1] }}</span> <a class="ask" href="/speaking/#invite" data-topic="{{ t }}" aria-label="Request this talk: {{ talks[t - 1] | escape }}">Request this talk</a></li>{% endfor %}</ol></div>
+     <div><h3 class="ap-h">What {{ a.name | lower }} would learn</h3><ul>{% for l in a.learn %}<li>{{ l }}</li>{% endfor %}</ul></div>
+     <div><h3 class="ap-h">Talks that fit</h3><ol>{% for t in a.talks %}<li><span>{{ talks[t - 1] }}</span> <a class="ask" href="/speaking/#invite" data-topic="{{ t }}" aria-label="Request this talk: {{ talks[t - 1] | escape }}">Request this talk</a></li>{% endfor %}</ol></div>
     </div>{% endfor %}
    </div>
   </div></div>
