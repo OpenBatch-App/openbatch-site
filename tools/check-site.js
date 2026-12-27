@@ -59,7 +59,7 @@ const linked = new Set(['/', '/get-involved/', ...menu]);
 for (const [url, doc] of pages) for (const a of doc.querySelectorAll('main a[href^="/"]:not(.obf a)')) { const to = a.getAttribute('href').split(/[?#]/)[0]; if (to !== url) linked.add(to) }
 for (const u of map) if (!linked.has(u)) bad.push(`${u}  is not in the menu and no page links to it`);
 for (const app of ['map', 'platform', 'catalog']) if (!fs.readFileSync(path.join(OUT, app, 'index.html'), 'utf8').includes('aria-label="Main"')) bad.push(`/${app}/  has lost the site menu`);
-/* OpenTerms: only these fields may be public. A term is "defined" only with a reviewed entry in openTermsDefined.json, and an entry
+/* OpenTerminology: only these fields may be public. A term is "defined" only with a reviewed entry in openTermsDefined.json, and an entry
    needs a definition, a source, a reviewer and a review date. */
 const entries = require('../src/_data/openTermsDefined.json'), EF = ['id', 'definition', 'source', 'reviewer', 'reviewed', 'credit', 'link'];
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';

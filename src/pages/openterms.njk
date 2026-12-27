@@ -2,7 +2,7 @@
 layout: page.njk
 permalink: "/terms/"
 section: "openterms"
-title: "OpenTerms: The Language of Concrete"
+title: "OpenTerminology: The Language of Concrete"
 description: "Help OpenBatch document the language of concrete. Find a term, propose a definition or share how your crew uses it."
 image: "/img/pe-screeding.jpg"
 noindex: "yes"
@@ -13,7 +13,7 @@ scripts: ["openterms/terms.js"]
  <div class="pad"><div class="in">
   <div>
    <div class="eyebrow">Community pilot by OpenBatch</div>
-   <h1 id="h-ot" tabindex="-1">OpenTerms</h1>
+   <h1 id="h-ot" tabindex="-1">OpenTerminology</h1>
    <p class="pos">Concrete. Clearly defined.</p>
    <p class="lede">What do you call it on your crew? A finisher, an engineer and a lab technician may use the same word differently. Help us document the language of concrete, from the plant to the pour.</p>
    <div class="cta"><a class="btn lime" href="#contribute">Suggest a term</a><a class="btn line" href="#board">Browse the terms</a></div>
@@ -28,7 +28,7 @@ scripts: ["openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2><p class="lede">{% if termIndex.count.any %}{{ termIndex.count.defined }} defined and {{ termIndex.count.needed }} still need a definition.{% else %}These are names waiting for definitions. None has been reviewed yet.{% endif %} Find one you know and tell us what it means where you work.</p>
+  <div class="head"><h2 id="h-board">Concrete Terminology, from A to Z</h2><p class="lede">{% if termIndex.count.any %}{{ termIndex.count.defined }} defined and {{ termIndex.count.needed }} still need a definition.{% else %}These are names waiting for definitions. None has been reviewed yet.{% endif %} Find one you know and tell us what it means where you work.</p>
    <p class="tlink"><a href="/terms/needed/">See the terms that need a definition →</a></p></div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
@@ -71,10 +71,10 @@ scripts: ["openterms/terms.js"]
    <div class="ot-ask" id="otAsk"><b>This week’s question</b><p>When someone says a mix is sticky, what did you see under the tool?</p><small>Tell us your trade, region, the task and what you saw. An observation isn’t a diagnosis.</small><button class="btn lime" id="otAnswer" type="button" hidden>Answer this one</button></div>
    <h3>What happens next</h3>
    <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>Technical claims need a source. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only after review, and only with your permission. Your name and link go beside the entry if you ask for credit.</span></li></ol>
-   <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerms is an OpenBatch project. It is not a standard and does not replace one.</p>
+   <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerminology is an OpenBatch project. It is not a standard and does not replace one.</p>
   </div>
   <div>
-   <p class="formnote" id="otFallback">You can <a href="/get-involved/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerms” and your term.</p>
+   <p class="formnote" id="otFallback">You can <a href="/get-involved/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerminology” and your term.</p>
    <form class="form" id="otForm" novalidate hidden method="post" data-what="contribution" data-copy="Copy contribution" data-sent="Thanks. Your contribution was sent for editorial review. It isn’t public yet."{% if inquiry.key %} data-key="{{ inquiry.key }}" action="{{ inquiry.endpoint }}"{% endif %}>
     {% if inquiry.key %}<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
     <label class="full">What are you sending?<select id="ot-kind"><option>New term</option><option>Definition</option><option>Correction</option><option>Field example</option><option>Regional or translated usage</option><option>Reference</option><option>Volunteer to review</option></select></label>

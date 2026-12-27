@@ -1540,8 +1540,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(prefers-reduced-motion:reduce){.hx-c *{transition:none!important}.theater[open]{animation:none}}
 @media(max-width:520px){.theater .plyr__volume input,.theater .plyr__menu{display:none!important}.theater .plyr__volume{min-width:0!important;width:auto!important;max-width:none!important}.theater .plyr__progress__container{flex:1}}
 @media print{.hx{display:none}}
-/* ---------- OpenTerms: /terms/ (openterms/terms.js) and its strip on the home page ---------- */
-.ot-hero .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-bottom:clamp(40px,5vw,64px)}.hero.ot-hero h1{margin-top:12px;max-width:none}
+/* ---------- OpenTerminology: /terms/ (openterms/terms.js) and its strip on the home page ---------- */
+.ot-hero .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-bottom:clamp(40px,5vw,64px)}.hero.ot-hero h1{margin-top:12px;max-width:none}@media(max-width:480px){.hero.ot-hero h1{font-size:min(40px,9.2vw)}}
 .ot-word{background:var(--lime);color:#123B32;border-radius:14px;padding:26px 28px 28px;perspective:700px}.ot-word>p{margin:0;font-size:15px;font-weight:600}
 .ot-flip{min-height:128px;display:flex;flex-direction:column;justify-content:center;gap:6px}.ot-flip b{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}.ot-flip span{font-size:15.5px;color:#24473D}
 .ot-wbtns{display:flex;flex-wrap:wrap;gap:10px}
@@ -1597,7 +1597,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 @media(max-width:620px){.ot-list{grid-template-columns:minmax(0,1fr);gap:10px}.ot-word{padding:22px 20px 24px}.ot-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-5vw;padding:4px 5vw 8px;scrollbar-width:thin}.ot-chips .chip{flex:none}.ot-flip{min-height:112px}}
 @media(prefers-reduced-motion:reduce){.ot-list a,.ot-list i::after{transition:none}}
 
-/* ---------- OpenCalendar: /calendar/ (opencalendar/calendar.js). The hero, chips, dialog and form columns are OpenTerms styles ---------- */
+/* ---------- OpenCalendar: /calendar/ (opencalendar/calendar.js). The hero, chips, dialog and form columns are OpenTerminology styles ---------- */
 .oc-soon{background:var(--lime);color:#123B32;border-radius:14px;padding:24px 28px 16px}.oc-soon h2{font-size:22px}.oc-soon ul{list-style:none;margin:8px 0 0;padding:0}.oc-soon li+li{border-top:1px solid rgba(18,59,50,.28)}
 .oc-soon a{display:grid;gap:2px;padding:14px 0;text-decoration:none}.oc-soon b{font-size:18px;line-height:1.3}.oc-soon span{font-size:15px;color:#24473D}.oc-soon a:hover b{text-decoration:underline}.oc-soon a:focus-visible{outline:3px solid #123B32;outline-offset:3px}
 #ocQ,.oc-filters select,.oc-pick select{border:2px solid var(--graph);border-radius:8px;padding:11px 14px;background:#fff;color:#182523;font:500 17px "Noto Sans",Arial,sans-serif;width:100%;min-height:48px}

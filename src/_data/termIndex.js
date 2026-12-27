@@ -1,4 +1,4 @@
-/* OpenTerms, arranged for /terms/ and /terms/needed/: the terms in openTerms.json by first letter, with each discipline as a number
+/* OpenTerminology, arranged for /terms/ and /terms/needed/: the terms in openTerms.json by first letter, with each discipline as a number
    to keep the page small. A term is "requested" (needs a definition), "review" (someone sent one and an editor is checking it) or
    "defined" (its reviewed entry is in openTermsDefined.json). */
 const terms = require('./openTerms.json'), entries = new Map(require('./openTermsDefined.json').map(e => [e.id, e])), start = require('./openTermsStart.json');
@@ -14,5 +14,5 @@ module.exports = {
   byArea: areas.map(name => ({ name, slug: slug(name), ...count(terms.filter(t => t.discipline === name)),
     start: start.map(s => needed.find(t => t.slug === s)).filter(t => t && t.discipline === name) })),
   /* the lists people can download: every open term, then one list per discipline */
-  sheets: [{ file: 'openterms-needed', terms: needed }, ...areas.map(name => ({ file: 'openterms-needed-' + slug(name), terms: needed.filter(t => t.discipline === name) }))]
+  sheets: [{ file: 'openterminology-needed', terms: needed }, ...areas.map(name => ({ file: 'openterminology-needed-' + slug(name), terms: needed.filter(t => t.discipline === name) }))]
 };
