@@ -11,7 +11,12 @@ const names = new Map(require('./openTerms.json').map(t => [t.id, t]));
 /* the four small marks beside a term, in the order they are explained on /terms/. "ai" covers every definition AI wrote, credited or not. */
 const MARKS = [['community', 'Community', 'Written by a person'], ['discussed', 'Discussed', 'People have weighed in'], ['confirmed', 'Confirmed', 'Checked by a reviewer'], ['ai', 'AI', 'First draft']];
 /* industry lists our definitions follow, best source first. "basis" on an entry in openTermsAi.json names them; the wording is always our own. */
-const LISTS = { aci: { name: 'ACI', title: 'ACI Concrete Terminology (ACI CT-25), reworded', url: 'https://www.concrete.org' } };
+const LISTS = {
+  aci: { name: 'ACI', title: 'ACI Concrete Terminology (ACI CT-25), reworded', url: 'https://www.concrete.org' },
+  icri: { name: 'ICRI', title: 'ICRI Concrete Repair Terminology (2022), reworded', url: 'https://www.icri.org' }
+};
+/* "via" on an entry is the document its last list says the meaning comes from, such as ACI 562-21 */
+const credit = (k, last, via) => ({ key: k, ...LISTS[k], ...(last && via ? { title: LISTS[k].title.replace(', reworded', `, citing ${via}, reworded`) } : {}) });
 const markOf = (v, votes) => v.reviewed ? 'confirmed' : v.provenance !== 'ai_research' ? 'community' : votes?.total ? 'discussed' : 'ai';
 const USAGE = { standardized: 'Standard term', technical_common: 'Common technical use', trade_field: 'Field use', regional: 'Regional use', product_specific: 'Product use', unverified: 'Not confirmed' };
 const REL = { related: 'Related', broader: 'Wider term', narrower: 'Narrower term', often_confused_with: 'Not the same as' };
@@ -25,7 +30,7 @@ const entries = published.entries.map(e => {
     sources: v.sources.map(s => ({ ...s, accessedOn: day(s.accessed) })), history: (e.history || []).map(h => ({ ...h, createdOn: day(h.created) })), title: `${t?.term}: Concrete Term`, description: cut(`${t?.term}: ${v.definition}`, 160) };
 });
 const byId = Object.fromEntries(entries.map(e => [e.id, e])), ai = drafts.entries.filter(d => !byId[d.id] && names.has(d.id));
-for (const d of ai) byId[d.id] = { id: d.id, definition: d.definition, sources: d.sources || [], basis: Object.keys(LISTS).filter(k => d.basis?.includes(k)).map(k => ({ key: k, ...LISTS[k] })), mark: 'ai' };
+for (const d of ai) byId[d.id] = { id: d.id, definition: d.definition, sources: d.sources || [], basis: Object.keys(LISTS).filter(k => d.basis?.includes(k)).map((k, i, all) => credit(k, i === all.length - 1, d.via)), mark: 'ai' };
 for (const e of Object.values(byId)) e.markName = MARKS.find(m => m[0] === e.mark)[1];
 const on = !!(service.url && service.key);
 module.exports = { practice, service: on ? service : null, desk: on ? ['desk'] : [], entries, byId, refreshed: published.refreshed,
