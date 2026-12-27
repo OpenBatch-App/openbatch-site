@@ -4,18 +4,19 @@ section: "open-scm"
 title: "OpenSCM: Take Your Cement Replacement to the Field"
 description: "Make a supplementary cementitious material? OpenBatch helps lab-tested SCMs find a project, then documents the pour, the tests and what the crew says."
 image: "/img/pe-screeding.jpg"
-scripts: []
+scripts: ["home-scene/scene.js", "scm-scene/scene.js", "scm-lens/load.js", "scm-story/scene.js"]
 ---
+{% from "scm-icons.njk" import icon %}
 <section class="hero" aria-labelledby="h-os">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
-  <div class="fhero">
+  <div class="fhero as-hero">
    <div>
     <div class="eyebrow">OpenSCM</div>
     <h1 id="h-os" tabindex="-1" style="margin-top:12px;max-width:18ch">Take your SCM from the lab to the jobsite</h1>
     <p class="lede">Do you make a supplementary cementitious material, the kind that replaces part of the cement? We’ll help you look for a project, then record how it works in a crew’s hands.</p>
     <div class="cta"><a class="btn lime" href="/get-involved/?for=scm#join">Tell us about your material</a><a class="btn line" href="#materials">See the materials</a></div>
    </div>
-   <figure class="fhero-ph"><img src="/img/pe-screeding.jpg" alt="A concrete crew works along the edge of a freshly placed pavement at Point Edwards Place" width="1333" height="1000" fetchpriority="high" style="object-position:50% 62%"><figcaption>Placing a slag-based concrete at Point Edwards, October 2026</figcaption></figure>
+   <figure class="as-fig" id="scmScene"><div class="as-view"><svg role="img" aria-label="Animated illustration in five steps. The maker of a new SCM tests it in a lab. The maker hands sacks of it and the lab results to OpenBatch. A crew finishes a slab made with it while someone keeps the record. The finisher tells the maker how it went. The lab tests and the field test are joined in one report and shared with others." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><small>Illustration</small></div><figcaption class="as-tabs sm-tabs" role="group" aria-label="Choose a step"><button type="button" aria-pressed="true">Lab work</button><button type="button" aria-pressed="false">Handoff</button><button type="button" aria-pressed="false">Field trial</button><button type="button" aria-pressed="false">Feedback</button><button type="button" aria-pressed="false">Share it</button></figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -24,10 +25,13 @@ scripts: []
  <div class="in">
   <div class="head"><h2 id="h-os-f">What a lab report can’t tell you</h2><p class="lede">Cylinders show how strong a mix gets. They don’t show whether a crew can place it, finish it and want to use it again.</p></div>
   <div class="sc-pair">
-   <div class="panel"><h3>What you may already have</h3><ul><li>Chemistry, fineness and reactivity</li><li>Strength at set ages</li><li>Shrinkage, salt and freeze-thaw results</li><li>Trial batches in a small mixer</li></ul></div>
-   <div class="panel sc-field"><h3>What a pour adds</h3><ul><li>How it batches at a working plant, and how it arrives</li><li>How it pumps, screeds, bleeds and closes</li><li>How long the crew has to finish, in that day’s weather</li><li>What the finishers say they’d change</li><li>Tests on the concrete that was really placed</li></ul></div>
+   <div class="panel sc-shot"><div class="sc-stage " data-stage="lab" role="img" aria-label="Illustration: a testing machine presses a concrete cylinder until it cracks"></div><div><h3>The lab has shown</h3><ul class="sc-list"><li>Chemistry, fineness and reactivity</li><li>Strength at set ages</li><li>Shrinkage, salt and freezing</li></ul></div></div>
+   <div class="panel sc-shot sc-field"><div class="sc-stage " data-stage="pour" role="img" aria-label="Illustration: a crew finishes a slab while each question a pour can answer comes up in turn"></div><div><h3>Only a pour can show</h3><ul class="sc-list" id="pourList"><li>How it batches and travels</li><li>How it pumps, screeds and closes</li><li>How long the crew has, in that day’s weather</li><li>What the finishers would change</li><li>How the placed concrete tests</li></ul></div></div>
   </div>
-  <div class="ob-summary sc-proof"><div><h3>It has happened on a real road</h3><p>Minnesota’s transportation department paved five lower-carbon test sections beside a standard mix in September 2024. Three of the five were harder to place and finish and needed changes on the day. The workability test used on site hadn’t predicted which ones would give trouble. <a href="https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=39173702" target="_blank" rel="noopener">Read the MnROAD report (PDF)</a></p></div></div>
+  <div class="sc-road"><div class="sc-stage " data-stage="road" role="img" aria-label="Illustration: six pavement sections are paved one after another. One is the standard mix. Of the five lower-carbon mixes, three are marked as harder to place and finish and two are not."></div>
+   <div class="sc-roadtext"><h3>It has happened on a real road</h3><p>Minnesota paved five lower-carbon mixes beside a standard one in September 2024. <b>Three of the five were harder to place and finish.</b> The workability test used on site hadn’t predicted which. <a href="https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=39173702" target="_blank" rel="noopener">Read the MnROAD report (PDF)</a></p><p class="sm mut">The drawing shows the count, not the order of the sections on the road.</p></div>
+   <ul class="sc-key"><li><svg width="34" height="30" viewBox="-29 -26 58 50" aria-hidden="true"><path d="M0 -24L27 22H-27z" fill="#F2B84B" stroke="#123B32" stroke-width="3" stroke-linejoin="round"/><path d="M0 -8V6M0 14V14.5" stroke="#123B32" stroke-width="5" stroke-linecap="round"/></svg><span><b>3</b> mixes that were harder to place and finish</span></li><li><svg width="34" height="34" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#BDEB73" stroke="#123B32" stroke-width="1.6"/><path d="M-3.6 .3L-1 3L3.8 -2.8" fill="none" stroke="#123B32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>2</b> that weren’t</span></li></ul></div>
+  <button class="sc-still sc-pause" type="button" hidden>Pause motion</button>
  </div>
 </section>
 
@@ -39,27 +43,28 @@ scripts: []
    <li class="gi-card tl-card">{{ m.picture | safe }}<h3>{{ m.name }}</h3><p>{{ m.card }}</p><a href="/open-scm/{{ m.id }}/">Read the profile<span aria-hidden="true"> →</span></a></li>
 {%- endfor %}
   </ul>
+  <button class="sc-still sc-pause" type="button" hidden>Pause motion</button>
   <p class="gi-note">These are types of material, not approved products. The pictures are drawings, not photographs. Working on a complete cement instead? See the <a href="/research/binders/">binder profiles</a>.</p>
  </div>
 </section>
 
 <section class="band" id="trial" aria-labelledby="h-os-t">
- <div class="in two">
-  <div>
-   <h2 id="h-os-t">How a field trial would work</h2>
-   <ol class="ob-process sc-steps">
-    <li><h3>Show us what you know</h3><p>We go through your lab results and safety information with you, and list what’s missing.</p></li>
-    <li><h3>Look for the right project</h3><p>We look for a producer, an owner and a crew who need this kind of concrete. A sidewalk or a slab on the ground is a better start than a structure.</p></li>
-    <li><h3>Agree on the plan first</h3><p>That covers the comparison mix, the tests, who pays for what, when to stop and what can be published. The owner and the project’s engineer approve the concrete.</p></li>
-    <li><h3>Place it and write it all down</h3><p>We record the batch, the weather, the timing, the tests and what the crew saw, good or bad.</p></li>
-    <li><h3>Get your report, then do it again</h3><p>You get the full record. We publish what everyone agreed to share. A second pour, somewhere else, shows whether it holds up.</p></li>
-   </ol>
+ <div class="in">
+  <div class="head"><h2 id="h-os-t">How a field trial would work</h2><p class="lede">Follow the sacks from your lab results to a report you can use.</p></div>
+  <div class="sc-trip"><div class="sc-stage sc-drive" data-stage="drive" aria-hidden="true"></div>
+   <ol>
+    <li><div class="sc-stage" data-stage="know" aria-hidden="true"></div><h3>Show us what you know</h3><p>We go through your lab results and safety information, and list what’s missing.</p></li>
+    <li><div class="sc-stage" data-stage="find" aria-hidden="true"></div><h3>Look for the right project</h3><p>A producer, an owner and a crew who need it. A sidewalk or ground slab comes before a structure.</p></li>
+    <li><div class="sc-stage" data-stage="agree" aria-hidden="true"></div><h3>Agree on the plan first</h3><p>The comparison mix, the tests, who pays, when to stop and what gets published. The owner and engineer approve the concrete.</p></li>
+    <li><div class="sc-stage" data-stage="place" aria-hidden="true"></div><h3>Place it and write it down</h3><p>The batch, the weather, the timing, the tests and what the crew saw, good or bad.</p></li>
+    <li><div class="sc-stage" data-stage="report" aria-hidden="true"></div><h3>Get your report, then repeat</h3><p>You get the full record. We publish what everyone agreed to share. A second pour shows whether it holds up.</p></li>
+   </ol></div>
+  <button class="sc-still sc-pause" type="button" hidden>Pause motion</button>
+  <div class="sc-swap">
+   <div class="panel"><h3>What we’d ask of you</h3><ul><li>{{ icon("lab") }}<span>Lab results you’re able to share</span></li><li>{{ icon("safety") }}<span>A safety data sheet</span></li><li>{{ icon("sacks") }}<span>Enough of the same material for a pour</span></li><li>{{ icon("agree") }}<span>An agreement that weak results get reported too</span></li></ul></div>
+   <div class="panel sc-field"><h3>What you’d get back</h3><ul><li>{{ icon("record") }}<span>A dated record of the batch and the pour</span></li><li>{{ icon("tests") }}<span>Fresh and hardened test results</span></li><li>{{ icon("voice") }}<span>Crew feedback, in their own words</span></li><li>{{ icon("next") }}<span>What to fix or test next</span></li></ul></div>
   </div>
-  <div class="ob-boxes">
-   <div class="ob-summary"><div><h3>What you’d get back</h3><ul><li>A dated record of the batch and the pour</li><li>Fresh and hardened test results</li><li>Crew feedback, in their own words</li><li>A list of what to fix or test next</li></ul></div></div>
-   <div class="ob-summary"><div><h3>What we’d ask of you</h3><ul><li>Lab results you’re able to share</li><li>A safety data sheet</li><li>Enough of the same material for a pour</li><li>An agreement, made up front, that weak results get reported too</li></ul></div></div>
-   <div class="ob-summary"><div><h3>Where this stands</h3><p>OpenSCM is new, and no outside material has been through it yet. The method comes from our own first pour, a slag-based pavement at Point Edwards. <a href="/field/">Read that field record</a></p></div></div>
-  </div>
+  <p class="gi-note"><b>Where this stands:</b> OpenSCM is new, and no outside material has been through it yet. The method comes from our own first pour, a slag-based pavement at Point Edwards. <a href="/field/">Read that field record</a></p>
  </div>
 </section>
 

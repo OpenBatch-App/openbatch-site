@@ -199,11 +199,16 @@ const picture = kind => {
     if (Math.hypot(x - 180, y - 75) > 80) continue;
     bits.push(shape(kind === 'new' ? kinds[Math.floor(r() * 4)] : kind, x + (r() - .5) * step * .24, y + (r() - .5) * step * .24, size * (.78 + r() * .3), r() > .45 ? a : b));
   }
-  return `<svg class="tl-pic" viewBox="0 0 360 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="lens-${kind}"><circle cx="180" cy="75" r="62"/></clipPath></defs><rect width="360" height="150" fill="${bg}"/><path d="M226 119l44 40" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><circle cx="180" cy="75" r="62" fill="#fff"/><g clip-path="url(#lens-${kind})" stroke="${INK}" stroke-width="${kind === 'fume' ? 1 : 1.8}" stroke-linejoin="round">${bits.join('')}</g><circle cx="180" cy="75" r="62" fill="none" stroke="${INK}" stroke-width="7"/></svg>`;
+  return `<span class="tl-pic sc-lens" data-lens="${kind}"><svg viewBox="0 0 360 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="lens-${kind}"><circle cx="180" cy="75" r="62"/></clipPath></defs><rect width="360" height="150" fill="${bg}"/><path d="M226 119l44 40" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><circle cx="180" cy="75" r="62" fill="#fff"/><g clip-path="url(#lens-${kind})" stroke="${INK}" stroke-width="${kind === 'fume' ? 1 : 1.8}" stroke-linejoin="round">${bits.join('')}</g><circle cx="180" cy="75" r="62" fill="none" stroke="${INK}" stroke-width="7"/></svg></span>`;
 };
+
+/* the small moving drawing beside each entry of `does`, chosen by its heading (src/_includes/scm-icons.njk) */
+const ICON = { Strength: 'strength', 'Strength in concrete': 'strength', 'Strength in mortar': 'strength', Heat: 'heat', Durability: 'salt', Salt: 'salt', 'Alkali-silica reaction': 'crack', Color: 'color', Workability: 'slump',
+  Bleeding: 'bleed', Water: 'water', Winter: 'winter', Finishing: 'finish', Reactivity: 'react', 'Plant ashes': 'plant', 'Recovered concrete fines': 'rubble', 'Rock dust': 'rock' };
+const icon = (m, h) => { if (!ICON[h]) throw new Error(`scm.js: no drawing for "${h}" in ${m.id}; add one to ICON and scm-icons.njk`); return ICON[h] };
 
 module.exports = list.map(m => {
   const keys = [...new Set([...(m.whatSrc || []), ...m.does.flatMap(d => d[2]), ...(m.offersSrc || []), ...(m.watchSrc || []), ...m.specSrc])];
   const ref = ks => (ks || []).map(k => { if (!SRC[k]) throw new Error(`scm.js: ${m.id} names an unknown source "${k}"`); return keys.indexOf(k) + 1 }).sort((x, y) => x - y);
-  return { ...m, picture: picture(m.art), sources: keys.map(k => SRC[k]), refs: { what: ref(m.whatSrc), does: m.does.map(d => ref(d[2])), offers: ref(m.offersSrc), watch: ref(m.watchSrc), spec: ref(m.specSrc) } };
+  return { ...m, picture: picture(m.art), icons: m.does.map(d => icon(m, d[0])), sources: keys.map(k => SRC[k]), refs: { what: ref(m.whatSrc), does: m.does.map(d => ref(d[2])), offers: ref(m.offersSrc), watch: ref(m.watchSrc), spec: ref(m.specSrc) } };
 });

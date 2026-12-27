@@ -3,8 +3,10 @@ pagination: { data: scm, size: 1, alias: m, addAllPagesToCollections: true }
 permalink: "/open-scm/{{ m.id }}/"
 section: "open-scm"
 image: "/img/pe-screeding.jpg"
+scripts: ["scm-lens/load.js"]
 eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.description | safe }}" }
 ---
+{% from "scm-icons.njk" import icon %}
 {% macro refs(list) %}{% for n in list %}<a class="sc-ref" href="#source-{{ n }}" aria-label="Source {{ n }}">{{ n }}</a>{% endfor %}{% endmacro %}
 <section class="hero" aria-labelledby="h-sm">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -15,7 +17,7 @@ eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.descriptio
     <p class="lede">{{ m.card }}</p>
     <div class="cta"><a class="btn lime" href="/get-involved/?for=scm#join">Make or supply this? Contact us</a><a class="btn line" href="/open-scm/#trial">How a trial works</a></div>
    </div>
-   <figure class="sc-big">{{ m.picture | safe }}<figcaption>Illustration, not to scale</figcaption></figure>
+   <figure class="sc-big">{{ m.picture | safe }}<figcaption><span>Illustration, not to scale<span class="sc-hint">. Move over it to look around</span></span><button class="sc-still" type="button" hidden>Pause motion</button></figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -26,7 +28,7 @@ eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.descriptio
   <h2 class="sc-h">What it does in concrete</h2>
   <dl class="sc-does">
 {%- for d in m.does %}
-   <div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}{{ refs(m.refs.does[loop.index0]) }}</dd></div>
+   <div>{{ icon(m.icons[loop.index0]) }}<dt>{{ d[0] }}</dt><dd>{{ d[1] }}{{ refs(m.refs.does[loop.index0]) }}</dd></div>
 {%- endfor %}
   </dl>
  </div>
