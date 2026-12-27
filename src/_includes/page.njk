@@ -41,6 +41,7 @@
 
 {% include "footer.html" %}
 <script src="/assets/site.js?v={{ build.js }}"></script>
+<script src="/footer-menu/vendor/details-utils.js" defer></script>
 {% if section == "constructability" %}<script src="/assets/scorecard.js?v={{ build.scorecard }}"></script>
 {% endif %}{% for s in scripts %}<script src="/{{ s }}" defer></script>
 {% endfor %}</body>

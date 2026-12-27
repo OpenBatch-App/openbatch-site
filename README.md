@@ -17,6 +17,7 @@ Static website for OpenBatch, built with [Eleventy](https://github.com/11ty/elev
 
 - `src/_includes/linkedin-icon.html` and `youtube-icon.html` are the LinkedIn and YouTube icons from Bootstrap Icons (MIT, https://github.com/twbs/icons), unmodified in shape. The addresses are `linkedin` and `youtube` in `src/_data/site.json`.
 - `src/_data/menu.json` is the one list behind the header menu, the phone menu and the footer. `tools/site-menu.js` puts the same six tabs on OpenMap, the Platform and the fact catalog. The build fails if a page in the sitemap is not in the menu and no page links to it.
+- `footer-menu/vendor/details-utils.js` is details-utils 3.0.0 (MIT, https://github.com/zachleat/details-utils), unmodified. It keeps the footer lists open on computers and folds them on phones. To fold them everywhere, set `data-lists="always"` and `force-close` with no value on `<details-utils>` in `src/_includes/footer.html`, and remove `force-open`.
 - Search: `npm run build` runs Pagefind 1.6.0 (MIT, https://github.com/Pagefind/pagefind) over the finished pages. The home page search box and `/search/` (`site-search/search.js`) read that index in the visitor's browser. A page is searchable through `data-pagefind-body`, which `page.njk` adds.
 - Links to sections that left the home page are forwarded by `src/_includes/old-links.js`.
 - `home-scene/` holds the home page scripts: `scene.js` (the small animation) and `motion.js` (scroll and chart motion, off when the device asks for reduced motion).

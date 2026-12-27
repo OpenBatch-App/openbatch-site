@@ -233,3 +233,6 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add'
  const a=at.get([...at.keys()].find(s=>seen.has(s)))||null;if(a===now)return;if(now)now.removeAttribute('aria-current');now=a;if(!a)return;
  a.setAttribute('aria-current','location');bar.scrollLeft=a.offsetLeft-bar.offsetLeft-24},{rootMargin:'-30% 0px -69% 0px'});
 at.forEach((a,s)=>s&&io.observe(s))}}
+/* the footer lists don't fold on computers, so their headings aren't stops for the Tab key there */
+{const f=document.querySelector('.fmenu'),wide=window.matchMedia('(min-width:641px)'),stops=()=>f.querySelectorAll('summary').forEach(s=>wide.matches&&f.dataset.lists!=='always'?s.tabIndex=-1:s.removeAttribute('tabindex'));
+if(f){stops();wide.addEventListener('change',stops)}}
