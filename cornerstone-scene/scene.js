@@ -1,4 +1,4 @@
-/* Home page, "Cornerstone organizations": one pour passes through the four organizations, left to right, in a 16 s loop.
+/* Home page, "Foundational organizations": one pour passes through the four organizations, left to right, in a 16 s loop.
    Cement is lifted into the plant, the plant fills a buggy, the buggy feeds the crew placing the slab, and finishers follow.
    The stones that carry the logos drop into place under it first, then the work lights come on one after another.
    Wide screens see the whole scene; on narrower ones the view follows the concrete. Choosing a stone jumps to its part.
