@@ -48,6 +48,9 @@ scripts: ["opencalendar/calendar.js"]
     <div class="oc-view" role="group" aria-label="View"><button type="button" id="ocList" aria-pressed="true">List</button><button type="button" id="ocMonth" aria-pressed="false">Month</button></div></div>
    <div class="ot-chips oc-months" id="ocMonths" role="group" aria-label="Month"></div>
   </div>
+{%- if calendar.past.length %}
+  <p class="oc-past"><a href="/calendar/past/">See past events</a></p>
+{%- endif %}
   <div id="ocRows">
 {%- for m in calendar.months %}
    <section class="oc-m" data-month="{{ m.id }}" aria-labelledby="m-{{ m.id }}"><h3 id="m-{{ m.id }}" tabindex="-1">{{ m.name }}</h3><ul>
