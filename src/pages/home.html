@@ -4,7 +4,7 @@ section: "home"
 fullTitle: "OpenBatch | Low-carbon concrete, tested in the field"
 description: "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites and publish the results."
 image: "/img/pe-screeding.jpg"
-scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "results-scene/scene.js", "home-scene/motion.js", "film-theater/theater.js", "home-scene/finder.js"]
+scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "results-scene/scene.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad"><div class="in hgrid">
@@ -103,20 +103,36 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
   <div class="head"><h2 id="h-proj">Field projects</h2><p class="lede">One project is complete and the next is planned. Each entry lists the mix, who made and placed it, and where testing stands.</p></div>
   <!-- One <article class="proj"> per completed project. When Phase II is placed, copy the article. -->
   <article class="proj">
-   <figure class="photo"><img src="/img/pe-mixing.jpg" alt="A lifted supersack of dry material over the BlendPlants mobile plant, with a conveyor feeding a tracked buggy at Point Edwards" width="900" height="678" loading="lazy"><figcaption>Mixing beside the pour at Point Edwards</figcaption></figure>
-   <div class="projtx">
-    <p class="projst">Placed October 2, 2026</p>
-    <h3>Point Edwards Place, Phase I</h3>
-    <p class="projloc">Woodway, Washington</p>
-    <dl>
-     <div><dt>Work</dt><dd>1,860 ft² of roadway pavement, the baseline for later trials</dd></div>
-     <div><dt>Mix</dt><dd>Sulfated slag cement concrete, with cement technology from Amrize</dd></div>
-     <div><dt>Made by</dt><dd>BlendPlants, mixed on site from dry materials</dd></div>
-     <div><dt>Crew</dt><dd>Placed by GLY Construction, finished by Local 528</dd></div>
-     <div><dt>Testing</dt><dd>Tested by MTC Inc. Results are reported, and several figures are still under review.</dd></div>
-     <div><dt>Carbon</dt><dd>Being reconciled. No reduction is claimed yet.</dd></div>
-    </dl>
-    <a class="btn dark" href="/field/">Open the project record</a>
+   <div class="pj-ph">
+    <figure class="photo" id="pjPhoto"><div class="pj-shot"><img src="/img/pe-onsite.jpg" srcset="/img/pe-onsite-800.jpg 800w, /img/pe-onsite.jpg 1420w" sizes="(max-width:1200px) 94vw, 830px" data-full="/img/pe-blendplant.jpg" alt="A telehandler holds a white supersack of dry material over the hopper of a BlendPlants E015 mobile plant. The plant’s discharge belt drops fresh concrete through a black chute into a tracked Canycom buggy." width="1420" height="1010" loading="lazy">
+     {# Callout positions are in pixels of the 1420 x 1010 photograph. If the photograph is cropped again, move them. #}
+     <svg class="pj-lines" viewBox="0 0 1420 1010" aria-hidden="true"><g><path d="M690 230H935"/><circle cx="935" cy="230" r="8"/></g><g><path d="M520 350H760V600"/><circle cx="760" cy="600" r="8"/></g><g><path d="M425 470V650"/><circle cx="425" cy="650" r="8"/></g></svg>
+     <span class="pj-mk" aria-hidden="true" style="--lx:690;--ly:230;--tx:965;--ty:300"><i>1</i><b>Dry material feed</b></span>
+     <span class="pj-mk" aria-hidden="true" style="--lx:520;--ly:350;--tx:760;--ty:560"><i>2</i><b>On-site mixing</b></span>
+     <span class="pj-mk" aria-hidden="true" style="--lx:520;--ly:470;--tx:420;--ty:655"><i>3</i><b>Discharge to the buggy</b></span></div>
+     <figcaption>Mixing beside the pour at Point Edwards</figcaption></figure>
+    <ol class="pj-key">
+     <li><i aria-hidden="true">1</i><p><b>Dry material feed</b>A lift holds a bulk sack of dry material over the plant’s hopper.</p></li>
+     <li><i aria-hidden="true">2</i><p><b>On-site mixing</b>The BlendPlants mobile plant mixes the concrete beside the pour.</p></li>
+     <li><i aria-hidden="true">3</i><p><b>Discharge to the buggy</b>A belt carries the fresh concrete up and drops it into a tracked buggy.</p></li>
+    </ol>
+   </div>
+   <div class="pj-tx">
+    <div class="pj-top"><p class="pj-eye">Phase I · Field placement</p><h3>Point Edwards Place</h3><p class="pj-loc"><span>Woodway, Washington</span> <span>October 2, 2026</span></p></div>
+    <div class="pj-in">
+     <p class="pj-story">Sulfated slag cement concrete, mixed on site beside the pour and placed as roadway pavement. This first placement provides the baseline for later trials.</p>
+     {# Icons: Lucide (lucide.dev), ISC License #}
+     <dl class="pj-facts">
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4" /><path d="M12 5V3" /><path d="M12 9v3" /><path d="M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z" /></svg><dt>Application</dt><dd>Roadway pavement</dd></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></svg><dt>Cement technology</dt><dd>Sulfated slag cement</dd></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 10.27 7 3.34" /><path d="m11 13.73-4 6.93" /><path d="M12 22v-2" /><path d="M12 2v2" /><path d="M14 12h8" /><path d="m17 20.66-1-1.73" /><path d="m17 3.34-1 1.73" /><path d="M2 12h2" /><path d="m20.66 17-1.73-1" /><path d="m20.66 7-1.73 1" /><path d="m3.34 17 1.73-1" /><path d="m3.34 7 1.73 1" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="8" /></svg><dt>Production</dt><dd>Mixed on site</dd></div>
+     </dl>
+     <a class="btn dark" href="/field/">Explore the project record<span aria-hidden="true">→</span></a>
+    </div>
+   </div>
+   <div class="pj-foot">
+    <dl><div><dt>Testing</dt><dd>Results are reported, and several figures are still under review.</dd></div><div><dt>Carbon accounting</dt><dd>Reconciliation is in progress. No reduction is claimed yet.</dd></div></dl>
+    <p class="pj-credit">Cement technology from Amrize. Made by BlendPlants, placed by GLY Construction, finished by Local 528 and tested by MTC Inc.</p>
    </div>
   </article>
   <div class="gl-top"><h3 class="glance">Phase I at a glance</h3><p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p></div>
