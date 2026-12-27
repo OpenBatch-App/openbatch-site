@@ -64,6 +64,16 @@ Static website for OpenBatch, built with [Eleventy](https://github.com/11ty/elev
 
 The Join and Speaking forms send through Web3Forms, using the access key in `src/_data/inquiry.json`. The key is an alias for the general inquiries inbox and is meant to be public. If the key is empty, or a send can't be confirmed, the forms offer an email draft instead. Contact addresses are assembled in the browser only when a visitor clicks an email button, so they never appear in the page source. The site has no server of its own.
 
+## OpenFieldVoice (`/field-voice/`)
+
+`field-voice/` is a phone app for crews: how a load handled and finished, a pour clock, photos, a voice note and an end-of-pour review. It is plain files with no build step and no server. It is separate from the Field Record app, which is the full record kept by one trained person, but its pour clock uses the same event names.
+
+- `core/model.js` holds the questions, the sample trials, the record format, the checks and the counting rules. `node --test tools/field-voice.test.mjs` tests them. `core/store.js` keeps notes in the browser, `photo.js` covers private parts of a photo and saves a new copy without the original's location data, and `app.js` draws the screens.
+- Every trial in it is made up. A trial code says which pour a note is about. It is never a password, and must never open private records.
+- Notes never leave the phone unless the person saves a copy. Never show a note as sent, reviewed or published until a real service has confirmed it.
+- `card.html` is the sample trial card with its QR code. It uses the qrcode-generator copy in `vendor/` (MIT).
+- Raise `VERSION` in `sw.js` whenever a file in the folder changes.
+
 ## OpenBatch Platform (`/platform/`)
 
 `platform/index.html` is the public build of the OpenBatch Platform, served at https://openbatch.app/platform/. It runs entirely from this repository: React 18 and React DOM (MIT), htm (Apache-2.0) and qrcode-generator (MIT) are vendored in `platform/vendor/`, and there is no build step, backend or Claude dependency. Its own routes use the hash (`/platform/#lab`, `/platform/#recon/RV-03`) and are independent of the site's own addresses.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenFieldVoice sample trial card</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#E8E7DF;color:#182523;font:17px/1.5 "Noto Sans",Arial,sans-serif}
+nav{max-width:560px;margin:auto;padding:20px 16px 0}nav a{color:#123B32;font-weight:700;display:inline-block;padding:10px 0;text-underline-offset:4px}
+.card{max-width:528px;margin:12px auto 24px;background:#fff;border:2px solid #123B32;border-radius:14px;overflow:hidden}
+.card header{background:#123B32;color:#fff;padding:22px 26px}.card h1{margin:0;font-size:34px;line-height:1.1}.card header p{margin:6px 0 0;color:#DDE6E2}
+.card main{padding:24px 26px;display:grid;gap:18px;justify-items:center;text-align:center}
+.card svg{width:min(100%,280px);height:auto}.code{font-size:32px;font-weight:800;line-height:1.2}.card p{margin:0}
+.note{max-width:528px;margin:0 auto 40px;padding:0 16px}
+@media print{body{background:#fff}nav,.note{display:none}.card{margin:0 auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Back to OpenFieldVoice</a></nav>
+<div class="card">
+ <header><h1>How did the concrete handle?</h1><p>Tell the people studying this mix.</p></header>
+ <main>
+  <div id="qr"></div>
+  <div><p>Or enter this code</p><p class="code">SAMPLE-001</p></div>
+  <p>No name and no account. Your notes stay on your phone.<br><b>Step away from equipment and traffic first.</b></p>
+ </main>
+</div>
+<p class="note">This is a sample for a made-up trial. The QR code points to openbatch.app/field-voice/, which isn’t published yet, so scanning it won’t open the app for now.</p>
+<script src="vendor/qrcode.js"></script>
+<script>
+const q=qrcode(0,'M');q.addData('https://openbatch.app/field-voice/?card=SAMPLE-001');q.make();
+document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true,alt:'QR code for sample trial 001',title:''});
+</script>
+</body>
+</html>
