@@ -1730,3 +1730,4 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 /* OpenGrants */
 .og-roles .panel svg{color:var(--em);margin-bottom:14px}.og-roles .panel p{margin:10px 0 0;text-wrap:pretty}
 .og-roles .og-join{background:var(--bg);border-color:var(--em)}
+.og-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}

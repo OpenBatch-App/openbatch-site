@@ -4,20 +4,20 @@ section: "open-grants"
 title: "OpenGrants: Volunteer to Help Fund Low-Carbon Concrete"
 description: "Volunteer grant writers, researchers and reviewers wanted. Help OpenBatch find and apply for the funding that takes low-carbon concrete research to the jobsite."
 image: "/img/pe-screeding.jpg"
-scripts: []
+scripts: ["home-scene/scene.js", "grant-scene/scene.js"]
 ---
 {# Icons: Lucide (lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors #}
 {% macro icon(paths) %}<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ paths | safe }}</svg>{% endmacro %}
 <section class="hero" aria-labelledby="h-og">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
-  <div class="fhero">
+  <div class="fhero as-hero">
    <div>
     <div class="eyebrow">OpenGrants</div>
     <h1 id="h-og" tabindex="-1" style="margin-top:12px;max-width:20ch">Help fund <span style="white-space:nowrap">low-carbon</span> concrete</h1>
     <p class="lede">We’re building a volunteer team to find grants and write strong applications, so more low-carbon concrete can be placed, tested and shared openly.</p>
     <div class="cta"><a class="btn lime" href="/get-involved/?for=grants#join">Volunteer</a><a class="btn line" href="#roles">See the roles</a></div>
    </div>
-   <figure class="fhero-ph"><img src="/img/pe-screeding.jpg" alt="Crew screeding fresh concrete at Point Edwards Place" fetchpriority="high"><figcaption>Point Edwards Place, October 2026. Funding would help pay for the next trials.</figcaption></figure>
+   <figure class="as-fig" id="grantScene"><div class="as-view"><svg role="img" aria-label="Animated illustration of how a grant application comes together. Volunteers look through grant notices until one fits. They write the application with a mason who brings the jobsite record. Two reviewers check it and correct the budget. If it is funded, a crew places a new test slab and records the pour." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><small>Illustration</small></div><figcaption class="as-tabs og-tabs" role="group" aria-label="Choose a step"><button type="button" aria-pressed="true">Find it</button><button type="button" aria-pressed="false">Write it</button><button type="button" aria-pressed="false">Check it</button><button type="button" aria-pressed="false">If it’s funded</button></figcaption></figure>
   </div>
  </div></div>
 </section>
@@ -55,7 +55,7 @@ scripts: []
     <li><h3>Find a grant that fits</h3><p>We read the official notice and confirm who is allowed to apply before anyone starts writing.</p></li>
     <li><h3>Write it together</h3><p>Volunteers and technical contributors work out the question, the tasks, the budget and the schedule.</p></li>
     <li><h3>Check every claim</h3><p>Each number is checked against the record. The authorized applicant makes the final decision to submit.</p></li>
-    <li><h3>Share the results</h3><p>If a grant is awarded, we track what was promised and publish what the award terms allow.</p></li>
+    <li><h3>Do the work and share it</h3><p>If a grant is awarded, we run the trial, track what was promised and publish what the award terms allow.</p></li>
    </ol>
   </div>
   <div class="ob-boxes">
