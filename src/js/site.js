@@ -241,6 +241,8 @@ document.querySelectorAll('a[data-cat]').forEach(a=>a.addEventListener('click',e
 const ask=new URLSearchParams(location.search),sel=$('#f-cat'),ts=$('#f-topic');
 if([...sel.options].some(o=>o.value&&o.value===ask.get('for'))){sel.value=ask.get('for');sel.dispatchEvent(new Event('change'))}
 if([...ts.options].some(o=>o.value&&o.value===ask.get('ref')))ts.value=ask.get('ref');
+/* an idea picked on /widgets/ starts the message; it is kept in this tab only, never in the address */
+try{const w=sessionStorage.getItem('obIdea'),m=$('#f-msg');if(w&&ask.get('for')==='general'){sessionStorage.removeItem('obIdea');if(!m.value)m.value='Widget idea: '+w+'\n\nHow we work it out now: '}}catch{}
 if(BUILT)fitForm();/* not during the build, so the page without JavaScript shows every field */
 }
 window.OBkit={$,$$,esc,toast,give};
