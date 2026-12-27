@@ -5,6 +5,9 @@
 (() => {
 'use strict';
 
+/* The build adds ?v= to this script's address. The data files carry the same one, so page, script and data always match. */
+const VERSION = new URL(document.currentScript.src).search;
+
 /* Projects, then the nine categories, with the names used in directory.csv. */
 const LAYERS = [
   { id: 'projects', name: 'Projects', heading: 'Reported lower-carbon concrete projects' },
@@ -341,7 +344,7 @@ const image = (markup, scale) => new Promise((done, fail) => {
 
 async function startMap() {
   if (document.fonts) await Promise.race([document.fonts.load('400 16px "Noto Sans"'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
-  const url = new URL('basemap.pmtiles', document.baseURI).href;
+  const url = new URL('basemap.pmtiles' + VERSION, document.baseURI).href;
   const protocol = new pmtiles.Protocol();
   protocol.add(new pmtiles.PMTiles(new TileFile(url)));
   maplibregl.addProtocol('pmtiles', protocol.tile);
@@ -430,7 +433,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && selected) select(nu
 addEventListener('claude:export', e => e.detail.setRows('#list', places.map(p => ({
   Name: p.name, Type: p.kind, Address: p.address, City: p.city, State: p.state, Website: p.website, Mix: p.mix, Results: p.results, Notes: p.note, Source: p.source_url }))));
 
-const read = file => fetch(file).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.text(); }).then(parseCSV);
+const read = file => fetch(file + VERSION).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.text(); }).then(parseCSV);
 
 const words = (p, ...more) => [p.name, p.address, p.city, p.county, STATES[p.state]?.name, p.zip, p.about, p.region, ...p.tags, ...more].join(' ').toLowerCase();
 /* `layers` holds the main category first, then the others that also apply. */
