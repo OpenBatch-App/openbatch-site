@@ -1,0 +1,76 @@
+---
+pagination: { data: scm, size: 1, alias: m, addAllPagesToCollections: true }
+permalink: "/open-scm/{{ m.id }}/"
+section: "open-scm"
+image: "/img/pe-screeding.jpg"
+eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.description | safe }}" }
+---
+{% macro refs(list) %}{% for n in list %}<a class="sc-ref" href="#source-{{ n }}" aria-label="Source {{ n }}">{{ n }}</a>{% endfor %}{% endmacro %}
+<section class="hero" aria-labelledby="h-sm">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
+  <div class="fhero">
+   <div>
+    <div class="eyebrow"><a href="/open-scm/">OpenSCM</a> · Material profile</div>
+    <h1 id="h-sm" tabindex="-1" style="margin-top:12px;max-width:18ch">{{ m.name }}</h1>
+    <p class="lede">{{ m.card }}</p>
+    <div class="cta"><a class="btn lime" href="/get-involved/?for=scm#join">Make or supply this? Contact us</a><a class="btn line" href="/open-scm/#trial">How a trial works</a></div>
+   </div>
+   <figure class="sc-big">{{ m.picture | safe }}<figcaption>Illustration, not to scale</figcaption></figure>
+  </div>
+ </div></div>
+</section>
+
+<section class="band" id="about" aria-labelledby="h-sm-a">
+ <div class="in">
+  <div class="head"><h2 id="h-sm-a">What it is</h2><p class="lede long">{{ m.what }}{{ refs(m.refs.what) }}</p></div>
+  <h2 class="sc-h">What it does in concrete</h2>
+  <dl class="sc-does">
+{%- for d in m.does %}
+   <div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}{{ refs(m.refs.does[loop.index0]) }}</dd></div>
+{%- endfor %}
+  </dl>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-sm-o">
+ <div class="in two">
+  <div>
+   <h2 id="h-sm-o">What it offers the market</h2>
+   <p class="sc-offer">{{ m.offers }}{{ refs(m.refs.offers) }}</p>
+   <p><b>Specification:</b> {{ m.spec }}{{ refs(m.refs.spec) }}</p>
+   <p class="sm mut">How much carbon it saves depends on the product, the mix and the haul. Look for the product’s own environmental declaration.</p>
+{%- if m.more %}
+   <p><a href="{{ m.more[0] }}">{{ m.more[1] }}</a></p>
+{%- endif %}
+  </div>
+  <div class="panel">
+   <h3>What to watch</h3>
+   <ul>{% for w in m.watch %}<li>{{ w }}</li>{% endfor %}</ul>
+{%- if m.refs.watch.length %}
+   <p class="sm mut">Sources: {{ refs(m.refs.watch) }}</p>
+{%- endif %}
+  </div>
+ </div>
+</section>
+
+<section class="band" id="field-questions" aria-labelledby="h-sm-q">
+ <div class="in">
+  <div class="head"><h2 id="h-sm-q">What we’d want to learn from a pour</h2></div>
+  <ol class="sc-ask">{% for q in m.ask %}<li>{{ q }}</li>{% endfor %}</ol>
+  <div class="gi-now sc-call"><div><h2>Do you make or supply {{ "a new SCM" if m.id == "new-materials" else ("LC3 or calcined clay" if m.id == "calcined-clay" else m.name | lower) }}?</h2><p>We’d like to hear from you. If it’s been tested in a lab, we can help you look for a project, document the pour and bring back what the crew learned.</p></div><div class="gi-act"><a class="btn lime" href="/get-involved/?for=scm#join">Tell us about your material</a><a class="btn line" href="/get-involved/?for=scm-host#join">Offer a project</a></div></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-sm-s">
+ <div class="in two">
+  <div>
+   <h2 id="h-sm-s">Sources</h2>
+   <ol class="sc-src">{% for s in m.sources %}<li id="source-{{ loop.index }}"><a href="{{ s[2] }}" target="_blank" rel="noopener">{{ s[0] }}</a><br>{{ s[1] }}</li>{% endfor %}</ol>
+   <p class="sm mut">This page sums up other people’s published work, checked in December 2026. These aren’t OpenBatch test results, and results from one source or mix may not carry over to another. Spotted a mistake? <a href="/get-involved/?for=general#join">Tell us</a></p>
+  </div>
+  <nav aria-labelledby="h-sm-n">
+   <h2 id="h-sm-n">Other materials</h2>
+   <p class="sc-more">{% for o in scm %}{% if o.id != m.id %}<a class="sr-cap" href="/open-scm/{{ o.id }}/">{{ o.name }}</a>{% endif %}{% endfor %}</p>
+  </nav>
+ </div>
+</section>
