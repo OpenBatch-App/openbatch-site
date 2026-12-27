@@ -74,9 +74,13 @@ To remove the platform, delete `platform/`, `data/` and `tools/`, and the `/plat
 - A review needs the date the reviewer gave permission. A call insight needs an approval date. This repository is public, so call notes, callers' names and unapproved drafts must never be added to it.
 - After checking the entries against the site, update `checked` and `recheckBy`.
 
-## Washington map (`/map/`)
+## OpenMap (`/map/`)
 
-`map/index.html` is the low-carbon concrete map, served at https://openbatch.app/map/. It uses MapLibre GL JS and PMTiles (both BSD-3-Clause, vendored in `map/vendor/`) and runs entirely from this repository, with no map account, key or usage bill.
+OpenMap is the map's name, written as one word. `map/index.html` maps the concrete industry in Washington, Oregon and Idaho, served at https://openbatch.app/map/. It uses MapLibre GL JS and PMTiles (both BSD-3-Clause, vendored in `map/vendor/`) and runs entirely from this repository, with no map account, key or usage bill.
 
-- `map/locations.csv` holds every location. Edit it in any spreadsheet: one row per place, with latitude, longitude, layer (`projects`, `cement`, `readymix`, `onsite` or `labs`), source name and source link. The map reads it directly.
-- `map/basemap.pmtiles` is the base map, built from Overture Maps and OpenStreetMap data by `tools/build-basemap.py`. It covers all of Washington, with street detail for Puget Sound. The attribution shown on the map is required.
+- `map/locations.csv` holds the entries checked by hand: projects, and some plants and labs in Washington. Edit it in any spreadsheet. These always win over the next file.
+- `map/directory.csv` holds the listings taken from Overture Maps business data by `tools/build-directory.py`. Don't edit it by hand, because a rebuild replaces it. The groups and the rules for sorting names into them are at the top of that script.
+- To add a list of companies from a spreadsheet, run `python3 tools/merge-directory.py list.xlsx --places places.parquet`. It reports matches, new rows and rows it can't place, and holds back closed or unsure rows, PO boxes and reference rows. Add `--write` to save. Accepted rows are kept in `tools/directory-additions.csv` and survive a rebuild.
+- Contractors and design offices without a website are shown by city, not street address, because many small firms are registered at a home.
+- `map/basemap.pmtiles` is the base map, built from Overture Maps and OpenStreetMap data by `tools/build-basemap.py`, with street detail around the larger cities. Keep it under GitHub's 100 MB file limit.
+- `map/NOTICES.txt` and `map/licenses/` cover the data. They, and the attribution shown on the map, are required.
