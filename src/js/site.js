@@ -152,6 +152,13 @@ btn.addEventListener('click',()=>{const o=dr.classList.toggle('open');btn.setAtt
 window.addEventListener('resize',fitDrawer);window.addEventListener('scroll',fitDrawer,{passive:true});
 dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dr.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){dr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
+/* Escape closes an open menu panel until the pointer or the Tab key leaves it */
+{const dd=$$('.nav .dd');document.addEventListener('keydown',e=>{if(e.key==='Escape')dd.forEach(d=>{if(d.matches(':hover,:focus-within')){if(d.contains(document.activeElement))d.firstElementChild.focus();d.classList.add('shut')}})});
+ dd.forEach(d=>{d.addEventListener('mouseleave',()=>d.classList.remove('shut'));d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget))d.classList.remove('shut')})})}
+/* a table that scrolls sideways can be reached and moved with the keyboard */
+{const boxes=$$('.scroll').filter(b=>b.querySelector('table')),fit=()=>boxes.forEach(b=>{const on=b.scrollWidth>b.clientWidth+1;
+  for(const [k,v] of [['tabindex','0'],['role','region'],['aria-label','Table, scrolls sideways']])on?b.setAttribute(k,v):b.removeAttribute(k)});
+ if(document.documentElement.clientWidth){fit();addEventListener('resize',fit)}}
 /* skip link: move focus to the main content without changing the address */
 {const sk=document.querySelector('.skip');sk&&sk.addEventListener('click',e=>{e.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView({block:'start'})})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){dr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
@@ -214,6 +221,9 @@ $('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#fo
  const d=joinLines();OBform.submit(e.target,joinTo(),d.subject,d.lines,out)});
 $('#joinCopy').addEventListener('click',()=>{const d=joinLines();OBform.copyDraft(joinTo(),d.subject,d.lines,$('#formOut'))});
 $('#f-cat').addEventListener('change',e=>{const out=$('#formOut');if(e.target.value==='speaker'){out.innerHTML='<div class="out-msg">For speaking requests, the <a href="/speaking/#invite">speaker invitation form</a> collects the event details. You can also continue here.</div>'}else if(out.querySelector('a[href="/speaking/#invite"]'))out.innerHTML=''});
+/* a field shows only for the choices it helps with (data-for). A study that came with the link always shows. */
+const fitForm=()=>{const v=$('#f-cat').value;$$('#joinForm [data-for]').forEach(l=>{const f=l.querySelector('select,input'),on=l.dataset.for.split(' ').includes(v)||(f.id==='f-topic'&&!!f.value&&!v);l.hidden=!on;if(!on)f.value=''})};
+$('#f-cat').addEventListener('change',fitForm);$('#joinForm').addEventListener('reset',()=>setTimeout(fitForm));
 /* some choices get a short prompt for what to write */
 $('#f-cat').addEventListener('change',e=>{$('#f-msg').placeholder={grants:'What you’ve worked on, the part you’d like to help with, and about how much time you have',materials:'What the material is, where it’s made, what it would do in concrete and which test reports exist','epd-help':'The product, who is asking for the EPD, and whether you need to find, read or prepare one',scm:'What the material is, where it’s made, which lab tests you have, how much you could supply and what you want to learn from a pour','scm-host':'What you’re placing, where and when, how much concrete, and who decides on the mix'}[e.target.value]||''});
 /* a choice on this page fills in the form below without reloading, so nothing already typed is lost */
@@ -222,6 +232,7 @@ document.querySelectorAll('a[data-cat]').forEach(a=>a.addEventListener('click',e
 const ask=new URLSearchParams(location.search),sel=$('#f-cat'),ts=$('#f-topic');
 if([...sel.options].some(o=>o.value&&o.value===ask.get('for'))){sel.value=ask.get('for');sel.dispatchEvent(new Event('change'))}
 if([...ts.options].some(o=>o.value&&o.value===ask.get('ref')))ts.value=ask.get('ref');
+if(BUILT)fitForm();/* not during the build, so the page without JavaScript shows every field */
 }
 window.OBkit={$,$$,esc,toast,give};
 }

@@ -10,14 +10,14 @@ scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.
 ---
 {# The names are in src/_data/openTerms.json and the published definitions in src/_data/openTermsPublished.json. src/_data/termIndex.js sorts them by letter. #}
 {% include "openterms-service.html" %}
-<section class="hero ot-hero" aria-labelledby="h-ot">
+<section class="hero ot-hero uh" aria-labelledby="h-ot">
  <div class="pad"><div class="in">
   <div>
    <div class="eyebrow">Community pilot by OpenBatch</div>
    <h1 id="h-ot" tabindex="-1">OpenTerminology</h1>
    <p class="pos">{% if openTermsSite.counts.ai or openTermsSite.counts.generated %}Knowledge refined by the industry.{% else %}Concrete. Clearly defined.{% endif %}</p>
    <p class="lede">What do you call it on your crew? A finisher, an engineer and a lab technician may use the same word differently. Help us document the language of concrete, from the plant to the pour.</p>
-   <div class="cta"><a class="btn lime" href="#contribute">Suggest a term</a><a class="btn line" href="#board">Browse the terms</a></div>
+   <div class="cta"><a class="btn lime" href="#board">Look up a term</a><a class="btn line" href="#contribute">Suggest a term</a></div>
   </div>
   <div class="ot-word" id="otWord" hidden>
    <p id="otWordL">Term of the day</p>
@@ -29,8 +29,7 @@ scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">An interactive directory of concrete industry terminology. Look up a word, see what it means, and add what you know from the plant, the lab or the pour.</p>
-  <ul class="ot-key" aria-label="What the small marks mean">{% for m in openTermsSite.marks %}{% if m.key == "ai" %}{% if openTermsSite.lists.length %}<li>{% for l in openTermsSite.lists %}<i class="ot-m src">{{ l.name }}</i>{% endfor %}<span>Industry source</span></li>{% endif %}{% endif %}<li><i class="ot-m {{ m.key }}">{{ m.name }}</i><span>{% if m.key != "ai" %}<b>{{ m.name }}.</b> {% endif %}{{ m.means }}</span></li>{% endfor %}</ul>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
+  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">An interactive directory of concrete industry terminology. Look up a word, see what it means, and add what you know from the plant, the lab or the pour.</p>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
    <div class="ot-bar">
@@ -45,6 +44,7 @@ scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.
    </div>
    <div class="ot-res" id="otRes"><p id="otCount" role="status"></p><button type="button" id="otClear" hidden>Clear filters</button></div>
   </div>
+  {% if openTermsSite.counts.defined %}<ul class="ot-key" aria-label="What the small marks mean">{% for m in openTermsSite.marks %}{% if m.key == "ai" %}{% if openTermsSite.lists.length %}<li>{% for l in openTermsSite.lists %}<i class="ot-m src">{{ l.name }}</i>{% endfor %}<span>Industry source</span></li>{% endif %}{% endif %}<li><i class="ot-m {{ m.key }}">{{ m.name }}</i><span>{% if m.key != "ai" %}<b>{{ m.name }}.</b> {% endif %}{{ m.means }}</span></li>{% endfor %}</ul>{% endif %}
   <ul class="ot-list" id="otHits" aria-label="Search results"></ul>
   <div class="ot-none" id="otNone" hidden><p id="otNoneT">That term isn’t on the list yet.</p><a class="btn dark" id="otAdd" href="#contribute">Suggest this term</a></div>
   <div id="otAz" data-areas="{{ termIndex.areas | dump | escape }}">

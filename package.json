@@ -8,13 +8,16 @@
   },
   "scripts": {
     "build": "eleventy && pagefind --site _site && node tools/check-site.js",
-    "start": "eleventy --serve --port=8000"
+    "start": "eleventy --serve --port=8000",
+    "check": "node tools/check-pages.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
+    "axe-core": "4.14.1",
     "ical-generator": "11.1.5",
     "jsdom": "31.3.0",
     "node-ical": "0.28.0",
-    "pagefind": "1.6.0"
+    "pagefind": "1.6.0",
+    "playwright-core": "1.66.1"
   }
 }

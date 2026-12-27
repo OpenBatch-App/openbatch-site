@@ -52,7 +52,10 @@ function draw(){const q=st.q.trim().toLowerCase();
  $('#lbFiltS').textContent=nf?`Filters (${nf} active)`:'Filters';
  $('#lbClear').hidden=!active;$('#lbIntro').hidden=!!active;
  $('#lbGrid').innerHTML=rows.length?rows.map(card).join(''):`<div class="lempty"><b>No records match${q?` “${esc(st.q.trim())}”`:''} with these filters.</b><br>Try a different word, or <button class="sbtn" type="button" data-lbclear>clear filters</button>.</div>`;
- $('#lbCount').textContent=`${rows.length} record${rows.length===1?'':'s'} shown`}
+ $('#lbCount').textContent=`${rows.length} record${rows.length===1?'':'s'} shown`;
+ /* the search stays in the address, so Back, refresh and a shared link bring it back */
+ const qs=new URLSearchParams(Object.entries({q:st.q.trim(),in:st.cols.join(),ev:st.ev,ph:st.ph,av:st.av}).filter(([,v])=>v)).toString(),want=qs?'?'+qs:'';
+ if(want!==location.search)history.replaceState(null,'',location.pathname+want+location.hash)}
 const syncCols=()=>{$('#lbCol').value=st.cols.length===1?st.cols[0]:'';$$('#lbShort .chip').forEach(b=>b.setAttribute('aria-pressed',String(SHORT[b.dataset.sh][1].join()===st.cols.join()&&st.cols.length>0)))};
 $('#lbQ').addEventListener('input',e=>{st.q=e.target.value;draw()});
 $('#lbEv').onchange=e=>{st.ev=e.target.value;draw()};$('#lbPh').onchange=e=>{st.ph=e.target.value;draw()};$('#lbAv').onchange=e=>{st.av=e.target.value;draw()};
@@ -60,6 +63,9 @@ $('#lbCol').onchange=e=>{st.cols=e.target.value?[e.target.value]:[];syncCols();d
 $$('#lbShort .chip').forEach(b=>b.onclick=()=>{const c=SHORT[b.dataset.sh][1];st.cols=(st.cols.join()===c.join())?[]:c.slice();syncCols();draw()});
 const clearAll=()=>{Object.assign(st,{q:'',cols:[],ev:'',ph:'',av:''});$('#lbQ').value='';['#lbEv','#lbPh','#lbAv','#lbCol'].forEach(x=>$(x).value='');syncCols();draw();$('#lbQ').focus()};
 $('#lbClear').onclick=clearAll;document.addEventListener('click',e=>{if(e.target.closest('[data-lbclear]'))clearAll()});
+{const g=new URLSearchParams(location.search),opt=(s,v)=>[...$(s).options].some(o=>o.value===v)?v:'';
+ Object.assign(st,{q:g.get('q')||'',cols:(g.get('in')||'').split(',').filter(c=>COLS.some(x=>x[0]===c)),ev:opt('#lbEv',g.get('ev')||''),ph:opt('#lbPh',g.get('ph')||''),av:opt('#lbAv',g.get('av')||'')});
+ $('#lbQ').value=st.q;$('#lbEv').value=st.ev;$('#lbPh').value=st.ph;$('#lbAv').value=st.av;syncCols()}
 draw();
 }
 /* one record: /research/library/<ID>/ */
@@ -73,11 +79,11 @@ function detail(r,box){
   ${v?figHTML(r.vis):''}
   <div class="lacts">${r.id==='OB-DS-PE1'?`<button class="btn dark" type="button" data-dljson>Download JSON</button>`:''}${r.go&&/^https?:/.test(r.go[0])?`<a class="btn dark" href="${esc(r.go[0])}" target="_blank" rel="noopener">${/\.pdf($|\?)/i.test(r.go[0])?'Open source PDF':'Open source'}<span class="sr"> (opens in a new tab)</span></a>`:''}${r.go&&!/^https?:/.test(r.go[0])?`<a class="btn line" href="${r.go[0]}">${esc(r.go[1])}</a>`:''}${r.st==='restricted'?`<button class="btn line" type="button" data-mail="g" data-subj="${esc('Access request: '+r.id)}">Request access</button>`:''}</div>
   ${r.kind==='Reference'&&r.src&&r.src.length?`<details class="cite"><summary>View citation</summary><p>${esc(r.au)}. ${esc(r.t)}. ${esc(r.d)}.${r.go&&/^https?:/.test(r.go[0])?' '+esc(r.go[0]):''}</p></details>`:''}
-  ${rel?`<h3 style="margin-top:28px">Related records</h3><ul class="rel-l">${rel}</ul>`:''}
-  ${(()=>{const qs=(OB.research?OB.research.questions:[]).filter(q=>(q.related||[]).includes(r.id));return qs.length?`<h3 style="margin-top:28px">Research questions this source informs</h3><ul class="rel-l">${qs.map(q=>`<li><a href="/research/questions/${q.id}/">${esc(q.title)}</a> <span class="xs mut">${q.id}</span></li>`).join('')}</ul><p class="sm">Program: <a href="/research/programs/alternative-binders/">Alternative Binder Validation</a></p>`:''})()}
+  ${rel?`<h2 class="ldh">Related records</h2><ul class="rel-l">${rel}</ul>`:''}
+  ${(()=>{const qs=(OB.research?OB.research.questions:[]).filter(q=>(q.related||[]).includes(r.id));return qs.length?`<h2 class="ldh">Research questions this source informs</h2><ul class="rel-l">${qs.map(q=>`<li><a href="/research/questions/${q.id}/">${esc(q.title)}</a> <span class="xs mut">${q.id}</span></li>`).join('')}</ul><p class="sm">Program: <a href="/research/programs/alternative-binders/">Alternative Binder Validation</a></p>`:''})()}
  </div><div><dl>${fx.map(([k,val])=>`<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>
-  ${r.src&&r.src.length?`<h3 style="margin-top:20px;font-size:16px">Sources</h3><ul class="sm">${r.src.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <h3 style="margin-top:20px;font-size:16px">Version history</h3>${r.hist&&r.hist.length?`<ul class="sm">${r.hist.map(([d,t])=>`<li><b>${esc(d)}</b> ${esc(t)}</li>`).join('')}</ul>`:'<p class="sm mut">No revisions recorded.</p>'}
+  ${r.src&&r.src.length?`<h2 class="ldh sm2">Sources</h2><ul class="sm">${r.src.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <h2 class="ldh sm2">Version history</h2>${r.hist&&r.hist.length?`<ul class="sm">${r.hist.map(([d,t])=>`<li><b>${esc(d)}</b> ${esc(t)}</li>`).join('')}</ul>`:'<p class="sm mut">No revisions recorded.</p>'}
   <div class="lnote"><b>Access:</b> ${esc(ac[1])}. ${r.vis?'The graphic is shown in full on this page; a separate download file has not been posted.':ac[0]==='soon'?'The source file is not posted yet.':ac[0]==='plan'?'This title is planned; nothing has been written yet.':''}</div>
  </div></div>`}
 {const box=$('#libDetIn'),r=box&&byId[box.dataset.id];if(r&&!box.firstElementChild)detail(r,box)}

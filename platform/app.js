@@ -233,7 +233,7 @@ function Overview({metric}){
  const qs=(D.P.rqLinks||[]).map(l=>({...l,q:D.rq[l.rq]})).filter(x=>x.q);
  const s28=mget(D,'strength-day-28'),s59=mget(D,'strength-day-59'),target=metric?'27.6 MPa (4,000 psi)':'4,000 psi';
  const sts=[...ST_ORDER,...Object.keys(D.counts).filter(k=>!ST_ORDER.includes(k))].filter(k=>D.counts[k]);
- const fact=(id,l)=>{const m=mget(D,id);return html`<div><dt>${l}</dt><dd>${mval(m,metric)}${needsMark(m)?html`<${UR}/>`:null}</dd><p>${needsMark(m)?html`<b>* </b>`:null}${m.note}</p></div>`};
+ const fact=(id,l)=>{const m=mget(D,id);return html`<div><dt>${l}</dt><dd>${mval(m,metric)}${needsMark(m)?html`<${UR}/>`:null}</dd><dd className="n">${needsMark(m)?html`<b>* </b>`:null}${m.note}</dd></div>`};
  return html`<div className="ov">
   <section className="hero">
    <div className="hero-t">
@@ -245,10 +245,10 @@ function Overview({metric}){
    </div>
    <figure><img src=${SITE+'img/pe-screeding.jpg'} alt="Cement masons in high-visibility vests screeding and edging the fresh Phase I pavement beside a hedge" width="1333" height="1000"/><figcaption>Screeding and edging, October 2, 2026 · project photograph</figcaption></figure>
    <dl className="facts">
-    <div><dt>Location</dt><dd>Woodway, WA</dd><p>Placed October 2, 2026</p></div>
+    <div><dt>Location</dt><dd>Woodway, WA</dd><dd className="n">Placed October 2, 2026</dd></div>
     ${fact('area','Pavement area')}
     ${fact('volume','Production volume')}
-    <div><dt>Production</dt><dd>100% on site</dd><p>Mobile plant; no chemical admixtures in the field mixture</p></div>
+    <div><dt>Production</dt><dd>100% on site</dd><dd className="n">Mobile plant; no chemical admixtures in the field mixture</dd></div>
    </dl>
   </section>
 
@@ -836,7 +836,7 @@ function App({D}){
  return html`<${Ctx.Provider} value=${D}><div className="app">
   <a className="vh skipl" href="#main" onClick=${e=>{e.preventDefault();const h=document.getElementById('pageh');h&&h.focus()}}>Skip to content</a>
   <aside ref=${sideRef} className=${'side'+(open?' open':'')} aria-label="Platform navigation">
-   <a href="#exec" className="brand" aria-label="OpenBatch Platform, Project Overview">${SYMB}<span>OpenBatch<small>Platform</small></span></a>
+   <a href="#exec" className="brand" aria-label="OpenBatch Platform, Project Overview">${SYMB}<span>OpenBatch${" "}<small>Platform</small></span></a>
    <nav aria-label="Platform sections">${GROUPS.map(([g,ks])=>html`<div key=${g} className="ng"><h2>${g}</h2><ul>${ks.map(k=>{const [,l,d]=NAV.find(n=>n[0]===k);return html`<li key=${k}><a className=${mod===k?'on':''} aria-current=${mod===k?'page':null} href=${'#'+k}><${Icon} d=${d}/><span>${l}</span>${k==='recon'&&D.open.length?html`<span className="ct" aria-label=${D.open.length+' open'}>${D.open.length}</span>`:null}</a></li>`})}</ul></div>`)}</nav>
    <nav className="sitelinks" aria-label="OpenBatch website"><a href=${SITE+'#/'}>← Back to OpenBatch</a><a href=${SITE+'#/partners/join'}>Get involved</a></nav>
    <div className="sidefoot">Dataset ${D.ds.dataset.id}, revision ${D.rev}. Public build ${BUILD}. Drafts stay on your device.</div>

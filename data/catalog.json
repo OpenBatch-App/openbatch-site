@@ -26,7 +26,7 @@
    "page": "https://openbatch.app/get-involved/?for=placement#join",
    "evidence": [
     "Propose a field placement",
-    "Contractor or owner"
+    "Owners, public agencies, developers and contractors"
    ],
    "audience": "Contractors, cities and owners",
    "statusLabel": "Open now"
@@ -65,7 +65,7 @@
    "page": "https://openbatch.app/get-involved/?for=data#join",
    "evidence": [
     "Contribute data or testing",
-    "Engineer, researcher or laboratory"
+    "Laboratories, universities and engineers"
    ],
    "audience": "Engineers, researchers and laboratories",
    "statusLabel": "Open now"
@@ -438,7 +438,7 @@
    "status": "none_published",
    "page": "https://openbatch.app/get-involved/",
    "evidence": [
-    "How would you like to participate?"
+    "See every way to take part"
    ],
    "price": null,
    "statusLabel": "No price published"
