@@ -70,6 +70,8 @@
    {"q": "David Landrey", "url": "/speaking/", "page": "Speaking and technical talks"},
    {"q": "Masons Supply", "url": "/partners/#organizations", "page": "The organizations behind the work"},
    {"q": "Speaking", "url": "/speaking/", "page": "Invite David Landrey to speak"},
+   {"q": "Grant writing", "url": "/open-grants/#roles", "page": "Volunteer with OpenGrants"},
+   {"q": "Research funding", "url": "/open-grants/#focus", "page": "OpenGrants funding priorities"},
    {"q": "Seattle", "url": "/calendar/", "page": "Events on OpenCalendar"},
    {"q": "Spokane", "url": "/calendar/", "page": "Events on OpenCalendar"},
    {"q": "World of Concrete", "url": "/calendar/", "page": "Events on OpenCalendar"}
