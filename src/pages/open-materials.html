@@ -4,10 +4,9 @@ section: "open-materials"
 title: "OpenMaterials: Propose a Lower-Carbon Concrete Material"
 description: "Have a recycled aggregate, fiber, admixture or binder that could improve concrete? See how a new material goes from first questions to a field trial."
 image: "/img/pe-mixing.jpg"
-scripts: []
+scripts: ["material-lab/load.js"]
 ---
-{# Icons: Lucide (lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors #}
-{% macro icon(paths) %}<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ paths | safe }}</svg>{% endmacro %}
+{% macro pic(id, action, alt, hint) %}<div class="om-pic" data-mat="{{ id }}"><img src="/material-lab/still-{{ id }}.webp" alt="{{ alt }}" width="720" height="360" loading="lazy">{% if hint %}<span class="om-hint">{{ hint }}</span>{% endif %}<button type="button" hidden>{{ action }}</button></div>{% endmacro %}
 <div data-rsub="materials"></div>
 <section class="hero" aria-labelledby="h-om">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -24,16 +23,17 @@ scripts: []
 </section>
 
 <section class="band" id="materials" aria-labelledby="h-om-m">
- <div class="in">
+ <div class="in" id="matLab">
   <div class="head"><h2 id="h-om-m">What we’d like to look at</h2><p class="lede">These are the kinds of material we’re interested in, not a list of approved products.</p></div>
-  <ul class="gi-grid og-roles">
-   <li class="panel">{{ icon('<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>') }}<h3>Cement replacements</h3><p>Slag, fly ash, clay, ground glass and other SCMs have a section of their own. <a href="/open-scm/">Go to OpenSCM</a></p></li>
-   <li class="panel">{{ icon('<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>') }}<h3>Products made with captured CO₂</h3><p>Mineralized aggregates, powders and similar products, with evidence of what they do in the concrete.</p></li>
-   <li class="panel">{{ icon('<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/>') }}<h3>Alternative binders</h3><p>Cements that work in a different way from portland cement. <a href="/research/binders/">Compare them on OpenBinder</a></p></li>
-   <li class="panel">{{ icon('<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>') }}<h3>Recycled aggregate and fines</h3><p>Crushed concrete and other recovered minerals, including the fine material that’s left over.</p></li>
-   <li class="panel">{{ icon('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>') }}<h3>Fibers and admixtures</h3><p>Products that change how a mix sets, finishes, cracks or lasts, where there’s a clear question to test.</p></li>
-   <li class="gi-card og-join"><h3>Something else?</h3><p>Ask anyway. If it’s better suited to a cement plant than a concrete mix, we’ll say so. We don’t look at fuels or hazardous waste.</p><a href="/get-involved/?for=materials#join">Propose a material<span aria-hidden="true"> →</span></a></li>
+  <ul class="gi-grid om-grid">
+   <li class="panel">{{ pic("blend", "Blend some in", "Drawing of gray cement grains with pale slag, tan fly ash, orange clay and green glass grains mixed in", "") }}<h3>Cement replacements</h3><p>Slag, fly ash, clay, ground glass and other SCMs have a section of their own. <a href="/open-scm/">Go to OpenSCM</a></p></li>
+   <li class="panel">{{ pic("carbon", "Add CO₂", "Drawing of stones with pale mineral crystals growing where carbon dioxide has settled on them", "") }}<h3>Products made with captured CO₂</h3><p>Mineralized aggregates, powders and similar products, with evidence of what they do in the concrete.</p></li>
+   <li class="panel">{{ pic("binder", "Add water", "Drawing of binder grains joined to each other by fine needles", "") }}<h3>Alternative binders</h3><p>Cements that work in a different way from portland cement. <a href="/research/binders/">Compare them on OpenBinder</a></p></li>
+   <li class="panel">{{ pic("crush", "Crush it", "Drawing of broken concrete on a screen, with coarse pieces on top and fine material fallen through", "") }}<h3>Recycled aggregate and fines</h3><p>Crushed concrete and other recovered minerals, including the fine material that’s left over.</p></li>
+   <li class="panel">{{ pic("fiber", "Pull it", "Drawing of a cracked slab pulled from both ends, with blue fibers holding the two sides together", "Or drag to pull") }}<h3>Fibers and admixtures</h3><p>Products that change how a mix sets, finishes, cracks or lasts, where there’s a clear question to test.</p></li>
+   <li class="panel og-join">{{ pic("tray", "Add a shape", "Drawing of a sample tray holding shapes of different sizes and colors", "Or draw your own") }}<h3>Something else?</h3><p>Ask anyway. If it’s better suited to a cement plant than a concrete mix, we’ll say so. We don’t look at fuels or hazardous waste. <a href="/get-involved/?for=materials#join">Propose a material</a></p></li>
   </ul>
+  <div class="om-foot"><span>Illustrations, not to scale. They show an idea, not test results.</span><button class="sc-still sc-pause" type="button" hidden>Pause motion</button></div>
  </div>
 </section>
 

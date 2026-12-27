@@ -1786,6 +1786,14 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 .og-roles .og-join{background:var(--bg);border-color:var(--em)}
 .og-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 
+/* OpenMaterials: the six experiments (material-lab/) */
+.om-grid .panel{padding:0;overflow:hidden;display:flex;flex-direction:column}.om-grid h3{margin:0;padding:22px 24px 0}.om-grid p{margin:10px 0 0;padding:0 24px 24px;text-wrap:pretty}.om-grid p a{display:table;margin-top:10px;font-weight:700}.om-grid p a .keep{white-space:normal}.om-grid .og-join{border-color:var(--em)}
+.om-pic{position:relative;aspect-ratio:2/1;overflow:hidden;background:#DCE5DC;flex:none}.om-pic>img,.om-pic>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.om-pic>canvas{opacity:0;transition:opacity .4s;cursor:pointer;touch-action:pan-y pinch-zoom}.on .om-pic>canvas{opacity:1}
+.om-pic[data-mat=fiber]>canvas{cursor:ew-resize}.om-pic[data-mat=tray]>canvas{cursor:crosshair}
+.om-pic button{position:absolute;z-index:1;right:10px;top:10px;min-height:44px;padding:8px 14px;border:1px solid #17443A;border-radius:6px;background:#fff;color:#12382F;font:700 14.5px/1.2 "Noto Sans",Arial,sans-serif;cursor:pointer}.om-pic button[hidden]{display:none}.om-pic button:hover{background:#BDEB73}.om-pic button:focus-visible{outline:3px solid #17443A;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.om-hint{position:absolute;z-index:1;left:14px;top:21px;color:#17332C;font-size:13px;font-weight:600;pointer-events:none;display:none}@media(hover:hover) and (pointer:fine){.on .om-hint{display:block}}
+.om-foot{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-top:18px;font-size:15px;color:var(--mut)}.om-foot .sc-pause{margin:0}@media print{.om-pic button,.om-foot button,.om-pic>canvas,.om-hint{display:none!important}}
+
 /* OpenSCM: /open-scm/ and the material profiles made from src/_data/scm.js */
 [data-page=open-scm] .lede{text-wrap:balance}[data-page=open-scm] .lede .keep{white-space:normal}
 .sc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sc-pair h3{margin:0}.sc-pair ul,[data-page=open-scm] .panel ul{margin:14px 0 0;padding-left:22px}.sc-pair li,[data-page=open-scm] .panel li{margin:8px 0;text-wrap:pretty}
