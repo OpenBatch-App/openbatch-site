@@ -27,5 +27,6 @@ module.exports = config => {
     /* pages with a layout of their own still get the site's menu */
     for (const app of ['map', 'platform', 'catalog']) siteMenu(`${dir.output}/${app}/index.html`, `/${app}/`);
   });
-  return { dir: { input: 'src', output: '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
+  /* the practice copy of OpenTerms is built apart, so sample definitions never reach _site */
+  return { dir: { input: 'src', output: process.env.OPENTERMS_PRACTICE ? 'openterms-engine/.local/site' : '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
 };
