@@ -2,7 +2,7 @@
   { "name": "Field Projects", "url": "/field/", "links": [
     ["Point Edwards, Phase I", "/field/"], ["Phase II plan", "/field/#phase2"], ["Carbon accounting (under review)", "/field/#carbon"], ["How we test", "/constructability/"], ["Explore the data", "/platform/"] ] },
   { "name": "Research", "url": "/research/", "links": [
-    ["Research overview", "/research/"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["Research Programs", "/research/programs/"], ["Binder profiles", "/research/binders/"], ["Publications", "/research/publications/"], ["Facts and sources", "/catalog/"] ] },
+    ["Research overview", "/research/"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["Research Programs", "/research/programs/"], ["Binder profiles", "/research/binders/"], ["Publications", "/research/publications/"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
   { "name": "Technology", "url": "/products/", "links": [
     ["Production methods", "/products/"], ["Field Record app", "/in-development/#field-record"], ["In development", "/in-development/"] ] },
   { "name": "OpenTools", "url": "/tools/", "links": [

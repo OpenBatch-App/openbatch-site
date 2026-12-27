@@ -1659,3 +1659,38 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 #invite .inv-por{display:block;width:calc(100% - 16px);max-width:420px;height:auto;border-radius:12px;box-shadow:16px 16px 0 var(--forest);margin:0 0 44px}
 @media(max-width:1000px) and (min-width:641px){#invite .inv-who{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:center}#invite .inv-por{width:260px;margin:0 0 16px}}
 @media(max-width:640px){#invite .inv-por{max-width:320px;box-shadow:12px 12px 0 var(--forest);margin-bottom:36px}}
+/* Request assistance, and the Washington public projects page.
+   The process list, step indicator, summary box and icon list follow the patterns in the U.S. Web Design System
+   (github.com/uswds/uswds, CC0), redrawn in our own colors. Icons are from Lucide (ISC). */
+.join .form{scroll-margin-top:170px}
+.join .sbtn{color:var(--graph)}.join .who{gap:0;border-top:1px solid rgba(24,37,35,.25)}.join .who li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4px 16px;padding:9px 0;border-bottom:1px solid rgba(24,37,35,.25)}
+#help .lede,.hero:has(#h-wa) .lede{text-wrap:balance}
+.ra-next{background:var(--sf2)}
+.ob-process{list-style:none;counter-reset:ob;margin:28px 0 0;padding:0 0 0 19px}
+.ob-process li{counter-increment:ob;position:relative;border-left:3px solid var(--line);padding:0 0 30px 38px}
+.ob-process li:last-child{border-color:transparent;padding-bottom:0}
+.ob-process li::before{content:counter(ob);position:absolute;left:-22px;top:-5px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--em);color:var(--bg);font-weight:700;box-shadow:0 0 0 5px var(--sf2)}
+.ob-process h3{font-size:20px;margin:0}.ob-process p{margin:6px 0 0;color:var(--mut);text-wrap:pretty}
+.ob-boxes{display:grid;gap:20px}
+.ob-summary{display:flex;gap:18px;padding:24px;background:var(--sf);border:1px solid var(--line);border-left:5px solid var(--forest);border-radius:8px}
+.ob-summary svg{flex:none;color:var(--em)}.ob-summary>div{min-width:0}
+.ob-summary h3{font-size:19px;margin:0}.ob-summary p{margin:8px 0 0;font-size:16px;text-wrap:pretty}
+.ob-summary ul{list-style:none;margin:8px 0 0;padding:0}.ob-summary li{padding:6px 0;font-size:16px}
+.ob-panel{background:#fff;color:#182523;color-scheme:light;border-radius:12px;padding:clamp(20px,2.6vw,36px);box-shadow:0 18px 44px -26px rgba(8,26,22,.6)}
+.ob-panel .ob-ph{font-size:26px;margin:0 0 18px;max-width:none}
+.wa-dates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wa-dates li{position:relative;border-top:6px solid var(--em);padding:26px 28px 0 0}
+.wa-dates li::before{content:"";position:absolute;left:0;top:-14px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px var(--bg)}
+.wa-dates .nx{border-color:var(--line)}.wa-dates .nx::before{background:var(--bg);border:5px solid var(--em)}
+.wa-dates h3{font-size:26px;margin:10px 0 6px}.wa-dates b{display:block;font-size:18px;line-height:1.35;text-wrap:balance}.wa-dates p{margin:8px 0 0;color:var(--mut);font-size:16px;text-wrap:pretty}
+.wa-st,.wa-pill{display:inline-block;font-size:13px;font-weight:700;line-height:1.3;border-radius:4px;padding:4px 9px;background:var(--sf2);color:var(--ink)}
+.wa-dates li:not(.nx) .wa-st,.wa-pill.ok{background:var(--forest);color:#fff}
+.wa-t .wa-pill{display:block;width:fit-content;margin-bottom:8px;padding:4px 9px}.wa-pill.rv{background:none;box-shadow:inset 0 0 0 1.5px var(--amb);color:var(--amb)}
+.wa-90{margin-top:40px}.wa-src{margin-top:36px}
+.wa-ask{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wa-ask li{display:flex;gap:18px;padding:22px;background:var(--sf);border:1px solid var(--line);border-radius:8px}
+.wa-ask svg{flex:none;color:var(--em)}.wa-ask h3{font-size:18px;line-height:1.35;margin:0}.wa-ask p{margin:6px 0 0;color:var(--mut);font-size:16px;text-wrap:pretty}
+#next .cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:620px){.join .who li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.wa-ask{grid-template-columns:minmax(0,1fr)}.wa-dates{grid-template-columns:minmax(0,1fr);padding-left:10px}.wa-dates li{border-top:0;border-left:5px solid var(--em);padding:0 0 30px 26px}.wa-dates li:last-child{padding-bottom:0}.wa-dates li::before{left:-14px;top:0}}
+@media(max-width:620px){.wa-t thead{display:none}.wa-t tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.wa-t td,.wa-t td:nth-child(n){display:block;border:0;padding:3px 0;text-align:left}.wa-t td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mut)}}
