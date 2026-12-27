@@ -30,7 +30,7 @@ scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
   <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">An interactive directory of concrete industry terminology. Look up a word, see what it means, and add what you know from the plant, the lab or the pour.</p>
-  <ul class="ot-key" aria-label="What the small marks mean">{% for m in openTermsSite.marks %}{% if m.key == "ai" %}{% for l in openTermsSite.lists %}<li><i class="ot-m src">{{ l.name }}</i><span>{{ l.means }}</span></li>{% endfor %}{% endif %}<li><i class="ot-m {{ m.key }}">{{ m.name }}</i><span>{% if m.key != "ai" %}<b>{{ m.name }}.</b> {% endif %}{{ m.means }}</span></li>{% endfor %}</ul>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
+  <ul class="ot-key" aria-label="What the small marks mean">{% for m in openTermsSite.marks %}{% if m.key == "ai" %}{% if openTermsSite.lists.length %}<li>{% for l in openTermsSite.lists %}<i class="ot-m src">{{ l.name }}</i>{% endfor %}<span>Industry source</span></li>{% endif %}{% endif %}<li><i class="ot-m {{ m.key }}">{{ m.name }}</i><span>{% if m.key != "ai" %}<b>{{ m.name }}.</b> {% endif %}{{ m.means }}</span></li>{% endfor %}</ul>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
    <div class="ot-bar">
