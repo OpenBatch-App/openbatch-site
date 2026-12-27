@@ -29,7 +29,7 @@ scripts: ["openterms/community.js", "openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">Every definition shows its sources and says how it has been checked. Find a term you know and tell us if we got it right.</p>
+  <div class="head"><h2 id="h-board">Concrete terminology, from A to Z</h2>{% if openTermsSite.counts.defined %}<p class="lede">Every definition shows its sources and says how it has been checked. Find a term you know and tell us if we got it right.</p>
   <dl class="ot-prog"><div><dt>Awaiting definition</dt><dd>{{ openTermsSite.counts.awaiting.toLocaleString("en-US") }}</dd></div><div><dt>AI-researched</dt><dd>{{ openTermsSite.counts.ai }}</dd></div><div><dt>Technically reviewed</dt><dd>{{ openTermsSite.counts.reviewed }}</dd></div></dl>{% else %}<p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p>{% endif %}</div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fresh } from './helpers.mjs';
-import { importTerms, createRun, work, addDraft, report } from '../lib/engine.mjs';
+import { importTerms, createRun, work, addDraft, report, reopen } from '../lib/engine.mjs';
 import { mock, serpapi, failure } from '../lib/providers.mjs';
 import { problems, copied } from '../lib/assess.mjs';
 import { safeUrl, publicIp, readPage, gather } from '../lib/sources.mjs';
@@ -145,4 +145,18 @@ test('RESEARCH-03 only public pages are opened, and every redirect is checked ag
   assert.equal(copied('the quick brown fox jumps over the lazy dog today', 'Yes: the quick brown fox jumps over the lazy dog today!'), true);
   assert.equal(copied('a cone of fresh concrete drops', 'a cone of fresh concrete settles'), false);
   assert.equal(failure('job', 'x', 'y').kind, 'job');
+});
+
+test('cited pages the network blocked are opened later without a new search', async () => {
+  const t = await ready(['CL-0243'], { provider: 'serpapi_google_ai_mode', maxCalls: 3, budget: 1, price: 0, approvedBy: 'Test' }), url = 'https://www.fhwa.dot.gov/slump';
+  let open = false;
+  const read = async () => open ? { access_state: 'accessible', final: url, title: 'Slump', text: 'Slump is the vertical distance that a cone of freshly mixed concrete settles.' } : { access_state: 'unavailable', final: url, limitations: 'Blocked' };
+  const run = async () => (await t.db.query('select id, calls from openterms.research_runs')).rows[0];
+  await t.go({ name: 'serpapi_google_ai_mode', read, search: async () => ({ id: '1', answer: 'Words.', references: [{ link: url }] }) });
+  const before = await run();
+  assert.deepEqual((await reopen(t.db, before.id, read)).shut, [['www.fhwa.dot.gov', 'Blocked']]);
+  open = true; assert.equal((await reopen(t.db, before.id, read)).opened, 1);
+  const s = (await t.db.query('select evidence from openterms.research_results')).rows[0].evidence.sources[0];
+  assert.equal(s.access_state, 'accessible'); assert.equal(s.passages.length, 1); assert.equal((await run()).calls, before.calls);
+  await t.db.close();
 });

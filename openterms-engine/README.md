@@ -61,6 +61,8 @@ After a live run:
 4. An editor opens the sources, turns the draft into a version on the review desk and publishes it.
 5. `node cli.mjs snapshot` writes published definitions into the site's data. Build, open a pull request, and the site shows them after it is merged.
 
+Behind a proxy (`HTTPS_PROXY`), start the commands with `NODE_USE_ENV_PROXY=1`. If the network blocked some cited sites, `node cli.mjs pages RUN` opens them again after they are allowed, without new searches.
+
 There is no path from an AI answer straight to a published definition, and no quiet switch to another search provider.
 
 ### Cost and limits (checked December 27, 2026)

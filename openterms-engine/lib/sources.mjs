@@ -4,6 +4,7 @@ import dns from 'node:dns/promises';
 import http from 'node:http';
 import https from 'node:https';
 import net from 'node:net';
+import tls from 'node:tls';
 
 const MAX_BYTES = 3e6, TIMEOUT = 15000, HOPS = 4;
 
@@ -42,20 +43,34 @@ export function safeUrl(raw) {
   u.hash = ''; return u;
 }
 
+/* Some networks only let traffic out through a proxy (HTTPS_PROXY). It gets the host name, so it applies its own rules about where we may go. */
+export const NO_WAY = 'This network doesn’t allow that site.';
+const viaProxy = () => process.env.HTTPS_PROXY || process.env.https_proxy;
+const tunnel = (u, proxy) => new Promise((done, fail) => {
+  const p = new URL(proxy), req = http.request({ host: p.hostname, port: p.port || 80, method: 'CONNECT', path: `${u.hostname}:443`, headers: { host: `${u.hostname}:443`, ...(p.username ? { 'proxy-authorization': 'Basic ' + Buffer.from(`${decodeURIComponent(p.username)}:${decodeURIComponent(p.password)}`).toString('base64') } : {}) } });
+  req.setTimeout(TIMEOUT, () => req.destroy(new Error('timeout'))); req.on('error', fail);
+  req.on('connect', (res, socket) => { if (res.statusCode !== 200) { socket.destroy(); return fail(new Error(res.statusCode === 403 ? NO_WAY : `proxy ${res.statusCode}`)) } req.setTimeout(0); const s = tls.connect({ socket, servername: u.hostname }, () => done(s)); s.on('error', fail) });
+  req.end();
+});
+
 /* one request to the address that passed the check, with no second name lookup for someone to change in between */
-const request = (u, ip) => new Promise((done, fail) => {
+const request = async (u, ip) => {
+  const proxy = viaProxy(), by = proxy && await tunnel(u, proxy);
+  if (by) { u = new URL(u); u.protocol = 'https:' }
+  return new Promise((done, fail) => {
   const req = (u.protocol === 'https:' ? https : http).request(u, {
-    lookup: (h, o, cb) => o.all ? cb(null, [{ address: ip, family: net.isIP(ip) }]) : cb(null, ip, net.isIP(ip)), agent: false,
+    ...(by ? { createConnection: () => by } : {}), lookup: (h, o, cb) => o.all ? cb(null, [{ address: ip, family: net.isIP(ip) }]) : cb(null, ip, net.isIP(ip)), agent: false,
     headers: { 'user-agent': 'OpenTermsSourceCheck/1.0', accept: 'text/html,text/plain;q=0.9', 'accept-encoding': 'identity' }
   }, res => {
     const chunks = []; let n = 0;
     res.on('data', c => { n += c.length; if (n > MAX_BYTES) { req.destroy(new Error('too large')) } else chunks.push(c) });
-    res.on('end', () => done({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }));
+    res.on('close', () => by?.destroy()); res.on('end', () => done({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }));
     res.on('error', fail);
   });
   const timer = setTimeout(() => req.destroy(new Error('timeout')), TIMEOUT);
-  req.on('close', () => clearTimeout(timer)); req.on('error', fail); req.end();
-});
+  req.on('close', () => { clearTimeout(timer); by?.destroy() }); req.on('error', fail); req.end();
+  });
+};
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', deg: '°', times: '×' };
 export const htmlText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|template|svg|nav|footer)\b[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<\/?(p|div|li|tr|td|th|h[1-6]|br|section|dd|dt)\b[^>]*>/gi, '\n').replace(/<[^>]+>/g, ' ')
@@ -70,9 +85,10 @@ export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true })
     for (let hop = 0; hop <= HOPS; hop++) {
       const hand = BY_HAND.find(b => under(u.hostname, b.host));
       if (hand) return { access_state: 'not_checked', final: u.href, limitations: hand.why };
-      const ips = (await lookup(u.hostname)).map(a => a.address);
-      if (!ips.length || !ips.every(publicIp)) return { access_state: 'not_checked', unsafe: true, limitations: 'This address leads to a private network.' };
-      const r = await get(u, ips[0]);
+      /* behind a proxy, names may only be known to the proxy; it makes the connection and guards its own network */
+      const ips = await lookup(u.hostname).then(l => l.map(a => a.address), e => { if (get === request && viaProxy()) return null; throw e });
+      if (ips && (!ips.length || !ips.every(publicIp))) return { access_state: 'not_checked', unsafe: true, limitations: 'This address leads to a private network.' };
+      const r = await get(u, ips?.[0]);
       if (r.status >= 300 && r.status < 400 && r.headers.location) {
         u = safeUrl(new URL(r.headers.location, u).href);
         if (!u) return { access_state: 'not_checked', unsafe: true, limitations: 'This address forwards to a place that isn’t an ordinary public web page.' };

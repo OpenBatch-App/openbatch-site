@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { open, migrate } from './lib/db.mjs';
-import { importTerms, createRun, work, report, addDraft } from './lib/engine.mjs';
+import { importTerms, createRun, work, report, reopen, addDraft } from './lib/engine.mjs';
 import { mock, serpapi, query } from './lib/providers.mjs';
 
 const root = path.join(import.meta.dirname, '..'), GLOSSARY = path.join(root, 'src/_data/openTerms.json'), PUBLISHED = path.join(root, 'src/_data/openTermsPublished.json');
@@ -27,6 +27,7 @@ const commands = {
       --resume RUN            carry on a paused or interrupted run          --retry-failed   try failed terms again
   pause RUN | cancel RUN | status [RUN]
   export RUN                  results as JSON and a review sheet as CSV, in out/
+  pages RUN                   open again the cited pages that couldn't be reached (no new searches)
   evidence RUN                what a writer needs to draft each definition, in out/
   draft FILE                  check drafts ({"CL-0243": {...}}) against their sources and store them
   snapshot                    write the published definitions into the website's data
@@ -77,6 +78,7 @@ const commands = {
       ...rows.map(({ result: x, ...j }) => [j.term_id, j.label, j.discipline, why.get(j.term_id), x?.research.is_fixture ? 'yes' : '', j.state, j.last_error, j.attempts, x?.outcome, x?.definition, x?.senses.map(s => `${s.domain}: ${s.meaning}`).join('\n'), x?.quality.evidence_strength, x?.quality.verified_independent_source_count, x?.sources.map(s => `${s.url} (${s.verification_state})`).join('\n'), x?.review_reasons.join('\n'), '', ''])]));
     show(r); console.log(`Wrote ${name}.json and ${name}.csv`);
   },
+  pages: async (db, id) => { const r = await reopen(db, id); console.log(`${r.opened} more pages opened.`); for (const [h, why] of r.shut) console.log(`  ${h}: ${why}`) },
   evidence: async (db, id) => {
     const rows = (await db.query("select r.term_id, t.label, t.aliases, t.discipline, r.outcome, r.evidence from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id join openterms.terms t on t.id = r.term_id where j.run_id = $1 and r.result ->> 'definition' is null order by j.position", [id])).rows;
     const f = path.join(out(), `evidence-${id.slice(0, 8)}.json`); fs.writeFileSync(f, JSON.stringify(rows, null, 1)); console.log(`Wrote ${rows.length} terms to ${f}. Private: it holds the AI answers. Don't commit or publish it.`);

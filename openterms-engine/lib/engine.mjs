@@ -2,7 +2,7 @@
    books before it is made, and the database itself refuses to go past the call limit or the budget. */
 import { createHash, randomUUID } from 'node:crypto';
 import { PROMPT_VERSION, POLICY_VERSION, query, followUp } from './providers.mjs';
-import { gather, readPage } from './sources.mjs';
+import { gather, passages, readPage } from './sources.mjs';
 import { assess } from './assess.mjs';
 
 const LEASE = '5 minutes', TRIES = 3, TROUBLE = 5;
@@ -125,6 +125,22 @@ export async function save(db, { job, term, provider, queries, evidence, draft }
   await db.query(`insert into openterms.research_results (job_id, term_id, outcome, result, evidence, is_fixture) values ($1, $2, $3, $4, $5, $6)
     on conflict (job_id) do update set outcome = excluded.outcome, result = excluded.result, evidence = excluded.evidence, updated_at = now()`, [job.id, term.id, result.outcome, JSON.stringify(result), JSON.stringify(kept), research.is_fixture]);
   return result;
+}
+
+/* tries again the cited pages that couldn't be opened, without a new search. Returns the hosts that still can't be reached. */
+export async function reopen(db, runId, read = readPage) {
+  const rows = (await db.query('select r.id, r.evidence, t.label, t.aliases from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id join openterms.terms t on t.id = r.term_id where j.run_id = $1 order by j.position', [runId])).rows;
+  let opened = 0; const shut = new Map();
+  for (const r of rows) {
+    if (!r.evidence.sources.some(s => s.access_state === 'unavailable')) continue;
+    const sources = await Promise.all(r.evidence.sources.map(async s => {
+      if (s.access_state !== 'unavailable') return s;
+      const p = await read(s.url); if (p.access_state === 'accessible') opened++; else if (p.access_state === 'unavailable') { const h = new URL(s.url).hostname; shut.set(h, p.limitations) }
+      return { ...s, title: p.title || s.title, access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, passages: passages(p.text || '', [r.label, r.aliases]) };
+    }));
+    await db.query('update openterms.research_results set evidence = $2, updated_at = now() where id = $1', [r.id, JSON.stringify({ ...r.evidence, sources })]);
+  }
+  return { opened, shut: [...shut].sort() };
 }
 
 /* a definition someone wrote from the evidence: every cited page is opened again and each quote looked up on it */
