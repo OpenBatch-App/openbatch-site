@@ -9,7 +9,7 @@ const PAGES = {
   '/field/': 'Project results · Phase I, some under review', '/roadways/': 'Field projects', '/constructability/': 'Method', '/field-record-guide/': 'Guide',
   '/research/': 'Research', '/research/library/': 'Research', '/research/questions/': 'Research', '/research/programs/': 'Research', '/research/opportunities/': 'Research', '/research/publications/': 'Research',
   '/research/binders/': 'Material profiles', '/open-scm/': 'Material profiles', '/open-materials/': 'Materials and technology', '/products/': 'Technology', '/in-development/': 'In development',
-  '/tools/': 'Tools', '/terms/': 'Tool', '/calendar/': 'Tool', '/calendar/past/': 'Tool', '/epd-assist/': 'Tool · sample EPDs', '/washington-public-projects/': 'Guide',
+  '/tools/': 'Tools', '/widgets/': 'Tools', '/site-reach/': 'Tool', '/terms/': 'Tool', '/calendar/': 'Tool', '/calendar/past/': 'Tool', '/epd-assist/': 'Tool · sample EPDs', '/washington-public-projects/': 'Guide',
   '/speaking/': 'Talks', '/videos/': 'Video', '/film/': 'Video', '/get-involved/': 'Get involved', '/open-grants/': 'Get involved', '/start/': 'Get involved'
 };
 const LIBRARY = { Results: 'Project record', Plan: 'Plan', Reference: 'Outside source', Visual: 'Graphic', Editorial: 'Article' };
