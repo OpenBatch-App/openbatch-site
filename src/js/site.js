@@ -214,8 +214,8 @@ $('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#fo
  const d=joinLines();OBform.submit(e.target,joinTo(),d.subject,d.lines,out)});
 $('#joinCopy').addEventListener('click',()=>{const d=joinLines();OBform.copyDraft(joinTo(),d.subject,d.lines,$('#formOut'))});
 $('#f-cat').addEventListener('change',e=>{const out=$('#formOut');if(e.target.value==='speaker'){out.innerHTML='<div class="out-msg">For speaking requests, the <a href="/speaking/#invite">speaker invitation form</a> collects the event details. You can also continue here.</div>'}else if(out.querySelector('a[href="/speaking/#invite"]'))out.innerHTML=''});
-/* grant volunteers get a short prompt for what to write */
-$('#f-cat').addEventListener('change',e=>{$('#f-msg').placeholder=e.target.value==='grants'?'What you’ve worked on, the part you’d like to help with, and about how much time you have':''});
+/* some choices get a short prompt for what to write */
+$('#f-cat').addEventListener('change',e=>{$('#f-msg').placeholder={grants:'What you’ve worked on, the part you’d like to help with, and about how much time you have',materials:'What the material is, where it’s made, what it would do in concrete and which test reports exist','epd-help':'The product, who is asking for the EPD, and whether you need to find, read or prepare one'}[e.target.value]||''});
 /* a choice on this page fills in the form below without reloading, so nothing already typed is lost */
 document.querySelectorAll('a[data-cat]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;const s=$('#f-cat');if(![...s.options].some(o=>o.value===a.dataset.cat))return;e.preventDefault();s.value=a.dataset.cat;s.dispatchEvent(new Event('change'));$('#joinForm').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});s.focus({preventScroll:true})}));
 /* preselect the inquiry category from links like /get-involved/?for=phase2#join, and the study from &ref=OB-RQ-001 */

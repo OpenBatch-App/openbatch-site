@@ -21,6 +21,8 @@
    {"q": "Mix design", "url": "/field/#mixture", "page": "The Phase I mixture on record"},
    {"q": "Fiber", "url": "/field/#fiber", "page": "Fiber in the Phase I pavement"},
    {"q": "Admixtures", "url": "/research/questions/OB-RQ-005/", "page": "Can an accelerator improve early strength?"},
+   {"q": "New materials", "url": "/open-materials/", "page": "Propose a material with OpenMaterials"},
+   {"q": "Recycled aggregate", "url": "/open-materials/#materials", "page": "Materials we’d like to look at"},
    {"q": "Portland cement", "url": "/research/binders/", "page": "Binder Technology Library"},
    {"q": "Water-cement ratio", "url": "/field/#record", "page": "The Phase I field record"}
   ]
@@ -33,6 +35,8 @@
    {"q": "Embodied carbon", "url": "/research/library/VIS-31/", "page": "The complete environmental footprint"},
    {"q": "Carbon reduction", "url": "/field/#carbon", "page": "The Phase I carbon figures"},
    {"q": "EPD", "url": "/research/library/EPD-607/", "page": "EPD 607 for slag cement"},
+   {"q": "Compare EPDs", "url": "/epd-assist/#compare", "page": "Check whether two EPDs can be compared"},
+   {"q": "Environmental product declaration", "url": "/epd-assist/", "page": "How to read a concrete EPD"},
    {"q": "Carbon accounting", "url": "/research/library/OB-CARB-FW/", "page": "Three-state carbon accounting framework"},
    {"q": "Performance specification", "url": "/research/library/EXT-NCSEA/", "page": "NCSEA concrete class table"},
    {"q": "ASTM", "url": "/field/#record", "page": "The tests on the Phase I record"}

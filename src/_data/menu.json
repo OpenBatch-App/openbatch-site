@@ -4,11 +4,11 @@
   { "name": "Roadways", "url": "/roadways/", "links": [
     ["Low-carbon roadways", "/roadways/"], ["Our first roadway", "/roadways/#first"], ["What a road has to prove", "/roadways/#prove"], ["Where to start", "/roadways/#where"], ["Help place the next one", "/roadways/#next"] ] },
   { "name": "Research", "url": "/research/", "links": [
-    ["Research overview", "/research/"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["Research Programs", "/research/programs/"], ["OpenGrants", "/open-grants/", "Volunteer to help win funding"], ["Binder profiles", "/research/binders/"], ["Publications", "/research/publications/"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
+    ["Research overview", "/research/"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["Research Programs", "/research/programs/"], ["OpenMaterials", "/open-materials/", "Propose a material to test"], ["OpenGrants", "/open-grants/", "Volunteer to help win funding"], ["Binder profiles", "/research/binders/"], ["Publications", "/research/publications/"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
   { "name": "Technology", "url": "/products/", "links": [
     ["Production methods", "/products/"], ["Field Record app", "/in-development/#field-record"], ["In development", "/in-development/"] ] },
   { "name": "OpenTools", "url": "/tools/", "links": [
-    ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerminology", "/terms/", "Look up or add a term"] ] },
+    ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerminology", "/terms/", "Look up or add a term"], ["EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"] ] },
   { "name": "Talks & Videos", "url": "/speaking/", "links": [
     ["Invite David to Speak", "/speaking/#invite"], ["Presentation topics", "/speaking/#topics"], ["Speaker profile", "/speaking/#profile"], ["All videos", "/videos/"], ["Watch the film", "/film/"] ] },
   { "name": "About", "url": "/partners/", "links": [
