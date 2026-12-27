@@ -1,0 +1,98 @@
+---
+permalink: "/onboarding/employers/"
+section: "open-onboarding"
+title: "OpenOnboarding for Employers: First-Week Kit"
+description: "Onboard new hires in ready-mix, precast, placing or testing. A free course link, a five-day plan with things to do together, and a site sheet to fill in and print."
+image: "/onboarding/stills/who-does-what.jpg"
+scripts: ["onboarding/course.js", "onboarding/kit-page.js"]
+---
+{% set c = onboarding %}
+<section class="hero oo-hero" aria-labelledby="h-oe">
+ <div class="pad"><div class="in">
+  <p class="oo-crumb"><a href="/onboarding/">OpenOnboarding</a><span>For employers</span></p>
+  <h1 id="h-oe" tabindex="-1">Give new hires a head start</h1>
+  <p class="lede">They learn the basics on their own time. You spend yours on your site, your equipment and your way of working.</p>
+  <div class="cta"><a class="btn lime" href="#send">Send the course</a><a class="btn line" href="#week">See the first-week plan</a><a class="btn line" href="#sheet">Print the site sheet</a></div>
+ </div></div>
+</section>
+
+<section class="band" id="send" aria-labelledby="h-oe-s">
+ <div class="in oo-send">
+  <div>
+   <h2 id="h-oe-s">Send it before day one</h2>
+   <p>Choose the job. The link opens the course with that job already picked, so the new person sees the parts written for them. It’s free, and there’s nothing to sign up for.</p>
+   <label class="oo-f" for="oeJob"><span>They’ll be working in</span><select id="oeJob">{% for j in c.jobs %}<option value="{{ j.id }}">{{ j.name }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="oo-msg">
+   <label for="oeMsg">Message to copy</label>
+   <textarea id="oeMsg" rows="11">Welcome to the team.
+
+Before your first day, please go through the first three lessons here. They take about 15 minutes and you can listen to them:
+https://openbatch.app/onboarding/?job=plant
+
+They cover what concrete is and how to stay safe near it. We’ll train you on our own site, equipment and rules when you get here.
+
+Write down any questions and bring them with you.</textarea>
+   <div class="btnrow"><button class="btn dark" type="button" id="oeCopy" hidden>Copy message</button><button class="btn line" type="button" id="oeLink" hidden>Copy only the link</button><span role="status" id="oeOk"></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="week" style="background:var(--sf2)" aria-labelledby="h-oe-w">
+ <div class="in">
+  <div class="head"><h2 id="h-oe-w">A plan for the first week</h2><p class="lede">Twelve lessons, about an hour in all, spread over five days. The time you spend together matters more than the lessons.</p></div>
+  <ol class="oo-week">
+{%- for d in c.week %}
+   <li><h3>{{ d.day }}</h3>
+    <div><h4>Lessons</h4><ul>{% for i in d.ids %}{% set l = c.lessons[i - 1] %}<li><a href="{{ l.url }}">{{ l.n }}. {{ l.title }}</a></li>{% endfor %}</ul></div>
+    <div><h4>Do together</h4><p>{{ d.do }}</p></div>
+    <div><h4>Ask them</h4><p>{{ d.ask }}</p></div></li>
+{%- endfor %}
+  </ol>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-oe-m">
+ <div class="in">
+  <div class="head"><h2 id="h-oe-m">What’s still yours to teach</h2><p class="lede">The course explains hazards in general. It can’t meet your legal duty to train people, and it doesn’t know your site.</p></div>
+  <ul class="oo-yours">
+   <li><b>The hazards on your site</b>, and what you’ve done about each one</li>
+   <li><b>Silica</b>: your written plan and the training that goes with it</li>
+   <li><b>Protective equipment</b>: hand it out, fit it and show how to use it</li>
+   <li><b>Chemicals</b>: where the safety data sheets are and how to read them</li>
+   <li><b>Machines</b>: who may run what, and how equipment is locked out</li>
+   <li><b>Emergencies</b>: first aid, washing water, exits and who to call</li>
+  </ul>
+  <p>In the United States, training has to be in a language the worker understands. See <a href="https://www.osha.gov/workers">OSHA’s page on worker rights</a>.</p>
+ </div>
+</section>
+
+<section class="band" id="sheet" style="background:var(--sf2)" aria-labelledby="h-oe-p">
+ <div class="in">
+  <div class="head"><h2 id="h-oe-p">A site sheet for their pocket</h2><p class="lede">Fill it in here, or print it blank and use a pen. What you type isn’t saved or sent.</p></div>
+  <form class="oo-sheet" id="oeSheet" autocomplete="off" onsubmit="return false">
+   <header><b>Your first day on site</b><span>openbatch.app/onboarding</span></header>
+   <div class="oo-blank">{% for x in ['New person', 'Start date', 'Supervisor and phone', 'Buddy for the first week', 'Safety contact and phone', 'Site address, for an emergency call', 'First-aid kit', 'Clean water for washing', 'Safety data sheets', 'Where to park and meet'] %}<label><span>{{ x }}</span><input type="text" maxlength="80"></label>{% endfor %}</div>
+   <div class="oo-tick"><h3>Before you start work</h3><ul>{% for x in ['Boots, gloves, glasses, hard hat and vest fit and are on', 'I’ve been shown the hazards on this site', 'I know what to do if concrete gets on my skin or in my eyes', 'I know which equipment I may not touch', 'I know how to stop work and who to tell'] %}<li><label><input type="checkbox"><span>{{ x }}</span></label></li>{% endfor %}</ul></div>
+   <div class="oo-big"><b>Not sure? Stop and ask.</b><span>Wet concrete burns, and it may not hurt at first. Wash it off right away.</span></div>
+   <div class="oo-blank sig"><label><span>New person’s signature</span><input type="text" maxlength="60"></label><label><span>Supervisor’s signature</span><input type="text" maxlength="60"></label></div>
+  </form>
+  <p class="btnrow"><button class="btn dark" type="button" id="oePrint" hidden>Print the sheet</button></p>
+ </div>
+</section>
+
+<section class="band oo-faq" aria-labelledby="h-oe-q">
+ <div class="in">
+  <div class="head"><h2 id="h-oe-q">Questions employers ask</h2></div>
+{%- for q in c.employerQuestions %}
+  <details><summary>{{ q[0] }}</summary><p>{{ q[1] | safe }}</p></details>
+{%- endfor %}
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" aria-labelledby="h-oe-n">
+ <div class="in">
+  <div class="head"><h2 id="h-oe-n">Where to send them next</h2><p class="lede">When someone is ready for more, these organizations run the recognized courses and certifications.</p></div>
+  <ul class="oo-next">{% for n in c.next %}<li><a href="{{ n[2] }}">{{ n[0] }}</a><b>{{ n[1] }}</b><span>{{ n[3] }}</span></li>{% endfor %}</ul>
+ </div>
+</section>

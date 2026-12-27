@@ -1,0 +1,80 @@
+---
+pagination: { data: onboarding.lessons, size: 1, alias: l, addAllPagesToCollections: true }
+permalink: "/onboarding/{{ l.id }}/"
+section: "open-onboarding"
+eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe }} | OpenOnboarding", description: "{{ l.description | safe }}", image: "/onboarding/stills/{{ l.id }}.jpg" }
+---
+{% set n = onboarding.count %}{% set next = onboarding.lessons[l.n] %}{% set prev = onboarding.lessons[l.n - 2] if l.n > 1 else null %}
+<section class="hero oo-hero" aria-labelledby="h-oo">
+ <div class="pad"><div class="in">
+  <p class="oo-crumb"><a href="/onboarding/">OpenOnboarding</a><span>Lesson {{ l.n }} of {{ n }}</span></p>
+  <nav class="oo-strip" aria-label="Lessons">{% for x in onboarding.lessons %}<a href="{{ x.url }}" data-id="{{ x.id }}"{% if x.n == l.n %} aria-current="page"{% endif %} title="{{ x.n }}. {{ x.title }}"><span class="sr">Lesson {{ x.n }}: {{ x.title }}</span></a>{% endfor %}</nav>
+  <h1 id="h-oo" tabindex="-1">{{ l.title }}</h1>
+  <p class="lede" data-say="0">{{ l.lede }}</p>
+  <div class="oo-play" data-file="/onboarding/voice/{{ l.voice.file }}" data-len="{{ l.voice.seconds }}" data-starts="{{ l.voice.starts | dump }}"><audio controls preload="none" src="/onboarding/voice/{{ l.voice.file }}" aria-label="Narration of this lesson"></audio></div>
+ </div></div>
+</section>
+
+<section class="oo-stage" data-kind="{{ l.scene.kind }}" aria-labelledby="h-oo-s">
+ <div class="in">
+  <figure class="oo-view" role="group" aria-label="{{ l.scene.alt }}"><img src="/onboarding/stills/{{ l.id }}.jpg" width="1200" height="693" alt="{{ l.scene.alt }}"><button class="pausebtn" type="button" hidden></button></figure>
+  <div class="oo-panel">
+   <h2 id="h-oo-s">{{ l.scene.title }}</h2>
+   <p class="oo-hint">{{ l.scene.hint }}</p>
+{%- if l.scene.items.length %}
+   <ul class="oo-plain">{% for i in l.scene.items %}<li><b>{{ i[0] }}</b> {{ i[1] }}{% if l.scene.kind == 'explore' %} Needs: {{ i[2] }}{% elif l.scene.kind == 'pick' %} Tells you: {{ i[2] }}. Can’t tell you: {{ i[3] }}.{% endif %}</li>{% endfor %}</ul>
+{%- else %}<div class="oo-plain"></div>{% endif %}
+  </div>
+ </div>
+</section>
+<script type="application/json" id="ooData">{{ { id: l.id, scene: l.scene } | dump | safe }}</script>
+
+<section class="band oo-body">
+ <div class="in">
+  <article class="oo-read">
+{%- set k = 1 %}
+{%- for r in l.read %}
+   <h2 data-say="{{ k }}">{{ r.h }}</h2>{% set k = k + 1 %}
+{%- for p in r.ps %}
+   <p data-say="{{ k }}">{{ p | safe }}</p>{% set k = k + 1 %}
+{%- endfor %}
+{%- endfor %}
+   <p class="oo-rem" data-say="{{ k }}"><b>Remember this</b>{{ l.remember }}</p>
+  </article>
+  <aside class="oo-side">
+   <section class="oo-job" aria-labelledby="h-oo-j">
+    <h2 id="h-oo-j">In your job</h2>
+    <dl>{% for j in onboarding.jobs %}<div data-job="{{ j.id }}"><dt>{{ j.name }}</dt><dd>{{ l.job[j.id] }}</dd></div>{% endfor %}</dl>
+   </section>
+   <section class="oo-words" aria-labelledby="h-oo-w">
+    <h2 id="h-oo-w">Words to know</h2>
+    <dl>{% for w in l.words %}<div id="w-{{ w.slug or loop.index }}"><dt>{{ w.w }}</dt><dd>{{ w.d }}{% if w.link %} <a href="{{ w.link }}">More<span class="sr"> about {{ w.w | lower }}</span> in OpenTerminology</a>{% endif %}</dd></div>{% endfor %}</dl>
+   </section>
+  </aside>
+ </div>
+</section>
+
+<section class="band oo-checks" aria-labelledby="h-oo-c">
+ <div class="in">
+  <div class="head"><h2 id="h-oo-c">Check yourself</h2><p class="lede">Nobody sees your answers. Try them all if you like.</p></div>
+  <div class="oo-qs">
+{%- for q in l.ask %}
+   <section class="oo-qn" aria-labelledby="q{{ loop.index }}"><h3 id="q{{ loop.index }}">{{ q.q }}</h3>
+{%- set a = q.a %}{% for o in q.o %}
+    <details class="oo-o{% if loop.index0 == a %} right{% endif %}"><summary>{{ o[0] }}</summary><p>{{ o[1] }}</p></details>
+{%- endfor %}
+   </section>
+{%- endfor %}
+  </div>
+  <div class="oo-end">
+   <a class="btn lime oo-done" data-done="{{ l.id }}" href="{{ next.url if next else '/onboarding/record/' }}">{{ 'I’m done. Next lesson' if next else 'I’m done. See my record' }}</a>
+   <p>{% if next %}<b>Next: {{ next.title }}</b> {{ next.short }}{% else %}<b>That’s the last lesson.</b> Your learning record is ready to fill in and print.{% endif %}</p>
+{%- if prev %}
+   <a class="oo-prev" href="{{ prev.url }}">Back to {{ prev.title }}</a>{% endif %}
+  </div>
+  <details class="oo-src"><summary>Where this lesson’s facts come from</summary>
+   <ul>{% for s in l.src %}<li><a href="{{ s[2] }}">{{ s[0] }}</a><small>{{ s[1] }}</small></li>{% endfor %}</ul>
+   <p>Checked December 27, 2026. U.S. figures and rules. Your site’s rules and your employer’s training come first.</p>
+  </details>
+ </div>
+</section>
