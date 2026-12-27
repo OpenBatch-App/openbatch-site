@@ -1,4 +1,6 @@
 /* Builds openbatch.app: one HTML file per page, from src/, into _site/. See README.md. */
+const { createHash } = require('node:crypto');
+const fs = require('node:fs');
 const prerender = require('./tools/prerender.js');
 
 /* folders and files served exactly as they are in the repository */
@@ -13,6 +15,14 @@ module.exports = config => {
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;
+  });
+  /* The map's script and data get an address that changes with their contents, so a browser never runs a saved old one with the new page. */
+  config.on('eleventy.after', ({ dir }) => {
+    const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
+    for (const f of ['map.js', 'locations.csv', 'directory.csv', 'reference.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
+    const html = fs.readFileSync('map/index.html', 'utf8'), tag = '<script src="map.js">';
+    if (!html.includes(tag)) throw new Error('map/index.html no longer loads map.js the way the version stamp expects');
+    fs.writeFileSync(page, html.replace(tag, `<script src="map.js?v=${hash.digest('hex').slice(0, 10)}">`));
   });
   return { dir: { input: 'src', output: '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
 };
