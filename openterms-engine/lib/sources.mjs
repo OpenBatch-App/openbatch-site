@@ -93,6 +93,8 @@ export function robotsAllow(txt, path, agent = 'opentermssourcecheck') {
 }
 const pdfText = async raw => { const { extractText, getDocumentProxy, getMeta } = await import('unpdf'); const doc = await getDocumentProxy(new Uint8Array(raw)), { text } = await extractText(doc, { mergePages: false }), meta = await getMeta(doc).catch(() => null); return { title: meta?.info?.Title || '', text: text.join('\n').replace(/[ \t]+/g, ' ').replace(/(\p{L})- ?\n ?(\p{Ll})/gu, '$1$2').trim() } };
 
+const CHECKPOINT = /<title[^>]*>\s*(?:checking your browser|just a moment|attention required|access denied|are you (?:a )?(?:human|robot))/i;
+
 /* { access_state, text, title, final, limitations } */
 export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true }), get = request, robots = get === request } = {}) {
   let u = safeUrl(raw);
@@ -105,8 +107,9 @@ export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true })
       const ips = await lookup(u.hostname).then(l => l.map(a => a.address), e => { if (get === request && viaProxy()) return null; throw e });
       if (ips && (!ips.length || !ips.every(publicIp))) return { access_state: 'not_checked', unsafe: true, limitations: 'This address leads to a private network.' };
       if (robots) {
+        /* Claude writes from these pages, so a site that turns Claude's reader away is left alone too */
         const f = await get(new URL('/robots.txt', u), ips?.[0]).catch(e => { if (e.message === NO_WAY) throw e; return null });
-        if (f?.status === 200 && !/html/i.test(f.headers['content-type'] || '') && !robotsAllow(f.body, u.pathname + u.search)) return { access_state: 'not_checked', final: u.href, limitations: 'The site asks robots not to read this page. A person has to open it.' };
+        if (f?.status === 200 && !/html/i.test(f.headers['content-type'] || '') && !['opentermssourcecheck', 'claudebot'].every(a => robotsAllow(f.body, u.pathname + u.search, a))) return { access_state: 'not_checked', final: u.href, limitations: 'The site asks robots not to read this page. A person has to open it.' };
       }
       const r = await get(u, ips?.[0]);
       if (r.status >= 300 && r.status < 400 && r.headers.location) {
@@ -123,6 +126,7 @@ export async function readPage(raw, { lookup = h => dns.lookup(h, { all: true })
         return { access_state: 'accessible', final: u.href, title: p.title.slice(0, 300), text: p.text.slice(0, 1500000) };
       }
       if (!/html|text\/plain/i.test(type)) return { access_state: 'not_checked', final: u.href, limitations: 'This isn’t a readable page.' };
+      if (CHECKPOINT.test(r.body.slice(0, 4000))) return { access_state: 'not_checked', final: u.href, limitations: 'The site showed a check for robots instead of the page. A person has to open it.' };
       return { access_state: 'accessible', final: u.href, title: htmlText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(r.body)?.[1] || '').slice(0, 300), text: htmlText(r.body).slice(0, 400000) };
     }
     return { access_state: 'unavailable', limitations: 'The address forwards too many times.' };

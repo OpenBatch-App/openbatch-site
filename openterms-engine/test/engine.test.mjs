@@ -169,4 +169,8 @@ test('robots.txt is obeyed', async () => {
   const asked = [], get = async u => { asked.push(u.pathname); return { status: 200, headers: { 'content-type': 'text/plain' }, body: u.pathname === '/robots.txt' ? rules : 'Text' } };
   const p = await readPage('https://www.example.org/private/x', { lookup: async () => [{ address: '93.184.216.34' }], get, robots: true });
   assert.match(p.limitations, /asks robots not to/); assert.deepEqual(asked, ['/robots.txt']);
+  const site = (robots, body, type = 'text/html') => readPage('https://www.example.org/x', { lookup: async () => [{ address: '93.184.216.34' }], robots: true, get: async u => u.pathname === '/robots.txt' ? { status: 200, headers: { 'content-type': 'text/plain' }, body: robots } : { status: 200, headers: { 'content-type': type }, body } });
+  assert.match((await site('User-agent: ClaudeBot\nDisallow: /\n\nUser-agent: *\nDisallow:', 'Text')).limitations, /asks robots not to/);
+  const c = await site('', '<title>Checking your browser - reCAPTCHA</title><p>Wait</p>');
+  assert.equal(c.access_state, 'not_checked'); assert.match(c.limitations, /check for robots/);
 });

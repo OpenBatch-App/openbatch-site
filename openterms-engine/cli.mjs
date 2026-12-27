@@ -29,7 +29,7 @@ const commands = {
   export RUN                  results as JSON and a review sheet as CSV, in out/
   pages RUN                   open again the cited pages that couldn't be reached (no new searches)
   evidence RUN                what a writer needs to draft each definition, in out/
-  draft FILE                  check drafts ({"CL-0243": {...}}) against their sources and store them
+  draft FILE                  check drafts ({"CL-0243": {...}}) against their sources and store them; "read_also": [addresses] adds pages you chose
   snapshot                    write the published definitions into the website's data
   first-admin EMAIL           give the first administrator access (after they have signed in once)
   purge --days 30             delete the stored AI answers of older research`),

@@ -2,7 +2,7 @@
    books before it is made, and the database itself refuses to go past the call limit or the budget. */
 import { createHash, randomUUID } from 'node:crypto';
 import { PROMPT_VERSION, POLICY_VERSION, query, followUp } from './providers.mjs';
-import { gather, passages, readPage, tier } from './sources.mjs';
+import { gather, passages, readPage, tier, owner } from './sources.mjs';
 import { assess } from './assess.mjs';
 
 const LEASE = '5 minutes', TRIES = 3, TROUBLE = 5;
@@ -143,12 +143,15 @@ export async function reopen(db, runId, read = readPage) {
   return { opened, shut: [...shut].sort() };
 }
 
-/* a definition someone wrote from the evidence: every cited page is opened again and each quote looked up on it */
-export async function addDraft(db, termId, draft, read = readPage) {
+/* a definition someone wrote from the evidence: every cited page is opened again and each quote looked up on it.
+   draft.read_also: addresses of further pages the writer chose. They're read the same way and numbered after the cited ones. */
+export async function addDraft(db, termId, { read_also = [], ...draft }, read = readPage) {
   const r = await one(db.query, `select r.evidence, r.result, j.* from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id where r.term_id = $1 and not r.is_fixture order by r.updated_at desc limit 1`, [termId]);
   if (!r) throw new Error(`${termId} has no live research to write from.`);
   const term = await one(db.query, 'select * from openterms.terms where id = $1', [termId]);
-  const sources = await Promise.all(r.evidence.sources.map(async s => { const p = await read(s.url); return { ...s, tier: p.tier || tier(new URL(s.url).hostname), access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, text: p.text || '' } }));
+  const all = [...r.evidence.sources];
+  for (const url of read_also) if (!all.some(s => s.url === url)) all.push({ source_id: `s${all.length + 1}`, url, title: new URL(url).hostname, organization: null, owner: owner(new URL(url).hostname), passages: [] });
+  const sources = await Promise.all(all.map(async s => { const p = await read(s.url); return { ...s, title: p.title || s.title, tier: p.tier || tier(new URL(s.url).hostname), access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, text: p.text || '' } }));
   const result = await save(db, { job: r, term, provider: r.result.research.provider, queries: r.result.research.queries, evidence: { ...r.evidence, sources }, draft });
   await db.query('update openterms.research_jobs set state = $2, updated_at = now() where id = $1', [r.id, result.outcome === 'supported_draft' ? 'complete' : 'needs_review']);
   return result;
