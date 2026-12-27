@@ -4,6 +4,7 @@ section: "washington"
 title: "Washington Buy Clean Buy Fair: Concrete Rules Explained"
 description: "What Washington’s Buy Clean and Buy Fair law asks for on state building projects, what to ask a concrete supplier, and what our field record can show."
 image: "/img/pe-screeding.jpg"
+scripts: ["home-scene/scene.js", "yard/load.js"]
 ---
 <section class="hero" aria-labelledby="h-wa">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -22,11 +23,19 @@ image: "/img/pe-screeding.jpg"
 <section class="band" id="rules" aria-labelledby="h-wa-r">
  <div class="in">
   <div class="head"><h2 id="h-wa-r">What the law asks for, and when</h2><p class="lede">It applies to state agencies and public colleges. Cities and counties aren’t on its list, though they can choose to follow the same approach.</p></div>
-  <ol class="wa-dates">
-   <li><span class="wa-st">In effect</span><h3>July 1, 2025</h3><b>Specify by performance</b><p>Bid specifications for structural concrete should describe the performance needed, where practicable. Agencies may still prescribe a mix for special designs and emerging technology.</p></li>
-   <li><span class="wa-st">In effect</span><h3>July 1, 2025</h3><b>Report on buildings over 100,000 square feet</b><p>On new contracts, the contractor reports quantities, a current environmental product declaration and the manufacturer’s location for structural concrete.</p></li>
-   <li class="nx"><span class="wa-st">Next</span><h3>July 1, 2027</h3><b>Report on buildings over 50,000 square feet</b><p>The same reporting starts for new contracts at this smaller size, including major renovations.</p></li>
-  </ol>
+  <!-- The picture is yard/rules.js, loaded by yard/load.js when this section comes near. Its sizes and dates must match the cards. -->
+  <div class="pp yd wa-y" data-yard="rules">
+   <div class="yd-top">
+    <figure class="yd-view" role="img" aria-label="Illustration of a college building growing taller. One line marks 50,000 square feet, where reporting starts July 1, 2027. A higher line marks 100,000 square feet, where reporting started July 1, 2025"><svg viewBox="0 0 1320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><small>Illustration</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <div class="yd-drag"><label for="sizeAt">Building size</label><input type="range" id="sizeAt" min="10" max="150" step="5" value="30" disabled><p><output for="sizeAt">Reporting depends on the size of the building</output></p></div>
+   </div>
+   <ol class="pp-who">
+    <li><span class="wa-st">In effect</span><h3>July 1, 2025</h3><b class="wa-b">Specify by performance</b><p>Bid specifications for structural concrete should describe the performance needed, where practicable. Agencies may still prescribe a mix for special designs and emerging technology.</p></li>
+    <li><span class="wa-st">In effect</span><h3>July 1, 2025</h3><b class="wa-b">Report on buildings over 100,000 square feet</b><p>On new contracts, the contractor reports quantities, a current environmental product declaration and the manufacturer’s location for structural concrete.</p></li>
+    <li class="nx"><span class="wa-st">Next</span><h3>July 1, 2027</h3><b class="wa-b">Report on buildings over 50,000 square feet</b><p>The same reporting starts for new contracts at this smaller size, including major renovations.</p></li>
+   </ol>
+  </div>
+  <p class="sm mut wa-n" style="margin-top:14px">In the picture, each floor stands for 10,000 square feet.</p>
   <div class="ob-summary wa-90"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg><div><h3>The reports must cover at least 90% of the cost of each covered product</h3><p>An agency can excuse a product in writing if reporting would cause a significant delay or cost increase, or leave only one supplier. <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=39.116">Read the law, RCW 39.116</a></p></div></div>
  </div>
 </section>

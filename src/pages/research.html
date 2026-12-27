@@ -4,7 +4,7 @@ section: "research"
 title: "Low-Carbon Concrete Research"
 description: "Open questions, programs, records and sources on low-carbon concrete, from the published literature to a working jobsite, with every revision on record."
 image: "/img/pe-specimens.jpg"
-scripts: ["home-scene/motion.js", "home-scene/scene.js", "research-scene/scene.js"]
+scripts: ["home-scene/motion.js", "home-scene/scene.js", "research-scene/scene.js", "yard/load.js"]
 ---
 <section class="hero" aria-labelledby="h-res">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -92,14 +92,18 @@ scripts: ["home-scene/motion.js", "home-scene/scene.js", "research-scene/scene.j
  </div>
 </section>
 <section class="band" style="background:var(--sf2)" aria-labelledby="h-msf">
- <div class="in libentry">
-  <div>
+ <div class="in">
+  <div class="lf-t">
    <div class="eyebrow">Method</div>
    <h2 id="h-msf" style="margin-top:8px">Laboratory cause and effect. Field system behavior.</h2>
    <p class="lede long">Controlled laboratory experiments isolate cause and effect. Integrated field trials show how a material behaves with real weather, crews, tooling and production. We keep the two separate, and we keep methods separate from results.</p>
-   <p class="sm mut">A consistent core crew followed by independent replication is a proposed methodology. Local 528 participation is central to the field work. Readiness terminology is that of the Lower Carbon Concrete Task Force / SE 2050; no partnership or endorsement is implied.</p>
+   <p class="sm mut">A consistent core crew followed by independent replication is a proposed methodology. Local 528 participation is central to the field work. Readiness terminology is that of the Lower Carbon Concrete Task Force / SE 2050; no partnership or endorsement is implied. <a href="/research/library/VIS-15R/">See the full graphic in the library</a></p>
   </div>
-  <div data-vis="15R"></div>
+  <!-- The picture is yard/both.js, loaded by yard/load.js when this section comes near. -->
+  <div class="pp yd lf-y" data-yard="both">
+   <figure class="yd-view" role="img" aria-label="Illustration of the same slab in two places. On the left a laboratory, where the temperature holds still and one thing changes at a time. On the right a jobsite, where wind, light, traffic and temperature change together"><svg viewBox="0 0 1320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><small>Illustration</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+   <div class="yd-drag"><label for="labAt">Drag the divider</label><input type="range" id="labAt" min="0" max="100" step="1" value="50" disabled><p><span>All jobsite</span><span>All laboratory</span></p></div>
+  </div>
  </div>
 </section>
 <section class="band" id="labels" aria-labelledby="h-ds">
