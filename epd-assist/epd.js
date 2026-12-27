@@ -1,4 +1,4 @@
-/* EPD Assist (/epd-assist/): checks whether two concrete EPDs can be compared, and keeps the plant checklist.
+/* OpenBatch EPD Assist (/epd-assist/): checks whether two concrete EPDs can be compared, and keeps the plant checklist.
    Everything runs in the visitor's browser. Nothing is sent or stored. */
 (() => {
   'use strict';
@@ -66,7 +66,7 @@
     ready.addEventListener('submit', e => e.preventDefault());
     $('eaSave').addEventListener('click', () => {
       const part = (t, on) => { const l = items.filter(i => i.checked === on).map(i => '- ' + text(i)); return l.length ? [t, ...l, ''] : []; };
-      const body = ['Getting ready for a concrete EPD', 'From EPD Assist, https://openbatch.app/epd-assist/', '', ...part('Still to find:', false), ...part('Ready:', true), 'Next: share this list with a life-cycle assessment specialist and an EPD program operator.', 'This is your own list. OpenBatch has not checked it.'].join('\r\n');
+      const body = ['Getting ready for a concrete EPD', 'From OpenBatch EPD Assist, https://openbatch.app/epd-assist/', '', ...part('Still to find:', false), ...part('Ready:', true), 'Next: share this list with a life-cycle assessment specialist and an EPD program operator.', 'This is your own list. OpenBatch has not checked it.'].join('\r\n');
       const url = URL.createObjectURL(new Blob([body], { type: 'text/plain;charset=utf-8' })), a = document.createElement('a');
       a.href = url; a.download = 'epd-checklist.txt'; document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
