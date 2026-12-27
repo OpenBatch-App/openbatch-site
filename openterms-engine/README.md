@@ -78,7 +78,7 @@ It writes `src/_data/openTermsAi.json`: the lines in `FILE`, plus every checked 
 
 ### Industry lists
 
-`"basis": ["aci"]` on an entry in `openTermsAi.json` means the definition follows ACI Concrete Terminology (ACI CT-25, 2025). The names and links are in `LISTS` in `src/_data/openTermsSite.js`. The words are ours: never paste ACI's text, and keep the document and anything extracted from it out of this repository, which is public. Opened words show a small "ACI" mark and a credit line, the status menu can show only those words, and a note under the list credits ACI. ACI takes precedence over anything found on the web. To take the ACI-based entries down, delete the entries that carry the basis.
+`"basis": ["aci"]` on an entry in `openTermsAi.json` means the definition follows ACI Concrete Terminology (ACI CT-25, 2025), and `"icri"` means ICRI Concrete Repair Terminology (June 2022). An entry can carry both. `"via"` names the document ICRI says a meaning comes from, such as ACI 562-21, and the credit line shows it. The names and links are in `LISTS` in `src/_data/openTermsSite.js`. The words are ours: never paste ACI's or ICRI's text, and keep the documents and anything extracted from them out of this repository, which is public. Opened words show a small "ACI" or "ICRI" mark and a credit line, the status menu can show only those words, and a note under the list credits both. ACI comes first, then ICRI, then anything found on the web; where ICRI adds a repair meaning, it follows ACI's. To take a list's entries down, delete the entries that carry only its basis and drop its key from the rest.
 
 ### Cost and limits (checked December 27, 2026)
 
