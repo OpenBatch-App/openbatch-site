@@ -1,0 +1,65 @@
+---
+permalink: "/onboarding/"
+section: "open-onboarding"
+title: "OpenOnboarding: Free Concrete Training for New Hires"
+description: "Twelve short lessons for people new to concrete: what it is, how to stay safe around it and how one load reaches the job. Free, read aloud, no account."
+image: "/onboarding/stills/one-load.jpg"
+scripts: ["home-scene/scene.js", "onboarding/kit.js", "onboarding/course.js", "onboarding/road.js"]
+---
+{% set c = onboarding %}
+<section class="hero oo-home" aria-labelledby="h-on">
+ <div class="pad"><div class="in">
+  <div>
+   <p class="oo-name">OpenOnboarding</p>
+   <h1 id="h-on" tabindex="-1">New to concrete? Start here.</h1>
+  </div>
+  <div>
+   <p class="lede">Twelve short lessons for your first weeks in the concrete industry. No experience needed, whatever job you’re starting.</p>
+   <div class="cta"><a class="btn lime oo-start" href="{{ c.lessons[0].url }}">Start lesson 1</a><a class="btn line" href="/onboarding/employers/">I’m hiring people</a></div>
+  </div>
+ </div></div>
+ <figure class="oo-road" id="ooRoad" role="img" aria-label="Illustration of a concrete road being built in twelve panels, one for each lesson. A crew finishes the next panel beside a ready-mix truck."><button class="pausebtn" type="button" hidden></button></figure>
+ <p class="oo-prog"><span role="status">Finish a lesson and one panel of this road gets poured.</span></p>
+</section>
+
+<section class="band oo-pick" aria-labelledby="h-on-j">
+ <div class="in">
+  <div class="head"><h2 id="h-on-j">What job are you starting?</h2><p class="lede">Every lesson has a part written for it. You can change this at any time.</p></div>
+  <ul class="oo-jobs">{% for j in c.jobs %}<li><a href="{{ c.lessons[0].url }}?job={{ j.id }}" data-job="{{ j.id }}"><b>{{ j.name }}</b><small>{{ j.who }}</small></a></li>{% endfor %}</ul>
+ </div>
+</section>
+
+<section class="band oo-course" aria-labelledby="h-on-l">
+ <div class="in">
+  <div class="head"><h2 id="h-on-l">The twelve lessons</h2><p class="lede">Each one takes about five minutes: something to try, a short read you can listen to, and two questions to check yourself.</p></div>
+{%- for p in c.parts %}
+  <section class="oo-part" aria-labelledby="h-on-p{{ loop.index }}">
+   <div><h3 id="h-on-p{{ loop.index }}">{{ p.name }}</h3><p>{{ p.note }}</p></div>
+   <ol start="{{ p.ids[0] }}">
+{%- for i in p.ids %}{% set l = c.lessons[i - 1] %}
+    <li><a class="oo-les" href="{{ l.url }}" data-id="{{ l.id }}"><img src="/onboarding/stills/{{ l.id }}-s.jpg" width="480" height="277" alt="" loading="lazy"><span><b>{{ l.n }}. {{ l.title }}</b><small>{{ l.short }}</small><em class="oo-st" data-t=""></em></span></a></li>
+{%- endfor %}
+   </ol>
+  </section>
+{%- endfor %}
+  <p class="oo-rec"><a class="btn dark" href="/onboarding/record/">See or print my learning record</a></p>
+ </div>
+</section>
+
+<section class="oo-emp" aria-labelledby="h-on-e">
+ <div class="in">
+  <div><h2 id="h-on-e">Bringing someone new onto your team?</h2><p>Send them a link before their first day. The employer page has a message ready to copy, a plan for the first week and a sheet to print with your own site’s contacts and rules.</p><a class="btn lime" href="/onboarding/employers/">Get the employer kit</a></div>
+  <img src="/onboarding/stills/who-does-what.jpg" width="1200" height="693" alt="Illustration of eight people who work on one concrete pour, from the batch plant to the finished slab" loading="lazy">
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-on-w">
+ <div class="in">
+  <div class="head"><h2 id="h-on-w">What this course does and doesn’t do</h2></div>
+  <div class="oo-two">
+   <div><h3>It gives you a head start</h3><ul><li>The words, people and steps you’ll hear about in your first week</li><li>The main dangers, following OSHA and NIOSH guidance</li><li>A record of the lessons you finished, to show your supervisor</li></ul></div>
+   <div><h3>It doesn’t replace training on the job</h3><ul><li>It isn’t a certification, a license or an OSHA card</li><li>Your employer still has to train you on your site, your tools and your hazards</li><li>If your site’s rule is different, follow your site’s rule</li></ul></div>
+  </div>
+  <p class="oo-priv">Your progress stays in this browser. OpenBatch doesn’t collect it, and neither does your employer. Found something wrong or missing? <a href="/get-involved/#join">Tell us</a>.</p>
+ </div>
+</section>

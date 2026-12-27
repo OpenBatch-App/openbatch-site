@@ -10,7 +10,7 @@ const PAGES = {
   '/research/': 'Research', '/research/library/': 'Research', '/research/questions/': 'Research', '/research/programs/': 'Research', '/research/opportunities/': 'Research', '/research/publications/': 'Research',
   '/research/binders/': 'Material profiles', '/open-scm/': 'Material profiles', '/open-materials/': 'Materials and technology', '/products/': 'Technology', '/in-development/': 'In development',
   '/tools/': 'Tools', '/widgets/': 'Tools', '/site-reach/': 'Tool', '/terms/': 'Tool', '/calendar/': 'Tool', '/calendar/past/': 'Tool', '/epd-assist/': 'Tool · sample EPDs', '/washington-public-projects/': 'Guide',
-  '/speaking/': 'Talks', '/videos/': 'Video', '/film/': 'Video', '/get-involved/': 'Get involved', '/open-grants/': 'Get involved', '/start/': 'Get involved'
+  '/onboarding/': 'Course for new hires', '/onboarding/employers/': 'For employers', '/onboarding/record/': 'Course for new hires', '/speaking/': 'Talks', '/videos/': 'Video', '/film/': 'Video', '/get-involved/': 'Get involved', '/open-grants/': 'Get involved', '/start/': 'Get involved'
 };
 const LIBRARY = { Results: 'Project record', Plan: 'Plan', Reference: 'Outside source', Visual: 'Graphic', Editorial: 'Article' };
 const STATUS = { planned: 'planned', review: 'in review', hold: 'not public yet' };
@@ -25,6 +25,8 @@ module.exports = () => {
   for (const o of R.opportunities) kinds[`/research/opportunities/${o.id}/`] = 'Proposed study · no results';
   for (const b of data('./binders.js').pages) kinds[`/research/binders/${b.id}/`] = 'Material profile · published research';
   for (const m of data('./scm.js')) kinds[`/open-scm/${m.id}/`] = 'Material profile · published research';
+  const course = data('./onboarding.js');
+  for (const l of course.lessons) kinds[l.url] = `Lesson ${l.n} of ${course.count}`;
   for (const r of ctx.window.OBLIB) {
     const what = r.ev === 'epd' ? 'Supplier EPD' : LIBRARY[r.kind] || r.kind, state = r.ev === 'epd' ? 'one cement product, not a whole mix' : STATUS[r.st];
     kinds[`/research/library/${r.id}/`] = state ? `${what} · ${state}` : what;
