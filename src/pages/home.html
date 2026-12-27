@@ -4,22 +4,26 @@ section: "home"
 fullTitle: "OpenBatch | Low-carbon concrete, tested in the field"
 description: "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites and publish the results."
 image: "/img/pe-screeding.jpg"
-scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "results-scene/scene.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js"]
+scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "results-scene/scene.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
- <div class="pad"><div class="in hgrid">
-  <div>
+ <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
+  {# The moving photographs: field-photos/scene.js. The first one shows on its own until the script runs, or without it. #}
+  <div class="fp-photos">
+   <figure class="on"><img src="/img/pe-screeding.jpg" alt="Cement masons in high-visibility vests screeding and edging a freshly placed concrete roadway beside a hedge, with supersacks of dry material in the background" width="1333" height="1000" fetchpriority="high"><figcaption>Point Edwards Place, Woodway, WA · October 2, 2026</figcaption></figure>
+   <figure><img src="/img/pe-blendplant.jpg" alt="A lifted supersack of dry material over the mobile batch plant, with a conveyor feeding a tracked buggy" width="1600" height="1205" loading="lazy" decoding="async"><figcaption>Mixing beside the pour, Point Edwards Place</figcaption></figure>
+   <div class="fp-marks" aria-hidden="true"></div>
+   <div class="hp-bar"><p class="fp-cap" aria-hidden="true">Point Edwards Place, Woodway, WA · October 2, 2026</p>
+    <div class="hp-pick" role="group" aria-label="Project photographs"><div class="fp-q on"><button type="button" aria-pressed="true" aria-label="Photograph of the crew"></button><i class="fp-bar" aria-hidden="true"></i></div><div class="fp-q"><button type="button" aria-pressed="false" aria-label="Photograph of the mobile plant"></button><i class="fp-bar" aria-hidden="true"></i></div>
+    <button class="pausebtn" type="button" hidden aria-label="Pause photographs"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></div></div>
+  </div>
+  <div class="in"><div class="hp-text">
    <div class="eyebrow">OpenBatch · Field research</div>
-   <h1 id="h-home" tabindex="-1" style="margin-top:12px;max-width:none;font-size:clamp(38px,4.2vw,58px)">Better concrete.<br><span class="nw">Tested in the field.</span></h1>
+   <h1 id="h-home" tabindex="-1">Better concrete.<br><span class="nw hp-lit">Tested in the field.</span></h1>
    <p class="pos">Open science. Batch concrete anywhere.</p>
    <p class="lede">OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites.<span class="lede-more"> We publish what worked, what fell short and what still needs testing.</span></p>
    <div class="cta"><a class="btn lime" href="/field/">See the Point Edwards results</a><a class="btn line" href="/get-involved/">Become a partner</a></div>
-   <div class="hx">
-    <a class="hx-c hx-film" href="/#film"><span class="hx-pic"><img src="/film-theater/preview.webp" width="264" height="176" alt=""><i><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M5 2.5v17L19.5 11z"/></svg></i></span><span class="hx-t"><b>Watch the film</b><small>80 seconds, with captions</small></span></a>
-    <a class="hx-c hx-lib" href="/research/library/"><span class="hx-pic"><img src="/film-theater/record-3.webp" width="200" height="133" alt=""><img src="/film-theater/record-2.webp" width="200" height="133" alt=""><img src="/film-theater/record-1.webp" width="200" height="133" alt=""></span><span class="hx-t"><b>OpenLibrary</b><small>Records, sources and graphics</small></span></a>
-   </div>
   </div>
-  <figure class="photo tall"><img src="/img/pe-screeding.jpg" alt="Cement masons in high-visibility vests screeding and edging a freshly placed concrete roadway beside a hedge, with supersacks of dry material in the background" width="1333" height="1000" fetchpriority="high"><figcaption>Point Edwards Place, Woodway, WA · October 2, 2026 · project photograph</figcaption></figure>
  </div></div>
  <div class="obf"><div class="obf-in">
   <div class="obf-find" role="search">
@@ -81,21 +85,16 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
    </form>
    <p class="obf-top"><span>Popular</span><a href="/field/#specimens">Strength results</a><a href="/research/binders/sulfated-slag/">Slag cement</a><a href="/research/questions/OB-RQ-007/">Cold weather</a><a href="/products/">On-site batching</a></p>
    <p class="obf-note" role="status"></p>
+   <div class="hx">
+    <a class="hx-c hx-film" href="/#film"><span class="hx-pic"><img src="/film-theater/preview.webp" width="264" height="176" alt=""><i><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M5 2.5v17L19.5 11z"/></svg></i></span><span class="hx-t"><b>Watch the film</b><small>80 seconds, with captions</small></span></a>
+    <a class="hx-c hx-lib" href="/research/library/"><span class="hx-pic"><img src="/film-theater/record-3.webp" width="200" height="133" alt=""><img src="/film-theater/record-2.webp" width="200" height="133" alt=""><img src="/film-theater/record-1.webp" width="200" height="133" alt=""></span><span class="hx-t"><b>OpenLibrary</b><small>Records, sources and graphics</small></span></a>
+   </div>
   </div>
   <nav class="obf-who" aria-labelledby="obfR">
    <h3 id="obfR">Start from the work you do</h3>
    <a href="/start/#owners">City or owner</a><a href="/start/#engineers">Engineer or specifier</a><a href="/start/#producers">Producer</a><a href="/start/#finishers">Finisher or contractor</a>
   </nav>
  </div></div>
- <div class="cornerstone" role="region" aria-labelledby="h-cs">
-  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Cornerstone organizations</h2><p class="lede">In Phase I at Point Edwards, Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</p></div></div>
-  <div id="csScene">
-   <div class="cs-view"><svg role="img" aria-label="Animated illustration of one concrete pour at sunrise. A lift carries a sack of cement to a mobile plant. The plant mixes concrete into a tracked buggy, the buggy tips it into the forms, a crew levels it, and two finishers smooth the surface while an instructor looks on." preserveAspectRatio="xMidYMax slice"></svg>
-   <small class="cs-ill">Illustration</small>
-   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
-   <ul class="stones" id="csStrip"></ul>
-  </div>
- </div>
 </section>
 
 <section class="band" id="projects" aria-labelledby="h-proj">
@@ -141,6 +140,18 @@ scripts: ["home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js
   <div id="rzChart">{% include "strength-chart.html" %}</div>
   <div class="rz" id="homeKpis"></div>
   <div class="cta" style="margin-top:28px"><a class="btn dark" href="/field/">View the measurements and sources</a><a class="btn line" href="/platform/">Explore the data</a><button class="btn line" id="rzAgain" type="button" hidden>Replay</button><small class="rz-ill">Drawings are illustrations</small></div>
+ </div>
+</section>
+
+<section class="hero cs-band" aria-labelledby="h-cs">
+ <div class="cornerstone">
+  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Cornerstone organizations</h2><p class="lede">In Phase I at Point Edwards, Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</p></div></div>
+  <div id="csScene">
+   <div class="cs-view"><svg role="img" aria-label="Animated illustration of one concrete pour at sunrise. A lift carries a sack of cement to a mobile plant. The plant mixes concrete into a tracked buggy, the buggy tips it into the forms, a crew levels it, and two finishers smooth the surface while an instructor looks on." preserveAspectRatio="xMidYMax slice"></svg>
+   <small class="cs-ill">Illustration</small>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+   <ul class="stones" id="csStrip"></ul>
+  </div>
  </div>
 </section>
 
