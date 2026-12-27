@@ -1,7 +1,7 @@
 [
  {"id":"ocapa","name":"Oregon Concrete & Aggregate Producers Association","scan":"feed","feed":"https://ocapa.net/?post_type=tribe_events&ical=1&eventDisplay=list","page":"https://ocapa.net/events/","states":["OR"],"level":"state","hold":[{"url":"https://ocapa.net/calendar/odot-quality-control-technician-qct-jun-8-9-2027/","why":"its title says June 8 to 9 but its date says June 9 to 10"}]},
  {"id":"aci-intermountain","name":"ACI Intermountain Chapter","scan":"page","page":"https://aciintermountain.com/events/"},
- {"id":"ecobuilding","name":"Northwest EcoBuilding Guild","scan":"feed","feed":"https://ecobuilding.org/events/?ical=1","page":"https://ecobuilding.org/events/","states":["WA"],"level":"local","topic":"sustainability"},
+ {"id":"ecobuilding","name":"Northwest EcoBuilding Guild","scan":"feed","feed":"https://ecobuilding.org/events/?ical=1","page":"https://ecobuilding.org/events/","states":["WA"],"level":"local","topic":"sustainability","hold":[{"url":"https://ecobuilding.org/event/spin-your-meter-backwards-in-port-ludlow/","why":"home energy, not concrete or materials"},{"url":"https://ecobuilding.org/event/energy-storage-resilience/","why":"energy storage, not concrete or materials"},{"url":"https://ecobuilding.org/event/vacuum-insulated-glass/","why":"windows, not concrete or materials"}]},
  {"id":"acpa","name":"American Concrete Pavement Association","scan":"hand","page":"https://acpa.org/events/","hosts":["acpa.org"],"why":"the site drops automated visits"},
  {"id":"wa-aci","name":"ACI Washington Chapter","scan":"page","page":"https://waca.memberclicks.net/wa-aci-chapter-events"},
  {"id":"waca-cert","name":"Washington Aggregates & Concrete Association","scan":"page","page":"https://waca.memberclicks.net/aci-certification-sessions"},
