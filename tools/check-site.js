@@ -36,6 +36,14 @@ for (const [url, doc] of pages) {
     if (u.hash && pages.has(u.pathname) && !pages.get(u.pathname).getElementById(decodeURIComponent(u.hash.slice(1)))) say(`no section ${raw}`);
   }
 }
+/* Scene scripts share tools: explain-scene plays the animations (__obPlayer), home-scene draws the figures (__obKit), talk-scene/art.js
+   draws the posters (__obTalkArt). A page that loads a scene must load the tools it uses first, or the scene stays a still picture. */
+const TOOLS = { __obPlayer: '/explain-scene/scene.js', __obKit: '/home-scene/scene.js', __obTalkArt: '/talk-scene/art.js' };
+for (const [url, doc] of pages) {
+  const own = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src').split('?')[0]).filter(s => s.startsWith('/') && fs.existsSync(path.join(OUT, s)));
+  own.forEach((src, i) => { const code = fs.readFileSync(path.join(OUT, src), 'utf8');
+    for (const [tool, from] of Object.entries(TOOLS)) if (src !== from && code.includes(`window.${tool}`) && !own.slice(0, i).includes(from)) bad.push(`${url}  loads ${src} without ${from} before it`) });
+}
 const map = [...fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
 for (const u of map) if (!fs.existsSync(path.join(OUT, u, 'index.html'))) bad.push(`sitemap lists ${u}, which is not built`);
 for (const [url, doc] of pages) if (map.includes(url) === !!doc.querySelector('meta[name=robots]')) bad.push(`${url}  sitemap and search setting disagree`);
