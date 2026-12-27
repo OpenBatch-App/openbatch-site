@@ -116,7 +116,7 @@ const hand = sources.filter(s => s.scan === 'hand'), manual = events.filter(e =>
 const report = ['## OpenCalendar daily scan, ' + today + '\n',
   part('New, from organizer feeds (check the level, topic and wording)', found.added), part('New dates on organizers\u2019 pages (add the ones that are events)', found.fresh), part('Dates that moved', found.moved), part('No longer in the organizer’s feed: canceled or renamed?', found.gone),
   part('Our date wasn’t found on the organizer’s page', found.unseen), part('Couldn’t be read', found.unread),
-  part('Look by hand: these sites aren\u2019t scanned', [...hand.map(s => `[${s.name}](${s.page}): ${s.why}`), ...manual.map(e => `Recheck ${e.title}, ${lib.when(e)}. ${e.url}`)]), part('Held back until the organizer’s dates agree', sources.flatMap(s => (s.hold || []).map(h => `${h.url}: ${h.why}`)))].filter(Boolean).join('\n');
+  part('Look by hand: these sites aren\u2019t scanned', [...hand.map(s => `[${s.name}](${s.page}): ${s.why}`), ...manual.map(e => `Recheck ${e.title}, ${lib.when(e)}. ${e.url}`)]), part('Held back, with the reason', sources.flatMap(s => (s.hold || []).map(h => `${h.url}: ${h.why}`)))].filter(Boolean).join('\n');
 console.log(report);
 for (const f of opt('--report')) fs.writeFileSync(f, report);
 const act = found.fresh.length + found.added.length + found.moved.length + found.gone.length + found.unseen.length;
