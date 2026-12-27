@@ -1,0 +1,14 @@
+[
+ {
+  "id": "site-reach",
+  "name": "OpenBatch SiteReach",
+  "short": "SiteReach",
+  "task": "Can ready-mix reach the job in time?",
+  "what": "Enter the distance, the size of the pour and how fast you’ll place it. SiteReach works out the travel time, the truckloads and the fewest trucks that would keep the pour going. Add your project’s time limit and it tells you whether the haul fits.",
+  "for": ["Contractors and project teams planning a remote pour", "Producers checking a long haul", "Owners asking when mixing on site is worth a look"],
+  "limits": "It’s for early planning. It doesn’t know your traffic, weather or mix, so confirm the details with your producer and engineer.",
+  "description": "Work out ready-mix travel time, truckloads and trucks needed for a project.",
+  "picture": "/site-reach/phone.webp",
+  "alt": "SiteReach on a phone, showing mixer trucks on the road, a haul that is over the entered time limit, and the number of trucks and truckloads needed."
+ }
+]
