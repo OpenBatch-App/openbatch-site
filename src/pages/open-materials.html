@@ -4,7 +4,7 @@ section: "open-materials"
 title: "OpenMaterials: Propose a Lower-Carbon Concrete Material"
 description: "Have a recycled aggregate, fiber, admixture or binder that could improve concrete? See how a new material goes from first questions to a field trial."
 image: "/img/pe-mixing.jpg"
-scripts: ["material-lab/load.js"]
+scripts: ["material-lab/load.js", "home-scene/scene.js", "trial-scene/scene.js", "people-scene/scene.js"]
 ---
 {% macro pic(id, action, alt, hint) %}<div class="om-pic" data-mat="{{ id }}"><img src="/material-lab/still-{{ id }}.webp" alt="{{ alt }}" width="720" height="360" loading="lazy">{% if hint %}<span class="om-hint">{{ hint }}</span>{% endif %}<button type="button" hidden>{{ action }}</button></div>{% endmacro %}
 <section class="hero" aria-labelledby="h-om">
@@ -37,33 +37,37 @@ scripts: ["material-lab/load.js"]
 </section>
 
 <section class="band ra-next" id="steps" aria-labelledby="h-om-s">
- <div class="in two">
-  <div>
-   <h2 id="h-om-s">From first questions to a field trial</h2>
-   <ol class="ob-process">
-    <li><h3>Describe it</h3><p>What it is, where it comes from, what it would do in concrete and what has been tested so far.</p></li>
-    <li><h3>Screen it</h3><p>Someone qualified looks at safety, how much it varies, and which standards apply. Many ideas should stop here.</p></li>
-    <li><h3>Test it in a laboratory</h3><p>Agree on the test plan first: a comparison mix, the methods and what counts as a pass.</p></li>
-    <li><h3>Place it with a crew</h3><p>If the results support it and the owner and engineer agree, try it on a small, planned pour and record what happens.</p></li>
-    <li><h3>Share what happened</h3><p>We publish what we have permission to publish, including results that weren’t good. Then someone else should repeat it.</p></li>
+ <div class="in">
+  <div class="head"><h2 id="h-om-s">From first questions to a <span class="ft-m">field trial</span></h2><p class="lede">Follow an idea down through five floors.</p></div>
+  <div class="ft-box" id="trialScene">
+   <figure class="ft-view" role="img" aria-label="Illustration of a building cut open to show five floors, one for each step. Sacks of new material ride down from floor to floor. Some stop in a bin marked Not yet, and a few reach the last floor, where people share what happened"><svg viewBox="0 0 620 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><small>Illustration</small><button class="ft-add" type="button" hidden>Drop in an idea</button><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+   <ol class="ft-steps">
+    <li><h3><button type="button" disabled>Describe it</button></h3><p>What it is, where it comes from, what it would do in concrete and what has been tested so far.</p></li>
+    <li><h3><button type="button" disabled>Screen it</button></h3><p>Someone qualified looks at safety, how much it varies, and which standards apply. <span class="ft-m" data-c="#C4672F">Many ideas should stop here.</span></p></li>
+    <li><h3><button type="button" disabled>Test it in a laboratory</button></h3><p>Agree on the test plan first: a comparison mix, the methods and what counts as a pass.</p></li>
+    <li><h3><button type="button" disabled>Place it with a crew</button></h3><p>If the results support it and the owner and engineer agree, try it on a small, planned pour and record what happens.</p></li>
+    <li><h3><button type="button" disabled>Share what happened</button></h3><p>We publish what we have permission to publish, including results that weren’t good. Then someone else should repeat it.</p></li>
    </ol>
   </div>
-  <div class="ob-boxes">
-   <div class="ob-summary"><div><h3>What to send first</h3><ul><li>The type of material and where it’s made</li><li>What you want it to do in concrete</li><li>Which test reports and safety sheets exist</li><li>How much of it is available</li></ul></div></div>
-   <div class="ob-summary"><div><h3>What to hold back</h3><p>Please don’t send samples, confidential formulas or files yet. We’ll agree on those with you first.</p></div></div>
-   <div class="ob-summary"><div><h3>Where this stands</h3><p>OpenMaterials is new, and no material has gone through all five steps. The closest is the slag cement placed at Point Edwards. <a href="/research/binders/sulfated-slag/">Read its profile</a></p></div></div>
+  <div class="ft-notes">
+   <div><h3>What to send first</h3><ul class="ft-first"><li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13.5C6 15 8 17.5 9.5 20C12 13 15.5 8 20.5 4"/></svg>The type of material and where it’s made</li><li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13.5C6 15 8 17.500 9.500 20C12 13 15.500 8 20.500 4"/></svg>What you want it to do in concrete</li><li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13.5C6 15 8 17.500 9.500 20C12 13 15.500 8 20.500 4"/></svg>Which test reports and safety sheets exist</li><li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13.5C6 15 8 17.500 9.500 20C12 13 15.500 8 20.500 4"/></svg>How much of it is available</li></ul></div>
+   <div><h3>What to hold back</h3><p>Please <span class="ft-m" data-c="#C4672F">don’t send</span> samples, confidential formulas or files yet. We’ll agree on those with you first.</p></div>
+   <div><h3>Where this stands</h3><p>OpenMaterials is new, and no material has gone through all five steps. The closest is the slag cement placed at Point Edwards. <a href="/research/binders/sulfated-slag/">Read its profile</a></p></div>
   </div>
  </div>
 </section>
 
 <section class="band" id="partners" aria-labelledby="h-om-p">
  <div class="in">
-  <div class="head"><h2 id="h-om-p">It takes more than a material</h2><p class="lede">We’re also looking for the people who can test it and place it.</p></div>
-  <ul class="gi-grid">
-   <li class="gi-card"><h3>Laboratories and universities</h3><p>Help write a test plan, run the tests or review the results.</p><a href="/get-involved/?for=data#join">Offer testing or research<span aria-hidden="true"> →</span></a></li>
-   <li class="gi-card"><h3>Producers and contractors</h3><p>Tell us what would make a new material practical at your plant or on your jobsite.</p><a href="/get-involved/?for=placement#join">Talk about a trial<span aria-hidden="true"> →</span></a></li>
-   <li class="gi-card"><h3>Anyone asked for an EPD</h3><p>OpenBatch EPD Assist helps you read an environmental product declaration, compare two or prepare your own.</p><a href="/epd-assist/">Open OpenBatch EPD Assist<span aria-hidden="true"> →</span></a></li>
-  </ul>
+  <div class="head"><h2 id="h-om-p">It takes <span class="pp-h">more than a material</span></h2><p class="lede">We’re also looking for the people who can test it and place it.</p></div>
+  <div class="pp" id="peopleScene">
+   <figure class="pp-view" role="img" aria-label="Illustration of three places side by side: a laboratory where a concrete cylinder is tested, a jobsite where a truck pours a slab and a mason finishes it, and an office where two people compare environmental product declarations"><svg viewBox="0 30 1320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><small>Illustration</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+   <ul class="pp-who">
+    <li><h3><button type="button" aria-pressed="false" disabled>Laboratories and universities</button></h3><p>Help <span class="pp-m" data-at=".5">write a test plan</span>, <span class="pp-m" data-at="3.2">run the tests</span> or <span class="pp-m" data-at="4.6">review the results</span>.</p><a href="/get-involved/?for=data#join">Offer testing or research<span aria-hidden="true"> →</span></a></li>
+    <li><h3><button type="button" aria-pressed="false" disabled>Producers and contractors</button></h3><p>Tell us what would make a new material <span class="pp-m" data-at=".5">practical</span> <span class="pp-m" data-at="2">at your plant</span> or <span class="pp-m" data-at="3.4">on your jobsite</span>.</p><a href="/get-involved/?for=placement#join">Talk about a trial<span aria-hidden="true"> →</span></a></li>
+    <li><h3><button type="button" aria-pressed="false" disabled>Anyone asked for an EPD</button></h3><p>OpenBatch EPD Assist helps you <span class="pp-m" data-at=".4">read an environmental product declaration</span>, <span class="pp-m" data-at="1.8">compare two</span> or <span class="pp-m" data-at="4.4">prepare your own</span>.</p><a href="/epd-assist/">Open OpenBatch EPD Assist<span aria-hidden="true"> →</span></a></li>
+   </ul>
+  </div>
   <p class="gi-note">A proposal starts a conversation. It isn’t a promise to test, fund, approve or endorse a material, and your project’s engineer still decides what can be used.</p>
  </div>
 </section>
