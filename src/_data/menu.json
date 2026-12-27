@@ -8,7 +8,7 @@
   { "name": "Technology", "url": "/products/", "links": [
     ["Production methods", "/products/"], ["Field Record app", "/in-development/#field-record"], ["In development", "/in-development/"] ] },
   { "name": "OpenTools", "url": "/tools/", "links": [
-    ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerms", "/terms/", "Look up or add a term"] ] },
+    ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerminology", "/terms/", "Look up or add a term"] ] },
   { "name": "Talks & Videos", "url": "/speaking/", "links": [
     ["Invite David to Speak", "/speaking/#invite"], ["Presentation topics", "/speaking/#topics"], ["Speaker profile", "/speaking/#profile"], ["All videos", "/videos/"], ["Watch the film", "/film/"] ] },
   { "name": "About", "url": "/partners/", "links": [
