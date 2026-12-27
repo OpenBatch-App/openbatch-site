@@ -288,7 +288,7 @@ tr.found td{background:var(--emt)}tr.found{outline:none}
 .hero h1{font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.032em}
 .hero-s{font-size:17px;line-height:1.6;margin:18px 0 0;color:#E6EEE8;max-width:54ch}.hero-s b{color:#fff;white-space:nowrap}
 .hero-n{font-size:13px;color:#B7CBC1;margin:12px 0 0;max-width:62ch}
-.hero .ur,.hero-n b,.facts p b{color:#F4B287}
+.hero .ur,.hero-n b,.facts .n b{color:#F4B287}
 .hero .actions{margin-top:24px}
 .hero .btn{background:#BDEB73;color:#182523;font-weight:600}.hero .btn.sec{background:none;color:#fff;border:1px solid #ffffff59}.hero .btn:focus-visible{outline-color:#fff}
 .hero figure{margin:0;position:relative;min-height:300px}
@@ -296,7 +296,7 @@ tr.found td{background:var(--emt)}tr.found{outline:none}
 .hero figcaption{position:absolute;right:0;bottom:0;padding:5px 12px;font-size:12.5px;background:#182523CC;border-top-left-radius:8px}
 .facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;background:#0E3029;padding:0 clamp(24px,3.4vw,48px)}
 .facts>div{padding:18px 20px 18px 0}.facts>div+div{padding-left:20px;border-left:1px solid #ffffff1f}
-.facts dt{font-size:13px;color:#B7CBC1}.facts dd{margin:3px 0 4px;font-size:20px;font-weight:650;letter-spacing:-.015em}.facts p{margin:0;font-size:12.5px;line-height:1.45;color:#B7CBC1}
+.facts dt{font-size:13px;color:#B7CBC1}.facts dd{margin:3px 0 4px;font-size:20px;font-weight:650;letter-spacing:-.015em}.facts .n{margin:0;font-size:12.5px;font-weight:400;letter-spacing:0;line-height:1.45;color:#B7CBC1}
 .split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px}
 .rail{list-style:none;margin:0;padding:0}
 .rail li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}.rail li:first-child{border:0;padding-top:0}
@@ -339,7 +339,7 @@ tr.found td{background:var(--emt)}tr.found{outline:none}
 .hero{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1;min-height:0;aspect-ratio:16/9}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(3){padding-left:0;border-left:0}.facts>div:nth-child(n+3){border-top:1px solid #ffffff1f}}
 @media(max-width:600px){
-.top .ttl{display:none}.find{flex:1}.top{gap:6px}.s-res a{flex-wrap:wrap;gap:4px 12px}.s-res a>span:first-child{flex:1 1 100%}.s-res a>span+span{max-width:100%}.mixbar{gap:14px}.facts dd{font-size:17px}.wrap{padding-top:16px}.card.lg,.card{padding:18px 16px}
+.top .ttl{display:none}.find{flex:1}.top{gap:6px}.s-res a{flex-wrap:wrap;gap:4px 12px}.s-res a>span:first-child{flex:1 1 100%}.s-res a>span+span{max-width:100%}.mixbar{gap:14px}.facts dd:not(.n){font-size:17px}.wrap{padding-top:16px}.card.lg,.card{padding:18px 16px}
 .ch{flex-wrap:wrap}.ch>div:first-child{flex:1 1 100%}
 .key{padding-left:0}.tl li{grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px;padding:10px 0}.tl-t{grid-column:1/-1;grid-row:2}.tl-ax{grid-template-columns:minmax(0,1fr)}.tl-ax>span{display:none}.tl-ax div span:first-child{transform:none}.tl-ax div span:last-child{transform:translateX(-100%)}
 .rows.q a{grid-template-columns:minmax(0,1fr) 12px;gap:2px 12px}.rows.q a>:not(.chev){grid-column:1}.rows.q .chev{grid-column:2;grid-row:1/4}
@@ -352,7 +352,7 @@ tr.found td{background:var(--emt)}tr.found{outline:none}
 <body>
 <!--site-menu-bar-->
 <div hidden data-pagefind-body><h1>OpenBatch Platform</h1><p>Explore the Point Edwards data in one place: the mix, test results, carbon accounting, evidence, specimens, timeline and reports.</p></div>
-<div id="root"><div class="boot">Loading the OpenBatch Platform…</div></div>
+<div id="root"><main id="main"><div class="boot" role="status">Loading the OpenBatch Platform…</div></main></div>
 <noscript><div class="err"><h2>The OpenBatch Platform needs JavaScript</h2><p>The Phase I record is also available without JavaScript on the website: <a href="../field/#record">Phase I record</a>.</p></div></noscript>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>

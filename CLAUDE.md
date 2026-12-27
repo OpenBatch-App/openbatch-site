@@ -11,6 +11,8 @@ The site is built with Eleventy. Edit `src/`; never edit `_site/`, which is gene
 - A new page needs its own title and a description of up to 165 characters, written for someone reading a search result.
 - A new top-level folder that should be public must be added to `AS_IS` in `eleventy.config.js`.
 
-Before committing: `npm ci` once, then `npm run build`. It fails on broken links, missing sections, repeated titles and pages missing from the sitemap. After changing data or wording also run `node tools/build-dataset.js`, then `npm run build` and `node tools/build-catalog.mjs`.
+Before committing: `npm ci` once, then `npm run build`. It fails on broken links, missing sections, skipped heading levels, repeated titles and pages missing from the sitemap. After changing data or wording also run `node tools/build-dataset.js`, then `npm run build` and `node tools/build-catalog.mjs`.
+
+After a change to layout, menus or forms also run `npm run check` (set `CHROME` to a browser's path if Chrome isn't installed).
 
 See `README.md` for what each folder holds.

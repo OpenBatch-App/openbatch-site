@@ -1,16 +1,18 @@
 [
   { "name": "Field Projects", "url": "/field/", "links": [
-    ["Point Edwards, Phase I", "/field/"], ["Phase II plan", "/field/#phase2"], ["Carbon accounting (under review)", "/field/#carbon"], ["How we test", "/constructability/"], ["Explore the data", "/platform/"] ] },
+    ["Point Edwards, Phase I", "/field/", "Every result and its source"], ["Phase II plan", "/field/#phase2", "The planned cold-weather trial"], ["Carbon accounting", "/field/#carbon", "Under review"], ["How we test", "/constructability/"], ["Field Record app", "/field-record-guide/", "How a pour becomes a record"], ["Explore the data", "/platform/"] ] },
   { "name": "Roadways", "url": "/roadways/", "links": [
     ["Low-carbon roadways", "/roadways/"], ["Our first roadway", "/roadways/#first"], ["What a road has to prove", "/roadways/#prove"], ["Where to start", "/roadways/#where"], ["Help place the next one", "/roadways/#next"] ] },
   { "name": "Research", "url": "/research/", "links": [
-    ["Research overview", "/research/"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["Research Programs", "/research/programs/"], ["OpenBinder", "/research/binders/", "What holds concrete together"], ["OpenSCM", "/open-scm/", "Take a new material to the field"], ["OpenMaterials", "/open-materials/", "Aggregates, fibers, binders and more"], ["OpenGrants", "/open-grants/", "Volunteer to help win funding"], ["Publications", "/research/publications/"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
-  { "name": "Technology", "url": "/products/", "links": [
-    ["Production methods", "/products/"], ["Field Record app", "/in-development/#field-record"], ["In development", "/in-development/"] ] },
+    ["Research overview", "/research/"], ["Research Programs", "/research/programs/", "What we’re working on"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["Publications", "/research/publications/"], ["Research opportunities", "/research/opportunities/", "Proposed studies"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
+  { "name": "Materials & Technology", "url": "/research/binders/", "links": [
+    ["OpenBinder", "/research/binders/", "What holds concrete together"], ["OpenSCM", "/open-scm/", "Take a cement replacement to the field"], ["OpenMaterials", "/open-materials/", "Propose any other material"], ["Production technology", "/products/", "On-site mixing and ready-mix"], ["In development", "/in-development/", "What we’re working on next"] ] },
   { "name": "OpenTools", "url": "/tools/", "links": [
     ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerminology", "/terms/", "Look up or add a term"], ["OpenBatch EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"] ] },
-  { "name": "Talks & Videos", "url": "/speaking/", "links": [
+  { "name": "Education", "url": "/speaking/", "links": [
     ["Invite David to Speak", "/speaking/#invite"], ["Presentation topics", "/speaking/#topics"], ["Speaker profile", "/speaking/#profile"], ["All videos", "/videos/"], ["Watch the film", "/film/"] ] },
   { "name": "About", "url": "/partners/", "links": [
-    ["About OpenBatch", "/partners/"], ["Partners", "/partners/#organizations"], ["How research is reviewed", "/partners/#review"], ["Where to start", "/start/"], ["OpenMerch", "/merch/", "Coming soon"] ] }
+    ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/", "Find your way in by the work you do"], ["OpenMerch", "/merch/", "Coming soon"] ] },
+  { "name": "Get Involved", "url": "/get-involved/", "action": true, "links": [
+    ["Ask for help", "/get-involved/#ask", "A project, a finish or an EPD"], ["Offer a project or material", "/get-involved/#offer", "Bring it to a field trial"], ["Contribute research", "/get-involved/#contribute", "Data, testing or field experience"], ["Volunteer or fund the work", "/get-involved/#volunteer"], ["OpenGrants", "/open-grants/", "Volunteer to help win funding"] ] }
 ]
