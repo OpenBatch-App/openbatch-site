@@ -4,7 +4,7 @@ section: "epd-assist"
 title: "OpenBatch EPD Assist: Read, Compare and Prepare Concrete EPDs"
 description: "Guidance and readiness for concrete environmental product declarations (EPDs): read one, compare two, and see what a plant needs to make its own. Free."
 image: "/img/pe-mixing.jpg"
-scripts: ["epd-assist/epd.js"]
+scripts: ["epd-assist/epd.js", "home-scene/scene.js", "epd-scene/scene.js"]
 ---
 <section class="hero uh" aria-labelledby="h-ea">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -37,14 +37,17 @@ scripts: ["epd-assist/epd.js"]
 <section class="band" id="read" aria-labelledby="h-ea-read">
  <div class="in">
   <div class="head"><h2 id="h-ea-read">Six things to check on any concrete EPD</h2><p class="lede">An EPD reports a product’s carbon footprint and other impacts. Real ones run to many pages. These lines tell you most of what you need.</p></div>
-  <ol class="ea-six">
-   <li><h3>The product</h3><p>Look for the strength and the age it’s measured at. A footprint only means something next to what the concrete has to do.</p></li>
-   <li><h3>What it covers</h3><p>It may describe one mix from one plant, a company’s average or the whole industry’s average. Those are three different things.</p></li>
-   <li><h3>The rules behind it</h3><p>Product category rules (PCR) set how the footprint is worked out. Check the version as well as the name.</p></li>
-   <li><h3>The stages counted</h3><p>Most concrete EPDs count A1 to A3: raw materials, transport to the plant and mixing. Delivery and placing are usually left out.</p></li>
-   <li><h3>The carbon figure</h3><p>Global warming potential, or GWP, is given in kilograms of CO₂ equivalent. See whether it’s per cubic meter or per cubic yard.</p></li>
-   <li><h3>The check and the date</h3><p>An independent reviewer should have verified it, and it should still be in date.</p></li>
-  </ol>
+  <div class="ft-box ec-box" id="epdScene">
+   <figure class="ft-view" role="img" aria-label="Illustration of a made-up environmental product declaration pinned to a board in a site office, with a producer and a mason reading it. The view moves in on each of its six parts, and a red pencil circles what to look at"><svg viewBox="0 -162 860 1028" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><small>A made-up example</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+    <ol class="ft-steps">
+     <li><h3><button type="button" disabled>The product</button></h3><p>Look for the <span class="ec-m">strength and the age</span> it’s measured at. A footprint only means something next to what the concrete has to do.</p></li>
+     <li><h3><button type="button" disabled>What it covers</button></h3><p>It may describe <span class="ec-m">one mix from one plant</span>, a company’s average or the whole industry’s average. Those are three different things.</p></li>
+     <li><h3><button type="button" disabled>The rules behind it</button></h3><p>Product category rules (PCR) set how the footprint is worked out. <span class="ec-m">Check the version</span> as well as the name.</p></li>
+     <li><h3><button type="button" disabled>The stages counted</button></h3><p>Most concrete EPDs count <span class="ec-m">A1 to A3</span>: raw materials, transport to the plant and mixing. Delivery and placing are usually left out.</p></li>
+     <li><h3><button type="button" disabled>The carbon figure</button></h3><p>Global warming potential, or GWP, is given in kilograms of CO₂ equivalent. See whether it’s <span class="ec-m">per cubic meter or per cubic yard</span>.</p></li>
+     <li><h3><button type="button" disabled>The check and the date</button></h3><p>An independent reviewer should have <span class="ec-m">verified it</span>, and it should <span class="ec-m">still be in date</span>.</p></li>
+    </ol>
+  </div>
   <div class="ob-summary ea-new"><div><h3>The rules for concrete changed in May 2026</h3><p>Version 3 of the concrete rules, NSF 1112-26, came out on May 27, 2026. EPDs made under Version 2 are still around until they expire. Don’t compare one of each: the footprint was worked out differently. Version 3 also gives clearer guidance for mobile volumetric mixers.</p></div></div>
  </div>
 </section>
