@@ -1,0 +1,17 @@
+---
+layout: page.njk
+section: "openterms"
+title: "OpenTerms Review Desk"
+description: "Where OpenTerms editors, moderators and technical reviewers work."
+noindex: "yes"
+scripts: ["openterms/community.js", "openterms/review.js"]
+pagination: { data: openTermsSite.desk, size: 1 }
+permalink: "/terms/review/"
+---
+{# Built only when the service is on. The page holds no data: everything comes from the service, which checks each person's access. #}
+{% include "openterms-service.html" %}
+<section class="band ot-desk" aria-labelledby="h-desk"><div class="in">
+ <h1 id="h-desk" tabindex="-1">Review desk</h1>
+ <div id="otDesk" data-areas="{{ termIndex.areas | dump | escape }}"><p>Loading…</p></div>
+ <noscript><p>The review desk needs JavaScript.</p></noscript>
+</div></section>
