@@ -1,0 +1,24 @@
+OpenMap by OpenBatch: data sources and licences
+
+Business listings (directory.csv)
+  Overture Maps Foundation, places theme, release 2026-12-16.0
+  https://docs.overturemaps.org/attribution/
+  OpenBatch selected concrete-related listings from this data on December 27, 2026,
+  sorted them into groups, removed duplicates and tidied names and web addresses.
+  The "source" column names the dataset each listing came from.
+
+  Meta, Microsoft, BrightQuery, DAC, PinMeTo, Uberall and others:
+    Community Data License Agreement, Permissive, Version 2.0
+    licenses/cdla-permissive-2.0.txt
+
+  Foursquare Open Source Places:
+    Copyright 2024 Foursquare Labs, Inc. All rights reserved.
+    Licensed under the Apache License, Version 2.0. Changed by OpenBatch as described above.
+    licenses/apache-2.0.txt
+
+Base map (basemap.pmtiles)
+  Overture Maps Foundation, and OpenStreetMap contributors
+  under the Open Database License: https://www.openstreetmap.org/copyright
+
+Software (vendor/)
+  MapLibre GL JS and PMTiles, both BSD-3-Clause.
