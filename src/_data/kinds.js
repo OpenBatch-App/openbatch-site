@@ -1,0 +1,35 @@
+/* What a page holds, shown beside it in the site search: a project result, an open question, a plan, a profile from published
+   research, or an outside source. Research pages take theirs from the same records the pages show. */
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const JS = path.join(__dirname, '..', 'js');
+
+const PAGES = {
+  '/field/': 'Project results · Phase I, some under review', '/roadways/': 'Field projects', '/constructability/': 'Method', '/field-record-guide/': 'Guide',
+  '/research/': 'Research', '/research/library/': 'Research', '/research/questions/': 'Research', '/research/programs/': 'Research', '/research/opportunities/': 'Research', '/research/publications/': 'Research',
+  '/research/binders/': 'Material profiles', '/open-scm/': 'Material profiles', '/open-materials/': 'Materials and technology', '/products/': 'Technology', '/in-development/': 'In development',
+  '/tools/': 'Tools', '/widgets/': 'Tools', '/site-reach/': 'Tool', '/terms/': 'Tool', '/calendar/': 'Tool', '/calendar/past/': 'Tool', '/epd-assist/': 'Tool · sample EPDs', '/washington-public-projects/': 'Guide',
+  '/speaking/': 'Talks', '/videos/': 'Video', '/film/': 'Video', '/get-involved/': 'Get involved', '/open-grants/': 'Get involved', '/start/': 'Get involved'
+};
+const LIBRARY = { Results: 'Project record', Plan: 'Plan', Reference: 'Outside source', Visual: 'Graphic', Editorial: 'Article' };
+const STATUS = { planned: 'planned', review: 'in review', hold: 'not public yet' };
+
+module.exports = () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const f of ['data.js', 'library-data.js']) vm.runInContext(fs.readFileSync(path.join(JS, f), 'utf8'), ctx, { filename: f });
+  const R = vm.runInContext('OB', ctx).research, kinds = { ...PAGES };
+  const data = f => { const d = require(f); return typeof d === 'function' ? d() : d };
+  for (const q of R.questions) kinds[`/research/questions/${q.id}/`] = `Open question · ${R.stages[q.stage].toLowerCase()}`;
+  for (const p of R.programs) kinds[`/research/programs/${p.id}/`] = 'Research program · proposed';
+  for (const o of R.opportunities) kinds[`/research/opportunities/${o.id}/`] = 'Proposed study · no results';
+  for (const b of data('./binders.js').pages) kinds[`/research/binders/${b.id}/`] = 'Material profile · published research';
+  for (const m of data('./scm.js')) kinds[`/open-scm/${m.id}/`] = 'Material profile · published research';
+  for (const r of ctx.window.OBLIB) {
+    const what = r.ev === 'epd' ? 'Supplier EPD' : LIBRARY[r.kind] || r.kind, state = r.ev === 'epd' ? 'one cement product, not a whole mix' : STATUS[r.st];
+    kinds[`/research/library/${r.id}/`] = state ? `${what} · ${state}` : what;
+  }
+  /* the Point Edwards binder rests on this project's own placement */
+  kinds['/research/binders/sulfated-slag/'] = 'Material profile · placed at Point Edwards';
+  return kinds;
+};

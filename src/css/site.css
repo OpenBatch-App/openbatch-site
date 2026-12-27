@@ -1971,3 +1971,25 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 @media(max-width:820px){.obf-who{display:flex;flex-wrap:wrap;gap:8px}.obf-who h3{flex-basis:100%;margin-bottom:2px}.obf-who a,.obf-who a:last-child{min-height:44px;padding:0 14px;border:1px solid #2F5A50;border-radius:999px;font-size:15px}.obf-who a::after{content:none}}
 /* on phones the form comes right after its heading */
 @media(max-width:1000px){#join .two>div:first-child{display:contents}#join .two{gap:0}#join .two>div:last-child{order:1;margin:20px 0 8px}#join :is(.wy-n,.ob-process,.mailbox){order:2}}
+/* folded parts of a record: the line that stays in sight carries the main results */
+.rfold{border-top:1px solid var(--line)}.rfold:last-child{border-bottom:1px solid var(--line)}.rfold>summary{display:grid;grid-template-columns:20px minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:4px 16px;align-items:baseline;padding:18px 4px;cursor:pointer;list-style:none}.rfold>summary::-webkit-details-marker{display:none}
+.rfold>summary::before{content:"";width:9px;height:9px;border:solid var(--em);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(-45deg);justify-self:center}.rfold[open]>summary::before{transform:translateY(-4px) rotate(45deg)}
+.rfold h3{font-size:19px;margin:0}.rfold>summary span{font-weight:600}.rfold>summary small{font-size:14px;color:var(--mut)}.rfold>summary:hover h3{text-decoration:underline;text-underline-offset:4px}.rfold>summary:focus-visible{outline:3px solid var(--em);outline-offset:-2px;border-radius:6px}
+.rfold>.scroll,.rfold>.corr:last-child{margin-bottom:24px}#corrections .rfold{border-top:0;border-bottom:1px solid var(--line)}
+@media(min-width:621px){.rfold .rtable{table-layout:fixed}.rfold .rtable th:nth-child(1){width:20%}.rfold .rtable th:nth-child(2){width:23%}.rfold .rtable th:nth-child(3){width:20%}.rfold .rtable .val{white-space:normal}}
+@media(max-width:820px){.rfold>summary{grid-template-columns:20px minmax(0,1fr)}.rfold>summary>:is(span,small){grid-column:2}}
+.pkt{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}.pkt h3 .tag{margin:0 0 0 8px;vertical-align:2px}.pkt p{margin:8px 0 0}.pkt .pkt-go{display:grid;gap:12px;justify-items:center;margin:0;font-size:15px}@media(max-width:820px){.pkt{grid-template-columns:minmax(0,1fr)}.pkt .pkt-go{justify-items:start}}
+details.more>summary+p{margin-top:4px}
+/* speaking: eight topics in two rows */
+@media(min-width:1101px){.topics{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.topic{padding-inline:20px}.topic .tk-art{margin-inline:-20px;aspect-ratio:3/2}.topic .tk-svg{width:100%;height:100%}.atropos-inner{padding-inline:20px}.topic.atropos{padding:0}.topic h3{font-size:20px;line-height:1.2;text-wrap:balance}.topic p{font-size:15.5px;line-height:1.5}}
+.topic .ask{margin-top:auto}.topic details.art{display:block;margin:0;padding:0}.topic .art summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;list-style:none}.topic .art summary::-webkit-details-marker{display:none}.topic .art summary::before{content:"+";font-size:19px;line-height:1;color:var(--lime)}.topic .art[open] summary::before{content:"–"}.topic .art summary:focus-visible{outline:3px solid #fff;outline-offset:-2px;border-radius:4px}.topic .art div{padding-bottom:10px}
+@media(max-width:700px){:is(.topic:not(.atropos),.atropos-inner):has(.tk-svg){display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;padding:20px 20px 22px}.topic .tk-art{grid-row:1/3;margin:0;aspect-ratio:1;border-radius:10px}.topic .tk-svg{width:100%;height:100%}.topic h3{font-size:21px}.topic :is(.no,h3){grid-column:2}.topic :is(p,.ask,.art,.fit){grid-column:1/-1}.topic .ask{justify-self:start}
+.approach li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 16px;align-items:center;padding-block:18px}.approach .ap-top{margin:0}.approach .ap-no{display:none}.approach li p{grid-column:1/-1}}
+.spk-vis .figgrid{margin-top:16px}#profile .more .commit2{margin-top:16px}.philo2 .big span{display:inline-block}
+.philo2{margin-top:clamp(36px,4vw,56px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #2F5A50}.philo2 .big{font-size:clamp(26px,2.8vw,38px);max-width:none;color:#fff}.philo2 .hl{color:var(--lime)}.philo2 p{margin:12px 0 0;font-size:18px;color:#D3DED9}
+/* search results say what kind of page each one is */
+.sr-k{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--em)}
+/* search stays in the header on phones */
+@media(max-width:480px){.nav .in{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:6px}.nav .nsearch{display:inline-grid;width:44px;height:44px}.nav .logo svg{width:112px;height:auto}.nav .menu,.nav .ncta{padding-inline:12px}}
+.rtable tr[id]{scroll-margin-top:140px}
+.topic .nw{white-space:nowrap}
