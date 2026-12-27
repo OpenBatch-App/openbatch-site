@@ -1,0 +1,38 @@
+---
+layout: page.njk
+section: "openterms"
+pagination: { data: openTermsSite.entries, size: 1, alias: e, addAllPagesToCollections: true }
+permalink: "/terms/{{ e.slug }}/"
+noindex: "yes"
+scripts: ["openterms/community.js"]
+eleventyComputed: { title: "{{ e.title | safe }}", description: "{{ e.description | safe }}" }
+---
+{# One page per published definition, from src/_data/openTermsPublished.json. Terms without a definition stay on /terms/ only. #}
+{% include "openterms-service.html" %}
+<article class="band ot-entry" aria-labelledby="h-term"><div class="in">
+ <p class="ot-back"><a href="/terms/#term-{{ e.slug }}">← All terms</a></p>
+ <header>
+  <h1 id="h-term" tabindex="-1">{{ e.term }} <i class="ot-m {{ e.mark }}">{{ e.markName }}</i></h1>
+  {% if e.also %}<p class="ot-card-w">Also: {{ e.also }}</p>{% endif %}
+  <p class="ot-card-a">{{ e.discipline }}</p>
+ </header>
+ <div class="ot-main">
+  {% if e.votes.supported or e.revisionNeeded %}<p class="ot-tags">{% if e.votes.supported %}<span class="ot-tag">Community supported</span>{% endif %}{% if e.revisionNeeded %}<span class="ot-tag warn">Under revision</span>{% endif %}</p>{% endif %}
+  <p class="ot-def">{{ e.definition }}</p>
+  {% if e.plain %}<p class="ot-plain"><b>In plain words:</b> {{ e.plain }}</p>{% endif %}
+  {% if e.reviewed %}<p class="sm mut">A qualified reviewer checked this on {{ e.reviewedOn }}, for {{ e.reviewed.scope }}.</p>
+  {% elif e.provenance == "ai_research" %}<p class="sm mut">Researched with AI and checked against its sources by an editor. No technical reviewer has approved it yet.</p>
+  {% else %}<p class="sm mut">Checked against its sources by an editor. No technical reviewer has approved it yet.</p>{% endif %}
+  {% if e.senses.length %}<h2>{% if e.senses.length > 1 %}Meanings{% else %}Where it’s used{% endif %}</h2>
+  {% for s in e.senses %}<section class="ot-sense"><h3>{{ s.domain }}</h3><p>{{ s.meaning }}</p>{% if s.example %}<p><b>Example:</b> {{ s.example }}</p>{% endif %}{% if s.qualification %}<p><b>Note:</b> {{ s.qualification }}</p>{% endif %}<p class="sm mut">{{ s.usageName }}</p></section>{% endfor %}{% endif %}
+  {% if e.confused.length %}<h2>Not the same as</h2><p class="ot-rel">{% for r in e.confused %}{% if r.slug %}<a href="/terms/#term-{{ r.slug }}">{{ r.label }}</a>{% else %}<span>{{ r.label }}</span>{% endif %}{% endfor %}</p>{% endif %}
+  {% if e.related.length %}<h2>Related terms</h2><p class="ot-rel">{% for r in e.related %}{% if r.slug %}<a href="/terms/#term-{{ r.slug }}">{{ r.label }}</a>{% else %}<span>{{ r.label }}</span>{% endif %}{% endfor %}</p>{% endif %}
+  <h2>Sources</h2>
+  <ul class="ot-src">{% for s in e.sources %}<li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a>{% if s.organization %}<span>{{ s.organization }}</span>{% endif %}{% if s.document or s.edition %}<span>{{ s.document }} {{ s.edition }}</span>{% endif %}<span>{% if s.checked %}Checked against this definition{% if s.accessedOn %} on {{ s.accessedOn }}{% endif %}{% else %}Supports part of this definition{% endif %}</span>{% if s.limitations %}<span>{{ s.limitations }}</span>{% endif %}</li>{% endfor %}</ul>
+  <p class="sm mut">Version {{ e.number }}{% if e.publishedOn %}, published {{ e.publishedOn }}{% endif %}{% if e.researchedOn %}. Researched {{ e.researchedOn }}{% endif %}. OpenTerminology is not a standard and does not replace one.</p>
+  {% if e.history.length %}<details class="ot-hist"><summary>Earlier versions</summary>{% for h in e.history %}<section><b>Version {{ h.number }}, {{ h.createdOn }}</b><p>{{ h.definition }}</p><p class="sm mut">{{ h.changeNote }}</p></section>{% endfor %}</details>{% endif %}
+ </div>
+ <aside class="ot-side" aria-label="Community">
+  {% if openTermsSite.service %}<div id="otCom" data-term="{{ e.id }}" data-name="{{ e.term }}" data-version="{{ e.versionId }}"></div><noscript><p>Voting needs JavaScript.</p></noscript>{% else %}<h2>Did we get this right?</h2><p>Tell us what we missed or how your crew uses the word.</p><a class="btn dark" href="/terms/#term-{{ e.slug }}">Suggest a change</a>{% endif %}
+ </aside>
+</div></article>

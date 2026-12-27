@@ -18,6 +18,9 @@
   "topics": [
    {"q": "Roadways", "url": "/roadways/", "page": "Low-carbon concrete roadways"},
    {"q": "Slag cement", "url": "/research/binders/sulfated-slag/", "page": "Sulfated slag at Point Edwards"},
+   {"q": "SCM", "url": "/open-scm/", "page": "OpenSCM: take a material to the field"},
+   {"q": "Fly ash", "url": "/open-scm/coal-ash/", "page": "Fly ash and harvested coal ash"},
+   {"q": "Calcined clay", "url": "/open-scm/calcined-clay/", "page": "Calcined clay and LC3"},
    {"q": "Mix design", "url": "/field/#mixture", "page": "The Phase I mixture on record"},
    {"q": "Fiber", "url": "/field/#fiber", "page": "Fiber in the Phase I pavement"},
    {"q": "Admixtures", "url": "/research/questions/OB-RQ-005/", "page": "Can an accelerator improve early strength?"},
@@ -70,6 +73,8 @@
    {"q": "David Landrey", "url": "/speaking/", "page": "Speaking and technical talks"},
    {"q": "Masons Supply", "url": "/partners/#organizations", "page": "The organizations behind the work"},
    {"q": "Speaking", "url": "/speaking/", "page": "Invite David Landrey to speak"},
+   {"q": "Grant writing", "url": "/open-grants/#roles", "page": "Volunteer with OpenGrants"},
+   {"q": "Research funding", "url": "/open-grants/#focus", "page": "OpenGrants funding priorities"},
    {"q": "Seattle", "url": "/calendar/", "page": "Events on OpenCalendar"},
    {"q": "Spokane", "url": "/calendar/", "page": "Events on OpenCalendar"},
    {"q": "World of Concrete", "url": "/calendar/", "page": "Events on OpenCalendar"}

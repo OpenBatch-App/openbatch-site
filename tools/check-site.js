@@ -63,6 +63,20 @@ for (const app of ['map', 'platform', 'catalog']) if (!fs.readFileSync(path.join
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';
 for (const t of terms) if (Object.keys(t).join() !== FIELDS || t.status !== 'requested' || !/^CL-\d{4}$/.test(t.id) || !/^[a-z0-9-]+$/.test(t.slug)) bad.push(`openTerms.json  ${t.id || t.term} has a field, status, ID or slug that isn't allowed`);
 for (const k of ['id', 'slug']) if (new Set(terms.map(t => t[k])).size !== terms.length) bad.push(`openTerms.json  repeats a ${k}`);
+/* Published definitions come from the review desk: each belongs to a listed term, says where it came from, isn't a sample and has a checked source */
+const pub = require('../src/_data/openTermsPublished.json').entries, byId = new Map(terms.map(t => [t.id, t]));
+for (const e of pub) {
+  const v = e.version, say = m => bad.push(`openTermsPublished.json  ${e.id} ${m}`);
+  if (!byId.has(e.id)) say('is not in openTerms.json');
+  if (v.sample) say('is a sample');
+  if (!v.definition || !['ai_research', 'community', 'editor'].includes(v.provenance)) say('has no definition or origin');
+  if (!v.sources.some(s => s.checked)) say('has no checked source');
+  if (v.sources.some(s => !/^https?:\/\//.test(s.url))) say('has a source that is not a web address');
+  if (byId.has(e.id) && byId.get(e.id).slug === 'review') say('would take the address of the review desk');
+}
+if (new Set(pub.map(e => e.id)).size !== pub.length) bad.push('openTermsPublished.json  repeats a term');
+const svc = require('../src/_data/openTermsService.json');
+if (!!svc.url !== !!svc.key || (svc.url && !/^https:\/\/[a-z0-9.-]+$/.test(svc.url)) || /secret|service_role/.test(svc.key) || (svc.key.startsWith('ey') && !Buffer.from(svc.key.split('.')[1] || '', 'base64url').toString().includes('"anon"'))) bad.push('openTermsService.json  needs an https address and the public (publishable or anon) key, never a secret one');
 /* OpenCalendar: every event needs real dates, an organizer's link and the day it was checked */
 bad.push(...require('./calendar-lib.js').problems(require('../src/_data/events.json')));
 if (bad.length) { console.error(`${bad.length} problems in the built site:\n - ` + bad.join('\n - ')); process.exit(1) }

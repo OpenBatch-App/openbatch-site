@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbatch.app/schemas/openterms-research-result-v1.json",
+  "title": "OpenTerms Research Result v1",
+  "description": "Proposed normalized research export schema. The $id is a proposed identifier, not a claim of a live hosted schema. Trusted application code must populate run metadata, verify evidence, enforce referenced IDs, validate claim support, check safe URLs and determine public eligibility separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "term_id", "term", "research", "outcome", "definition", "senses", "categories", "aliases", "related_terms", "sources", "claims", "quality", "review_reasons"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "term_id": {"type": "string", "minLength": 1},
+    "term": {"type": "string", "minLength": 1, "maxLength": 300},
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "job_id", "provider", "researched_at", "prompt_version", "search_policy_version", "queries", "is_fixture"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "job_id": {"type": "string", "minLength": 1},
+        "provider": {"enum": ["serpapi_google_ai_mode", "serpapi_google_ai_overview", "gemini_google_search_grounding", "mock"]},
+        "researched_at": {"type": "string", "format": "date-time"},
+        "prompt_version": {"type": "string", "minLength": 1},
+        "search_policy_version": {"type": "string", "minLength": 1},
+        "queries": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "is_fixture": {"type": "boolean"}
+      }
+    },
+    "outcome": {"enum": ["supported_draft", "needs_manual_review", "unresolved", "out_of_scope", "suspected_duplicate"]},
+    "definition": {"type": ["string", "null"], "maxLength": 1500, "description": "Concise original candidate definition, null if unresolved or out of scope; publication eligibility is separate."},
+    "plain_language": {"type": ["string", "null"], "maxLength": 1500},
+    "categories": {"type": "array", "uniqueItems": true, "items": {"enum": ["cement_manufacturing", "cement_chemistry", "binders_and_scms", "mix_design_and_admixtures", "aggregates", "fresh_concrete", "placement_finishing_curing", "hardened_properties", "durability", "testing_qc", "structural_engineering", "construction", "repair_protection", "equipment_production", "environment_carbon_lca", "other_relevant"]}},
+    "senses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sense_id", "domain", "meaning", "usage_type", "source_ids"],
+        "properties": {
+          "sense_id": {"type": "string", "minLength": 1},
+          "domain": {"type": "string", "minLength": 1},
+          "meaning": {"type": "string", "minLength": 1, "maxLength": 1500},
+          "usage_type": {"enum": ["standardized", "technical_common", "trade_field", "regional", "product_specific", "unverified"]},
+          "example": {"type": ["string", "null"], "maxLength": 1000},
+          "qualification": {"type": ["string", "null"], "maxLength": 1000},
+          "source_ids": {"$ref": "#/$defs/idList"}
+        }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "kind", "source_ids"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1, "maxLength": 300},
+          "kind": {"enum": ["synonym", "acronym", "expanded_form", "spelling_variant", "trade_usage", "candidate"]},
+          "source_ids": {"$ref": "#/$defs/idList"}
+        }
+      }
+    },
+    "related_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "relationship"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1, "maxLength": 300},
+          "term_id": {"type": ["string", "null"]},
+          "relationship": {"enum": ["related", "broader", "narrower", "often_confused_with", "candidate_duplicate"]}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "url", "title", "organization", "tier", "access_state", "verification_state"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 500},
+          "organization": {"type": ["string", "null"]},
+          "tier": {"enum": ["primary_standard", "agency", "industry", "peer_reviewed", "university", "manufacturer", "trade", "other"]},
+          "document_identifier": {"type": ["string", "null"]},
+          "edition": {"type": ["string", "null"]},
+          "accessed_at": {"type": ["string", "null"], "format": "date-time"},
+          "access_state": {"enum": ["accessible", "paywalled", "unavailable", "not_checked"]},
+          "verification_state": {"enum": ["claim_support_checked", "partial_support", "not_supporting", "unverified"]},
+          "limitations": {"type": ["string", "null"], "maxLength": 1000}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "text", "source_ids", "support_state"],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1, "maxLength": 1200},
+          "sense_id": {"type": ["string", "null"]},
+          "source_ids": {"$ref": "#/$defs/idList"},
+          "support_state": {"enum": ["supported", "partial", "contradicted", "unverified"]},
+          "support_summary": {"type": ["string", "null"], "maxLength": 1000}
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain_relevance", "evidence_strength", "ambiguity", "source_conflict", "verified_independent_source_count", "checks"],
+      "properties": {
+        "domain_relevance": {"enum": ["direct", "adjacent", "uncertain", "none"]},
+        "evidence_strength": {"enum": ["strong", "moderate", "weak", "none"]},
+        "ambiguity": {"type": "boolean"},
+        "source_conflict": {"type": "boolean"},
+        "verified_independent_source_count": {"type": "integer", "minimum": 0},
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schema_valid", "claim_support_checked", "domain_checked", "safe_urls_checked", "original_wording_checked"],
+          "properties": {
+            "schema_valid": {"type": "boolean"},
+            "claim_support_checked": {"type": "boolean"},
+            "domain_checked": {"type": "boolean"},
+            "safe_urls_checked": {"type": "boolean"},
+            "original_wording_checked": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "review_reasons": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "notes": {"type": ["string", "null"], "maxLength": 2000}
+  },
+  "$defs": {
+    "idList": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"outcome": {"const": "supported_draft"}}},
+      "then": {
+        "properties": {
+          "definition": {"type": "string", "minLength": 1},
+          "categories": {"minItems": 1},
+          "senses": {"minItems": 1},
+          "sources": {"minItems": 1},
+          "claims": {"minItems": 1},
+          "quality": {
+            "properties": {
+              "domain_relevance": {"enum": ["direct", "adjacent"]},
+              "evidence_strength": {"enum": ["strong", "moderate"]},
+              "source_conflict": {"const": false},
+              "verified_independent_source_count": {"minimum": 1},
+              "checks": {"properties": {"schema_valid": {"const": true}, "claim_support_checked": {"const": true}, "domain_checked": {"const": true}, "safe_urls_checked": {"const": true}, "original_wording_checked": {"const": true}}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"outcome": {"enum": ["unresolved", "out_of_scope"]}}},
+      "then": {"properties": {"definition": {"type": "null"}, "review_reasons": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"research": {"properties": {"provider": {"const": "mock"}}}}},
+      "then": {"properties": {"research": {"properties": {"is_fixture": {"const": true}}}}}
+    }
+  ]
+}
