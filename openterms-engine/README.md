@@ -74,7 +74,7 @@ node cli.mjs ai FILE              # lines such as CL-0243|How far fresh concrete
 node cli.mjs ai FILE --to PATH    # the same, somewhere else, for a private preview
 ```
 
-It writes `src/_data/openTermsAi.json`: the lines in `FILE`, plus every checked draft with a credit and link to the sources that support it. It refuses wording that copies nine words in a row from the AI answer. `/terms/` shows each one as "AI-generated definition", says nobody has confirmed it, and asks the reader to confirm or correct it. They get no page of their own, never count as reviewed, and disappear when an editor publishes a real definition for the term. To preview without touching the site's data, build with `OPENTERMS_AI=PATH`. The file in the repository stays empty until the project owner approves publishing it.
+It writes `src/_data/openTermsAi.json`: the lines in `FILE`, plus every checked draft with a credit and link to the sources that support it. It refuses wording that copies nine words in a row from the AI answer. `/terms/` puts the small "AI" mark beside each one, says it is not confirmed yet when the word is opened, and asks the reader to confirm or correct it. They get no page of their own, never count as reviewed, and disappear when an editor publishes a real definition for the term. To preview without touching the site's data, build with `OPENTERMS_AI=PATH`. The file in the repository stays empty until the project owner approves publishing it.
 
 ### Cost and limits (checked December 27, 2026)
 
@@ -129,7 +129,7 @@ Check the meaning and the field it belongs to, how the trade uses it, each claim
 
 ### Labels
 
-"Awaiting definition", "AI-researched", "Community-contributed" and "Technically reviewed" say where the wording came from and who checked it. "Community supported" needs at least 10 votes, 80% agreement, two lines of work, and no open objection. "Under revision" shows an open problem.
+A small mark beside each term says where its definition stands, and one key near the top of `/terms/` explains them. "AI": AI wrote it and nobody has confirmed it. "Discussed": AI wrote it and people have voted on it. "Community": a person wrote or corrected it. "Confirmed": a qualified reviewer checked it. `src/_data/openTermsSite.js` picks the mark. The review desk calls the same states "AI-researched", "Community-contributed" and "Technically reviewed". "Community supported" needs at least 10 votes, 80% agreement, two lines of work, and no open objection. "Under revision" shows an open problem.
 
 ## Private information
 

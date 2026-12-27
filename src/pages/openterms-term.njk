@@ -12,12 +12,12 @@ eleventyComputed: { title: "{{ e.title | safe }}", description: "{{ e.descriptio
 <article class="band ot-entry" aria-labelledby="h-term"><div class="in">
  <p class="ot-back"><a href="/terms/#term-{{ e.slug }}">← All terms</a></p>
  <header>
-  <h1 id="h-term" tabindex="-1">{{ e.term }}</h1>
+  <h1 id="h-term" tabindex="-1">{{ e.term }} <i class="ot-m {{ e.mark }}">{{ e.markName }}</i></h1>
   {% if e.also %}<p class="ot-card-w">Also: {{ e.also }}</p>{% endif %}
   <p class="ot-card-a">{{ e.discipline }}</p>
  </header>
  <div class="ot-main">
-  <p class="ot-tags"><span class="ot-tag{% if e.reviewed %} ok{% endif %}">{{ e.label }}</span>{% if e.reviewed and e.provenance == "ai_research" %}<span class="ot-tag">AI-researched</span>{% endif %}{% if e.votes.supported %}<span class="ot-tag">Community supported</span>{% endif %}{% if e.revisionNeeded %}<span class="ot-tag warn">Under revision</span>{% endif %}</p>
+  {% if e.votes.supported or e.revisionNeeded %}<p class="ot-tags">{% if e.votes.supported %}<span class="ot-tag">Community supported</span>{% endif %}{% if e.revisionNeeded %}<span class="ot-tag warn">Under revision</span>{% endif %}</p>{% endif %}
   <p class="ot-def">{{ e.definition }}</p>
   {% if e.plain %}<p class="ot-plain"><b>In plain words:</b> {{ e.plain }}</p>{% endif %}
   {% if e.reviewed %}<p class="sm mut">A qualified reviewer checked this on {{ e.reviewedOn }}, for {{ e.reviewed.scope }}.</p>

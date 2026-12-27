@@ -7,7 +7,7 @@
 const $=id=>document.getElementById(id),az=$('otAz'),form=$('otForm');if(!az||!form||!window.OBform||!OBform.general){document.documentElement.classList.remove('ot-js');return}
 const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(prefers-reduced-motion: reduce)'),CAP=60,PAGE=120;
 const areas=JSON.parse(az.dataset.areas),fmt=n=>n.toLocaleString('en-US');
-const terms=[...az.querySelectorAll('li')].map((li,n)=>({li,n,id:li.dataset.i,term:li.firstChild.textContent,a:+li.dataset.a,area:areas[+li.dataset.a],also:li.dataset.w||'',slug:li.id.slice(5),...(d=>d?{s:d.dataset.s,label:d.firstChild.textContent,def:d.querySelector('p').textContent,from:[...d.querySelectorAll('small a')]}:{s:'',label:'',def:''})(li.querySelector('.ot-pre'))}));
+const terms=[...az.querySelectorAll('li')].map((li,n)=>({li,n,id:li.dataset.i,term:li.firstChild.firstChild.textContent.trim(),a:+li.dataset.a,area:areas[+li.dataset.a],also:li.dataset.w||'',slug:li.id.slice(5),...(d=>d?{s:li.querySelector('.ot-m').classList[1],mark:li.querySelector('.ot-m'),pub:'p' in d.dataset,def:d.querySelector('p').textContent,from:[...d.querySelectorAll('small a')]}:{s:'',def:''})(li.querySelector('.ot-pre'))}));
 const byId=new Map(terms.map(t=>[t.id,t])),bySlug=new Map(terms.map(t=>[t.slug,t]));
 
 /* ---------- search ---------- */
@@ -21,7 +21,7 @@ const find=q=>{const o={combineWith:'AND',prefix:w=>w.length>1},ids=index?index.
 import(here+'vendor/minisearch.min.js').then(({default:M})=>{const x=new M({fields:['term','also','def'],tokenize:cut,searchOptions:{boost:{term:4,also:4}}});x.addAll(terms.map(({id,term,also,def})=>({id,term,also,def})));index=x;if($('otQ').value)draw()}).catch(()=>{});
 
 /* ---------- the list ---------- */
-/* one letter at a time, so nobody has to scroll past thousands of names; a search shows cards instead */
+/* one letter at a time, so nobody has to scroll past thousands of names; a search shows the matches instead */
 const groups=[...az.querySelectorAll('.az-s')].map(s=>({s,id:s.id,l:s.querySelector('h3').textContent,terms:terms.filter(t=>t.li.closest('.az-s')===s)})),rail=[...$('azRail').children];
 let area=-1,at=0,full=false;const hits=$('otHits');
 if(!reduce.matches)import(here+'vendor/auto-animate.min.js').then(({default:auto})=>auto(hits,{duration:220})).catch(()=>{});
@@ -30,7 +30,16 @@ if(!reduce.matches)import(here+'vendor/auto-animate.min.js').then(({default:auto
 const show=$('otShow'),shown=t=>{const w=show?show.value:'';return !w||(w==='defined'?!!t.s:w==='awaiting'?!t.s:t.s===w)};
 const inArea=t=>(area<0||t.a===area)&&shown(t);
 const cards=new Map();
-const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('small'),i=document.createElement('i');a.href='#term-'+t.slug;b.textContent=t.term;a.append(b);if(t.also){const w=document.createElement('span');w.className='ot-al';w.textContent=t.also;a.append(w)}s.textContent=t.area;if(t.s){const g=document.createElement('span'),d=document.createElement('span');g.className='ot-tag';g.textContent=t.label;d.className='ot-sn';d.textContent=t.def;a.append(g,d)}i.textContent=t.s?'Read it':'Help define';a.append(s,i);li.append(a);cards.set(t.id,li);return li};
+const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=t.li.cloneNode(true);li.removeAttribute('id');li.hidden=false;shut(li);if(t.also){const w=document.createElement('span');w.className='ot-al';w.textContent=t.also;li.firstChild.append(' ',w)}cards.set(t.id,li);return li};
+/* a word opens in place: the short line becomes the whole definition, with what the reader can do next */
+function shut(li){li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false')}
+function toggle(li,t){const go=!li.classList.contains('open');li.classList.toggle('open',go);li.firstElementChild.setAttribute('aria-expanded',String(go));if(!go||li.querySelector('.ot-more'))return;
+ const d=document.createElement('div'),p=document.createElement('p'),a=document.createElement('button'),b=document.createElement('button');d.className='ot-more';
+ p.textContent=!t.s?'Nobody has defined this one yet. Do you use this word?':t.pub?'Did we get this right?':'Written by AI, not confirmed yet. Is this how you use the word?';
+ a.type=b.type='button';a.className='sbtn';a.textContent=act(t);a.addEventListener('click',()=>contribute(t));b.className='sbtn';b.textContent='More';b.setAttribute('aria-label','More about '+t.term);b.addEventListener('click',()=>open(t,b));d.append(p,a,b);li.append(d)}
+const act=t=>t.s&&!t.pub?'Confirm or correct it':t.s?'Suggest a change':'Help define it';
+const contribute=t=>start(t.term,t.s&&!t.pub?'Confirm or correct an AI definition':t.s?'Correction':'Definition',t);
+terms.forEach(t=>t.li.firstElementChild.setAttribute('aria-expanded','false'));
 function letters(){const n=groups.map(g=>g.terms.filter(inArea).length);if(!n[at])at=Math.max(0,n.findIndex(Boolean));$('otNone').hidden=true;
  const g=groups[at],on=g.terms.filter(inArea),cap=full?1/0:PAGE;
  groups.forEach((x,i)=>{x.s.classList.toggle('on',i===at);if(i===at)rail[i].setAttribute('aria-current','true');else rail[i].removeAttribute('aria-current');rail[i].classList.toggle('off',!n[i])});
@@ -51,15 +60,15 @@ $('azRail').addEventListener('click',e=>{const i=rail.indexOf(e.target.closest('
 $('azNext').addEventListener('click',()=>go(+$('azNext').dataset.to,true));
 $('azMore').addEventListener('click',()=>{const g=groups[at].terms.filter(inArea);full=true;draw();g[PAGE].li.firstChild.focus({preventScroll:true})});
 
-/* ---------- one term's card: opened from the list, a result or an address like /terms/#term-slump ---------- */
+/* ---------- one term's card: opened from "More" or an address like /terms/#term-slump ---------- */
 const dlg=$('otCard');let now=null,back=null;
 /* the definition if there is one, then votes and contributions when that service is on (openterms/community.js) */
-function meaning(t){const d=$('otCardD'),b=document.createElement('b'),s=document.createElement('span');d.replaceChildren(b,s);b.textContent=t.s?t.label:'Awaiting definition';s.textContent=t.s?t.def:'Do you use this word? Tell us what it means on your job, in your lab or in your specifications.';
- if(t.s==='ai'){b.textContent='AI-generated definition';const n=document.createElement('p');n.className='ot-ain';n.textContent=(t.from.length?'AI wrote this using the '+(t.from.length>1?'sources':'source')+' below.':'AI wrote this from AI search results, and we haven’t matched it to a good source.')+' Nobody in the industry has confirmed it yet. Is this how you use the word?';d.append(n);
+function meaning(t){const d=$('otCardD'),s=document.createElement('span');d.replaceChildren(s);if(!t.s){const b=document.createElement('b');b.textContent='Awaiting definition';d.prepend(b)}s.textContent=t.s?t.def:'Do you use this word? Tell us what it means on your job, in your lab or in your specifications.';
+ if(t.s&&!t.pub){const n=document.createElement('p');n.className='ot-ain';n.textContent='Written by AI, not confirmed yet. Is this how you use the word?';d.append(n);
   if(t.from.length){const p=document.createElement('p');p.className='ot-aif';p.append(t.from.length>1?'Sources: ':'Source: ');t.from.forEach((a,i)=>{if(i)p.append(', ');p.append(a.cloneNode(true))});d.append(p)}}
  else if(t.s){const a=document.createElement('a');a.href='/terms/'+t.slug+'/';a.textContent='Sources and history';d.append(a)}
- $('otCardGo').textContent=t.s==='ai'?'Confirm or correct it':t.s?'Suggest a change':'Help define it';if(window.OTcommunity)OTcommunity.mount($('otCom'),{id:t.id,term:t.term,def:t.def})}
-function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;$('otCardCopy').textContent='Copy link';meaning(t);
+ $('otCardGo').textContent=act(t);if(window.OTcommunity)OTcommunity.mount($('otCom'),{id:t.id,term:t.term,def:t.def})}
+function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;if(t.s)$('otCardT').append(' ',t.mark.cloneNode(true));$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;$('otCardCopy').textContent='Copy link';meaning(t);
  const seen=new Set([t.id]),near=[];for(const w of cut(t.term).filter(w=>w.length>3).sort((a,b)=>b.length-a.length))for(const i of find(w).ids){if(near.length>4)break;if(!seen.has(i)){seen.add(i);near.push(byId.get(i))}}
  const box=$('otNear');box.replaceChildren();if(near.length){const h=document.createElement('span');h.textContent='Related words';box.append(h);near.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x.term;b.addEventListener('click',()=>open(x));box.append(b)})}
  $('otPrev1').disabled=!t.n;$('otNext1').disabled=t.n===terms.length-1;history.replaceState(null,'','#term-'+t.slug);if(!dlg.open)dlg.showModal();else dlg.scrollTop=0;
@@ -67,9 +76,9 @@ function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;$(
 dlg.addEventListener('close',()=>{if(location.hash.startsWith('#term-'))history.replaceState(null,'',location.pathname+location.search);if(back&&back.isConnected)back.focus({preventScroll:true});back=null});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});$('otCardX').addEventListener('click',()=>dlg.close());
 $('otPrev1').addEventListener('click',()=>open(terms[now.n-1]));$('otNext1').addEventListener('click',()=>open(terms[now.n+1]));
-$('otCardGo').addEventListener('click',()=>{const t=now;back=null;dlg.close();start(t.term,t.s==='ai'?'Confirm or correct an AI definition':t.s?'Correction':'Definition',t)});
+$('otCardGo').addEventListener('click',()=>{const t=now;back=null;dlg.close();contribute(t)});
 $('otCardCopy').addEventListener('click',async()=>{const u=location.origin+location.pathname+'#term-'+now.slug;try{await navigator.clipboard.writeText(u);$('otCardCopy').textContent='Link copied'}catch(e){$('otCardCopy').textContent=u}});
-const pick=e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=bySlug.get(a.hash.slice(6));if(!t)return;e.preventDefault();open(t,a)};
+const pick=e=>{const li=e.target.closest('li'),a=e.target.closest('a');if(!li||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=byId.get(li.dataset.i);if(a?a!==li.firstElementChild:li.classList.contains('open')||!e.target.closest('.ot-pre'))return;e.preventDefault();toggle(li,t)};
 az.addEventListener('click',pick);hits.addEventListener('click',pick);
 const fromUrl=()=>{const h=location.hash,t=h.startsWith('#term-')&&bySlug.get(h.slice(6)),i=groups.findIndex(g=>'#'+g.id===h);if(t){at=groups.findIndex(g=>g.terms.includes(t));draw();open(t)}else if(i>=0){at=i;draw()}};
 addEventListener('hashchange',fromUrl);
