@@ -1698,7 +1698,9 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 .as-fig{margin:0;border-radius:10px;overflow:hidden;background:#0E2F28;border:1px solid #24504A}
 .as-view{position:relative;aspect-ratio:8/5;background:#B4CDC8}.as-view>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .as-view .pausebtn{right:12px;top:auto;bottom:12px;width:44px;padding:0;justify-content:center}.as-view .pausebtn[hidden]{display:none}
-.as-fig figcaption{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:11px 16px;color:#fff;font-size:15px;font-weight:600}.as-line{border-left:3px solid var(--lime);padding-left:12px}.as-fig small{color:#A9BDB5;font-size:13px;font-weight:400}
+.as-view small{position:absolute;left:12px;bottom:12px;padding:3px 9px;border-radius:4px;background:rgba(8,26,22,.72);color:#fff;font-size:12.5px}
+.as-tabs{display:grid;grid-template-columns:1.35fr 1fr 1fr}.as-tabs button{min-height:52px;padding:8px 10px;border:0;border-top:4px solid #24504A;background:none;color:#C9D6D1;font:600 15px/1.25 "Noto Sans",Arial,sans-serif;cursor:pointer}.as-tabs button+button{border-left:1px solid #24504A}
+.as-tabs button:hover{color:#fff}.as-tabs button[aria-pressed=true]{border-top-color:var(--lime);background:#174A3F;color:#fff}.as-tabs button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}@media(max-width:1200px){.as-tabs button{font-size:14px;padding-inline:6px}}
 @media(min-width:760px){.as-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
 @media(min-width:760px) and (max-width:1000px){.as-hero h1{font-size:36px}.as-hero .lede{font-size:18px}}
 @media print{.as-view .pausebtn{display:none}}
