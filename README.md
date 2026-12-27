@@ -76,11 +76,14 @@ To remove the platform, delete `platform/`, `data/` and `tools/`, and the `/plat
 
 ## OpenMap (`/map/`)
 
-OpenMap is the map's name, written as one word. `map/index.html` maps the concrete industry in Washington, Oregon and Idaho, served at https://openbatch.app/map/. It uses MapLibre GL JS and PMTiles (both BSD-3-Clause, vendored in `map/vendor/`) and runs entirely from this repository, with no map account, key or usage bill.
+OpenMap is the map's name, written as one word. `map/index.html` maps the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska, served at https://openbatch.app/map/. It uses MapLibre GL JS and PMTiles (both BSD-3-Clause, vendored in `map/vendor/`) and runs entirely from this repository, with no map account, key or usage bill.
 
 - `map/locations.csv` holds the entries checked by hand: projects, and some plants and labs in Washington. Edit it in any spreadsheet. These always win over the next file.
-- `map/directory.csv` holds the listings taken from Overture Maps business data by `tools/build-directory.py`. Don't edit it by hand, because a rebuild replaces it. The groups and the rules for sorting names into them are at the top of that script.
-- To add a list of companies from a spreadsheet, run `python3 tools/merge-directory.py list.xlsx --places places.parquet`. It reports matches, new rows and rows it can't place, and holds back closed or unsure rows, PO boxes and reference rows. Add `--write` to save. Accepted rows are kept in `tools/directory-additions.csv` and survive a rebuild.
+- `map/directory.csv` holds the listings taken from Overture Maps business data by `tools/build-directory.py`. Don't edit it by hand, because a rebuild replaces it. The rules for sorting names into categories are at the top of that script.
+- Places from OpenBatch's own mapping sheet are loaded with `python3 tools/ingest-mapping.py master.csv --checks checks.csv --audit audit.csv`, which reports first and saves with `--write`. It accepts only the sheet's exact columns, pins only rows that pass every strict flag, sends `Reference_Only` rows to `map/reference.csv` and leaves placeholders and merged duplicates out. The rules are at the top of the script. Accepted pins are kept in `tools/directory-additions.csv` and survive a rebuild. Keep the sheet, the checks file and the audit file out of this repository.
+- `map/reference.csv` is the reference list in the side panel: associations, universities, agencies, dispatch lines and firms known only by a mailing address. It has no coordinates and never becomes pins.
+- The map opens on the checked places: `locations.csv` and the rows from the mapping sheet. The Overture listings show when a visitor turns on "Show unconfirmed listings".
+- Every entry has one of nine main categories: Materials, Producers, Distributors and equipment, Builders, Designers, Testing, Sustainability, Owners and agencies, Knowledge and labor. `also` and `tags` hold several values separated by semicolons.
 - Contractors and design offices without a website are shown by city, not street address, because many small firms are registered at a home.
 - `map/basemap.pmtiles` is the base map, built from Overture Maps and OpenStreetMap data by `tools/build-basemap.py`, with street detail around the larger cities. Keep it under GitHub's 100 MB file limit.
 - `map/NOTICES.txt` and `map/licenses/` cover the data. They, and the attribution shown on the map, are required.

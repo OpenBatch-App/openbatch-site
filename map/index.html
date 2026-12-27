@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenMap: the Pacific Northwest concrete industry · OpenBatch</title>
-<meta name="claude:search" content="OpenMap, an OpenBatch map and directory of the concrete industry in Washington, Oregon and Idaho. Shows quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, testing labs, public agencies, unions and associations, plus projects reported as using lower-carbon concrete. Search, filter by group, state or specialty, and open any pin for its address and website.">
-<meta name="description" content="Quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, labs and agencies in Washington, Oregon and Idaho, on one map.">
+<title>OpenMap: the concrete industry in eight western states · OpenBatch</title>
+<meta name="claude:search" content="OpenMap, an OpenBatch map and directory of the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska. Shows quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, testing labs, public agencies, unions and associations, plus projects reported as using lower-carbon concrete. Search, filter by group, state or specialty, and open any pin for its address and website.">
+<meta name="description" content="Quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, labs and agencies in Washington, Oregon, Idaho and five more western states.">
 <link rel="canonical" href="https://openbatch.app/map/">
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,16 +35,9 @@ h1 span{white-space:nowrap}
 .find input[type=search]{width:100%;height:46px;padding:0 14px;border:1px solid #A9B3AE;border-radius:8px;background:#fff}
 fieldset{margin:0;padding:0;border:0}
 .find select{width:100%;height:44px;margin-top:10px;padding:0 10px;border:1px solid #A9B3AE;border-radius:8px;background:#fff}
-.states{display:flex;margin-top:10px;border:1px solid #A9B3AE;border-radius:8px;background:#fff}
-.states label{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 8px;font-size:14px;cursor:pointer}
-.states label+label{border-left:1px solid var(--line)}
-.states input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.states label:has(:checked){background:var(--forest);color:#fff;font-weight:600}
-.states label:first-of-type{border-radius:7px 0 0 7px}.states label:last-of-type{border-radius:0 7px 7px 0}
-.states label:has(:focus-visible){outline:3px solid var(--forest);outline-offset:2px;z-index:1}
 .groups{padding:14px 20px 0}
 .layers{display:grid}
-.layers legend,.states legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.layers legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .layers label{position:relative;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;min-height:38px;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
 .layers label::after{content:"On";width:34px;text-align:right;font-size:13px;color:var(--forest);font-weight:600;grid-column:4;grid-row:1}
 .layers label:has(input:not(:checked))::after{content:"Off";color:var(--slate);font-weight:400}
@@ -67,6 +60,20 @@ fieldset{margin:0;padding:0;border:0}
 .list .more{display:block;width:auto;margin:0 20px;padding:12px 0;border:0;color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tally{margin:0;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--slate)}
 .tally button{padding:6px 0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.switch{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;min-height:44px;margin-bottom:6px;font-size:15px;font-weight:600;cursor:pointer}
+.switch input{width:18px;height:18px;margin:0;accent-color:var(--forest)}
+.switch b{font-weight:400;color:var(--slate);font-variant-numeric:tabular-nums}
+.reference{margin:14px 20px 0;border:1px solid #A9B3AE;border-radius:8px;background:#fff;font-size:14px}
+.reference summary{padding:11px 14px;font-weight:600;font-size:15px;cursor:pointer}
+.reference summary b{float:right;font-weight:400;color:var(--slate)}
+.reference p{margin:0;padding:0 14px 6px;color:var(--slate)}
+.reference h3{font-size:14px;margin:0;padding:14px 14px 4px}
+.reference ul{list-style:none;margin:0;padding:0}
+.reference li{padding:10px 14px;border-top:1px solid var(--line)}
+.reference li strong{font-weight:600;line-height:1.35}
+.reference li span{display:block;color:var(--slate)}
+.beside{margin-top:18px}.beside h3{font-size:14px;margin:0 0 4px}
+.beside button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-weight:600;cursor:pointer}
 .go.second{background:none;border:1px solid var(--forest);color:var(--forest)}
 .empty{padding:24px 20px;color:var(--slate)}
 .about{margin-top:20px;padding:20px 20px 32px;background:var(--concrete);font-size:14px}
@@ -97,6 +104,7 @@ fieldset{margin:0;padding:0;border:0}
   .panel{border-right:0;border-top:1px solid var(--line)}
   .intro{padding:18px 16px 0}h1{font-size:23px}
   .find{position:static}
+  .reference{margin-left:16px;margin-right:16px}
   .find,.groups,.list h2,.list button,.about,.detail,.empty{padding-left:16px;padding-right:16px}
 }
 </style>
@@ -110,27 +118,31 @@ fieldset{margin:0;padding:0;border:0}
   <div id="browse">
     <div class="intro">
       <h1>OpenMap</h1>
-      <p>A map of the concrete industry: who supplies, makes, designs, tests and builds with concrete in Washington, Oregon and Idaho, next to projects reported by their sources as using lower-carbon concrete.</p>
+      <p>A map of the concrete industry: who supplies, makes, designs, tests and builds with concrete in eight western states, next to projects reported by their sources as using lower-carbon concrete.</p>
     </div>
     <div class="find">
       <input type="search" id="q" placeholder="Search a name, city or trade" aria-label="Search the map" autocomplete="off">
-      <fieldset class="states" id="states"><legend>State</legend>
-        <label><input type="radio" name="state" value="" checked><span>All</span></label>
-        <label><input type="radio" name="state" value="WA"><span>Washington</span></label>
-        <label><input type="radio" name="state" value="OR"><span>Oregon</span></label>
-        <label><input type="radio" name="state" value="ID"><span>Idaho</span></label>
-      </fieldset>
+      <select id="state" aria-label="State"><option value="">All states</option></select>
+      <select id="region" aria-label="Part of California" hidden><option value="">All of California</option></select>
       <select id="kind" aria-label="Specialty"><option value="">All specialties</option></select>
     </div>
     <div class="groups">
+      <label class="switch"><input type="checkbox" id="unconfirmed" autocomplete="off"><span>Show unconfirmed listings</span><b id="unconfirmed-count"></b></label>
       <fieldset class="layers" id="layers"><legend>Show on the map</legend></fieldset>
       <p class="tally"><span id="total" role="status"></span> <button type="button" id="all">Show all groups</button></p>
     </div>
+    <details class="reference" id="reference">
+      <summary>Reference list, not on the map <b id="reference-count"></b></summary>
+      <p>Associations, universities, public agencies, dispatch lines and firms known only by a city or mailing address.</p>
+      <div id="reference-list"></div>
+    </details>
     <div class="list" id="list"></div>
     <section class="about">
       <h2>About OpenMap</h2>
-      <p>Most listings come from open business data published by the Overture Maps Foundation and were sorted into groups by name. Some will be out of date, in the wrong group or missing. A smaller number came from a list compiled for OpenBatch, and link to the page each one came from. Coverage is better for quarries, ready-mix and precast than for contractors, architects and engineers, where many firms aren’t listed yet.</p>
-      <p>Projects, and some plants and labs in Washington, were checked by hand and link to their sources.</p>
+      <p>The map opens on checked listings. Some are projects, plants and labs in Washington that were checked by hand. The rest come from a list compiled for OpenBatch, and link to the page each one came from.</p>
+      <p>Unconfirmed listings come from open business data published by the Overture Maps Foundation, and cover Washington, Oregon and Idaho. They were sorted into groups by name. Some will be out of date, in the wrong group or missing. Coverage is better for quarries, ready-mix and precast than for contractors, architects and engineers, where many firms aren’t listed yet.</p>
+      <p>Every entry has one main category. A company that does more than one kind of work also counts in its other categories, so the numbers beside the groups add up to more than the total.</p>
+      <p>Montana, Utah, Nevada, California and Alaska have only a few listings each so far.</p>
       <p>A listing isn’t an endorsement. It doesn’t mean a company supplies a low-carbon mix or works with OpenBatch. Project results are as each source reports them, and methods differ, so the figures shouldn’t be compared with each other.</p>
       <p>Small firms without a website are shown by city only.</p>
       <p><a href="https://openbatch.app/partners/#join">Add or correct a listing</a><br><a href="NOTICES.txt">Data sources and licenses</a></p>
