@@ -129,18 +129,17 @@ export async function save(db, { job, term, provider, queries, evidence, draft }
 
 /* tries again the cited pages that couldn't be opened, without a new search. Returns the hosts that still can't be reached. */
 export async function reopen(db, runId, read = readPage) {
-  const rows = (await db.query('select r.id, r.evidence, t.label, t.aliases from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id join openterms.terms t on t.id = r.term_id where j.run_id = $1 order by j.position', [runId])).rows;
-  const again = s => s.access_state === 'unavailable';
-  let opened = 0; const shut = new Map();
-  for (const r of rows) {
-    if (!r.evidence.sources.some(again)) continue;
+  const rows = (await db.query("select r.id, r.evidence, r.result, j.id as job, j.run_id, j.prompt_version, j.search_policy_version, to_jsonb(t) as term from openterms.research_results r join openterms.research_jobs j on j.id = r.job_id join openterms.terms t on t.id = r.term_id where j.run_id = $1 and r.result ->> 'definition' is null order by j.position", [runId])).rows;
+  let opened = 0; const shut = new Map(), LANES = 6, queue = [...rows];
+  const one = async r => {
     const sources = await Promise.all(r.evidence.sources.map(async s => {
-      if (!again(s)) return s;
-      const p = await read(s.url); if (p.access_state === 'accessible') opened++; else if (p.access_state === 'unavailable') { const h = new URL(s.url).hostname; shut.set(h, p.limitations) }
-      return { ...s, title: p.title || s.title, access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, passages: passages(p.text || '', [r.label, r.aliases]) };
+      if (s.access_state !== 'unavailable') return s;
+      const p = await read(s.url); if (p.access_state === 'accessible') opened++; else if (p.access_state === 'unavailable') shut.set(new URL(s.url).hostname, p.limitations);
+      return { ...s, title: p.title || s.title, access_state: p.access_state, limitations: p.limitations || null, unsafe: !!p.unsafe, accessed_at: p.access_state === 'accessible' ? new Date().toISOString() : null, text: p.text || '', passages: passages(p.text || '', [r.term.label, r.term.aliases]) };
     }));
-    await db.query('update openterms.research_results set evidence = $2, updated_at = now() where id = $1', [r.id, JSON.stringify({ ...r.evidence, sources })]);
-  }
+    await save(db, { job: { ...r, id: r.job }, term: r.term, provider: r.result.research.provider, queries: r.result.research.queries, evidence: { ...r.evidence, sources }, draft: null });
+  };
+  await Promise.all(Array.from({ length: LANES }, async () => { for (let r; (r = queue.shift());) await one(r) }));
   return { opened, shut: [...shut].sort() };
 }
 
