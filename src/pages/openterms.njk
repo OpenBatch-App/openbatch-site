@@ -8,7 +8,7 @@ image: "/img/pe-screeding.jpg"
 noindex: "yes"
 scripts: ["openterms/terms.js"]
 ---
-{# The terms are in src/_data/openTerms.json: names waiting for contributions, not definitions. src/_data/termIndex.js sorts them by letter. #}
+{# The terms are in src/_data/openTerms.json and the reviewed definitions in src/_data/openTermsDefined.json. src/_data/termIndex.js sorts them by letter. #}
 <section class="hero ot-hero" aria-labelledby="h-ot">
  <div class="pad"><div class="in">
   <div>
@@ -28,11 +28,13 @@ scripts: ["openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2><p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p></div>
+  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2><p class="lede">{% if termIndex.count.any %}{{ termIndex.count.defined }} defined and {{ termIndex.count.needed }} still need a definition.{% else %}These are names waiting for definitions. None has been reviewed yet.{% endif %} Find one you know and tell us what it means where you work.</p>
+   <p class="tlink"><a href="/terms/needed/">See the terms that need a definition →</a></p></div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
    <label class="lsearch" for="otQ">Search terms and abbreviations<input type="search" id="otQ" placeholder="Try Type S, slump or GWP" autocomplete="off"></label>
    <div class="ot-chips" id="otChips" role="group" aria-label="Discipline"></div>
+   <div class="ot-key" id="otKey" role="group" aria-label="Definition status"></div>
    <p class="ot-count" id="otCount" role="status"></p>
   </div>
   <ul class="ot-list" id="otHits" aria-label="Search results"></ul>
@@ -42,7 +44,8 @@ scripts: ["openterms/terms.js"]
 {%- for g in termIndex.letters %}
    <section class="az-s" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}"><h3 id="h-{{ g.id }}">{{ g.l }}</h3><ul>
 {%- for t in g.terms %}
-<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}</a></li>
+<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}{% if t.status != "requested" %} data-s="{{ t.status }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}{% if t.status == "defined" %}<span class="vh">, defined</span>{% elif t.status == "review" %}<span class="vh">, in review</span>{% endif %}</a>
+{%- if t.entry %}<div class="ot-def"><p>{{ t.entry.definition }}</p><p>Source: {{ t.entry.source }}</p><p>Reviewed by {{ t.entry.reviewer }}, {{ t.entry.reviewed }}</p>{% if t.entry.credit %}<p>Contributed by {% if t.entry.link %}<a href="{{ t.entry.link }}" rel="nofollow">{{ t.entry.credit }}</a>{% else %}{{ t.entry.credit }}{% endif %}</p>{% endif %}</div>{% endif %}</li>
 {%- endfor %}
    </ul></section>
 {%- endfor %}
@@ -53,7 +56,8 @@ scripts: ["openterms/terms.js"]
 <dialog class="ot-card" id="otCard" aria-labelledby="otCardT"><div class="ot-card-in">
  <button class="ot-x" id="otCardX" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
  <p class="ot-card-a" id="otCardA"></p><h2 id="otCardT"></h2><p class="ot-card-w" id="otCardW"></p>
- <div class="ot-card-d"><b>No reviewed definition yet</b><span>Do you use this word? Tell us what it means on your job, in your lab or in your specifications.</span></div>
+ <p class="ot-badge" id="otBadge"></p>
+ <div class="ot-card-d" id="otCardD"></div>
  <div class="ot-wbtns"><button class="btn dark" id="otCardGo" type="button">Help define it</button><button class="btn line" id="otCardCopy" type="button">Copy link</button></div>
  <div class="ot-near" id="otNear"></div>
  <div class="ot-pn"><button type="button" id="otPrev1">← Previous</button><button type="button" id="otNext1">Next →</button></div>

@@ -1,0 +1,45 @@
+---
+layout: page.njk
+permalink: "/terms/needed/"
+section: "openterms"
+title: "Concrete Terms That Need a Definition"
+description: "Pick a concrete term you know and write its definition. Start with a short list, choose your discipline or download the full list."
+image: "/img/pe-screeding.jpg"
+noindex: "yes"
+---
+{# Counts, starter terms and lists come from src/_data/termIndex.js. The starter terms are chosen in src/_data/openTermsStart.json. #}
+<section class="hero otn-hero" aria-labelledby="h-otn">
+ <div class="pad"><div class="in">
+  <div class="eyebrow"><a href="/terms/">OpenTerms</a></div>
+  <h1 id="h-otn" tabindex="-1">{{ termIndex.count.needed }} terms need a definition</h1>
+  <p class="lede">Pick a word you use on the job and tell us what it means. One or two sentences is enough. An editor reviews every definition before it’s published.</p>
+  <div class="cta"><a class="btn lime" href="#start">Find a term to define</a><a class="btn line" href="#lists">Download a list</a></div>
+ </div></div>
+</section>
+
+<section class="band" id="start" aria-labelledby="h-otn-s">
+ <div class="in">
+  <div class="head"><h2 id="h-otn-s">Good ones to start with</h2><p class="lede">Everyday words that most people in the trade could explain. Choose one to open it, then select “Help define it.”</p></div>
+  <div class="otn-start">
+{%- for a in termIndex.byArea %}{% if a.start.length %}
+   <div><h3>{{ a.name }}</h3><ul>{% for t in a.start %}<li><a href="/terms/#term-{{ t.slug }}"><span class="ot-dot" aria-hidden="true"></span>{{ t.term }}</a></li>{% endfor %}</ul></div>
+{%- endif %}{% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="band otn-lists" id="lists" aria-labelledby="h-otn-l">
+ <div class="in">
+  <div class="head"><h2 id="h-otn-l">Choose your discipline</h2><p class="lede">Browse the open terms here, or download a spreadsheet to work through with your crew, class or committee.</p></div>
+  <div class="scroll"><table class="rtable otn-t">
+   <thead><tr><th scope="col">Discipline</th><th scope="col">Defined</th><th scope="col">In review</th><th scope="col">Needs a definition</th><th scope="col">Spreadsheet</th></tr></thead>
+   <tbody>
+{%- for a in termIndex.byArea %}
+    <tr><th scope="row">{{ a.name }}</th><td data-l="Defined">{{ a.defined }}</td><td data-l="In review">{{ a.review }}</td><td data-l=""><a href="/terms/?show=needed&amp;in={{ a.slug }}">{{ a.needed }} terms</a></td><td data-l=""><a href="/terms/needed/openterms-needed-{{ a.slug }}.csv" download aria-label="Download {{ a.name }} (CSV)">Download CSV</a></td></tr>
+{%- endfor %}
+   </tbody>
+   <tfoot><tr><th scope="row">All disciplines</th><td data-l="Defined">{{ termIndex.count.defined }}</td><td data-l="In review">{{ termIndex.count.review }}</td><td data-l=""><a href="/terms/?show=needed">{{ termIndex.count.needed }} terms</a></td><td data-l=""><a href="/terms/needed/openterms-needed.csv" download aria-label="Download all disciplines (CSV)">Download CSV</a></td></tr></tfoot>
+  </table></div>
+  <p class="otn-back">Send definitions one at a time through the <a href="/terms/#contribute">contribution form</a>. If you’ve filled in a whole spreadsheet, tell us there and we’ll reply with how to send it.</p>
+ </div>
+</section>
