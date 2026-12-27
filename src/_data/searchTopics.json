@@ -1,0 +1,77 @@
+[
+ {
+  "name": "Strength and durability",
+  "icon": "<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\"/><path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10\"/><path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14\"/><path d=\"M4 20h14\"/>",
+  "topics": [
+   {"q": "Compressive strength", "url": "/field/#specimens", "page": "What the Point Edwards cylinders show"},
+   {"q": "Early strength", "url": "/research/questions/OB-RQ-005/", "page": "Can an accelerator improve early strength?"},
+   {"q": "Shrinkage", "url": "/research/questions/OB-RQ-010/", "page": "Does the mixture reduce shrinkage?"},
+   {"q": "Cracking", "url": "/constructability/#cracking", "page": "How we look at cracking and shrinkage"},
+   {"q": "Durability", "url": "/research/questions/OB-RQ-009/", "page": "How does the pavement perform over time?"},
+   {"q": "Freeze-thaw", "url": "/research/questions/OB-RQ-007/", "page": "How does the pavement resist deicer scaling?"},
+   {"q": "Air content", "url": "/field/#fresh-tests", "page": "Fresh concrete tests from Phase I"}
+  ]
+ },
+ {
+  "name": "Mixes and materials",
+  "icon": "<path d=\"M9 3l6 0\"/><path d=\"M10 9l4 0\"/><path d=\"M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6\"/>",
+  "topics": [
+   {"q": "Slag cement", "url": "/research/binders/sulfated-slag/", "page": "Sulfated slag at Point Edwards"},
+   {"q": "Mix design", "url": "/field/#mixture", "page": "The Phase I mixture on record"},
+   {"q": "Fiber", "url": "/field/#fiber", "page": "Fiber in the Phase I pavement"},
+   {"q": "Admixtures", "url": "/research/questions/OB-RQ-005/", "page": "Can an accelerator improve early strength?"},
+   {"q": "Portland cement", "url": "/research/binders/", "page": "Binder Technology Library"},
+   {"q": "Water-cement ratio", "url": "/field/#record", "page": "The Phase I field record"}
+  ]
+ },
+ {
+  "name": "Carbon and standards",
+  "icon": "<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\"/><path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\"/>",
+  "topics": [
+   {"q": "Low-carbon concrete", "url": "/research/programs/alternative-binders/", "page": "Alternative Binder Validation program"},
+   {"q": "Embodied carbon", "url": "/research/library/VIS-31/", "page": "The complete environmental footprint"},
+   {"q": "Carbon reduction", "url": "/field/#carbon", "page": "The Phase I carbon figures"},
+   {"q": "EPD", "url": "/research/library/EPD-607/", "page": "EPD 607 for slag cement"},
+   {"q": "Carbon accounting", "url": "/research/library/OB-CARB-FW/", "page": "Three-state carbon accounting framework"},
+   {"q": "Performance specification", "url": "/research/library/EXT-NCSEA/", "page": "NCSEA concrete class table"},
+   {"q": "ASTM", "url": "/field/#record", "page": "The tests on the Phase I record"}
+  ]
+ },
+ {
+  "name": "On the jobsite",
+  "icon": "<path d=\"M17 4l3 3\"/><path d=\"M18.5 5.5l-8 8\"/><path d=\"M8.276 11.284l4.44 4.44a.968 .968 0 0 1 0 1.369l-2.704 2.704a4.108 4.108 0 0 1 -5.809 -5.81l2.704 -2.703a.968 .968 0 0 1 1.37 0l-.001 0\"/>",
+  "topics": [
+   {"q": "Finishing", "url": "/field/#worktime", "page": "How long the crew had to work it"},
+   {"q": "Cold weather", "url": "/research/library/PE-P2/", "page": "The cold-weather research plan"},
+   {"q": "Curing", "url": "/research/library/OB-P2-PROT/", "page": "Phase II curing protocols"},
+   {"q": "Set time", "url": "/field/#worktime", "page": "How long the crew had to work it"},
+   {"q": "Slump", "url": "/field/#fresh-tests", "page": "Fresh concrete tests from Phase I"},
+   {"q": "Bleeding", "url": "/field/#worktime", "page": "How long the crew had to work it"},
+   {"q": "Ready-mix", "url": "/products/", "page": "How the concrete gets to the crew"}
+  ]
+ },
+ {
+  "name": "Field projects",
+  "icon": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\"/><path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\"/>",
+  "topics": [
+   {"q": "Point Edwards", "url": "/field/", "page": "Point Edwards Place, Phase I"},
+   {"q": "Phase II", "url": "/field/#phase2", "page": "The planned cold-weather trial"},
+   {"q": "Test cylinders", "url": "/research/questions/OB-RQ-002/", "page": "When did reported strength exceed 4,000 psi?"},
+   {"q": "Open questions", "url": "/research/questions/", "page": "OpenQuestions"},
+   {"q": "Field Record", "url": "/field-record-guide/", "page": "How the Field Record works"},
+   {"q": "Dataset", "url": "/research/library/OB-DS-PE1/", "page": "The Phase I dataset"}
+  ]
+ },
+ {
+  "name": "People and events",
+  "icon": "<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/><path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\"/>",
+  "topics": [
+   {"q": "David Landrey", "url": "/speaking/", "page": "Speaking and technical talks"},
+   {"q": "Masons Supply", "url": "/partners/#organizations", "page": "The organizations behind the work"},
+   {"q": "Speaking", "url": "/speaking/", "page": "Invite David Landrey to speak"},
+   {"q": "Seattle", "url": "/calendar/", "page": "Events on OpenCalendar"},
+   {"q": "Spokane", "url": "/calendar/", "page": "Events on OpenCalendar"},
+   {"q": "World of Concrete", "url": "/calendar/", "page": "Events on OpenCalendar"}
+  ]
+ }
+]
