@@ -44,7 +44,7 @@ const V = {
      <button class="b go">Continue</button></form>
     <div class="row"><button class="b" data-do="sample">Try the sample</button><button class="b" data-do="nocode">I don’t have a code</button></div>
     ${S.ctx?.consent_at ? '<div class="row"><button class="b" data-do="go" data-to="home">Go back to my pour</button></div>' : ''}
-    <p>This is a preview. The trials are made up, and nothing you enter is sent.<br><a href="card.html">See the trial card</a></p></div></div>`,
+    <p>This is a preview. The trials are made up, and nothing you enter is sent.<br><a href="card.html">See the trial card</a>. <a href="../widgets/#safety">Is this safe to install?</a></p></div></div>`,
 
   pour() {
     const s = S.setup, t = M.findTrial(s.trial_id), list = t ? [...t.batches.map(b => [b, b]), ['*other', 'Another one'], ['', 'Not sure']] : [['*other', 'I know the truck or batch'], ['', 'Not sure']];

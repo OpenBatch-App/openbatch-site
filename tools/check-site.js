@@ -25,6 +25,8 @@ for (const [url, doc] of pages) {
   }
   const h1 = doc.querySelectorAll('main h1').length;
   if (h1 !== 1) say(`has ${h1} main headings (h1)`);
+  let level = 0;
+  for (const h of doc.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6)')) { const n = +h.tagName[1]; if (level && n > level + 1) say(`skips from h${level} to h${n} at "${h.textContent.trim().slice(0, 50)}"`); level = n }
   const ids = [...doc.querySelectorAll('[id]')].map(e => e.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (twice.length) say('repeats ids: ' + [...new Set(twice)].join(', '));
   for (const el of doc.querySelectorAll('[href],[src]')) {

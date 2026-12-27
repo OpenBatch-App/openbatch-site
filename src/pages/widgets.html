@@ -1,0 +1,70 @@
+---
+permalink: "/widgets/"
+section: "widgets"
+title: "OpenWidgets: Small Concrete Tools for Your Phone"
+description: "Free concrete tools you can keep on your phone’s home screen. See what each one does and how to add it on iPhone, iPad, Android or a computer."
+image: "/img/pe-screeding.jpg"
+---
+<section class="hero" aria-labelledby="h-wg">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
+  <div class="eyebrow">OpenTools</div>
+  <h1 id="h-wg" tabindex="-1" style="margin-top:12px">OpenWidgets</h1>
+  <p class="lede">Small tools that each answer one question. Use them here, or keep them on your phone’s home screen.</p>
+  <div class="cta"><a class="btn lime" href="#widgets">See the widgets</a><a class="btn line" href="#install">How to install one</a><a class="btn line" href="#safety">Is it safe?</a></div>
+ </div></div>
+</section>
+
+<section class="band" id="widgets" aria-label="The widgets">
+ <div class="in">
+  {% for w in widgets %}
+  <article class="wg" id="{{ w.id }}" aria-labelledby="wg-{{ w.id }}">
+   <div>
+    <div class="wg-top"><img src="/{{ w.id }}/icon-192.png" width="72" height="72" alt=""><div><h2 id="wg-{{ w.id }}">{{ w.name }}</h2><p>{{ w.task }}</p></div></div>
+    <p class="wg-what">{{ w.what }}</p>
+    <h3>Who it’s for</h3>
+    <ul>{% for f in w.for %}<li>{{ f }}</li>{% endfor %}</ul>
+    <h3>Before you rely on it</h3>
+    <p>{{ w.limits }}</p>
+    <div class="cta"><a class="btn dark" href="/{{ w.id }}/">Open {{ w.short }}</a><a class="btn line" href="#install">Put it on your phone</a></div>
+   </div>
+   <div class="wg-phone"><img src="{{ w.picture }}" width="390" height="760" alt="{{ w.alt }}" loading="lazy"></div>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="band" id="install" style="background:var(--sf2)" aria-labelledby="h-wg-in">
+ <div class="in">
+  <div class="head"><h2 id="h-wg-in">Put a widget on your home screen</h2><p class="lede">Open the widget’s own page first. Then follow the steps for your device.</p></div>
+  <div class="wg-how">
+   <div><h3>iPhone or iPad</h3><ol><li>Open the widget in Safari.</li><li>Tap Share. If you don’t see it, tap the page menu beside the address, then Share.</li><li>Scroll down and tap Add to Home Screen.</li><li>If you see Open as Web App, leave it on. Tap Add.</li></ol></div>
+   <div><h3>Android phone or tablet</h3><ol><li>Open the widget in Chrome.</li><li>Tap the three dots beside the address.</li><li>Tap Install and create shortcut, then Install. Some versions say Add to home screen or Install app.</li><li>Follow the steps on your screen.</li></ol></div>
+   <div><h3>Computer</h3><ol><li>Open the widget in Chrome.</li><li>Select the three dots at the top right.</li><li>Choose Cast, save, and share, then Install page as app.</li><li>Follow the steps on your screen.</li></ol></div>
+  </div>
+  <div class="ob-boxes wg-notes">
+   <div class="ob-summary"><div><h3>What you get</h3><p>An icon that opens the widget in its own window. It’s free, with no account. It doesn’t come from the App Store or Google Play.</p></div></div>
+   <div class="ob-summary"><div><h3>What to expect</h3><p>You tap the icon to open the widget. Nothing shows on the home screen itself. SiteReach needs an internet connection. OpenFieldVoice opens without one after the first time.</p></div></div>
+   <div class="ob-summary"><div><h3>To remove it</h3><p>Take it off the way you’d remove any other app on your device.</p></div></div>
+  </div>
+  <p class="gi-note">Menus change between versions. If yours looks different, see the help from <a href="https://support.apple.com/en-tj/guide/iphone/open-as-web-app-iphea86e5236/ios">Apple</a> or <a href="https://support.google.com/chrome/answer/9658361?hl=en">Google</a>.</p>
+ </div>
+</section>
+
+<section class="band" id="safety" aria-labelledby="h-wg-safe">
+ <div class="in">
+  <div class="head"><h2 id="h-wg-safe">How to know it’s really ours</h2><p class="lede">Our widgets are web pages with an icon. There’s no app file to download.</p></div>
+  <div class="wg-how">
+   <div><h3>Check the address</h3><p>Before you add a widget, look for <b>openbatch.app</b> at the top of your browser. If you scanned a QR code, check it then too.</p></div>
+   <div><h3>Turn down any file</h3><p>We’ll never ask you to download an app file, change your phone’s security settings or enter a password to use a widget. If someone does, it isn’t us. <a href="/get-involved/?for=general#join">Tell us about it</a></p></div>
+   <div><h3>You control what it can use</h3><p>A widget runs inside your browser’s protections. It can use your microphone only if you allow it. What you enter in these widgets stays on your device.</p></div>
+  </div>
+  <p class="gi-note">You or your IT team can <a href="https://github.com/OpenBatch-App/openbatch-site">read the code</a> on GitHub.</p>
+ </div>
+</section>
+
+<section class="band" id="suggest" style="background:var(--sf2)" aria-labelledby="h-wg-s">
+ <div class="in">
+  <div class="head"><h2 id="h-wg-s">What do you work out by hand?</h2><p class="lede">Tell us the sum or the question that keeps coming up on your jobs. It could be a widget.</p></div>
+  <div class="cta"><a class="btn dark" href="/get-involved/?for=general#join">Suggest a widget</a></div>
+ </div>
+</section>

@@ -154,7 +154,7 @@ ul{margin:0;padding-left:20px;max-width:66ch}li+li{margin-top:10px}
 <p class="meta">Checked against openbatch.app on ${day(out.checked)}. Next check due ${day(out.recheckBy)}. <a href="../data/catalog.json">Data file (JSON)</a></p>
 <nav aria-label="On this page"><a href="#services">Services</a><a href="#faqs">Questions</a><a href="#pricing">Pricing</a><a href="#credentials">Credentials</a><a href="#reviews">Reviews and calls</a><a href="#using">Using these facts</a></nav>
 </div></header>
-<main data-pagefind-body>
+<main id="main" tabindex="-1" data-pagefind-body>
 ${section('services', 'Services', list(out.services))}
 ${section('faqs', 'Questions about the concrete', list(out.faqs))}
 ${section('pricing', 'Pricing', list(out.pricing))}

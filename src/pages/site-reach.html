@@ -1,0 +1,81 @@
+---
+permalink: "/site-reach/"
+section: "site-reach"
+widget: "site-reach"
+title: "OpenBatch SiteReach: Ready-Mix Haul Time and Truck Calculator"
+description: "Estimate ready-mix travel time, truckloads and the trucks needed to keep a pour going, and see if the haul fits your project’s time limit. Free, no account."
+image: "/img/pe-mixing.jpg"
+scripts: ["home-scene/scene.js", "site-reach/scene.js", "site-reach/reach.js"]
+---
+{% macro field(id, label, unit, value, step, min) %}<label for="sr-{{ id }}"><span>{{ label }}</span><span class="sr-in"><input id="sr-{{ id }}" type="number" inputmode="decimal" min="{{ min }}" step="any" value="{{ value }}" data-step="{{ step }}"><i>{{ unit }}</i></span></label>{% endmacro %}
+<section class="hero" aria-labelledby="h-sr">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
+  <div class="eyebrow"><a href="/widgets/">OpenWidgets</a></div>
+  <h1 id="h-sr" tabindex="-1" style="margin-top:12px">OpenBatch <span style="white-space:nowrap">SiteReach</span></h1>
+  <p class="lede">Can ready-mix reach your project in time, and how many trucks would it take? Change the numbers to match your job.</p>
+  <p class="sr-add"><a href="/widgets/#install">Put it on your phone</a></p>
+ </div></div>
+</section>
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Haul calculator">
+ <div class="in">
+  <div class="sr-pre" role="group" aria-label="Start from an example">
+   <button type="button" data-pre="0" aria-pressed="true">Remote data center</button><button type="button" data-pre="1" aria-pressed="false">Wind farm</button><button type="button" data-pre="2" aria-pressed="false">Water reservoir</button><button type="button" data-pre="3" aria-pressed="false">Transportation project</button>
+  </div>
+  <p class="sr-note">The examples use made-up numbers. They don’t describe real projects.</p>
+  <div class="sr-grid">
+   <form id="srForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The job</legend>
+     {{ field("mi", "Distance to the plant, one way", "miles", 85, 5, 0) }}
+     {{ field("mph", "Average truck speed", "mph", 45, 5, 0) }}
+     {{ field("vol", "Concrete needed", "yd³", 10000, 500, 0) }}
+     {{ field("rate", "Placing rate", "yd³ an hour", 100, 10, 0) }}
+     {{ field("cap", "Concrete per truck", "yd³", 10, 1, 0) }}
+     {{ field("lim", "Time limit, if you have one", "min", "", 5, 0) }}
+    </fieldset>
+    <fieldset class="form"><legend>Time at each end</legend>
+     {{ field("ld", "Loading at the plant", "min", 10, 5, 0) }}
+     {{ field("wat", "From adding water to leaving", "min", 10, 5, 0) }}
+     {{ field("site", "Waiting and unloading", "min", 20, 5, 0) }}
+    </fieldset>
+    <p class="sm">Your numbers stay in your browser. We don’t receive them.</p>
+   </form>
+   <div class="sr-out">
+    <figure class="sr-fig" id="srScene"><div class="sr-view"><svg aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button></div>
+     <figcaption id="srCap">Trucks loading, driving and unloading.</figcaption></figure>
+    <div id="srResult" class="sr-res" role="status" aria-live="polite">
+     <div class="sr-status none" id="srStatus"><h2 id="srHead">Concrete unloaded after 2 hr 23 min</h2><p id="srSay">Enter your project’s time limit to see whether that fits.</p></div>
+    </div>
+    <div class="sr-clock" id="srClock" aria-hidden="true"><div class="sr-bar"><i class="w"></i><i class="d"></i><i class="u"></i><b hidden></b></div><ul><li class="w">Before leaving <b></b></li><li class="d">Driving <b></b></li><li class="u">Waiting and unloading <b></b></li></ul></div>
+    <dl class="sr-kpi">
+     <div><dt>Travel time, one way</dt><dd id="srTravel">1 hr 53 min</dd></div>
+     <div><dt>Trucks needed</dt><dd id="srFleet">43</dd></div>
+     <div><dt>Truckloads</dt><dd id="srLoads">1,000</dd></div>
+     <div><dt>One truck arrives every</dt><dd id="srGap">6 min</dd></div>
+     <div><dt>Truck miles, both ways</dt><dd id="srMiles">170,000</dd></div>
+     <div><dt>Hours of placing</dt><dd id="srHours">100</dd></div>
+    </dl>
+    <p class="sr-reach" id="srReach" hidden></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-sr-how">
+ <div class="in">
+  <div class="head"><h2 id="h-sr-how">What the numbers mean</h2></div>
+  <div class="sr-three">
+   <div><h3>The time limit is yours to enter</h3><p>The clock starts when water is added and stops when the truck is empty. The ready-mix standard, ASTM C94, dropped its fixed 1½-hour limit in the 2021 edition. The buyer now sets one with the order, or the producer does. <a href="https://www.naylornetwork.com/nrc-nwl/articles/print.asp?aid=672559">Read about the change</a></p></div>
+   <div><h3>The truck count is a minimum</h3><p>It’s enough to match your placing rate if every trip goes to plan. It assumes the same speed both ways and a plant that can load as fast as trucks return. Traffic, breakdowns, washout and driver hours all add trucks.</p></div>
+   <div><h3>It can’t judge the concrete</h3><p>Weather, the mix and its admixtures decide how long concrete stays workable. Use this for early planning, then settle the details with your producer and engineer.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="on-site" style="background:var(--sf2)" aria-labelledby="h-sr-on">
+ <div class="in">
+  <div class="head"><h2 id="h-sr-on">When the haul is too long</h2><p class="lede">Mixing beside the pour can cut the time fresh concrete spends on the road. Cement, aggregate and water still have to get there.</p></div>
+  <p class="sr-on">It also takes enough production capacity, quality control and the project’s approval. We used a mobile plant for our first roadway, about 30 cubic yards. Reserved capacity for large, remote projects is something we’re working toward, not a service we offer today.</p>
+  <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn dark" href="/get-involved/?for=project-help#join">Talk through a project</a><a class="btn line" href="/products/">Compare production methods</a><a class="btn line" href="/in-development/#capacity">See the plan for remote sites</a></div>
+ </div>
+</section>

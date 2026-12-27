@@ -1,0 +1,61 @@
+/* Opens the built site in a real browser at three sizes and checks what the build can't see: accessibility rules (axe-core),
+   pages wider than the screen, scripts that fail, and the ways through the menu. Nothing is sent: only _site/ is reachable.
+   Run "npm run build" first, then "npm run check". Set CHROME to a browser's path if Chrome isn't installed. */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { chromium } from 'playwright-core';
+const need = createRequire(import.meta.url), axe = fs.readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8'), menu = need('../src/_data/menu.json');
+const OUT = path.join(import.meta.dirname, '..', '_site');
+const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4' };
+const server = http.createServer((q, r) => {
+  let f = path.join(OUT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (f.startsWith(OUT) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!f.startsWith(OUT) || !fs.existsSync(f)) return r.writeHead(404).end();
+  const size = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), from = m ? +m[1] : 0, to = m && m[2] ? +m[2] : size - 1;
+  r.writeHead(m ? 206 : 200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream', 'accept-ranges': 'bytes', 'content-length': to - from + 1, ...(m && { 'content-range': `bytes ${from}-${to}/${size}` }) });
+  fs.createReadStream(f, { start: from, end: to }).pipe(r);
+}).listen(0);
+await new Promise(r => server.once('listening', r));
+const at = `http://localhost:${server.address().port}`;
+/* every page in the menu, and one of each kind that is made from records */
+const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.links.map(l => l[1].split('#')[0])]),
+  '/calendar/past/', '/site-reach/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/'])];
+const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
+const context = async (width, height) => {
+  const c = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+  await c.route(u => u.origin !== at, r => r.abort());
+  return c;
+};
+const visit = async (c, url, width) => {
+  const p = await c.newPage(), say = m => bad.push(`${url} at ${width}px  ${m}`);
+  p.on('pageerror', e => say(`script failed: ${e.message}`));
+  await p.goto(at + url); await p.waitForTimeout(url === '/platform/' || url === '/map/' ? 2500 : 400);
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (wide > 0) say(`is ${wide}px wider than the screen`);
+  await p.evaluate(axe);
+  /* left out on purpose: the big faded numerals on Speaking are decoration, and the two calendars' "Jan 9" month buttons are read as "January 2027, 9 events" */
+  const found = await p.evaluate(() => axe.run({ exclude: [['.ap-no'], ['#ocMonths'], ['#opMonths']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], resultTypes: ['violations'] }));
+  for (const v of found.violations) say(`${v.id} (${v.impact}): ${v.help}, ${v.nodes.length} place${v.nodes.length > 1 ? 's' : ''}, first ${v.nodes[0].target.join(' ')}`);
+  await p.close();
+};
+await Promise.all([[390, 844], [768, 1024], [1440, 900]].map(async ([w, h]) => { const c = await context(w, h), left = [...pages]; await Promise.all([1, 2].map(async () => { while (left.length) await visit(c, left.shift(), w) })); await c.close() }));
+
+/* the ways through the site */
+const step = async (name, width, url, run) => { const c = await context(width, 900), p = await c.newPage(); try { await p.goto(at + url); await p.waitForTimeout(400); if (!await run(p)) bad.push(`${name}  didn't work`) } catch (e) { bad.push(`${name}  ${e.message.split('\n')[0]}`) } await c.close() };
+await step('A menu panel opens with the Tab key and Escape closes it', 1440, '/', async p => {
+  const panel = p.locator('.links .dd .ddm').first(); await p.locator('.links .dd > a').first().focus();
+  const open = await panel.isVisible(); await p.keyboard.press('Escape'); return open && !await panel.isVisible() });
+await step('The phone menu reaches OpenBinder', 390, '/', async p => {
+  await p.click('#menuBtn'); await p.click('.drawer summary:has-text("Materials")'); await p.click('.drawer a[href="/research/binders/"]'); await p.waitForURL('**/research/binders/'); return true });
+await step('The skip link moves to the page', 1440, '/research/', async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'main') });
+for (const cat of await (async () => { const p = await browser.newPage(); await p.goto(at + '/get-involved/'); const v = await p.$$eval('#f-cat option', o => o.map(x => x.value).filter(Boolean)); await p.close(); return v })())
+  await step(`The form opens on "${cat}" from a link`, 1440, `/get-involved/?for=${cat}#join`, p => p.evaluate(c => document.getElementById('f-cat').value === c, cat));
+await step('A study in the link is chosen', 1440, '/get-involved/?for=data&ref=OB-RO-001#join', p => p.evaluate(() => { const t = document.getElementById('f-topic'); return t.value === 'OB-RO-001' && t.offsetHeight > 0 }));
+await step('A library search comes back after a refresh', 1440, '/research/library/', async p => { await p.fill('#lbQ', 'strength'); const n = await p.textContent('#lbCount'); await p.reload(); return await p.inputValue('#lbQ') === 'strength' && await p.textContent('#lbCount') === n });
+await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
+
+await browser.close(); server.close();
+if (bad.length) { console.error(`${bad.length} problems in the browser check:\n - ` + bad.join('\n - ')); process.exit(1) }
+console.log(`Checked ${pages.length} pages at 3 sizes: no accessibility rule broken, nothing wider than the screen, no failed scripts.`);

@@ -23,8 +23,9 @@ const qHref=id=>'/research/questions/'+id+'/';
 const stageTag=k=>`<span class="rstage">${esc(R.stages[k]||k)}</span>`;
 const verTag=k=>`<span class="rver ${k}">${flg(R.verification[k]||k)}</span>`;
 const crumb=a=>`<nav class="rcrumb" aria-label="Breadcrumb"><ol>${a.map(([h,l],i)=>i<a.length-1?`<li><a href="${h}">${esc(l)}</a></li>`:`<li aria-current="page">${esc(l)}</li>`).join('')}</ol></nav>`;
-const SUB=[['/research/','Overview','overview'],['/research/programs/','Programs','programs'],['/research/questions/','OpenQuestions','questions'],['/research/binders/','OpenBinder','binders'],['/research/library/','OpenLibrary','library'],['/research/publications/','Publications','publications']];
-const subnav=cur=>`<nav class="rsub" aria-label="Research sections"><div class="in">${SUB.map(([h,l,k])=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('')}</div></nav>`;
+const SUB={Research:[['/research/','Overview','overview'],['/research/programs/','Programs','programs'],['/research/questions/','OpenQuestions','questions'],['/research/library/','OpenLibrary','library'],['/research/publications/','Publications','publications'],['/research/opportunities/','Opportunities','opportunities']],
+ 'Materials and technology':[['/research/binders/','OpenBinder','binders'],['/open-scm/','OpenSCM','scm'],['/open-materials/','OpenMaterials','materials'],['/products/','Production technology','production'],['/in-development/','In development','development']]};
+const subnav=cur=>{const [name,row]=Object.entries(SUB).find(([,r])=>r.some(x=>x[2]===cur));return `<nav class="rsub" aria-label="${name} sections"><div class="in">${row.map(([h,l,k])=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('')}</div></nav>`};
 window.OBRPsub=subnav;
 /* pages written as plain HTML ask for the same row of links: <div data-rsub="binders"> */
 $$('[data-rsub]').forEach(e=>{e.outerHTML=subnav(e.dataset.rsub)});
@@ -144,7 +145,7 @@ function vQuestion(id){const x=byQ[id];
  </div></section>`}
 function vBinder(id){const b=R.binders.find(x=>x.id===id);if(!b)return '';
  const grp=(h,ids)=>`<h3>${h}</h3><ul class="sm">${ids.map(libLink).join('')||'<li>None linked yet.</li>'}</ul>`;
- return `${subnav('binders')}<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/binders/','OpenBinder'],['',b.title]])}
+ return `${subnav('binders')}<section class="band qhead"><div class="in">${crumb([['/research/binders/','OpenBinder'],['',b.title]])}
   <div class="qv-id">${esc(b.kind)} · ${esc(b.status)}</div><h1 id="rpH" tabindex="-1">${esc(b.title)}</h1><p class="qans">${esc(b.identity)}</p>
   <h2 style="font-size:20px">Identity and aliases</h2><ul>${b.aliases.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>${legend}</div></section>
  <section class="band" style="padding-top:8px"><div class="in"><div class="bgrid">${b.sections.map(([h,t,k])=>`<section class="bsec ${k}"><h2>${esc(h)}</h2><p>${flg(fill(t))}</p></section>`).join('')}</div>
@@ -153,7 +154,7 @@ function vBinder(id){const b=R.binders.find(x=>x.id===id);if(!b)return '';
    <h3 style="margin-top:28px">Related on OpenBinder</h3><ul class="sm"><li><a href="/research/binders/supersulfated-cement/">Supersulfated cement</a></li><li><a href="/research/binders/sulfate-activated/">Sulfate-activated binders</a></li><li><a href="/research/binders/slag-cement/">Slag cement</a></li></ul><p class="sm">These are related technologies, not descriptions of this product. <a href="/research/binders/">See all eleven binders</a></p></div></div></div></section>`}
 function vOpps(){
  return `${subnav('opportunities')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Opportunities']])}<div class="eyebrow">Research Opportunities</div><h1 id="rpH" tabindex="-1">Research opportunities</h1><p class="lede">Studies where outside expertise could help. Only approved calls are shown as open; there are no open calls right now.</p></div></div></section>
- <section class="band"><div class="in"><div class="themes">${R.opportunities.map(o=>`<a class="rcard" href="/research/opportunities/${o.id}/"><span class="li">${o.id} · ${esc(o.statusLabel)}</span><h3>${esc(o.title)}</h3><p>${esc(o.question)}</p></a>`).join('')}</div>
+ <section class="band"><div class="in"><h2 style="margin-bottom:18px">Proposed studies</h2><div class="themes">${R.opportunities.map(o=>`<a class="rcard" href="/research/opportunities/${o.id}/"><span class="li">${o.id} · ${esc(o.statusLabel)}</span><h3>${esc(o.title)}</h3><p>${esc(o.question)}</p></a>`).join('')}</div>
   <p class="sm" style="margin-top:24px">Have a technology or a study of your own in mind? <a href="/get-involved/?for=technology#join">Submit a technology</a>.</p></div></section>`}
 function vOpp(id){const o=R.opportunities.find(x=>x.id===id);if(!o)return vOpps();const open=o.status==='recruiting';
  return `${subnav('opportunities')}<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/opportunities/','Opportunities'],['',o.id]])}
