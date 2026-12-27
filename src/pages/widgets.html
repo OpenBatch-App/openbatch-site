@@ -4,6 +4,7 @@ section: "widgets"
 title: "OpenWidgets: Small Concrete Tools for Your Phone"
 description: "Free concrete tools you can keep on your phone’s home screen. See what each one does and how to add it on iPhone, iPad, Android or a computer."
 image: "/img/pe-screeding.jpg"
+scripts: ["home-scene/scene.js", "widget-scene/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-wg">
  <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
@@ -53,10 +54,33 @@ image: "/img/pe-screeding.jpg"
 <section class="band" id="safety" aria-labelledby="h-wg-safe">
  <div class="in">
   <div class="head"><h2 id="h-wg-safe">How to know it’s really ours</h2><p class="lede">Our widgets are web pages with an icon. There’s no app file to download.</p></div>
-  <div class="wg-how">
-   <div><h3>Check the address</h3><p>Before you add a widget, look for <b>openbatch.app</b> at the top of your browser. If you scanned a QR code, check it then too.</p></div>
-   <div><h3>Turn down any file</h3><p>We’ll never ask you to download an app file, change your phone’s security settings or enter a password to use a widget. If someone does, it isn’t us. <a href="/get-involved/?for=general#join">Tell us about it</a></p></div>
-   <div><h3>You control what it can use</h3><p>A widget runs inside your browser’s protections. It can use your microphone only if you allow it. What you enter in these widgets stays on your device.</p></div>
+  <div class="wq-cards" id="wsSafe">
+   <div class="wq-card" data-w="address">
+    <div class="wq-pic" aria-hidden="true"><svg viewBox="0 0 380 250" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <p class="wq-bar"><span><b>openbatch.app</b>/widgets/</span></p>
+    <div class="wq-txt"><h3>Check the address</h3><p>Before you add a widget, look for <b>openbatch.app</b> at the top of your browser. If you scanned a QR code, check it then too.</p></div>
+    <div class="wq-try">
+     <div class="wq-do"><button type="button" data-a="yes">It’s ours</button><button type="button" data-a="no">It’s not</button><button type="button" data-a="next" hidden>Try another address</button></div>
+     <p class="wq-say" role="status">Is this address ours?</p>
+    </div>
+   </div>
+   <div class="wq-card" data-w="gate">
+    <div class="wq-pic" aria-hidden="true"><svg viewBox="0 0 380 250" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="wq-txt"><h3>Turn down any file</h3><p>We’ll never ask you to download an app file, change your phone’s security settings or enter a password to use a widget. If someone does, it isn’t us. <a href="/get-involved/?for=general#join">Tell us about it</a></p></div>
+    <div class="wq-try">
+     <div class="wq-do" role="group" aria-label="Send something to the gate"><button type="button" data-send="file">App file</button><button type="button" data-send="settings">Settings</button><button type="button" data-send="password">Password</button><button type="button" data-send="page">Web page</button></div>
+     <p class="wq-say" role="status">Pick something to send to the gate.</p>
+    </div>
+   </div>
+   <div class="wq-card" data-w="mic">
+    <div class="wq-pic" aria-hidden="true"><svg viewBox="0 0 380 250" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="wq-txt"><h3>You control what it can use</h3><p>A widget runs inside your browser’s protections. It can use your microphone only if you allow it. What you enter in these widgets stays on your device.</p></div>
+    <div class="wq-try">
+     <div class="wq-do"><button type="button" role="switch" aria-checked="false">Microphone: <i>Blocked</i></button><button type="button" data-a="tap">Tap a note</button></div>
+     <p class="wq-say" role="status">The microphone stays blocked until you allow it.</p>
+    </div>
+   </div>
+   <button class="sc-still sc-pause" type="button" hidden>Pause motion</button>
   </div>
   <p class="gi-note">You or your IT team can <a href="https://github.com/OpenBatch-App/openbatch-site">read the code</a> on GitHub.</p>
  </div>
@@ -65,6 +89,31 @@ image: "/img/pe-screeding.jpg"
 <section class="band" id="suggest" style="background:var(--sf2)" aria-labelledby="h-wg-s">
  <div class="in">
   <div class="head"><h2 id="h-wg-s">What do you work out by hand?</h2><p class="lede">Tell us the sum or the question that keeps coming up on your jobs. It could be a widget.</p></div>
-  <div class="cta"><a class="btn dark" href="/get-involved/?for=general#join">Suggest a widget</a></div>
+  <div class="wh" id="wsSums">
+   <div class="wh-box">
+    <div class="wh-view" aria-hidden="true"><svg viewBox="0 0 640 430"></svg></div>
+    <div class="wh-pile"><p id="wh-hint">Pick an offcut, or throw a few.</p>
+     <ul aria-labelledby="wh-hint">
+      <li><button type="button" data-q="yards">How many yards of concrete?</button></li>
+      <li><button type="button" data-q="bags">How many bags?</button></li>
+      <li><button type="button" data-q="fall">How much does it fall?</button></li>
+      <li><button type="button" data-q="joints">How many joints?</button></li>
+      <li><button type="button" data-q="gap">How far apart are the trucks?</button></li>
+      <li><button type="button" data-q="loads">How many truckloads?</button></li>
+      <li><button type="button" data-q="waste">How much did we waste?</button></li>
+     </ul>
+     <button class="wh-toss" type="button" hidden>Toss the pile</button>
+    </div>
+   </div>
+   <div class="wh-row">
+    <p class="wh-out" role="status"></p>
+    <a class="btn dark wh-go" href="/get-involved/?for=general#join" data-form="/get-involved/?for=general#join">Suggest a widget</a>
+   </div>
+   <form class="wh-own-f">
+    <label for="wh-q">Is yours missing? Write it on an offcut</label>
+    <div><input id="wh-q" type="text" maxlength="48" autocomplete="off" placeholder="How many rebar chairs?"><button class="btn line" type="submit">Add it to the pile</button></div>
+   </form>
+   <div class="wh-foot"><p>The jobs and numbers are made up. The offcuts are examples, not a list of what’s coming.</p><button class="sc-still sc-pause" type="button" hidden>Pause motion</button></div>
+  </div>
  </div>
 </section>
