@@ -1,10 +1,19 @@
 [
- {"id":"ocapa","name":"Oregon Concrete & Aggregate Producers Association","page":"https://ocapa.net/events/","feed":"https://ocapa.net/?post_type=tribe_events&ical=1&eventDisplay=list","states":["OR"],"hold":[{"url":"https://ocapa.net/calendar/odot-quality-control-technician-qct-jun-8-9-2027/","why":"its title says June 8 to 9 but its date says June 9 to 10"}]},
- {"id":"aci","name":"American Concrete Institute","page":"https://www.concrete.org/events/eventscalendar.aspx"},
- {"id":"nrmca","name":"National Ready Mixed Concrete Association","page":"https://www.nrmca.org/conferences-events/"},
- {"id":"wa-aci","name":"ACI Washington Chapter and WACA","page":"https://waca.memberclicks.net/wa-aci-chapter-events"},
- {"id":"seaw","name":"Structural Engineers Association of Washington","page":"https://www.seaw.org/Events","hold":[{"url":"https://www.seaw.org/event-6924587","why":"the February meeting on shrinkage in concrete is dated January 19"}]},
- {"id":"pci","name":"Precast/Prestressed Concrete Institute","page":"https://www.pci.org/PCI/News-Events/PCI_Events.aspx"},
- {"id":"ecobuilding","name":"Northwest EcoBuilding Guild","page":"https://ecobuilding.org/events/"},
- {"id":"trade-list","name":"For Construction Pros list of 2027 concrete events (confirm each with its organizer)","page":"https://www.forconstructionpros.com/business/business-services/training-education/article/22978288/best-concrete-industry-events-2027-calendar"}
+ {"id":"ocapa","name":"Oregon Concrete & Aggregate Producers Association","scan":"feed","feed":"https://ocapa.net/?post_type=tribe_events&ical=1&eventDisplay=list","page":"https://ocapa.net/events/","states":["OR"],"level":"state","hold":[{"url":"https://ocapa.net/calendar/odot-quality-control-technician-qct-jun-8-9-2027/","why":"its title says June 8 to 9 but its date says June 9 to 10"}]},
+ {"id":"aci-intermountain","name":"ACI Intermountain Chapter","scan":"feed","feed":"https://aciintermountain.com/events/?ical=1","page":"https://aciintermountain.com/events/","states":["UT"],"level":"regional"},
+ {"id":"ecobuilding","name":"Northwest EcoBuilding Guild","scan":"feed","feed":"https://ecobuilding.org/events/?ical=1","page":"https://ecobuilding.org/events/","states":["WA"],"level":"local","topic":"sustainability"},
+ {"id":"acpa","name":"American Concrete Pavement Association","scan":"feed","feed":"https://acpa.org/events/?ical=1","page":"https://acpa.org/events/","states":[],"level":"national"},
+ {"id":"wa-aci","name":"ACI Washington Chapter","scan":"page","page":"https://waca.memberclicks.net/wa-aci-chapter-events"},
+ {"id":"waca-cert","name":"Washington Aggregates & Concrete Association","scan":"page","page":"https://waca.memberclicks.net/aci-certification-sessions"},
+ {"id":"seaw","name":"Structural Engineers Association of Washington","scan":"page","page":"https://www.seaw.org/Events","hold":[{"url":"https://www.seaw.org/event-6924587","why":"the February meeting on shrinkage in concrete is dated January 19"}]},
+ {"id":"concretebc","name":"Concrete BC","scan":"page","page":"https://members.concretebc.ca/events"},
+ {"id":"nrmca","name":"National Ready Mixed Concrete Association","scan":"page","page":"https://www.nrmca.org/conferences-events/"},
+ {"id":"pci","name":"Precast/Prestressed Concrete Institute","scan":"page","page":"https://www.pci.org/PCI/News-Events/PCI_Events.aspx"},
+ {"id":"npca","name":"National Precast Concrete Association","scan":"page","page":"https://precast.org/events/"},
+ {"id":"nc2","name":"National Concrete Pavement Technology Center","scan":"page","page":"https://www.cptechcenter.org/nc2-meetings/"},
+ {"id":"slag","name":"Slag Cement Association","scan":"page","page":"https://www.slagcement.org/school"},
+ {"id":"acs","name":"American Construction Supply","scan":"page","page":"https://www.americanconstructionsupply.com/demo-day/"},
+ {"id":"aci","name":"American Concrete Institute","scan":"hand","hosts":["concrete.org"],"page":"https://www.concrete.org/events/eventscalendar.aspx","why":"its copyright page bars robots and screen scraping without written consent"},
+ {"id":"informa","name":"World of Concrete and Greenbuild","scan":"hand","hosts":["worldofconcrete.com","informaconnect.com"],"page":"https://www.worldofconcrete.com/","why":"its terms bar storing the site in another service without permission"},
+ {"id":"trade-list","name":"For Construction Pros list of 2027 concrete events","list":true,"scan":"hand","hosts":["forconstructionpros.com"],"page":"https://www.forconstructionpros.com/business/business-services/training-education/article/22978288/best-concrete-industry-events-2027-calendar","why":"it is another publisher's list, useful for leads only"}
 ]

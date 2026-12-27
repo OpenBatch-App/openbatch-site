@@ -1,14 +1,18 @@
 /* OpenCalendar: what the page, the calendar feeds and the weekly check share. Records are in src/_data/events.json. */
 const LEVELS = { national: 'National', regional: 'Regional', state: 'State', local: 'Local' };
-const TOPICS = { concrete: 'Concrete', sustainability: 'Sustainability', training: 'Certification and training', structural: 'Structural engineering' };
-const PLACES = { WA: 'Washington', OR: 'Oregon' };
-const ZONE = 'America/Los_Angeles'; /* event times are local to the place; only Washington and Oregon events list one so far */
-const FIELDS = ['id', 'title', 'organizer', 'start', 'end', 'from', 'to', 'online', 'source', 'level', 'states', 'city', 'venue', 'topics', 'url', 'note', 'checked'];
+const TOPICS = { concrete: 'Concrete', materials: 'Materials and admixtures', sustainability: 'Sustainability', training: 'Certification and training', structural: 'Structural engineering' };
+const PLACES = { WA: 'Washington', OR: 'Oregon', ID: 'Idaho', BC: 'British Columbia' };
+const NORTHWEST = Object.keys(PLACES);
+const KINDS = { conference: 'Conference', show: 'Trade show', meeting: 'Chapter meeting', tour: 'Tour', workshop: 'Workshop', course: 'Course', certification: 'Certification', webinar: 'Webinar', social: 'Social' };
+const ZONE = 'America/Los_Angeles'; /* times are local to the place. Outside Pacific time, a record names its own zone. */
+const ZONES = { 'America/Los_Angeles': '', 'America/Denver': 'Mountain time', 'America/Chicago': 'Central time', 'America/New_York': 'Eastern time', 'America/Toronto': 'Eastern time' };
+const FIELDS = ['id', 'title', 'organizer', 'start', 'end', 'from', 'to', 'zone', 'online', 'source', 'kind', 'level', 'states', 'city', 'venue', 'topics', 'url', 'note', 'checked'];
 
 /* the feeds people can subscribe to. Keep each id for good: it is in the address their calendar app checks. */
 const FEEDS = [
   { id: 'all', name: 'Every event', keep: () => true },
   { id: 'national', name: 'National events', keep: e => e.level === 'national' },
+  { id: 'northwest', name: 'Pacific Northwest events', keep: e => e.states.some(s => NORTHWEST.includes(s)) },
   { id: 'washington', name: 'Washington events', keep: e => e.states.includes('WA') },
   { id: 'oregon', name: 'Oregon events', keep: e => e.states.includes('OR') },
   { id: 'sustainability', name: 'Sustainability events', keep: e => e.topics.includes('sustainability') },
@@ -24,9 +28,9 @@ const fmt = (d, o) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...o }
 const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}` };
 
 /* a local date and time as the moment it happens */
-function moment(d, t) {
+function moment(d, t, zone = ZONE) {
   const guess = new Date(`${d}T${t}:00Z`);
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: ZONE, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(guess).map(x => [x.type, x.value]));
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(guess).map(x => [x.type, x.value]));
   return new Date(2 * guess - Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`));
 }
 
@@ -36,6 +40,7 @@ function when(e) {
   let s = !e.end ? `Starts ${fmt(a, long)}` : a === b ? fmt(a, long) : `${fmt(a, long)} to ${fmt(b, long)}`;
   s += ', ' + b.slice(0, 4);
   if (e.from) s += e.to ? `, ${clock(e.from)} to ${clock(e.to)}` : `, from ${clock(e.from)}`;
+  if (e.from && ZONES[e.zone]) s += ' ' + ZONES[e.zone];
   return s;
 }
 /* the large date beside each event: 21–24, or Jan 31–Feb 3 */
@@ -57,6 +62,8 @@ function problems(events) {
     if (!isDay(e.start || '') || (e.end !== null && !isDay(e.end || '')) || !isDay(e.checked || '')) say('has a date that is not a real YYYY-MM-DD day');
     else if (last(e) < e.start) say('ends before it starts');
     if ((e.from && !isTime(e.from)) || (e.to && !isTime(e.to)) || (e.to && !e.from)) say('has a time that is not HH:MM');
+    if (e.zone && !(e.zone in ZONES)) say('has an unknown time zone');
+    if (!KINDS[e.kind]) say('has an unknown kind');
     if (!LEVELS[e.level]) say('has an unknown level');
     if (!Array.isArray(e.states) || !e.states.every(s => /^[A-Z]{2}$/.test(s))) say('needs states as two-letter codes');
     if (!Array.isArray(e.topics) || !e.topics.length || !e.topics.every(t => TOPICS[t])) say('needs at least one known topic');
@@ -64,4 +71,4 @@ function problems(events) {
   }
   return bad;
 }
-module.exports = { LEVELS, TOPICS, PLACES, FEEDS, last, today, day, fmt, clock, moment, when, days, problems };
+module.exports = { LEVELS, TOPICS, PLACES, KINDS, NORTHWEST, FEEDS, last, today, day, fmt, clock, moment, when, days, problems };

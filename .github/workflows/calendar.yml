@@ -1,9 +1,9 @@
-# Checks OpenCalendar's events every Monday and opens a pull request when something needs a person. It never publishes.
+# Scans the organizations OpenCalendar follows every weekday morning (6 AM Pacific, 7 in summer) and opens a pull request when something needs a person. It never publishes.
 # Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
-name: Calendar check
+name: Calendar scan
 on:
   schedule:
-    - cron: '0 14 * * 1'
+    - cron: '0 14 * * 1-5'
   workflow_dispatch:
   pull_request:
     paths: ['tools/check-events.mjs', 'tools/calendar-lib.js', 'src/_data/eventSources.json', 'src/_data/events.json', '.github/workflows/calendar.yml']
@@ -43,11 +43,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -C calendar-check
-          git add src/_data/events.json
-          git commit --allow-empty -m 'Update OpenCalendar events from the weekly check'
+          git add src/_data/events.json tools/calendar-seen.json
+          git commit --allow-empty -m 'Update OpenCalendar events from the daily scan'
           git push --force origin calendar-check
           if [ "$(gh pr list --head calendar-check --state open --json number --jq length)" = 0 ]; then
-            gh pr create --base main --head calendar-check --title 'OpenCalendar: weekly check' --body-file "$RUNNER_TEMP/report.md"
+            gh pr create --base main --head calendar-check --title 'OpenCalendar: dates to review' --body-file "$RUNNER_TEMP/report.md"
           else
             gh pr edit calendar-check --body-file "$RUNNER_TEMP/report.md"
           fi
