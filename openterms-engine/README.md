@@ -129,7 +129,7 @@ Check the meaning and the field it belongs to, how the trade uses it, each claim
 
 ### Labels
 
-A small mark beside each term says where its definition stands, and one key near the top of `/terms/` explains them. "AI": AI wrote it and nobody has confirmed it. "Discussed": AI wrote it and people have voted on it. "Community": a person wrote or corrected it. "Confirmed": a qualified reviewer checked it. `src/_data/openTermsSite.js` picks the mark. The review desk calls the same states "AI-researched", "Community-contributed" and "Technically reviewed". "Community supported" needs at least 10 votes, 80% agreement, two lines of work, and no open objection. "Under revision" shows an open problem.
+A small mark beside each term says where its definition stands, and one key near the top of `/terms/` explains them. "AI": AI wrote it and nobody has confirmed it; in the list this mark appears once the word is opened. "Discussed": AI wrote it and people have voted on it. "Community": a person wrote or corrected it. "Confirmed": a qualified reviewer checked it. `src/_data/openTermsSite.js` picks the mark. The review desk calls the same states "AI-researched", "Community-contributed" and "Technically reviewed". "Community supported" needs at least 10 votes, 80% agreement, two lines of work, and no open objection. "Under revision" shows an open problem.
 
 ## Private information
 
