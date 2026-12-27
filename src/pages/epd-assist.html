@@ -1,0 +1,131 @@
+---
+permalink: "/epd-assist/"
+section: "epd-assist"
+title: "EPD Assist: Read, Compare and Prepare Concrete EPDs"
+description: "Learn to read a concrete environmental product declaration, check whether two can be compared, and see what a plant needs to make its own. Free, no account."
+image: "/img/pe-mixing.jpg"
+scripts: ["epd-assist/epd.js"]
+---
+<section class="hero" aria-labelledby="h-ea">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
+  <div class="fhero">
+   <div>
+    <div class="eyebrow">EPD Assist</div>
+    <h1 id="h-ea" tabindex="-1" style="margin-top:12px;max-width:17ch">Make sense of a concrete EPD</h1>
+    <p class="lede">An environmental product declaration, or EPD, reports a product’s carbon footprint and other impacts. Read one, compare two, or get ready to make your own.</p>
+    <div class="cta"><a class="btn lime" href="#compare">Compare two EPDs</a><a class="btn line" href="#prepare">Prepare your own</a></div>
+   </div>
+   <figure class="ea-doc" aria-labelledby="ea-cap">
+    <div class="ea-sheet">
+     <div class="ea-top"><b>Environmental Product Declaration</b><span>Sample</span></div>
+     <dl>
+      <div><dt><i>1</i>Product</dt><dd>4,000 psi at 28 days, ready-mixed</dd></div>
+      <div><dt><i>2</i>Covers</dt><dd>One mix from one plant</dd></div>
+      <div><dt><i>3</i>Rules used (PCR)</dt><dd>Concrete, Version 3</dd></div>
+      <div><dt><i>4</i>Stages counted</dt><dd>A1 to A3, up to the plant gate</dd></div>
+      <div class="ea-big"><dt><i>5</i>Global warming potential</dt><dd><b>250</b> <span style="white-space:nowrap">kg CO₂e/m³</span></dd></div>
+      <div><dt><i>6</i>Verified, valid until</dt><dd>Independent reviewer, 2031</dd></div>
+     </dl>
+    </div>
+    <figcaption id="ea-cap">A made-up example. The numbers match the list below.</figcaption>
+   </figure>
+  </div>
+ </div></div>
+</section>
+
+<section class="band" id="read" aria-labelledby="h-ea-read">
+ <div class="in">
+  <div class="head"><h2 id="h-ea-read">Six things to check on any concrete EPD</h2><p class="lede">Real ones run to many pages. These lines tell you most of what you need.</p></div>
+  <ol class="ea-six">
+   <li><h3>The product</h3><p>Look for the strength and the age it’s measured at. A footprint only means something next to what the concrete has to do.</p></li>
+   <li><h3>What it covers</h3><p>It may describe one mix from one plant, a company’s average or the whole industry’s average. Those are three different things.</p></li>
+   <li><h3>The rules behind it</h3><p>Product category rules (PCR) set how the footprint is worked out. Check the version as well as the name.</p></li>
+   <li><h3>The stages counted</h3><p>Most concrete EPDs count A1 to A3: raw materials, transport to the plant and mixing. Delivery and placing are usually left out.</p></li>
+   <li><h3>The carbon figure</h3><p>Global warming potential, or GWP, is given in kilograms of CO₂ equivalent. See whether it’s per cubic meter or per cubic yard.</p></li>
+   <li><h3>The check and the date</h3><p>An independent reviewer should have verified it, and it should still be in date.</p></li>
+  </ol>
+  <div class="ob-summary ea-new"><div><h3>The rules for concrete changed in May 2026</h3><p>Version 3 of the concrete rules, NSF 1112-26, came out on May 27, 2026. EPDs made under Version 2 are still around until they expire. Don’t compare one of each: the footprint was worked out differently. Version 3 also gives clearer guidance for mobile volumetric mixers.</p></div></div>
+ </div>
+</section>
+
+<section class="band" id="compare" style="background:var(--sf2)" aria-labelledby="h-ea-cmp">
+ <div class="in">
+  <div class="head"><h2 id="h-ea-cmp">Can these two EPDs be compared?</h2><p class="lede">Copy the details from two ready-mixed concrete EPDs. We’ll tell you what doesn’t match, or work out the difference if everything does.</p></div>
+  <form id="eaCompare" class="ob-panel" novalidate autocomplete="off">
+   <div class="ea-pair">
+    {% for s in [["a", "First EPD"], ["b", "Second EPD"]] %}
+    <fieldset class="form">
+     <legend>{{ s[1] }}</legend>
+     <label class="full">Name or number<input id="ea-{{ s[0] }}-name" maxlength="120"></label>
+     <label>Carbon figure (GWP), kg CO₂e<input id="ea-{{ s[0] }}-gwp" type="number" step="any" inputmode="decimal"></label>
+     <label>For one<select id="ea-{{ s[0] }}-unit"><option value="">Choose one</option><option value="m3">Cubic meter (m³)</option><option value="yd3">Cubic yard (yd³)</option></select></label>
+     <label>Strength, psi<input id="ea-{{ s[0] }}-psi" type="number" min="0" step="any" inputmode="numeric"></label>
+     <label>Strength age, days<input id="ea-{{ s[0] }}-age" type="number" min="1" step="1" inputmode="numeric"></label>
+     <label>What it covers<select id="ea-{{ s[0] }}-kind"><option value="">Choose one</option><option value="plant">One mix from one plant</option><option value="company">A company’s average</option><option value="industry">An industry average</option></select></label>
+     <label>Concrete rules (PCR)<select id="ea-{{ s[0] }}-pcr"><option value="">Choose one</option><option value="3">Version 3 (NSF 1112-26)</option><option value="2">Version 2</option><option value="other">Other, or I can’t tell</option></select></label>
+     <label class="full">Valid until<input id="ea-{{ s[0] }}-until" type="date"></label>
+    </fieldset>
+    {% endfor %}
+   </div>
+   <fieldset class="form ea-both">
+    <legend>Now check these on both</legend>
+    <label class="full ot-ok"><input type="checkbox" id="ea-ver"><span>An independent reviewer verified each one.</span></label>
+    <label class="full ot-ok"><input type="checkbox" id="ea-mod"><span>Both carbon figures are the same kind of GWP and cover stages A1 to A3.</span></label>
+    <label class="full ot-ok"><input type="checkbox" id="ea-met"><span>Both use the same impact method and split shared impacts the same way. The LCA section says how.</span></label>
+    <label class="full ot-ok"><input type="checkbox" id="ea-use"><span>Both mixes suit the same job, including weather exposure, air content and any other project requirement.</span></label>
+   </fieldset>
+   <div class="btnrow ea-go"><button class="btn dark" type="submit">Check these two</button><button class="btn line" type="reset">Clear</button></div>
+   <div id="eaResult" role="status" aria-live="polite"></div>
+   <p class="sm formnote">What you type stays in your browser. We don’t receive or check it.</p>
+  </form>
+ </div>
+</section>
+
+<section class="band ea-prep" id="prepare" aria-labelledby="h-ea-prep">
+ <div class="in two">
+  <div>
+   <h2 id="h-ea-prep">How a plant gets its own EPD</h2>
+   <ol class="ob-process">
+    <li><h3>Choose a program and its rules</h3><p>A program operator publishes EPDs. The National Ready Mixed Concrete Association (NRMCA) runs one program for concrete.</p></li>
+    <li><h3>Gather a plant’s records</h3><p>The checklist here covers the main ones. This is the part you can start today.</p></li>
+    <li><h3>Have the <span style="white-space:nowrap">life-cycle</span> study done</h3><p>A trained specialist turns those records into a life-cycle assessment and a draft EPD.</p></li>
+    <li><h3>Get it checked and published</h3><p>An independent reviewer checks the work against the rules. Then the program publishes the EPD.</p></li>
+   </ol>
+  </div>
+  <form class="ob-panel" id="eaReady" autocomplete="off">
+   <h3 class="ob-ph">What do you have already?</h3>
+   <div class="form">
+    {% for t in ["The product, the plant and the period to report on", "Mix quantities for each product", "EPDs or impact data from your suppliers", "How far materials travel, and by truck, rail or ship", "Electricity, fuel and water use at the plant", "Waste and returned concrete", "How much concrete the plant made in that period", "Strength and intended use for each mix"] %}
+    <label class="full ot-ok"><input type="checkbox" data-ready><span>{{ t }}</span></label>
+    {% endfor %}
+   </div>
+   <p id="eaCount" class="ea-count" role="status" aria-live="polite">0 of 8 ready</p>
+   <div class="btnrow"><button class="btn dark" type="button" id="eaSave">Download my list</button><button class="btn line" type="reset">Clear</button></div>
+   <p class="sm">Your specialist may ask for more. Nothing you tick is sent to us.</p>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="help" style="background:var(--sf2)" aria-labelledby="h-ea-help">
+ <div class="in">
+  <div class="head"><h2 id="h-ea-help">Need a hand?</h2><p class="lede">Send us the product and what you’re trying to do. We can help you find, read or prepare for an EPD.</p></div>
+  <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn dark" href="/get-involved/?for=epd-help#join">Ask about an EPD</a><a class="btn line" href="/open-materials/">Have a new material?</a></div>
+  <div class="ob-boxes ea-boxes">
+   <div class="ob-summary"><div><h3>What we don’t do</h3><p>We don’t carry out life-cycle assessments, verify EPDs or decide whether a product meets a project’s rules. A lower carbon figure doesn’t show that a mix is right for the job.</p></div></div>
+   <div class="ob-summary"><div><h3>Is there money to help pay for one?</h3><p>Washington law lets the state help small businesses with the cost. A January 2026 state plan said no money had been set aside for it yet. <a href="/washington-public-projects/">Read about the state’s rules</a></p></div></div>
+   <div class="ob-summary"><div><h3>Do we have one ourselves?</h3><p>Not for our finished concrete. We have a verified EPD for a slag cement, and we’re still confirming that it matches what was delivered. <a href="/research/library/EPD-607/">See that record</a></p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="sources" aria-labelledby="h-ea-src">
+ <div class="in">
+  <div class="head"><h2 id="h-ea-src">Find EPDs and read the rules</h2></div>
+  <ul class="gi-grid">
+   <li class="gi-card"><h3>Search published EPDs</h3><p>EC3 is a free database from the nonprofit Building Transparency. You’ll need to sign up.</p><a href="https://www.buildingtransparency.org/tools/ec3">Open EC3<span aria-hidden="true"> →</span></a></li>
+   <li class="gi-card"><h3>Start a concrete EPD</h3><p>NRMCA explains its program and lists specialists who do the studies.</p><a href="https://www.nrmca.org/association-resources/sustainability/environmental-product-declarations/">Visit NRMCA<span aria-hidden="true"> →</span></a></li>
+   <li class="gi-card"><h3>See the industry average</h3><p>NRMCA’s October 2026 report covers 120 typical mixes, from 1,238 plants across the country.</p><a href="https://www.nrmca.org/wp-content/uploads/NRMCA_EPD_V4_20261010.pdf">Read the report (PDF)<span aria-hidden="true"> →</span></a></li>
+  </ul>
+  <p class="gi-note">Also used for this page, read December 27, 2026: <a href="https://docs.buildingtransparency.org/methodology/epd-comparability">when EPDs can be compared</a> (Building Transparency), <a href="https://www.crmca.com/nrmca-announces-release-of-updated-product-category-rule-for-concrete">the Version 3 announcement</a> (NRMCA), <a href="https://www.nrmca.org/wp-content/uploads/46pr.pdf">Concrete in Practice 46</a> (NRMCA) and <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=39.116.020">RCW 39.116.020</a>.</p>
+ </div>
+</section>
