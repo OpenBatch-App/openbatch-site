@@ -10,7 +10,7 @@ import { mock, serpapi, query } from './lib/providers.mjs';
 const root = path.join(import.meta.dirname, '..'), GLOSSARY = path.join(root, 'src/_data/openTerms.json'), PUBLISHED = path.join(root, 'src/_data/openTermsPublished.json');
 const { values: o, positionals: [cmd = 'help', ...rest] } = parseArgs({ allowPositionals: true, options: {
   pilot: { type: 'boolean' }, ids: { type: 'string' }, limit: { type: 'string' }, requested: { type: 'boolean' }, 'dry-run': { type: 'boolean' }, 'retry-failed': { type: 'boolean' }, resume: { type: 'string' },
-  live: { type: 'boolean' }, 'approved-by': { type: 'string' }, budget: { type: 'string' }, price: { type: 'string' }, 'max-calls': { type: 'string' }, concurrency: { type: 'string' }, out: { type: 'string' }, days: { type: 'string' } } });
+  live: { type: 'boolean' }, 'approved-by': { type: 'string' }, budget: { type: 'string' }, price: { type: 'string' }, 'max-calls': { type: 'string' }, concurrency: { type: 'string' }, out: { type: 'string' }, to: { type: 'string' }, days: { type: 'string' } } });
 const json = f => JSON.parse(fs.readFileSync(f, 'utf8')), num = (v, d) => { if (v === undefined) return d; const n = Number(v); if (!Number.isFinite(n) || n < 0) throw new Error(`"${v}" isn't a usable number.`); return n };
 const pilot = () => json(path.join(import.meta.dirname, 'pilot/terms.json'));
 const csv = rows => rows.map(r => r.map(v => { let s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s }).join(',')).join('\n') + '\n';
@@ -30,6 +30,8 @@ const commands = {
   pages RUN                   open again the cited pages that couldn't be reached (no new searches)
   evidence RUN                what a writer needs to draft each definition, in out/
   draft FILE                  check drafts ({"CL-0243": {...}}) against their sources and store them; "read_also": [addresses] adds pages you chose
+  ai FILE [--to PATH]         write AI definitions nobody has confirmed ("CL-0243|text" on each line) into the website's data,
+                              with the sources whose claims were checked; a check stops copied wording and wrong names
   snapshot                    write the published definitions into the website's data
   first-admin EMAIL           give the first administrator access (after they have signed in once)
   purge --days 30             delete the stored AI answers of older research`),
@@ -85,6 +87,16 @@ const commands = {
   },
   draft: async (db, file) => { for (const [id, d] of Object.entries(json(file))) { const r = await addDraft(db, id, d); console.log(`${id} ${r.term}: ${r.outcome}${r.review_reasons.length ? '\n   ' + r.review_reasons.join('\n   ') : ''}`) } },
 
+  ai: async (db, file) => {
+    const { copied } = await import('./lib/assess.mjs'), names = new Map(json(GLOSSARY).map(t => [t.id, t])), to = o.to ? path.resolve(o.to) : path.join(root, 'src/_data/openTermsAi.json'), entries = new Map(), bad = [];
+    const found = new Map((await db.query('select distinct on (term_id) term_id, evidence, result from openterms.research_results where not is_fixture order by term_id, updated_at desc')).rows.map(r => [r.term_id, r]));
+    const add = (id, text, sources) => { const why = !names.has(id) ? 'is not on the list' : entries.has(id) ? 'is there twice' : !text || text.length > 420 ? 'is empty or too long' : /[<>{}$\\]/.test(text) ? 'holds code' : copied(text, found.get(id)?.evidence.answer || '') ? 'is too close to the AI answer' : ''; if (why) bad.push(`${id} ${names.get(id)?.term || ''} ${why}`); else entries.set(id, { id, definition: text, ...(sources.length ? { sources } : {}) }) };
+    for (const [id, { result: r }] of found) if (r.definition) add(id, r.definition, r.sources.filter(s => s.verification_state === 'claim_support_checked').map(s => ({ title: credit(s), url: s.url })));
+    for (const line of fs.readFileSync(file, 'utf8').split('\n').filter(l => l.trim())) { const i = line.indexOf('|'); add(line.slice(0, i).trim(), line.slice(i + 1).trim(), []) }
+    if (bad.length) throw new Error(`Nothing was written. ${bad.length} to fix: ${bad.slice(0, 40).join('; ')}`);
+    const list = [...entries.values()].sort((a, b) => a.id < b.id ? -1 : 1); fs.writeFileSync(to, '{\n "entries": [\n' + list.map(e => JSON.stringify(e)).join(',\n') + '\n]\n}\n');
+    console.log(`${list.length} AI definitions, ${list.filter(e => e.sources).length} with a credited source, in ${to}.`);
+  },
   snapshot: async db => {
     const s = (await db.query('select public.ot_snapshot() as s')).rows[0].s, list = json(GLOSSARY), have = new Set(list.map(t => t.id));
     if (s.entries.some(e => e.version.sample)) throw new Error('The database holds sample definitions, so nothing was written. Use the real database.');
@@ -101,6 +113,8 @@ const commands = {
   },
   purge: async db => { const d = num(o.days); if (d === undefined) throw new Error('Say how old, for example --days 30.'); console.log(`${(await db.query("update openterms.research_results set evidence = evidence - 'answer' where evidence ? 'answer' and updated_at < now() - make_interval(days => $1) returning 1", [d])).rows.length} answers deleted.`) }
 };
+const CREDIT = { 'nrmca.org': 'National Ready Mixed Concrete Association', 'concrete.org.uk': 'The Concrete Society', 'epa.gov': 'U.S. Environmental Protection Agency', 'highways.dot.gov': 'Federal Highway Administration', 'txdot.gov': 'Texas Department of Transportation', 'shotcrete.org': 'American Shotcrete Association', 'ascconline.org': 'American Society of Concrete Contractors', 'osti.gov': 'U.S. Department of Energy, OSTI', 'pavementinteractive.org': 'Pavement Interactive', 'mdpi.com': 'MDPI', 'chrysoinc.com': 'Chryso' };
+const credit = s => { const h = new URL(s.url).hostname.replace(/^www\./, ''), org = CREDIT[h] || s.organization || h; return s.title && !s.title.includes('.') && !s.title.includes(' | ') && s.title.length < 90 && !/untitled|powerpoint/i.test(s.title) ? `${s.title}, ${org}` : org };
 const out = () => { const d = path.resolve(o.out || path.join(import.meta.dirname, 'out')); fs.mkdirSync(d, { recursive: true }); return d };
 const show = r => console.log(`${r.run}  ${r.provider}  ${r.status}${r.reason ? `: ${r.reason}` : ''}\n  searches ${r.calls} of ${r.maxCalls}, cost $${r.spend.toFixed(2)}${r.budget === null ? '' : ` of $${r.budget.toFixed(2)}`}, ${r.seconds} s\n  jobs ${JSON.stringify(r.jobs)}\n  outcomes ${JSON.stringify(r.outcomes)}`);
 /* asks SerpApi what is left (free of charge) so a run never starts that the plan can't finish */

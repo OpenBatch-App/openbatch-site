@@ -63,7 +63,18 @@ After a live run:
 
 Behind a proxy (`HTTPS_PROXY`), start the commands with `NODE_USE_ENV_PROXY=1`. If the network blocked some cited sites, `node cli.mjs pages RUN` opens them again after they are allowed, without new searches.
 
-There is no path from an AI answer straight to a published definition, and no quiet switch to another search provider.
+The search step never publishes anything, and there is no quiet switch to another search provider.
+
+### AI definitions waiting for confirmation
+
+The project owner asked for as many terms as possible to carry an AI definition, plainly labeled, so people in the industry can confirm or correct it. These are kept apart from published definitions:
+
+```
+node cli.mjs ai FILE              # lines such as CL-0243|How far fresh concrete settles…
+node cli.mjs ai FILE --to PATH    # the same, somewhere else, for a private preview
+```
+
+It writes `src/_data/openTermsAi.json`: the lines in `FILE`, plus every checked draft with a credit and link to the sources that support it. It refuses wording that copies nine words in a row from the AI answer. `/terms/` shows each one as "AI-generated definition", says nobody has confirmed it, and asks the reader to confirm or correct it. They get no page of their own, never count as reviewed, and disappear when an editor publishes a real definition for the term. To preview without touching the site's data, build with `OPENTERMS_AI=PATH`. The file in the repository stays empty until the project owner approves publishing it.
 
 ### Cost and limits (checked December 27, 2026)
 

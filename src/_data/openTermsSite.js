@@ -3,6 +3,9 @@
    review desk are not on the site at all. The two OPENTERMS_ variables are for the practice copy (openterms-engine/dev-server.mjs). */
 const practice = !!process.env.OPENTERMS_PRACTICE;
 const published = practice ? JSON.parse(require('fs').readFileSync(process.env.OPENTERMS_PRACTICE, 'utf8')) : require('./openTermsPublished.json');
+/* definitions AI wrote that nobody has confirmed (written by "node cli.mjs ai"). They show on /terms/ with that label and get no page of their own.
+   A published definition always takes the place of one of these. OPENTERMS_AI points at another file, for a preview. */
+const drafts = practice ? { entries: [] } : process.env.OPENTERMS_AI ? JSON.parse(require('fs').readFileSync(process.env.OPENTERMS_AI, 'utf8')) : require('./openTermsAi.json');
 const service = practice ? { url: '/practice', key: 'practice' } : require('./openTermsService.json');
 const names = new Map(require('./openTerms.json').map(t => [t.id, t]));
 const LABELS = { ai_research: 'AI-researched', community: 'Community-contributed', editor: 'Written by an editor' };
@@ -17,6 +20,8 @@ const entries = published.entries.map(e => {
     senses: v.senses.map(s => ({ ...s, usageName: USAGE[s.usage] || 'Not confirmed' })), related: related.filter(r => r.relationship !== 'often_confused_with'), confused: related.filter(r => r.relationship === 'often_confused_with'),
     sources: v.sources.map(s => ({ ...s, accessedOn: day(s.accessed) })), history: (e.history || []).map(h => ({ ...h, createdOn: day(h.created) })), title: `${t?.term}: Concrete Term`, description: cut(`${t?.term}: ${v.definition}`, 160) };
 });
+const byId = Object.fromEntries(entries.map(e => [e.id, e])), ai = drafts.entries.filter(d => !byId[d.id] && names.has(d.id));
+for (const d of ai) byId[d.id] = { id: d.id, definition: d.definition, sources: d.sources || [], status: 'ai', label: 'AI-generated' };
 const on = !!(service.url && service.key);
-module.exports = { practice, service: on ? service : null, desk: on ? ['desk'] : [], entries, byId: Object.fromEntries(entries.map(e => [e.id, e])), refreshed: published.refreshed,
-  counts: { total: names.size, defined: entries.length, awaiting: names.size - entries.length, ai: entries.filter(e => e.provenance === 'ai_research').length, reviewed: entries.filter(e => e.reviewed).length } };
+module.exports = { practice, service: on ? service : null, desk: on ? ['desk'] : [], entries, byId, refreshed: published.refreshed,
+  counts: { total: names.size, defined: entries.length + ai.length, generated: ai.length, awaiting: names.size - entries.length - ai.length, ai: entries.filter(e => e.provenance === 'ai_research').length, reviewed: entries.filter(e => e.reviewed).length } };
