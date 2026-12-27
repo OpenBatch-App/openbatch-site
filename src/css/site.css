@@ -1996,3 +1996,5 @@ details.more>summary+p{margin-top:4px}
 /* the section's row of pills, right under the menu on every page of a section */
 .rsub{border-top:0;padding-inline:max(5vw,16px)}.rsub .in{scrollbar-width:none}.rsub .in::-webkit-scrollbar{display:none}.rsub a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .rsub .r{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.rsub .l{mask-image:linear-gradient(90deg,transparent,#000 44px)}.rsub .l.r{mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+/* small laptops: the menu's arrows step aside so the logo and the search button keep clear of it */
+@media(min-width:1241px) and (max-width:1360px){.links>.dd>a .ddc{display:none}}
