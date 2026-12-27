@@ -12,7 +12,10 @@
 {% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {% endif %}<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% if widget %}<link rel="manifest" href="/{{ widget }}/widget.webmanifest">
+<link rel="apple-touch-icon" href="/{{ widget }}/icon-180.png">
+{% for w in widgets %}{% if w.id == widget %}<meta name="apple-mobile-web-app-title" content="{{ w.short }}">
+{% endif %}{% endfor %}{% else %}<link rel="apple-touch-icon" href="/apple-touch-icon.png">{% endif %}
 <meta name="theme-color" content="#123B32">
 <meta property="og:type" content="website">
 {% if section == "film" %}<meta property="og:video" content="{{ site.url }}{{ site.film.video }}">

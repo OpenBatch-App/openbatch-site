@@ -58,7 +58,8 @@
    {"q": "Set time", "url": "/field/#worktime", "page": "How long the crew had to work it"},
    {"q": "Slump", "url": "/field/#fresh-tests", "page": "Fresh concrete tests from Phase I"},
    {"q": "Bleeding", "url": "/field/#worktime", "page": "How long the crew had to work it"},
-   {"q": "Ready-mix", "url": "/products/", "page": "How the concrete gets to the crew"}
+   {"q": "Ready-mix", "url": "/products/", "page": "How the concrete gets to the crew"},
+   {"q": "Truckloads", "url": "/site-reach/", "page": "How many trucks a pour would take"}
   ]
  },
  {
