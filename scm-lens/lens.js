@@ -1,4 +1,4 @@
-/* A magnifying glass over a heap of powder, one for each kind of SCM. Outside the glass the grains are as small as they look
+/* A magnifying glass over a heap of powder, one for each kind of SCM and each OpenBinder blend. Outside the glass the grains are as small as they look
    on a table; under it the same grains are drawn close up, bend at the rim and pick up thin colour fringes.
    The glass drifts by itself, and follows the pointer when someone moves over the picture.
    The lens shader is adapted from ThreeJSPaperLens (MIT, https://github.com/SUDARSHANCHAUDHARI/ThreeJSPaperLens, paperlens.LICENSE.txt):
@@ -41,6 +41,17 @@ const KINDS={
  'zeolite':{back:'#CFE0D2',tones:['#9CC4A8','#7DAE8E','#C4DFCB','#6B9A7C'],parts:[['crystal',3]],gap:5,rough:.28},
  'glass':{back:'#CFE4E4',tones:['#8FCBC7','#BFE3E0','#6DB3B0','#A9D8C0'],parts:[['shard',5]],gap:4.8,rough:.06,clear:.62},
  'new':{back:'#E3E8D2',tones:['#BDEB73','#D79A78','#8D979B','#F4F2E8'],parts:[['slag',2],['ball',1],['plates',2],['crystal',1]],gap:4.9,rough:.35}};
+/* OpenBinder powders are blends, so each part brings its own colours: [shape, how many of it, tones]. Not measured proportions */
+const SLAG=n=>['slag',n,['#F4F2E8','#DCE3DA','#C2CFC6']],CLINKER=n=>['slag',n,['#6F7A7F','#58646A','#828C90']],LIME=n=>['slag',n,['#F3EBD6','#E6DCC0']],GYPSUM=n=>['crystal',n,['#F6D2BE','#EDB99F']],CLAY=n=>['plates',n,['#CB7F58','#D9966F','#B86D48']],ALKALI=n=>['ball',n,['#7FB2C9','#9CC8DA']],ASH=n=>['ball',n,['#8D979B','#A9A79B','#6F7A7F']];
+Object.assign(KINDS,{
+ 'b-point':{back:'#DDE6DF',parts:[SLAG(5),GYPSUM(1)],gap:4.8,rough:.34},
+ 'b-plc':{back:'#DCDDD3',parts:[CLINKER(6),LIME(1)],gap:4.8,rough:.5},
+ 'b-sulfate':{back:'#DDE6DF',parts:[SLAG(6),GYPSUM(2),CLINKER(1)],gap:4.8,rough:.34},
+ 'b-activated':{back:'#D6E2E6',parts:[SLAG(4),GYPSUM(1),ALKALI(1)],gap:4.8,rough:.34},
+ 'b-lc3':{back:'#E7DACB',parts:[CLINKER(5),CLAY(3),LIME(2)],gap:5,rough:.52},
+ 'b-vaterite':{back:'#E3EBD3',parts:[['ball',3,['#E6F6C9','#CFEA9D','#F3F8E6']],CLINKER(1)],gap:4.6,rough:.42},
+ 'b-alkali':{back:'#D3E0E6',parts:[SLAG(2),ASH(2),ALKALI(1)],gap:4.6,rough:.28},
+ 'b-recycled':{back:'#DFD9D0',parts:[['pumice',3,['#B3A79C','#C9BFB3','#978B80']],CLINKER(1)],gap:5.6,rough:.8}});
 
 /* ---------- renderer, light, and the glass ---------- */
 let gl,env,view,cam,ortho,lensU,lensMesh,backMat,under;
@@ -87,17 +98,17 @@ function setup(){
 function heap(kind,seed){const k=KINDS[kind],r=rng(seed),s=new T.Scene();s.background=new T.Color(k.back);s.environment=env;s.environmentIntensity=.55;
  const sun=new T.DirectionalLight('#FFF0D0',2.5);sun.position.set(-70,80,75);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-150,right:150,top:80,bottom:-80,near:1,far:320});sun.shadow.mapSize.set(2048,1024);sun.shadow.bias=-.002;sun.shadow.normalBias=.12;sun.shadow.radius=2;s.add(sun,sun.target);
  const floor=new T.Mesh(new T.PlaneGeometry(W+40,H+40),new T.MeshStandardMaterial({color:k.back,roughness:.95}));floor.position.z=-4;floor.receiveShadow=true;s.add(floor);
- const geos=k.parts.flatMap(([n,c])=>Array.from({length:c},()=>SHAPES[n](r))),mat=k.clear?new T.MeshPhysicalMaterial({color:'#fff',roughness:k.rough,transparent:true,opacity:k.clear,clearcoat:1}):new T.MeshStandardMaterial({color:'#fff',roughness:k.rough});
+ const geos=k.parts.flatMap(([n,c])=>Array.from({length:c},()=>SHAPES[n](r))),own=k.parts.flatMap(([,c,tones])=>Array(c).fill(tones)),mat=k.clear?new T.MeshPhysicalMaterial({color:'#fff',roughness:k.rough,transparent:true,opacity:k.clear,clearcoat:1}):new T.MeshStandardMaterial({color:'#fff',roughness:k.rough});
  /* where there is powder: a heap with a ragged edge, thinning out to stray grains */
  const wob=[r()*6,r()*6,r()*6],edge=(x,y)=>{const a=Math.atan2(y*2.1,x),q=Math.hypot(x/146,y/66);return q/(1+.09*Math.sin(a*3+wob[0])+.07*Math.sin(a*5+wob[1])+.05*Math.sin(a*11+wob[2]))};
  const spots=[],g=k.gap;for(const[z,dens,dark]of[[-1.6,1,.62],[0,1,.86],[1.7,.42,1]])for(let y=-H/2,row=0;y<H/2;y+=g*.86,row++)for(let x=-W/2+(row%2)*g/2;x<W/2;x+=g){const px=x+(r()-.5)*g*.7,py=y+(r()-.5)*g*.7,q=edge(px,py);if(r()>dens*(q<.8?1:q<1?mix(1,.25,(q-.8)/.2):z>0?0:Math.max(0,.1-(q-1)*.3)))continue;spots.push([px,py,(z+(r()-.5)*.8)*g/4.6-(q>1?1.2:0),dark])}
- const tone=k.tones.map(c=>new T.Color(c)),o=new T.Object3D(),col=new T.Color(),bins=new Map(),loose=[];
+ const tones=geos.map((_,i)=>(own[i]||k.tones).map(c=>new T.Color(c))),pick=i=>tones[i][Math.floor(r()*tones[i].length)],o=new T.Object3D(),col=new T.Color(),bins=new Map(),loose=[];
  for(const p of spots){const c=Math.floor((p[0]+W/2)/45)+'|'+Math.floor((p[1]+H/2)/50)+'|'+Math.floor(r()*geos.length);if(p[3]===1&&loose.length<70&&Math.abs(p[0])<85&&Math.abs(p[1])<34&&r()<.12){loose.push(p);continue}(bins.get(c)||bins.set(c,[]).get(c)).push(p)}
  const size=()=>g*(.44+.17*r())*(k.vary?mix(1,.55+1.05*r()*r(),Math.min(1,k.vary)):1);
  const pose=(q,z)=>{o.position.set(q[0],q[1],z??q[2]);o.rotation.set(r()*TAU,r()*TAU,r()*TAU);o.scale.setScalar(size());o.updateMatrix()};
- for(const[c,list]of bins){const m=new T.InstancedMesh(geos[+c.split('|')[2]],mat,list.length);list.forEach((q,i)=>{pose(q);m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.copy(tone[Math.floor(r()*tone.length)]).multiplyScalar(q[3]*(.92+.14*r())))});m.castShadow=m.receiveShadow=true;m.computeBoundingSphere();s.add(m)}
+ for(const[c,list]of bins){const m=new T.InstancedMesh(geos[+c.split('|')[2]],mat,list.length);list.forEach((q,i)=>{pose(q);m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.copy(pick(+c.split('|')[2])).multiplyScalar(q[3]*(.92+.14*r())))});m.castShadow=m.receiveShadow=true;m.computeBoundingSphere();s.add(m)}
  /* a few grains lie loose on top: they roll and settle as the glass passes over */
- const rolls=geos.map((geo,j)=>{const mine=loose.filter((_,i)=>i%geos.length===j).map(q=>({q,s:size()*1.12,a:r()*TAU,b:r()*TAU,v:.25+r()*.5,h:r()*TAU}));if(!mine.length)return;const m=new T.InstancedMesh(geo,mat,mine.length);mine.forEach((_,i)=>m.setColorAt(i,col.copy(tone[Math.floor(r()*tone.length)])));m.receiveShadow=true;m.frustumCulled=false;s.add(m);return{m,mine}}).filter(Boolean);
+ const rolls=geos.map((geo,j)=>{const mine=loose.filter((_,i)=>i%geos.length===j).map(q=>({q,s:size()*1.12,a:r()*TAU,b:r()*TAU,v:.25+r()*.5,h:r()*TAU}));if(!mine.length)return;const m=new T.InstancedMesh(geo,mat,mine.length);mine.forEach((_,i)=>m.setColorAt(i,col.copy(pick(j))));m.receiveShadow=true;m.frustumCulled=false;s.add(m);return{m,mine}}).filter(Boolean);
  const roll=t=>{for(const{m,mine}of rolls){mine.forEach((e,i)=>{o.position.set(e.q[0]+.9*Math.sin(t*e.v+e.h),e.q[1]+.7*Math.cos(t*e.v*.8+e.h),e.q[2]+1.5+.4*Math.sin(t*e.v*1.3+e.h));o.rotation.set(e.a+t*e.v,e.b+t*e.v*.7,0);o.scale.setScalar(e.s);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.instanceMatrix.needsUpdate=true}};
  roll(0);return{s,roll}}
 

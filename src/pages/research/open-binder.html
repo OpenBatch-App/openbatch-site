@@ -1,0 +1,95 @@
+---
+permalink: "/research/binders/"
+section: "open-binder"
+title: "OpenBinder: How Low-Carbon Cements and Binders Work"
+description: "Explore eleven concrete binders, from Type IL to LC3, slag and geopolymers. See what goes in, how each one hardens and what still needs a jobsite test."
+image: "/img/pe-screeding.jpg"
+scripts: ["home-scene/scene.js", "binder-scene/scene.js", "scm-lens/load.js", "binder-lab/load.js", "binder-lab/explore.js"]
+---
+<div data-rsub="binders"></div>
+<section class="hero" aria-labelledby="h-ob">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
+  <div class="fhero as-hero">
+   <div>
+    <div class="eyebrow">What holds concrete together</div>
+    <h1 id="h-ob" tabindex="-1" style="margin-top:12px">OpenBinder</h1>
+    <p class="lede">Cement is only one way to bind concrete. See how eleven binders work, what the research shows and what still has to be tried on a jobsite.</p>
+    <div class="cta"><a class="btn lime" href="#binders">Explore the binders</a><a class="btn line" href="#compare">Compare two</a></div>
+   </div>
+   <figure class="as-fig" id="binderScene"><div class="as-view"><svg role="img" aria-label="Animated illustration in four steps. A woman scoops four different powders into one paper sack. The powder goes into a mixer with water, and a magnifying glass shows the grains growing together. Two masons place and finish a slab with it. At a table beside the pour, a ring binder opens to two pages: what we know, and what is still open." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><small>Illustration</small></div><figcaption class="as-tabs obd-tabs" role="group" aria-label="Choose a step"><button type="button" aria-pressed="true">What goes in</button><button type="button" aria-pressed="false">Add water</button><button type="button" aria-pressed="false">Place it</button><button type="button" aria-pressed="false">Write it down</button></figcaption></figure>
+  </div>
+ </div></div>
+</section>
+
+<section class="band" id="binders" aria-labelledby="h-ob-b">
+ <div class="in">
+  <div class="head"><h2 id="h-ob-b">Pick a binder</h2><p class="lede">Some are complete cements. Others are ingredients, or whole families of products.</p></div>
+  <form class="obd-bar" id="obdBar" role="search" aria-label="Find a binder" hidden>
+   <div class="obd-find"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="sr" for="obdQ">Search binders</label><input id="obdQ" type="search" autocomplete="off" placeholder="Try slag, Type IL or geopolymer"></div>
+   <div class="obd-chips" role="group" aria-label="Kind of binder"><button type="button" data-role="" aria-pressed="true">All</button>{% for r in binders.roles %}<button type="button" data-role="{{ r.id }}" aria-pressed="false">{{ "Complete cements" if r.id == "cement" else ("Ingredients" if r.id == "ingredient" else "Families") }}</button>{% endfor %}</div>
+   <label class="obd-sel"><span class="sr">How far along it is</span><select id="obdStage"><option value="">Any stage</option>{% for s in binders.stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+  </form>
+  <p class="obd-count" id="obdCount" role="status"></p>
+  <ul class="gi-grid obd-grid" id="obdGrid">
+{%- for b in binders.items %}
+   <li class="gi-card tl-card" data-id="{{ b.id }}" data-role="{{ b.role }}" data-stage="{{ b.stage }}" data-w="{{ b.words }}">{{ b.picture | safe }}<p class="obd-tag {{ b.role }}">{{ b.roleName }}</p><h3>{{ b.name }}</h3><p class="obd-aka">{{ b.aka }}</p><p>{{ b.card }}</p><p class="obd-stage">{{ b.stageName }}</p><a href="{{ b.url }}">Read the profile<span aria-hidden="true"> →</span></a></li>
+{%- endfor %}
+  </ul>
+  <div class="obd-none" id="obdNone" hidden><p><b>No binder matches that.</b> Try another word, or tell us what’s missing.</p><button class="btn dark" type="button" id="obdClear">Show all eleven</button><a class="btn line" href="/get-involved/?for=materials#join">Suggest a binder</a></div>
+  <button class="sc-still sc-pause" type="button" hidden>Pause motion</button>
+  <p class="gi-note">A profile isn’t an approval, a ranking or a prediction of how a product will perform. The pictures are drawings, not photographs.</p>
+ </div>
+</section>
+
+<section class="band obd-dark" id="water" aria-labelledby="h-ob-w">
+ <div class="in">
+  <div class="head"><h2 id="h-ob-w">Add water and watch it harden</h2><p class="lede">Every binder turns powder into stone, but they don’t all do it the same way. Pick one, then drag the slider or turn the picture.</p></div>
+  {% include "paste-lab.html" %}
+ </div>
+</section>
+
+<section class="band" id="ingredients" aria-labelledby="h-ob-i">
+ <div class="in">
+  <div class="head"><h2 id="h-ob-i">Follow an ingredient</h2><p class="lede">Many binders share the same few materials. Sharing an ingredient doesn’t mean they perform alike.</p></div>
+  <div class="obd-map" id="obdMap">
+   <ul class="obd-in">{% for i in binders.ingredients %}<li data-ing="{{ i.id }}" data-to="{{ i.binders | join(' ') }}" style="--c:{{ i.color }}"><i aria-hidden="true"></i><span><b>{{ i.name }}</b><small>{{ i.note }}</small></span></li>{% endfor %}</ul>
+   <svg aria-hidden="true"></svg>
+   <ul class="obd-out">{% for b in binders.items %}<li data-id="{{ b.id }}"><a href="{{ b.url }}">{{ b.name }}</a><small>{% for m in b.makesList %}{{ m.name if loop.first else (m.name | lower) }}{{ ", " if not loop.last }}{% endfor %}{% if b.makesNote %}. {{ b.makesNote }}{% endif %}</small></li>{% endfor %}</ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" id="compare" aria-labelledby="h-ob-c">
+ <div class="in">
+  <div class="head"><h2 id="h-ob-c">Compare two binders</h2><p class="lede">See them side by side. There are no scores, because the studies used different mixes, ages and tests.</p></div>
+  <noscript><p>The comparison needs JavaScript. Each <a href="#binders">profile</a> has the same information.</p></noscript>
+  <div class="obd-cmp" id="obdCmp" hidden>
+   <div class="obd-pick"><label>First binder<select id="cmpA">{% for b in binders.items %}<option value="{{ b.id }}"{% if b.id == "portland-limestone" %} selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label><button type="button" id="cmpSwap" aria-label="Swap the two binders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></button><label>Second binder<select id="cmpB">{% for b in binders.items %}<option value="{{ b.id }}"{% if b.id == "lc3" %} selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label></div>
+   <div id="cmpOut" aria-live="polite"></div>
+  </div>
+  <p class="gi-note">Strength and carbon aren’t in this table. We’ll add them only when two records share the same test age, method and curing, and the same carbon boundary.</p>
+  <script type="application/json" id="obdData">{{ binders.compare | safe }}</script>
+ </div>
+</section>
+
+<section class="band" id="trial" aria-labelledby="h-ob-t">
+ <div class="in">
+  <div class="gi-now sc-call" style="margin-top:0"><div><h2 id="h-ob-t">A profile is the start. A pour is the test.</h2><p>OpenSCM helps lab-tested cement replacements look for a project, then records how they work in a crew’s hands. Each trial needs its own review and the project’s approval. No outside material has been through it yet.</p></div><div class="gi-act"><a class="btn lime" href="/open-scm/">Explore OpenSCM</a><a class="btn line" href="/get-involved/?for=materials#join">Tell us about a binder</a></div></div>
+  <ul class="gi-grid sc-two">
+   <li class="gi-card"><h3>What we’ve placed ourselves</h3><p>A sulfated slag pavement at Point Edwards, with its test ages and what’s still under review.</p><a href="/field/">Read the field record<span aria-hidden="true"> →</span></a></li>
+   <li class="gi-card"><h3>What we’re still asking</h3><p>Our research program follows that binder question by question, from cold weather to deicers.</p><a href="/research/programs/alternative-binders/">See the research program<span aria-hidden="true"> →</span></a></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" id="sources" aria-labelledby="h-ob-s">
+ <div class="in">
+  <div class="head"><h2 id="h-ob-s">Where this comes from</h2><p class="lede">{{ binders.sources | length }} sources, opened and checked on December 27, 2026. What a supplier says is marked as the supplier’s own.</p></div>
+  <div class="obd-srcs">
+{%- for k in binders.sourceKinds %}
+   <details><summary>{{ k }}</summary><ul>{% for s in binders.sources %}{% if s.kind == k %}<li><a href="{{ s.url }}"{% if s.url[0] == "h" %} target="_blank" rel="noopener"{% endif %}>{{ s.title }}</a><span>{{ s.by }}</span><small>Used in: {% for b in s.binders %}<a href="{{ b.url }}">{{ b.name }}</a>{{ ", " if not loop.last }}{% endfor %}</small></li>{% endif %}{% endfor %}</ul></details>
+{%- endfor %}
+  </div>
+  <p class="gi-note">For standards and most journal papers, we read the public summary, not the full text. Spotted a mistake or a better source? <a href="/get-involved/?for=data#join">Send it to us</a></p>
+ </div>
+</section>

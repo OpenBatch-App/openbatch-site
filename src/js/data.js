@@ -320,7 +320,6 @@ OB.research={
    ['Unanswered questions','Exact composition and lot match; early strength in cold weather; air stability; deicer scaling; long-term performance.','pending']],
   supplier:['EPD-607'],independent:['MTC-CC-000001-04','MTC-26B168-MOR'],project:['PE-P1','OB-DS-PE1'],references:['EXT-EN15743','EXT-SSC-ALK'],
   questions:['OB-RQ-002','OB-RQ-005','OB-RQ-007','OB-RQ-010']}],
- binderBacklog:[['Portland limestone cement','Reference binder'],['GGBFS','Constituent'],['Supersulfated cement','Related research topic'],['Sulfate-activated systems','Related research topic'],['Calcined clay','Constituent'],['LC3 (limestone calcined clay cement)','Complete binder'],['Vaterite-based cement','Complete binder'],['Alkali-activated materials','Complete binder'],['Natural pozzolans','Constituent'],['Recycled cementitious materials','Constituent']],
  opportunities:[{id:'OB-RO-001',title:'Freeze-thaw and deicer resistance of sulfated slag pavement',status:'proposed',statusLabel:'Proposed',
   statusNote:'This study is proposed. The lead and recruiting status are still to be confirmed, so it is not an open call.',
   question:'How well does a finished sulfated slag pavement resist surface scaling and freeze-thaw damage under Pacific Northwest winter conditions?',
