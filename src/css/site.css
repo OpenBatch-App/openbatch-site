@@ -1571,7 +1571,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .oc-save{min-height:44px;border:0;border-radius:6px;background:var(--lime);color:#123B32;font:700 15px "Noto Sans",Arial,sans-serif;padding:0 18px;cursor:pointer}.oc-save[aria-pressed=true]{background:var(--forest);color:#fff}.oc-save:focus-visible{outline:3px solid var(--em);outline-offset:2px}
 .oc-form{scroll-margin-top:90px}
 .oc-src{columns:3 260px;column-gap:32px;margin:0 0 28px;padding:0;list-style:none}.oc-src li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line)}
-.oc-m{margin-top:36px}.oc-m>h3{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;padding-bottom:12px;border-bottom:3px solid var(--em)}.oc-m ul{list-style:none;margin:0;padding:0}
+.oc-months{margin-top:20px;scroll-margin-top:90px}.oc-months[hidden]{display:none}.oc-months span{margin-left:3px;font-weight:500;opacity:.75}.oc-more{margin:28px 0 0}.oc-fbtn,.oc-det{display:none}.oc-m>h3:focus,.oc-e:focus{outline:none}
+.oc-m{margin-top:28px}.oc-m>h3{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;padding-bottom:12px;border-bottom:3px solid var(--em)}.oc-m ul{list-style:none;margin:0;padding:0}
 .oc-e{display:grid;grid-template-columns:112px minmax(0,1fr) 190px;gap:8px 28px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin:120px}.oc-e.on{box-shadow:-14px 0 0 var(--bg),-18px 0 0 var(--em)}.oc-e p{margin:0}
 .oc-d b{display:block;font-size:34px;font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--em)}.oc-d span{font-size:15px;color:var(--mut)}
 .oc-t h4{margin:0;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}.oc-o{color:var(--mut);font-size:16px}.oc-t .oc-w{margin:8px 0;font-weight:600;font-size:16px}.oc-w time,.oc-w span{display:block}.oc-t>p{max-width:68ch}
@@ -1587,7 +1588,10 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .oc-feeds{columns:2 260px;margin:20px 0 0;padding-left:20px}.oc-form{background:var(--sf);padding:clamp(20px,2.4vw,32px);border-radius:14px;gap:16px}.oc-form label{font-size:15px;align-content:start}
 @media(max-width:900px){.oc-e{grid-template-columns:84px minmax(0,1fr);gap:12px 18px}.oc-a{grid-column:2;flex-flow:row wrap;align-items:center;gap:6px 16px}.oc-a .btn{padding-inline:16px}.oc-d b{font-size:26px}.oc-card .oc-a{flex-flow:row wrap}}
 @media(max-width:700px){.oc-e{grid-template-columns:minmax(0,1fr)}.oc-d{display:flex;align-items:baseline;gap:10px}.oc-d b{font-size:30px}.oc-a{grid-column:1}.oc-filters>label{flex:1 1 140px}.oc-filters fieldset{flex-basis:100%}.oc-pick>*{flex:1 1 100%}.oc-pick .btn{justify-content:center}.oc-pick label{justify-content:stretch}
- #ocCal .ec-event{height:9px;min-height:9px;padding:0;overflow:hidden;border-radius:3px}#ocCal .ec-event-body{display:none}#ocCal .ec-title{font-size:20px}}
+ #ocCal .ec-event{height:9px;min-height:9px;padding:0;overflow:hidden;border-radius:3px}#ocCal .ec-event-body{display:none}#ocCal .ec-title{font-size:20px}
+ .oc-fbtn,.oc-det{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--em);border-radius:6px;background:none;color:var(--em);font:700 15px "Noto Sans",Arial,sans-serif;cursor:pointer}.oc-fbtn{margin-top:14px}.oc-fbtn span:not(:empty){padding:0 8px;border-radius:12px;background:var(--lime);color:#123B32}:is(.oc-fbtn,.oc-det):focus-visible{outline:3px solid var(--lime);outline-offset:2px}.oc-card .oc-det,.oc-filters:not(.open){display:none}
+ .oc-tabs{margin-top:20px}.oc-e{padding:16px 0;gap:8px 14px;grid-template-columns:62px minmax(0,1fr)}.oc-d{display:block}.oc-d b{font-size:24px}.oc-t h4{font-size:18px}.oc-t .oc-w{margin:4px 0;font-size:15px}.oc-a{grid-column:2;gap:8px 10px}.oc-a small{order:1;flex-basis:100%;text-align:left}.oc-add{padding-inline:4px}.oc-more .btn{width:100%;justify-content:center}
+ .fold .oc-o,.fold .oc-t>p:not([class]),.fold .oc-g,.fold .oc-a>:is(.btn,.oc-add,small){display:none}}
 
 /* OpenTools cards, and the short line under a name in the menu */
 .tl-card{overflow:hidden}.gi-card .tl-pic{display:block;width:calc(100% + 48px);height:150px;margin:-26px -24px 20px}

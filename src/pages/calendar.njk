@@ -30,7 +30,8 @@ scripts: ["opencalendar/calendar.js"]
   <div class="head"><h2 id="h-ocl">Upcoming events</h2><p class="lede">Each event links to its organizer and shows when we last checked it. Confirm the details there before you book.</p></div>
   <div class="oc-tools" id="ocTools" hidden>
    <label class="lsearch" for="ocQ">Search events<input type="search" id="ocQ" placeholder="Try Spokane, admixtures or Grade 1" autocomplete="off"></label>
-   <div class="oc-filters">
+   <button class="oc-fbtn" id="ocFbtn" type="button" aria-expanded="false" aria-controls="ocFilters">Filters<span id="ocFn"></span></button>
+   <div class="oc-filters" id="ocFilters">
     <fieldset><legend>Reach</legend><div class="ot-chips" data-f="level"><button class="chip" type="button" data-v="" aria-pressed="true">All</button>{% for k, n in calendar.levels %}<button class="chip" type="button" data-v="{{ k }}" aria-pressed="false">{{ n }}</button>{% endfor %}</div></fieldset>
     <label>Place<select id="ocPlace"><option value="">Anywhere</option><option value="northwest" data-states="{{ calendar.northwest | join(' ') }}">Pacific Northwest</option>{% for k, n in calendar.places %}<option value="{{ k }}">{{ n }}</option>{% endfor %}<option value="online">Online</option></select></label>
     <label>Topic<select id="ocTopic"><option value="">Every topic</option>{% for k, n in calendar.topics %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></label>
@@ -45,10 +46,11 @@ scripts: ["opencalendar/calendar.js"]
    </div>
    <div class="oc-bar"><p class="ot-count" id="ocCount" role="status"></p><button class="sbtn" id="ocClear" type="button" hidden>Clear filters</button><button class="sbtn" id="ocFollow" type="button" hidden>Follow this search</button>
     <div class="oc-view" role="group" aria-label="View"><button type="button" id="ocList" aria-pressed="true">List</button><button type="button" id="ocMonth" aria-pressed="false">Month</button></div></div>
+   <div class="ot-chips oc-months" id="ocMonths" role="group" aria-label="Month"></div>
   </div>
   <div id="ocRows">
 {%- for m in calendar.months %}
-   <section class="oc-m" aria-labelledby="m-{{ m.id }}"><h3 id="m-{{ m.id }}">{{ m.name }}</h3><ul>
+   <section class="oc-m" data-month="{{ m.id }}" aria-labelledby="m-{{ m.id }}"><h3 id="m-{{ m.id }}" tabindex="-1">{{ m.name }}</h3><ul>
 {%- for e in m.events %}
     <li class="oc-e" id="event-{{ e.id }}" data-start="{{ e.start }}" data-last="{{ e.last }}" data-level="{{ e.level }}" data-kind="{{ e.kind }}" data-states="{{ e.states | join(' ') }}" data-topics="{{ e.topics | join(' ') }}"{% if e.online %} data-online{% endif %}>
      <p class="oc-d" aria-hidden="true"><b>{{ e.days }}</b><span>{{ e.dow }}</span></p>
@@ -60,6 +62,7 @@ scripts: ["opencalendar/calendar.js"]
    </ul></section>
 {%- endfor %}
   </div>
+  <p class="oc-more" id="ocMore" hidden><button class="btn dark" type="button" id="ocMoreB"></button></p>
   <div id="ocGrid" hidden><div id="ocCal"></div><ul class="oc-key" aria-label="Colors">{% for k, n in calendar.levels %}<li><i class="oc-{{ k }}"></i>{{ n }}</li>{% endfor %}</ul><div class="oc-day" id="ocDay" hidden><h3 id="ocDayT" tabindex="-1"></h3><ul id="ocDayL"></ul></div></div>
   <div class="ot-none" id="ocNone" hidden><p>No upcoming events match.</p><button class="btn dark" type="button" id="ocReset">Show every event</button></div>
  </div>
