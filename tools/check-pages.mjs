@@ -62,6 +62,8 @@ await step('A library search comes back after a refresh', 1440, '/research/libra
 await step('A link to a folded record opens its part', 390, '/field/#fiber', p => p.evaluate(() => { const r = document.getElementById('fiber'), at = r.getBoundingClientRect(); return r.closest('details').open && at.top >= 0 && at.top < innerHeight }));
 await step('A talk fills in the topic on the form', 1440, '/speaking/', async p => { await p.locator('.topic .ask').nth(3).click(); await p.waitForFunction(() => document.getElementById('s-topic').value === '4', null, { timeout: 5000 }); return true });
 await step('Search results say what kind of page each is', 1440, '/search/?q=strength', async p => { await p.waitForSelector('.sr-k', { timeout: 8000 }); return true });
+await step('The flashlight finds a real question', 1440, '/research/', async p => { await p.locator('#stepsScene').scrollIntoViewIfNeeded(); const say = p.locator('a.rs-say'), was = await say.getAttribute('href'); await p.locator('.rs-act').first().click(); const now = await say.getAttribute('href'); return now !== was && fs.existsSync(path.join(OUT, now, 'index.html')) });
+await step('The weather slider brings the snow', 390, '/research/', async p => { await p.locator('#rsCold').scrollIntoViewIfNeeded(); await p.locator('#rsCold').fill('100'); await p.waitForFunction(() => +document.getElementById('de-white').getAttribute('opacity') > .9, null, { timeout: 5000 }); return true });
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();
