@@ -1,15 +1,30 @@
 ---
 permalink: "/get-involved/"
 section: "get-involved"
-title: "Get Involved in Low-Carbon Concrete Field Research"
-description: "Propose a field placement, join a constructability evaluation, contribute testing or a technology, invite a speaker, or ask OpenBatch a question."
+title: "Get Help or Get Involved in Low-Carbon Concrete Research"
+description: "Ask about your project, request a lunch talk or send a finishing question. Or take part: propose a field placement, share testing or join an evaluation."
 image: "/img/pe-finished.jpg"
 ---
+<section class="band help" id="help" aria-labelledby="h-help">
+ <div class="in">
+  <div class="eyebrow">Get Help</div>
+  <h1 id="h-help" tabindex="-1" style="margin-top:8px;font-size:clamp(34px,4vw,54px)">What can we help you with?</h1>
+  <p class="lede">You don’t need a research project to write to us. Bring a question about lower-carbon concrete and we’ll share what we’ve seen in the field.</p>
+  <ul class="steps3">
+   <li><h2>Talk through a project</h2><p>Thinking about a lower-carbon mix? Tell us what you’re building, when you plan to pour and what worries you. We’ll point you to the evidence we have and tell you where there isn’t any.</p><a href="/get-involved/?for=project-help#join" data-cat="project-help">Ask about your project</a></li>
+   <li><h2>Request a lunch talk</h2><p>An informal session for your office, crew or agency on what happened at Point Edwards, what we’re still checking and what to ask a supplier.</p><a href="/get-involved/?for=lunch-talk#join" data-cat="lunch-talk">Request a lunch talk</a></li>
+   <li><h2>Ask a finishing question</h2><p>Bleeding, timing, cold weather or a surface that didn’t behave. Tell us the mix, the weather and what the crew saw.</p><a href="/get-involved/?for=finishing-help#join" data-cat="finishing-help">Ask a finishing question</a></li>
+  </ul>
+  <p class="what-q">Working on a public building in Washington? Read <a href="/washington-public-projects/">what the state’s concrete rules ask for</a>. For a conference or keynote, <a href="/speaking/#invite">invite a speaker</a>.</p>
+  <p class="sm">We share field observations and published sources. We don’t provide engineering services, so your project’s engineer and testing laboratory make the decisions for your project.</p>
+ </div>
+</section>
+
 <section class="band join" id="join" aria-labelledby="h-join">
  <div class="in two">
   <div>
    <div class="eyebrow" style="color:var(--forest)">Get Involved</div>
-   <h1 id="h-join" tabindex="-1" style="margin-top:8px;font-size:clamp(34px,4vw,54px)">How would you like to participate?</h1>
+   <h2 id="h-join" tabindex="-1" style="margin-top:8px">How would you like to participate?</h2>
    <p style="font-size:19px;max-width:48ch">Tell us what you’d like to test, contribute or learn. You can propose a placement, share research, help evaluate constructability or invite a speaker.</p>
    <ul class="who" aria-label="Ways to take part">
     <li><b>Contractor or owner</b> <a href="/get-involved/?for=placement#join" data-cat="placement">Propose a field placement</a></li>
@@ -31,7 +46,7 @@ image: "/img/pe-finished.jpg"
   <div>
    <form class="form" id="joinForm" novalidate{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
     {% if inquiry.key %}<input type="hidden" name="access_key" value="{{ inquiry.key }}"><input type="hidden" name="subject" value="Website inquiry"><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
-    <label class="full">What would you like to do?<select id="f-cat" name="category" required><option value="">Choose one</option><option value="placement">Propose a field placement</option><option value="constructability">Join a constructability evaluation</option><option value="phase2">Participate in Phase II</option><option value="data">Contribute data or testing</option><option value="technology">Propose a technology for evaluation</option><option value="carbon">Collaborate on carbon research</option><option value="speaker">Invite a speaker</option><option value="general">Ask a general question</option></select></label>
+    <label class="full">What would you like to do?<select id="f-cat" name="category" required><option value="">Choose one</option><optgroup label="Get help"><option value="project-help">Talk through a project</option><option value="lunch-talk">Request a lunch talk</option><option value="finishing-help">Ask a finishing question</option></optgroup><optgroup label="Get involved"><option value="placement">Propose a field placement</option><option value="constructability">Join a constructability evaluation</option><option value="phase2">Participate in Phase II</option><option value="data">Contribute data or testing</option><option value="technology">Propose a technology for evaluation</option><option value="carbon">Collaborate on carbon research</option><option value="speaker">Invite a speaker</option><option value="general">Ask a general question</option></optgroup></select></label>
     <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
     <label>Organization (optional)<input id="f-org" name="organization" autocomplete="organization"></label>
     <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
