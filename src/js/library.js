@@ -67,7 +67,7 @@ function detail(r,box){
  const col=(COLS.find(c=>c[0]===r.c)||[])[1],v=r.vis&&OBV.items[r.vis];const showBody=pubSt(r)||r.st==='review';
  const rel=(r.rel||[]).map(x=>byId[x]?`<li><a href="${libHref(x)}">${esc(byId[x].t)}</a> <span class="xs mut">${esc(x)}</span></li>`:'').join('');
  const ac=avail(r);const fx=[['ID',esc(r.id)],['Collection',esc(col)+(r.also?' · also '+esc((COLS.find(c=>c[0]===r.also)||[])[1]):'')],['Record type',esc(r.kd||r.kind)],['Project / phase',esc(PH[r.ph])],['Author / contributors',esc(r.au)],['Date',esc(r.d)],['Version',esc(r.v)],['Source type',evTag(r.ev)],['Access',`<span class="lacc">${esc(ac[1])}</span>`],['Status',esc(r.ap)]];
- box.innerHTML=`<p class="crumb"><a href="/research/library/">← Research Library</a> · ${esc(col)}</p><div class="ldet"><div>
+ box.innerHTML=`<p class="crumb"><a href="/research/library/">← OpenLibrary</a> · ${esc(col)}</p><div class="ldet"><div>
   <div class="qv-id">${esc(r.id)}</div><h1 id="ldTitle" class="ldt">${esc(r.t)}</h1>
   ${v?'':showBody?`<p style="font-size:17px">${esc(r.ab)}</p>`:`<p style="font-size:17px">This title is listed so researchers know it is planned. Nothing has been written or posted yet.</p>`}
   ${v?figHTML(r.vis):''}

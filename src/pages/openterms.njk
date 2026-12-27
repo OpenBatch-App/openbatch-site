@@ -70,7 +70,7 @@ scripts: ["openterms/terms.js"]
    <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerms is an OpenBatch project. It is not a standard and does not replace one.</p>
   </div>
   <div>
-   <p class="formnote" id="otFallback">You can <a href="/partners/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerms” and your term.</p>
+   <p class="formnote" id="otFallback">You can <a href="/get-involved/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerms” and your term.</p>
    <form class="form" id="otForm" novalidate hidden method="post" data-what="contribution" data-copy="Copy contribution" data-sent="Thanks. Your contribution was sent for editorial review. It isn’t public yet."{% if inquiry.key %} data-key="{{ inquiry.key }}" action="{{ inquiry.endpoint }}"{% endif %}>
     {% if inquiry.key %}<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
     <label class="full">What are you sending?<select id="ot-kind"><option>New term</option><option>Definition</option><option>Correction</option><option>Field example</option><option>Regional or translated usage</option><option>Reference</option><option>Volunteer to review</option></select></label>

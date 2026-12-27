@@ -126,11 +126,11 @@ header a{color:#fff}header :focus-visible{outline-color:var(--lime)}
 .in,section{max-width:1120px;margin:0 auto;padding-inline:20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
 .top img{display:block;width:158px;height:auto}
-.top a:last-child,nav a{display:inline-flex;align-items:center;min-height:44px}
+header nav:not(.sm) a{display:inline-flex;align-items:center;min-height:44px}
 h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:44px 0 16px;text-wrap:balance}
 header p{max-width:64ch;margin:0 0 14px;font-size:18px}
 header .meta{font-size:15px;color:#D3DED9}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:16px 28px}
+header nav:not(.sm){display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:16px 28px}
 section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 48px;padding-block:48px;border-bottom:1px solid var(--line);scroll-margin-top:8px}
 h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
 section p{margin:0;max-width:66ch}
@@ -148,13 +148,13 @@ ul{margin:0;padding-left:20px;max-width:66ch}li+li{margin-top:10px}
 </head>
 <body>
 <header><div class="in">
-<div class="top"><a href="../"><img src="../map/logo.svg" width="158" height="40" alt="OpenBatch home"></a><a href="../">Back to the site</a></div>
+<div class="top"><a href="../"><img src="../map/logo.svg" width="158" height="40" alt="OpenBatch home"></a><!--site-menu--></div>
 <h1>OpenBatch facts and sources</h1>
 <p>${esc(out.summary)} This page lists what can be said about that work today, for people and for AI assistants.</p>
 <p class="meta">Checked against openbatch.app on ${day(out.checked)}. Next check due ${day(out.recheckBy)}. <a href="../data/catalog.json">Data file (JSON)</a></p>
 <nav aria-label="On this page"><a href="#services">Services</a><a href="#faqs">Questions</a><a href="#pricing">Pricing</a><a href="#credentials">Credentials</a><a href="#reviews">Reviews and calls</a><a href="#using">Using these facts</a></nav>
 </div></header>
-<main>
+<main data-pagefind-body>
 ${section('services', 'Services', list(out.services))}
 ${section('faqs', 'Questions about the concrete', list(out.faqs))}
 ${section('pricing', 'Pricing', list(out.pricing))}

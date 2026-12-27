@@ -214,7 +214,7 @@ $('#joinForm').addEventListener('submit',e=>{e.preventDefault();const out=$('#fo
  const d=joinLines();OBform.submit(e.target,joinTo(),d.subject,d.lines,out)});
 $('#joinCopy').addEventListener('click',()=>{const d=joinLines();OBform.copyDraft(joinTo(),d.subject,d.lines,$('#formOut'))});
 $('#f-cat').addEventListener('change',e=>{const out=$('#formOut');if(e.target.value==='speaker'){out.innerHTML='<div class="out-msg">For speaking requests, the <a href="/speaking/#invite">speaker invitation form</a> collects the event details. You can also continue here.</div>'}else if(out.querySelector('a[href="/speaking/#invite"]'))out.innerHTML=''});
-/* preselect the inquiry category from links like /partners/?for=phase2#join, and the study from &ref=OB-RQ-001 */
+/* preselect the inquiry category from links like /get-involved/?for=phase2#join, and the study from &ref=OB-RQ-001 */
 const ask=new URLSearchParams(location.search),sel=$('#f-cat'),ts=$('#f-topic');
 if([...sel.options].some(o=>o.value&&o.value===ask.get('for'))){sel.value=ask.get('for');sel.dispatchEvent(new Event('change'))}
 if([...ts.options].some(o=>o.value&&o.value===ask.get('ref')))ts.value=ask.get('ref');
@@ -233,3 +233,6 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add'
  const a=at.get([...at.keys()].find(s=>seen.has(s)))||null;if(a===now)return;if(now)now.removeAttribute('aria-current');now=a;if(!a)return;
  a.setAttribute('aria-current','location');bar.scrollLeft=a.offsetLeft-bar.offsetLeft-24},{rootMargin:'-30% 0px -69% 0px'});
 at.forEach((a,s)=>s&&io.observe(s))}}
+/* the footer lists don't fold on computers, so their headings aren't stops for the Tab key there */
+{const f=document.querySelector('.fmenu'),wide=window.matchMedia('(min-width:641px)'),stops=()=>f.querySelectorAll('summary').forEach(s=>wide.matches&&f.dataset.lists!=='always'?s.tabIndex=-1:s.removeAttribute('tabindex'));
+if(f){stops();wide.addEventListener('change',stops)}}

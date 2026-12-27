@@ -7,13 +7,14 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "build": "eleventy && node tools/check-site.js",
+    "build": "eleventy && pagefind --site _site && node tools/check-site.js",
     "start": "eleventy --serve --port=8000"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
     "ical-generator": "11.1.5",
     "jsdom": "31.3.0",
-    "node-ical": "0.28.0"
+    "node-ical": "0.28.0",
+    "pagefind": "1.6.0"
   }
 }
