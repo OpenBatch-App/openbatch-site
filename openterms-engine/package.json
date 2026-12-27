@@ -1,7 +1,7 @@
 {
   "name": "openterms-engine",
   "private": true,
-  "description": "OpenTerms: database, research engine and review tools. Not part of the published website.",
+  "description": "OpenTerminology: database, research engine and review tools. Not part of the published website.",
   "type": "module",
   "engines": {
     "node": ">=22.22.2"

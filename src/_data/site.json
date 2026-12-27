@@ -11,5 +11,14 @@
     "captions": "/media/film/openbatch-introduction-en.vtt",
     "seconds": 80,
     "published": "2026-12-26T09:00:00-08:00"
+  },
+  "roadFilm": {
+    "name": "Low-carbon concrete roadways",
+    "description": "A one-minute film on why OpenBatch is working on roads, what the first crew reported, what a road still has to prove and where the next ones could go.",
+    "video": "/media/film/openbatch-roadways-1080p.mp4",
+    "poster": "/media/film/openbatch-roadways-poster.jpg",
+    "captions": "/media/film/openbatch-roadways-en.vtt",
+    "seconds": 62,
+    "published": "2026-12-27T12:00:00-08:00"
   }
 }

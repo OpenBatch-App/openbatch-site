@@ -101,7 +101,7 @@ create function openterms.public_version(v openterms.versions) returns jsonb lan
 create function openterms.public_contribution(c openterms.contributions) returns jsonb language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('id', c.id, 'type', c.type, 'body', c.body, 'proposed', c.proposed_text, 'context', c.context, 'urls', c.urls, 'state', c.state, 'reply', c.decision_reason,
     'version', (select number from openterms.versions where id = c.version_id), 'role', c.role_at_submission, 'at', c.created_at,
-    'name', coalesce((select display_name from openterms.profiles where user_id = c.author_id), 'OpenTerms member')) $$;
+    'name', coalesce((select display_name from openterms.profiles where user_id = c.author_id), 'OpenTerminology member')) $$;
 
 -- ---------- anyone ----------
 create function public.ot_term(p_term text) returns jsonb language plpgsql stable security definer set search_path = '' as $$

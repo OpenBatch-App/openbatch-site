@@ -1,4 +1,4 @@
-/* The OpenTerms review desk (/terms/review/). It only shows what the service returns for the signed-in person, and every action is checked there again. */
+/* The OpenTerminology review desk (/terms/review/). It only shows what the service returns for the signed-in person, and every action is checked there again. */
 (()=>{
 const C=window.OTcommunity,root=document.getElementById('otDesk');if(!root)return;if(!C){root.textContent='The service is not switched on.';return}
 const {el,field,select,rpc,day}=C,out=el('p.ot-out',{role:'status'}),pane=el('div'),nav=el('div.ot-tabs',{role:'group','aria-label':'Review desk'});
@@ -86,7 +86,7 @@ async function start(){
  if(!C.signedIn()){const box=el('div');root.replaceChildren(box);C.signIn(box,'Sign in to open the review desk.',async()=>{});return}
  try{me=await C.whoami(true);areas=JSON.parse(root.dataset.areas||'[]')}catch(e){root.textContent=e.message;return}
  const who=el('p.ot-by',el('span','Signed in'+(me.name?' as '+me.name:'')+(me.access.length?' ('+me.access.join(', ').replace(/_/g,' ')+')':'')),el('button.ot-link',{type:'button',onclick:C.signOut},'Sign out'));
- if(!me.access.length){root.replaceChildren(who,el('p','Your account has no access here yet. Ask an OpenTerms administrator.'));return}
+ if(!me.access.length){root.replaceChildren(who,el('p','Your account has no access here yet. Ask an OpenTerminology administrator.'));return}
  nav.replaceChildren(...Object.entries(NAMES).filter(([,[,...r]])=>!r.length||can(...r)).map(([k,[n]])=>{const b=el('button.chip',{type:'button',onclick:()=>show(k)},n);b.dataset.t=k;return b}));root.replaceChildren(who,nav,out,pane);show('overview')}
 C.onChange(start);start();
 })();
