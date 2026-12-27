@@ -2,20 +2,20 @@
 layout: page.njk
 permalink: "/terms/"
 section: "openterms"
-title: "OpenTerms: The Language of Concrete"
+title: "OpenTerminology: The Language of Concrete"
 description: "Help OpenBatch document the language of concrete. Find a term, propose a definition or share how your crew uses it."
 image: "/img/pe-screeding.jpg"
 noindex: "yes"
 scripts: ["openterms/terms.js"]
 ---
-{# The terms are in src/_data/openTerms.json: names waiting for contributions, not definitions. src/_data/termIndex.js sorts them by letter. #}
+{# The terms are in src/_data/openTerms.json and the reviewed definitions in src/_data/openTermsDefined.json. src/_data/termIndex.js sorts them by letter. #}
 <section class="hero ot-hero" aria-labelledby="h-ot">
  <div class="pad"><div class="in">
   <div>
    <div class="eyebrow">Community pilot by OpenBatch</div>
-   <h1 id="h-ot" tabindex="-1">OpenTerms</h1>
+   <h1 id="h-ot" tabindex="-1">OpenTerminology</h1>
    <p class="pos">Concrete. Clearly defined.</p>
-   <p class="lede">What do you call it on your crew? A finisher, an engineer and a lab technician may use the same word differently. Help us document the language of concrete, from the plant to the pour.</p>
+   <p class="lede">A community-built glossary of concrete, written by the people who work with it. A finisher, an engineer and a lab technician may use the same word differently. Share what you know, and help the whole industry speak the same language.</p>
    <div class="cta"><a class="btn lime" href="#contribute">Suggest a term</a><a class="btn line" href="#board">Browse the terms</a></div>
   </div>
   <div class="ot-word" id="otWord" hidden>
@@ -28,11 +28,13 @@ scripts: ["openterms/terms.js"]
 
 <section class="band" id="board" aria-labelledby="h-board">
  <div class="in">
-  <div class="head"><h2 id="h-board">{{ termIndex.total }} terms, from A to Z</h2><p class="lede">These are names waiting for definitions. None has been reviewed yet. Find one you know and tell us what it means where you work.</p></div>
+  <div class="head"><h2 id="h-board">Concrete Terminology, from A to Z</h2><p class="lede">{% if termIndex.count.any %}{{ termIndex.count.defined }} defined and {{ termIndex.count.needed }} still need a definition.{% else %}These are names waiting for definitions. None has been reviewed yet.{% endif %} Find one you know and tell us what it means where you work.</p>
+   <p class="tlink"><a href="/terms/needed/">See the terms that need a definition →</a></p></div>
   <script>document.documentElement.classList.add('ot-js')</script>
   <div id="otTools" hidden>
    <label class="lsearch" for="otQ">Search terms and abbreviations<input type="search" id="otQ" placeholder="Try Type S, slump or GWP" autocomplete="off"></label>
    <div class="ot-chips" id="otChips" role="group" aria-label="Discipline"></div>
+   <div class="ot-key" id="otKey" role="group" aria-label="Definition status"></div>
    <p class="ot-count" id="otCount" role="status"></p>
   </div>
   <ul class="ot-list" id="otHits" aria-label="Search results"></ul>
@@ -42,7 +44,8 @@ scripts: ["openterms/terms.js"]
 {%- for g in termIndex.letters %}
    <section class="az-s" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}"><h3 id="h-{{ g.id }}">{{ g.l }}</h3><ul>
 {%- for t in g.terms %}
-<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}</a></li>
+<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}{% if t.status != "requested" %} data-s="{{ t.status }}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}{% if t.status == "defined" %}<span class="vh">, defined</span>{% elif t.status == "review" %}<span class="vh">, in review</span>{% endif %}</a>
+{%- if t.entry %}<div class="ot-def"><p>{{ t.entry.definition }}</p><p>Source: {{ t.entry.source }}</p><p>Reviewed by {{ t.entry.reviewer }}, {{ t.entry.reviewed }}</p>{% if t.entry.credit %}<p>Contributed by {% if t.entry.link %}<a href="{{ t.entry.link }}" rel="nofollow">{{ t.entry.credit }}</a>{% else %}{{ t.entry.credit }}{% endif %}</p>{% endif %}</div>{% endif %}</li>
 {%- endfor %}
    </ul></section>
 {%- endfor %}
@@ -53,7 +56,8 @@ scripts: ["openterms/terms.js"]
 <dialog class="ot-card" id="otCard" aria-labelledby="otCardT"><div class="ot-card-in">
  <button class="ot-x" id="otCardX" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
  <p class="ot-card-a" id="otCardA"></p><h2 id="otCardT"></h2><p class="ot-card-w" id="otCardW"></p>
- <div class="ot-card-d"><b>No reviewed definition yet</b><span>Do you use this word? Tell us what it means on your job, in your lab or in your specifications.</span></div>
+ <p class="ot-badge" id="otBadge"></p>
+ <div class="ot-card-d" id="otCardD"></div>
  <div class="ot-wbtns"><button class="btn dark" id="otCardGo" type="button">Help define it</button><button class="btn line" id="otCardCopy" type="button">Copy link</button></div>
  <div class="ot-near" id="otNear"></div>
  <div class="ot-pn"><button type="button" id="otPrev1">← Previous</button><button type="button" id="otNext1">Next →</button></div>
@@ -63,14 +67,14 @@ scripts: ["openterms/terms.js"]
  <div class="in">
   <div>
    <h2 id="h-ots" tabindex="-1">Share what you know</h2>
-   <p>A term and a sentence about where you heard it are enough. Use your own words. You don’t need an account, and you can be credited by name if we publish it.</p>
+   <p><b>This glossary is only as good as the people who help build it.</b> A term and a sentence about where you heard it are enough. Use your own words. You don’t need an account, and you can be credited by name if we publish it.</p>
    <div class="ot-ask" id="otAsk"><b>This week’s question</b><p>When someone says a mix is sticky, what did you see under the tool?</p><small>Tell us your trade, region, the task and what you saw. An observation isn’t a diagnosis.</small><button class="btn lime" id="otAnswer" type="button" hidden>Answer this one</button></div>
    <h3>What happens next</h3>
    <ol class="ot-steps"><li><b>We read it</b><span>An editor checks for duplicates and may ask you to clarify.</span></li><li><b>We check it</b><span>Technical claims need a source. Field language is labeled by trade and region.</span></li><li><b>We publish it</b><span>Only after review, and only with your permission. Your name and link go beside the entry if you ask for credit.</span></li></ol>
-   <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerms is an OpenBatch project. It is not a standard and does not replace one.</p>
+   <p class="sm mut">Cite standards by designation and edition. Please don’t paste paid standards text, proprietary mixtures or confidential project records. OpenTerminology is an OpenBatch project. It is not a standard and does not replace one.</p>
   </div>
   <div>
-   <p class="formnote" id="otFallback">You can <a href="/get-involved/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerms” and your term.</p>
+   <p class="formnote" id="otFallback">You can <a href="/get-involved/?for=data#join">send a contribution through our inquiry form</a>. Include “OpenTerminology” and your term.</p>
    <form class="form" id="otForm" novalidate hidden method="post" data-what="contribution" data-copy="Copy contribution" data-sent="Thanks. Your contribution was sent for editorial review. It isn’t public yet."{% if inquiry.key %} data-key="{{ inquiry.key }}" action="{{ inquiry.endpoint }}"{% endif %}>
     {% if inquiry.key %}<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
     <label class="full">What are you sending?<select id="ot-kind"><option>New term</option><option>Definition</option><option>Correction</option><option>Field example</option><option>Regional or translated usage</option><option>Reference</option><option>Volunteer to review</option></select></label>

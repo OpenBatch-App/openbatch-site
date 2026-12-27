@@ -59,10 +59,19 @@ const linked = new Set(['/', '/get-involved/', ...menu]);
 for (const [url, doc] of pages) for (const a of doc.querySelectorAll('main a[href^="/"]:not(.obf a)')) { const to = a.getAttribute('href').split(/[?#]/)[0]; if (to !== url) linked.add(to) }
 for (const u of map) if (!linked.has(u)) bad.push(`${u}  is not in the menu and no page links to it`);
 for (const app of ['map', 'platform', 'catalog']) if (!fs.readFileSync(path.join(OUT, app, 'index.html'), 'utf8').includes('aria-label="Main"')) bad.push(`/${app}/  has lost the site menu`);
-/* OpenTerms: only these fields may be public, and nothing goes out as more than a request until entries have a review step */
+/* OpenTerminology: only these fields may be public. A term is "defined" only with a reviewed entry in openTermsDefined.json, and an entry
+   needs a definition, a source, a reviewer and a review date. */
+const entries = require('../src/_data/openTermsDefined.json'), EF = ['id', 'definition', 'source', 'reviewer', 'reviewed', 'credit', 'link'];
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';
-for (const t of terms) if (Object.keys(t).join() !== FIELDS || t.status !== 'requested' || !/^CL-\d{4}$/.test(t.id) || !/^[a-z0-9-]+$/.test(t.slug)) bad.push(`openTerms.json  ${t.id || t.term} has a field, status, ID or slug that isn't allowed`);
+for (const t of terms) if (Object.keys(t).join() !== FIELDS || !['requested', 'review', 'defined'].includes(t.status) || !/^CL-\d{4}$/.test(t.id) || !/^[a-z0-9-]+$/.test(t.slug)) bad.push(`openTerms.json  ${t.id || t.term} has a field, status, ID or slug that isn't allowed`);
 for (const k of ['id', 'slug']) if (new Set(terms.map(t => t[k])).size !== terms.length) bad.push(`openTerms.json  repeats a ${k}`);
+for (const e of entries) {
+  const t = terms.find(t => t.id === e.id);
+  if (Object.keys(e).some(k => !EF.includes(k)) || EF.slice(0, 5).some(k => typeof e[k] !== 'string' || !e[k].trim()) || !/^\d{4}-\d\d-\d\d$/.test(e.reviewed) || (e.link && !/^https?:\/\//.test(e.link))) bad.push(`openTermsDefined.json  ${e.id} needs a definition, source, reviewer and review date, and no other fields than credit and link`);
+  if (!t || t.status !== 'defined') bad.push(`openTermsDefined.json  ${e.id} has an entry but isn't marked "defined" in openTerms.json`);
+}
+for (const t of terms) if (t.status === 'defined' && entries.filter(e => e.id === t.id).length !== 1) bad.push(`openTerms.json  ${t.id} is marked "defined" but needs exactly one entry in openTermsDefined.json`);
+for (const s of require('../src/_data/openTermsStart.json')) if (!terms.some(t => t.slug === s)) bad.push(`openTermsStart.json  "${s}" isn't a term`);
 /* OpenCalendar: every event needs real dates, an organizer's link and the day it was checked */
 bad.push(...require('./calendar-lib.js').problems(require('../src/_data/events.json')));
 if (bad.length) { console.error(`${bad.length} problems in the built site:\n - ` + bad.join('\n - ')); process.exit(1) }
