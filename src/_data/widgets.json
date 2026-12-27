@@ -10,5 +10,17 @@
   "description": "Work out ready-mix travel time, truckloads and trucks needed for a project.",
   "picture": "/site-reach/phone.webp",
   "alt": "SiteReach on a phone, showing mixer trucks on the road, a haul that is over the entered time limit, and the number of trucks and truckloads needed."
+ },
+ {
+  "id": "field-voice",
+  "name": "OpenFieldVoice",
+  "short": "FieldVoice",
+  "task": "How did the concrete handle?",
+  "what": "Tap to say how a load handled and how it finished, log pour times, and add a photo or a voice note. At the end of the day, answer three short questions about the pour. It works without a signal once you’ve opened it.",
+  "for": ["Finishers, laborers and pump operators", "Ready-mix drivers, technicians and superintendents", "Researchers who want to see what crew feedback could look like"],
+  "limits": "This is an early version with made-up trials. Your notes stay on your phone, and there’s nowhere to send them yet. If you want it on your home screen, add it before you write any notes, because notes made in the browser may not move across.",
+  "description": "Note how the concrete handled. Your notes stay on your phone.",
+  "picture": "/field-voice/phone.webp",
+  "alt": "OpenFieldVoice on a phone, with buttons for finishing, the load, the pour clock, photos or voice notes and an end-of-pour review."
  }
 ]
