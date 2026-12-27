@@ -43,5 +43,7 @@ for (const [url, doc] of pages) if (map.includes(url) === !!doc.querySelector('m
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';
 for (const t of terms) if (Object.keys(t).join() !== FIELDS || t.status !== 'requested' || !/^CL-\d{4}$/.test(t.id) || !/^[a-z0-9-]+$/.test(t.slug)) bad.push(`openTerms.json  ${t.id || t.term} has a field, status, ID or slug that isn't allowed`);
 for (const k of ['id', 'slug']) if (new Set(terms.map(t => t[k])).size !== terms.length) bad.push(`openTerms.json  repeats a ${k}`);
+/* OpenCalendar: every event needs real dates, an organizer's link and the day it was checked */
+bad.push(...require('./calendar-lib.js').problems(require('../src/_data/events.json')));
 if (bad.length) { console.error(`${bad.length} problems in the built site:\n - ` + bad.join('\n - ')); process.exit(1) }
 console.log(`Checked ${pages.size} pages: links, sections, titles and descriptions are good. The sitemap lists ${map.length} addresses.`);

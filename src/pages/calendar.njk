@@ -1,0 +1,102 @@
+---
+layout: page.njk
+permalink: "/calendar/"
+section: "opencalendar"
+title: "OpenCalendar: Concrete Industry Events"
+description: "National, regional, state and local events for concrete, low-carbon building and structural engineering. Filter them, or add them to your own calendar."
+image: "/img/pe-screeding.jpg"
+noindex: "yes"
+scripts: ["opencalendar/calendar.js"]
+---
+{# The events are in src/_data/events.json. src/_data/calendar.js arranges them and tools/calendar-lib.js holds the levels, topics and feeds. #}
+<section class="hero ot-hero" aria-labelledby="h-oc">
+ <div class="pad"><div class="in">
+  <div>
+   <div class="eyebrow">Community pilot by OpenBatch</div>
+   <h1 id="h-oc" tabindex="-1">OpenCalendar</h1>
+   <p class="pos">Concrete events, in one place.</p>
+   <p class="lede">Conventions, chapter dinners, workshops and certification dates for people who design, make, place and study concrete. We’re starting with national events, Washington and Oregon.</p>
+   <div class="cta"><a class="btn lime" href="#events">Browse events</a><a class="btn line" href="#suggest">Suggest an event</a></div>
+  </div>
+  <div class="oc-soon"><h2>Coming up</h2><ul id="ocSoon">
+{%- for e in calendar.soon %}
+   <li><a href="#event-{{ e.id }}"><b>{{ e.title }}</b><span>{{ e.when }}</span><span>{{ e.city }}</span></a></li>
+{%- endfor %}
+  </ul></div>
+ </div></div>
+</section>
+
+<section class="band" id="events" aria-labelledby="h-ocl">
+ <div class="in">
+  <div class="head"><h2 id="h-ocl">Upcoming events</h2><p class="lede">Each event links to its organizer and shows when we last checked it. Confirm the details there before you book.</p></div>
+  <div class="oc-tools" id="ocTools" hidden>
+   <label class="lsearch" for="ocQ">Search events<input type="search" id="ocQ" placeholder="Try Spokane, precast or ACI" autocomplete="off"></label>
+   <div class="oc-filters">
+    <fieldset><legend>Reach</legend><div class="ot-chips" data-f="level"><button class="chip" type="button" data-v="" aria-pressed="true">All</button>{% for k, n in calendar.levels %}<button class="chip" type="button" data-v="{{ k }}" aria-pressed="false">{{ n }}</button>{% endfor %}</div></fieldset>
+    <label>Place<select id="ocPlace"><option value="">Anywhere</option>{% for k, n in calendar.places %}<option value="{{ k }}">{{ n }}</option>{% endfor %}<option value="online">Online</option></select></label>
+    <label>Topic<select id="ocTopic"><option value="">Every topic</option>{% for k, n in calendar.topics %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></label>
+   </div>
+   <div class="oc-bar"><p class="ot-count" id="ocCount" role="status"></p><button class="sbtn" id="ocClear" type="button" hidden>Clear filters</button>
+    <div class="oc-view" role="group" aria-label="View"><button type="button" id="ocList" aria-pressed="true">List</button><button type="button" id="ocMonth" aria-pressed="false">Month</button></div></div>
+  </div>
+  <div id="ocRows">
+{%- for m in calendar.months %}
+   <section class="oc-m" aria-labelledby="m-{{ m.id }}"><h3 id="m-{{ m.id }}">{{ m.name }}</h3><ul>
+{%- for e in m.events %}
+    <li class="oc-e" id="event-{{ e.id }}" data-start="{{ e.start }}" data-last="{{ e.last }}" data-level="{{ e.level }}" data-states="{{ e.states | join(' ') }}" data-topics="{{ e.topics | join(' ') }}"{% if e.online %} data-online{% endif %}>
+     <p class="oc-d" aria-hidden="true"><b>{{ e.days }}</b><span>{{ e.dow }}</span></p>
+     <div class="oc-t"><h4>{{ e.title }}</h4><p class="oc-o">{{ e.organizer }}</p><p class="oc-w"><time datetime="{{ e.start }}">{{ e.when }}</time><span>{% if e.venue %}{{ e.venue }}, {% endif %}{{ e.city }}</span></p><p>{{ e.note }}</p>
+      <p class="oc-g"><span class="oc-l">{{ e.levelName }}</span>{% for t in e.topicNames %}<span>{{ t }}</span>{% endfor %}</p></div>
+     <div class="oc-a"><a class="btn line" href="{{ e.url }}" target="_blank" rel="noopener">Organizer’s page<span class="vh"> for {{ e.title }}, opens in a new tab</span></a><a class="oc-add" href="/calendar/event/{{ e.id }}.ics" download>Add to calendar<span class="vh">: {{ e.title }}</span></a><small>Checked {{ e.checkedOn }}</small></div>
+    </li>
+{%- endfor %}
+   </ul></section>
+{%- endfor %}
+  </div>
+  <div id="ocGrid" hidden><div id="ocCal"></div><ul class="oc-key" aria-label="Colors">{% for k, n in calendar.levels %}<li><i class="oc-{{ k }}"></i>{{ n }}</li>{% endfor %}</ul><div class="oc-day" id="ocDay" hidden><h3 id="ocDayT" tabindex="-1"></h3><ul id="ocDayL"></ul></div></div>
+  <div class="ot-none" id="ocNone" hidden><p>No upcoming events match.</p><button class="btn dark" type="button" id="ocReset">Show every event</button></div>
+ </div>
+</section>
+<dialog class="ot-card oc-card" id="ocCard" aria-labelledby="ocCardT"><div class="ot-card-in"><button class="ot-x" id="ocCardX" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2 id="ocCardT"></h2><div id="ocCardB"></div></div></dialog>
+
+<section class="band oc-sub" id="subscribe" aria-labelledby="h-ocs">
+ <div class="in">
+  <div class="head"><h2 id="h-ocs">Keep it in your own calendar</h2><p class="lede">Subscribe once. New events and date changes then show up in Outlook, Google or Apple Calendar.</p></div>
+  <div class="oc-pick" id="ocPick" hidden>
+   <label for="ocFeed">Which events?<select id="ocFeed">{% for f in calendar.feeds %}<option value="{{ f.id }}">{{ f.name }} ({{ f.count }})</option>{% endfor %}</select></label>
+   <a class="btn lime" id="ocApp" href="/calendar/all.ics">Apple or Outlook app</a><a class="btn line" id="ocGoogle" href="/calendar/all.ics" target="_blank" rel="noopener">Google Calendar</a><button class="btn line" id="ocCopy" type="button">Copy address</button>
+   <p id="ocSubOut" role="status">For Outlook on the web, copy the address, then choose Add calendar and Subscribe from web.</p>
+  </div>
+  <ul class="oc-feeds" id="ocFeeds">{% for f in calendar.feeds %}<li><a href="/calendar/{{ f.id }}.ics">{{ f.name }}</a></li>{% endfor %}</ul>
+ </div>
+</section>
+
+<section class="band ot-share" id="suggest" aria-labelledby="h-ocg">
+ <div class="in">
+  <div>
+   <h2 id="h-ocg" tabindex="-1">Know one we’re missing?</h2>
+   <p>Send the event’s name, date and web page. Chapter meetings and local workshops are the hardest to find, so those help most.</p>
+   <h3>What happens next</h3>
+   <ol class="ot-steps"><li><b>We check it</b><span>We confirm the date and place on the organizer’s own page.</span></li><li><b>We list it</b><span>It appears here and in every calendar that subscribes.</span></li><li><b>We keep checking</b><span>If the date moves or the event is canceled, tell us and we’ll fix it.</span></li></ol>
+   <p class="sm mut">Listing an event isn’t an endorsement, and organizers don’t pay to appear. OpenCalendar is an OpenBatch project and isn’t run by the organizers it lists.</p>
+  </div>
+  <div>
+   <p class="formnote" id="ocFallback">You can <a href="/partners/#join">send an event through our inquiry form</a>. Include “OpenCalendar” and the event’s web page.</p>
+   <form class="form oc-form" id="ocForm" novalidate hidden method="post" data-what="event" data-copy="Copy event" data-sent="Thanks. Your event was sent. We’ll check it with the organizer before we list it."{% if inquiry.key %} data-key="{{ inquiry.key }}" action="{{ inquiry.endpoint }}"{% endif %}>
+    {% if inquiry.key %}<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
+    <label class="full">What are you sending?<select id="oc-kind"><option>New event</option><option>Date or place change</option><option>Cancellation</option></select></label>
+    <label class="full">Event name<input id="oc-name" maxlength="140" autocomplete="off" required></label>
+    <label>First day<input id="oc-start" type="date" required></label>
+    <label>Last day (optional)<input id="oc-end" type="date"></label>
+    <label>City and state, or “online”<input id="oc-city" maxlength="100" required></label>
+    <label>Organizer<input id="oc-org" maxlength="120" required></label>
+    <label class="full">Event web page<input id="oc-url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="example.org/event" required></label>
+    <label class="full">Anything else? (optional)<textarea id="oc-note" maxlength="1200" rows="3"></textarea></label>
+    <label class="full">Your email, never published<input id="oc-email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+    <p class="full sm formnote">{% if inquiry.key %}This goes to our general inquiries inbox. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.{% else %}This opens your email app. Review the draft and press Send there.{% endif %}</p>
+    <div class="full btnrow"><button class="btn dark" type="submit">{% if inquiry.key %}Send event{% else %}Open email draft{% endif %}</button><button class="btn line" type="button" id="ocCopyEv">Copy event</button></div>
+    <div class="full" id="ocOut" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>
