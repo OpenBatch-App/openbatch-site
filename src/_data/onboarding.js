@@ -413,7 +413,7 @@ module.exports = (() => {
   const out = lessons.map((l, i) => {
     /* a word explained in an earlier lesson is listed again wherever it is marked */
     const n = i + 1, known = new Set(l.words.map(w => w[1]).filter(Boolean)), words = [...l.words];
-    const rich = s => esc(s).replace(/\[([^\]]+)\]\(([^)]*)\)/g, (_, t, to) => {
+    const rich = s => esc(s).replace('1-800-321-6742', '<span style="white-space:nowrap">1-800-321-6742</span>').replace(/\[([^\]]+)\]\(([^)]*)\)/g, (_, t, to) => {
       if (/^(\/|https:)/.test(to)) return `<a href="${to}">${t}</a>`;
       if (!book.has(to)) throw new Error(`onboarding.js, lesson ${n}: "${to}" is marked in the text but no lesson explains it`);
       if (!known.has(to)) { known.add(to); words.push(book.get(to)) }

@@ -3,7 +3,7 @@
 (()=>{
 const C=window.__obCourse,view=document.getElementById('ooRoad'),O=window.__ooCourse;if(!C||!view||!O)return;
 const {K,PAL,G,INK,LIME,f,clamp,mix,ease,times,rr,rnd,at,words,fir,back,turf,person,stand,truck,wire}=C;C.reseed(37);
-const ids=[...document.querySelectorAll('.oo-les')].map(a=>a.dataset.id),P=140,W=12*P+300,X=i=>120+i*P,Y=352,D=62,SH=44;
+const ids=[...document.querySelectorAll('.oo-les')].map(a=>a.dataset.id),P=140,W=12*P+460,X=i=>250+i*P,Y=352,D=62,SH=44;
 const isDone=i=>!!O.S.done[ids[i]];let now=ids.findIndex((_,i)=>!isDone(i));if(now<0)now=ids.length;
 const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="ok-'),own=s=>s.replace(/url\(#hs-/g,'url(#ok-');
 const q=i=>`M${X(i)} ${Y}h${P}l${SH} ${-D}h${-P}z`;

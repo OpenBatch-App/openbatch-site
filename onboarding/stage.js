@@ -37,7 +37,7 @@ const box=h('div',{className:'oo-box'}),status=h('p',{className:'oo-status',role
 const said=t=>{status.innerHTML=t};
 /* a list where one item is open at a time */
 function list(names,bodies,pick,o={}){const ul=h(o.ol?'ol':'ul',{className:'oo-list'+(o.ol?' num':'')}),li=names.map((n,i)=>{const id='oo-b'+i,b=h('button',{type:'button',className:'oo-li','aria-expanded':'false','aria-controls':id,on:()=>pick(b.getAttribute('aria-expanded')==='true'&&o.shut?-1:i)},h('span',{},n)),d=h('div',{id,html:bodies[i],hidden:true}),r=h('li',{},b,d);ul.append(r);return{r,b,d}});
- return{ul,li,open(i){li.forEach((x,j)=>{x.b.setAttribute('aria-expanded',j===i);x.d.hidden=j!==i;x.r.classList.toggle('on',j===i)})}}}
+ return{ul,li,open(i){li.forEach((x,j)=>{x.b.setAttribute('aria-expanded',j===i);x.d.hidden=j!==i;x.r.classList.toggle('on',j===i)});if(i>=0)requestAnimationFrame(()=>{if(panel.scrollHeight<=panel.clientHeight+2)return;const a=panel.getBoundingClientRect(),b=li[i].r.getBoundingClientRect();if(b.bottom>a.bottom-96)panel.scrollTop+=b.bottom-a.bottom+96;else if(b.top<a.top)panel.scrollTop+=b.top-a.top-12})}}}
 const go2=(t,on,c='lime')=>h('button',{type:'button',className:'btn '+c+' oo-go',textContent:t,on});
 const back=go2('See the whole picture',()=>select(-1),'line');
 let select=()=>{};
