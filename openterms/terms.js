@@ -7,7 +7,7 @@
 const $=id=>document.getElementById(id),az=$('otAz'),form=$('otForm');if(!az||!form||!window.OBform||!OBform.general){document.documentElement.classList.remove('ot-js');return}
 const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(prefers-reduced-motion: reduce)'),CAP=60,PAGE=120;
 const areas=JSON.parse(az.dataset.areas),fmt=n=>n.toLocaleString('en-US');
-const terms=[...az.querySelectorAll('li')].map((li,n)=>({li,n,id:li.dataset.i,term:li.firstChild.firstChild.textContent.trim(),a:+li.dataset.a,area:areas[+li.dataset.a],also:li.dataset.w||'',slug:li.id.slice(5),...(d=>d?{s:li.querySelector('.ot-m').classList[1],mark:li.querySelector('.ot-m'),pub:'p' in d.dataset,def:d.querySelector('p').textContent,from:[...d.querySelectorAll('small a')]}:{s:'',def:''})(li.querySelector('.ot-pre'))}));
+const terms=[...az.querySelectorAll('li')].map((li,n)=>({li,n,id:li.dataset.i,term:li.firstChild.firstChild.textContent.trim(),a:+li.dataset.a,area:areas[+li.dataset.a],also:li.dataset.w||'',slug:li.id.slice(5),...(d=>d?{s:li.querySelector('.ot-m:not(.src)').classList[1],marks:[...li.querySelectorAll('.ot-m')],pub:'p' in d.dataset,def:d.querySelector('p').textContent,from:[...d.querySelectorAll('small a')]}:{s:'',def:''})(li.querySelector('.ot-pre'))}));
 const byId=new Map(terms.map(t=>[t.id,t])),bySlug=new Map(terms.map(t=>[t.slug,t]));
 
 /* ---------- search ---------- */
@@ -26,7 +26,7 @@ const groups=[...az.querySelectorAll('.az-s')].map(s=>({s,id:s.id,l:s.querySelec
 let area=-1,at=0,full=false;const hits=$('otHits');
 if(!reduce.matches)import(here+'vendor/auto-animate.min.js').then(({default:auto})=>auto(hits,{duration:220})).catch(()=>{});
 /* the topic and status menus are Basecoat's select (vendor/): each fires "change" with its value */
-const chosen=id=>{const e=$(id);return e?e.querySelector('input').value:''},shown=t=>{const w=chosen('otShow');return !w||(w==='awaiting'?!t.s:t.s===w)};
+const chosen=id=>{const e=$(id);return e?e.querySelector('input').value:''},shown=t=>{const w=chosen('otShow');return !w||(w==='awaiting'?!t.s:t.s===w||(t.li.dataset.b||'').split(' ').includes(w))};
 ['otTopic','otShow'].forEach(id=>{const e=$(id);if(e)e.addEventListener('change',()=>{const v=chosen('otTopic');area=v===''?-1:+v;full=false;e.classList.toggle('set',chosen(id)!=='');draw()})});
 const reset=()=>['otTopic','otShow'].forEach(id=>{if(chosen(id)!=='')$(id).select('')});
 $('otClear').addEventListener('click',()=>{reset();$('otQ').focus({preventScroll:true})});
@@ -73,7 +73,7 @@ function meaning(t){const d=$('otCardD'),s=document.createElement('span');d.repl
   if(t.from.length){const p=document.createElement('p');p.className='ot-aif';p.append(t.from.length>1?'Sources: ':'Source: ');t.from.forEach((a,i)=>{if(i)p.append(', ');p.append(a.cloneNode(true))});d.append(p)}}
  else if(t.s){const a=document.createElement('a');a.href='/terms/'+t.slug+'/';a.textContent='Sources and history';d.append(a)}
  $('otCardGo').textContent=act(t);if(window.OTcommunity)OTcommunity.mount($('otCom'),{id:t.id,term:t.term,def:t.def})}
-function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;if(t.s)$('otCardT').append(' ',t.mark.cloneNode(true));$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;$('otCardCopy').textContent='Copy link';meaning(t);
+function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;if(t.s)t.marks.forEach(m=>$('otCardT').append(' ',m.cloneNode(true)));$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;$('otCardCopy').textContent='Copy link';meaning(t);
  const seen=new Set([t.id]),near=[];for(const w of cut(t.term).filter(w=>w.length>3).sort((a,b)=>b.length-a.length))for(const i of find(w).ids){if(near.length>4)break;if(!seen.has(i)){seen.add(i);near.push(byId.get(i))}}
  const box=$('otNear');box.replaceChildren();if(near.length){const h=document.createElement('span');h.textContent='Related words';box.append(h);near.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x.term;b.addEventListener('click',()=>open(x));box.append(b)})}
  $('otPrev1').disabled=!t.n;$('otNext1').disabled=t.n===terms.length-1;history.replaceState(null,'','#term-'+t.slug);if(!dlg.open)dlg.showModal();else dlg.scrollTop=0;
