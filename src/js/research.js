@@ -23,12 +23,6 @@ const qHref=id=>'/research/questions/'+id+'/';
 const stageTag=k=>`<span class="rstage">${esc(R.stages[k]||k)}</span>`;
 const verTag=k=>`<span class="rver ${k}">${flg(R.verification[k]||k)}</span>`;
 const crumb=a=>`<nav class="rcrumb" aria-label="Breadcrumb"><ol>${a.map(([h,l],i)=>i<a.length-1?`<li><a href="${h}">${esc(l)}</a></li>`:`<li aria-current="page">${esc(l)}</li>`).join('')}</ol></nav>`;
-const SUB={Research:[['/research/','Overview','overview'],['/research/programs/','Programs','programs'],['/research/questions/','OpenQuestions','questions'],['/research/library/','OpenLibrary','library'],['/research/publications/','Publications','publications'],['/research/opportunities/','Opportunities','opportunities']],
- 'Materials and technology':[['/research/binders/','OpenBinder','binders'],['/open-scm/','OpenSCM','scm'],['/open-materials/','OpenMaterials','materials'],['/products/','Production technology','production'],['/in-development/','In development','development']]};
-const subnav=cur=>{const [name,row]=Object.entries(SUB).find(([,r])=>r.some(x=>x[2]===cur));return `<nav class="rsub" aria-label="${name} sections"><div class="in">${row.map(([h,l,k])=>`<a href="${h}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('')}</div></nav>`};
-window.OBRPsub=subnav;
-/* pages written as plain HTML ask for the same row of links: <div data-rsub="binders"> */
-$$('[data-rsub]').forEach(e=>{e.outerHTML=subnav(e.dataset.rsub)});
 const legend=`<p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside each figure explains what we’re checking.</p>`;
 const libLink=id=>{const r=lib(id);return r?`<li><a href="${libHref(id)}">${esc(r.t)}</a> <span class="xs mut">${esc(id)} · ${esc((window.OBavail?window.OBavail(r)[1]:''))}</span></li>`:''};
 const qLink=id=>byQ[id]?`<li><a href="${qHref(id)}">${esc(byQ[id].title)}</a> <span class="xs mut">${id}</span></li>`:'';
@@ -88,7 +82,7 @@ function strengthChart(){const pts=['strength-day-7','strength-day-14-b','streng
 /* ---- views ---- */
 const prog=R.programs[0];
 function vPrograms(){
- return `${subnav('programs')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Programs']])}
+ return `<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Programs']])}
   <div class="eyebrow">Research Programs</div><h1 id="rpH" tabindex="-1">Discover. Validate. Share.</h1>
   <p class="lede">OpenBatch starts with a question crews and engineers encounter on a job. We review the research, document what happens during placement and share the results, including the questions still open.</p></div></div></section>
  <section class="band"><div class="in"><ol class="dvs">
@@ -100,7 +94,7 @@ function vPrograms(){
   <div class="themes">${R.themes.map(([t,tp,d])=>`<a class="rcard" href="/research/questions/?topic=${tp[0]}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="rmeta">${Q.filter(q=>q.topics.some(x=>tp.includes(x))).length} questions</span></a>`).join('')}</div>
  </div></section>`}
 function vProgram(anchor){const f={};
- return `${subnav('programs')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['/research/programs/','Programs'],['',prog.title]])}
+ return `<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['/research/programs/','Programs'],['',prog.title]])}
   <div class="fhero"><div><span class="rstage on-dark">${esc(prog.status)}</span><h1 id="rpH" tabindex="-1" style="margin-top:12px">${esc(prog.title)}</h1><p class="lede">${esc(prog.intro)}</p><p class="xs" style="opacity:.8">${esc(prog.statusNote)}</p>
    <div class="cta"><a class="btn lime" href="/research/programs/${prog.id}/#dashboard">Explore the questions</a><a class="btn line" href="/field/">View Point Edwards</a></div></div>
    <figure class="rphoto"><img src="/${prog.photo[0]}" alt="${esc(prog.photo[1])}"><figcaption>${esc(prog.photo[2])}</figcaption></figure></div></div></div></section>
@@ -120,13 +114,13 @@ function vProgram(anchor){const f={};
  <section class="band" aria-labelledby="h-part"><div class="in two"><div><h2 id="h-part">Participate</h2><p><b>${esc(R.opportunities[0].id)} · ${esc(R.opportunities[0].title)}</b></p><p class="sm">${esc(R.opportunities[0].statusNote)}</p><div class="cta"><a class="btn dark" href="/research/opportunities/OB-RO-001/">Read the proposed study</a><a class="btn line" href="/get-involved/?for=data&ref=OB-RO-001#join">Discuss this study</a></div></div>
   <div class="panel"><h3>Record history</h3>${prog.history.map(([d,t,s])=>`<p class="sm"><b>${esc(d)}</b> ${esc(t)} <span class="mut">Basis: ${esc(s)}.</span></p>`).join('')}<p class="sm">Technical review: ${reviewed(prog.reviewed)}.</p><p class="sm">Found an error? <a href="/get-involved/?for=data#join">Report a correction</a> and name the question ID.</p></div></div></section>`}
 function vQuestions(){const f={};
- return `${subnav('questions')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','OpenQuestions']])}<div class="eyebrow">Research status</div><h1 id="rpH" tabindex="-1">OpenQuestions</h1><p class="lede">Every open research question, with its current finding or plan, its stage and the state of the evidence.</p></div></div></section>
+ return `<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','OpenQuestions']])}<div class="eyebrow">Research status</div><h1 id="rpH" tabindex="-1">OpenQuestions</h1><p class="lede">Every open research question, with its current finding or plan, its stage and the state of the evidence.</p></div></div></section>
  <section class="band"><div class="in">${dashHTML('all',f)}</div></section>`}
 function vQuestion(id){const x=byQ[id];
- if(!x){return `${subnav('questions')}<section class="band"><div class="in">${crumb([['/research/','Research'],['/research/questions/','OpenQuestions'],['','Not found']])}<h1 id="rpH" tabindex="-1">Question not found</h1><p>No research question has the ID “${esc(id)}”. <a href="/research/questions/">See all questions</a>.</p></div></section>`}
+ if(!x){return `<section class="band"><div class="in">${crumb([['/research/','Research'],['/research/questions/','OpenQuestions'],['','Not found']])}<h1 id="rpH" tabindex="-1">Question not found</h1><p>No research question has the ID “${esc(id)}”. <a href="/research/questions/">See all questions</a>.</p></div></section>`}
  const op=x.opportunity&&R.opportunities.find(o=>o.id===x.opportunity);
  const blk=(h,b)=>`<section class="qsec"><h2>${h}</h2>${b}</section>`;
- return `${subnav('questions')}<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/programs/'+x.program+'/',prog.title],['',x.id]])}
+ return `<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/programs/'+x.program+'/',prog.title],['',x.id]])}
   <div class="qv-id">${x.id} · ${x.topics.map(t=>esc(T[t][1])).join(' · ')}</div><h1 id="rpH" tabindex="-1">${esc(x.title)}</h1>
   <p class="qans">${flg(x.answer)}</p>
   <dl class="qmeta"><div><dt>Stage</dt><dd>${stageTag(x.stage)}</dd></div><div><dt>Evidence status</dt><dd>${verTag(x.verification)} · ${esc(R.evidence[x.evidence])}</dd></div><div><dt>Current finding or plan</dt><dd>${flg(fill(x.display))}</dd></div><div><dt>Last reviewed</dt><dd>${reviewed(x.lastReviewed)}</dd></div></dl>
@@ -145,7 +139,7 @@ function vQuestion(id){const x=byQ[id];
  </div></section>`}
 function vBinder(id){const b=R.binders.find(x=>x.id===id);if(!b)return '';
  const grp=(h,ids)=>`<h3>${h}</h3><ul class="sm">${ids.map(libLink).join('')||'<li>None linked yet.</li>'}</ul>`;
- return `${subnav('binders')}<section class="band qhead"><div class="in">${crumb([['/research/binders/','OpenBinder'],['',b.title]])}
+ return `<section class="band qhead"><div class="in">${crumb([['/research/binders/','OpenBinder'],['',b.title]])}
   <div class="qv-id">${esc(b.kind)} · ${esc(b.status)}</div><h1 id="rpH" tabindex="-1">${esc(b.title)}</h1><p class="qans">${esc(b.identity)}</p>
   <h2 style="font-size:20px">Identity and aliases</h2><ul>${b.aliases.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>${legend}</div></section>
  <section class="band" style="padding-top:8px"><div class="in"><div class="bgrid">${b.sections.map(([h,t,k])=>`<section class="bsec ${k}"><h2>${esc(h)}</h2><p>${flg(fill(t))}</p></section>`).join('')}</div>
@@ -153,11 +147,11 @@ function vBinder(id){const b=R.binders.find(x=>x.id===id);if(!b)return '';
   <div class="panel"><h3>Questions about this binder</h3><ul class="sm">${b.questions.map(qLink).join('')}</ul><p class="sm"><a href="/research/questions/?binder=${b.id}">All questions for this binder →</a></p>
    <h3 style="margin-top:28px">Related on OpenBinder</h3><ul class="sm"><li><a href="/research/binders/supersulfated-cement/">Supersulfated cement</a></li><li><a href="/research/binders/sulfate-activated/">Sulfate-activated binders</a></li><li><a href="/research/binders/slag-cement/">Slag cement</a></li></ul><p class="sm">These are related technologies, not descriptions of this product. <a href="/research/binders/">See all eleven binders</a></p></div></div></div></section>`}
 function vOpps(){
- return `${subnav('opportunities')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Opportunities']])}<div class="eyebrow">Research Opportunities</div><h1 id="rpH" tabindex="-1">Research opportunities</h1><p class="lede">Studies where outside expertise could help. Only approved calls are shown as open; there are no open calls right now.</p></div></div></section>
+ return `<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Opportunities']])}<div class="eyebrow">Research Opportunities</div><h1 id="rpH" tabindex="-1">Research opportunities</h1><p class="lede">Studies where outside expertise could help. Only approved calls are shown as open; there are no open calls right now.</p></div></div></section>
  <section class="band"><div class="in"><h2 style="margin-bottom:18px">Proposed studies</h2><div class="themes">${R.opportunities.map(o=>`<a class="rcard" href="/research/opportunities/${o.id}/"><span class="li">${o.id} · ${esc(o.statusLabel)}</span><h3>${esc(o.title)}</h3><p>${esc(o.question)}</p></a>`).join('')}</div>
   <p class="sm" style="margin-top:24px">Have a technology or a study of your own in mind? <a href="/get-involved/?for=technology#join">Submit a technology</a>.</p></div></section>`}
 function vOpp(id){const o=R.opportunities.find(x=>x.id===id);if(!o)return vOpps();const open=o.status==='recruiting';
- return `${subnav('opportunities')}<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/opportunities/','Opportunities'],['',o.id]])}
+ return `<section class="band qhead"><div class="in">${crumb([['/research/','Research'],['/research/opportunities/','Opportunities'],['',o.id]])}
   <div class="qv-id">${o.id} · ${esc(o.statusLabel)}</div><h1 id="rpH" tabindex="-1">${esc(o.title)}</h1><p class="qans">${esc(o.statusNote)}</p></div></section>
  <section class="band" style="padding-top:8px"><div class="in qbody">
   <section class="qsec"><h2>Question</h2><p>${esc(o.question)}</p></section>
@@ -170,7 +164,7 @@ function vPubs(){
  const status=r=>window.OBavail?window.OBavail(r)[1]:'',planned=r=>/not written yet/.test(status(r)),all=LIB();
  const notes=all.filter(r=>r.c==='tn'||r.c==='meth'||r.id==='OB-DS-PE1'),articles=all.filter(r=>r.c==='ti'),later=articles.filter(planned);
  const card=r=>{const qs=informs(r.id);return `<a class="rcard" href="${libHref(r.id)}"><span class="li">${esc(r.id)} · ${esc(r.kd||r.kind)}</span><h3>${esc(r.t)}</h3><p>${esc(r.ab.length>150?r.ab.slice(0,150).replace(/\s+\S*$/,'')+'…':r.ab)}</p><span class="rmeta">${esc(status(r))}${qs.length?' · informs '+qs.length+' question'+(qs.length>1?'s':''):''}</span></a>`};
- return `${subnav('publications')}<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Publications']])}<h1 id="rpH" tabindex="-1">Publications</h1><p class="lede">Technical Notes hold the formal evidence: methods, reports and data. Technical Insights are short articles in plain language.</p></div></div></section>
+ return `<section class="hero rhero"><div class="pad"><div class="in">${crumb([['/research/','Research'],['','Publications']])}<h1 id="rpH" tabindex="-1">Publications</h1><p class="lede">Technical Notes hold the formal evidence: methods, reports and data. Technical Insights are short articles in plain language.</p></div></div></section>
  <section class="band" id="notes"><div class="in"><h2>Technical Notes, methods and data</h2><div class="themes" style="margin-top:22px">${notes.map(card).join('')}</div>
   <h3 style="margin-top:36px">What a Technical Note contains</h3><p class="sm">Scope, material identity, methods, sampling and curing, individual results and variability, deviations, interpretation, limitations, dataset, revision and reviewer. A listing here does not mean the report may be distributed.</p></div></section>
  <section class="band" id="insights" style="background:var(--sf2)"><div class="in"><h2>Technical Insights</h2><p class="lede">${articles.length-later.length?'One article has a summary to read now. The rest are planned.':'These articles are planned.'}</p><div class="themes" style="margin-top:22px">${articles.filter(r=>!planned(r)).map(card).join('')}</div>
@@ -185,12 +179,11 @@ function render(){const box=$('#rpView');if(!box)return;
  wireDash();
  $$('#rpView [data-filt]').forEach(b=>b.onclick=()=>{$('#dTopic').value=b.dataset.filt;drawDash();$('#dashboard').scrollIntoView({block:'start'});$('#h-dash').focus({preventScroll:true})})}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-rpprint]'))return;const pa=document.getElementById('printArea');pa.dataset.custom='1';
- const v=$('#rpView').cloneNode(true);v.querySelectorAll('.rsub,.cta,nav.rcrumb').forEach(x=>x.remove());pa.innerHTML='<p style="font-size:10pt">OpenBatch · Research Programs · '+esc(location.pathname)+'</p>'+v.innerHTML;window.print()});
+ const v=$('#rpView').cloneNode(true);v.querySelectorAll('.cta,nav.rcrumb').forEach(x=>x.remove());pa.innerHTML='<p style="font-size:10pt">OpenBatch · Research Programs · '+esc(location.pathname)+'</p>'+v.innerHTML;window.print()});
 
 /* ---- links from other pages ---- */
 const strip=(sel,ids)=>{const el=document.querySelector(sel+' .in');if(el&&!el.querySelector('.rqlink'))el.insertAdjacentHTML('beforeend',`<p class="rqlink"><span>Research question${ids.length>1?'s':''}:</span> ${ids.map(i=>`<a href="${qHref(i)}">${esc(byQ[i].title)} <span class="xs">${i}</span></a>`).join(' ')}</p>`)};
 strip('#specimens',['OB-RQ-002','OB-RQ-010']);strip('#worktime',['OB-RQ-004']);strip('#monitoring',['OB-RQ-009']);strip('#carbon',['OB-RQ-008']);strip('#phase2',['OB-RQ-004','OB-RQ-006','OB-RQ-003']);
-if(!$('.rsub')){const rh=document.querySelector('[data-page="research"] .hero');rh&&rh.insertAdjacentHTML('afterend',subnav('overview'));const lp=document.querySelector('[data-page="library"]');lp&&lp.insertAdjacentHTML('afterbegin',subnav('library'))}
 render();
 }
 

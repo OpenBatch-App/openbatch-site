@@ -1,0 +1,23 @@
+/* The row of pills under the menu: every page in a section shows the section's other pages, with its own marked.
+   Each section's row is its "row" in src/_data/menu.json. A page belongs to the row with the longest matching address,
+   so a record such as /research/questions/OB-RQ-004/ marks OpenQuestions. The home page, search and 404 have no row. */
+const menu = require('../src/_data/menu.json');
+const esc = s => s.replace(/&/g, '&amp;');
+/* pages that sit under one in the row but have an address of their own */
+const UNDER = { '/site-reach/': '/widgets/' };
+const path = u => u.split('#')[0];
+
+const find = url => {
+  let best = null;
+  for (const m of menu) for (const r of m.row) if (!r[1].includes('#') && url.startsWith(r[1]) && (!best || r[1].length > best.at.length)) best = { m, at: r[1] };
+  return best;
+};
+/* a page in a section's menu must show that section's row */
+for (const m of menu) for (const l of m.links) if (find(path(l[1]))?.m !== m) throw new Error(`menu.json: ${l[1]} is in the ${m.name} menu but not in its row`);
+
+module.exports = (url, cls = 'rsub') => {
+  const hit = find(UNDER[url] || url);
+  if (!hit) return '';
+  const links = hit.m.row.map(([name, to]) => `<a href="${to}"${to === hit.at ? ` aria-current="${to === url ? 'page' : 'true'}"` : ''}>${esc(name)}</a>`).join('');
+  return `<nav class="${cls}" aria-label="${esc(hit.m.name)} pages"><div class="in">${links}</div></nav>`;
+};

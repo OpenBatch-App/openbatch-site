@@ -149,6 +149,7 @@ ul{margin:0;padding-left:20px;max-width:66ch}li+li{margin-top:10px}
 <body>
 <header><div class="in">
 <div class="top"><a href="../"><img src="../map/logo.svg" width="158" height="40" alt="OpenBatch home"></a><!--site-menu--></div>
+<!--site-row-->
 <h1>OpenBatch facts and sources</h1>
 <p>${esc(out.summary)} This page lists what can be said about that work today, for people and for AI assistants.</p>
 <p class="meta">Checked against openbatch.app on ${day(out.checked)}. Next check due ${day(out.recheckBy)}. <a href="../data/catalog.json">Data file (JSON)</a></p>

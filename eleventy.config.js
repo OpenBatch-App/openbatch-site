@@ -3,6 +3,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const prerender = require('./tools/prerender.js');
 const siteMenu = require('./tools/site-menu.js');
+const sectionRow = require('./tools/section-row.js');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'field-app', 'packets',
@@ -13,6 +14,7 @@ module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
   config.addPassthroughCopy({ 'src/css/site.css': 'assets/site.css', 'src/js/scorecard.js': 'assets/scorecard.js' });
   config.addWatchTarget('src/js');
+  config.addFilter('sectionRow', url => sectionRow(url));
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;

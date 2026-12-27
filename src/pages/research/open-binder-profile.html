@@ -7,7 +7,6 @@ scripts: ["scm-lens/load.js", "binder-lab/load.js"]
 eleventyComputed: { title: "{{ b.title | safe }}", description: "{{ b.description | safe }}" }
 ---
 {% macro refs(list) %}{% for n in list %}<a class="sc-ref" href="#source-{{ n }}" aria-label="Source {{ n }}">{{ n }}</a>{% endfor %}{% endmacro %}
-<div data-rsub="binders"></div>
 <section class="hero" aria-labelledby="h-bp">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
   <div class="fhero">

@@ -1,12 +1,13 @@
 /* Opens the built site in a real browser at three sizes and checks what the build can't see: accessibility rules (axe-core),
    pages wider than the screen, scripts that fail, and the ways through the menu. Nothing is sent: only _site/ is reachable.
-   Run "npm run build" first, then "npm run check". Set CHROME to a browser's path if Chrome isn't installed. */
+   Run "npm run build" first, then "npm run check". "npm run check pages" or "npm run check ways" runs half of it. Set CHROME to a browser's path if Chrome isn't installed. */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright-core';
 const need = createRequire(import.meta.url), axe = fs.readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8'), menu = need('../src/_data/menu.json');
+const part = process.argv[2];
 const OUT = path.join(import.meta.dirname, '..', '_site');
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4' };
 const server = http.createServer((q, r) => {
@@ -40,15 +41,17 @@ const visit = async (c, url, width) => {
   for (const v of found.violations) say(`${v.id} (${v.impact}): ${v.help}, ${v.nodes.length} place${v.nodes.length > 1 ? 's' : ''}, first ${v.nodes[0].target.join(' ')}`);
   await p.close();
 };
-await Promise.all([[390, 844], [768, 1024], [1440, 900]].map(async ([w, h]) => { const c = await context(w, h), left = [...pages]; await Promise.all([1, 2].map(async () => { while (left.length) await visit(c, left.shift(), w) })); await c.close() }));
+if (part !== 'ways') await Promise.all([[390, 844], [768, 1024], [1440, 900]].map(async ([w, h]) => { const c = await context(w, h), left = [...pages]; await Promise.all([1, 2].map(async () => { while (left.length) await visit(c, left.shift(), w) })); await c.close() }));
 
 /* the ways through the site */
-const step = async (name, width, url, run) => { const c = await context(width, 900), p = await c.newPage(); try { await p.goto(at + url); await p.waitForTimeout(400); if (!await run(p)) bad.push(`${name}  didn't work`) } catch (e) { bad.push(`${name}  ${e.message.split('\n')[0]}`) } await c.close() };
+const step = async (name, width, url, run) => { if (part === 'pages') return; const c = await context(width, 900), p = await c.newPage(); try { await p.goto(at + url); await p.waitForTimeout(400); if (!await run(p)) bad.push(`${name}  didn't work`) } catch (e) { bad.push(`${name}  ${e.message.split('\n')[0]}`) } await c.close() };
 await step('A menu panel opens with the Tab key and Escape closes it', 1440, '/', async p => {
   const panel = p.locator('.links .dd .ddm').first(); await p.locator('.links .dd > a').first().focus();
   const open = await panel.isVisible(); await p.keyboard.press('Escape'); return open && !await panel.isVisible() });
 await step('The phone menu reaches OpenBinder', 390, '/', async p => {
   await p.click('#menuBtn'); await p.click('.drawer summary:has-text("Materials")'); await p.click('.drawer a[href="/research/binders/"]'); await p.waitForURL('**/research/binders/'); return true });
+for (const [url, pill] of [...menu.flatMap(m => m.row.filter(r => !r[1].includes('#')).map(r => [r[1], r[0]])), ['/site-reach/', 'OpenWidgets'], ['/calendar/past/', 'OpenCalendar'], ['/research/questions/OB-RQ-004/', 'OpenQuestions']])
+  await step(`The row under the menu marks "${pill}" on ${url}`, 390, url, p => p.evaluate(t => { const rows = document.querySelectorAll('.rsub,.smr'), on = [...document.querySelectorAll(':is(.rsub,.smr) [aria-current]')], b = on[0].getBoundingClientRect(); return rows.length === 1 && on.length === 1 && on[0].textContent === t && b.top < 160 && b.left >= 0 && b.right <= innerWidth }, pill));
 await step('The skip link moves to the page', 1440, '/research/', async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'main') });
 for (const cat of await (async () => { const p = await browser.newPage(); await p.goto(at + '/get-involved/'); const v = await p.$$eval('#f-cat option', o => o.map(x => x.value).filter(Boolean)); await p.close(); return v })())
   await step(`The form opens on "${cat}" from a link`, 1440, `/get-involved/?for=${cat}#join`, p => p.evaluate(c => document.getElementById('f-cat').value === c, cat));
@@ -61,4 +64,4 @@ await step('A link into the platform opens that view', 1440, '/platform/#lab', a
 
 await browser.close(); server.close();
 if (bad.length) { console.error(`${bad.length} problems in the browser check:\n - ` + bad.join('\n - ')); process.exit(1) }
-console.log(`Checked ${pages.length} pages at 3 sizes: no accessibility rule broken, nothing wider than the screen, no failed scripts.`);
+console.log(part === 'ways' ? 'The ways through the site work.' : `Checked ${pages.length} pages at 3 sizes: no accessibility rule broken, nothing wider than the screen, no failed scripts.`);
