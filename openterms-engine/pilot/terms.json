@@ -1,0 +1,302 @@
+[
+ {
+  "id": "CL-0243",
+  "term": "Slump",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "known standard term"
+ },
+ {
+  "id": "CL-0442",
+  "term": "Water-cement ratio",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "easily confused pair"
+ },
+ {
+  "id": "CL-0252",
+  "term": "Water-cementitious materials ratio",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "easily confused pair, abbreviation"
+ },
+ {
+  "id": "CL-0240",
+  "term": "Bleeding",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "more than one meaning"
+ },
+ {
+  "id": "CL-1184",
+  "term": "Laitance",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "field term"
+ },
+ {
+  "id": "CL-0251",
+  "term": "Cold joint",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "field term"
+ },
+ {
+  "id": "CL-0248",
+  "term": "Curing",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "more than one meaning"
+ },
+ {
+  "id": "CL-0586",
+  "term": "Bull float",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "tool"
+ },
+ {
+  "id": "CL-1182",
+  "term": "Honeycombing",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "field term"
+ },
+ {
+  "id": "CL-1187",
+  "term": "Crazing",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "known standard term"
+ },
+ {
+  "id": "CL-0727",
+  "term": "Bugholes",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "field slang"
+ },
+ {
+  "id": "CL-0519",
+  "term": "Harsh mixture",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "field term"
+ },
+ {
+  "id": "CL-0649",
+  "term": "Heat of hydration",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "known standard term"
+ },
+ {
+  "id": "CL-0779",
+  "term": "Development length",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "structural term"
+ },
+ {
+  "id": "CL-1000",
+  "term": "Double tee",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "short form with other uses"
+ },
+ {
+  "id": "CL-1052",
+  "term": "Tining",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "field term"
+ },
+ {
+  "id": "CL-1208",
+  "term": "Rebound hammer",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "more than one meaning of rebound"
+ },
+ {
+  "id": "CL-0337",
+  "term": "Controlled low-strength material",
+  "discipline": "Concrete, structures & fieldwork",
+  "why": "abbreviation in use"
+ },
+ {
+  "id": "CL-0009",
+  "term": "Alite",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "cement chemistry"
+ },
+ {
+  "id": "CL-0038",
+  "term": "Clinker",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "more than one industry uses it"
+ },
+ {
+  "id": "CL-0075",
+  "term": "Fly ash",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "known standard term"
+ },
+ {
+  "id": "CL-0176",
+  "term": "Slag cement",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "several names for one material"
+ },
+ {
+  "id": "CL-0237",
+  "term": "High-range water reducer",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "abbreviation, several names"
+ },
+ {
+  "id": "CL-1817",
+  "term": "Calcium silicate hydrate",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "cement chemistry"
+ },
+ {
+  "id": "CL-1853",
+  "term": "Pozzolanic reaction",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "cement chemistry"
+ },
+ {
+  "id": "CL-1925",
+  "term": "Stickiness",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "field term with no test"
+ },
+ {
+  "id": "CL-1757",
+  "term": "Foam index",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "narrow test term"
+ },
+ {
+  "id": "CL-1825",
+  "term": "AFm phase",
+  "discipline": "Cement chemistry & admixtures",
+  "why": "cement chemistry abbreviation"
+ },
+ {
+  "id": "CL-0028",
+  "term": "Burner management system (BMS)",
+  "discipline": "Plant, silos & logistics",
+  "why": "abbreviation with other uses"
+ },
+ {
+  "id": "CL-1489",
+  "term": "Bucket elevator",
+  "discipline": "Plant, silos & logistics",
+  "why": "equipment"
+ },
+ {
+  "id": "CL-1293",
+  "term": "Kiln feed",
+  "discipline": "Plant, silos & logistics",
+  "why": "process term"
+ },
+ {
+  "id": "CL-1307",
+  "term": "False air",
+  "discipline": "Plant, silos & logistics",
+  "why": "plant jargon"
+ },
+ {
+  "id": "CL-0153",
+  "term": "Ring formation",
+  "discipline": "Plant, silos & logistics",
+  "why": "plant jargon"
+ },
+ {
+  "id": "CL-0227",
+  "term": "Arching",
+  "discipline": "Plant, silos & logistics",
+  "why": "more than one meaning"
+ },
+ {
+  "id": "CL-1335",
+  "term": "Refuse-derived fuel",
+  "discipline": "Plant, silos & logistics",
+  "why": "abbreviation in use"
+ },
+ {
+  "id": "CL-1601",
+  "term": "Detention charge",
+  "discipline": "Plant, silos & logistics",
+  "why": "logistics, edge of scope"
+ },
+ {
+  "id": "CL-2421",
+  "term": "Backer rod",
+  "discipline": "Joints, sealants & waterproofing",
+  "why": "field term"
+ },
+ {
+  "id": "CL-2355",
+  "term": "Movement joint",
+  "discipline": "Joints, sealants & waterproofing",
+  "why": "terms differ by country"
+ },
+ {
+  "id": "CL-2380",
+  "term": "Hourglass profile",
+  "discipline": "Joints, sealants & waterproofing",
+  "why": "visual jargon"
+ },
+ {
+  "id": "CL-2420",
+  "term": "Coalescence",
+  "discipline": "Joints, sealants & waterproofing",
+  "why": "general science word"
+ },
+ {
+  "id": "CL-2520",
+  "term": "Hydrophilic waterstop",
+  "discipline": "Joints, sealants & waterproofing",
+  "why": "product type"
+ },
+ {
+  "id": "CL-2605",
+  "term": "Pot life",
+  "discipline": "Joints, sealants & waterproofing",
+  "why": "product term"
+ },
+ {
+  "id": "CL-0255",
+  "term": "Shotcrete rebound",
+  "discipline": "Shotcrete & ground support",
+  "why": "one word, several meanings"
+ },
+ {
+  "id": "CL-1976",
+  "term": "Dry-mix shotcrete",
+  "discipline": "Shotcrete & ground support",
+  "why": "several names for one method"
+ },
+ {
+  "id": "CL-2091",
+  "term": "Scratch coat",
+  "discipline": "Shotcrete & ground support",
+  "why": "borrowed from plastering"
+ },
+ {
+  "id": "CL-2296",
+  "term": "Weep hole",
+  "discipline": "Shotcrete & ground support",
+  "why": "used in several trades"
+ },
+ {
+  "id": "CL-2251",
+  "term": "Overbreak",
+  "discipline": "Shotcrete & ground support",
+  "why": "tunneling term"
+ },
+ {
+  "id": "CL-0271",
+  "term": "Environmental product declaration",
+  "discipline": "Carbon & circular materials",
+  "why": "abbreviation, defined by a standard"
+ },
+ {
+  "id": "CL-0275",
+  "term": "Global warming potential",
+  "discipline": "Carbon & circular materials",
+  "why": "abbreviation, defined by a standard"
+ },
+ {
+  "id": "CL-2907",
+  "term": "Carbon neutrality",
+  "discipline": "Carbon & circular materials",
+  "why": "disputed term"
+ }
+]

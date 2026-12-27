@@ -7,7 +7,7 @@ const siteMenu = require('./tools/site-menu.js');
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'img', 'media', 'catalog', 'map', 'platform', 'field-app', 'packets',
   'assist-scene', 'capacity-scene', 'cold-scene', 'cornerstone-scene', 'epd-assist', 'explain-scene', 'field-guide', 'glasses-scene', 'grant-scene', 'home-scene', 'learn-scene', 'merch-zoom', 'opening', 'products-3d',
-  'questions-scene', 'openterms', 'opencalendar', 'film-theater', 'results-scene', 'route-scene', 'scene-fx', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'field-photos', 'footer-menu'];
+  'questions-scene', 'openterms', 'opencalendar', 'film-theater', 'results-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'field-photos', 'footer-menu'];
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
@@ -27,5 +27,6 @@ module.exports = config => {
     /* pages with a layout of their own still get the site's menu */
     for (const app of ['map', 'platform', 'catalog']) siteMenu(`${dir.output}/${app}/index.html`, `/${app}/`);
   });
-  return { dir: { input: 'src', output: '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
+  /* the practice copy of OpenTerms is built apart, so sample definitions never reach _site */
+  return { dir: { input: 'src', output: process.env.OPENTERMS_PRACTICE ? 'openterms-engine/.local/site' : '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
 };
