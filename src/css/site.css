@@ -1702,5 +1702,6 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 .as-tabs{display:grid;grid-template-columns:1.35fr 1fr 1fr}.as-tabs button{min-height:52px;padding:8px 10px;border:0;border-top:4px solid #24504A;background:none;color:#C9D6D1;font:600 15px/1.25 "Noto Sans",Arial,sans-serif;cursor:pointer}.as-tabs button+button{border-left:1px solid #24504A}
 .as-tabs button:hover{color:#fff}.as-tabs button[aria-pressed=true]{border-top-color:var(--lime);background:#174A3F;color:#fff}.as-tabs button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}@media(max-width:1200px){.as-tabs button{font-size:14px;padding-inline:6px}}
 @media(min-width:760px){.as-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-@media(min-width:760px) and (max-width:1000px){.as-hero h1{font-size:36px}.as-hero .lede{font-size:18px}}
+@media(max-width:759px){.as-hero h1{font-size:min(9.2vw,44px)}}
+@media(min-width:760px) and (max-width:1000px){.as-hero h1{font-size:clamp(30px,4vw,38px)}.as-hero .lede{font-size:18px}}
 @media print{.as-view .pausebtn{display:none}}
