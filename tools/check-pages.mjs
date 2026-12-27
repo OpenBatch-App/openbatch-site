@@ -35,8 +35,8 @@ const visit = async (c, url, width) => {
   const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 0) say(`is ${wide}px wider than the screen`);
   await p.evaluate(axe);
-  /* left out on purpose: the big faded numerals on Speaking are decoration, and the calendar's "Jan 9" buttons are read as "January 2027, 9 events" */
-  const found = await p.evaluate(() => axe.run({ exclude: [['.ap-no'], ['#ocMonths']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], resultTypes: ['violations'] }));
+  /* left out on purpose: the big faded numerals on Speaking are decoration, and the two calendars' "Jan 9" month buttons are read as "January 2027, 9 events" */
+  const found = await p.evaluate(() => axe.run({ exclude: [['.ap-no'], ['#ocMonths'], ['#opMonths']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], resultTypes: ['violations'] }));
   for (const v of found.violations) say(`${v.id} (${v.impact}): ${v.help}, ${v.nodes.length} place${v.nodes.length > 1 ? 's' : ''}, first ${v.nodes[0].target.join(' ')}`);
   await p.close();
 };
