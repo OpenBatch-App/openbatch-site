@@ -1,15 +1,15 @@
 ---
 permalink: "/onboarding/record/"
 section: "open-onboarding"
-title: "Your OpenOnboarding Learning Record"
-description: "See which OpenOnboarding lessons you’ve finished, add your name and print a record for your supervisor. It stays in your browser and isn’t a certification."
+title: "Your Onboarding Learning Record"
+description: "See which Onboarding lessons you’ve finished, add your name and print a record for your supervisor. It stays in your browser and isn’t a certification."
 image: "/onboarding/stills/whats-next.jpg"
 scripts: ["home-scene/scene.js", "onboarding/kit.js", "onboarding/scenes/sign.js", "onboarding/course.js", "onboarding/kit-page.js"]
 ---
 {% set c = onboarding %}
 <section class="hero oo-hero" aria-labelledby="h-or">
  <div class="pad"><div class="in">
-  <p class="oo-crumb"><a href="/onboarding/">OpenOnboarding</a><span>Learning record</span></p>
+  <p class="oo-crumb"><a href="/onboarding/">Onboarding</a><span>Learning record</span></p>
   <h1 id="h-or" tabindex="-1">Your learning record</h1>
   <p class="lede">Add your name, print it or save it as a PDF, and give it to whoever is showing you the ropes.</p>
  </div></div>
@@ -20,12 +20,13 @@ scripts: ["home-scene/scene.js", "onboarding/kit.js", "onboarding/scenes/sign.js
    <label class="oo-f" for="orName"><span>Your name</span><input id="orName" type="text" maxlength="60" autocomplete="name"></label>
    <label class="oo-f" for="orTeam"><span>Company or crew, if you like</span><input id="orTeam" type="text" maxlength="60" autocomplete="organization"></label>
    <p>This stays in your browser. Nobody at OpenBatch can see it.</p>
+   <p>Showing this to a supervisor? <a href="/onboarding/employers/">Employer Resources</a> has a first-week plan and a site sheet they can fill in for you.</p>
    <button class="btn dark" type="button" id="orPrint" hidden>Print or save as PDF</button>
    <button class="oo-clear" type="button" id="orClear" hidden>Clear my name and progress</button>
    <p role="status" id="orOk"></p>
   </div>
   <article class="oo-sheet" id="orSheet">
-   <header><b>OpenOnboarding learning record</b><span>openbatch.app/onboarding</span></header>
+   <header><b>OpenBatch Onboarding learning record</b><span>openbatch.app/onboarding</span></header>
    <p class="oo-who"><b id="orShow">Your name</b><span id="orShowT"></span></p>
    <p id="orSum">No lessons finished yet.</p>
    <ol class="oo-rows">{% for l in c.lessons %}<li data-id="{{ l.id }}"><span>{{ l.title }}</span><b>Not yet</b></li>{% endfor %}</ol>

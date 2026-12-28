@@ -10,7 +10,7 @@ const PAGES = {
   '/research/': 'Research', '/research/library/': 'Research', '/research/questions/': 'Research', '/research/programs/': 'Research', '/research/opportunities/': 'Research', '/research/publications/': 'Research',
   '/research/binders/': 'Material profiles', '/open-scm/': 'Material profiles', '/open-materials/': 'Materials and technology', '/products/': 'Technology', '/in-development/': 'In development',
   '/tools/': 'Tools', '/widgets/': 'Tools', '/site-reach/': 'Tool', '/terms/': 'Tool', '/calendar/': 'Tool', '/calendar/past/': 'Tool', '/epd-assist/': 'Tool · sample EPDs', '/washington-public-projects/': 'Guide',
-  '/onboarding/': 'Course for new hires', '/onboarding/employers/': 'For employers', '/onboarding/record/': 'Course for new hires', '/speaking/': 'Talks', '/videos/': 'Video', '/film/': 'Video', '/get-involved/': 'Get involved', '/open-grants/': 'Get involved', '/start/': 'Get involved'
+  '/onboarding/': 'Course for new hires', '/onboarding/employers/': 'Employer resources', '/onboarding/record/': 'Course for new hires', '/speaking/': 'Talks', '/videos/': 'Video', '/film/': 'Video', '/get-involved/': 'Get involved', '/open-grants/': 'Get involved', '/start/': 'Get involved'
 };
 const LIBRARY = { Results: 'Project record', Plan: 'Plan', Reference: 'Outside source', Visual: 'Graphic', Editorial: 'Article' };
 const STATUS = { planned: 'planned', review: 'in review', hold: 'not public yet' };
