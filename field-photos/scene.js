@@ -43,7 +43,7 @@ let i=0,t=0,old=-1,oldT=0,fade=1,stay=false,seen=false,held=false,raf=0,prev=0,g
 const covered=()=>home&&/\bob-(cover|opening)\b/.test(document.documentElement.className);
 const live=()=>seen&&!held&&!document.hidden&&!reduce.matches&&!covered();
 function words_(){const S=SHOTS[i];items.forEach((e,k)=>{const on=k===S.q;e.classList.toggle('on',on);e.querySelector('button').setAttribute(state,on)});
- words.forEach((w,k)=>w.classList.toggle('lit',k===LIT[S.q]));cap.textContent=figs[S.p].querySelector('figcaption').textContent;figs.forEach((e,k)=>e.classList.toggle('on',k===S.p));
+ words.forEach((w,k)=>w.classList.toggle('lit',k===LIT[S.q]));cap.innerHTML=figs[S.p].querySelector('figcaption').innerHTML;figs.forEach((e,k)=>e.classList.toggle('on',k===S.p));
  marks.innerHTML=S.marks.map(m=>`<span class="fp-mark${m[4]?' flip':''}"><i></i><b></b></span>`).join('');[...marks.children].forEach((e,k)=>e.querySelector('b').textContent=S.marks[k][3])}
 function go(n){if(n===i&&old<0&&t>0)return;const same=SHOTS[n].p===SHOTS[i].p&&(old<0||fade>=OUT);
  if(same)SHOTS[n].start=pose(i,t);else{delete SHOTS[n].start;

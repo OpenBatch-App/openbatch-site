@@ -7,6 +7,7 @@ const vm = require('vm');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const JS = path.join(__dirname, '..', 'src', 'js');
+const creditPhotos = require('./photo-credit.js');
 const files = require('../src/site-scripts.js');
 
 module.exports = (html, url) => {
@@ -36,6 +37,7 @@ module.exports = (html, url) => {
     keep.className = 'keep'; keep.textContent = tail.join(' ');
     end.data = (/^\s/.test(end.data) ? ' ' : '') + all.join(' ') + ' '; p.append(keep);
   }
+  creditPhotos(document);
   document.documentElement.removeAttribute('style');
   document.documentElement.dataset.built = '';
   const out = dom.serialize();

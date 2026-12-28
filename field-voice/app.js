@@ -36,7 +36,7 @@ const where = c => c?.trial_id ? M.findTrial(c.trial_id)?.name || c.trial_id : '
 
 // ---- screens -----------------------------------------------------------
 const V = {
-  start: () => `<div class="start"><div class="pic" role="img" aria-label="A crew screeding and edging a fresh concrete roadway">${S.logo || ''}</div>
+  start: () => `<div class="start"><div class="pic" role="img" aria-label="A crew screeding and edging a fresh concrete roadway">${S.logo || ''}<small>Photo: David Landrey / OpenBatch</small></div>
    <div class="txt"><h1 tabindex="-1">How did the concrete handle?</h1>
     <p class="lead">You worked with it, so you know things the lab doesn’t. Tell the people studying this mix.</p>
     <form data-form="code" novalidate style="display:grid;gap:12px"><label for="code">Code on the trial card<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SAMPLE-001" value="${esc(S.code || '')}" ${S.startError ? 'aria-describedby="code-bad" aria-invalid="true"' : ''}></label>
