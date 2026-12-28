@@ -7,7 +7,7 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "build": "eleventy && pagefind --site _site && node tools/check-site.js",
+    "build": "eleventy && pagefind --site _site && node tools/check-site.js && node --test tools/carbonlab.test.mjs",
     "start": "eleventy --serve --port=8000",
     "check": "node tools/check-pages.mjs",
     "check:glance": "node tools/check-glance.mjs",

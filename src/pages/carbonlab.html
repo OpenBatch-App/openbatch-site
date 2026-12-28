@@ -3,9 +3,9 @@ permalink: "/carbonlab/"
 section: "carbonlab"
 fullTitle: "CarbonLab | Concrete production, embodied carbon and LEED v5"
 title: "CarbonLab: Concrete production, embodied carbon and LEED v5"
-description: "Compare concrete delivery routes, model mixing-water weight and review the field records behind embodied carbon and LEED v5 documentation."
+description: "Find where on-site mixing and ready-mix have equal modeled carbon. Compare delivery routes, weigh mixing water and check what LEED v5 asks for."
 image: "/img/pe-blendplant.jpg"
-scripts: ["carbonlab/carbonlab.js", "carbonlab/compare.js"]
+scripts: ["carbonlab/carbonlab.js", "carbonlab/model.js", "carbonlab/compare.js"]
 methodChecked: "December 28, 2026"
 leedChecked: "December 28, 2026"
 credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercial-interiors/v5/mrpc182"
@@ -25,11 +25,11 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
   <h1 id="h-cl" tabindex="-1">Carbon<span>Lab</span></h1>
   <p class="cl-line">What goes into concrete matters. <span>Where it’s made matters, too.</span></p>
   <p class="lede">Could mixing beside the pour lower concrete’s carbon footprint? Follow the materials, the miles and the energy it takes to place one cubic yard.</p>
-  <div class="cta"><a class="btn lime" href="#routes">Compare the routes</a><a class="btn line" href="#compare">Check a route for LEED® v5</a></div>
+  <div class="cta"><a class="btn lime" href="#routes">Compare the routes</a><a class="btn line" href="#break-even">Find the break-even</a></div>
  </div></div></div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="#routes">Production routes</a><a href="#water">Water calculator</a><a href="#point-edwards">Point Edwards</a><a href="#ledger">Carbon Ledger</a><a href="#compare">LEED route check</a><a href="#leed">LEED v5 guide</a><a href="#sources">Methods and sources</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="#routes">Production routes</a><a href="#water">Water calculator</a><a href="#point-edwards">Point Edwards</a><a href="#ledger">Carbon Ledger</a><a href="#compare">Route comparison</a><a href="#break-even">Break-even</a><a href="#leed">LEED v5 guide</a><a href="#sources">Methods and sources</a></div></nav>
 
 <section class="band" id="routes" aria-labelledby="h-cl-routes">
  <div class="in">
@@ -66,6 +66,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
     <div id="clOut" role="status" aria-live="polite" aria-atomic="true"><p class="cl-big" id="clTons">125.1</p><p class="cl-unit" id="clUnit">US short tons of water supplied locally</p><p id="clGal">30,000 US gallons</p></div>
     <details><summary>Show the math</summary><p id="clMath">1,000 yd³ × 30 gal/yd³ × 100% × 8.34 lb/gal ÷ 2,000 lb/ton ≈ 125.1 short tons.</p><p>Using approximately 8.34 lb per US gallon and 2,000 lb per short ton. Results are rounded.</p></details>
     <p><b>Does that mean fewer trips, or less carbon?</b> Not by itself. A truck may still need to make the same trip. Check payload limits, freight routes and how the site gets its water before estimating fuel or emissions.</p>
+    <p><b>Would that change delivery emissions?</b> <a href="#break-even">Compare the routes →</a></p>
    </div>
   </div>
  </div>
@@ -105,67 +106,127 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
 
 <section class="band" id="compare" aria-labelledby="h-cl-cmp">
  <div class="in">
-  <div class="head"><div class="eyebrow">05 / LEED v5 route check</div><h2 id="h-cl-cmp">Which route could meet the LEED® v5 pilot credit?</h2><p class="lede">Compare ready-mix with on-site batching for the same pour. LEED scores the concrete, not the delivery method, but freight and fuel can still move the number.</p></div>
-  <noscript><p class="formnote">This comparison needs JavaScript. The credit’s requirements are listed in the guide below.</p></noscript>
+  <div class="head"><div class="eyebrow">05 / Route comparison</div><h2 id="h-cl-cmp">What changes between production and delivery?</h2><p class="lede">Compare ready-mix with on-site batching for the same pour. The answer can change with where you stop counting.</p></div>
+  <noscript><p class="formnote">The comparison needs JavaScript. With its starting numbers, ready-mix comes to 188.7 kg CO₂e per yd³ through production and 196.4 through delivery. On-site batching comes to 212.1 for both. Those numbers are illustrative.</p></noscript>
   <form id="clCmp" novalidate autocomplete="off" hidden>
-   <div class="cl-presets" role="group" aria-labelledby="cmTry"><span id="cmTry">Try an example</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Dry materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button></div>
+   <div class="cl-presets cm-cases" role="group" aria-labelledby="cmTry"><span id="cmTry">Try an example. It replaces every number and record you’ve entered.</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Dry materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button><button type="button" data-case="small" aria-pressed="false">30 yd³ pour</button><button type="button" data-case="large" aria-pressed="false">Large placement, 1,000 yd³</button><button type="button" data-case="same" class="cm-reset">Reset</button></div>
    <div class="ob-panel"><h3 class="ob-ph">The pour</h3><div class="form cm-shared">
     <label>Type of concrete<select id="cmUse"><option value="nonstructural">Nonstructural</option><option value="structural">Structural</option></select></label>
-    <label>Concrete installed (yd³)<input id="cmVol" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" value="100"></label>
-    <label>Specified strength<select id="cmPsi"><option>3,000 psi</option><option selected>4,000 psi</option><option>5,000 psi</option></select></label>
-    <label>Dry ingredients (short tons/yd³)<input id="cmTons" type="number" inputmode="decimal" min="0.5" max="4" step="any" value="1.87"></label>
+    <label>Concrete volume (yd³)<input id="cmVol" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" value="100"></label>
+    <label>Specified strength<select id="cmPsi"><option value="3000">3,000 psi</option><option value="4000" selected>4,000 psi</option><option value="5000">5,000 psi</option></select></label>
+    <label>Dry ingredients (short tons/yd³)<input id="cmTons" type="number" inputmode="decimal" min="0" max="4" step="any" value="1.87"></label>
     <label>Industry average for<select id="cmRegion"><option value="pnw">Pacific Northwest</option><option value="us">United States</option><option value="own">Another average</option></select></label>
     <label id="cmEdBox">NRMCA edition<select id="cmEd"><option value="2020">April 2020, linked by USGBC</option><option value="air">October 2026, air-entrained</option><option value="plain">October 2026, not air-entrained</option></select></label>
-    <label id="cmOwnBox" hidden>Average to beat (kg CO₂e/yd³)<input id="cmOwn" type="number" inputmode="decimal" min="1" max="2000" step="any" value="260"></label>
+    <label id="cmOwnBox" hidden>Average to compare with (kg CO₂e/yd³)<input id="cmOwn" type="number" inputmode="decimal" min="1" max="2000" step="any" value="260"></label>
    </div></div>
-   <p class="cm-say" id="cmSay" role="status" aria-live="polite" aria-atomic="true"></p>
-   <div id="cmResults"><p class="sm mut" id="cmLimit"></p>
+   <div class="cl-presets cm-views" role="group" aria-labelledby="cmStop"><span id="cmStop">Count up to</span><button type="button" data-view="production" aria-pressed="false">Production · A1–A3</button><button type="button" data-view="delivered" aria-pressed="true">Delivered · A1–A4</button><button type="button" data-view="placed" aria-pressed="false">Placed · A1–A5</button></div>
+   <p class="sm cm-warn"><b>Illustrative model, not an EPD.</b> The starting numbers are made up, except the NRMCA averages. Truck and diesel figures count CO₂ from burning fuel. They leave out making the fuel and other gases.</p>
+   <p class="cm-say" id="cmSay" aria-live="polite" aria-atomic="true"></p>
+   <div id="cmPlaced" class="panel" hidden><h3>Additional site records needed</h3><p>We can’t total either route through placement yet. Both need measured records for:</p><ul><li>Concrete produced, delivered and installed, in yd³</li><li>Pumping, buggies, placing and finishing energy</li><li>Washout, leftover concrete and waste hauling</li><li>Curing materials and any heating or protection</li></ul><p><a href="#ledger">Collect them in the Carbon Ledger →</a></p></div>
+   <div id="cmResults">
    <div class="cl-two cm-two">
-   <article class="panel cm-route">
+    <article class="panel cm-route">
     <p class="cl-tag">Route A</p><h3>Ready-mix</h3>
-    <div class="cm-out" id="cmA_out"><p class="cm-state" id="cmA_state"></p><p class="cm-big"><span id="cmA_total"></span> <small>kg CO₂e per yd³, A1–A3</small></p>
-     <div class="cm-track" aria-hidden="true"><i id="cmA_bar"></i><b id="cmA_mark"></b></div><p class="sm" id="cmA_gap"></p>
-     <ul class="cm-tests" id="cmA_tests"></ul></div>
-    <div class="form">
-     <label>Ingredients (kg CO₂e/yd³)<input id="cmA_a1" type="number" inputmode="decimal" min="0" max="2000" step="any" value="170"></label><label>Truck round trip (miles)<input id="cmA_trip" type="number" inputmode="decimal" min="0" max="1000" step="any" value="30"></label>
-     <label class="full ot-ok"><input type="checkbox" id="cmA_novel" checked><span>Uses a new binder, aggregate or manufacturing process</span></label>
-     <label class="full">Carbon record for this route<select id="cmA_proof"><option value="none">Nothing on file yet</option><option value="calc">Mix design checked with third-party factors</option><option value="epd">EPD or third-party verified LCA</option></select></label>
-    </div>
-    <details><summary>Change freight and fuel</summary><div class="form">
-     <label>Ingredient freight to plant (miles)<input id="cmA_miles" type="number" inputmode="decimal" min="0" max="5000" step="any" value="30"></label><label>Plant energy (kg CO₂e/yd³)<input id="cmA_plant" type="number" inputmode="decimal" min="0" max="500" step="any" value="5"></label><label>Concrete per truck (yd³)<input id="cmA_load" type="number" inputmode="decimal" min="1" max="20" step="any" value="8"></label><label>Truck fuel use (miles/gal)<input id="cmA_mpg" type="number" inputmode="decimal" min="0.5" max="30" step="any" value="3.5"></label><label class="full">Where is it mixed?<select id="cmA_mix"><option value="truck">In the truck</option><option value="plant">At the plant</option></select></label>
-     <label class="full">Production total from an EPD, if you have one<input id="cmA_epd" type="number" inputmode="decimal" min="0" max="2000" step="any" placeholder="kg CO₂e per yd³, A1–A3"></label>
-    </div><p class="sm">An EPD total replaces the estimate. For concrete mixed in the truck, 30% of truck fuel counts as production.</p></details>
-    <details><summary>See what adds up</summary><table class="cm-rows"><caption class="sr">Ready-mix: kg CO₂e per cubic yard</caption><tbody id="cmA_rows"></tbody></table></details>
+    <div class="cm-out"><p class="cm-big"><span id="cmA_total"></span> <small id="cmA_unitline"></small></p>
+     <div class="cm-track" aria-hidden="true"><i id="cmA_bar"></i></div><p class="sm" id="cmA_base"></p></div>
+    <details><summary>See what adds up</summary><table class="cm-rows"><caption class="sr">Ready-mix: kg CO₂e per cubic yard</caption><thead class="sr"><tr><th scope="col">Part</th><th scope="col">Stage</th><th scope="col">kg CO₂e/yd³</th></tr></thead><tbody id="cmA_rows"></tbody></table></details>
+    <div class="form" data-est="cmA"><label>Ingredients (kg CO₂e/yd³)<input id="cmA_a1" type="number" inputmode="decimal" min="0" max="2000" step="any" value="170"></label><label>Truck round trip (miles)<input id="cmA_trip" type="number" inputmode="decimal" min="0" max="2000" step="any" value="30"></label></div>
+    <details data-est="cmA"><summary>Change freight and fuel</summary><div class="form"><label>Ingredient freight to plant (miles)<input id="cmA_miles" type="number" inputmode="decimal" min="0" max="5000" step="any" value="30"></label><label>Plant energy (kg CO₂e/yd³)<input id="cmA_plant" type="number" inputmode="decimal" min="0" max="500" step="any" value="5"></label><label>Average load (yd³)<input id="cmA_load" type="number" inputmode="decimal" min="0.5" max="20" step="any" value="8"></label><label>Truck fuel use (miles/gal)<input id="cmA_mpg" type="number" inputmode="decimal" min="0.5" max="30" step="any" value="3.5"></label><label class="full">Where is it mixed?<select id="cmA_where"><option value="truck">In the truck</option><option value="plant">At the plant</option></select></label></div><p class="sm">For concrete mixed in the truck, 30% of truck fuel counts as production and 70% as delivery. The total through delivery stays the same.</p></details>
+    <details class="cm-rec"><summary>Use a carbon record instead of the estimate</summary><div class="form">
+     <label class="full">Type of record<select id="cmA_kind"><option value="none">None. Use the estimate</option><option value="epd">EPD</option><option value="lca">Verified LCA</option><option value="mix">Mix design checked with third-party factors</option></select></label>
+     <div class="full form cm-fields" id="cmA_fields" hidden>
+      <label>Whole-mix carbon (kg CO₂e)<input id="cmA_value" type="number" inputmode="decimal" min="0" max="3000" step="any"></label>
+      <label>Per<select id="cmA_unit"><option value="yd3">Cubic yard</option><option value="m3">Cubic meter</option></select></label>
+      <label class="full">What does it cover?<select id="cmA_scope"><option value="">Choose one</option><option value="a1a3">The whole mix, A1–A3</option><option value="other">Something else</option></select></label>
+      <label class="full">Delivery outside that total (A4)<select id="cmA_basis"><option value="">Not documented yet</option><option value="trip">Use the truck trip entered here</option><option value="figure">Enter a figure</option></select></label>
+      <label class="full" id="cmA_figureBox" hidden>Delivery (kg CO₂e/yd³)<input id="cmA_figure" type="number" inputmode="decimal" min="0" max="2000" step="any" value="0"></label>
+      <label data-for="">Report number or factor source<input id="cmA_reference" type="text" maxlength=120></label><label data-for="">Mix name or record<input id="cmA_mix" type="text" maxlength=120></label>
+      <label data-for="epd">Version<input id="cmA_version" type="text" maxlength=120></label><label data-for="epd">Valid until<input id="cmA_until" type="date"></label>
+      <label data-for="epd">Plant and location<input id="cmA_place" type="text" maxlength=120></label><label data-for="epd">Review<select id="cmA_review"><option value="">Not known</option><option value="verified">Third-party verified</option><option value="internal">Not independently verified</option></select></label>
+      <label class="full" data-for="epd">Mix design on file (Option 2 needs it)<input id="cmA_design" type="text" maxlength="120"></label>
+     </div></div>
+     <p class="sm" id="cmA_note" hidden></p></details>
    </article>
-   <article class="panel cm-route">
+    <article class="panel cm-route">
     <p class="cl-tag">Route B</p><h3>On-site batching</h3>
-    <div class="cm-out" id="cmB_out"><p class="cm-state" id="cmB_state"></p><p class="cm-big"><span id="cmB_total"></span> <small>kg CO₂e per yd³, A1–A3</small></p>
-     <div class="cm-track" aria-hidden="true"><i id="cmB_bar"></i><b id="cmB_mark"></b></div><p class="sm" id="cmB_gap"></p>
-     <ul class="cm-tests" id="cmB_tests"></ul></div>
-    <div class="form">
-     <label>Ingredients (kg CO₂e/yd³)<input id="cmB_a1" type="number" inputmode="decimal" min="0" max="2000" step="any" value="170"></label><label>Dry freight to jobsite (miles)<input id="cmB_miles" type="number" inputmode="decimal" min="0" max="5000" step="any" value="60"></label>
-     <label class="full ot-ok"><input type="checkbox" id="cmB_novel" checked><span>Uses a new binder, aggregate or manufacturing process</span></label>
-     <label class="full">Carbon record for this route<select id="cmB_proof"><option value="none">Nothing on file yet</option><option value="calc">Mix design checked with third-party factors</option><option value="epd">EPD or third-party verified LCA</option></select></label>
-    </div>
-    <details><summary>Change freight and fuel</summary><div class="form">
-     <label>Drying and bagging (kg CO₂e/yd³)<input id="cmB_prep" type="number" inputmode="decimal" min="0" max="500" step="any" value="12"></label><label>Plant and lifting diesel (gal/yd³)<input id="cmB_fuel" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.5"></label><label>Diesel to bring the plant (total gal)<input id="cmB_mob" type="number" inputmode="decimal" min="0" max="100000" step="any" value="40"></label>
-     <label class="full">Production total from an EPD, if you have one<input id="cmB_epd" type="number" inputmode="decimal" min="0" max="2000" step="any" placeholder="kg CO₂e per yd³, A1–A3"></label>
-    </div><p class="sm">An EPD total replaces the estimate. A portable plant’s EPD applies to the location and period it names.</p></details>
-    <details><summary>See what adds up</summary><table class="cm-rows"><caption class="sr">On-site batching: kg CO₂e per cubic yard</caption><tbody id="cmB_rows"></tbody></table></details>
+    <div class="cm-out"><p class="cm-big"><span id="cmB_total"></span> <small id="cmB_unitline"></small></p>
+     <div class="cm-track" aria-hidden="true"><i id="cmB_bar"></i></div><p class="sm" id="cmB_base"></p></div>
+    <details><summary>See what adds up</summary><table class="cm-rows"><caption class="sr">On-site batching: kg CO₂e per cubic yard</caption><thead class="sr"><tr><th scope="col">Part</th><th scope="col">Stage</th><th scope="col">kg CO₂e/yd³</th></tr></thead><tbody id="cmB_rows"></tbody></table></details>
+    <div class="form" data-est="cmB"><label>Ingredients (kg CO₂e/yd³)<input id="cmB_a1" type="number" inputmode="decimal" min="0" max="2000" step="any" value="170"></label><label>Dry freight to jobsite (miles)<input id="cmB_miles" type="number" inputmode="decimal" min="0" max="5000" step="any" value="60"></label></div>
+    <details data-est="cmB"><summary>Change freight and fuel</summary><div class="form"><label>Drying and bagging (kg CO₂e/yd³)<input id="cmB_prep" type="number" inputmode="decimal" min="0" max="500" step="any" value="12"></label><label>Plant and lifting diesel (gal/yd³)<input id="cmB_fuel" type="number" inputmode="decimal" min="0" max="50" step="any" value="0.5"></label><label>Diesel to bring the plant (total gal)<input id="cmB_mob" type="number" inputmode="decimal" min="0" max="100000" step="any" value="40"></label><label>Moving concrete on site (kg CO₂e/yd³)<input id="cmB_move" type="number" inputmode="decimal" min="0" max="500" step="any" value="0"></label></div><p class="sm">The plant’s trip is counted once and spread over the pour. Moving concrete is zero only when the plant stands beside the forms.</p></details>
+    <details class="cm-rec"><summary>Use a carbon record instead of the estimate</summary><div class="form">
+     <label class="full">Type of record<select id="cmB_kind"><option value="none">None. Use the estimate</option><option value="epd">EPD</option><option value="lca">Verified LCA</option><option value="mix">Mix design checked with third-party factors</option></select></label>
+     <div class="full form cm-fields" id="cmB_fields" hidden>
+      <label>Whole-mix carbon (kg CO₂e)<input id="cmB_value" type="number" inputmode="decimal" min="0" max="3000" step="any"></label>
+      <label>Per<select id="cmB_unit"><option value="yd3">Cubic yard</option><option value="m3">Cubic meter</option></select></label>
+      <label class="full">What does it cover?<select id="cmB_scope"><option value="">Choose one</option><option value="a1a3">The whole mix, A1–A3</option><option value="other">Something else</option></select></label>
+      <label class="full">Delivery outside that total (A4)<select id="cmB_basis"><option value="">Not documented yet</option><option value="zero">None. Mixed beside the forms</option><option value="figure">Enter a figure</option></select></label>
+      <label class="full" id="cmB_figureBox" hidden>Delivery (kg CO₂e/yd³)<input id="cmB_figure" type="number" inputmode="decimal" min="0" max="2000" step="any" value="0"></label>
+      <label data-for="">Report number or factor source<input id="cmB_reference" type="text" maxlength=120></label><label data-for="">Mix name or record<input id="cmB_mix" type="text" maxlength=120></label>
+      <label data-for="epd">Version<input id="cmB_version" type="text" maxlength=120></label><label data-for="epd">Valid until<input id="cmB_until" type="date"></label>
+      <label data-for="epd">Plant and location<input id="cmB_place" type="text" maxlength=120></label><label data-for="epd">Review<select id="cmB_review"><option value="">Not known</option><option value="verified">Third-party verified</option><option value="internal">Not independently verified</option></select></label>
+      <label class="full" data-for="epd">Mix design on file (Option 2 needs it)<input id="cmB_design" type="text" maxlength="120"></label>
+     </div></div>
+     <p class="sm" id="cmB_note" hidden></p></details>
    </article>
-   </div></div>
+   </div>
+   <div class="cm-leed" id="cmLeed" hidden>
+    <h3>Pilot credit screening</h3><p>This tries each route’s production total against <a href="{{ credit }}">MRpc182</a>, a LEED® v5 pilot credit. It can’t award a point. USGBC decides that.</p>
+    <div class="cl-two"><article class="panel"><h4>Ready-mix</h4>
+     <p class="cm-state" id="cmA_state"></p>
+     <div class="form"><label class="full">Which option?<select id="cmA_option"><option value="1">Option 1 · Innovative mixes</option><option value="2">Option 2 · Performance</option></select></label>
+      <div class="full form" id="cmA_novelBox"><label class="full ot-ok"><input type="checkbox" id="cmA_novel"><span>Uses a qualifying new material or manufacturing process</span></label><label class="full">Where is that documented?<input id="cmA_novelSource" type="text" maxlength="120"></label></div></div>
+     <dl class="cm-tests" id="cmA_tests"></dl></article><article class="panel"><h4>On-site batching</h4>
+     <p class="cm-state" id="cmB_state"></p>
+     <div class="form"><label class="full">Which option?<select id="cmB_option"><option value="1">Option 1 · Innovative mixes</option><option value="2">Option 2 · Performance</option></select></label>
+      <div class="full form" id="cmB_novelBox"><label class="full ot-ok"><input type="checkbox" id="cmB_novel"><span>Uses a qualifying new material or manufacturing process</span></label><label class="full">Where is that documented?<input id="cmB_novelSource" type="text" maxlength="120"></label></div></div>
+     <dl class="cm-tests" id="cmB_tests"></dl></article></div>
+    <div class="cm-scroll" role="region" aria-label="Industry averages compared" tabindex="0"><table class="cm-table"><caption id="cmEdCap"></caption><thead><tr><th scope="col">Edition</th><th scope="col">Average</th><th scope="col">20% below</th><th scope="col">Ready-mix</th><th scope="col">On-site</th></tr></thead><tbody id="cmEdRows"></tbody></table></div>
+    <p class="sm mut">Confirm the edition with USGBC before relying on it. Don’t pick one because it suits a route. National and custom averages are illustrative unless your team documents that they apply.</p>
+   </div>
+   </div>
   </form>
-  <p class="sm mut cl-gap">Every starting number is made up to show how the check works, except the industry averages. This is a planning estimate, not an EPD, and it can’t award a point. USGBC decides that.</p>
-  <details><summary>Why doesn’t the ready-mix truck count?</summary><p>The credit asks for production carbon, stages A1 to A3. The drive from a ready-mix plant to the jobsite is stage A4, so it falls outside the test, apart from the share of truck fuel used for mixing. On-site batching has little or no A4, but its dry freight and the trip to bring the plant count inside A1 to A3. A shorter delivery can cut real emissions without changing this result.</p></details>
-  <details><summary>What does the credit test?</summary><p><b>Option 1</b> needs a new material or manufacturing process and a whole mix at least 20% below the NRMCA regional average. USGBC decides whether on-site batching counts as a new process.</p><p><b>Option 2</b> needs GCCA band A or AA with an EPD or third-party verified LCA. We use the GCCA strength at or just below yours: 20, 25 or 30 MPa.</p><p>Both also need the USGBC survey and a public case study. Those don’t depend on the route.</p></details>
-  <details><summary>What about the other LEED v5 credits?</summary><p>“Quantify and Assess Embodied Carbon” is required and asks for A1 to A3 on either route. “Reduce Embodied Carbon” scores the whole project, so one pour can’t decide it. Its third option gives 1 or 2 points for tracking jobsite fuel and utilities, which is where a mobile plant’s fuel records could help.</p></details>
-  <details><summary>Where do the factors come from?</summary><p>Diesel is 10.21 kg CO₂ per gallon and truck freight is 0.186 kg CO₂ per short ton-mile, from EPA’s 2025 factors. Both cover burning the fuel, not producing it. Your verified LCA will use fuller factors, and its number will differ. Site water, waste and washout aren’t included.</p></details>
+  <details><summary>Why can the two views disagree?</summary><p>Most of a mixer truck’s drive is stage A4, delivery. The pilot credit asks about A1 to A3, production, so most of that drive falls outside it. A portable plant’s dry freight and its trip to the site count as production.</p><p>A shorter drive can cut delivered emissions without changing the credit’s answer. Never subtract delivery savings from a production benchmark.</p></details>
+  <details><summary>What does the pilot credit ask for?</summary><p><b>Option 1</b> needs a new material or manufacturing process, and a whole mix at least 20% below the NRMCA regional average. An EPD or a mix design checked with third-party factors can support it. Mobile batching alone doesn’t establish innovation.</p><p><b>Option 2</b> needs GCCA band A or AA, mix designs, and an EPD or verified LCA. It doesn’t ask for a new material.</p><p>Both also need the installed volume, project boundary, material details, USGBC survey and a public case study or NRMCA demonstration.</p></details>
+  <details><summary>What about the other LEED v5 credits?</summary><p>“Quantify and Assess Embodied Carbon” is required and asks for A1 to A3 on either route. “Reduce Embodied Carbon” scores the whole project, so one pour can’t decide it. Its third option gives 1 or 2 points for tracking jobsite fuel and utilities.</p></details>
+  <details><summary>Where do the factors come from?</summary><p>Diesel is 10.21 kg CO₂ per US gallon and truck freight is 0.186 kg CO₂ per short ton-mile, both from EPA’s 2025 factors. EPA’s freight figure divides all truck emissions by all ton-miles, so we don’t add an empty return on top. A verified LCA will use fuller factors and its number will differ.</p></details>
  </div>
 </section>
 
-<section class="band cl-tint" id="leed" aria-labelledby="h-cl-leed">
+<section class="band cl-tint" id="break-even" aria-labelledby="h-cl-be">
  <div class="in">
-  <div class="head"><div class="eyebrow">06 / Project team guide</div><h2 id="h-cl-leed">How does concrete fit into LEED® v5?</h2><p class="lede">LEED v5 Building Design and Construction asks teams to quantify the upfront carbon of structure, enclosure and hardscape, and names concrete. On-site mixing alone earns no points.</p></div>
+  <div class="head"><div class="eyebrow">06 / Transportation</div><h2 id="h-cl-be">Carbon Break-Even Calculator</h2><p class="lede">How far would ready-mix have to travel before mixing on site has a lower carbon footprint? Change the haul distance or pour size to see where the lower-carbon route changes.</p></div>
+  <noscript><p class="formnote">The calculator needs JavaScript. With its starting numbers, the two routes have equal modeled emissions when the ready-mix plant is about 36.5 miles away, one way. Closer than that, ready-mix is lower. Farther away, on-site batching is lower. Those numbers are illustrative.</p></noscript>
+  <form id="clBe" novalidate autocomplete="off" hidden>
+   <div class="cl-presets cm-cases" role="group" aria-labelledby="beTry"><span id="beTry">Try an example. It replaces every number and record you’ve entered.</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Dry materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button><button type="button" data-case="small" aria-pressed="false">30 yd³ pour</button><button type="button" data-case="large" aria-pressed="false">Large placement, 1,000 yd³</button><button type="button" data-case="same" class="cm-reset">Reset</button></div>
+   <div class="cl-two be-top">
+    <div class="ob-panel"><h3 class="ob-ph">Your haul and pour</h3><div class="form">
+     <label class="full">Distance to the ready-mix plant, one way<input id="beSlide" type="range" min="0" max="60" step="0.5" value="15"></label>
+     <label>One way (miles)<input id="beOne" type="number" inputmode="decimal" min="0" max="1000" step="any" value="15"></label>
+     <label>Round trip (miles)<input id="beRound" type="number" inputmode="decimal" min="0" max="2000" step="any" value="30"></label>
+     <label class="full">Concrete volume (yd³)<input id="beVol" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" value="100"></label>
+    </div><p class="sm">These are the same numbers as the <a href="#compare" data-keep>route comparison</a>, where you can change the rest.</p></div>
+    <div class="be-out"><p class="cl-big" id="beBig"></p><p class="cl-unit" id="beUnit"></p><p id="beSay" aria-live="off" aria-atomic="true"></p>
+     <p class="sm cm-warn">This example uses illustrative inputs. Actual results depend on the mixture, freight, equipment, energy supply and volume. A lower modeled result does not establish LEED eligibility.</p></div>
+   </div>
+   <div id="beResults">
+    <figure class="panel be-fig" id="beFig"><figcaption><b>Modeled carbon through delivery, A1–A4</b><span>kg CO₂e per yd³</span></figcaption><div id="beChart"></div><p class="sm" id="beAxis"></p><button class="btn line" type="button" id="beWide" hidden>Extend the graph to show it</button></figure>
+    <div class="cm-scroll" role="region" aria-label="Results by distance" tabindex="0"><table class="cm-table cm-fit"><caption>The same results in numbers, in kg CO₂e per yd³ through delivery</caption><thead><tr><th scope="col">Ready-mix plant</th><th scope="col">Ready-mix</th><th scope="col">On-site</th><th scope="col">Lower route</th></tr></thead><tbody id="beRows"></tbody></table></div>
+    <p id="beVolume"></p>
+    <h3 class="cl-gap">What would change this result?</h3><p>Each row changes one number and holds every other one where you set it.</p>
+    <div class="cm-scroll" role="region" aria-label="What would change the result" tabindex="0"><table class="cm-table"><caption class="sr">One change at a time</caption><thead><tr><th scope="col">Change</th><th scope="col">Ready-mix</th><th scope="col">On-site</th><th scope="col">Lower route</th><th scope="col">Routes match at</th></tr></thead><tbody id="beWhat"></tbody></table></div>
+    <div class="panel cl-gap"><h3>Production benchmark targets</h3><p id="beTargetName"></p><div class="cl-two"><p class="be-t"><b id="beMinVol"></b><span id="beMinVolSay"></span></p><p class="be-t"><b id="beMaxMi"></b><span id="beMaxMiSay"></span></p></div><p id="beTargetBoth"></p><p class="sm mut">These targets look at production only. They don’t show where the two routes match, and the volume isn’t the amount a LEED project must install.</p></div>
+    <div id="bePaper"></div>
+    <details><summary>Show the math</summary><div id="beMath"></div></details>
+    <div class="btnrow"><button class="btn dark" type="button" id="beSave">Download comparison (.csv)</button><button class="btn line" type="button" id="bePrint">Print results</button><a class="btn line" href="/get-involved/?for=carbon#join">Propose a matched field trial</a></div>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="leed" aria-labelledby="h-cl-leed">
+ <div class="in">
+  <div class="head"><div class="eyebrow">07 / Project team guide</div><h2 id="h-cl-leed">How does concrete fit into LEED® v5?</h2><p class="lede">LEED v5 Building Design and Construction asks teams to quantify the upfront carbon of structure, enclosure and hardscape, and names concrete. On-site mixing alone earns no points.</p></div>
   <div class="cl-two cl-leed">
    <div><p class="cl-tag">Optional pilot credit · MRpc182 · 1 possible point</p>
     <h3>Procurement of Innovative <span>Low-Embodied</span> Carbon Concrete</h3>
@@ -186,7 +247,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
      {% endfor %}
     </div>
     <p class="ea-count" id="clCount" role="status">0 of 6 records marked</p>
-    <p class="sm">A full list doesn’t mean a project is eligible or earns the point. USGBC decides that.</p>
+    <p class="sm">The route comparison uses these ticks too. A full list doesn’t mean a project is eligible or earns the point. USGBC decides that.</p>
     <div class="btnrow"><button class="btn dark" type="button" id="clSave">Save my checklist</button><button class="btn line" type="reset">Clear</button></div>
    </form>
   </div>
@@ -194,9 +255,9 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
  </div>
 </section>
 
-<section class="band" id="sources" aria-labelledby="h-cl-src">
+<section class="band cl-tint" id="sources" aria-labelledby="h-cl-src">
  <div class="in">
-  <div class="head"><div class="eyebrow">07 / Methods and sources</div><h2 id="h-cl-src">Trace the evidence</h2></div>
+  <div class="head"><div class="eyebrow">08 / Methods and sources</div><h2 id="h-cl-src">Trace the evidence</h2></div>
   <details open><summary>Research and reference documents</summary><ul>
    <li><a href="/field/">Point Edwards Phase I record</a>: field observations and outstanding documentation</li>
    <li><a href="https://www.usgbc.org/sites/default/files/2026-03/LEED%20v5%20BD%2BC%20Rating%20System_February%202026.pdf">USGBC, LEED v5 BD+C, February 2026 (PDF)</a>: Materials and Resources, “Quantify and Assess Embodied Carbon”</li>
@@ -204,6 +265,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
    <li><a href="https://www.usgs.gov/water-science-school/science/a-million-gallons-water-how-much-it">USGS, the weight of water</a>: 8.34 lb per US gallon</li>
    <li><a href="https://www.nrmca.org/wp-content/uploads/2020/10/NRMCA_REGIONAL_BENCHMARK_April2020.pdf">NRMCA, regional benchmark report, April 2020 (PDF)</a>: tables E1 and E5</li>
    <li><a href="https://www.nrmca.org/wp-content/uploads/NRMCA_V4_Results_Supplement_Per_US_Cubic_Yard_Results_Only.pdf">NRMCA, Version 4 results per cubic yard, 2026 (PDF)</a>: tables 38, 39, 65 and 66</li>
+   <li><a href="https://www.nrmca.org/wp-content/uploads/NRMCA_IWLCA_V4_FINAL_20261006-PM.pdf">NRMCA, Version 4 industry-wide LCA, October 2026 (PDF)</a></li>
    <li><a href="https://gccassociation.org/lcr-concrete">GCCA, global ratings for concrete</a>: band A and AA ceilings</li>
    <li><a href="https://www.climateearth.com/articles/concrete-pcr-version-3-epd-updates">Climate Earth, summary of concrete rules Version 3 (NSF 1112-26)</a>: how portable plants are counted</li>
    <li><a href="https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf">EPA, emission factors, 2025 (PDF)</a>: diesel and truck freight</li></ul></details>

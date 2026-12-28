@@ -75,18 +75,36 @@ await step('The LEED checklist keeps shared ticks when the path changes, and sav
   if (!await box.nth(0).isChecked() || await box.nth(3).isChecked()) return false;
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#clSave')]), s = fs.readFileSync(await d.path(), 'utf8');
   return s.includes('Option 2') && s.includes('- [x] Project eligibility') && s.includes('- [ ] GCCA band') && s.includes('1 of 6') });
-await step('The LEED route check adds up and changes its answer', 390, '/carbonlab/#compare', async p => { const t = id => p.textContent(id), is = async (a, b, say) => await t('#cmA_total') === a && await t('#cmB_total') === b && (await t('#cmSay')).startsWith(say), pick = c => p.click(`[data-case=${c}]`);
-  if (!await is('188.7', '212.1', 'Both routes are under') || !(await t('#cmLimit')).includes('215.6')) return false;
-  await pick('far'); if (!await is('188.7', '295.5', 'Only ready-mix is under')) return false;
-  await pick('plant'); if (!await is('198.6', '212.1', 'Both routes are under')) return false;
-  await pick('binder'); if (!await is('248.7', '212.1', 'Only on-site batching is under')) return false;
-  await p.selectOption('#cmB_proof', 'calc'); if (!(await t('#cmSay')).startsWith('Only on-site batching meets')) return false;
-  await p.fill('#cmVol', '29'); if (!(await t('#cmSay')).startsWith('Neither route qualifies')) return false;
-  await p.selectOption('#cmUse', 'structural'); if ((await t('#cmSay')).startsWith('Neither route qualifies')) return false;
-  await p.fill('#cmVol', ''); if (!(await t('#cmSay')).startsWith('Check “Concrete installed') || await p.isVisible('#cmResults')) return false;
-  await pick('same'); await p.selectOption('#cmEd', 'air'); if (!(await t('#cmSay')).startsWith('Only ready-mix')) return false;
-  await p.locator('#cmB_epd').evaluate(e => { e.closest('details').open = true }); await p.fill('#cmB_epd', '57'); await p.selectOption('#cmB_proof', 'epd'); await p.uncheck('#cmB_novel');
-  return await p.getAttribute('#cmB_out', 'data-state') === 'yes' && (await p.fill('#cmB_epd', '58'), await p.getAttribute('#cmB_out', 'data-state') === 'open') });
+const lab = p => ({ t: id => p.textContent(id), pick: c => p.click(`#clCmp [data-case=${c}]`), both: async (a, b) => await p.textContent('#cmA_total') === a && await p.textContent('#cmB_total') === b, open: id => p.locator(id).evaluate(e => { for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true }) });
+await step('The route comparison counts production and delivery apart', 390, '/carbonlab/#compare', async p => { const { t, pick, both, open } = lab(p);
+  if (!await both('188.7', '212.1') || !await p.isVisible('#cmLeed')) return false;
+  await pick('far'); if (!await both('188.7', '295.5')) return false;
+  await pick('plant'); if (!await both('198.6', '212.1')) return false;
+  await pick('binder'); if (!await both('248.7', '212.1')) return false;
+  await pick('small'); if (!await both('188.7', '221.6')) return false;
+  await pick('same'); await p.click('[data-view=delivered]'); if (!await both('196.4', '212.1') || await p.isVisible('#cmLeed') || !(await t('#cmSay')).includes('lower by 15.7')) return false;
+  await open('#cmA_where'); await p.selectOption('#cmA_where', 'plant'); if (!await both('196.4', '212.1')) return false;
+  await p.click('[data-view=placed]'); return await p.isVisible('#cmPlaced') && !await p.isVisible('#cmResults') });
+await step('Picking a record type is never evidence', 1440, '/carbonlab/#compare', async p => { const { t, open } = lab(p), state = () => t('#cmA_state');
+  await p.fill('#cmVol', '30'); await open('#cmA_kind'); await p.selectOption('#cmA_kind', 'epd'); if (await state() !== 'Supporting documentation required' || !(await t('#cmA_tests')).includes('the whole-mix value')) return false;
+  await p.fill('#cmA_value', '200'); if (await t('#cmA_total') !== '200.0') return false;
+  await p.click('[data-view=delivered]'); if (await t('#cmA_total') !== '–' || await t('#beBig') !== '–') return false;
+  await p.selectOption('#cmA_basis', 'trip'); if (await t('#cmA_total') !== '207.7') return false; await p.click('[data-view=production]');
+  for (const [k, x] of [['reference', 'R1'], ['mix', 'M1'], ['version', '1'], ['place', 'Everett'], ['until', '2099-01-01']]) await p.fill(`#cmA_${k}`, x);
+  await p.selectOption('#cmA_scope', 'a1a3'); await p.selectOption('#cmA_review', 'verified'); await p.check('#cmA_novel'); await p.fill('#cmA_novelSource', 'Sheet 4'); if (await state() !== 'Supporting documentation required') return false;
+  for (const i of [0, 1, 2, 4, 5]) await p.locator('#clList input[type=checkbox]').nth(i).check(); if (await state() !== 'Ready for professional review') return false;
+  await p.fill('#cmVol', '29.99'); if (await state() !== 'Below the installed minimum') return false;
+  await p.selectOption('#cmA_option', '2'); return await state() === 'Entered value above threshold' && await p.locator('#clPath').evaluate(e => e.selectedIndex) === 1 });
+await step('The break-even calculator finds the distance and keeps its boxes in step', 390, '/carbonlab/#break-even', async p => { const { t } = lab(p), box = id => p.inputValue(id);
+  if (await t('#beBig') !== '36.5' || !(await t('#beSay')).includes('15 miles, ready-mix is lower by 15.7') || !(await t('#beMinVol')).startsWith('54 ') || !(await t('#beMaxMi')).startsWith('70 ')) return false;
+  await p.fill('#beOne', '60'); if (await box('#beRound') !== '120' || await box('#cmA_trip') !== '120' || !(await t('#beVolume')).includes('19.2 yd³') || !(await t('#beSay')).includes('on-site batching is lower by 17.1')) return false;
+  await p.fill('#beRound', '400'); if (await box('#beOne') !== '200' || +await p.getAttribute('#beSlide', 'max') < 200) return false;
+  await p.locator('#beSlide').focus(); await p.keyboard.press('ArrowLeft'); if (await box('#beOne') !== '199.5') return false;
+  for (const x of ['', '-1']) { await p.fill('#beOne', x); if (await p.isVisible('#beResults') || await t('#beBig') !== '–' || !(await t('#beSay')).startsWith('Check “One way') || await p.evaluate(() => document.activeElement.id) !== 'beOne') return false }
+  await p.click('#clBe .cm-reset'); return await t('#beBig') === '36.5' && await p.locator('#beChart svg').count() === 1 });
+await step('The break-even download says what the page says', 1440, '/carbonlab/#break-even', async p => {
+  const [d] = await Promise.all([p.waitForEvent('download'), p.click('#beSave')]), s = fs.readFileSync(await d.path(), 'utf8');
+  return ['Scenario,"Same recipe, both routes"', 'Production,A1-A3,188.716386,212.0582,23.341814', 'Through delivery,A1-A4,196.373886,212.0582,15.684314', '(miles)",36.506405', 'Supporting documentation required', 'Left out', 'Not verified'].every(x => s.includes(x)) && !/4,?505|77\.[56]/.test(s) });
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();
