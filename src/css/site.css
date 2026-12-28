@@ -661,7 +661,7 @@ section[id],[id=join]{scroll-margin-top:72px}
 .links a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .links>.dd>a .ddc{width:10px;height:10px;margin-left:6px;opacity:.6;transition:transform .2s ease}
 .dd:hover>a .ddc,.dd:focus-within>a .ddc{transform:rotate(180deg)}
-.ddm{top:calc(100% + 12px);right:50%;transform:translateX(50%);min-width:240px;padding:8px;border-radius:14px;background:rgba(16,48,41,.97);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 48px -16px rgba(0,0,0,.55)}
+.ddm{top:calc(100% + 12px);right:50%;transform:translateX(50%);min-width:240px;padding:8px;border-radius:14px;background:#103029;border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 48px -16px rgba(0,0,0,.55)}
 .ddm a{color:rgba(236,242,239,.82);font-size:14.5px;padding:10px 12px;border-radius:9px;box-shadow:none!important}
 .ddm a:hover{background:rgba(255,255,255,.07);color:#fff}
 .ddm a[aria-current]::after{display:none}
@@ -2043,6 +2043,7 @@ details.more>summary+p{margin-top:4px}
 /* ---------- OpenOnboarding: the course for people new to concrete ---------- */
 .hero.oo-hero h1{max-width:none;margin-top:20px}.oo-hero .pad{padding-top:clamp(24px,3vw,40px)}.oo-hero .in{padding-bottom:clamp(24px,3vw,36px)}.oo-hero .lede{margin:12px 0 0;max-width:62ch;text-wrap:balance}
 .oo-crumb{display:flex;justify-content:space-between;gap:16px;margin:0 0 10px;font-size:15px;color:#D3DED9}.oo-crumb a{color:#fff;font-weight:600;text-underline-offset:4px}
+.oo-also{margin:14px 0 0;font-size:15px;color:#D3DED9}.oo-also a{color:#fff;font-weight:600;text-underline-offset:4px}
 /* the strip is one slab in twelve panels: gravel until a lesson is done, then concrete */
 .oo-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.oo-strip a{height:24px;border-radius:3px;background:#24504A;position:relative}.oo-strip a::after{content:"";position:absolute;inset:-10px 0}.oo-strip a.done{background:#C9CEC8}.oo-strip a[aria-current]{background:var(--lime)}.oo-strip a:hover{background:#4A7A70}.oo-strip a.done:hover{background:#fff}.oo-strip a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .oo-play{margin-top:20px;min-height:48px;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}.oo-play audio{height:48px;max-width:100%}.oo-play audio:not([controls]){display:none}
