@@ -4,7 +4,7 @@ section: "field"
 title: "Sulfated Slag Cement Pavement: Point Edwards Field Results"
 description: "Field results from sulfated slag cement pavement placed October 2, 2026 in Woodway, Washington: strength, shrinkage, working time and open questions."
 image: "/img/pe-completed.jpg"
-scripts: ["explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js", "home-scene/motion.js"]
+scripts: ["explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js", "home-scene/motion.js", "field-photos/job.js"]
 ---
 <section class="hero" aria-labelledby="h-field">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -71,11 +71,15 @@ scripts: ["explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js
 
 <section class="band" id="onthejob" style="background:var(--sf2)" aria-labelledby="h-ph">
  <div class="in">
-  <div class="head"><h2 id="h-ph">On the job</h2><p class="lede">Photographs from the placement. More of floating, edging and broom finishing will follow.</p></div>
-  <div class="gal" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr)">
-   <figure class="photo"><img src="/img/pe-screeding.jpg" alt="Crew screeding and edging the fresh pavement" loading="lazy" width="1333" height="1000"><figcaption>Placement and workmanship</figcaption></figure>
-   <figure class="photo"><img src="/img/pe-blendplant.jpg" alt="Supersack loading into the BlendPlant mobile plant" loading="lazy" width="1600" height="1205"><figcaption>On-site manufacturing</figcaption></figure>
-   <figure class="photo"><img src="/img/pe-finished.jpg" alt="The Phase I roadway under white curing blankets, running between a hedge and a fence" loading="lazy" width="562" height="750"><figcaption>Curing under blankets</figcaption></figure>
+  <div class="head"><h2 id="h-ph">On the job</h2><p class="lede">The pour in order, from the mobile plant to the finished slab.</p></div>
+  {# field-photos/job.js moves these a little: data-depth has a depth map in field-photos/depth/, data-loop has a short silent clip in media/loops/ #}
+  <div class="jobg" data-job>
+   <figure class="photo" data-depth=".5"><img src="/img/pe-blendplant.jpg" alt="A lift holds a white supersack of dry material over the BlendPlants mobile plant, which discharges into a tracked buggy" loading="lazy" width="1600" height="1205" style="object-position:62% 30%"><figcaption><b>1</b> Mixed beside the pour</figcaption></figure>
+   <figure class="photo" data-loop="/media/loops/pe-tipping.mp4"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" loading="lazy" width="1100" height="588"><figcaption><b>2</b> A buggy tips its load at the leading edge</figcaption></figure>
+   <figure class="photo" data-depth=".5"><img src="/img/pe-screeding.jpg" alt="Crew screeding and edging the fresh pavement" loading="lazy" width="1333" height="1000" style="object-position:50% 60%"><figcaption><b>3</b> Screeding and edging</figcaption></figure>
+   <figure class="photo" data-depth=".45"><img src="/img/pe-jointing.jpg" alt="A mason in a hard hat works a long-handled tool across the fresh slab, along a straightedge" loading="lazy" width="1080" height="930" style="object-position:40% 60%"><figcaption><b>4</b> Working a joint along a straightedge</figcaption></figure>
+   <figure class="photo" data-depth=".45"><img src="/img/pe-finishing.jpg" alt="The finished slab runs back between a hedge and bulk sacks toward the mobile plant, with a mason holding a long-handled tool at its edge" loading="lazy" width="1200" height="900" style="object-position:60% 50%"><figcaption><b>5</b> The finished slab, looking back to the plant</figcaption></figure>
+   <button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button>
   </div>
   <h3 style="margin:36px 0 14px">What the crew observed</h3>
   <div class="reported" id="reportedObs"></div>

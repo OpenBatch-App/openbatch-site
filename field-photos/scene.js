@@ -19,7 +19,8 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p,smooth
 const SHOTS=home?[
  {q:0,p:0,s:8,from:[.5,.5,1.08],to:[.68,.56,1.5],f:.6,marks:[]},
  {q:0,p:0,s:7,to:[.42,.46,1.08],f:.5,z:[.1,-.1],marks:[]},
- {q:1,p:1,s:9,from:[.44,.52,1.06],to:[.66,.42,1.5],f:.45,marks:[]}]:[
+ {q:1,p:1,s:9,from:[.44,.52,1.06],to:[.66,.42,1.5],f:.45,marks:[]},
+ {q:2,p:2,s:9,from:[.58,.5,1.05],to:[.6,.42,1.2],f:.72,marks:[]}]:[
  {q:0,p:0,s:5,from:[.45,.5,1.02],to:[.52,.48,1.12],f:.45,marks:[[.7,.23,.2,'Dry material',1],[.27,.6,.72,'Tracked buggy']]},
  {q:0,p:1,s:5.5,from:[.5,.56,1.2],to:[.46,.5,1.05],f:.5,z:[.1,-.1],marks:[[.42,.7,.8,'Fresh concrete']]},
  {q:1,p:1,s:7.5,to:[.68,.56,1.5],f:.6,marks:[[.728,.65,.62,'Edging the slab',1]]},
