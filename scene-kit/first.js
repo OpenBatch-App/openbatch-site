@@ -1,5 +1,5 @@
 /* The first drawing set, kept as it was for the scenes with trucks or plant that wait for an equipment check:
-   capacity, cornerstone, people, road, status, site-reach and three in yard/. Everything else uses scene-kit/kit.js.
+   capacity, cornerstone, people, road, status and three in yard/. Everything else uses scene-kit/kit.js.
    It draws nothing on the page: window.__obKitFirst holds the figures, and .defs their gradients.
    Delete this file, yard/kit-first.js and explain-scene/routes.js once those scenes have been redrawn. */
 (()=>{
