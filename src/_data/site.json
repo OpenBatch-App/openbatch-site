@@ -21,5 +21,14 @@
     "captions": "/media/film/openbatch-roadways-en.vtt",
     "seconds": 62,
     "published": "2026-12-27T12:00:00-08:00"
+  },
+  "fieldFilm": {
+    "name": "Point Edwards Place, Phase I",
+    "description": "A 75-second film of the Phase I pour in Woodway, Washington: the mobile plant, the placement, the finish the crew reported, the test specimens and the pavement about two months later.",
+    "video": "/media/film/openbatch-point-edwards-1080p.mp4",
+    "poster": "/media/film/openbatch-point-edwards-poster.jpg",
+    "captions": "/media/film/openbatch-point-edwards-en.vtt",
+    "seconds": 75,
+    "published": "2026-12-28T15:00:00-08:00"
   }
 }
