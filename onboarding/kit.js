@@ -113,11 +113,18 @@ const face=(o,lx)=>{const k=SKIN[o.skin||'b'],h=o.hair||'#33251B',H=o.hat&&HAT[o
   P('M-53 -72Q0 -87 47 -81Q62 -79 71 -70Q72 -67 68 -67.6Q30 -76 -50 -66Q-55 -67 -53 -72z',H[0])+Ln('M-51 -66.400Q30 -76.400 69 -68',H[1],3)+(o.logo===0?'':at(24,-116,.17,K.logo(0,0,1,'#2F665C')))+'</g>':'')+
  (o.ears?Ln('M-6 -64L-2 -112','#33433F',4.4)+P('M-19 -68Q-19 -75 -11 -75H-1Q6 -75 6 -68V-48Q6 -41 -1 -41H-11Q-19 -41 -19 -48z','#D8694A')+P('M-13 -66Q-13 -70 -8 -70H-4Q0 -70 0 -66V-50Q0 -46 -4 -46H-8Q-13 -46 -13 -50z','#B24E33'):'')};
 const mitt=(k,g)=>(g==='grip'?P('M-3 -4.800Q4 -7 9 -4.6Q11.6 -2.6 11 1.6Q10.400 5.6 6 6.400Q0 6.800 -3 4.6z',k[0])+P('M-3 4.6Q-1 1 6 1.6Q9 1.6 11 1.6Q10.400 5.6 6 6.400Q0 6.800 -3 4.6z',k[1])+Ln('M5.6 -5.200Q8 -2 6.6 1.400M2.6 -5.200Q5 -2 3.6 1.200',k[1],.9):P('M-3 -4.6Q3 -6 7.6 -4.800L14.6 -2.6Q16.200 -1.6 15 -.6L16 .6Q16 2 14.200 2L13.800 3.400Q12.6 4.6 10 4.200Q3 6 -3 4.400z',k[0])+P('M-3 4.400Q0 1.6 6 2.400Q10 3 13.800 3.400Q12.6 4.6 10 4.200Q3 6 -3 4.400z',k[1])+P('M2 -5Q6 -8.400 10 -8.200Q12 -7.6 11 -6Q8 -5.6 6.6 -3z',k[0])+Ln('M8 -.8L15 -.6M8 1.6L14.200 2',k[1],.7));
-const shoe=(t)=>t==='rubber'?P('M-7.6 -30Q0 -32 7.800 -30L7.200 -10Q15 -9 18.6 -4V-1H-7.6Q-9 -14 -7.6 -30z','#3E4A46')+P('M1 -30.800Q5 -30.800 7.800 -30L7.200 -10Q15 -9 18.6 -4V-1H8Q9 -7 2 -10z','#2A3431')+P('M-7.800 -30Q0 -32 8 -30V-27Q0 -29 -7.800 -27z','#C9A24E')+P('M-8 -2.200H19V.8H-8z','#1C2421'):
+/* A rubber boot is a foot and a shaft. The foot sits on the ground; the shaft is drawn along the shin every frame, so the boot bends at the ankle and
+   never leaves the leg. The redrawn walkthroughs use the same boot */
+const wellyShaft='<path fill="#3E4A46"/><path fill="#2A3431"/><path fill="#C9A24E"/>';
+const welly=(k,kn,A)=>{const L=Math.hypot(kn[0]-A[0],kn[1]-A[1])||1,u=[(kn[0]-A[0])/L,(kn[1]-A[1])/L],n=[-u[1],u[0]],o=(l,w)=>`${f(A[0]+u[0]*l+n[0]*w)} ${f(A[1]+u[1]*l+n[1]*w)}`;
+ k[3].setAttribute('d',`M${o(0,-7.7)}Q${o(9,-7.4)} ${o(20,-8.2)}Q${o(21.6,0)} ${o(20,8.2)}Q${o(9,7.4)} ${o(0,7.7)}A7.7 7.7 0 0 1 ${o(0,-7.7)}z`);
+ k[4].setAttribute('d',`M${o(20.6,1.5)}L${o(20,8.2)}Q${o(9,7.4)} ${o(0,7.7)}Q${o(-3,5)} ${o(-1,2)}Q${o(9,3.4)} ${o(20.6,1.5)}z`);
+ k[5].setAttribute('d',`M${o(20,-8.4)}Q${o(21.8,0)} ${o(20,8.4)}L${o(17,8.2)}Q${o(18.8,0)} ${o(17,-8.2)}z`)};
+const shoe=(t)=>t==='rubber'?P('M-7.7 -10.5A7.7 7.7 0 0 1 7.6 -11.6Q15.4 -9 18.6 -4V-1H-7.7z','#3E4A46')+P('M2 -9Q8 -10.5 9.5 -10.7Q15.8 -8.2 18.6 -4V-1H8Q8.5 -6 2 -9z','#2A3431')+P('M-8 -2.2H19V.8H-8z','#1C2421'):
  P('M-7 -17H6.6L7 -9.6Q15 -8.6 18.400 -4V-1H-7.400Q-8.6 -8 -7 -17z','#A9784A')+P('M2 -17H6.6L7 -9.6Q15 -8.6 18.400 -4V-1H9Q8 -7 2.6 -8.6z','#825630')+Ln('M3.6 -14.6L7 -13.6M3.800 -11.6L7.400 -10.6M6 -8.800L9 -9','#EBD9B6',1)+P('M-7.800 -2.400H19V.8H8L6 -.4L3 .8H-7.800z','#2A2F2B');
 const worker=(id,x,y,s,o={},d=1)=>{const lx=-d,p=CLOTH[o.pants||'denim'],t=CLOTH[o.shirt||'check'],v=o.vest===0?t:o.vest==='orange'?['#F0904E','#C96A30']:['#C8EA7C','#97BF50'],gl=o.glove===0?SKIN[o.skin||'b']:o.glove==='blue'?['#7DB4CF','#5890AC']:['#DDB873','#B58E4B'];crew[id]={lx,o};
  const body='M-10.400 5C-11.400 -6 -12.800 -14 -12.800 -25C-12.800 -36 -12 -44 -7.6 -48.6C-4 -52 5 -53.400 8.6 -50C13 -46 14.6 -37 14 -28C13.400 -18 12 -8 12 5Q1 8.6 -10.400 5z',sd=d>0?'M5 -54H20V12H6C9 -8 10 -34 5 -54z':'M-20 -54H-5C-9 -36 -8 -10 -4 12H-20z';
- const legs=(k,c)=>{const a=`<g class="f${k}">${shoe(o.boots)}</g>`,b=`<g class="l${k}">${limbs(c)}</g>`;return o.boots==='rubber'?b+a:a+b};
+ const legs=(k,c)=>{const a=`<g class="f${k}">${shoe(o.boots)}</g>`,b=`<g class="l${k}">${o.boots==='rubber'?limbs(c).replace(/<\/g>$/,wellyShaft+'</g>'):limbs(c)}</g>`;return o.boots==='rubber'?b+a:a+b};
  return at(x,y,1,`<g transform="scale(${f(s*100)/100*d} ${s})" id="wk-${id}"><path d="M-22 0Q0 -5 26 -1T${d>0?84:26} 2Q30 8 -18 5z" fill="#3A2E1C" opacity=".22"/><g class="ab">${limbs([t[1],t[1]])}</g><g class="hb">${mitt([gl[1],gl[1]],o.gripB===0?0:o.grip)}</g>
 ${legs('b',[p[1],p[1]])}${legs('f',p)}
 <g class="nk"><path fill="none" stroke="${SKIN[o.skin||'b'][1]}" stroke-width="12" stroke-linecap="round"/></g>
@@ -126,10 +133,13 @@ ${legs('b',[p[1],p[1]])}${legs('f',p)}
 const POSE={hip:[0,-89],lean:1,head:0,hf:[12,-80],hb:[-4,-79],ff:[7,0],fb:[-8,0]};
 const pose=(id,p={})=>{const w=crew[id];let g=w.g;if(!g||!g.isConnected){g=document.getElementById('wk-'+id);if(!g)return;w.g=g;w.e={};[...g.children].forEach(c=>{const k=c.getAttribute('class');if(k)w.e[k]=c})}
  const e=w.e,q={...POSE,...p},a=q.lean*Math.PI/180,c=Math.cos(a),s=Math.sin(a),on=(x,y)=>[q.hip[0]+x*c-y*s,q.hip[1]+x*s+y*c],put=(k,x,y,r,o='')=>e[k].setAttribute('transform',`translate(${f(x)} ${f(y)}) rotate(${f(r||0)})${o}`);
- const set=(k,A,B,D,r)=>{const z=sleeve(A,B,D,r,w.lx),n=e[k].firstElementChild.children;z.forEach((d,i)=>n[i].setAttribute('d',d))},ang=(u,v)=>Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI;
+ const set=(k,A,B,D,r)=>{const z=sleeve(A,B,D,r,w.lx),n=e[k].firstElementChild.children;z.forEach((d,i)=>n[i].setAttribute('d',d));if(n.length>3)welly(n,B,D)},ang=(u,v)=>Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI;
  const arm=(S,h,k,m,r)=>{const[el,ha]=bendAt(S,h,30,28,-1);set(k,S,el,ha,ARM);const g=r===undefined?ang(el,ha):r;put(m,ha[0],ha[1],g,Math.abs(g)>95?' scale(1 -1)':'');return ha};
  arm(on(5,-44),q.hb,'ab','hb',q.rb);const near=arm(on(-2,-44),q.hf,'af','hf',q.rf);
- const leg=(H,t,k,m,r=0,kn)=>{const y=r*Math.PI/180,an=[t[0]+11*Math.sin(y),t[1]-11*Math.cos(y)],[K1,A]=kn?[kn,an]:bendAt(H,an,40,39,1);set(k,H,K1,A,LEG);put(m,A[0]-11*Math.sin(y),A[1]+11*Math.cos(y),r)};
+ /* an ankle bends about 30 degrees: past that the heel lifts and the foot turns on its toe, as in a long stride */
+ const leg=(H,t,k,m,r,kn)=>{let y=(r||0)*Math.PI/180,an=[t[0]+11*Math.sin(y),t[1]-11*Math.cos(y)],[K1,A]=kn?[kn,an]:bendAt(H,an,40,39,1);
+  if(r===undefined&&!kn){let w=0;for(let i=0;i<8;i++){const lean=Math.atan2(K1[0]-A[0],A[1]-K1[1]);w+=(clamp(lean-.52,0,1.15)-w)*.6;const C=Math.cos(w),S=Math.sin(w);[K1,A]=bendAt(H,[t[0]+16-16*C+11*S,t[1]-16*S-11*C],40,39,1)}y=w;r=w*180/Math.PI}
+  set(k,H,K1,A,LEG);put(m,A[0]-11*Math.sin(y),A[1]+11*Math.cos(y),r)};
  leg(on(2,0),q.fb,'lb','fb',q.tb,q.kb);leg(on(-1,0),q.ff,'lf','ff',q.tf,q.kf);
  put('t',q.hip[0],q.hip[1],q.lean);const n0=on(.6,-47),n1=on(3,-55);e.nk.firstElementChild.setAttribute('d',`M${f(n0[0])} ${f(n0[1])}L${f(n1[0])} ${f(n1[1])}`);const h=on(2.6,-54);put('hd',h[0],h[1],q.lean*.4+q.head);
  /* a tool stays with the near hand: how far from it, and how it is turned */
