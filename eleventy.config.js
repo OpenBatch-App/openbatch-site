@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const prerender = require('./tools/prerender.js');
 const siteMenu = require('./tools/site-menu.js');
 const sectionRow = require('./tools/section-row.js');
+const inquiry = require('./src/_data/inquiry.json');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'epd-scene', 'scene-kit', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'field-app', 'packets', 'people-scene',
@@ -12,7 +13,7 @@ const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
-  config.addPassthroughCopy({ 'src/css/site.css': 'assets/site.css', 'src/js/scorecard.js': 'assets/scorecard.js' });
+  config.addPassthroughCopy({ 'src/css/site.css': 'assets/site.css', 'src/js/scorecard.js': 'assets/scorecard.js', 'src/js/form.js': 'assets/form.js' });
   config.addWatchTarget('src/js');
   config.addFilter('sectionRow', url => sectionRow(url));
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
@@ -22,10 +23,14 @@ module.exports = config => {
   /* The map's script and data get an address that changes with their contents, so a browser never runs a saved old one with the new page. */
   config.on('eleventy.after', ({ dir }) => {
     const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
-    for (const f of ['map.js', 'locations.csv', 'directory.csv', 'reference.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
-    const html = fs.readFileSync('map/index.html', 'utf8'), tag = '<script src="map.js">';
-    if (!html.includes(tag)) throw new Error('map/index.html no longer loads map.js the way the version stamp expects');
-    fs.writeFileSync(page, html.replace(tag, `<script src="map.js?v=${hash.digest('hex').slice(0, 10)}">`));
+    for (const f of ['map.js', 'community.js', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
+    hash.update(fs.readFileSync('src/js/form.js'));
+    let html = fs.readFileSync('map/index.html', 'utf8');
+    const v = hash.digest('hex').slice(0, 10), swap = (tag, to) => { if (!html.includes(tag)) throw new Error(`map/index.html no longer has ${tag}, which the build fills in`); html = html.replace(tag, to) };
+    for (const f of ['/assets/form.js', 'community.js', 'map.js']) swap(`<script src="${f}">`, `<script src="${f}?v=${v}">`);
+    /* the map's forms use the same delivery service as the site's; with no key there, they build an email draft */
+    swap(' data-inquiry>', inquiry.key ? ` data-key="${inquiry.key}" action="${inquiry.endpoint}">` : '>');
+    fs.writeFileSync(page, html);
     /* pages with a layout of their own still get the site's menu */
     for (const app of ['map', 'platform', 'catalog']) siteMenu(`${dir.output}/${app}/index.html`, `/${app}/`);
   });
