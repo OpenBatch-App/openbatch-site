@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* OpenTerminology from the command line. "node cli.mjs help" lists the commands; README.md explains them. Practice mode is the default. */
+/* OpenTerms from the command line. "node cli.mjs help" lists the commands; README.md explains them. Practice mode is the default. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';

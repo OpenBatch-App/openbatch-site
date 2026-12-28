@@ -1,6 +1,6 @@
 /* OpenOnboarding (/onboarding/): the course for people new to concrete. Every word of the twelve lessons is here; the pages, the
    narration (tools/narrate-onboarding.py) and the learning record are all made from it.
-   In a paragraph, [word](slug) marks a word that is explained under "Words to know"; the slug is also its address in OpenTerminology.
+   In a paragraph, [word](slug) marks a word that is explained under "Words to know"; the slug is also its address in OpenTerms.
    Facts were checked against the sources listed with each lesson on December 27, 2026. No outside expert has reviewed them yet:
    when one does, set "reviewed" below. Safety wording follows OSHA and NIOSH; don't loosen it. */
 const S = {
@@ -342,7 +342,7 @@ const lessons = [
   lede: 'You know more than most people who walk past concrete every day. Here’s how to keep going.',
   scene: { name: 'sign', kind: 'sign', title: 'Put your initials in it', hint: 'Every slab gets signed by somebody. This one is yours. Draw with a finger or a mouse.', alt: 'Illustration of a freshly finished slab with room to write in the wet concrete', items: [] },
   read: [
-    ['The first week: learn names', ['Learn the names of the people around you, where the water and the first-aid kit are, and who to call if something goes wrong. Write down every word you don’t know. Three a day is plenty, and [OpenTerminology](/terms/) has thousands of them.']],
+    ['The first week: learn names', ['Learn the names of the people around you, where the water and the first-aid kit are, and who to call if something goes wrong. Write down every word you don’t know. Three a day is plenty, and [OpenTerms](/terms/) has thousands of them.']],
     ['The first month: follow something all the way through', ['With permission, follow one thing from start to finish: an order, a load, a test cylinder or a precast piece. You’ll see where your part fits, and the people along the way will remember you.']],
     ['After that: pick a direction', ['Ask your employer what training they support. If testing interests you, look at ACI’s certifications. If you’re on the tools, ask about an apprenticeship. If you like plants or trucks, NRMCA runs courses for operators, dispatchers and drivers. For precast, see NPCA and PCI. Many ACI chapters welcome newcomers at their meetings, and [OpenCalendar](/calendar/) lists what’s coming up.']],
     ['What this course is, and isn’t', ['It’s an introduction. It isn’t a certification or a license, and it doesn’t replace the safety training your employer has to give you. If anything here differs from what you’re told on site, follow your site and ask why.']]

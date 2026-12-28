@@ -23,7 +23,7 @@ scripts: ["site-search/search.js"]
      <p>{% for t in g.topics %}<a class="sr-cap" href="/search/?q={{ t.q | urlencode }}" data-url="{{ t.url }}" data-page="{{ t.page }}">{{ t.q }}</a>{% endfor %}</p></div>{% endfor %}
    </div>
    <div class="sr-go" role="group" aria-labelledby="srGo"><h3 id="srGo">Go straight to</h3>
-    <p>{% for l in [["OpenMap","/map/"],["OpenCalendar","/calendar/"],["OpenTerminology","/terms/"],["OpenLibrary","/research/library/"],["OpenQuestions","/research/questions/"],["All videos","/videos/"],["Get Involved","/get-involved/"]] %}<a class="sr-cap" href="{{ l[1] }}">{{ l[0] }}</a>{% endfor %}</p></div>
+    <p>{% for l in [["OpenMap","/map/"],["OpenCalendar","/calendar/"],["OpenTerms","/terms/"],["OpenLibrary","/research/library/"],["OpenQuestions","/research/questions/"],["All videos","/videos/"],["Get Involved","/get-involved/"]] %}<a class="sr-cap" href="{{ l[1] }}">{{ l[0] }}</a>{% endfor %}</p></div>
   </div>
  </div>
 </section>

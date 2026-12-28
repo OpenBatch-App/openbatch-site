@@ -29,7 +29,7 @@ eleventyComputed: { title: "{{ e.title | safe }}", description: "{{ e.descriptio
   {% if e.related.length %}<h2>Related terms</h2><p class="ot-rel">{% for r in e.related %}{% if r.slug %}<a href="/terms/#term-{{ r.slug }}">{{ r.label }}</a>{% else %}<span>{{ r.label }}</span>{% endif %}{% endfor %}</p>{% endif %}
   <h2>Sources</h2>
   <ul class="ot-src">{% for s in e.sources %}<li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a>{% if s.organization %}<span>{{ s.organization }}</span>{% endif %}{% if s.document or s.edition %}<span>{{ s.document }} {{ s.edition }}</span>{% endif %}<span>{% if s.checked %}Checked against this definition{% if s.accessedOn %} on {{ s.accessedOn }}{% endif %}{% else %}Supports part of this definition{% endif %}</span>{% if s.limitations %}<span>{{ s.limitations }}</span>{% endif %}</li>{% endfor %}</ul>
-  <p class="sm mut">Version {{ e.number }}{% if e.publishedOn %}, published {{ e.publishedOn }}{% endif %}{% if e.researchedOn %}. Researched {{ e.researchedOn }}{% endif %}. OpenTerminology is not a standard and does not replace one.</p>
+  <p class="sm mut">Version {{ e.number }}{% if e.publishedOn %}, published {{ e.publishedOn }}{% endif %}{% if e.researchedOn %}. Researched {{ e.researchedOn }}{% endif %}. OpenTerms is not a standard and does not replace one.</p>
   {% if e.history.length %}<details class="ot-hist"><summary>Earlier versions</summary>{% for h in e.history %}<section><b>Version {{ h.number }}, {{ h.createdOn }}</b><p>{{ h.definition }}</p><p class="sm mut">{{ h.changeNote }}</p></section>{% endfor %}</details>{% endif %}
  </div>
  <aside class="ot-side" aria-label="Community">
