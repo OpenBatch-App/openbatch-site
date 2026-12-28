@@ -16,6 +16,10 @@
  {"id":"aci","name":"American Concrete Institute","scan":"hand","hosts":["concrete.org"],"page":"https://www.concrete.org/events/eventscalendar.aspx","why":"its copyright page bars robots and screen scraping without written consent"},
  {"id":"icri","name":"International Concrete Repair Institute","scan":"hand","hosts":["icri.org"],"page":"https://www.icri.org/events/","why":"its terms of use bar copying the site's content to another site"},
  {"id":"icri-pnw","name":"ICRI Pacific Northwest Chapter","scan":"page","page":"https://www.icri-pnw.org/events"},
+ {"id":"icri-nca","name":"ICRI Northern California Chapter","scan":"page","page":"https://icrinca.weebly.com/events.html"},
+ {"id":"icri-ne","name":"ICRI New England Chapter","scan":"page","page":"https://ne-icri.org/events/"},
+ {"id":"icri-coh","name":"ICRI Central Ohio Chapter","scan":"page","page":"https://www.centralohioicri.org/"},
+ {"id":"icri-mn","name":"ICRI Minnesota Chapter","scan":"page","page":"https://icrimn.com/events/"},
  {"id":"informa","name":"World of Concrete and Greenbuild","scan":"hand","hosts":["worldofconcrete.com","informaconnect.com"],"page":"https://www.worldofconcrete.com/","why":"its terms bar storing the site in another service without permission"},
  {"id":"trade-list","name":"For Construction Pros list of 2027 concrete events","list":true,"scan":"hand","hosts":["forconstructionpros.com"],"page":"https://www.forconstructionpros.com/business/business-services/training-education/article/22978288/best-concrete-industry-events-2027-calendar","why":"it is another publisher's list, useful for leads only"}
 ]
