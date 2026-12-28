@@ -28,6 +28,8 @@ b.addEventListener('click',async()=>{
  let PhotoSwipe;try{PhotoSwipe=await load()}catch(_){open=false;location.href=img.dataset.full;return}
  const p=new PhotoSwipe({dataSource:[{src:img.dataset.full,width:1600,height:1205,alt:img.alt}],index:0,bgOpacity:1,wheelToZoom:true,showHideAnimationType:reduce.matches?'none':'fade',
   initialZoomLevel:'fit',secondaryZoomLevel:1,maxZoomLevel:2,returnFocus:false});
+ p.on('uiRegister',()=>p.ui.registerElement({name:'credit',order:9,isButton:false,appendTo:'root',onInit:el=>{el.textContent=fig.querySelector('.pcr').textContent;
+  el.style.cssText='position:absolute;right:0;bottom:0;padding:6px 12px;background:rgba(6,23,19,.72);color:#fff;font-size:13px;line-height:1.4;pointer-events:none'}}));
  p.on('destroy',()=>{open=false;b.focus()});p.init()});
 fig.append(b);
 })();
