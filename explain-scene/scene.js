@@ -97,6 +97,11 @@ ${text(24,430,'Stress',26,'#182523')}${text(24,500,'Resistance',26,'#182523')}<r
   T({st:.72},2100,7700,'linear');T({cr:1},500,9000,'outQuad');
   T({cr:0},700,11300);T({ok:1},400,11300);T({st:.36},1700,11700);T({pull:.5},1500,11700);T({rs:.8},1700,14400);T({ok:1},900,17000)}};
 
+const wheel=(x,r)=>`<circle cx="${x}" cy="${GY-r}" r="${r}" fill="#171D1B"/><circle cx="${x}" cy="${GY-r}" r="${r-2.6}" fill="none" stroke="#3A4441" stroke-width="3"/><circle cx="${x}" cy="${GY-r}" r="${r*.52}" fill="${G('steel')}"/><circle cx="${x}" cy="${GY-r}" r="${r*.17}" fill="#3B4643"/>`;
+const wheelAt=(x,r)=>wheel(x,r).replaceAll(`cy="${GY-r}"`,`cy="${-r}"`);
+const flatbed=`<path d="M-88 0Q0 -8 92 -1Q104 4 84 5H-88z" fill="url(#xs-cast)"/><path d="M-84 -30H34V-22H-84z" fill="${G('steel')}"/><path d="M-84 -22H76V-15H-84z" fill="#26302D"/>${wheelAt(-60,13)}${wheelAt(-30,13)}${wheelAt(56,13)}
+<path d="M36 -72Q36 -76 40 -76H60Q65 -76 68 -70L76 -48Q80 -47 80 -42V-20H36z" fill="${G('paint')}"/><path d="M53 -70H61L69 -50H53z" fill="#BFE3E6"/><path d="M53 -70h8l3 7l-9 12h-2z" fill="#fff" opacity=".5"/><path d="M75 -36h5v7h-5z" fill="#FFF3CC"/><path d="M36 -28H80" stroke="${PAL.paint[2]}" stroke-width="2"/>`;
+
 /* ---------- 14R: three carbon boundaries ---------- */
 const ico=(i,x,y,t,art,dy=54)=>`<g id="xs-i${i}"><g transform="translate(${x} ${y})">${art}</g>${text(x,y+dy,t,22,'#182523','text-anchor="middle"')}</g>`;
 const barrel=`<path d="M-34 32L-24 6h7l-8 26zM34 32L24 6h-7l8 26z" fill="${G('steel')}"/><path d="M-30 -12L-16 -32L22 -22Q34 -4 22 12L-16 14z" fill="${G('lime')}"/><path d="M-30 -12L-16 -32L-14 14z" fill="#3B4643"/><path d="M0 -28Q-8 -8 0 13M12 -25Q6 -6 12 12" fill="none" stroke="${PAL.lime[2]}" stroke-width="3"/>`;
@@ -110,7 +115,7 @@ const carbon={n:'14R',aspect:'720/540',
 ${ico(0,141,110,'',`<g transform="translate(0 50)">${bag('cb',.98)}</g>`)}${tag(1,56,182,'Cement',146)}
 ${ico(1,302,102,'Aggregate',`<path d="M-46 30Q-30 2 -12 -14Q0 -26 14 -12Q34 6 46 30z" fill="#8C8674"/>${times(30,()=>{const u=rnd(),x=rr(-34,34)*(.35+.65*u);return`<ellipse cx="${f(x)}" cy="${f(-14+40*u)}" rx="${f(rr(4,7))}" ry="${f(rr(3,5))}" fill="${['#B7AE97','#6F6A5B','#D3CBB4','#9DA49F'][Math.floor(rnd()*4)]}"/>`})}`)}
 ${ico(2,420,102,'Water',drop(0,-4,2.15))}
-${ico(3,302,238,'Batching',`<g transform="translate(0 -2)">${barrel}</g>`)}${ico(4,420,238,'Transport',`<g transform="translate(-1 30) scale(.29) translate(-199 0)">${A.truck('xs-ic','flat')}</g>`)}
+${ico(3,302,238,'Batching',`<g transform="translate(0 -2)">${barrel}</g>`)}${ico(4,420,238,'Transport',`<g transform="translate(-1 30) scale(.62)">${flatbed}<g transform="translate(-26 -30)">${bag('ct',.5)}</g></g>`)}
 ${tag(2,46,322,'Mixed concrete',238)}
 ${ico(5,597,82,'Fibers',times(15,i=>{const a=rr(-1.3,1.3),x=rr(-26,26),y=rr(-20,20);return`<path d="M${f(x-19*Math.cos(a))} ${f(y-19*Math.sin(a))}q${f(rr(8,16))} ${f(rr(-6,6))} ${f(38*Math.cos(a))} ${f(38*Math.sin(a))}" fill="none" stroke="${['#5F958B','#2F665C','#8DBDB2'][i%3]}" stroke-width="3.4" stroke-linecap="round"/>`}))}
 ${ico(6,597,206,'Placement',`<path d="M-44 20H40L52 4H-32z" fill="url(#xs-slab)"/><path d="M-44 20H40V30H-44z" fill="url(#xs-form)"/><path d="M-22 14L20 8L26 -2L-14 4z" fill="${G('steel')}"/><path d="M2 5L16 -34" stroke="${PAL.wood[1]}" stroke-width="7" stroke-linecap="round"/>`)}
