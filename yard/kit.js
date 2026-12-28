@@ -9,7 +9,7 @@ export const show=(e,on)=>{e.style.display=on?'':'none'},at=(e,x,y,s=1,r=0)=>e.s
 export const words=(x,y,s,t,c='#fff',mid)=>`<text x="${x}" y="${y}" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="${s}" fill="${c}"${mid?' text-anchor="middle"':''}>${t}</text>`;
 /* every scene keeps its own copy of the gradients and ids, because the original may be in a hidden drawing */
 export const own=(p,s)=>s.replaceAll('hs-',p+'-');
-export const defs=p=>own(p,[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join(''))+`<clipPath id="${p}-drum"><path d="M-72 -84L-54 -90C-22 -102 16 -88 32 -64C36 -46 26 -32 8 -30C-20 -28 -54 -46 -74 -68z"/></clipPath>`;
+export const defs=p=>own(p,[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join(''));
 export const find=(svg,p)=>{const el={};for(const e of svg.querySelectorAll(`[id^="${p}-"]`))el[e.id.slice(p.length+1)]=e;return el};
 export const people=(el,ids)=>ids.forEach(id=>{FIG[id].el={root:el[id],t:el[id+'t'],hd:el[id+'hd'],ab:el[id+'ab'],af:el[id+'af'],lb:el[id+'lb'],lf:el[id+'lf'],hbe:el[id+'hb'],hfe:el[id+'hf'],fbe:el[id+'fb'],ffe:el[id+'ff'],sh:el[id+'sh'],tool:el[id+'tool']}});
 /* someone standing at x, as a starting point for their own pose */
@@ -32,12 +32,12 @@ export const post=(x,y,t,w)=>`<path d="M${x-w*.36} 330V${y-4}M${x+w*.36} 330V${y
 /* ---------- things ---------- */
 /* a paper bag of powder, origin at the middle of its base */
 export const bag=`<path d="M-17 -44Q-20 -22 -17 -2Q-16 0 -13 0H13Q16 0 17 -2Q20 -22 17 -44z" fill="url(#hs-white)"/><path d="M-17 -44L-15.5 -50H15.5L17 -44z" fill="#D8D4C2"/><path d="M-15 -47H15" stroke="#8D8673" stroke-width="1.2" stroke-dasharray="2.4 1.6"/><path d="M-18.4 -35H18.4V-14H-18.4z" fill="${INK}"/><path d="M0 -33L7 -24.5L0 -16L-7 -24.5z" fill="${LIME}"/><path d="M-12.6 -41Q-14.2 -22 -12 -4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>`;
-const wheel=x=>`<g transform="translate(${x} -13)"><circle r="13" fill="#1C2321"/><circle r="6.6" fill="${G('steel')}"/><circle r="2" fill="#59645F"/></g>`;
-/* ready-mix truck facing right, origin on the ground under its middle; n keeps the drum stripes apart */
-export const truck=n=>`<path d="M-84 0Q0 -8 92 -1Q104 4 84 5H-84z" fill="url(#hs-cast)"/><path d="M-82 -24H76V-15H-82z" fill="#26302D"/>${wheel(-60)}${wheel(-30)}${wheel(56)}<path d="M-76 -20q4 -9 14 -9h36q10 0 13 9M40 -20q3 -9 16 -9t16 9" fill="none" stroke="#1C2321" stroke-width="3.4"/>
-<path d="M36 -72Q36 -76 40 -76H60Q65 -76 68 -70L76 -48Q80 -47 80 -42V-20H36z" fill="${G('lime')}"/><path d="M53 -70H61L69 -50H53z" fill="#BFE3E6"/><path d="M53 -70h8l3 7l-9 12h-2z" fill="#fff" opacity=".5"/><path d="M36 -28H80" stroke="${PAL.lime[2]}" stroke-width="2"/><path d="M75 -36h5v7h-5z" fill="#FFF3CC"/><path d="M-70 -24L-62 -62h6L-50 -24zM22 -24L26 -44h5L34 -24z" fill="#3B4643"/>
-<g clip-path="url(#hs-drum)"><path d="M-80 -110H40V-24H-80z" fill="${G('white')}"/><g id="hs-spin${n}">${times(9,i=>`<path d="M${-118+i*24} -20Q${-100+i*24} -66 ${-82+i*24} -110h9Q${-91+i*24} -66 ${-109+i*24} -20z" fill="#2F665C"/>`)}</g><path d="M-80 -50Q-10 -30 40 -34V-20H-80z" fill="#173E37" opacity=".28"/><path d="M-70 -80Q-20 -100 24 -72" stroke="#fff" stroke-width="5" opacity=".55" fill="none"/></g>
-<path d="M-90 -100H-60L-66 -84H-82z" fill="${G('steel')}"/><path d="M-90 -100h30" stroke="#fff" stroke-width="1.8"/><path d="M-82 -84L-86 -60h14l2 -14z" fill="#59645F"/><path d="M-78 -66L-128 -36L-125 -29L-73 -56z" fill="${G('steel')}"/><path d="M-78 -66L-128 -36" stroke="#fff" stroke-width="1.6"/>`;
+/* the shared true-scale mixer truck (40 units a metre), origin on the ground under its middle, facing right; n keeps the copies apart.
+   roll(P,n,x,t) turns the wheels for a truck that has gone x units, and the drum with the clock */
+const ART=window.__obArt;
+export const truck=n=>`<g transform="translate(-199 0)">${ART.truck('hs-tk'+n)}</g>`;
+export const roll=(p,n,x,t,o={})=>{ART.drive(`${p}-tk${n}`,x,t,o);document.getElementById(`${p}-tk${n}-truck`).setAttribute('transform','translate(0 0)')};
+export const{TIP,RIDE}=ART;
 /* silo with its legs on the ground at y 0 */
 export const silo=(w,h)=>`<path d="M${-w/2+5} 0v-46M${w/2-5} 0v-46" stroke="#4E5C57" stroke-width="5"/><path d="M${-w/2+5} -4L${w/2-5} -36M${w/2-5} -4L${-w/2+5} -36" stroke="#6C7976" stroke-width="1.8"/><path d="M${-w/2} ${-h}V-46L-6 -22H6L${w/2} -46V${-h}z" fill="${G('white')}"/><path d="M${-w/2} ${-h}Q0 ${-h-22} ${w/2} ${-h}z" fill="${G('paint')}"/><path d="M${-w/2} ${-h+26}H${w/2}M${-w/2} -62H${w/2}" stroke="#A9AFA6" stroke-width="1.6"/><path d="M${w/2-9} -50V${-h+4}" stroke="#6C7976" stroke-width="1.4"/>`;
 /* a slab seen from the near corner. X0 to X1 along the front, SF front edge, SB back edge, SD how far the back is shifted */

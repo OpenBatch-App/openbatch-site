@@ -1,7 +1,7 @@
 /* Home, "Help shape the future of concrete": one busy jobsite with six people on it, one for each way to take part. Pressing a person
    opens their card, and opening a card shows who it is for. Everyone keeps working at their own pace; the chosen person does more.
    Illustration only: these are not real people, products or documents. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,show,at,words,own,defs,find,people,stand,land,turf,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit.js';
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,show,at,words,own,defs,find,people,stand,land,turf,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
 const P='yc',W=900,H=660;
 /* where each person stands: x, ground y, size, and the middle of the picture when a phone moves in on them */
 const WHO=[{x:112,y:404,s:.95,cx:190},{x:150,y:628,s:1.22,cx:200},{x:758,y:628,s:1.22,cx:724},{x:478,y:596,s:1.22,cx:470},{x:560,y:404,s:.95,cx:540},{x:712,y:404,s:.95,cx:748}];

@@ -1,11 +1,12 @@
-/* Home, "Four questions we ask on every project": plays one short film per question.
+/* Home, "Four questions we ask on every project": plays one short drawn film per question.
    Wide screens show the four questions beside one large picture; phones show each film under its question.
    Films play when reached, once, in order, until someone picks a question or presses pause. Every film can be replayed.
-   With reduced motion the finished pictures (.webp) stay, and the questions still switch them.
-   The films are rendered by tools/film-questions.py. Illustrations only: keep the four apart, with no combined score. */
+   With reduced motion the finished pictures (drawn-*.webp) stay, and the questions still switch them.
+   The pictures are drawn by draw.js, which answers to the same few words as a video. The first, rendered films (.mp4, tools/film-questions.py) are kept here but not used. Illustrations only: keep the four apart, with no combined score. */
 (()=>{
 const root=document.getElementById('q4Home');if(!root)return;
-const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:1001px)');
+const four=window.__obFour;if(!four)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:1001px)');
 /* captions: [seconds into the film, words]; the last one is also the caption of the still */
 const FILMS={place:[[0,'Concrete goes into the form'],[2.4,'The screed takes off the extra'],[4.7,'Then the surface is finished'],[6.1]],
  load:[[0,'Weight goes on, step by step'],[2.5,'The slab holds'],[3.2]],
@@ -16,13 +17,13 @@ let auto=true,seen=false,now=0,timer=0;
 const items=[...root.querySelectorAll('.fq-i')].map((li,n)=>{const pic=li.querySelector('.fq-pic'),line=li.querySelector('figcaption span'),btn=li.querySelector('.fq-play'),q=li.querySelector('.fq-q'),key=[...li.querySelectorAll('.fq-key span')],name=li.dataset.film,caps=FILMS[name],last=line.textContent,o={li,n,mode:'wait'};
  let film=null,what=null,missing=false;
  const say=t=>{if(line.textContent!==t)line.textContent=t},mark=()=>{if(o.mode==='wait')return;btn.hidden=false;btn.setAttribute('aria-label',`${WORD[o.mode]} film: ${q.firstChild.textContent}`);btn.querySelector('path').setAttribute('d',ICON[o.mode])};
- const make=src=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=here+src+'.mp4';v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disableRemotePlayback=true;[...pic.querySelectorAll('img,video')].pop().after(v);v.addEventListener('playing',()=>v.classList.add('on'));return v};
+ const make=src=>{const v=four.make(src);v.setAttribute('aria-hidden','true');[...pic.querySelectorAll('img,.fq-draw')].pop().after(v);v.addEventListener('playing',()=>v.classList.add('on'));return v};
  const tell=t=>{say(caps.reduce((a,c)=>t>=c[0]?c[1]||last:a,''));key.forEach((k,i)=>k.classList.toggle('on',t>=[.1,1.6,3.3][i]))};
  const tick=()=>{if(o.mode!=='run'||missing)return;tell(film.currentTime);li.style.setProperty('--p',film.currentTime/(film.duration||9));requestAnimationFrame(tick)};
  const finish=()=>{o.mode='done';say(last);key.forEach(k=>k.classList.add('on'));li.style.setProperty('--p',1);mark();if(whatBtn)whatBtn.hidden=false;if(auto&&wide.matches&&n<items.length-1)timer=setTimeout(()=>{if(auto&&seen&&now===n){pick(n+1);items[n+1].play()}},1900)};
  const whatBtn=li.querySelector('.fq-what'),back=()=>{if(!missing)return;missing=false;what.pause();what.classList.remove('on');whatBtn.textContent='What if it misses?'};
- o.load=()=>{if(!film&&!reduce.matches){film=make(name);film.addEventListener('ended',finish);film.addEventListener('error',()=>{film.remove();btn.hidden=true;o.mode='off'})}};
- o.play=()=>{if(o.mode==='off'||reduce.matches)return;o.load();back();if(whatBtn)whatBtn.hidden=true;if(o.mode==='done'||o.mode==='wait'){film.currentTime=0;tell(0)}o.mode='run';mark();film.play().then(tick).catch(()=>{if(o.mode==='run'){o.mode='held';mark()}})};
+ o.load=()=>{if(!film&&!reduce.matches){film=make(name);film.addEventListener('ended',finish);}};
+ o.play=()=>{if(reduce.matches)return;o.load();back();if(whatBtn)whatBtn.hidden=true;if(o.mode==='done'||o.mode==='wait'){film.currentTime=0;tell(0)}o.mode='run';mark();film.play().then(tick).catch(()=>{if(o.mode==='run'){o.mode='held';mark()}})};
  o.hold=()=>{if(o.mode==='run'){film.pause();o.mode='held';mark()}};
  btn.addEventListener('click',()=>{auto=false;clearTimeout(timer);o.mode==='run'?o.hold():o.play()});
  q.addEventListener('click',()=>{auto=false;clearTimeout(timer);pick(n);if(o.mode!=='run')o.play()});

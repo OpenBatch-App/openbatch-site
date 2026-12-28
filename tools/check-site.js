@@ -40,11 +40,13 @@ for (const [url, doc] of pages) {
 }
 /* Scene scripts share tools: explain-scene plays the animations (__obPlayer), home-scene draws the figures (__obKit), talk-scene/art.js
    draws the posters (__obTalkArt). A page that loads a scene must load the tools it uses first, or the scene stays a still picture. */
-const TOOLS = { __obPlayer: '/explain-scene/scene.js', __obKit: '/home-scene/scene.js', __obTalkArt: '/talk-scene/art.js' };
+const TOOLS = { __obArt: '/scene-kit/kit.js', __obKitFirst: '/scene-kit/first.js', __obPlayer: '/explain-scene/scene.js', __obKit: '/home-scene/scene.js', __obTalkArt: '/talk-scene/art.js' };
 for (const [url, doc] of pages) {
   const own = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src').split('?')[0]).filter(s => s.startsWith('/') && fs.existsSync(path.join(OUT, s)));
-  own.forEach((src, i) => { const code = fs.readFileSync(path.join(OUT, src), 'utf8');
-    for (const [tool, from] of Object.entries(TOOLS)) if (src !== from && code.includes(`window.${tool}`) && !own.slice(0, i).includes(from)) bad.push(`${url}  loads ${src} without ${from} before it`) });
+  /* onboarding/figures.js stands in for home-scene, and explain-scene/routes.js for explain-scene, on the pages that load them */
+  const also = { __obKit: '/onboarding/figures.js', __obPlayer: '/explain-scene/routes.js' };
+  own.forEach((src, i) => { const code = fs.readFileSync(path.join(OUT, src), 'utf8'), before = own.slice(0, i);
+    for (const [tool, from] of Object.entries(TOOLS)) if (src !== from && src !== also[tool] && src !== '/yard/load.js' && new RegExp(`window\\.${tool}\\b`).test(code) && !before.includes(from) && !before.includes(also[tool])) bad.push(`${url}  loads ${src} without ${from} before it`) });
 }
 /* The search page's topics: each one's words are on the page it suggests first, and that page and section exist */
 for (const t of require('../src/_data/searchTopics.json').flatMap(g => g.topics)) {

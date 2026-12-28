@@ -4,7 +4,7 @@ section: "open-materials"
 title: "OpenMaterials: Propose a Lower-Carbon Concrete Material"
 description: "Have a recycled aggregate, fiber, admixture or binder that could improve concrete? See how a new material goes from first questions to a field trial."
 image: "/img/pe-mixing.jpg"
-scripts: ["material-lab/load.js", "home-scene/scene.js", "trial-scene/scene.js", "people-scene/scene.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "material-lab/load.js", "home-scene/scene.js", "trial-scene/scene.js", "people-scene/scene.js"]
 ---
 {% macro pic(id, action, alt, hint) %}<div class="om-pic" data-mat="{{ id }}"><img src="/material-lab/still-{{ id }}.webp" alt="{{ alt }}" width="720" height="360" loading="lazy">{% if hint %}<span class="om-hint">{{ hint }}</span>{% endif %}<button type="button" hidden>{{ action }}</button></div>{% endmacro %}
 <section class="hero" aria-labelledby="h-om">

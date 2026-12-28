@@ -1,7 +1,7 @@
 /* Research page, "Laboratory cause and effect. Field system behavior.": the same slab and the same two people drawn twice, in a
    laboratory and on a jobsite. The visitor drags the divider between them. In the lab one thing changes at a time and the gauge holds
    still; outside, the wind, light, traffic and temperature all move together. Illustration only: no reading or result is shown. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,random,show,at,words,own,defs,find,people,land,turf,fir,truck,slabBase,forms,floatArt,reduce,clock,anime,tween}from'./kit.js';
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,random,show,at,words,own,defs,find,people,land,turf,fir,truck,slabBase,forms,floatArt,reduce,clock,anime,tween,roll}from'./kit.js';
 const P='yb',W=1320,X0=500,X1=830,SF=392,SB=342,SD=38,{rnd,rr}=random(37);
 const slab=n=>`${slabBase(X0,X1,SF,SB,SD,17)}<path d="M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z" fill="#A9B1AC"/><path id="hs-sh${n}" fill="#DDE3DC" opacity=".6"/>${forms(X0,X1,SF,SB,SD)}`;
 const gauge=(x,y,id)=>`<g transform="translate(${x} ${y})"><path d="M-9 -66Q-9 -75 0 -75T9 -66V-10A15 15 0 1 1 -9 -10z" fill="#FDFCF6" stroke="${INK}" stroke-width="2.6"/><path d="M13 -60h7M13 -48h4M13 -36h7M13 -24h4" stroke="${INK}" stroke-width="2"/><circle r="9.6" fill="#C2543B"/><path id="hs-${id}" stroke="#C2543B" stroke-width="7" stroke-linecap="round"/></g>`;
@@ -35,7 +35,7 @@ export function start(root){
    pose(n+'b',{hip:[mix(906,886,r),312],lean:mix(-4,-13,r)-o*g,head:2,hf,hb,ff:[886,GY+4],fb:[914,GY+2]});
    const bd=[422,304];place(FIG[n+'a'].el.tool,bd[0],bd[1]+4,o*4*(g-.5));pose(n+'a',{hip:[392,311],lean:o*3*g,head:3+3*w(3.1),hf:[bd[0]+7+2.4*w(.42),bd[1]-2+w(.9)],hb:[bd[0]-2,bd[1]+7],ff:[404,GY],fb:[381,GY-2]})}
   el.stir.setAttribute('d',`M${f(3*w(.5))} -78V-22`);el.tl.setAttribute('d','M0 -4V-40');el.tr.setAttribute('d',`M0 -4V${f(-38-15*w(7)-3*w(1.9))}`);
-  at(el.tk,mix(176,206,.5+.5*w(17)),376,1.12);el.spin0.setAttribute('transform',`translate(${f(T*13%24)} 0)`);
+  {const X=mix(150,196,.5+.5*w(17));at(el.tk,X,350,1.12);roll(P,0,X/1.12,T,{go:1})}
   const sy=mix(56,6,g),sx=mix(30,86,g),q=5*w(.6)*g;el.sock.setAttribute('d',`M1010 152Q${f(1010+sx*.5)} ${f(150+sy*.3+q)} ${f(1010+sx)} ${f(158+sy-q)}L${f(1010+sx-3)} ${f(170+sy-q)}Q${f(1010+sx*.5)} ${f(176+sy*.5+q)} 1010 180z`);el.sock2.setAttribute('d',`M${f(1010+sx*.42)} ${f(153+sy*.27+q)}L${f(1010+sx*.4)} ${f(176+sy*.42+q)}`);
   const ho=[1088,mix(330,276,.5+.5*w(3.7))];pose('bc',{hip:[1110,312],lean:-3-2*g,head:-4+2*w(2.4),hf:ho,hb:[1104,336],ff:[1097,GY],fb:[1121,GY-2]});
   el.wind.innerHTML=times(6,i=>{const k=(T*(.16+.02*i)+i*.37)%1,X=-120+k*1560,Y=[150,196,118,240,286,172][i];return`<path d="M${f(X)} ${Y}q34 -9 66 0t62 -2" opacity="${(.7*Math.sin(Math.PI*k)*g).toFixed(2)}"/>`});

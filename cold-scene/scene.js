@@ -108,7 +108,7 @@ function draw(t){
  const S=['','',''];if(k===2)for(const q of FL)if(u>q.late){const y=(q.y+q.v*u)%330;S[q.k]+=`M${f(q.x+9*u+5*Math.sin(u*1.7+q.p))} ${f(y+110)}h0`}
  S.forEach((d,i)=>el['s'+i].setAttribute('d',d));
  /* shots change through a short white-out */
- const near=Math.min(...[0,...SHOT.slice(1).map(s=>s[0]),LOOP].map(s=>Math.abs(t-s)));el.cut.setAttribute('opacity',f(clamp(1-near/.28)*100)/100);
+ const near=Math.min(...[0,...SHOT.slice(1).map(s=>s[0]),LOOP].map(s=>Math.abs(t-s)));el.cut.setAttribute('opacity',f(clamp(1-near/.16)*100)/100);
  if(line.textContent!==SHOT[k][1])line.textContent=SHOT[k][1]}
 
 /* ---------- play, pause, reduced motion ---------- */

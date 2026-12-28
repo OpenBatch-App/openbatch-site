@@ -5,7 +5,7 @@
    camera and the sack; Rough Notation (vendor/, MIT, https://github.com/rough-stuff/rough-notation) draws the marks.
    Illustration only: the people, the declarations and the tests are not real, and no results are shown. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('peopleScene');if(!K||!root)return;
+const K=window.__obKitFirst,root=document.getElementById('peopleScene');if(!K||!root)return;
 const here=document.currentScript.src.replace(/[^/]*$/,''),{PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.pp-view'),svg=view.querySelector('svg'),btn=view.querySelector('.pausebtn'),cards=[...root.querySelectorAll('.pp-who>li')];
 const TAU=2*Math.PI,GY=398,W=1320,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*p*(p*(6*p-15)+10)};
 let seed=47;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -56,7 +56,7 @@ const P=[figure('ppa',-1,{skin:'s3',top:'coat',coat:1,sleeve:'coat',pants:'pants
  figure('ppf',1,{skin:'s2',top:'teal',sleeve:'teal',pants:'pants',cut:'long',glasses:1,hair:'#1A120E'}),figure('ppg',-1,{skin:'s1',top:'navy',sleeve:'navy',pants:'khaki',beard:1,hair:'#8A4F2A'})];
 
 /* ---------- assembly. Gradients in the hidden drawing can't be used from here, so this scene keeps its own copies ---------- */
-const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="pk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#pk-');
+const kit=[...K.defs.querySelectorAll(':scope>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="pk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#pk-');
 const lg=(id,a,b,v)=>`<linearGradient id="pp-${id}" ${v}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const turf=(x0,x1,y,s)=>{let o='';for(let x=x0;x<x1;x+=rr(12,38))o+=K.tuft(x,rr(y,y+8),s,['#7E9B62','#5F8056','#6F9059'][Math.floor(rnd()*3)]);return o};
 const ROUTE=['M222 100C330 22 540 14 650 96','M690 96C800 14 1000 22 1096 100'];

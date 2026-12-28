@@ -1,7 +1,7 @@
 /* Technology page, "Four ways on-site production could be set up": one jobsite that rearranges itself. The road and the slab stay where
    they are; the plant changes. Every machine has a place it comes from and a number from 0 (gone) to 1 (in place).
    These are proposals to compare, not services on offer, and the drawing shows no sizes, outputs or results. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,random,show,at,words,own,defs,find,people,stand,land,turf,fir,truck,silo,slabBase,forms,floatArt,reduce,clock,tween}from'./kit.js';
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,random,show,at,words,own,defs,find,people,stand,land,turf,fir,truck,silo,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
 const P='yp',W=1320,H=430,X0=930,X1=1214,SF=392,SB=342,SD=38,{rr,rnd}=random(63);
 
 /* ---------- machines, each drawn round its own middle on the ground ---------- */
