@@ -206,7 +206,8 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
      <label>Round trip (miles)<input id="beRound" type="number" inputmode="decimal" min="0" max="2000" step="any" value="30"></label>
      <label class="full">Concrete volume (yd³)<input id="beVol" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" value="100"></label>
     </div><p class="sm">These are the same numbers as the <a href="#compare" data-keep>route comparison</a>, where you can change the rest.</p></div>
-    <div class="be-out"><p class="cl-big" id="beBig"></p><p class="cl-unit" id="beUnit"></p><p id="beSay" aria-live="off" aria-atomic="true"></p>
+    <div class="be-out"><div class="be-here" id="beHere" aria-live="off" aria-atomic="true"><p class="cl-tag" id="beMiles"></p><p id="beNow"></p></div>
+     <p class="cl-tag">Break-even distance</p><p class="cl-big" id="beBig"></p><p class="cl-unit" id="beUnit"></p><p id="beSay" aria-live="off" aria-atomic="true"></p>
      <p class="sm cm-warn">This example uses illustrative inputs. Actual results depend on the mixture, freight, equipment, energy supply and volume. A lower modeled result does not establish LEED eligibility.</p></div>
    </div>
    <div id="beResults">

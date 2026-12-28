@@ -96,8 +96,8 @@ await step('Picking a record type is never evidence', 1440, '/carbonlab/#compare
   await p.fill('#cmVol', '29.99'); if (await state() !== 'Below the installed minimum') return false;
   await p.selectOption('#cmA_option', '2'); return await state() === 'Entered value above threshold' && await p.locator('#clPath').evaluate(e => e.selectedIndex) === 1 });
 await step('The break-even calculator finds the distance and keeps its boxes in step', 390, '/carbonlab/#break-even', async p => { const { t } = lab(p), box = id => p.inputValue(id);
-  if (await t('#beBig') !== '36.5' || !(await t('#beSay')).includes('15 miles, ready-mix is lower by 15.7') || !(await t('#beMinVol')).startsWith('54 ') || !(await t('#beMaxMi')).startsWith('70 ')) return false;
-  await p.fill('#beOne', '60'); if (await box('#beRound') !== '120' || await box('#cmA_trip') !== '120' || !(await t('#beVolume')).includes('19.2 yd³') || !(await t('#beSay')).includes('on-site batching is lower by 17.1')) return false;
+  if (await t('#beBig') !== '36.5' || await t('#beMiles') !== 'At 15 miles' || !(await t('#beNow')).includes('Ready-mix is lower by 15.7') || !(await t('#beMinVol')).startsWith('54 ') || !(await t('#beMaxMi')).startsWith('70 ')) return false;
+  await p.fill('#beOne', '60'); if (await box('#beRound') !== '120' || await box('#cmA_trip') !== '120' || !(await t('#beVolume')).includes('19.2 yd³') || await t('#beMiles') !== 'At 60 miles' || await t('#beBig') !== '36.5' || !(await t('#beNow')).includes('On-site batching is lower by 17.1')) return false;
   await p.fill('#beRound', '400'); if (await box('#beOne') !== '200' || +await p.getAttribute('#beSlide', 'max') < 200) return false;
   await p.locator('#beSlide').focus(); await p.keyboard.press('ArrowLeft'); if (await box('#beOne') !== '199.5') return false;
   for (const x of ['', '-1']) { await p.fill('#beOne', x); if (await p.isVisible('#beResults') || await t('#beBig') !== '–' || !(await t('#beSay')).startsWith('Check “One way') || await p.evaluate(() => document.activeElement.id) !== 'beOne') return false }

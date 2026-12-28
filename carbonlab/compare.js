@@ -97,11 +97,11 @@
   const lowerName = d => d === null ? 'Not known' : Math.abs(d) < 1e-9 ? 'Equal' : d > 0 ? ROUTE.a : ROUTE.b;
   const miles = x => `${n1(x)} mile${n1(x) === '1.0' ? '' : 's'}`;
   const breakSay = s => {
-    const d = s.d, here = s.c.difference === null ? '' : ` At your current distance of ${n(s.i.oneWay)} miles, ${lowerSay(s.c.difference, '').replace(/^On/, 'on').replace(/^Ready/, 'ready').replace(/^Both/, 'both').replace(/ \.$/, '.')}`;
+    const d = s.d;
     if (d.type === 'blocked') return ['–', 'No break-even distance', d.why];
-    if (d.type === 'never') return ['None', 'No break-even distance', (d.lower === 'b' ? 'On-site batching is already lower with the ready-mix plant right next door.' : d.lower === 'a' ? 'Ready-mix is lower at any distance.' : 'The two routes are equal at any distance.') + here];
-    if (d.at === 0) return ['0', 'miles one way', `The routes are equal with the plant next door. At any real distance, on-site batching is lower.${here}`];
-    return [n1(d.at), 'miles one way', `At about ${n1(d.at)} miles from the ready-mix plant, the two delivery routes have equal modeled emissions. Closer than that, ready-mix is lower. Farther away, on-site batching is lower.${here}`];
+    if (d.type === 'never') return ['None', 'No break-even distance', (d.lower === 'b' ? 'On-site batching is already lower with the ready-mix plant right next door.' : d.lower === 'a' ? 'Ready-mix is lower at any distance.' : 'The two routes are equal at any distance.')];
+    if (d.at === 0) return ['0', 'miles one way', `The routes are equal with the plant next door. At any real distance, on-site batching is lower.`];
+    return [n1(d.at), 'miles one way', `At about ${n1(d.at)} miles from the ready-mix plant, the two delivery routes have equal modeled emissions. Closer than that, ready-mix is lower. Farther away, on-site batching is lower.`];
   };
   const step = (span, count) => { const raw = span / count, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
   const drawChart = s => {
@@ -123,6 +123,7 @@
   };
   const drawBreak = s => {
     const [big, unit, say] = breakSay(s), cross = s.d.type === 'cross' ? s.d.at : null;
+    $('beHere').hidden = s.c.difference === null; put('beMiles', `At ${n(s.i.oneWay)} mile${s.i.oneWay === 1 ? '' : 's'}`); put('beNow', s.c.difference === null ? '' : lowerSay(s.c.difference, '').replace(/ \.$/, '.'));
     put('beBig', big); put('beUnit', unit); put('beSay', say);
     const chart = s.c.difference !== null && s.d.type !== 'blocked'; $('beFig').hidden = !chart;
     s.max = Math.max(60, Math.ceil(s.i.oneWay * 1.2 / 10) * 10, cross !== null && cross <= 150 ? Math.ceil(cross * 1.2 / 10) * 10 : 0, wide);
@@ -194,13 +195,13 @@
       const say = `Check “${nameOf(twin ? $(from) : bad)}”${twin ? '' : route}. Enter a number from ${(bad.min / by).toLocaleString('en-US')} to ${(bad.max / by).toLocaleString('en-US')}.`;
       /* the results are hidden, so the box to fix has to stay in reach */
       if (!twin) { $('cmResults').hidden = !bad.closest('#cmResults'); $('cmLeed').hidden = true; for (const r of ['cmA', 'cmB']) { put(`${r}_total`, '–'); put(`${r}_base`, ''); $(`${r}_rows`).replaceChildren(); $(`${r}_bar`).style.width = 0; } for (let d = bad.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; }
-      put('cmSay', say); put('beBig', '–'); put('beUnit', ''); put('beSay', say); $('beChart').replaceChildren(); return;
+      $('beHere').hidden = true; put('cmSay', say); put('beBig', '–'); put('beUnit', ''); put('beSay', say); $('beChart').replaceChildren(); return;
     }
     const s = { ...read(), bench: benchmark() }; s.c = M.compare(s.i); s.d = M.distance(s.i);
     if (view !== 'placed') drawRoutes(s); else put('cmSay', 'Neither route has the site records needed for a total through placement.');
     drawScreen(s); drawBreak(s); last = s;
   };
-  const speak = section => { $('cmSay').setAttribute('aria-live', section === form ? 'polite' : 'off'); $('beSay').setAttribute('aria-live', section === be ? 'polite' : 'off'); };
+  const speak = section => { $('cmSay').setAttribute('aria-live', section === form ? 'polite' : 'off'); for (const id of ['beSay', 'beHere']) $(id).setAttribute('aria-live', section === be ? 'polite' : 'off'); };
 
   /* Each example starts from the page's own numbers, then changes only what its name says */
   const CASES = { same: {}, far: { cmB_miles: 300 }, plant: { cmA_trip: 120 }, binder: { cmA_a1: 230 }, small: { cmVol: 30 }, large: { cmVol: 1000 } };
