@@ -54,7 +54,8 @@ eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe
  </div>
 </section>
 
-<section class="band oo-checks" aria-labelledby="h-oo-c">
+{% if l.id == "one-load" %}{% include "c101-figure.html" %}
+{% endif %}<section class="band oo-checks" aria-labelledby="h-oo-c">
  <div class="in">
   <div class="head"><h2 id="h-oo-c">Check yourself</h2><p class="lede">Nobody sees your answers. Try them all if you like.</p></div>
   <div class="oo-qs">

@@ -10,7 +10,8 @@
     "build": "eleventy && pagefind --site _site && node tools/check-site.js",
     "start": "eleventy --serve --port=8000",
     "check": "node tools/check-pages.mjs",
-    "check:glance": "node tools/check-glance.mjs"
+    "check:glance": "node tools/check-glance.mjs",
+    "check:c101": "node tools/check-c101.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",

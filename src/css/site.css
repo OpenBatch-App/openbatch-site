@@ -2178,3 +2178,12 @@ details.more>summary+p{margin-top:4px}
 @media print{.og-y .yd-view,.lf-y{display:none}}
 .lf-y .yd-drag input::-webkit-slider-thumb{width:28px;height:28px;border:3px solid var(--lime);border-radius:50%;background:#fff}.lf-y .yd-drag input::-moz-range-thumb{width:22px;height:22px;border:3px solid var(--lime);border-radius:50%;background:#fff}
 @media(scripting:none){.lf-y{display:none}}
+/* ---------- OpenOnboarding lesson 7: Concrete 101 figure study (src/_includes/c101-figure.html). Static: nothing moves. ---------- */
+.c101{background:var(--bg)}.c101 .in>h2{margin-top:6px}.c101-k{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.c101-fig{margin:24px 0 0;padding:clamp(12px,2vw,24px);background:var(--sf);border:1px solid var(--line);border-top:2px solid var(--em);border-radius:10px}
+.c101-pic svg{display:block;width:100%;height:auto}
+.c101-steps{margin:0;padding:0;list-style:none;counter-reset:c101}.c101-steps li{counter-increment:c101;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.c101-steps li::before{content:counter(c101);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--em);color:light-dark(#fff,#182523);font-weight:800;font-size:15px;line-height:28px;text-align:center}
+.c101-fig figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--mut);text-wrap:pretty}
+@media(min-width:761px){.c101-steps{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:760px){.c101-art .lb,.c101-art #c-labels path,.c101-art #c-labels circle{display:none}.c101-art .mk{transform-box:fill-box;transform-origin:center;transform:scale(3)}.c101-art #c-out text{display:none}.c101-steps{margin-top:14px}}
