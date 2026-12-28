@@ -1,8 +1,8 @@
 /* OpenCalendar: what the page, the calendar feeds and the weekly check share. Records are in src/_data/events.json. */
 const LEVELS = { national: 'National', regional: 'Regional', state: 'State', local: 'Local' };
-const TOPICS = { concrete: 'Concrete', materials: 'Materials and admixtures', sustainability: 'Sustainability', training: 'Certification and training', structural: 'Structural engineering' };
-const PLACES = { WA: 'Washington', OR: 'Oregon', ID: 'Idaho', BC: 'British Columbia' };
-const NORTHWEST = Object.keys(PLACES);
+const TOPICS = { concrete: 'Concrete', materials: 'Materials and admixtures', sustainability: 'Sustainability', training: 'Certification and training', structural: 'Structural engineering', building: 'Building design and construction' };
+const PLACES = { WA: 'Washington', OR: 'Oregon', ID: 'Idaho', BC: 'British Columbia', CA: 'California' };
+const NORTHWEST = ['WA', 'OR', 'ID', 'BC'];
 const KINDS = { conference: 'Conference', show: 'Trade show', meeting: 'Chapter meeting', tour: 'Tour', workshop: 'Workshop', course: 'Course', certification: 'Certification', webinar: 'Webinar', social: 'Social' };
 const ZONE = 'America/Los_Angeles'; /* times are local to the place. Outside Pacific time, a record names its own zone. */
 const ZONES = { 'America/Los_Angeles': '', 'America/Denver': 'Mountain time', 'America/Chicago': 'Central time', 'America/New_York': 'Eastern time', 'America/Toronto': 'Eastern time' };
