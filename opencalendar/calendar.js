@@ -9,7 +9,7 @@ const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(p
 const now=new Date(),iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),today=iso(now);
 /* the page may have been built days ago, so events that ended since then are taken out here */
 rows.querySelectorAll('.oc-e').forEach(li=>{if(li.dataset.last<today)li.remove()});
-const events=[...rows.querySelectorAll('.oc-e')].map(li=>({li,month:li.closest('.oc-m').dataset.month,id:li.id.slice(6),title:li.querySelector('h4').textContent,start:li.dataset.start,last:li.dataset.last,level:li.dataset.level,kind:li.dataset.kind,states:li.dataset.states.split(' '),topics:li.dataset.topics.split(' '),online:'online'in li.dataset,text:fold(li.querySelector('.oc-t').textContent+' '+li.querySelector('.oc-w span').textContent.replace(/\bWA\b/,'Washington').replace(/\bOR\b/,'Oregon').replace(/\bID\b/,'Idaho').replace(/\bBC\b/,'British Columbia')+' '+li.querySelector('time').textContent+(li.dataset.kind==='certification'?' quality control QC testing training':''))}));
+const events=[...rows.querySelectorAll('.oc-e')].map(li=>({li,month:li.closest('.oc-m').dataset.month,id:li.id.slice(6),title:li.querySelector('h4').textContent,start:li.dataset.start,last:li.dataset.last,level:li.dataset.level,kind:li.dataset.kind,states:li.dataset.states.split(' '),topics:li.dataset.topics.split(' '),orgs:li.dataset.orgs.split(' '),online:'online'in li.dataset,text:fold(li.querySelector('.oc-t').textContent+' '+li.querySelector('.oc-w span').textContent.replace(/\bWA\b/,'Washington').replace(/\bOR\b/,'Oregon').replace(/\bID\b/,'Idaho').replace(/\bBC\b/,'British Columbia')+' '+li.querySelector('time').textContent+(li.dataset.kind==='certification'?' quality control QC testing training':''))}));
 const byId=new Map(events.map(e=>[e.id,e]));
 function fold(s){return s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bgrade 1\b/g,'grade i').replace(/\blevel i\b/g,'level 1')}
 {const box=$('ocSoon');const nw=document.querySelector('#ocPlace [value=northwest]').dataset.states.split(' ');box.replaceChildren(...events.filter(e=>e.kind!=='certification'&&e.states.some(s=>nw.includes(s))).slice(0,3).map(e=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span'),c=document.createElement('span');a.href='#event-'+e.id;b.textContent=e.title;s.textContent=e.li.querySelector('time').textContent;c.textContent=e.li.querySelector('.oc-w span').textContent;a.append(b,s,c);li.append(a);return li}))}
@@ -17,10 +17,14 @@ function fold(s){return s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLow
 /* ---------- filters ---------- */
 let level='',view='list',shown=events;const chips=[...document.querySelectorAll('[data-f=level] .chip')];
 const NW=document.querySelector('#ocPlace [value=northwest]').dataset.states.split(' ');
-/* a search is {reach, place, topic, type, q, hide}: what the controls hold, what the address carries and what someone can follow */
-const read=()=>Object.fromEntries(Object.entries({reach:level,place:$('ocPlace').value,topic:$('ocTopic').value,type:$('ocKind').value,q:$('ocQ').value.trim().slice(0,80),hide:$('ocHide').checked?'certification':''}).filter(x=>x[1]));
-const fits=(s,e)=>(!s.reach||e.level===s.reach)&&(!s.place||(s.place==='online'?e.online:s.place==='northwest'?e.states.some(x=>NW.includes(x)):e.states.includes(s.place)))&&(!s.topic||e.topics.includes(s.topic))&&(!s.type||e.kind===s.type)&&(!s.hide||e.kind!==s.hide)&&fold(s.q||'').split(/[^a-z0-9]+/).filter(Boolean).every(w=>w.length<2?new RegExp('\\b'+w+'\\b').test(e.text):e.text.includes(w));
-const write=s=>{level=chips.some(b=>b.dataset.v===s.reach)?s.reach:'';chips.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===level)));for(const [i,k] of [['ocPlace','place'],['ocTopic','topic'],['ocKind','type'],['ocQ','q']]){$(i).value=s[k]||'';if($(i).selectedIndex<0)$(i).value=''}$('ocHide').checked=s.hide==='certification'};
+/* the organizations to choose from. Counts are taken from the events still in the page. One that has none stays only if we follow its page. */
+const orgs=[...document.querySelectorAll('#ocOrgs input')].map(box=>({box,id:box.value,name:box.nextElementSibling.textContent,page:box.dataset.more,n:events.filter(e=>e.orgs.includes(box.value)).length}));
+orgs.forEach(o=>{o.box.parentNode.lastElementChild.textContent=o.n||'None yet';o.box.parentNode.hidden=!o.n&&!o.page});
+const picked=()=>orgs.filter(o=>o.box.checked);
+/* a search is {reach, place, topic, type, org, q, hide}: what the controls hold, what the address carries and what someone can follow */
+const read=()=>Object.fromEntries(Object.entries({reach:level,place:$('ocPlace').value,topic:$('ocTopic').value,type:$('ocKind').value,org:picked().map(o=>o.id).join(),q:$('ocQ').value.trim().slice(0,80),hide:$('ocHide').checked?'certification':''}).filter(x=>x[1]));
+const fits=(s,e)=>(!s.reach||e.level===s.reach)&&(!s.place||(s.place==='online'?e.online:s.place==='northwest'?e.states.some(x=>NW.includes(x)):e.states.includes(s.place)))&&(!s.topic||e.topics.includes(s.topic))&&(!s.type||e.kind===s.type)&&(!s.org||s.org.split(',').some(o=>e.orgs.includes(o)))&&(!s.hide||e.kind!==s.hide)&&fold(s.q||'').split(/[^a-z0-9]+/).filter(Boolean).every(w=>w.length<2?new RegExp('\\b'+w+'\\b').test(e.text):e.text.includes(w));
+const write=s=>{level=chips.some(b=>b.dataset.v===s.reach)?s.reach:'';chips.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===level)));for(const [i,k] of [['ocPlace','place'],['ocTopic','topic'],['ocKind','type'],['ocQ','q']]){$(i).value=s[k]||'';if($(i).selectedIndex<0)$(i).value=''}$('ocHide').checked=s.hide==='certification';const ids=(s.org||'').split(',');orgs.forEach(o=>{o.box.checked=ids.includes(o.id)})};
 
 /* ---------- My OpenCalendar ---------- */
 /* Everything about where saves are kept is in these two functions. Today that is this browser. When member accounts open,
@@ -30,7 +34,7 @@ const keep={load(){try{const m=JSON.parse(localStorage.getItem(KEY));return{save
  store(m){try{localStorage.setItem(KEY,JSON.stringify(m));return true}catch(e){return false}}};
 let mine=keep.load(),onlyMine=false;const same=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
 const isMine=e=>mine.saved.includes(e.id)||mine.follows.some(s=>fits(s,e));
-const label=s=>{const n=(i,v)=>[...$(i).options].find(o=>o.value===v)?.text;return[s.q&&'“'+s.q+'”',chips.find(b=>s.reach&&b.dataset.v===s.reach)?.textContent,s.place&&n('ocPlace',s.place),s.topic&&n('ocTopic',s.topic),s.type&&n('ocKind',s.type),s.hide&&'no certification dates'].filter(Boolean).join(', ')};
+const label=s=>{const n=(i,v)=>[...$(i).options].find(o=>o.value===v)?.text;return[s.q&&'“'+s.q+'”',chips.find(b=>s.reach&&b.dataset.v===s.reach)?.textContent,s.place&&n('ocPlace',s.place),s.topic&&n('ocTopic',s.topic),s.type&&n('ocKind',s.type),...(s.org?s.org.split(',').map(i=>orgs.find(o=>o.id===i)?.name||i):[]),s.hide&&'no certification dates'].filter(Boolean).join(', ')};
 function change(){const ok=keep.store(mine);if(!ok)$('ocMineNote').textContent='This browser is blocking saves, so they’ll be gone when you close the page.';paint();draw()}
 function paint(){const n=events.filter(isMine).length;$('ocMineN').textContent=n;
  document.querySelectorAll('[data-save]').forEach(b=>{const on=mine.saved.includes(b.dataset.save);b.setAttribute('aria-pressed',String(on));b.firstChild.data=on?'Saved':'Save'});
@@ -59,13 +63,18 @@ events.forEach(e=>{const b=document.createElement('button'),t=document.createEle
 $('ocFbtn').addEventListener('click',()=>{const on=$('ocFilters').classList.toggle('open');$('ocFbtn').setAttribute('aria-expanded',String(on))});
 
 const match=()=>{const s=read();return events.filter(e=>fits(s,e)&&(!onlyMine||isMine(e)))};
-function draw(){shown=match();const all=paged(),on=new Set(all?shown.slice(0,limit):shown.filter(e=>e.month===month));events.forEach(e=>{e.li.hidden=!on.has(e)});rows.querySelectorAll('.oc-m').forEach(m=>{m.hidden=!m.querySelector('.oc-e:not([hidden])')});
+function draw(){paintOrgs();shown=match();const all=paged(),on=new Set(all?shown.slice(0,limit):shown.filter(e=>e.month===month));events.forEach(e=>{e.li.hidden=!on.has(e)});rows.querySelectorAll('.oc-m').forEach(m=>{m.hidden=!m.querySelector('.oc-e:not([hidden])')});
  const s=read(),cut=Object.keys(s).length>0,n=shown.length,p=new URLSearchParams(s),i=months.findIndex(x=>x.id===month),next=months[i+1];if(!all&&i>0)p.set('month',month);$('ocFollow').hidden=!cut||onlyMine||mine.follows.some(x=>same(x,s));try{history.replaceState(null,'',(p+''?'?'+p:location.pathname)+location.hash)}catch(e){}$('ocCount').textContent=cut?`${n} of ${events.length} events, across every month`:onlyMine||view==='month'||!months[i]?word(n):`${word(months[i].n)} in ${months[i].name}, ${n} in all`;
- const k=Object.keys(s).filter(x=>x!=='q').length;$('ocFn').textContent=k||'';$('ocMonths').hidden=all||view!=='list';$('ocMonths').querySelectorAll('.chip').forEach(b=>{const on=b.dataset.m===month,r=$('ocMonths');b.setAttribute('aria-pressed',String(on));if(on&&r.scrollWidth>r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-20});
+ const k=Object.keys(s).filter(x=>x!=='q'&&x!=='org').length;$('ocFn').textContent=k||'';$('ocMonths').hidden=all||view!=='list';$('ocMonths').querySelectorAll('.chip').forEach(b=>{const on=b.dataset.m===month,r=$('ocMonths');b.setAttribute('aria-pressed',String(on));if(on&&r.scrollWidth>r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-20});
  $('ocMore').hidden=view!=='list'||!(all?n>limit:next);$('ocMoreB').textContent=all?`Show ${Math.min(STEP,n-limit)} more`:next?`Next: ${next.name} (${next.n})`:'';$('ocClear').hidden=!cut;
  $('ocNone').hidden=!!n||(onlyMine&&!cut);rows.hidden=view!=='list'||!n;$('ocGrid').hidden=view!=='month'||!n;$('ocDay').hidden=true;if(cal)cal.setOption('events',forGrid())}
 chips.forEach(b=>b.addEventListener('click',()=>{level=b.dataset.v;chips.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fresh()}));
 ['ocPlace','ocTopic','ocKind','ocHide'].forEach(i=>$(i).addEventListener('change',fresh));$('ocQ').addEventListener('input',fresh);
+orgs.forEach(o=>o.box.addEventListener('change',fresh));
+/* the chosen organizations, each with a button that takes it off, and a line about any with nothing announced */
+function paintOrgs(){const on=picked(),quiet=on.filter(o=>!o.n);$('ocOrgN').textContent=on.length?on.length+' chosen':'';
+ $('ocPicked').replaceChildren(...on.map((o,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=o.name;b.setAttribute('aria-label','Remove '+o.name);b.addEventListener('click',()=>{o.box.checked=false;fresh();($('ocPicked').querySelectorAll('button')[Math.min(i,on.length-2)]||document.querySelector('#ocOrgs summary')).focus()});li.append(b);return li}));
+ $('ocQuiet').hidden=!quiet.length;$('ocQuiet').replaceChildren(...quiet.flatMap((o,i)=>{const a=document.createElement('a');a.href=o.page;a.target='_blank';a.rel='noopener';a.textContent=o.name;return[i?i===quiet.length-1?' and ':', ':'',a]}),(quiet.length>1?' haven’t':' hasn’t')+' announced any upcoming events. We check for new dates.')}
 const reset=()=>{write({});fresh()};
 $('ocClear').addEventListener('click',()=>{reset();$('ocQ').focus()});$('ocReset').addEventListener('click',()=>{reset();$('ocQ').focus()});
 
