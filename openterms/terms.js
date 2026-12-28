@@ -1,4 +1,4 @@
-/* /terms/: OpenTerminology. The A to Z, search, each term's card, the word at the top and the contribution form.
+/* /terms/: OpenTerms. The A to Z, search, each term's card, the word at the top and the contribution form.
    The names are in the page as plain HTML and can be read without this script. Search is MiniSearch (vendor/): partial words
    always match, and a misspelling is tried only when nothing else does. If it can't load, a plain match takes over. AutoAnimate
    (vendor/) moves the results as they change, unless the device asks for reduced motion. Nothing typed in the
@@ -119,7 +119,7 @@ form.querySelectorAll('[name=credit]').forEach(r=>r.addEventListener('change',()
 who.addEventListener('input',e=>{const m=e.target.parentElement.querySelector('.ferr');if(m&&m.textContent){m.textContent='';e.target.removeAttribute('aria-invalid');e.target.removeAttribute('aria-describedby')}credit()});credit();
 const need=[['ot-term',v=>v?'':'Please add the term.'],['ot-body',v=>v?'':'Please add a sentence or two.'],['ot-email',OBform.emailErr],['ot-cname',v=>yes()&&!v?'Add the name to show, or choose to stay anonymous.':''],['ot-clink',v=>yes()&&web(v)===null?'Check the link. It should look like linkedin.com/in/yourname.':''],['ot-consent',()=>f('consent').checked?'':'Please confirm this so we can read it.']];
 function sendIt(copy){if(!OBform.check(need,out))return;
- const v=id=>f(id).value.trim(),or=s=>s||'—',id=picked&&picked.term===v('term')?picked.id:'Unassigned',subject='OpenTerminology / '+v('kind')+': '+v('term');
+ const v=id=>f(id).value.trim(),or=s=>s||'—',id=picked&&picked.term===v('term')?picked.id:'Unassigned',subject='OpenTerms / '+v('kind')+': '+v('term');
  const lines=['Contribution: '+v('kind'),'Term: '+v('term'),'Term ID: '+id,'Email: '+v('email'),'Trade, region or language: '+or(v('trade')),'Source: '+or(v('source')),...(yes()?['Public credit: Yes','Credit name: '+v('cname'),'Credit trade or company: '+or(v('crole')),'Credit link: '+or(web(v('clink')))]:['Public credit: No']),'Consent (research-1): '+$('otConsentT').textContent.trim(),'','Message:',v('body')];
  OBform.general(copy?'copy':'send',form,subject,lines,out)}
 form.addEventListener('submit',e=>{e.preventDefault();sendIt(false)});$('otCopy').addEventListener('click',()=>sendIt(true));
