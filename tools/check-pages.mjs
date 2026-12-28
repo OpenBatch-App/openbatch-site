@@ -75,6 +75,18 @@ await step('The LEED checklist keeps shared ticks when the path changes, and sav
   if (!await box.nth(0).isChecked() || await box.nth(3).isChecked()) return false;
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#clSave')]), s = fs.readFileSync(await d.path(), 'utf8');
   return s.includes('Option 2') && s.includes('- [x] Project eligibility') && s.includes('- [ ] GCCA band') && s.includes('1 of 6') });
+await step('The LEED route check adds up and changes its answer', 390, '/carbonlab/#compare', async p => { const t = id => p.textContent(id), is = async (a, b, say) => await t('#cmA_total') === a && await t('#cmB_total') === b && (await t('#cmSay')).startsWith(say), pick = c => p.click(`[data-case=${c}]`);
+  if (!await is('188.7', '212.1', 'Both routes are under') || !(await t('#cmLimit')).includes('215.6')) return false;
+  await pick('far'); if (!await is('188.7', '295.5', 'Only ready-mix is under')) return false;
+  await pick('plant'); if (!await is('198.6', '212.1', 'Both routes are under')) return false;
+  await pick('binder'); if (!await is('248.7', '212.1', 'Only on-site batching is under')) return false;
+  await p.selectOption('#cmB_proof', 'calc'); if (!(await t('#cmSay')).startsWith('Only on-site batching meets')) return false;
+  await p.fill('#cmVol', '29'); if (!(await t('#cmSay')).startsWith('Neither route qualifies')) return false;
+  await p.selectOption('#cmUse', 'structural'); if ((await t('#cmSay')).startsWith('Neither route qualifies')) return false;
+  await p.fill('#cmVol', ''); if (!(await t('#cmSay')).startsWith('Check “Concrete installed') || await p.isVisible('#cmResults')) return false;
+  await pick('same'); await p.selectOption('#cmEd', 'air'); if (!(await t('#cmSay')).startsWith('Only ready-mix')) return false;
+  await p.locator('#cmB_epd').evaluate(e => { e.closest('details').open = true }); await p.fill('#cmB_epd', '57'); await p.selectOption('#cmB_proof', 'epd'); await p.uncheck('#cmB_novel');
+  return await p.getAttribute('#cmB_out', 'data-state') === 'yes' && (await p.fill('#cmB_epd', '58'), await p.getAttribute('#cmB_out', 'data-state') === 'open') });
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();

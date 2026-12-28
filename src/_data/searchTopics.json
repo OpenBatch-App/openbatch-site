@@ -63,6 +63,7 @@
    {"q": "On-site batching", "url": "/carbonlab/#routes", "page": "Two ways to deliver concrete, compared"},
    {"q": "Mobile batch plant", "url": "/carbonlab/#routes", "page": "Two ways to deliver concrete, compared"},
    {"q": "Water calculator", "url": "/carbonlab/#water", "page": "How much the mixing water weighs"},
+   {"q": "LEED calculator", "url": "/carbonlab/#compare", "page": "Ready-mix and on-site batching, tried against LEED v5"},
    {"q": "Truckloads", "url": "/site-reach/", "page": "How many trucks a pour would take"}
   ]
  },
