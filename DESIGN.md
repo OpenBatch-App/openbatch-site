@@ -2,6 +2,11 @@
 
 Status: **proposal for review**. It applies to one section only, "Phase I at a glance" on the home page. Nothing else on the site follows it yet. It extends to the hero and navigation, onboarding, or the illustrations and video only after Kevin's review.
 
+## Review record
+
+- **December 27, 2026 — layout approved (relayed).** Kevin reviewed the 1440 px and 390 px before/after comparisons and approved keeping this clean layout, with the five decorative card drawings left out. Their files (`results-scene/`) stay in the repository. The approval was relayed through the project's ChatGPT handoff; there is no separate written sign-off in this repository.
+- The approval covers the layout of this section only. It is not a merge or deploy decision: this branch stays a draft until someone merges it on purpose. It does not approve any research value, status or claim, which are unchanged from `src/js/data.js`.
+
 ## What this section is for
 
 Someone reading the evidence should see what was measured, the reported value, where it comes from and what is still under review, and they should see it at the first glance. It should read like a figure page in an engineering report, not a marketing tile.
@@ -59,7 +64,7 @@ Lime is a restrained accent: the fill of the measured points, with a forest outl
 - Below that: compact rows, one per result. Each row has figure, label and note, and status. Rows are separated by 1 px hairlines. Each row is an `<li>` in a labelled list.
 - At 620 px and under, a row stacks: figure and status on one line, then label and note.
 - No horizontal overflow at 390 px.
-- The drawings that used to sit on these cards are not shown in this pass. They are illustrations, not evidence, and the illustration upgrade waits for review.
+- The drawings that used to sit on these cards are not shown. They are illustrations, not evidence. Kevin approved leaving them out on December 27, 2026 (see Review record); their files stay in `results-scene/`.
 
 ### Interaction
 
