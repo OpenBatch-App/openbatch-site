@@ -5,7 +5,7 @@ widget: "site-reach"
 title: "OpenBatch SiteReach: Ready-Mix Haul Time and Truck Calculator"
 description: "Estimate ready-mix travel time, truckloads and the trucks needed to keep a pour going, and see if the haul fits your project’s time limit. Free, no account."
 image: "/img/pe-mixing.jpg"
-scripts: ["scene-kit/first.js", "site-reach/scene.js", "site-reach/reach.js"]
+scripts: ["site-reach/reach.js"]
 ---
 {% macro field(id, label, unit, value, step, min) %}<label for="sr-{{ id }}"><span>{{ label }}</span><span class="sr-in"><input id="sr-{{ id }}" type="number" inputmode="decimal" min="{{ min }}" step="any" value="{{ value }}" data-step="{{ step }}"><i>{{ unit }}</i></span></label>{% endmacro %}
 <section class="hero" aria-labelledby="h-sr">
@@ -41,8 +41,6 @@ scripts: ["scene-kit/first.js", "site-reach/scene.js", "site-reach/reach.js"]
     <p class="sm">Your numbers stay in your browser. We don’t receive them.</p>
    </form>
    <div class="sr-out">
-    <figure class="sr-fig" id="srScene"><div class="sr-view"><svg aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button></div>
-     <figcaption id="srCap">Trucks loading, driving and unloading.</figcaption></figure>
     <div id="srResult" class="sr-res" role="status" aria-live="polite">
      <div class="sr-status none" id="srStatus"><h2 id="srHead">Concrete unloaded after 2 hr 23 min</h2><p id="srSay">Enter your project’s time limit to see whether that fits.</p></div>
     </div>

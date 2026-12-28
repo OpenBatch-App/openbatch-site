@@ -1,6 +1,5 @@
 /* OpenBatch SiteReach (/site-reach/): how long a ready-mix haul takes, how many trucks keep the pour going, and whether it fits
-   the time limit the visitor enters. Same sums as the SiteReach phone widget. Everything runs in the browser; nothing is sent or stored.
-   scene.js, which loads first, draws the trucks. */
+   the time limit the visitor enters. Same sums as the SiteReach phone widget. Everything runs in the browser; nothing is sent or stored. */
 (() => {
   'use strict';
   const $ = id => document.getElementById('sr-' + id), el = id => document.getElementById('sr' + id), form = el('Form');
@@ -55,8 +54,6 @@
     el('Hours').textContent = num(c.hours, 1);
     const r = el('Reach'); r.hidden = c.reach === null;
     if (c.reach !== null) r.textContent = c.reach >= 1 ? `At this speed, the plant can be up to ${num(Math.floor(c.reach + 1e-9))} miles away and still meet your limit.` : 'Your limit leaves no time for the drive.';
-    const drawn = window.__obReach?.set({ drive: c.drive, load: v.ld, unload: v.site, fleet: c.fleet, label: `${num(v.mi, 1)} ${v.mi === 1 ? 'mile' : 'miles'}, ${time(c.drive)}` });
-    el('Cap').textContent = !drawn ? '' : drawn < c.fleet ? `The picture shows ${drawn} of the ${num(c.fleet)} trucks. Those on the far side of the road are heading back empty.` : c.fleet === 1 ? 'One truck covers it.' : `All ${c.fleet} trucks. Those on the far side of the road are heading back empty.`;
   };
 
   const pre = [...document.querySelectorAll('[data-pre]')];
@@ -71,6 +68,5 @@
   });
   form.addEventListener('input', e => { if (e.target.id !== 'sr-lim') pre.forEach(o => o.setAttribute('aria-pressed', 'false')); show(); });
   form.addEventListener('submit', e => e.preventDefault());
-  window.__obReach?.changed(show);
   show();
 })();

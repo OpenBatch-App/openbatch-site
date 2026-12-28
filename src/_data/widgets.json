@@ -9,7 +9,7 @@
   "limits": "It’s for early planning. It doesn’t know your traffic, weather or mix, so confirm the details with your producer and engineer.",
   "description": "Work out ready-mix travel time, truckloads and trucks needed for a project.",
   "picture": "/site-reach/phone.webp",
-  "alt": "SiteReach on a phone, showing mixer trucks on the road, a haul that is over the entered time limit, and the number of trucks and truckloads needed."
+  "alt": "SiteReach on a phone, showing a haul that is over the entered time limit, how the time is spent, and the number of trucks and truckloads needed."
  },
  {
   "id": "field-voice",
