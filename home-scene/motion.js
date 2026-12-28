@@ -17,18 +17,19 @@ const add=(el,play)=>{pending.set(el,{play,armed:false});io.observe(el)};
 
 /* sections and cards: a short rise, with neighbours slightly apart */
 const rise=delay=>el=>el.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:620,delay,easing:EASE,fill:'backwards'});
-if(home)home.querySelectorAll('.head,.hs,.ws,.what>div:first-child,.steps3>li,.path,.fr-list>li,.proj,.projnext,.glance,.rz-c,.reported>div,.qc,.rcard,.hcold>div,.split>div,.join .in>div,.spk-teaser .in>div,.gi-card,.gi-now').forEach(el=>{
+if(home)home.querySelectorAll('.head,.hs,.ws,.what>div:first-child,.steps3>li,.path,.fr-list>li,.proj,.projnext,.reported>div,.qc,.rcard,.hcold>div,.split>div,.join .in>div,.spk-teaser .in>div,.gi-card,.gi-now').forEach(el=>{
  const same=[...el.parentElement.children].filter(x=>x.className===el.className);
  add(el,rise(Math.min(same.indexOf(el),4)*80))});
 
-/* strength chart: only the line and its shading move; every value, asterisk and note is there from the start */
+/* strength chart: only the line and its shading move; every value, asterisk and note is there from the start.
+   The home page's Phase I chart (#rzChart) is evidence and is never animated. */
 const draw=svg=>{
  const line=svg.querySelector('.cline'),area=svg.querySelector('.carea'),t={duration:1600,easing:'cubic-bezier(.45,.05,.3,1)',fill:'backwards'};
  line.setAttribute('pathLength','1');
  const a=line.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],t);a.onfinish=()=>line.removeAttribute('pathLength');
  if(area)area.animate([{opacity:0},{opacity:1}],{duration:700,delay:1200,fill:'backwards'})};
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cio.unobserve(e.target);e.target.classList.remove('mv-chart');if(!reduce.matches)draw(e.target)}}),{threshold:.5});
-const charts=root=>root.querySelectorAll('.rchart svg:not([data-mv]),.rqchart svg:not([data-mv])').forEach(s=>{if(!s.querySelector('.cline'))return;s.dataset.mv='1';if(!reduce.matches)s.classList.add('mv-chart');cio.observe(s)});
+const charts=root=>root.querySelectorAll('.rchart svg:not([data-mv]),.rqchart svg:not([data-mv])').forEach(s=>{if(!s.querySelector('.cline')||s.closest('#rzChart'))return;s.dataset.mv='1';if(!reduce.matches)s.classList.add('mv-chart');cio.observe(s)});
 charts(document);
 const rp=document.getElementById('rpView');if(rp)new MutationObserver(()=>charts(rp)).observe(rp,{childList:true});
 
