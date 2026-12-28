@@ -12,8 +12,9 @@ const find = url => {
   for (const m of menu) for (const r of m.row) if (!r[1].includes('#') && url.startsWith(r[1]) && (!best || r[1].length > best.at.length)) best = { m, at: r[1] };
   return best;
 };
-/* a page in a section's menu must show that section's row */
-for (const m of menu) for (const l of m.links) if (find(path(l[1]))?.m !== m) throw new Error(`menu.json: ${l[1]} is in the ${m.name} menu but not in its row`);
+/* a page in a section's menu must show that section's row. A link to one part of another section's page, such as
+   the CarbonLab calculator under OpenTools, keeps the row of the page it is on. */
+for (const m of menu) for (const l of m.links) if (!(l[1].includes('#') && find(path(l[1]))) && find(path(l[1]))?.m !== m) throw new Error(`menu.json: ${l[1]} is in the ${m.name} menu but not in its row`);
 
 module.exports = (url, cls = 'rsub') => {
   const hit = find(UNDER[url] || url);

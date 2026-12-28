@@ -44,6 +44,7 @@
    {"q": "Compare EPDs", "url": "/epd-assist/#compare", "page": "Check whether two EPDs can be compared"},
    {"q": "Environmental product declaration", "url": "/epd-assist/", "page": "How to read a concrete EPD"},
    {"q": "Carbon accounting", "url": "/research/library/OB-CARB-FW/", "page": "Three-state carbon accounting framework"},
+   {"q": "LEED v5", "url": "/carbonlab/#leed", "page": "How concrete fits into LEED v5"},
    {"q": "Performance specification", "url": "/research/library/EXT-NCSEA/", "page": "NCSEA concrete class table"},
    {"q": "ASTM", "url": "/field/#record", "page": "The tests on the Phase I record"}
   ]
@@ -59,6 +60,9 @@
    {"q": "Slump", "url": "/field/#fresh-tests", "page": "Fresh concrete tests from Phase I"},
    {"q": "Bleeding", "url": "/field/#worktime", "page": "How long the crew had to work it"},
    {"q": "Ready-mix", "url": "/products/", "page": "How the concrete gets to the crew"},
+   {"q": "On-site batching", "url": "/carbonlab/#routes", "page": "Two ways to deliver concrete, compared"},
+   {"q": "Mobile batch plant", "url": "/carbonlab/#routes", "page": "Two ways to deliver concrete, compared"},
+   {"q": "Water calculator", "url": "/carbonlab/#water", "page": "How much the mixing water weighs"},
    {"q": "Truckloads", "url": "/site-reach/", "page": "How many trucks a pour would take"}
   ]
  },
