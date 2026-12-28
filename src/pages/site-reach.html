@@ -5,7 +5,7 @@ widget: "site-reach"
 title: "OpenBatch SiteReach: Ready-Mix Haul Time and Truck Calculator"
 description: "Estimate ready-mix travel time, truckloads and the trucks needed to keep a pour going, and see if the haul fits your project’s time limit. Free, no account."
 image: "/img/pe-mixing.jpg"
-scripts: ["site-reach/reach.js"]
+scripts: ["scene-kit/kit.js", "site-reach/reach.js", "site-reach/pictures.js"]
 ---
 {% macro field(id, label, unit, value, step, min) %}<label for="sr-{{ id }}"><span>{{ label }}</span><span class="sr-in"><input id="sr-{{ id }}" type="number" inputmode="decimal" min="{{ min }}" step="any" value="{{ value }}" data-step="{{ step }}"><i>{{ unit }}</i></span></label>{% endmacro %}
 <section class="hero" aria-labelledby="h-sr">
@@ -61,19 +61,43 @@ scripts: ["site-reach/reach.js"]
 
 <section class="band" id="how" aria-labelledby="h-sr-how">
  <div class="in">
-  <div class="head"><h2 id="h-sr-how">What the numbers mean</h2></div>
-  <div class="sr-three">
-   <div><h3>The time limit is yours to enter</h3><p>The clock starts when water is added and stops when the truck is empty. The ready-mix standard, ASTM C94, dropped its fixed 1½-hour limit in the 2021 edition. The buyer now sets one with the order, or the producer does. <a href="https://www.naylornetwork.com/nrc-nwl/articles/print.asp?aid=672559">Read about the change</a></p></div>
-   <div><h3>The truck count is a minimum</h3><p>It’s enough to match your placing rate if every trip goes to plan. It assumes the same speed both ways and a plant that can load as fast as trucks return. Traffic, breakdowns, washout and driver hours all add trucks.</p></div>
-   <div><h3>It can’t judge the concrete</h3><p>Weather, the mix and its admixtures decide how long concrete stays workable. Use this for early planning, then settle the details with your producer and engineer.</p></div>
+  <div class="hn-top"><h2 id="h-sr-how">What the numbers mean</h2><button type="button" class="hn-again" id="hnAgain" hidden>Play the pictures again</button></div>
+  <div class="hn-cards">
+   <article class="hn-card" data-hn="clock"><div class="hn-view"><svg class="hn-pic" viewBox="0 0 440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg><p class="hn-lim" id="hnLimit"><span>No limit entered yet.</span> <button type="button" id="hnEnter" hidden>Enter yours</button></p></div><div class="hn-txt"><h3>The time limit is <em>yours</em> to enter</h3><p>The clock starts when water is added and stops when the truck is empty. The ready-mix standard, ASTM C94, dropped its fixed <span style="white-space:nowrap">1½-hour</span> limit in the 2021 edition. The buyer now sets one with the order, or the producer does. <a href="https://www.naylornetwork.com/nrc-nwl/articles/print.asp?aid=672559">Read about the change</a></p></div></article>
+   <article class="hn-card" data-hn="count"><div class="hn-view"><svg class="hn-pic" viewBox="0 0 440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg></div><div class="hn-txt"><h3>The truck count is a <em>minimum</em></h3><p>It’s enough to match your placing rate if every trip goes to plan. It assumes the same speed both ways and a plant that can load as fast as trucks return. Traffic, breakdowns, washout and driver hours all add trucks.</p></div></article>
+   <article class="hn-card" data-hn="mix"><div class="hn-view"><svg class="hn-pic" viewBox="0 0 440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg></div><div class="hn-txt"><h3>It <em>can’t judge</em> the concrete</h3><p>Weather, the mix and its admixtures decide how long concrete stays workable. Use this for early planning, then settle the details with your producer and engineer.</p></div></article>
   </div>
  </div>
 </section>
 
 <section class="band" id="on-site" style="background:var(--sf2)" aria-labelledby="h-sr-on">
- <div class="in">
-  <div class="head"><h2 id="h-sr-on">When the haul is too long</h2><p class="lede">Mixing beside the pour can cut the time fresh concrete spends on the road. Cement, aggregate and water still have to get there.</p></div>
-  <p class="sr-on">It also takes enough production capacity, quality control and the project’s approval. We used a mobile plant for our first roadway, about 30 cubic yards. Reserved capacity for large, remote projects is something we’re working toward, not a service we offer today.</p>
-  <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn dark" href="/get-involved/?for=project-help#join">Talk through a project</a><a class="btn line" href="/products/">Compare production methods</a><a class="btn line" href="/in-development/#capacity">See the plan for remote sites</a></div>
+ <div class="in hn-site">
+  <div class="hn-say">
+   <h2 id="h-sr-on">When the haul is too long</h2>
+   <p class="lede">Mixing beside the pour can cut the time fresh concrete spends on the road.</p>
+   <dl class="hn-cmp">
+    <div><dt>Hauled from the plant</dt><dd><i class="hn-road" aria-hidden="true"></i><b><span id="hnRoad">1 hr 53 min</span> on the road</b></dd></div>
+    <div><dt>Mixed beside the pour</dt><dd><i class="hn-short" aria-hidden="true"></i><b>Just the trip across the site</b></dd></div>
+   </dl>
+   <p class="hn-from">The drive time comes from the numbers in the calculator above.</p>
+  </div>
+  <div class="hn-photos">
+   <div class="hn-ph1"><img src="/img/pe-onsite.jpg" srcset="/img/pe-onsite-800.jpg 800w, /img/pe-onsite.jpg 1420w" sizes="(max-width:1000px) 94vw, 640px" width="1420" height="1010" loading="lazy" alt="A telehandler holds a white supersack of dry material over a mobile concrete plant beside a tracked buggy, at Point Edwards Place"></div>
+   <div class="hn-ph2"><img src="/img/pe-discharge.jpg" width="800" height="820" loading="lazy" alt="Fresh concrete drops from the mobile plant’s spout into the buggy"></div>
+  </div>
+  <div class="hn-needs">
+   <div><h3>What still has to get there</h3><ul>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9Q24 13 37 9Q34 24 38 41Q24 45 10 41Q14 24 11 9z" fill="#F1F2E9" stroke="#123B32" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 20Q24 23 35 20V31Q24 34 13 31z" fill="#2F665C"/></svg>Cement</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40L13 25L20 27L27 12L36 20L44 40z" fill="#C9BE9F" stroke="#123B32" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 25L18 40M20 27L28 40M27 12L30 26L44 40M30 26L20 27" fill="none" stroke="#123B32" stroke-width="1.8" stroke-linejoin="round"/></svg>Aggregate</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C30 15 38 22 38 30A14 14 0 0 1 10 30C10 22 18 15 24 5z" fill="#7FB2C9" stroke="#123B32" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 30A7 7 0 0 0 23 37" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Water</li></ul></div>
+   <div><h3>What else it takes</h3><ul>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36A18 18 0 0 1 42 36z" fill="#F1F2E9" stroke="#123B32" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 21.5A18 18 0 0 1 42 36H34A10 10 0 0 0 30 28z" fill="#BDEB73" stroke="#123B32" stroke-width="1.6"/><path d="M24 36L34 25" stroke="#9A4A1B" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="36" r="3.4" fill="#123B32"/></svg>Enough production capacity</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 8H28L36 38H12z" fill="#C6CFCB" stroke="#123B32" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 40H42" stroke="#123B32" stroke-width="3.4" stroke-linecap="round"/><path d="M16 23Q10 22 11 28M32 23Q38 22 37 28" fill="none" stroke="#123B32" stroke-width="2.4" stroke-linecap="round"/></svg>Quality control</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 9H38V43H10z" fill="#fff" stroke="#123B32" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 5H30V12H18z" fill="#B98650" stroke="#123B32" stroke-width="2"/><path d="M16 27L22 33L33 20" fill="none" stroke="#2F665C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>The project’s approval</li></ul></div>
+  </div>
+  <div class="hn-end">
+   <p>We used a mobile plant for our first roadway, about 30 cubic yards. Reserved capacity for large, remote projects is something we’re working toward, not a service we offer today.</p>
+   <div class="cta"><a class="btn dark" href="/get-involved/?for=project-help#join">Talk through a project</a><a class="btn line" href="/products/">Compare production methods</a><a class="btn line" href="/in-development/#capacity">See the plan for remote sites</a></div>
+  </div>
  </div>
 </section>

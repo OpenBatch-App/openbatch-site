@@ -37,7 +37,8 @@
     const v = read(), out = document.querySelector('.sr-out');
     out.classList.toggle('stale', !v);
     if (!v) { status('none', 'Check the marked boxes', 'Each one needs a number. The figures below will update when they’re filled in.'); return; }
-    const c = calc(v), took = time(c.elapsed), over = v.lim === null ? null : Math.round(c.elapsed) - Math.round(v.lim);
+    const c = calc(v); window.__obReach = { v, c, time, num }; document.dispatchEvent(new Event('reach')); /* pictures.js draws these */
+    const took = time(c.elapsed), over = v.lim === null ? null : Math.round(c.elapsed) - Math.round(v.lim);
     if (over === null) status('none', `Concrete unloaded after ${took}`, 'Enter your project’s time limit to see whether that fits.');
     else if (c.elapsed <= v.lim) status('yes', over ? `Fits your limit, with ${time(-over)} to spare` : 'Just fits your limit', `Unloaded ${took} after water is added. Your limit is ${time(v.lim)}.`);
     else status('no', over ? `${time(over)} over your limit` : 'Just over your limit', `Unloaded ${took} after water is added. Your limit is ${time(v.lim)}. A closer plant, a mix approved for longer hauls or mixing on site are options to raise with your engineer.`);
