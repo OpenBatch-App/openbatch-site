@@ -56,6 +56,19 @@ for (const t of require('../src/_data/searchTopics.json').flatMap(g => g.topics)
   if (!doc || (u.hash && !doc.getElementById(u.hash.slice(1)))) bad.push(`searchTopics.json  "${t.q}" suggests ${t.url}, which doesn't exist`);
   else for (const w of t.q.toLowerCase().split(/[ -]/)) if (!text.includes(w.replace(/s$/, ''))) bad.push(`searchTopics.json  "${t.q}" suggests ${t.url}, which never says "${w}"`);
 }
+/* A withdrawn figure never reaches a title, share card or structured data, nor any part of CarbonLab and its home page feature.
+   It may appear only where the record explains it. */
+const { results } = require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src/js/data.js'), 'utf8') + ';OB.phase1');
+const model = require('../data/src/platform-records.json').carbonModel.withdrawn.flatMap(w => w.label.match(/\d+\.\d+/g));
+const gone = [...results.filter(r => r.status === 'withdrawn').map(r => [String(r.value), r.unit]), ...model.map(v => [v, '%'])]
+  .map(([v, u]) => [`${v} ${u}`, new RegExp(`(?<![\\d.,])${v.replace('.', '\\.').replace(/^(\d)(\d{3})$/, '$1,?$2')}(?![\\d,]*\\d)${u === 'psi' ? '\\s*psi' : ''}`)]);
+const clean = (where, text) => { for (const [name, re] of gone) if (re.test(text)) bad.push(`${where}  uses the withdrawn figure ${name}`) };
+for (const [url, doc] of pages) clean(`${url} (title, share card or structured data)`, [doc.title, ...[...doc.querySelectorAll('meta[content]')].map(m => m.content), ...[...doc.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent)].join('\n'));
+for (const f of fs.readdirSync(path.join(OUT, 'carbonlab'))) clean(`/carbonlab/${f}`, fs.readFileSync(path.join(OUT, 'carbonlab', f), 'utf8'));
+clean('/#carbonlab', pages.get('/').getElementById('carbonlab').textContent);
+/* the ledger is a blank form: 20 rows for each route, nothing filled in, and nothing a spreadsheet would run as a formula */
+const ledger = fs.readFileSync(path.join(OUT, 'carbonlab/OpenBatch-CarbonLedger.csv'), 'utf8').trim().split(/\r?\n/).map(l => l.split(','));
+if (ledger.length !== 41 || ledger.some(r => r.length !== 13 || r.some(c => /^[=+\-@\t]/.test(c))) || ledger.slice(1).some(r => r.slice(3).join(''))) bad.push('/carbonlab/OpenBatch-CarbonLedger.csv  should hold 40 blank rows of 13 columns');
 const map = [...fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
 for (const u of map) if (!fs.existsSync(path.join(OUT, u, 'index.html'))) bad.push(`sitemap lists ${u}, which is not built`);
 for (const [url, doc] of pages) if (map.includes(url) === !!doc.querySelector('meta[name=robots]')) bad.push(`${url}  sitemap and search setting disagree`);

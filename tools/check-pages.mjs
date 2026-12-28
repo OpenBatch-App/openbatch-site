@@ -64,6 +64,17 @@ await step('A talk fills in the topic on the form', 1440, '/speaking/', async p 
 await step('Search results say what kind of page each is', 1440, '/search/?q=strength', async p => { await p.waitForSelector('.sr-k', { timeout: 8000 }); return true });
 await step('The flashlight finds a real question', 1440, '/research/', async p => { await p.locator('#stepsScene').scrollIntoViewIfNeeded(); const say = p.locator('a.rs-say'), was = await say.getAttribute('href'); await p.locator('.rs-act').first().click(); const now = await say.getAttribute('href'); return now !== was && fs.existsSync(path.join(OUT, now, 'index.html')) });
 await step('The weather slider brings the snow', 390, '/research/', async p => { await p.locator('#rsCold').scrollIntoViewIfNeeded(); await p.locator('#rsCold').fill('100'); await p.waitForFunction(() => +document.getElementById('de-white').getAttribute('opacity') > .9, null, { timeout: 5000 }); return true });
+await step('The water calculator adds up and refuses bad numbers', 390, '/carbonlab/#water', async p => { const t = () => p.textContent('#clTons'), set = (id, v) => p.fill(id, v);
+  if (await t() !== '125.1' || !(await p.textContent('#clGal')).startsWith('30,000 ')) return false;
+  await set('#clShare', '50'); if (await t() !== '62.55') return false;
+  await set('#clShare', '0'); if (await t() !== '0') return false;
+  for (const v of ['', '-1', '101']) { await set('#clShare', v); if (await t() !== '–') return false }
+  await set('#clShare', '100'); await p.click('[data-vol="30"]'); return await t() === '3.753' });
+await step('The LEED checklist keeps shared ticks when the path changes, and saves', 1440, '/carbonlab/#leed', async p => { const box = p.locator('#clList input[type=checkbox]');
+  await box.nth(0).check(); await box.nth(3).check(); await p.selectOption('#clPath', { index: 1 });
+  if (!await box.nth(0).isChecked() || await box.nth(3).isChecked()) return false;
+  const [d] = await Promise.all([p.waitForEvent('download'), p.click('#clSave')]), s = fs.readFileSync(await d.path(), 'utf8');
+  return s.includes('Option 2') && s.includes('- [x] Project eligibility') && s.includes('- [ ] GCCA band') && s.includes('1 of 6') });
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();
