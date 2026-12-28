@@ -4,7 +4,7 @@
    carry no quantities. Figures, colours and trees come from home-scene/scene.js; the timelines use Anime.js 5
    (MIT, start-scene/vendor/). Every chapter also has a finished state, which is all that reduced motion shows. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('capScene'),grid=document.getElementById('capPoints'),home=document.querySelector('#homeScene defs');if(!K||!home)return;
+const K=window.__obKitFirst,root=document.getElementById('capScene'),grid=document.getElementById('capPoints'),home=K&&K.defs;if(!K||!home)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K;
 const TAU=2*Math.PI,GY=398,f=n=>Math.round(n*10)/10;
 let seed=57;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();

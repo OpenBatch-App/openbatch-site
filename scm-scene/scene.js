@@ -184,7 +184,7 @@ function backScene(u){const w=wave(u);
 function shareScene(u){const w=wave(u);
  /* the two halves close up into one report, and a copy goes to each person who came to hear about it */
  const p=ease((u-.7)/1),on=ease((u-1.7)/.3);el.hl.setAttribute('transform',`translate(${f(-6*(1-p))} 0)`);el.hr.setAttribute('transform',`translate(${f(6*(1-p))} 0)`);
- el.hl.setAttribute('opacity',f(10*ease((u+.4)/.5))/10);el.hr.setAttribute('opacity',f(10*ease((u-.1)/.6))/10);fade(el.ring,on);show(el.join,on>.01);el.join.setAttribute('transform',`translate(0 210) scale(${(on+.25*Math.sin(Math.PI*on)).toFixed(2)})`);
+ el.hl.setAttribute('opacity',f(10*ease((u+.4)/.5))/10);el.hr.setAttribute('opacity',f(10*ease((u-.1)/.6))/10);fade(el.ring,on);show(el.join,on>.01);el.join.setAttribute('transform',`translate(0 278) scale(${(on+.25*Math.sin(Math.PI*on)).toFixed(2)})`);
  const qa=talk('smn',u,.2,2),an=talk('smo',u,2.4,4),pt=ease((u-.2)/.6)*ease((2.6-u)/.6),op=ease((u-2.2)/.5)*ease((4.6-u)/.6);
  still('smn',-176+3*pt+.4*w(3.8),{lean:2+2*pt,head:nod(u,2.8,4),hf:[mix(-162,-146,pt),mix(332,288,pt)+2.5*pt*w(1)],hb:[-172,335]});
  still('smo',-122+3*op+.4*w(3.4),{lean:2+2*op,head:nod(u,.8,1.8),hf:[mix(-108,-90,op),mix(332,284,op)+2.5*op*w(.9)],hb:[mix(-116,-100,op),mix(335,300,op)]});

@@ -3,11 +3,11 @@
    it draws some of them and reach.js says so. One round trip always takes TRIP seconds here, whatever it takes on the road.
    Hills, trees, figures and colours come from home-scene/scene.js. Reduced motion shows a still picture. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('srScene');if(!K||!root)return;
+const K=window.__obKitFirst,root=document.getElementById('srScene');if(!K||!root)return;
 const {G,PAL,FIG,figure,pose}=K,view=root.querySelector('.sr-view'),svg=view.querySelector('svg'),btn=root.querySelector('.pausebtn');
 const TRIP=26,H=300,FAR=206,NEAR=252,MOST=12,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*(3-2*p)};
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="rk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#rk-');
+const kit=[...K.defs.querySelectorAll(':scope>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="rk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#rk-');
 const fir=(x,y,h,i)=>`<g transform="translate(${x} ${y})">${K.firArt(h,i%2?['#5F8A6B','#35594A']:['#527E63','#2D4F42'])}</g>`;
 const words=(x,y,s,t,id='')=>`<text ${id&&`id="${id}"`} x="${x}" y="${y}" text-anchor="middle" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="${s}" fill="#fff">${t}</text>`;
 
