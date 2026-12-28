@@ -152,7 +152,7 @@ const lessons = [
 {
   id: 'why-it-hardens', title: 'It doesn’t dry. It reacts.', short: 'Setting, hardening and curing',
   lede: 'Concrete will even harden under water. Look inside the glue and you’ll see why.',
-  scene: { name: 'hydration', kind: 'time', title: 'Watch the glue grow', hint: 'Drag the slider through time. Then try it again without keeping it damp.', alt: 'Close-up drawing of gray cement grains in water, with fine crystals growing from them until they lock together',
+  scene: { name: 'hydration', kind: 'time', title: 'Watch the glue grow', hint: 'Drag the slider through time. Then try it again without keeping it damp.', alt: 'Close-up drawing of gray cement grains in water, with fine crystals growing from them until they lock together, beside a small picture of a crew placing, finishing and curing a slab',
     items: [
       ['Just mixed', 'Cement grains float in water. The concrete is soft, and you can move it.'],
       ['The first hours', 'The grains start to react with the water. New material grows on their surfaces. It gives off heat.'],
