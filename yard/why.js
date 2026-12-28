@@ -1,7 +1,7 @@
 /* About page, "Why OpenBatch exists": one jobsite that holds the three areas of work and the four questions. A card or a question
    moves the camera to the place where that work happens. Left to itself it visits each one in turn.
    Illustration only: the scale never settles, the press shows no reading and the record shows no figures, because nothing here is a result. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,span,times,show,at,words,own,defs,find,people,stand,land,turf,fir,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit.js';
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,span,times,show,at,words,own,defs,find,people,stand,land,turf,fir,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
 const P='yw',W=1320,X0=905,X1=1150,SF=392,SB=342,SD=38,B0=722,B1=843;
 
 /* ---------- the lab: a press, and a new mix weighed against the usual one ---------- */

@@ -6,7 +6,7 @@
    Figures and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; the stones and lights are timed
    with Anime.js 5 (MIT, start-scene/vendor/) and light and dust are added by scene-fx/fx.js. An illustration: no quantities or results. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('csScene'),home=document.querySelector('#homeScene defs');if(!K||!K.plant||!root||!home)return;
+const K=window.__obKitFirst,root=document.getElementById('csScene'),home=K&&K.defs;if(!K||!K.plant||!root||!home)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.cs-view'),svg=view.querySelector('svg'),btn=view.querySelector('.pausebtn'),stones=[...root.querySelectorAll('.stone')];
 const TAU=2*Math.PI,GY=398,W=1440,HV=340,BOT=436,LOOP=16,f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p,smooth=x=>x*x*(3-2*x);
 let seed=91;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();

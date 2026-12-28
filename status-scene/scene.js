@@ -6,7 +6,7 @@
    Figures, landscape and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; timing is
    Anime.js 5 (MIT, start-scene/vendor/). Illustrations only: no strengths, times or carbon figures; the ratings are an example. */
 (()=>{
-const K=window.__obKit,grid=document.getElementById('statusCards'),home=document.querySelector('#homeScene defs');if(!K||!K.plant||!grid||!home)return;
+const K=window.__obKitFirst,grid=document.getElementById('statusCards'),home=K&&K.defs;if(!K||!K.plant||!grid||!home)return;
 const src=document.currentScript.src,{G,FIG,figure,pose}=K,reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const GY=398,TAU=2*Math.PI,H=210,GR=178,f=n=>Math.round(n*100)/100,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');

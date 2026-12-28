@@ -1,17 +1,17 @@
 /* Speaking page. Two things share the pictures in talk-scene/art.js:
-   1. "Who will be in the room?": an auditorium seen from the back row. Choosing an audience fills the seats with those people
-      and puts the talks that suit them on the screen. With nothing chosen, a mixed crowd watches all eight.
+   1. "Who will be in the room?": an auditorium seen from the back row. Choosing an audience fills the seats with those people,
+      in different places each time, and puts the talks that suit them on the screen. With nothing chosen, a mixed crowd watches all eight.
    2. The eight topic cards, which tilt with depth under a mouse.
    The choice itself, the learning points and the form are handled by src/js/site.js and work without this file.
    Movement: Anime.js 5 (MIT, start-scene/vendor/). Depth: Atropos (MIT, talk-scene/vendor/). Both load only when near the screen.
-   With reduced motion the seats are simply full and the screen holds one talk. */
+   With reduced motion nobody moves while you watch, the seats are simply full and the screen holds one talk. */
 (()=>{
 const K=window.__obKit,A8=window.__obTalkArt,room=document.getElementById('talkRoom');if(!K||!A8||!room)return;
 const src=document.currentScript.src,{G,figure,pose}=K,{art,own}=A8;
 const NS='http://www.w3.org/2000/svg',H=720,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:1320px)'),hover=matchMedia('(hover:hover) and (pointer:fine)');
 let seed=77;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),pick=a=>a[Math.floor(rnd()*a.length)];
-const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)),times=(n,fn)=>many(n,fn).join('');
 const cards=[...document.querySelectorAll('.topics .topic')],titles=cards.map(c=>c.querySelector('h3').textContent.trim());
 
 /* ---------- people, seen from behind: origin where the neck meets the shoulders ---------- */
@@ -71,15 +71,25 @@ A8.rig('speaker',svg);
 const hand={v:0},stand=()=>{const v=hand.v;pose('speaker',{hip:[104,317],lean:3+2*v,head:mix(3,-7,v),hf:[mix(80,52,v),mix(301,246,v)],hb:[86,304],ff:[96,396],fb:[116,395]})};stand();
 
 /* seats fill from the middle of each row outwards */
-const spots=[];ROWS.forEach((r,i)=>{const at=svg.querySelector(`.row[data-r="${i}"] .ppl`);seats(r,i).forEach(x=>{const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${f(x)} ${r.y}) scale(${r.s})`);g.innerHTML='<g class="p"></g>';at.append(g);spots.push({x,r:i,p:g.firstChild,full:i>0||rnd()<.9})})});
+const spots=[];ROWS.forEach((r,i)=>{const at=svg.querySelector(`.row[data-r="${i}"] .ppl`);seats(r,i).forEach(x=>{const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${f(x)} ${r.y}) scale(${r.s})`);g.innerHTML='<g class="p"></g>';at.append(g);spots.push({x,r:i,p:g.firstChild,who:null})})});
 const order=spots.slice().sort((a,b)=>Math.abs(a.x-820)*.8+a.r*110-Math.abs(b.x-820)*.8-b.r*110);
-const cast=n=>{seed=77+n*991;spots.forEach(s=>{s.p.innerHTML=s.full?person(n?CROWD[n-1]():mixed()):''})};
+/* each audience is the same people every time, but they are dealt new seats, and nobody gets the seat they had before. The few empty seats, all in the far row, move too */
+const crowds={},any=n=>Math.floor(Math.random()*n),deal=a=>{for(let i=a.length-1;i>0;i--){const j=any(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const back=spots.filter(s=>!s.r),free=Math.round(back.length*.1),sit=(s,w)=>{s.who=w;s.p.innerHTML=w?w.art:''};
+const cast=n=>{seed=77+n*991;const c=crowds[n]||(crowds[n]=many(spots.length-free,()=>({art:person(n?CROWD[n-1]():mixed()),seat:null})));
+ const none=new Set(deal(back.slice()).slice(0,free)),seats=spots.filter(s=>!none.has(s)),p=deal(c.slice());
+ seats.forEach((s,i)=>{if(p[i].seat===s){const j=(i+1+any(p.length-1))%p.length;if(p[j].seat!==seats[i]&&p[i].seat!==seats[j])[p[i],p[j]]=[p[j],p[i]]}});
+ none.forEach(s=>sit(s,null));seats.forEach((s,i)=>{p[i].seat=s;sit(s,p[i])})};
 let A=null,job=0,cur=0;
 function fill(n){cur=n;const me=++job;if(!A||!live()){spots.forEach(s=>s.p.style.transform='');cast(n);return}
- const els=order.map(s=>s.p);A.utils.remove(els);
+ const els=order.map(s=>{s.busy=false;return s.p});A.utils.remove(els);
  A.animate(els,{translateY:130,duration:300,delay:A.stagger(5),ease:'in(2)'}).then(()=>{if(me!==job)return;cast(n);
   A.animate(els,{translateY:[130,0],duration:620,delay:A.stagger(11),ease:'outBack(1.5)'})})}
-function raise(){const s=order.filter(s=>s.r&&s.full&&s.x>wid[0]+40&&s.x<wid[1]-40);if(!A||!s.length)return;const a=s[Math.floor(Math.random()*s.length)].p.querySelector('.arm');if(!a)return;
+/* while a talk runs, a few people duck down and come up in each other's seats */
+function trade(){if(!A||!live())return;const s=deal(spots.filter(s=>s.who&&!s.busy&&s.x>wid[0]+30&&s.x<wid[1]-30)).slice(0,10),me=job;if(s.length<2)return;const els=s.map(q=>q.p);s.forEach(q=>q.busy=true);
+ A.animate(els,{translateY:130,duration:320,delay:A.stagger(45),ease:'in(2)'}).then(()=>{if(me!==job)return;const w=s.map(q=>q.who);s.forEach((q,i)=>{const p=w[(i+1)%w.length];p.seat=q;sit(q,p)});
+  A.animate(els,{translateY:[130,0],duration:620,delay:A.stagger(60),ease:'outBack(1.5)'}).then(()=>{if(me===job)s.forEach(q=>q.busy=false)})})}
+function raise(){const s=order.filter(s=>s.r&&s.who&&!s.busy&&s.x>wid[0]+40&&s.x<wid[1]-40);if(!A||!s.length)return;const a=s[Math.floor(Math.random()*s.length)].p.querySelector('.arm');if(!a)return;
  A.createTimeline().add(a,{translateY:[96,0],opacity:[1,1],duration:420,ease:'outBack(1.4)'}).add(a,{translateY:96,duration:340,ease:'in(2)'},1700).add(a,{opacity:0,duration:1})}
 
 /* ---------- the screen ---------- */
@@ -91,7 +101,7 @@ function show(n,quick){const g=document.createElementNS(NS,'g'),a=art(n);for(con
  [...g.querySelectorAll('text')].slice(-l.length).forEach((t,i)=>t.textContent=l[i]);
  const old=shown;shown=g;screen.append(g);
  if(A&&live()&&!quick){A.animate(g,{opacity:[0,1],duration:650,ease:'out(2)'}).then(()=>old?.remove());A.createTimeline().add(hand,{v:1,duration:700,ease:'inOut(3)',onUpdate:stand}).add(hand,{v:0,duration:900,ease:'inOut(3)',onUpdate:stand},2700)}else old?.remove()}
-function next(){at=(at+1)%list.length;show(list[at]);if(at%2)raise()}
+function next(){at=(at+1)%list.length;show(list[at]);trade();if(at%2)raise()}
 
 /* ---------- play, pause, size ---------- */
 let seen=false,held=false,wid=[0,1440];
