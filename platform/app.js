@@ -243,7 +243,7 @@ function Overview({metric}){
     <p className="hero-n"><b>*</b> The lab’s cylinder report stays private until MTC approves publication; no laboratory report is on file yet for 59 days. The reported tests used fiber-free cylinders.</p>
     <div className="actions"><a className="btn lg" href="#lab">Explore field results</a><a className="btn sec lg" href="#recon">See what’s under review</a></div>
    </div>
-   <figure><img src=${SITE+'img/pe-screeding.jpg'} alt="Cement masons in high-visibility vests screeding and edging the fresh Phase I pavement beside a hedge" width="1333" height="1000"/><figcaption>Screeding and edging, October 2, 2026 · project photograph</figcaption></figure>
+   <figure><img src=${SITE+'img/pe-screeding.jpg'} alt="Cement masons in high-visibility vests screeding and edging the fresh Phase I pavement beside a hedge" width="1333" height="1000"/><figcaption>Screeding and edging, October 2, 2026 <small>Photo: David Landrey / OpenBatch</small></figcaption></figure>
    <dl className="facts">
     <div><dt>Location</dt><dd>Woodway, WA</dd><dd className="n">Placed October 2, 2026</dd></div>
     ${fact('area','Pavement area')}

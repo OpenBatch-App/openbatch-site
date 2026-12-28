@@ -1,6 +1,6 @@
 // Keeps OpenFieldVoice working without a signal once it has been opened. Handles /field-voice/ only.
 // Raise VERSION whenever a file in this folder changes.
-const VERSION = 'openfieldvoice-v1';
+const VERSION = 'openfieldvoice-v2';
 const FILES = ['./', 'app.css', 'app.js', 'photo.js', 'core/model.js', 'core/store.js', 'vendor/qrcode.js', 'card.html', 'manifest.webmanifest', 'pour.webp', 'wordmark.svg', 'icon.svg', 'icon-192.png'];
 const FONTS = 'openfieldvoice-fonts';
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))));
