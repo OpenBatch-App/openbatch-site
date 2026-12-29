@@ -4,7 +4,7 @@ section: "home"
 fullTitle: "OpenBatch | Bringing new concrete materials to the jobsite"
 description: "OpenBatch helps new concrete materials reach real jobs: move the ingredients, make the concrete where it’s needed, and publish what happens."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "move-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js", "journey-scene/scene.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "move-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "field-photos/job.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js", "journey-scene/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
@@ -141,7 +141,8 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
    <small class="ws-ill">Illustration</small><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button>
   </div>
   <div class="mv-proof">
-   <figure class="photo"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between wooden forms while the crew stands ready with rakes and shovels" width="1600" height="900" loading="lazy" decoding="async"></figure>
+   {# Real footage from the pour: field-photos/job.js plays the clip over its first frame #}
+   <div data-job><figure class="photo" data-loop="/media/loops/pe-tipping.mp4"><img src="/img/pe-tipping.jpg" alt="An operator stands on a tracked buggy as it tips fresh concrete between wooden forms, and a mason clears the last of it with a tool" width="1100" height="588" loading="lazy" decoding="async"><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></figure></div>
    <div><span class="evi done">Demonstrated once</span><h3>We’ve done this on one roadway</h3><p>At Point Edwards Place, a sulfated slag cement went from bulk sacks, through a mobile plant, into a roadway.</p><p>One pour shows it can be done. It doesn’t show that it costs less, works at a larger scale or lowers carbon. Those are still open questions.</p><p class="tlink"><a href="/field/">See the Point Edwards record →</a></p></div>
   </div>
   <p class="mv-note">Mobile mixing isn’t new, and it won’t suit every job. We’re putting it together with new materials, working crews and published results. You can’t book a plant through us yet.</p>
@@ -243,7 +244,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
    <p class="lede">Our first project was a roadway. Now we’re looking for road builders and owners to help place the next ones and put the results on record.</p>
    <div class="cta"><a class="btn dark" href="/roadways/">Explore roadways</a><a class="btn line" href="/get-involved/?for=roadway#join">Propose a roadway</a></div>
   </div>
-  <figure class="photo rw-ph"><img src="/img/pe-finishing.jpg" alt="The finished concrete roadway runs back between a hedge and bulk sacks toward the mobile plant, with a mason holding a long-handled tool at its edge" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Our first roadway on the day it was placed, Point Edwards Place</figcaption></figure>
+  <div data-job><figure class="photo rw-ph" data-loop="/media/loops/pe-raking.mp4"><img src="/img/pe-raking.jpg" alt="Masons rake fresh concrete level between wooden forms, with the finished part of the roadway behind them" width="692" height="860" loading="lazy" decoding="async"><figcaption>Placing our first roadway, Point Edwards Place</figcaption><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></figure></div>
   <p class="tk"><b>Takeaway</b> <span>One roadway can’t show how low-carbon concrete handles trucks, tires and winters, so we need more pours on record. The film explains why in one minute.</span></p>
   {% include "road-film.html" %}
  </div>
