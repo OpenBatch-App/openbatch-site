@@ -2,6 +2,7 @@
    drawn at their real size next to people, and a round window shows the gauge up close. */
 (()=>{
 const C=window.__obCourse;if(!C)return;const {INK,LIME,f,mix,clamp,ease,times,rnd,rr,at,words,fine:F}=C,{P,Ln,R,U,lin,fir,shrub,tuft,rock}=F;
+const B=window.__obBreak,TEST={start:.1,touch:.8,peak:3.4,rest:4.2,clear:5};
 const S=520,X=i=>240+i*S,W=2060,GY=470;
 const lens=(id,x,y,art)=>at(x,y,1,`<circle r="55" fill="#24403A" opacity=".2" cx="3" cy="5"/><circle r="55" fill="#FBF8EC"/><circle r="51.500" fill="#fff" stroke="${INK}" stroke-width="2.4"/>${art}`);
 const dial=(id,c)=>`${times(25,i=>`<path d="M0 -45v${i%4?4:8}" stroke="${INK}" stroke-width="${i%4?1:2}" transform="rotate(${-120+i*10})"/>`)}${c}<path id="${id}" d="M0 9L-2.200 0L0 -38L2.200 0z" fill="#C2543B"/><circle r="4.600" fill="${INK}"/><circle r="1.600" fill="#C9CFC8"/>`;
@@ -44,7 +45,7 @@ ${times(60,()=>tuft(rr(-10,1580),rr(508,519),rr(1.2,2),['#8FA867','#7A9657','#A3
   q=ease((p(1)-.5)/3);set('oo-n2','transform',`rotate(${f(-112+122*q+(q>0&&q<1?2*Math.sin(t*9):0))})`);F.pose('t2',{hf:[25,-98],hb:[22,-90+(q>.95?2*Math.sin(t*5):0)],head:12-4*(1-q)+n,lean:3,tool:[3,0,0]});
   /* 3: pump up to the mark, then let the air into the bowl and read what is left */
   const u=p(2),pu=clamp(u/2.2),rel=ease((u-2.8)/.9),go=u>0&&u<2.2,b=go?Math.sin(u*14):0;set('oo-n3','transform',`rotate(${f(-118+pu*206-rel*134)})`);set('oo-pmp','transform',`translate(0 ${f(2.500*b)})`);F.pose('t3',{hf:[52,-104-3*b],rf:40,hb:[40,-92],lean:8,head:10,ff:[13,0],fb:[-13,0]});
-  /* 4: the ram comes down, the load climbs, the cylinder breaks */
-  const v=p(3),z=clamp((v-.8)/2.4);all('.oo-ram').forEach(e=>e.setAttribute('transform',`translate(0 ${f(15.500*clamp(v/.8))})`));one('.oo-crack').setAttribute('opacity',v>3.2?1:0);let d='M-38 22';for(let i=1;i<=20*z;i++)d+=`L${f(-38+i*3.4)} ${f(22-48*(i/20)**.86)}`;if(v>3.2)d+='l5 34';set('oo-pl4','d',d);F.pose('t4',{hf:[25,-102],hb:[21,-94],head:v>3.2?10:-3+2*n,lean:3,tool:[3,0,0]})}
+  /* 4: the platen meets the cylinder, the load climbs and peaks, the cylinder cracks and the load falls away; then the platen lifts */
+  const v=p(3),bk=B.at(v,TEST);all('.oo-ram').forEach(e=>e.setAttribute('transform',`translate(0 ${f(15.500*bk.down)})`));B.draw(one('.ob-break'),bk);set('oo-pl4','d',B.trace(-38,22,78,50,v,TEST));F.pose('t4',{hf:[25,-102],hb:[21,-94],head:v>TEST.peak?10:-3+2*n,lean:3,tool:[3,0,0]})}
 };
 })();
