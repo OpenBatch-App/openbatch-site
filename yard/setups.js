@@ -34,7 +34,7 @@ const M=[
  ['k0',K.sack(0,0),54,392,.8,0,-430,'slide',[0]],['k1',K.sack(0,0),122,396,.8,0,-430,'slide',[0]],
  ['bug',`<g transform="scale(.94)">${K.buggy}</g>`,0,0,1,0,0,'own',[0,1,3]],
  ['t0',truck(0),350,394,1.12,-700,0,'slide',[2]],['t1',truck(1),776,398,1.2,-1100,0,'slide',[2],-1],
- ['t2',truck(2),776,398,1.2,-1100,0,'slide',[3],-1],['ft',footing,612,402,1,0,0,'rise',[3]]];
+ ['t2',truck(2,0),776,398,1.2,-1100,0,'slide',[3],-1],['ft',footing,612,402,1,0,0,'rise',[3]]];
 const by=n=>M.find(m=>m[0]===n);
 const NAME=['Portable','Modular','Industrial','Hybrid'],FOCUS=[330,390,420,560];
 

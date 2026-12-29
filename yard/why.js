@@ -2,10 +2,10 @@
    moves the camera to the place where that work happens. Left to itself it visits each one in turn.
    Illustration only: the scale never settles, the press shows no reading and the record shows no figures, because nothing here is a result. */
 import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,span,times,show,at,words,own,defs,find,people,stand,land,turf,fir,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
-const P='yw',W=1320,X0=905,X1=1150,SF=392,SB=342,SD=38,B0=722,B1=843;
+const B=window.__obBreak,P='yw',W=1320,X0=905,X1=1150,SF=392,SB=342,SD=38,B0=722,B1=843;
 
 /* ---------- the lab: a press, and a new mix weighed against the usual one ---------- */
-const press=`<path d="M46 402L134 396L152 404H52z" fill="url(#hs-cast)"/><path d="M52 384H132V402H52z" fill="${G('paint')}"/><path d="M58 270h9v116h-9zM117 270h9v116h-9z" fill="${G('steel')}"/><path d="M48 252H136V274H48z" fill="${G('paint')}"/><path d="M48 252H136" stroke="#A9D2C8" stroke-width="2"/><path d="M74 376h36v8H74z" fill="#3B4643"/><g transform="translate(92 376) scale(1.5)">${K.cylinder()}</g><g id="hs-ram"><path d="M85 -40h14v44H85z" fill="${G('steel')}"/><path d="M74 2h36v8H74z" fill="#3B4643"/></g><path d="M52 254h80v18H52z" fill="${G('paint')}"/>
+const press=`<path d="M46 402L134 396L152 404H52z" fill="url(#hs-cast)"/><path d="M52 384H132V402H52z" fill="${G('paint')}"/><path d="M58 270h9v116h-9zM117 270h9v116h-9z" fill="${G('steel')}"/><path d="M48 252H136V274H48z" fill="${G('paint')}"/><path d="M48 252H136" stroke="#A9D2C8" stroke-width="2"/><path d="M74 376h36v8H74z" fill="#3B4643"/><g transform="translate(92 376) scale(1.5)">${K.cylinder()}<g id="hs-crk">${B.art(7.5,30)}</g></g><g id="hs-ram"><path d="M85 -40h14v44H85z" fill="${G('steel')}"/><path d="M74 2h36v8H74z" fill="#3B4643"/></g><path d="M52 254h80v18H52z" fill="${G('paint')}"/>
 <g transform="translate(-58 -74)"><path d="M144 320h12v8h-12z" fill="#3B4643"/><circle cx="150" cy="306" r="16" fill="#3B4643"/><circle cx="150" cy="306" r="13" fill="#FDFCF6"/>${times(7,i=>{const a=Math.PI*(1+i/6);return`<path d="M${f(150+9*Math.cos(a))} ${f(308+9*Math.sin(a))}L${f(150+11.4*Math.cos(a))} ${f(308+11.4*Math.sin(a))}" stroke="#59645F" stroke-width="1.2"/>`})}<path id="hs-ndl" d="M0 1V-9.6" stroke="#B5522F" stroke-width="1.8" stroke-linecap="round"/><circle cx="150" cy="308" r="2" fill="#22322E"/></g>`;
 const puff='<path d="M-19 0Q-27 -1 -25 -9Q-22 -16 -14 -14Q-10 -25 2 -22Q10 -21 12 -14Q23 -16 25 -7Q25 0 17 0z" fill="#8FA39C"/><path d="M-20 -8Q-17 -13 -11 -11M-9 -17Q-4 -21 2 -19" stroke="#DCE5E0" stroke-width="2" fill="none" stroke-linecap="round"/>';
 const pan=(id,t)=>`<g id="hs-${id}"><path d="M0 0L-23 34M0 0L23 34" stroke="#59645F" stroke-width="1.4"/><path d="M-27 34H27Q24 42 0 42T-27 34z" fill="${G('steel')}"/><g transform="translate(0 34) scale(.86)">${puff}${words(0,-3.6,10.5,'CO₂','#fff',1)}</g>${words(0,54,10,t,INK,1)}</g>`;
@@ -24,7 +24,7 @@ const record=`${board(1040,178,190,100,'The open record')}<path d="M1135 206v66"
 
 const H={hat:1,glove:'glove',belt:1};
 const art=`${land(W,47,[[426,120],[660,92],[884,112],[1010,130],[1262,118],[1300,92]])}
-<path d="M640 344Q900 338 1620 344V354Q900 348 640 354z" fill="#8D8673" opacity=".5"/><g id="hs-rm">${truck(0)}</g>
+<path d="M640 344Q900 338 1620 344V354Q900 348 640 354z" fill="#8D8673" opacity=".5"/><g id="hs-rm">${truck(0,0)}</g>
 <path d="M420 404Q640 394 900 402L896 412Q640 404 424 412z" fill="#8D8673" opacity=".5"/>
 ${lab}${figure('wa',-1,{skin:'s4',top:'coat',coat:1,sleeve:'coat',pants:'navy',cut:'long',glasses:1,hair:'#15100E'})}
 ${tally}<g transform="translate(446 384)">${K.plant(0)}</g>${figure('wb',-1,{...H,skin:'s2',beard:1,pants:'denim',hair:'#17110E'})}
@@ -45,7 +45,7 @@ export function start(root){
   /* the scale keeps swinging and never settles, because the answer depends on the mix */
   const a=6.5*w(5.2)+2*w(2.3,1),r=a*Math.PI/180;at(el.arm,228,264,1,a);at(el.pa,228-51*Math.cos(r),265-51*Math.sin(r));at(el.pb,228+51*Math.cos(r),265+51*Math.sin(r));
   stand('wa',354,{lean:-4,head:-3+2*w(4.4),hf:[319,mix(326,318,.5+.5*w(5.2))],hb:[325,336]});
-  const u=(T%7)/7,pr=ease(span(u,.08,.4))*(1-ease(span(u,.72,.9)));at(el.ram,0,mix(290,322,pr));at(el.ndl,150,308,1.001,mix(-88,20,pr)+pr*2.4*w(.5));
+  const u=T%8,s=B.at(u,{start:.5,touch:1.2,peak:4,rest:4.8,clear:5.8});at(el.ram,0,mix(290,321,s.down));at(el.ndl,150,308,1.001,mix(-88,30,s.load));B.draw(el.crk.firstElementChild,s);el.crk.style.opacity=u>7.2?f(clamp((7.8-u)/.5)*10)/10:'';
   /* batches go to the slab one after another; each trip adds a mark to the board */
   const n=Math.floor(T/7.4),k=(T%7.4)/7.4,go=ease(span(k,.12,.4)),home=ease(span(k,.62,.92)),x=mix(B0,B1,go-home),tip=ease(span(k,.42,.48))*(1-ease(span(k,.56,.61)));
   at(el.bug,x,406);el.tub.setAttribute('transform',`rotate(${f(44*tip)} 46 -50)`);show(el.ld,k>.05&&k<.47);el.tread.setAttribute('stroke-dashoffset',f(-x));show(el.drop,tip>.4&&k<.54);

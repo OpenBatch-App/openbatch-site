@@ -22,7 +22,7 @@ const sack=(name,sw)=>`<path d="M-24 -76q-1 -18 8 -19q8 0 10 18M7 -77q2 -18 10 -
 /* ---------- 1: the truck, drawn twice the size it has in explain-scene/routes.js ---------- */
 const wheel=(i,x)=>`<g transform="translate(${x} -13)"><circle r="13" fill="#171D1B"/><circle r="11.4" fill="none" stroke="#3A4441" stroke-width="1.6"/><g id="hs-w${i}"><circle r="7" fill="${G('steel')}"/>${times(5,k=>`<circle cy="-4.6" r="1" fill="#3B4643" transform="rotate(${k*72})"/>`)}<circle r="2.2" fill="#3B4643"/></g></g>`;
 const truck=`<path d="M-88 0Q0 -8 92 -1Q104 4 84 5H-88z" fill="url(#hs-cast)"/><path d="M-84 -30H34V-22H-84z" fill="${G('steel')}"/><path d="M-84 -22H76V-15H-84z" fill="#26302D"/>${wheel(0,-60)}${wheel(1,-30)}${wheel(2,56)}
-<path d="M30 -58h4v30h-4z" fill="${G('steel')}"/><path d="M36 -72Q36 -76 40 -76H60Q65 -76 68 -70L76 -48Q80 -47 80 -42V-20H36z" fill="${G('paint')}"/><path d="M53 -70H61L69 -50H53z" fill="#BFE3E6"/><path d="M53 -70h8l3 7l-9 12h-2z" fill="#fff" opacity=".5"/><path d="M75 -36h5v7h-5z" fill="#FFF3CC"/><path d="M36 -28H80" stroke="${PAL.paint[2]}" stroke-width="1.6"/>`;
+<path d="M30 -58h4v30h-4z" fill="${G('steel')}"/><path d="M36 -72Q36 -76 40 -76H60Q65 -76 68 -70L76 -48Q80 -47 80 -42V-20H36z" fill="${G('paint')}"/><path d="M53 -70H61L69 -50H53z" fill="#BFE3E6"/><path d="M53 -70h8l3 7l-9 12h-2z" fill="#fff" opacity=".5"/><path d="M75 -36h5v7h-5z" fill="#FFF3CC"/>${K.magnet(44,-47,17,1)}<path d="M36 -28H80" stroke="${PAL.paint[2]}" stroke-width="1.6"/>`;
 const one=land(-60,`<g id="hs-trees">${[0,1].map(i=>`<g transform="translate(${i*PER} 0)">${firs}</g>`).join('')}</g>`)+
  `<path d="M-40 352H520V424H-40z" fill="#59625E"/><path d="M-40 352H520M-40 424H520" stroke="#D9D0B8" stroke-width="3"/><path id="hs-dash" d="M-120 411H600" stroke="#F1EFE6" stroke-width="4" stroke-dasharray="44 36"/>
 <g id="hs-truck" transform="translate(236 398)"><g transform="scale(2)">${truck}</g>${[['Cement','#123B32'],['Sand','#91703A'],['Stone','#4F5B57']].map(([n,c],i)=>`<g transform="translate(${-130+i*76} -60)">${sack(n,c)}</g>`).join('')}<path d="M-166 -62H66" stroke="#F4F7F5" stroke-width="3"/></g>`;
@@ -40,8 +40,9 @@ const swirl=times(22,()=>{const u=rnd(),[x,y]=along(rr(EX+20,480),u),w=rr(26,54)
 const three=land(-420,`<g transform="translate(-200 0)">${firs}</g>`)+
  `<path d="${quad(-120,560)}" fill="url(#hs-slab)"/>${swirl}<path id="hs-trk" fill="#F1F5F3" opacity=".3"/><g clip-path="url(#ms-ruffc)"><path d="${quad(-120,EX+30)}" fill="#8F9792"/>${lumps}</g>
 <path d="M-80 ${SB}H560" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M-80 ${SB-2}H560" stroke="${PAL.wood[0]}" stroke-width="1.8"/>
+<path d="M-40 ${SF}H520V${SF+15}H-40z" fill="url(#hs-form)"/><path d="M-40 ${SF}H520" stroke="#F0CD9A" stroke-width="2"/>${[20,130,240,350,460].map(x=>`<path d="M${x} ${SF}h7v26h-7z" fill="${G('wood')}"/>`).join('')}
 ${figure('mb',1,{hat:1,skin:'s3',boots:'rubber',glove:'glove',glasses:1})}<path id="hs-edge" fill="#E9EFEC" stroke="#55625D"/>${figure('ma',1,{hat:1,skin:'s1',boots:'rubber',glove:'glove',belt:1})}
-<g id="hs-fl"><path fill="#EDF1EE" stroke="#4B5753"/><path fill="#33433F"/></g><path d="M-40 ${SF}H520V${SF+15}H-40z" fill="url(#hs-form)"/><path d="M-40 ${SF}H520" stroke="#F0CD9A" stroke-width="2"/>${[20,130,240,350,460].map(x=>`<path d="M${x} ${SF+2}h7v24h-7z" fill="${G('wood')}"/>`).join('')}
+<g id="hs-fl"><path fill="#EDF1EE" stroke="#4B5753"/><path fill="#33433F"/></g>
 ${figure('mf',1,{hat:1,skin:'s4',boots:'rubber',glove:'glove',belt:1,hair:'#15100E'})}`;
 
 /* the gradients of both kits, once, under this scene's own ids */
@@ -67,12 +68,12 @@ function draw(now){
  el.bug.setAttribute('transform',`translate(${f(b)} ${f(GY+(Math.abs(v)>8?.6*Math.sin(now*40):0))}) scale(${BS})`);el.tread.setAttribute('stroke-dashoffset',f(-b*1.04));el.ld.setAttribute('transform',`translate(0 ${f(24*(1-ld))})`);
  {const s=Math.abs(v)>8?1:0,ph=b/15,k=.92,step=q=>[24*Math.sin(q)*s,GY-7*Math.max(0,Math.cos(q)*Math.sign(v||1))*s];el.walk.setAttribute('transform',`translate(${f(b-76)} ${f(GY-GY*k)}) scale(${k})`);
   pose('mo',{hip:[0,319-1.5*Math.abs(Math.cos(ph))*s],lean:5,head:2+wave(4),hf:[26,302],hb:[22,306],ff:s?step(ph):[9,GY],fb:s?step(ph+Math.PI):[-11,GY-1]})}
- /* two masons draw the straightedge along the forms with a short sawing stroke */
- {const s=wave(6),x=EX+8*s+2.6*wave(.9),A=along(x,-.06),E=along(x,1.05),dx=EX-284;
-  el.edge.setAttribute('d',`M${f(A[0]-4)} ${f(A[1]-1)}L${f(E[0]-3)} ${f(E[1]-1)}L${f(E[0]+3)} ${f(E[1]-6)}L${f(A[0]+4)} ${f(A[1]-8)}L${f(A[0]+4)} ${f(A[1]-2)}z`);el.ruff.setAttribute('d',quad(-140,EX+8*s));
+ /* two masons slide the straightedge along both forms, resting on them, with a short sawing stroke from end to end */
+ {const s=wave(6),x=EX+8*s,saw=.02*wave(.9),A=along(x,saw-.08),E=along(x,saw+1.07),dx=EX-284;
+  el.edge.setAttribute('d',`M${f(A[0]-4)} ${f(A[1])}L${f(E[0]-3)} ${f(E[1])}L${f(E[0]+3)} ${f(E[1]-5)}L${f(A[0]+4)} ${f(A[1]-7)}z`);el.ruff.setAttribute('d',quad(-140,EX-8));
   pose('ma',{hip:[dx+284*.6+66+5*s,332+1.2*s],lean:56+1.6*wave(.9),head:-16,hf:[A[0]+1,A[1]-9],hb:[A[0]+9,A[1]-15],ff:[dx+249,GY],fb:[dx+212,GY-2]});
   const k=.8,o=[E[0]-36-8*s,SB-1],T=(x,y)=>[(x-o[0])/k,(y-o[1])/k];FIG.mb.el.root.setAttribute('transform',`translate(${f(o[0])} ${o[1]}) scale(${k})`);
-  pose('mb',{hip:[-1+1.4*wave(.9),-64],lean:54+1.6*wave(.9),head:-14,hf:T(E[0],E[1]-6),hb:T(E[0]-8,E[1]-9),ff:[10,0],fb:[-24,-1]})}
+  pose('mb',{hip:[2+.6*wave(.9),-55],lean:66+1.2*wave(.9),head:-14,hf:T(E[0],E[1]-6),hb:T(E[0]-8,E[1]-9),ff:[10,0],fb:[-24,-1]})}
  /* bull float: pushed out and drawn back */
  {const s=wave(4.6),ox=276,bx=416+14*s,u=.34,p1=along(bx,u-.3),p2=along(bx,u+.3),c=along(bx+5,u),q=el.fl.children,T=(x,y)=>[x-ox,y-GY];
   q[0].setAttribute('d',`M${f(p1[0]-7)} ${f(p1[1])}L${f(p2[0]-5)} ${f(p2[1])}L${f(p2[0]+6)} ${f(p2[1]-2)}L${f(p1[0]+8)} ${f(p1[1]-3)}z`);q[1].setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);

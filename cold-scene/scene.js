@@ -50,7 +50,7 @@ ${far.join('')}${bank(300,7,'url(#cw-bank)')}${firs}${bank(311,6,'url(#cw-bank)'
 ${figure('cwb',1,{skin:'s5',hat:1,sleeve:'rust',pants:'navy',glove:'glove',boots:'rubber',hair:'#7A4A2A'})}
 <path d="M-120 326H580V450H-120z" fill="url(#cw-gnd)"/>
 <path d="M${XA} ${SF}H${XB}L${XB+SD} ${SB}H${XA+SD}z" fill="url(#cw-slab)"/>${wet}<g id="cw-done"><path d="M${XA} ${SF}H${XB}L${XB+SD} ${SB}H${XA+SD}z" fill="url(#cw-dry)"/>${broom}</g><path id="cw-track" fill="#F1F5F3" opacity=".34"/>
-<path d="M${XA+SD} ${SB}H${XB}" stroke="${PAL.wood[2]}" stroke-width="3"/><path d="M${XA} ${SF}H${XB}V${SF+13}H${XA}z" fill="url(#hs-form)"/><path d="M${XA} ${SF}H${XB}" stroke="#F0CD9A" stroke-width="2"/>${[20,128,236,344,452].map(x=>`<path d="M${x} ${SF+2}h7v22h-7z" fill="${G('wood')}"/><path d="M${x} ${SF+2}h7" stroke="#F0CD9A" stroke-width="1.6"/>`).join('')}
+<path d="M${XA+SD} ${SB}H${XB}" stroke="${PAL.wood[2]}" stroke-width="3"/><path d="M${XA} ${SF}H${XB}V${SF+13}H${XA}z" fill="url(#hs-form)"/><path d="M${XA} ${SF}H${XB}" stroke="#F0CD9A" stroke-width="2"/>${[20,128,236,344,452].map(x=>`<path d="M${x} ${SF}h7v24h-7z" fill="${G('wood')}"/><path d="M${x} ${SF}h7" stroke="#F0CD9A" stroke-width="1.6"/>`).join('')}
 <g id="cw-cover"><path id="cw-hem" fill="#1B5241"/><path id="cw-top" fill="url(#cw-bl)"/><path id="cw-q1" fill="none" stroke="#164536" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><path id="cw-q2" fill="none" stroke="#8CCBB5" stroke-width="1.2" opacity=".32"/></g>
 <g id="cw-snowed">${flecks}<path d="M-60 372q60 -5 130 -2t150 -1t160 1t140 -1v4h-580z" fill="#F6FAFC"/></g>
 ${pebbles}${drift(-30,404,86,9)}${drift(300,410,120,10)}${drift(186,424,90,7)}

@@ -41,7 +41,7 @@ const lumps=times(130,()=>{const[x,y,k]=onSlab(X0-20,1034),r=rr(3,8)*k;return`<p
 const swirl=times(26,()=>{const[x,y,k]=onSlab(1040,X1-30),w=rr(26,60)*k;return`<path d="M${f(x-w/2)} ${f(y)}q${f(w/2)} ${f(-9*k)} ${f(w)} 0" fill="none" stroke="${rnd()<.6?'#E4E8E1':'#7E8782'}" stroke-width="${f(1+k*.6)}" stroke-linecap="round" opacity="${f(rr(.25,.5))}"/>`});
 const slab=`<path d="${quad(X0,X1)}" fill="url(#cs-slab2)"/><g clip-path="url(#cs-slabq)"><g clip-path="url(#cs-ruffc)"><path d="${quad(X0-60,1060)}" fill="#8F9792"/>${lumps}</g>${swirl}<path id="cs-shine" d="${quad(X0-60,X1)}" fill="url(#cs-sheen2)"/><path id="cs-trk1" fill="#fff" opacity=".22"/><path id="cs-trk2" fill="#fff" opacity=".18"/></g><path id="cs-heap" fill="#8B938D"/><path id="cs-heap2" fill="#C3C9C3"/>
 <path d="M${X0+SD} ${SB}H${X1+SD}" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M${X0+SD} ${SB-2}H${X1+SD}" stroke="${PAL.wood[0]}" stroke-width="1.8"/><path d="M${X1} ${SF}L${X1+SD} ${SB}v11L${X1} ${SF+15}z" fill="${PAL.wood[2]}"/>`;
-const forms=`<path d="M${X0-4} ${SF}H${X1}V${SF+15}H${X0-4}z" fill="url(#cs-form)"/><path d="M${X0-4} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/>${times(6,i=>`<path d="M${X0+30+i*98} ${SF+2}h7v24h-7z" fill="${G('wood')}"/>`)}`;
+const forms=`<path d="M${X0-4} ${SF}H${X1}V${SF+15}H${X0-4}z" fill="url(#cs-form)"/><path d="M${X0-4} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/>${times(6,i=>`<path d="M${X0+30+i*98} ${SF}h7v26h-7z" fill="${G('wood')}"/>`)}`;
 
 /* ---------- landscape, before sunrise on the left and sunrise on the right ---------- */
 const stars=times(64,()=>{const x=rr(0,1060);return`<circle cx="${f(x)}" cy="${f(rr(98,215))}" r="${f(rr(.5,1.5))}" fill="#fff" opacity="${f((1-x/1150)*rr(.3,.95))}"/>`});
@@ -74,8 +74,8 @@ ${LAMPS.map(([x,y,a,b],i)=>`<path class="lit${i}" d="M${x} ${y}L${a} 404H${b}z" 
 <path id="hs-stream" fill="#9DA59F"/>${who('ca',-1,{hat:1,skin:'s2',top:'teal',sleeve:'teal',pants:'khaki',glasses:1,hair:'#17110E'})}
 ${slab}${who('cr',-1,{hat:1,skin:'s3',boots:'rubber',glove:'glove',belt:1,hair:'#2A1C14'})}<path id="hs-rk" stroke="#EAF0EE" stroke-width="3" stroke-linecap="round"/><path id="hs-rk2" stroke="#26302D" stroke-width="5" stroke-linecap="round"/>
 ${who('c2',1,{skin:'s3',hat:1,boots:'rubber',glove:'glove',glasses:1})}${who('c5',1,{hat:1,skin:'s5',boots:'rubber',glove:'glove',cut:'long',hair:'#7A4A2A'})}<g id="hs-fl2"></g>
-<path id="hs-edge" fill="#E9EFEC" stroke="#55625D" stroke-width="1"/>${who('c1',1,{skin:'s1',hat:1,boots:'rubber',glove:'glove',belt:1})}
-<g id="hs-fl1"></g>${forms}${who('c4',1,{hat:1,skin:'s4',boots:'rubber',glove:'glove',belt:1,hair:'#15100E'})}
+${forms}<path id="hs-edge" fill="#E9EFEC" stroke="#55625D" stroke-width="1"/>${who('c1',1,{skin:'s1',hat:1,boots:'rubber',glove:'glove',belt:1})}
+<g id="hs-fl1"></g>${who('c4',1,{hat:1,skin:'s4',boots:'rubber',glove:'glove',belt:1,hair:'#15100E'})}
 ${who('c6',-1,{hat:1,skin:'s2',beard:1,sleeve:'navy',pants:'denim',hair:'#8A8780'})}
 <g id="hs-walk">${who('co',1,{hat:1,skin:'s1',glove:'glove',pants:'navy',beard:1})}</g><g id="hs-bug">${K.buggy}</g><path id="hs-dump" fill="#9DA59F"/>
 ${times(30,()=>K.tuft(rr(0,W),rr(434,440),rr(.8,1.4),rnd()<.5?'#1D3B2D':'#28493A'))}
@@ -138,12 +138,12 @@ function render(t,now){
  {const r=wave(1.7),k=.86,ox=946,oy=352;FIG.cr.el.root.setAttribute('transform',`translate(${ox} ${oy}) scale(${k})`);const tx2=886+17*r,ty=351,hx=ox-24+5*r,hy=oy-72,gx=ox+6+5*r,gy=oy-90,T=(x,y)=>[(x-ox)/k,(y-oy)/k];
   el.rk.setAttribute('d',`M${f(gx+12)} ${f(gy-10)}L${f(tx2)} ${ty}`);el.rk2.setAttribute('d',`M${f(tx2-9)} ${ty+3}L${f(tx2+9)} ${ty-3}`);
   pose('cr',{hip:[3*r,-78],lean:14+4*r,head:8,hf:T(hx,hy),hb:T(gx,gy),ff:[-16,0],fb:[16,-2]})}
- /* strike-off: two masons draw the straightedge along the forms with a short sawing stroke */
- {const s=wave(6),sx=284+10*s,saw=2.6*wave(.9),A=along(DX+sx+saw,-.06),E=along(DX+sx+saw,1.05);
-  el.edge.setAttribute('d',`M${f(A[0]-4)} ${f(A[1]-1)}L${f(E[0]-3)} ${f(E[1]-1)}L${f(E[0]+3)} ${f(E[1]-6)}L${f(A[0]+4)} ${f(A[1]-8)}L${f(A[0]+4)} ${f(A[1]-2)}z`);el.ruff.setAttribute('d',quad(X0-60,DX+sx));
+ /* strike-off: two masons slide the straightedge along both forms, resting on them, with a short sawing stroke from end to end */
+ {const s=wave(6),sx=284+10*s,saw=.02*wave(.9),A=along(DX+sx,saw-.08),E=along(DX+sx,saw+1.07);
+  el.edge.setAttribute('d',`M${f(A[0]-4)} ${f(A[1])}L${f(E[0]-3)} ${f(E[1])}L${f(E[0]+3)} ${f(E[1]-5)}L${f(A[0]+4)} ${f(A[1]-7)}z`);el.ruff.setAttribute('d',quad(X0-60,DX+274));
   pose('c1',{hip:[DX+sx*.6+66+1.4*wave(.9),332+1.2*s],lean:56+1.6*wave(.9),head:-16,hf:[A[0]+1,A[1]-9],hb:[A[0]+9,A[1]-15],ff:[DX+249,GY],fb:[DX+212,GY-2]});
   const k=.8,o=[E[0]-36-10*s,SB-1],T=(x,y)=>[(x-o[0])/k,(y-o[1])/k];FIG.c2.el.root.setAttribute('transform',`translate(${f(o[0])} ${o[1]}) scale(${k})`);
-  pose('c2',{hip:[-1+1.4*wave(.9),-64],lean:54+1.6*wave(.9),head:-14,hf:T(E[0],E[1]-6),hb:T(E[0]-8,E[1]-9),ff:[10,0],fb:[-24,-1]})}
+  pose('c2',{hip:[2+.6*wave(.9),-55],lean:66+1.2*wave(.9),head:-14,hf:T(E[0],E[1]-6),hb:T(E[0]-8,E[1]-9),ff:[10,0],fb:[-24,-1]})}
  /* two finishers, the second following the first a moment later, while the instructor points and nods */
  floater('c4',el.fl1,el.trk1,now,{x:1262,u:.3,ox:1118,oy:GY,k:1,lag:0});floater('c5',el.fl2,el.trk2,now,{x:1316,u:.74,ox:1204,oy:SB,k:.8,lag:-.75});
  {const p=.5+.5*wave(7.3),q=smooth(clamp(p*2-.5));pose('c6',{hip:[1408,319],lean:-1+2*q,head:3+3*wave(1.6)*(1-q),hf:[mix(1388,1366,q),mix(326,284+3*wave(1.2),q)],hb:[1417,322],ff:[1398,GY],fb:[1420,GY-1]})}

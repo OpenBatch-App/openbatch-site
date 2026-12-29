@@ -1,4 +1,4 @@
-// Plays the opening over the home page, then removes itself. It runs only when someone presses the hero's #obPlay button (src/_includes/opening-start.js).
+// Plays the opening over the home page, then removes itself. It runs only when someone presses the #obPlay button under the film (src/_includes/opening-start.js).
 import {create} from './search.js';
 import {WEBSITE_PLANT} from './cuts.js'; // the words and timings; sound.mp3 is made to match them
 const html=document.documentElement;
