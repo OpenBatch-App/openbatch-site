@@ -1,0 +1,48 @@
+---
+permalink: "/field/data/"
+section: "field-data"
+title: "Just the Data: Every Point Edwards Phase I Result"
+description: "One table with every Point Edwards Phase I result: strength, shrinkage, slump, air, finishing times, mixture and carbon, each with its status and source."
+image: "/img/pe-specimens.jpg"
+scripts: []
+---
+<section class="hero jd-hero" aria-labelledby="h-jd">
+ <div class="pad"><div class="in">
+  <div>
+   <div class="eyebrow">Point Edwards Place · Phase I</div>
+   <h1 id="h-jd" tabindex="-1">Just the data</h1>
+   <p class="lede">Every current result from our first pour, with its status and its source. The concrete was placed {{ records.phase1.date }} in {{ records.phase1.location }}.</p>
+  </div>
+  <figure class="photo"><img src="/img/pe-specimens.jpg" alt="Three capped test cylinders and a concrete beam in an open cooler at the jobsite" width="1200" height="900"><figcaption>Test specimens from the pour</figcaption></figure>
+ </div></div>
+</section>
+
+<section class="band jd" id="results" aria-labelledby="h-jd-r">
+ <div class="in">
+  <div class="jd-top"><h2 id="h-jd-r">Phase I results</h2>
+   <p>The study target for compressive strength was 4,000 psi. Dataset revision {{ records.phase1.revision }}, {{ records.phase1.revised }}.</p></div>
+  <table>
+   <caption class="sr">Point Edwards Phase I results, grouped by subject</caption>
+   <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Note</th></tr></thead>
+   {% for g in justData.groups %}<tbody><tr class="jd-g"><th scope="rowgroup" colspan="5">{{ g.name }}</th></tr>
+    {% for r in g.rows %}<tr><th scope="row">{{ r.measure }}</th><td class="jd-v"><b>{{ r.value }}</b>{% if r.age %} <small>at {{ r.age }}</small>{% endif %}</td><td><span class="jd-s is-{{ r.status | lower | replace(' ', '-') }}">{{ r.status }}</span></td><td>{% if r.link %}<a href="{{ r.link }}">{{ r.source }}</a>{% else %}{{ r.source }}{% endif %}</td><td>{{ r.note }}</td></tr>
+    {% endfor %}</tbody>
+   {% endfor %}
+  </table>
+  <dl class="jd-key">
+   <div><dt>Measured</dt><dd>Read by the testing laboratory from a field sample.</dd></div>
+   <div><dt>Reported</dt><dd>Stated by the project team or the laboratory. The original record may not be public yet.</dd></div>
+   <div><dt>Under review</dt><dd>We’re still checking the record behind it. The note says what.</dd></div>
+   <div><dt>Awaiting data</dt><dd>We don’t have a record yet.</dd></div>
+  </dl>
+  <h2 class="jd-w">Withdrawn figures</h2>
+  <p>These were published or used earlier. Please don’t cite them.</p>
+  <table>
+   <caption class="sr">Withdrawn Phase I figures</caption>
+   <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th><th scope="col">Why it was withdrawn</th></tr></thead>
+   <tbody>{% for r in justData.withdrawn %}<tr><th scope="row">{{ r.measure | replace(' (withdrawn estimate)', '') | replace(' (withdrawn)', '') | replace(' (superseded)', '') }}</th><td class="jd-v"><del>{{ r.value }}</del>{% if r.age %} <small>at {{ r.age }}</small>{% endif %}</td><td>{{ r.note }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <div class="cta"><a class="btn dark" href="/field/">Read the full project record</a><a class="btn line" href="/data/ob-ds-pe1.json">Open the dataset (JSON)</a></div>
+  <p class="sm mut">One placement doesn’t qualify the mixture for every use. Phase II is planned and has no results yet.</p>
+ </div>
+</section>
