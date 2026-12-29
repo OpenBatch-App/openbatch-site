@@ -1,0 +1,76 @@
+---
+permalink: "/openvote/"
+section: "openvote"
+title: "OpenVote: The Voice of the Concrete Industry"
+description: "One question at a time for the people who make, specify, place and test concrete. Help choose what we ask, and see every result and what we do about it."
+image: "/img/pe-screeding.jpg"
+scripts: ["scene-kit/kit.js", "home-scene/scene.js", "yard/load.js", "openvote/openvote.js"]
+---
+{% set q = openvote.open %}
+<section class="hero ov-hero" aria-labelledby="h-ov">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(36px,4.5vw,60px)">
+  <div class="{% if q %}ov-two{% endif %}">
+   <div>
+    <div class="eyebrow">OpenVote</div>
+    <h1 id="h-ov" tabindex="-1" style="margin-top:12px;max-width:16ch">The voice of the concrete industry</h1>
+    <p class="lede">The people who make, specify, place and test concrete know what gets in the way. We ask them one question at a time, publish every result, and say what we’ll do about it.</p>
+    {% if not q %}<div class="cta"><a class="btn lime" href="#ask">Help choose the first question</a></div>
+    <p class="ov-now">No question is open yet. The first will run on LinkedIn.</p>{% endif %}
+   </div>
+   {% if q %}<div class="ov-card" data-closes="{{ q.closes }}">
+    <p class="ov-st"><b>{{ q.statusName }}</b> until {{ q.closesDay }}{% if q.sample %} <span class="ov-ex">Made-up example</span>{% endif %}</p>
+    <h2>{{ q.question }}</h2>
+    <ul>{% for o in q.options %}<li>{{ o.label }}</li>{% endfor %}</ul>
+    <a class="btn lime" data-vote href="{{ q.poll }}" target="_blank" rel="noopener">{% include "linkedin-icon.html" %}Vote on LinkedIn</a>
+    <p class="ov-fine">LinkedIn shows us how each member voted. We publish totals only. <a href="{{ q.url }}">Why we’re asking</a></p>
+   </div>{% endif %}
+  </div>
+ </div></div>
+</section>
+
+{% if openvote.past.length %}<section class="band" id="results" aria-labelledby="h-ov-res">
+ <div class="in">
+  <div class="head"><h2 id="h-ov-res">What people told us</h2><p class="lede">Every question we’ve closed, whatever the answer was.</p></div>
+  <ul class="ov-list">{% for p in openvote.past %}<li><div><h3><a href="{{ p.url }}">{{ p.question }}</a></h3><p>{% if p.sample %}<span class="ov-ex">Made-up example</span> {% endif %}{% if p.status == "published" %}{{ p.total }} votes. Results published {{ p.publishedDay }}.{% else %}Closed {{ p.closesDay }}. We’re checking the votes.{% endif %}</p></div>
+   {% if p.status == "published" %}{% for o in p.options %}{% if o.most %}<p class="ov-top"><b>{{ o.share }}%</b> chose “{{ o.label }}”</p>{% endif %}{% endfor %}{% endif %}</li>{% endfor %}</ul>
+ </div>
+</section>{% endif %}
+
+<section class="band" style="background:var(--sf2)" id="ask" aria-labelledby="h-ov-ask">
+ <div class="in">
+  <div class="head"><h2 id="h-ov-ask">What should we ask {% if openvote.all.length %}next{% else %}first{% endif %}?</h2><p class="lede">Find your part of the job. Pick that question, answer it now, or tell us a better one.</p></div>
+  <!-- The picture is yard/voices.js, loaded by yard/load.js when this section comes near. -->
+  <div class="pp yd og-y ov-y" data-yard="voices">
+   <figure class="yd-view" role="img" aria-label="Illustration of five people beside a new slab: a finisher with a trowel, a concrete producer, an engineer with rolled plans, an owner and a tester with a clipboard. One at a time, they raise a hand and a speech bubble shows what is on their mind"><svg viewBox="0 0 1320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><small>Illustration</small><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
+   <ul class="pp-who">
+    {% for v in [
+     ["You place it", "When should the crew get a say in a new mix?"],
+     ["You make it", "What decides whether you can stock a new cement replacement?"],
+     ["You specify it", "What would you need to see before you specify a new mix?"],
+     ["You pay for it", "What matters most when you’re offered a lower-carbon mix?"],
+     ["You test it", "Which result would you most like to see from a real pour?"]
+    ] %}<li><h3><button type="button" aria-pressed="false" disabled>{{ v[0] }}</button></h3><p>{{ v[1] }}</p><a href="/get-involved/?for=openvote#join" data-ask="{{ v[1] }}">Pick or answer this<span class="sr">: {{ v[1] }}</span></a></li>
+    {% endfor %}</ul>
+  </div>
+  <div class="gi-card og-join"><h3>Is there a better question?</h3><p>Tell us what your part of the industry should be asked. You don’t need LinkedIn, and rough wording is fine.</p><a href="/get-involved/?for=openvote#join">Suggest a question<span aria-hidden="true"> →</span></a></div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-ov-how">
+ <div class="in two">
+  <div>
+   <h2 id="h-ov-how">What happens to your answer</h2>
+   <ol class="ob-process">
+    <li><h3>We ask</h3><p>One question with up to four choices, open for about a week on our LinkedIn page.</p></li>
+    <li><h3>We listen</h3><p>We count the votes and read the comments, including the ones that disagree with us.</p></li>
+    <li><h3>We publish</h3><p>The exact question, the totals and what people said go on this page, even when we don’t like the answer.</p></li>
+    <li><h3>We act on it</h3><p>Each result ends with what we’ll do next, or why we won’t. Some answers become <a href="/research/questions/">research questions</a>.</p></li>
+   </ol>
+  </div>
+  <div class="ob-boxes">
+   <div class="ob-summary"><div><h3>What a result means</h3><p>It speaks for the people who answered, not for everyone in concrete. It shows what is worth looking into. It never proves that a material works or approves one.</p></div></div>
+   <div class="ob-summary"><div><h3>Not on LinkedIn?</h3><p>Many crews aren’t, and we want to hear from them. <a href="/get-involved/?for=openvote#join">Write to us</a> instead. We read written answers with the comments and don’t add them to the vote count.</p></div></div>
+   <div class="ob-summary"><div><h3>Who can see your vote</h3><p>LinkedIn votes aren’t anonymous. The people who run our page can see how each member voted. We publish totals only, and ask before we quote anyone.</p></div></div>
+  </div>
+ </div>
+</section>
