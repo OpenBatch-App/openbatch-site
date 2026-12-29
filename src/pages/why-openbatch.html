@@ -12,6 +12,8 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Why OpenBatch?</div><h1 id="h-wy" tabindex="-1">How old is the concrete when it reaches the forms?</h1></div>
   <p class="lede">Concrete starts to age when the water goes in. Pick an example or set your own times, and follow both routes to the same forms.</p></div>
+  <div class="why-ph"><figure class="photo"><img src="/img/pe-mixing.jpg" alt="A white supersack of material hangs from a lift over a mobile concrete plant, with a tracked buggy waiting below, at Point Edwards Place" width="900" height="678"><figcaption>The mobile plant beside the pour, Point Edwards Place</figcaption></figure>
+  <p class="tk"><b>Takeaway</b> <span>Mix beside the pour and the water goes in steps from the forms. With a ready-mix truck, the drive and any wait count too.</span></p></div>
   {% set cc = { full: true } %}{% include "concrete-clock.html" %}
  </div>
 </section>
@@ -19,6 +21,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
 <section class="band" id="clock-notes" aria-labelledby="h-wn">
  <div class="in">
   <div class="whyb-head"><div><h2 id="h-wn">What the clocks can’t tell you</h2></div><p class="lede">Four things sit outside the two clocks. Open one and try it.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>Mixing on site isn’t always the better choice. It brings its own work, and with a plant down the road the difference is small.</span></p>
   <div class="lm">
    <ul class="lm-list">
     <li class="on" data-k="set"><h3><button type="button" aria-expanded="true" aria-controls="lm-1"><span>Younger isn’t slower to set</span></button></h3><p id="lm-1">Mixing on site moves the start of the clock closer to the forms. It doesn’t change how fast the concrete sets.</p></li>
@@ -52,12 +55,13 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
    <div><div class="eyebrow">Access</div><h2 id="h-ac">Can you try a binder your local plant doesn’t stock?</h2>
    <p class="lede">A producer may have a willing customer and a promising cement, and no spare silo to hold it. Sacks and a mobile plant could let a small trial go ahead without one.</p>
    <ul class="ac-ask"><li>Which constraint is really stopping the trial?</li><li>How long would a changeover and cleanout take?</li><li>Did the materials separate in the sacks, pick up moisture or leave residue?</li></ul></div>
+   <div><p class="tk"><b>Takeaway</b> <span>A small trial may not have to take over a silo.</span></p>
    <div class="lm-view si">
     <div class="lm-stage" role="img" aria-label="Illustration of three storage silos at a ready-mix plant, all in use. To try a small amount of a new material, the plant either empties and cleans one silo, or leaves all three alone and mixes the material from sacks in a mobile plant."><img class="cc-still" src="/why-scene/silo.webp" width="584" height="440" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div></div>
     <div class="lm-ctl si-way" role="group" aria-label="Two ways to try a small amount" hidden><button type="button" name="silo" aria-pressed="false">Give up a silo</button><button type="button" name="sack" aria-pressed="true">Use sacks</button></div>
     <p class="cc-say" aria-live="polite">All three silos keep working while the trial runs beside them.</p>
     <p class="lm-n">Illustration of the idea, not a measured comparison.</p>
-   </div>
+   </div></div>
   </div>
   {{ three([
    ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture", '<figure class="photo ev-ph"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" width="1600" height="1205" loading="lazy" decoding="async"></figure>'],
@@ -71,6 +75,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Capacity</div><h2 id="h-dy">How much concrete will you need on your busiest day?</h2></div>
   <p class="lede">A plant can only pour as fast as its materials arrive, once the reserve on site is gone. Set up a day and watch the reserve.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>In this example the reserve runs out after 4 hours and the day ends 90 yd³ short. A faster plant wouldn’t fix that. More materials would.</span></p>
   <div class="dy-stage" role="img" aria-label="Illustration of a pour. Sacks of materials stand beside a mobile plant, and a lane of concrete grows to the right. The colored edge under the lane is green while the plant runs at full output and turns teal when the pour slows to the pace of deliveries. White dashes show the concrete the plant could have made with enough materials. The table gives the same figures.">
    <img class="cc-still" src="/why-scene/day.webp" width="1440" height="490" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div>
   </div>
@@ -96,7 +101,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
    </div>
   </div>
   {{ three([
-   ["done", "Demonstrated", "One mobile plant supplied one pavement placement at Point Edwards, reported at 1,860 square feet.", "See the field record", "/field/"],
+   ["done", "Demonstrated", "One mobile plant supplied one pavement placement at Point Edwards, reported at 1,860 square feet.", "See the field record", "/field/", '<figure class="photo ev-ph"><img src="/img/pe-hauling.jpg" alt="A mason drives a tracked buggy of fresh concrete along the gravel base while the crew spreads concrete ahead" width="1600" height="900" loading="lazy" decoding="async"></figure>'],
    ["idea", "Future concept", "Several plants held for one large campus, working beside local ready-mix. OpenBatch hasn’t shown this at that scale.", "What’s in development", "/in-development/"],
    ["do", "Take the next step", "Tell us your largest placement, when it happens, and what usually runs short first.", "Propose a placement", "/get-involved/?for=placement#join"]
   ]) }}
@@ -107,6 +112,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Economics</div><h2 id="h-yd">What happens to the concrete you didn’t need?</h2></div>
   <p class="lede">Order too little and the crew waits for one more load. Order extra and some may go back. Here’s what a small percentage looks like, at one block to the cubic yard.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>Small percentages add up. Ordering 2% extra on a 1,000 yd³ job is about two and a half truckloads.</span></p>
   <div class="yd-grid">
    <div class="yd-stage" role="img" aria-label="Illustration of a stack of blocks, each one cubic yard of concrete, beside a cement mason and a ready-mix truck drawn at the same scale. The sentence beside it gives the number.">
     <img class="cc-still" src="/why-scene/yard.webp" width="690" height="470" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div>
@@ -138,6 +144,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Carbon</div><h2 id="h-hc">Where do the two routes cross?</h2></div>
   <p class="lede">With the same recipe on both routes, the ready-mix haul decides which one is lower. Close to the plant, ready-mix can win.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>In this example, ready-mix is lower when the plant is within about 36 miles. Beyond that, mixing on site is lower.</span></p>
   <div class="hc-grid">
    <div class="hc-plot">{% haulChart %}</div>
    <div class="hc-side">
@@ -160,6 +167,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Quality</div><h2 id="h-tq">Can you trace a panel back to its batch?</h2></div>
   <p class="lede">Pick anything below. The lines show what went into it and where it ended up, even when one batch fills parts of two panels.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>With lots, batches and panels all on record, a problem in one panel can be followed back to what went into it.</span></p>
   {% set cols = [["Material lots", [["L1", "Lot A", "Binder"], ["L2", "Lot B", "Binder"], ["L3", "Lot C", "Sand and stone"]]], ["Batches", [["B1", "Batch 1", "8:10 AM"], ["B2", "Batch 2", "8:35 AM"], ["B3", "Batch 3", "9:05 AM"], ["B4", "Batch 4", "9:30 AM"]]], ["Panels", [["P1", "Panel 1", "Forms A to B"], ["P2", "Panel 2", "Forms B to C"], ["P3", "Panel 3", "Forms C to D"]]], ["Later records", [["C1", "Cylinder set 1", "Strength tests"], ["C2", "Inspection 1", "Joints and surface"]]]] %}
   <div class="tr2"><svg class="tr2-lines" aria-hidden="true"></svg>
    {% for c in cols %}<div class="tr2-col"><h3>{{ c[0] }}</h3><div>{% for n in c[1] %}<button type="button" disabled data-n="{{ n[0] }}" data-name="{{ n[1] }}"><b>{{ n[1] }}</b><span>{{ n[2] }}</span></button>{% endfor %}</div></div>{% endfor %}
@@ -168,7 +176,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
    <p class="tr2-n">Sample names, to show the idea. These aren’t Point Edwards records.</p>
   </div>
   {{ three([
-   ["done", "Demonstrated", "The Point Edwards record keeps the mixture, fresh tests, cylinders and photos together. The first panel had no fiber, later panels did, and the strength cylinders had none.", "Fiber in the Phase I pavement", "/field/#fiber"],
+   ["done", "Demonstrated", "The Point Edwards record keeps the mixture, fresh tests, cylinders and photos together. The first panel had no fiber, later panels did, and the strength cylinders had none.", "Fiber in the Phase I pavement", "/field/#fiber", '<figure class="photo ev-ph"><img src="/img/pe-specimens.jpg" alt="Three capped test cylinders and a concrete beam in an open cooler at the jobsite" width="900" height="675" loading="lazy" decoding="async"></figure>'],
    ["open", "Under investigation", "Can one lot be followed through its batch to a panel and its test cylinders, without a gap? That’s the first link to prove.", "How we test", "/constructability/"],
    ["do", "Take the next step", "Start with your next pour. The guide lists what to write down, and when.", "Open the Field Record guide", "/field-record-guide/"]
   ]) }}
