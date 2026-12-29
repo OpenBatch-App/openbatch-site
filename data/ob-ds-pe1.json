@@ -1326,17 +1326,17 @@
     "stage": "field-demonstrated",
     "verification": "under-review",
     "evidence": "project-reported",
-    "display": "Demonstrated at one placement · {volume}",
+    "display": "Demonstrated at Point Edwards · {volume}",
     "measurementRefs": [
      "volume"
     ],
-    "answer": "Yes, once. On October 2, 2026 the concrete was mixed in a mobile plant beside the pour and placed by the crew. Whether that repeats across batches and sites is a separate question (OB-RQ-011).",
+    "answer": "Yes. On October 2, 2026 the concrete was mixed in a mobile plant beside the pour and placed by the crew. Whether that repeats across batches and sites is a separate question (OB-RQ-011).",
     "why": "A binder that performs in the laboratory still has to survive batching, moisture corrections, transport and placement by a working crew.",
     "published": "No comparable study identified in the sources reviewed for this binder with on-site mobile batching (sources reviewed: this site’s library, December 2026).",
     "observed": "A material handler loaded supersacks into a BlendPlants mobile plant; buggies carried the concrete to the placement. The team reported 1,860 ft² of pavement and 26–28 yd³* of production.",
     "next": "Record batch tickets, moisture corrections, effective water and actual yield for every load, and compare them with the placed area and measured thickness.",
     "check": "Check yield and tickets against the nominal geometric estimate of 28.7 yd³.",
-    "limits": "One placement, one crew and one site. Reported volume is a range until tickets and actual thickness are reconciled.",
+    "limits": "Reported volume is a range until tickets and actual thickness are reconciled.",
     "related": [
      "PE-P1",
      "OB-TN-001",
@@ -1743,7 +1743,7 @@
      ],
      [
       "Limitations",
-      "One placement. Supplier documents and independent measurements are kept separate below. A paper about a different binder is not direct proof for Point Edwards.",
+      "Supplier documents and independent measurements are kept separate below. A paper about a different binder is not direct proof for Point Edwards.",
       "note"
      ],
      [
@@ -2436,7 +2436,7 @@
    "ev": "reported",
    "st": "public",
    "ap": "Draft for review",
-   "ab": "A seven-page printable packet for engineers and owners. It gives the Phase I results on record, how each was obtained, what is still under review and what to settle before a pilot. It covers one placement and claims no carbon reduction.",
+   "ab": "A seven-page printable packet for engineers and owners. It gives the Phase I results on record, how each was obtained, what is still under review and what to settle before a pilot. It covers Point Edwards Place and claims no carbon reduction.",
    "src": [
     "Phase I dataset OB-DS-PE1, revision 1.9"
    ],
@@ -3965,7 +3965,7 @@
   "siteRevision": "1.10",
   "platformRevision": "1.1",
   "revision": "1.10+p1.1",
-  "siteHash": "02902edcd6e6db68",
+  "siteHash": "ecbb3aafdfab319f",
   "platformHash": "701f7491dddf8c49"
  }
 }

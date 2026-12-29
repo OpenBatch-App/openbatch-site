@@ -63,7 +63,7 @@ const list = [
   { id: 'sulfated-slag', name: 'Sulfated slag at Point Edwards', aka: 'The binder in our first pour', role: 'cement', stage: 'projects', lens: 'b-point', ours: true,
     words: 'amrize super slag phase 1 woodway ggbfs sulfate',
     card: 'The binder we placed in October 2026. We’re still waiting for its exact makeup from the supplier.',
-    makes: ['slag', 'gypsum'], makesNote: 'Exact makeup not confirmed', hardShort: 'Not described until the supplier confirms the makeup', proof: 'One pavement, placed October 2, 2026. Some values are under review.', evidence: ['peProfile'],
+    makes: ['slag', 'gypsum'], makesNote: 'Exact makeup not confirmed', hardShort: 'Not described until the supplier confirms the makeup', proof: 'Roadway pavement, placed October 2, 2026. Some values are under review.', evidence: ['peProfile'],
     standard: 'Not assessed against any cement standard yet.', site: ['How fast does it gain strength in the cold?', 'Does the air stay in the mix?', 'How does the surface handle deicers?'],
     related: ['supersulfated-cement', 'sulfate-activated', 'slag-cement'] },
 
