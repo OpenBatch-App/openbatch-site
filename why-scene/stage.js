@@ -7,8 +7,8 @@ export function stage(host, { dir, tallDir = dir, room = [.97, .9], pose, after 
   const cv = gl.domElement, S = new T.Scene(), cam = new T.PerspectiveCamera(20, 1.6, 1, 900), pm = new T.PMREMGenerator(gl); cv.setAttribute('aria-hidden', 'true'); host.prepend(cv); S.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose(); S.environmentIntensity = .42;
   const sun = new T.DirectionalLight('#FFE9C4', 2.7), fill = new T.DirectionalLight('#BFE3E0', .5); sun.castShadow = true; sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; sun.shadow.radius = 4; fill.position.set(-20, 14, -10);
   const floor = new T.Mesh(new T.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), new T.ShadowMaterial({ opacity: .34, color: '#020C09' })); floor.receiveShadow = true; S.add(sun, sun.target, fill, floor);
-  let W = 0, H = 0, asked = 0, tall = false;
-  function fit(pts) { const d0 = (tall ? tallDir : dir).clone().normalize(), c = pts.reduce((a, p) => a.add(p), V()).multiplyScalar(1 / pts.length); let d = 60;
+  let W = 0, H = 0, asked = 0, tall = false, yaw = 0;
+  function fit(pts) { const d0 = (tall ? tallDir : dir).clone().normalize().applyAxisAngle(V(0, 1, 0), yaw), c = pts.reduce((a, p) => a.add(p), V()).multiplyScalar(1 / pts.length); let d = 60;
     for (let i = 0; i < 9; i++) { cam.position.copy(c).addScaledVector(d0, d); cam.lookAt(c); cam.updateMatrixWorld(); let a = 9, b = -9, e = 9, g = -9; for (const p of pts) { const q = p.clone().project(cam); a = Math.min(a, q.x); b = Math.max(b, q.x); e = Math.min(e, q.y); g = Math.max(g, q.y) }
       const k = Math.max((b - a) / (2 * room[0]), (g - e) / (2 * room[1])), hh = Math.tan(cam.fov * Math.PI / 360) * d, r = V().setFromMatrixColumn(cam.matrixWorld, 0), up = V().setFromMatrixColumn(cam.matrixWorld, 1); c.addScaledVector(r, (a + b) / 2 * hh * cam.aspect).addScaledVector(up, (e + g) / 2 * hh); d *= k }
     cam.position.copy(c).addScaledVector(d0, d); cam.lookAt(c); cam.near = d / 20; cam.far = d * 6; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -16,4 +16,7 @@ export function stage(host, { dir, tallDir = dir, room = [.97, .9], pose, after 
   const at = (x, y, z) => { const p = V(x, y, z).project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H] };
   const draw = () => { asked = 0; if (!W) return; fit(pose(tall)); gl.render(S, cam); after({ at, tall, W, H }) }, ask = () => { asked ||= requestAnimationFrame(draw) };
   new ResizeObserver(() => { W = host.clientWidth; H = host.clientHeight; if (!W) return; tall = H > W * .92; const r = Math.min(2, devicePixelRatio || 1); gl.setPixelRatio(r); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); const s = W < 700 ? 2048 : 4096; if (sun.shadow.mapSize.x !== s) { sun.shadow.mapSize.set(s, s); sun.shadow.map?.dispose(); sun.shadow.map = null } ask() }).observe(host);
-  return { S, V, ask, canvas: cv, floor, lost: fn => cv.addEventListener('webglcontextlost', fn) } }
+  /* dragging sideways turns the ground a little; it springs back when let go */
+  const turn = (max = .6) => { let x0 = null, back = 0; cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab'; cv.addEventListener('pointerdown', e => { x0 = e.clientX - yaw * -260; cancelAnimationFrame(back); cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing' }); cv.addEventListener('pointermove', e => { if (x0 === null) return; yaw = Math.max(-max, Math.min(max, -(e.clientX - x0) / 260)); ask() });
+    for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => { x0 = null; cv.style.cursor = 'grab'; const go = () => { yaw *= .86; if (Math.abs(yaw) < .004) yaw = 0; ask(); if (yaw) back = requestAnimationFrame(go) }; go() }) };
+  return { S, V, ask, turn, canvas: cv, floor, lost: fn => cv.addEventListener('webglcontextlost', fn) } }

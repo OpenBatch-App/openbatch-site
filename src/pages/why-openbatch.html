@@ -7,7 +7,7 @@ image: "/img/pe-blendplant.jpg"
 scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js"]
 ---
 {# One path: what is documented, what is still open, and one thing to do. t: [label class, label, text, link text, link] #}
-{% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div><span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
+{% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div>{{ c[5] | safe if c[5] }}<span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
 <section class="band whyb" id="clock" aria-labelledby="h-wy">
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Why OpenBatch?</div><h1 id="h-wy" tabindex="-1">How old is the concrete when it reaches the forms?</h1></div>
@@ -18,17 +18,30 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
 <nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/why-openbatch/#clock">Time</a><a href="/why-openbatch/#access">Access</a><a href="/why-openbatch/#capacity">Capacity</a><a href="/why-openbatch/#last-yard">Economics</a><a href="/why-openbatch/#carbon">Carbon</a><a href="/why-openbatch/#trace">Quality</a><a href="/why-openbatch/#slides">Slides</a><a href="/why-openbatch/#next">Take part</a></div></nav>
 <section class="band" id="clock-notes" aria-labelledby="h-wn">
  <div class="in">
-  <h2 id="h-wn">What the clocks can’t tell you</h2>
-  <ul class="cc-notes">
-   <li><h3>Younger isn’t slower to set</h3><p>Mixing on site moves the start of the clock closer to the forms. It doesn’t change how fast the concrete sets.</p></li>
-   <li><h3>Site mixing has its own work</h3><p>Someone has to bring in a plant, store the materials, measure the water, check the quality and move the concrete.</p></li>
-   <li><h3>A producer can hold a load</h3><p>The wait here assumes the truck was already loaded. With enough notice, a ready-mix plant can delay the batch.</p></li>
-   <li><h3>Many jobs suit either route</h3><p>With a plant down the road, the difference is small. Some projects may do best with both.</p></li>
-  </ul>
+  <div class="whyb-head"><div><h2 id="h-wn">What the clocks can’t tell you</h2></div><p class="lede">Four things sit outside the two clocks. Open one and try it.</p></div>
+  <div class="lm">
+   <ul class="lm-list">
+    <li class="on" data-k="set"><h3><button type="button" aria-expanded="true" aria-controls="lm-1"><span>Younger isn’t slower to set</span></button></h3><p id="lm-1">Mixing on site moves the start of the clock closer to the forms. It doesn’t change how fast the concrete sets.</p></li>
+    <li data-k="work"><h3><button type="button" aria-expanded="true" aria-controls="lm-2"><span>Site mixing has its own work</span></button></h3><p id="lm-2">Someone has to bring in a plant, store the materials, measure the water, check the quality and move the concrete.</p></li>
+    <li data-k="hold"><h3><button type="button" aria-expanded="true" aria-controls="lm-3"><span>A producer can hold a load</span></button></h3><p id="lm-3">The wait here assumes the truck was already loaded. With enough notice, a ready-mix plant can delay the batch.</p></li>
+    <li data-k="near"><h3><button type="button" aria-expanded="true" aria-controls="lm-4"><span>Many jobs suit either route</span></button></h3><p id="lm-4">With a plant down the road, the difference is small. Some projects may do best with both.</p></li>
+   </ul>
+   <div class="lm-view" hidden>
+    <div class="lm-stage" role="img" aria-label=""><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div></div>
+    <div class="lm-ctl">
+     <div data-for="set"><label class="cc-r"><span>Water goes in later by <output>45 minutes</output></span><input type="range" name="later" min="0" max="60" step="5" value="45"></label></div>
+     <div data-for="work" role="group" aria-label="Jobs that come with mixing on site" hidden>{% for k in [["plant", "Plant"], ["store", "Storage"], ["water", "Water"], ["check", "Testing"], ["move", "Buggy"]] %}<button type="button" name="{{ k[0] }}" aria-pressed="true">{{ k[1] }}</button>{% endfor %}</div>
+     <div data-for="hold" hidden><label class="cc-r"><span>The crew runs late by <output>30 minutes</output></span><input type="range" name="late" min="0" max="60" step="5" value="30"></label><button type="button" name="held" aria-pressed="false">Tell the plant in time</button></div>
+     <div data-for="near" hidden><label class="cc-r"><span>Drive from the ready-mix plant <output>45 minutes</output></span><input type="range" name="drive" min="0" max="60" step="5" value="45"></label></div>
+    </div>
+    <p class="cc-say" aria-live="polite"></p>
+    <p class="lm-n">Illustration, with example times. Drag the picture to turn it.</p>
+   </div>
+  </div>
   {{ three([
-   ["done", "Demonstrated", "At Point Edwards Place, a mobile plant mixed concrete beside the placement. The crew reported broom finishing about 2½ hours after placement began. That time starts at placement, not when the water went in.", "Working time at Point Edwards", "/field/#worktime"],
-   ["open", "Under investigation", "How much working time does each route leave a crew? Answering that takes matched pours, with the first water, arrival and placement times recorded for both.", "How a pour becomes a record", "/field-record-guide/"],
-   ["prec", "Documented industry precedent", "Bridge crews already mix beside the work. FHWA’s course notes say latex-modified overlays need mobile mixers, calibrated for the specific mix.", "FHWA course notes, Lesson 10 (PDF)", "https://www.fhwa.dot.gov/pavement/materials/hmec/pubs/module_g/participant_workbook.pdf#page=247"]
+   ["done", "Demonstrated", "At Point Edwards Place, a mobile plant mixed concrete beside the placement. The crew reported broom finishing about 2½ hours after placement began. That time starts at placement, not when the water went in.", "Working time at Point Edwards", "/field/#worktime", '<svg class="ev-art" viewBox="0 0 320 96" aria-hidden="true"><path class="q" d="M14 56H92"/><circle class="q" cx="14" cy="56" r="6"/><path class="l" d="M92 56H296"/><circle class="d" cx="92" cy="56" r="8"/><circle class="d" cx="296" cy="56" r="8"/><text x="194" y="38" text-anchor="middle" class="b">about 2½ hours</text><text x="6" y="84">Water</text><text x="92" y="84" text-anchor="middle">Placement begins</text><text x="314" y="84" text-anchor="end">Broom finish</text></svg>'],
+   ["open", "Under investigation", "How much working time does each route leave a crew? Answering that takes matched pours, with the first water, arrival and placement times recorded for both.", "How a pour becomes a record", "/field-record-guide/", '<svg class="ev-art" viewBox="0 0 320 96" aria-hidden="true"><text x="137" y="16" text-anchor="middle">Water</text><text x="211" y="16" text-anchor="middle">Arrival</text><text x="285" y="16" text-anchor="middle">Placed</text><text x="0" y="47" class="b">Ready-mix</text><rect class="q" x="104" y="29" width="66" height="26" rx="5"/><rect class="q" x="178" y="29" width="66" height="26" rx="5"/><rect class="q" x="252" y="29" width="66" height="26" rx="5"/><text x="0" y="83" class="b">On site</text><rect class="q" x="104" y="65" width="66" height="26" rx="5"/><rect class="q" x="178" y="65" width="66" height="26" rx="5"/><rect class="q" x="252" y="65" width="66" height="26" rx="5"/></svg>'],
+   ["prec", "Documented industry precedent", "Bridge crews already mix beside the work. FHWA’s course notes say latex-modified overlays need mobile mixers, calibrated for the specific mix.", "FHWA course notes, Lesson 10 (PDF)", "https://www.fhwa.dot.gov/pavement/materials/hmec/pubs/module_g/participant_workbook.pdf#page=247", '<svg class="ev-art" viewBox="0 0 320 96" aria-hidden="true"><path class="g" d="M0 62H320v10H0zM52 72h16v24H52zM252 72h16v24h-16z"/><path class="l" d="M150 58H320"/><path class="q" d="M0 58H146"/><g class="f"><path d="M92 26h44l-8 20h-30zM70 30h18v22H70zM66 50h78v5H66z"/><circle cx="78" cy="56" r="6"/><circle cx="118" cy="56" r="6"/><circle cx="134" cy="56" r="6"/><path d="M140 44l18 10-2 4-18-10z"/></g><text x="314" y="46" text-anchor="end" class="b">New overlay</text></svg>']
   ]) }}
  </div>
 </section>
@@ -39,10 +52,15 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
    <div><div class="eyebrow">Access</div><h2 id="h-ac">Can you try a binder your local plant doesn’t stock?</h2>
    <p class="lede">A producer may have a willing customer and a promising cement, and no spare silo to hold it. Sacks and a mobile plant could let a small trial go ahead without one.</p>
    <ul class="ac-ask"><li>Which constraint is really stopping the trial?</li><li>How long would a changeover and cleanout take?</li><li>Did the materials separate in the sacks, pick up moisture or leave residue?</li></ul></div>
-   <figure class="photo"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" width="1600" height="1205" loading="lazy" decoding="async"></figure>
+   <div class="lm-view si">
+    <div class="lm-stage" role="img" aria-label="Illustration of three storage silos at a ready-mix plant, all in use. To try a small amount of a new material, the plant either empties and cleans one silo, or leaves all three alone and mixes the material from sacks in a mobile plant."><img class="cc-still" src="/why-scene/silo.webp" width="640" height="430" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div></div>
+    <div class="lm-ctl si-way" role="group" aria-label="Two ways to try a small amount" hidden><button type="button" name="silo" aria-pressed="false">Give up a silo</button><button type="button" name="sack" aria-pressed="true">Use sacks</button></div>
+    <p class="cc-say" aria-live="polite">All three silos keep working while the trial runs beside them.</p>
+    <p class="lm-n">Illustration of the idea, not a measured comparison.</p>
+   </div>
   </div>
   {{ three([
-   ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture"],
+   ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture", '<figure class="photo ev-ph"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" width="1600" height="1205" loading="lazy" decoding="async"></figure>'],
    ["open", "Under investigation", "Does a trial like this cost a producer less time and cleanup than giving up a silo? We haven’t measured it yet.", "How OpenSCM works", "/open-scm/"],
    ["do", "Take the next step", "Have a binder that did well in the laboratory? Tell us what you have, how much of it, and what you’d want a crew to find out.", "Bring a material to the field", "/get-involved/?for=materials#join"]
   ]) }}
