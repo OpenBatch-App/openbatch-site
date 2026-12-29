@@ -2494,3 +2494,9 @@ main:has(.oo-stage){overflow-anchor:none}
 .mk-say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,44px);margin-top:clamp(28px,3vw,40px);padding-top:26px;border-top:1px solid var(--line)}.mk-say h3{margin:0;font-size:19px}.mk-say p{margin:8px 0 0;max-width:60ch;color:var(--mut);font-size:17px;line-height:1.55;text-wrap:pretty}
 @media(max-width:1000px){.mk4 ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 3px}.mk4 li .mvs-view.mvs-view{border-radius:12px}}
 @media(max-width:760px){.mk4 ol,.mk2 ol,.mk-say{grid-template-columns:minmax(0,1fr)}.mk2 ol{gap:32px}}
+
+/* Roadways, "Building roads. Rethinking deliveries.": an open question, so words only and no figures */
+.rw-del{background:var(--forest);color:#fff}.rw-del-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,60px);align-items:start}
+.rw-del .eyebrow{margin:0 0 12px;color:var(--lime)}.rw-del h2{margin:0;color:#fff}.rw-del h2 span{display:block}
+.rw-del .lede{margin:0;max-width:none;color:#fff}.rw-del .lede~p{margin:18px 0 0;max-width:62ch;color:#D3DED9;text-wrap:pretty}.rw-del .cta{margin-top:26px}
+@media(max-width:900px){.rw-del-in{grid-template-columns:minmax(0,1fr)}}
