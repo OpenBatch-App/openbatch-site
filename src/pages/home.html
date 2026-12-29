@@ -24,6 +24,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
    <p class="pos">Open science. Batch concrete anywhere.</p>
    <p class="lede">A mix can do well in the lab and still be hard to place or finish. We bring it to a working crew and publish what happens.<span class="lede-more"> That includes what fell short and what still needs testing.</span></p>
    <div class="cta"><a class="btn lime" href="/field/">See the Point Edwards results</a><a class="btn line" href="/get-involved/#offer">Propose a field trial</a></div>
+   <p class="hp-data"><a href="/field/data/">Just the data: every result in one table<span aria-hidden="true"> →</span></a></p>
   </div>
  </div></div>
  <div class="obf">
@@ -41,6 +42,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
    <form><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#123B32" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><input id="obfQ" type="text" enterkeyhint="search" autocomplete="off" aria-labelledby="obfH" placeholder="Search topics and results"><button>Search</button>
     <div class="obf-panel" id="obfList" role="listbox" aria-labelledby="obfH" hidden>
      <div role="group" aria-labelledby="obfG0"><b id="obfG0">Results</b>
+      <a role="option" tabindex="-1" id="obf-just-the-data" href="/field/data/" data-k="just the data table numbers results figures all every measurements source status spreadsheet">Just the data: every result in one table</a>
       <a role="option" tabindex="-1" id="obf-strength-results" href="/field/#specimens" data-k="strength strong psi 28 day break cylinder compressive lab report low early">Strength results</a>
       <a role="option" tabindex="-1" id="obf-finishing-time" href="/field/#worktime" data-k="finishing time set setting workability working minutes how long bleed bleeding trowel broom place">Finishing time</a>
       <a role="option" tabindex="-1" id="obf-concrete-testing" href="/field/#fresh-tests" data-k="testing test tests lab laboratory astm quality control qc slump air content temperature flexural beam">Concrete testing</a>
@@ -191,13 +193,14 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
   {% set chartNote = "Fiber-free cylinders, reported as MTC series 8843. The study target was 4,000 psi. The hollow marker is the 14-day result, 2,220 psi*. The lab’s cylinder report stays private until MTC approves publication. Straight lines imply no values between tests." %}
   <div id="rzChart">{% include "strength-chart.html" %}</div>
   <div class="rz" id="homeKpis"></div>
-  <div class="cta" style="margin-top:28px"><a class="btn dark" href="/field/">View the measurements and sources</a><a class="btn line" href="/platform/">Explore the data</a></div>
+  <div class="cta" style="margin-top:28px"><a class="btn dark" href="/field/data/">See every result in one table</a><a class="btn line" href="/platform/">Explore the data</a></div>
  </div>
 </section>
 
 <section class="band jny" aria-labelledby="h-what">
  <div class="in">
   <div class="jny-head"><div><div class="eyebrow">What is OpenBatch?</div><h2 id="h-what">A good lab result is where our work starts</h2></div><div><p class="lede">OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites. We put what the crew sees beside the laboratory results, so others can judge the evidence for themselves.</p><p class="tlink"><a href="/partners/#about">About OpenBatch and our partners →</a></p></div></div>
+  <p class="tk"><b>Takeaway</b> <span>At Point Edwards, a crew placed the concrete, an outside laboratory tested it, and the results went online with the gaps marked. <a href="/field/#onthejob">See photographs of the pour</a></span></p>
   {% include "journey.html" %}
   <p class="what-q">Every project is judged on four questions, and each result is reported separately: <b>constructability</b>, <b>performance</b>, <b>economics</b> and <b>carbon</b>. <a href="/constructability/">How the methodology works</a></p>
  </div>
@@ -211,6 +214,8 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
    <p class="lede">Our first project was a roadway. Now we’re looking for road builders and owners to help place the next ones and put the results on record.</p>
    <div class="cta"><a class="btn dark" href="/roadways/">Explore roadways</a><a class="btn line" href="/get-involved/?for=roadway#join">Propose a roadway</a></div>
   </div>
+  <figure class="photo rw-ph"><img src="/img/pe-finishing.jpg" alt="The finished concrete roadway runs back between a hedge and bulk sacks toward the mobile plant, with a mason holding a long-handled tool at its edge" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Our first roadway on the day it was placed, Point Edwards Place</figcaption></figure>
+  <p class="tk"><b>Takeaway</b> <span>One roadway can’t show how low-carbon concrete handles trucks, tires and winters, so we need more pours on record. The film explains why in one minute.</span></p>
   {% include "road-film.html" %}
  </div>
 </section>
@@ -219,8 +224,8 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
  <div class="in cw">
   <div><div class="eyebrow" style="color:var(--forest)">Phase II · planned</div><h2 id="h-next" style="margin-top:8px;max-width:none">Help test concrete in cold weather</h2>
    <p class="cw-text">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather.</p><p class="cw-who"><b>Looking for</b> crews, concrete producers, contractors, engineers, owners, testing laboratories, material suppliers and researchers</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn dark" href="/get-involved/?for=phase2#join">Join Phase II</a><a class="btn line" href="/field/#phase2">Read the Phase II plan</a></div></div>
-  <figure class="cw-fig" id="coldScene" hidden><div class="cw-view"><svg role="img" aria-label="Animated illustration of masons working in the cold. One floats fresh concrete while their breath shows in the air. Two unroll an insulated blanket over the slab. Snow then falls on the covered slab as they warm their hands." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button><small class="ws-ill">Illustration</small></div>
-   <figcaption><span class="cw-line">Curing under protection</span><small>Phase II is planned.</small></figcaption></figure>
+  <div class="cw-side"><p class="tk"><b>Takeaway</b> <span>Fresh concrete has to be kept from freezing while it gains strength. Crews can cover it with insulated blankets.</span></p><figure class="cw-fig" id="coldScene" hidden><div class="cw-view"><svg role="img" aria-label="Animated illustration of masons working in the cold. One floats fresh concrete while their breath shows in the air. Two unroll an insulated blanket over the slab. Snow then falls on the covered slab as they warm their hands." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button><small class="ws-ill">Illustration</small></div>
+   <figcaption><span class="cw-line">Curing under protection</span><small>Phase II is planned.</small></figcaption></figure></div>
  </div>
 </section>
 
@@ -229,12 +234,13 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Why OpenBatch?</div><h2 id="h-why">What if the materials arrived today and the concrete was mixed when the crew was ready?</h2></div>
   <p class="lede">Concrete starts to age when the water goes in. Move the sliders to see how old it is at the forms, on each route.</p></div>
-  {% set cc = { full: false } %}{% include "concrete-clock.html" %}
-  <div class="whyb-end">
+  <div class="whyb-end whyb-proof">
    <figure class="photo"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between wooden forms while the crew stands ready with rakes and shovels" width="1600" height="900" loading="lazy" decoding="async"></figure>
    <div><span class="evi done">Demonstrated</span><p><b>A crew has mixed beside the pour.</b> At Point Edwards Place, a mobile plant filled buggies that carried the concrete to the forms.</p><p>Whether that saves time, money or carbon is still being studied.</p></div>
-   <div class="btnrow"><a class="btn lime" href="/why-openbatch/">Explore why it matters<span aria-hidden="true">→</span></a><a class="btn line" href="/field/">See the Point Edwards record</a></div>
   </div>
+  <p class="tk"><b>Takeaway</b> <span>Concrete mixed beside the pour is younger when it reaches the forms, which may leave the crew more time to work it.</span></p>
+  {% set cc = { full: false } %}{% include "concrete-clock.html" %}
+  <div class="btnrow whyb-btns"><a class="btn lime" href="/why-openbatch/">Explore why it matters<span aria-hidden="true">→</span></a><a class="btn line" href="/field/">See the Point Edwards record</a></div>
  </div>
 </section>
 
@@ -251,7 +257,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
 
 <section class="hero cs-band" aria-labelledby="h-cs">
  <div class="cornerstone">
-  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Foundational organizations</h2><p class="lede">In Phase I at Point Edwards, Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</p></div></div>
+  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Foundational organizations</h2><p class="lede">Four organizations took Phase I at Point Edwards from cement to finished pavement.</p><p class="tk"><b>Takeaway</b> <span>Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</span></p></div></div>
   <div id="csScene">
    <div class="cs-view"><svg role="img" aria-label="Animated illustration of one concrete pour at sunrise. A lift carries a sack of cement to a mobile plant. The plant mixes concrete into a tracked buggy, the buggy tips it into the forms, a crew levels it, and two finishers smooth the surface while an instructor looks on." preserveAspectRatio="xMidYMax slice"></svg>
    <small class="cs-ill">Illustration</small>
@@ -264,6 +270,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
 <section class="band" id="materials" aria-labelledby="h-mats">
  <div class="in">
   <div class="head"><div class="eyebrow">Materials &amp; Technology</div><h2 id="h-mats" style="margin-top:8px">From a new material to a working slab</h2><p class="lede">Read what the published research says about a material, then bring yours forward for a field trial.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>A material moves from published research to a small trial, then to a slab placed by a working crew.</span></p>
   <!-- The picture is yard/sack.js, loaded by yard/load.js when this section comes near. -->
   <div class="pp yd" data-yard="sack">
    <div class="yd-top">
@@ -297,6 +304,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
 <section class="band film-band" id="film" aria-labelledby="h-film-home">
  <div class="in">
   <div class="head"><div><div class="eyebrow">Watch the film</div><h2 id="h-film-home" style="margin-top:8px">What if the plant could go to the project?</h2></div><p class="lede">Why time matters for fresh concrete, how concrete can be mixed beside the pour, and what the first field project did.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>Fresh concrete runs on a clock. Mixing it at the project may give the crew more time, and we’re testing where that holds up.</span></p>
   {% include "film.html" %}
   <p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p>
  </div>
@@ -305,6 +313,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
 <section class="band gi" id="take-part" aria-labelledby="h-gi-home">
  <div class="in">
   <div class="head"><div><div class="eyebrow">Get Involved</div><h2 id="h-gi-home" style="margin-top:8px">Help shape the future of concrete</h2></div><p class="lede">OpenBatch brings together the people who design, produce, place, finish, test and specify concrete. If you have a project, a material, a research question or field experience to share, there’s a place for you in the research.</p></div>
+  <p class="tk"><b>Takeaway</b> <span>You don’t have to be a researcher. There are six ways to take part, from offering a project to bringing your finishing experience.</span></p>
   <!-- Card icons: Lucide (lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors -->
   <!-- The picture is yard/crew.js, loaded by yard/load.js when this section comes near. Without it, all six cards stay open. -->
   <div class="yc" data-yard="crew">

@@ -1,8 +1,8 @@
 [
   { "name": "Field Projects", "url": "/field/",
-    "row": [["Point Edwards", "/field/"], ["Phase II plan", "/field/#phase2"], ["How we test", "/constructability/"], ["Field Record app", "/field-record-guide/"], ["Explore the data", "/platform/"]],
+    "row": [["Point Edwards", "/field/"], ["Just the data", "/field/data/"], ["Phase II plan", "/field/#phase2"], ["How we test", "/constructability/"], ["Field Record app", "/field-record-guide/"], ["Explore the data", "/platform/"]],
     "links": [
-    ["Point Edwards, Phase I", "/field/", "Every result and its source"], ["Phase II plan", "/field/#phase2", "The planned cold-weather trial"], ["Carbon accounting", "/field/#carbon", "Under review"], ["How we test", "/constructability/"], ["Field Record app", "/field-record-guide/", "How a pour becomes a record"], ["Explore the data", "/platform/"] ] },
+    ["Point Edwards, Phase I", "/field/", "The full project record"], ["Just the data", "/field/data/", "Every result in one table"], ["Phase II plan", "/field/#phase2", "The planned cold-weather trial"], ["Carbon accounting", "/field/#carbon", "Under review"], ["How we test", "/constructability/"], ["Field Record app", "/field-record-guide/", "How a pour becomes a record"], ["Explore the data", "/platform/"] ] },
   { "name": "Roadways", "url": "/roadways/",
     "row": [["Overview", "/roadways/"], ["Our first roadway", "/roadways/#first"], ["What a road has to prove", "/roadways/#prove"], ["Where to start", "/roadways/#where"], ["Help place the next one", "/roadways/#next"]],
     "links": [
