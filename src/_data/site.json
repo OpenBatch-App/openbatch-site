@@ -6,11 +6,11 @@
   "youtube": "https://www.youtube.com/@openbatch",
   "film": {
     "name": "What if the plant could go to the project?",
-    "description": "An 80-second introduction to OpenBatch: why time matters for fresh concrete, how dry materials can be mixed beside the pour, and what the first field project did.",
-    "video": "/media/film/openbatch-introduction-refined-3-1080p.mp4",
+    "description": "A 90-second introduction to OpenBatch: why time matters for fresh concrete, how concrete can be mixed beside the pour, and what the first field project did.",
+    "video": "/media/film/openbatch-introduction-4-1080p.mp4",
     "poster": "/media/film/openbatch-introduction-refined-3-poster.jpg",
-    "captions": "/media/film/openbatch-introduction-en.vtt",
-    "seconds": 80,
+    "captions": "/media/film/openbatch-introduction-4-en.vtt",
+    "seconds": 90,
     "published": "2026-12-28T12:45:00-08:00"
   },
   "roadFilm": {
