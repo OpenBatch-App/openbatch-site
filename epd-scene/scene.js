@@ -5,7 +5,7 @@
    (people-scene/vendor/, MIT, https://github.com/rough-stuff/rough-notation) underlines the words.
    Everything on the sheet is invented and matches the small sample at the top of the page. 191 is 250 x 0.7646, one cubic yard in cubic meters. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('epdScene');if(!K||!root)return;
+const K=window.__obKit,B=window.__obBreak,root=document.getElementById('epdScene');if(!K||!B||!root)return;
 const here=document.currentScript.src.replace(/[^/]*$/,''),{G,FIG,figure,pose,place}=K,view=root.querySelector('.ft-view'),svg=view.querySelector('svg'),btn=view.querySelector('.pausebtn'),steps=[...root.querySelectorAll('.ft-steps>li')];
 const TAU=2*Math.PI,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*p*(p*(6*p-15)+10)},back=p=>{p=clamp(p);return 1-Math.pow(1-p,3)+.22*Math.sin(Math.PI*p)};
 const INK='#123B32',LIME='#BDEB73',RED='#C2492B',MUT='#52635D',times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -19,7 +19,7 @@ const lorry=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d=
 const cube=(x,y,a,t)=>{const h=a*.36,k=a*.42;return`<g transform="translate(${x} ${y})"><path d="M0 0h${a}v${-a}h${-a}z" fill="#B3BBB5"/><path d="M0 ${-a}l${k} ${-h}h${a}l${-k} ${h}z" fill="#D5DBD5"/><path d="M${a} 0l${k} ${-h}v${-a}l${-k} ${h}z" fill="#8B968F"/>${[[.2,.3],[.7,.2],[.5,.62],[.15,.8],[.82,.75]].map(p=>`<circle cx="${f(a*p[0])}" cy="${f(-a*p[1])}" r="1.7" fill="#8B968F"/>`).join('')}${words(a/2,-a/2+5,14,t,INK,mid)}</g>`};
 const book=(id,x,t,on)=>`<g id="ec-${id}"><path d="M${x+3} 74h58v78h-58z" fill="#0E2F28" opacity=".16"/><path d="M${x} 70h58v78h-58z" fill="${on?INK:'#C5CDC6'}"/><path d="M${x} 70h6v78h-6z" fill="${on?LIME:'#9AA79F'}"/>${words(x+32,89,9.5,'Concrete',on?'#fff':MUT,mid)}${words(x+32,100,9.5,'rules',on?'#fff':MUT,mid)}${words(x+32,138,10,t,on?LIME:MUT,mid)}<path d="M${x+22} 124v-9h20v9zM${x+22} 115l4 -5h20l-4 5z" fill="${on?'#8DBDB2':'#A7B2AB'}"/></g>`;
 const ART=[
- `${head(1,'Product','4,000 psi at 28 days')}<path d="M26 152h64v-5H26zM32 147V70h6v77zM78 147V70h6v77z" fill="#8FA097"/><path d="M26 64h64v9H26z" fill="#437778"/><path d="M42 142h32v5H42z" fill="#59645F"/><g transform="translate(58 142) scale(1.15)">${K.cylinder()}</g><path id="ec-crack" d="M56 109l4 8l-6 9l7 7l-3 8M60 117l7 5M54 126l-6 5" fill="none" stroke="#26302D" stroke-width="1.8" stroke-linejoin="round"/><path id="ec-ram" fill="#59645F"/>
+ `${head(1,'Product','4,000 psi at 28 days')}<path d="M26 152h64v-5H26zM32 147V70h6v77zM78 147V70h6v77z" fill="#8FA097"/><path d="M26 64h64v9H26z" fill="#437778"/><path d="M42 142h32v5H42z" fill="#59645F"/><g transform="translate(58 142) scale(1.15)">${K.cylinder()}</g><g id="ec-crack" transform="translate(58 142) scale(1.15)">${B.art(7.5,30)}</g><path id="ec-ram" fill="#59645F"/>
  <path d="M115 77h64v72h-64z" fill="#0E2F28" opacity=".14"/><path d="M112 73h64v73h-64z" fill="#fff" stroke="#A9B7B0" stroke-width="1.4"/><path d="M112 73h64v18h-64z" fill="${RED}"/>${words(144,86.4,10.5,'Day','#fff',mid)}<path d="M126 68v10M162 68v10" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><g id="ec-day">${words(144,132,34,'28',INK,mid)}</g>`,
  `${head(2,'Covers','One mix from one plant')}<g id="ec-one">${plant(35,124,1.25,1)}</g>${[[90,101],[80,124],[102,124]].map(p=>plant(...p,.58)).join('')}${times(9,i=>plant(142+i%3*17,90+(i/3|0)*17,.4))}${words(34,145,9.5,'One plant',INK,mid)}${words(93,145,9.5,'Company',MUT,mid)}${words(93,156,9.5,'average',MUT,mid)}${words(159,145,9.5,'Industry',MUT,mid)}${words(159,156,9.5,'average',MUT,mid)}`,
  `${head(3,'Rules used (PCR)','Concrete, Version 3')}${book('v2',26,'Version 2')}${book('v3',108,'Version 3',1)}`,
@@ -62,7 +62,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),phone=matchMedia('(m
 const cam={x:430,y:350,w:860},LENS=RING.map((_,i)=>el['ring'+i].getTotalLength());
 let shape=.83,at=-1,u=1,T=0,done=0,held=false,seen=false,raf=0,prev=0,rest=0,kitA=null,camA=null,notes=null;
 /* each part's own small action; p is the time since the camera arrived */
-const ACT=[p=>{const d=ease((p-.2)/1.2),n=Math.max(1,Math.min(28,Math.round(mix(1,28,d))));const t=el.day.firstElementChild;if(t.textContent!=n)t.textContent=n;const q=p>2.4;show(el.crack,q);el.ram.setAttribute('d',`M50 73h16v${f(mix(20,27,ease((p-1.3)/1.1))-1)}h-16zM42 ${f(mix(92,99,ease((p-1.3)/1.1)))}h32v5h-32z`)},
+const ACT=[p=>{const d=ease((p-.2)/1.2),n=Math.max(1,Math.min(28,Math.round(mix(1,28,d))));const t=el.day.firstElementChild;if(t.textContent!=n)t.textContent=n;const s=B.at(p,{start:.6,touch:1.2,peak:2.9,rest:3.5,clear:4.2}),y=f(89+13.5*s.down);B.draw(el.crack.firstElementChild,s);el.ram.setAttribute('d',`M50 73h16V${y}h8v5h-32v-5h8z`)},
  p=>{const b=1+.12*Math.sin(Math.PI*clamp((p-.5)/.6));about(el.one,35,124,b)},
  p=>{const q=back((p-.4)/.6),r=ease((p-.4)/.6);el.v3.setAttribute('transform',`translate(0 ${f(4-6*q)})`);about(el.v2,55,148,mix(1,.93,r),-5*r);el.v2.setAttribute('opacity',f(mix(1,.62,r)*100)/100)},
  p=>{const q=ease((p-.3)/2.2);el.haul.setAttribute('transform',`translate(${f(mix(46,66,q))} 106)`)},

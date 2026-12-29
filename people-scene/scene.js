@@ -5,7 +5,7 @@
    camera and the sack; Rough Notation (vendor/, MIT, https://github.com/rough-stuff/rough-notation) draws the marks.
    Illustration only: the people, the declarations and the tests are not real, and no results are shown. */
 (()=>{
-const K=window.__obKitFirst,root=document.getElementById('peopleScene');if(!K||!root)return;
+const K=window.__obKit,B=window.__obBreak,root=document.getElementById('peopleScene');if(!K||!B||!root)return;
 const here=document.currentScript.src.replace(/[^/]*$/,''),{PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.pp-view'),svg=view.querySelector('svg'),btn=view.querySelector('.pausebtn'),cards=[...root.querySelectorAll('.pp-who>li')];
 const TAU=2*Math.PI,GY=398,W=1320,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*p*(p*(6*p-15)+10)};
 let seed=47;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -30,19 +30,14 @@ const PLAN=['Comparison mix','Test methods','What counts as a pass'];
 const lab=room('cool',`${pane(148,34)}${wall(-182,186,164,92,'Test plan')}${PLAN.map((t,i)=>`<g transform="translate(0 ${221+i*21})">${words(-154,4.4,12,t,INK)}<circle cx="-167" r="7" fill="#fff" stroke="#A9B7B0" stroke-width="1.6"/><g id="pp-p${i}">${tick(0,0,.9)}</g></g>`).join('')}`);
 const bench=`<path d="M-176 404L-62 398L-40 405H-170z" fill="url(#hs-cast)"/><path d="M-176 354H-64V402H-176z" fill="${G('paint')}"/><path d="M-182 346H-58V355H-182z" fill="${G('wood')}"/><path d="M-182 346H-58" stroke="#F3D6A8" stroke-width="1.8"/><path d="M-168 364h44v30h-44zM-116 364h44v30h-44z" fill="none" stroke="#12332D" stroke-opacity=".5" stroke-width="1.6"/><g transform="translate(-158 346)">${bag}</g>${[-122,-98,-74].map(x=>`<g transform="translate(${x} 346) scale(.8)">${K.cylinder()}</g>`).join('')}`;
 const press=`<path d="M136 398L176 393L190 401L60 404z" fill="url(#hs-cast)"/><path d="M46 334h88v64h-88z" fill="${G('paint')}"/><path d="M46 334l6 -7h88l-6 7z" fill="#8DBDB2"/><path d="M134 334l6 -7v64l-6 7z" fill="#12332D"/><path d="M56 348h36v34h-36z" fill="none" stroke="#12332D" stroke-opacity=".6" stroke-width="1.6"/><path d="M100 348h26v17h-26z" fill="#0E211D"/><path id="pp-read" stroke="${LIME}" stroke-width="2.4" fill="none"/><circle cx="106" cy="375" r="3.4" fill="#D65A40"/><circle cx="118" cy="375" r="3.4" fill="${LIME}"/>
-<path d="M54 246h11v82h-11zM115 246h11v82h-11z" fill="${G('steel')}"/><path d="M46 220h88v30h-88z" fill="${G('paint')}"/><path d="M46 220l6 -7h88l-6 7z" fill="#8DBDB2"/><path d="M134 220l6 -7v30l-6 7z" fill="#12332D"/><path d="M68 320h44v8h-44z" fill="${G('steel')}"/><g transform="translate(90 320)">${K.cylinder()}<path id="pp-crack" d="M-3 -29L1 -22L-4 -15L2 -9L-1 -1M1 -22L6 -17M-4 -15L-7 -11" fill="none" stroke="#2B3733" stroke-width="1.7" stroke-linejoin="round"/></g><path id="pp-ram" fill="${G('steel')}"/><path id="pp-plat" d="M68 256h44v9h-44z" fill="${G('steel')}"/>${times(5,i=>`<circle id="pp-dust${i}" fill="#C9CEC8"/>`)}`;
+<path d="M54 246h11v82h-11zM115 246h11v82h-11z" fill="${G('steel')}"/><path d="M46 220h88v30h-88z" fill="${G('paint')}"/><path d="M46 220l6 -7h88l-6 7z" fill="#8DBDB2"/><path d="M134 220l6 -7v30l-6 7z" fill="#12332D"/><path d="M68 320h44v8h-44z" fill="${G('steel')}"/><g transform="translate(90 320)">${K.cylinder()}<g id="pp-crack">${B.art(7.5,30)}</g></g><path id="pp-ram" fill="${G('steel')}"/><path id="pp-plat" d="M68 256h44v9h-44z" fill="${G('steel')}"/>`;
 
 /* 2. the plant and the jobsite: a ready-mix truck pours, a mason floats the slab, and the lead talks with the producer */
 const X0=-206,X1=-42,SF=384,SB=340,SD=34;
 const slab=`<path d="M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z" fill="#75694F"/>${times(22,()=>{const u=rnd();return`<circle cx="${f(rr(X0+6,X1-6)+SD*u)}" cy="${f(SF-4-(SF-SB-8)*u)}" r="${f(rr(1.2,2.8))}" fill="#A09376"/>`})}<path id="pp-wet" fill="#A9B1AC"/><path id="pp-sheen" fill="none" stroke="#E9EDE8" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
 <path d="M${X0+SD} ${SB}H${X1+SD}" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M${X1} ${SF}L${X1+SD} ${SB}v10L${X1} ${SF+12}z" fill="${PAL.wood[2]}"/><path d="M${X0-3} ${SF}H${X1}V${SF+12}H${X0-3}z" fill="${G('wood')}"/><path d="M${X0-3} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/>`;
-const wheel=x=>`<g transform="translate(${x} -13)"><circle r="13" fill="#1C2321"/><circle r="6.6" fill="${G('steel')}"/><circle r="2" fill="#59645F"/></g>`;
-const truck=`<path d="M-84 0Q0 -8 92 -1Q104 4 84 5H-84z" fill="url(#hs-cast)"/><path d="M-82 -24H76V-15H-82z" fill="#26302D"/>${wheel(-60)}${wheel(-30)}${wheel(56)}<path d="M-76 -20q4 -9 14 -9h36q10 0 13 9M40 -20q3 -9 16 -9t16 9" fill="none" stroke="#1C2321" stroke-width="3.4"/>
-<path d="M36 -72Q36 -76 40 -76H60Q65 -76 68 -70L76 -48Q80 -47 80 -42V-20H36z" fill="${G('lime')}"/><path d="M53 -70H61L69 -50H53z" fill="#BFE3E6"/><path d="M53 -70h8l3 7l-9 12h-2z" fill="#fff" opacity=".5"/><path d="M36 -28H80" stroke="${PAL.lime[2]}" stroke-width="2"/><path d="M75 -36h5v7h-5z" fill="#FFF3CC"/>${K.magnet(50,-47,17,1)}<path d="M42 -48h6" stroke="${PAL.lime[2]}" stroke-width="2.4" stroke-linecap="round"/><path d="M-70 -24L-62 -62h6L-50 -24zM22 -24L26 -44h5L34 -24z" fill="#3B4643"/>
-<g clip-path="url(#pp-drum)"><path d="M-80 -110H40V-24H-80z" fill="${G('white')}"/><g id="pp-stripe">${times(9,i=>`<path d="M${-118+i*24} -20Q${-100+i*24} -66 ${-82+i*24} -110h9Q${-91+i*24} -66 ${-109+i*24} -20z" fill="#2F665C"/>`)}</g><path d="M-80 -50Q-10 -30 40 -34V-20H-80z" fill="#173E37" opacity=".28"/><path d="M-70 -80Q-20 -100 24 -72" stroke="#fff" stroke-width="5" opacity=".55" fill="none"/></g>
-<path d="M-90 -100H-60L-66 -84H-82z" fill="${G('steel')}"/><path d="M-90 -100h30" stroke="#fff" stroke-width="1.8"/><path d="M-82 -84L-86 -60h14l2 -14z" fill="#59645F"/><path d="M-78 -66L-128 -36L-125 -29L-73 -56z" fill="${G('steel')}"/><path d="M-78 -66L-128 -36" stroke="#fff" stroke-width="1.6"/>`;
-const silo=(x,w,h)=>`<path d="M${x+5} 324v-40M${x+w-5} 324v-40" stroke="#4E5C57" stroke-width="5"/><path d="M${x} ${290-h}V280L${x+w/2-6} 304H${x+w/2+6}L${x+w} 280V${290-h}z" fill="${G('white')}"/><path d="M${x} ${290-h}Q${x+w/2} ${268-h} ${x+w} ${290-h}z" fill="${G('paint')}"/><path d="M${x} ${318-h}H${x+w}M${x} 262H${x+w}" stroke="#A9AFA6" stroke-width="1.6"/>`;
-const site=`${fir(-214,324,128,1)}${fir(-186,322,92,0)}${silo(96,40,96)}${silo(142,40,82)}<path d="M92 226H186" stroke="#4E5C57" stroke-width="4"/>${slab}<g transform="translate(118 390) scale(1.24)">${truck}</g><path id="pp-pour" fill="#8F9893"/>`;
+const A=window.__obArt,TS=.76,TX=-84;
+const site=`${fir(-214,324,128,1)}${fir(-186,322,92,0)}${slab}<g transform="translate(0 333) scale(${TS})">${A.truck('pp-tk')}</g><path id="pp-pour" fill="#8F9893"/>`;
 
 /* 3. the office: two declarations are read side by side, then a new one is put together */
 const ROW=['Same unit','Same rules','Same stages'],leaf=(x,t)=>`<path d="M${x} 213h62v78h-62z" fill="#fff" stroke="#A9B7B0" stroke-width="1.4"/><path d="M${x} 213h62v15h-62z" fill="#CFE0D6"/>${words(x+31,224.4,10.5,t,INK,mid)}${[0,1,2].map(i=>`<path d="M${x+8} ${239+i*18}h${[46,38,43][i]}M${x+8} ${244.5+i*18}h${[30,34,24][i]}" stroke="#B4C2BA" stroke-width="2.4" stroke-linecap="round"/>`).join('')}`;
@@ -56,11 +51,11 @@ const P=[figure('ppa',-1,{skin:'s3',top:'coat',coat:1,sleeve:'coat',pants:'pants
  figure('ppf',1,{skin:'s2',top:'teal',sleeve:'teal',pants:'pants',cut:'long',glasses:1,hair:'#1A120E'}),figure('ppg',-1,{skin:'s1',top:'navy',sleeve:'navy',pants:'khaki',beard:1,hair:'#8A4F2A'})];
 
 /* ---------- assembly. Gradients in the hidden drawing can't be used from here, so this scene keeps its own copies ---------- */
-const kit=[...K.defs.querySelectorAll(':scope>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="pk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#pk-');
+const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="pk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#pk-');
 const lg=(id,a,b,v)=>`<linearGradient id="pp-${id}" ${v}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const turf=(x0,x1,y,s)=>{let o='';for(let x=x0;x<x1;x+=rr(12,38))o+=K.tuft(x,rr(y,y+8),s,['#7E9B62','#5F8056','#6F9059'][Math.floor(rnd()*3)]);return o};
 const ROUTE=['M222 100C330 22 540 14 650 96','M690 96C800 14 1000 22 1096 100'];
-svg.innerHTML=mine(`<defs>${lg('warm','#F6EFDD','#DDD9C6','x1="0" y1="0" x2="1" y2=".6"')}${lg('cool','#EEF3EC','#CBD9D2','x1="0" y1="0" x2="1" y2=".6"')}${lg('floor','#B9B5A2','#8F8C7C','x1="0" y1="0" x2="0" y2="1"')}<clipPath id="pp-drum"><path d="M-72 -84L-54 -90C-22 -102 16 -88 32 -64C36 -46 26 -32 8 -30C-20 -28 -54 -46 -74 -68z"/></clipPath>${kit}</defs>
+svg.innerHTML=mine(`<defs>${lg('warm','#F6EFDD','#DDD9C6','x1="0" y1="0" x2="1" y2=".6"')}${lg('cool','#EEF3EC','#CBD9D2','x1="0" y1="0" x2="1" y2=".6"')}${lg('floor','#B9B5A2','#8F8C7C','x1="0" y1="0" x2="0" y2="1"')}${kit}</defs>
 <g id="pp-back"><path d="M-300 -60H${W+300}V340H-300z" fill="url(#hs-sky)"/><circle cx="330" cy="150" r="190" fill="url(#hs-sun)"/>${K.cloud(120,64,1.1)}${K.cloud(560,110,.8)}${K.cloud(930,58,1.2)}${K.cloud(1240,96,.8)}${[-300,300,900].map(x=>`<g transform="translate(${x} 26)">${K.peaks}</g>`).join('')}</g>
 ${[0,1].map(i=>`<g transform="translate(${i*K.hillP-60} 18)">${K.hills}</g>`).join('')}${[0,1].map(i=>`<g transform="translate(${i*K.midP-100} 14)">${K.midBase}${K.mids.map(m=>`<g transform="translate(${f(m[0])} 0)">${m[1].replace(/^<g transform="translate\([-\d.]+ /,'<g transform="translate(0 ')}</g>`).join('')}</g>`).join('')}
 <path d="M-300 322H${W+300}V470H-300z" fill="url(#hs-gnd)"/>${times(260,()=>{const y=rr(338,424),r=rr(.7,1.9)*(y-300)/90;return`<ellipse cx="${f(rr(-100,W+100))}" cy="${f(y)}" rx="${f(r*1.3)}" ry="${f(r*.7)}" fill="${['#6F6A5B','#D9D0B8','#8D8673','#EDE5CF'][Math.floor(rnd()*4)]}" opacity=".75"/>`})}
@@ -86,25 +81,23 @@ const hold=(id,h,r=0)=>place(FIG[id].el.tool,h[0],h[1],r),nod=(t,a,b)=>3.5*Math.
 const stand=(id,x,o)=>{const d=FIG[id].d;pose(id,{hip:[x,311],lean:2*d,head:0,hf:[x+12*d,334],hb:[x+4*d,336],ff:[x+12*d,GY],fb:[x-11*d,GY-2],...o})};
 const marks=(k,u,at)=>at.forEach((a,i)=>{const s=clamp((u-a)/.3)*clamp((LEN-.35-u)/.3),b=s*(1+.3*Math.sin(Math.PI*s)*(u<a+1)),g=el[k+i];show(g,s>.01);if(!g.o){const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.firstElementChild.getAttribute('transform'));g.o=[+m[1],+m[2]]}const[x,y]=k==='p'?[-167,0]:[0,0],[X,Y]=k==='p'?[0,0]:g.o;g.setAttribute('transform',`translate(${f(x+X*(1-b))} ${f(y+Y*(1-b))}) scale(${b.toFixed(2)})`)});
 
+const TEST={start:1.3,touch:1.9,peak:4,rest:4.7,clear:5.6};
 function labScene(u){const w=(p,o=0)=>Math.sin(TAU*u/p+o);
- /* the plan is ticked line by line, the press comes down until the cylinder cracks, and the result is written down */
+ /* the plan is ticked line by line, the platen meets the cylinder and the load climbs until it cracks, and the result is written down */
  marks('p',u,[.7,1.4,2.1]);
  const pt=during(u,.2,2.7),row=clamp((u-.5)/.7,0,2);talk('ppa',u,.3,2.4);
  stand('ppa',14,{lean:-2-3*pt,head:mix(0,3,pt)+nod(u,5.2,6.6),hf:[mix(0,-26,pt),mix(334,mix(256,284,row/2),pt)+2*pt*w(.7)],hb:[10,336]});
- const down=38*ease((u-2.3)/1.1)+1.5*clamp((u-3.4)/.6)-39.5*ease((u-5.4)/.9),y=Math.max(0,down)*.61,br=u>4&&u<LEN-.5,hit=u-4;
- el.plat.setAttribute('transform',`translate(0 ${f(y)})`);el.ram.setAttribute('d',`M79 248h22v${f(8+y)}h-22z`);show(el.crack,br);
- const l=u<4?ease((u-3)/1):ease((LEN-.5-u)/.5);el.read.setAttribute('d',`M103 361L108 ${f(361-2*l)}L113 ${f(361-6*l)}L118 ${f(361-9*l)}L123 ${f(361-10*l)}`);
- for(let i=0;i<5;i++){const e=el['dust'+i],p=hit/.9,on=p>0&&p<1;show(e,on);if(on){e.setAttribute('cx',f(90+(i-2)*(6+13*p)));e.setAttribute('cy',f(306+4*(i%2)-10*p));e.setAttribute('r',f(2+6*p));e.setAttribute('opacity',f(.75*(1-p)*10)/10)}}
+ const s=B.at(u,TEST),y=25*s.down,hit=u-TEST.peak;
+ el.plat.setAttribute('transform',`translate(0 ${f(y)})`);el.ram.setAttribute('d',`M79 248h22v${f(8+y)}h-22z`);B.draw(el.crack.firstElementChild,s);el.crack.style.opacity=u>LEN-.6?f(clamp((LEN-.1-u)/.5)*10)/10:'';el.read.setAttribute('d',B.trace(102.5,362,21,11,u<LEN-.6?u:0,TEST));
  const wr=during(u,4.4,6.3,.35),b=[150,304];hold('ppb',[b[0]+3,b[1]+4]);
  stand('ppb',172+.5*w(LEN/2),{head:mix(1,-9,wr)-3*clamp(hit/.1)*Math.exp(-3*Math.max(0,hit)),hf:[b[0]-5+2.6*wr*w(LEN/20),b[1]-3+wr*w(LEN/9)],hb:[b[0]+5,b[1]+8]});
  pop(el.q0,164,226,u,5.3,6.9)}
 
 function siteScene(u,T){const w=(p,o=0)=>Math.sin(TAU*u/p+o);
  /* the drum turns, concrete fills the form, and the float smooths it; at the end the form is empty again behind a quick fade */
- el.stripe.setAttribute('transform',`translate(${f(T*14%24)} 0)`);
- const fill=ease(u/3.2),out=ease((LEN-u)/.5),x=mix(X1,X0,fill),q=v=>[mix(x,X1,v)],wob=2*Math.sin(u*5)*(1-fill);
+  const fill=ease(u/3.2),out=ease((LEN-u)/.5),x=mix(X1,X0,fill),q=v=>[mix(x,X1,v)],wob=2*Math.sin(u*5)*(1-fill);
  el.wet.setAttribute('d',`M${f(x+wob)} ${SF}H${X1}L${X1+SD} ${SB}H${f(x+SD-wob)}Q${f(x+SD*.5-9*(1-fill))} ${f((SF+SB)/2)} ${f(x+wob)} ${SF}z`);el.wet.setAttribute('opacity',f(out*10)/10);
- const on=clamp(u/.25)*clamp((3.3-u)/.25);show(el.pour,on>.02);const z=[-40,346],wd=5.5*on;el.pour.setAttribute('d',`M${z[0]-wd*.6} ${z[1]}Q${z[0]-9} ${z[1]+7} ${z[0]-12-wd} 372Q${z[0]-10} 377 ${z[0]+wd-6} 372Q${z[0]-1} ${z[1]+9} ${z[0]+wd*.6} ${z[1]+3}z`);
+ const on=clamp(u/.25)*clamp((3.3-u)/.25);show(el.pour,on>.02);A.drive('pp-tk',TX/TS,T,{ext:1,pour:on>.3?1:0,load:1-fill,spin:22});const z=[TX-60*TS-18,333-25*TS],wd=5.5*on;el.pour.setAttribute('d',`M${z[0]-wd*.6} ${z[1]}Q${z[0]-9} ${z[1]+7} ${z[0]-12-wd} 372Q${z[0]-10} 377 ${z[0]+wd-6} 372Q${z[0]-1} ${z[1]+9} ${z[0]+wd*.6} ${z[1]+3}z`);
  const go=u<2.4?0:.5-.5*Math.cos(TAU*(u-2.4)/2.5),in_=ease((u-1.8)/.6)*ease((LEN-u)/.5),fx=mix(-150,mix(-118,-66,go),in_),fy=mix(366,360,in_),h1=[mix(-178,-158,go*in_),mix(316,308,go*in_)],h2=[h1[0]-20,h1[1]-9];
  el.sheen.setAttribute('d',u>2.6?times(4,i=>`M${f(mix(-172,-168,i/3)+i*7)} ${375-i*9}h${f(clamp((u-2.6-i*.2)/1.6)*86)}`):'');el.sheen.setAttribute('opacity',f(out*7)/10);
  el.float.innerHTML=`<path d="M${f(h2[0]-10)} ${f(h2[1]-5)}L${f(fx)} ${f(fy-3)}" stroke="#6C7976" stroke-width="3.6" stroke-linecap="round"/><path d="M${f(h2[0]-10)} ${f(h2[1]-5.8)}L${f(fx)} ${f(fy-3.8)}" stroke="#F2F6F5" stroke-width="1.2" stroke-linecap="round"/><path d="M${f(fx-20)} ${f(fy+5)}L${f(fx-2)} ${f(fy-9)}H${f(fx+10)}L${f(fx-7)} ${f(fy+5)}z" fill="#D5DCDA" stroke="#6C7976" stroke-width="1.2"/><path d="M${f(fx-20)} ${f(fy+5)}H${f(fx-7)}v2.4H${f(fx-20)}z" fill="#6C7976"/>`;

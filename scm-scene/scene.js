@@ -6,7 +6,7 @@
    Illustration only: the people and the material are not real, and no strengths, times or other results are shown.
    Reduced motion shows one still picture for each button. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('scmScene');if(!K||!root)return;
+const K=window.__obKit,B=window.__obBreak,root=document.getElementById('scmScene');if(!K||!B||!root)return;
 const {PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.as-view'),svg=view.querySelector('svg'),tabs=[...root.querySelectorAll('.as-tabs button')],btn=root.querySelector('.pausebtn');
 const TAU=2*Math.PI,GY=398,W=448,H=280,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*p*(p*(6*p-15)+10)};
 let seed=71;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -51,7 +51,7 @@ ${wall(-112,184,124,92,'Lab tests')}${TEST.map((t,i)=>`<g transform="translate(0
 const bench=`<path d="M-128 404L28 398L56 405H-120z" fill="url(#hs-cast)"/><path d="M-124 354H16V402H-124z" fill="${G('paint')}"/><path d="M-130 346H22V355H-130z" fill="${G('wood')}"/><path d="M-130 346H22" stroke="#F3D6A8" stroke-width="1.8"/><path d="M-114 364h54v30h-54zM-48 364h54v30h-54z" fill="none" stroke="#12332D" stroke-opacity=".5" stroke-width="1.6"/>
 <path d="M-66 340h40v6h-40z" fill="#33473F"/><path d="M-62 336h32v4h-32z" fill="${G('steel')}"/><path d="M-60 326Q-46 340 -32 326z" fill="#E8F1EE"/><ellipse cx="-46" cy="326" rx="14" ry="2.6" fill="#F7FAF8"/><path id="sm-heap" fill="#CFC6B2"/>${sack(0,346)}${jar(-108,346,'#D9D3C3')}`;
 const press=`<path d="M136 398L176 393L196 401L60 404z" fill="url(#hs-cast)"/><path d="M46 334h88v64h-88z" fill="${G('paint')}"/><path d="M46 334l6 -7h88l-6 7z" fill="#8DBDB2"/><path d="M134 334l6 -7v64l-6 7z" fill="#12332D"/><path d="M56 348h36v34h-36z" fill="none" stroke="#12332D" stroke-opacity=".6" stroke-width="1.6"/><path d="M100 348h26v17h-26z" fill="#0E211D"/><path id="sm-read" stroke="${LIME}" stroke-width="2.4" fill="none"/><circle cx="106" cy="375" r="3.4" fill="#D65A40"/><circle cx="118" cy="375" r="3.4" fill="${LIME}"/>
-<path d="M54 246h11v82h-11zM115 246h11v82h-11z" fill="${G('steel')}"/><path d="M46 220h88v30h-88z" fill="${G('paint')}"/><path d="M46 220l6 -7h88l-6 7z" fill="#8DBDB2"/><path d="M134 220l6 -7v30l-6 7z" fill="#12332D"/><path d="M68 320h44v8h-44z" fill="${G('steel')}"/><g transform="translate(90 320)">${K.cylinder()}<path id="sm-crack" d="M-3 -29L1 -22L-4 -15L2 -9L-1 -1M1 -22L6 -17M-4 -15L-7 -11" fill="none" stroke="#2B3733" stroke-width="1.5" stroke-linejoin="round"/></g><path id="sm-ram" fill="${G('steel')}"/><path id="sm-plat" d="M68 256h44v9h-44z" fill="${G('steel')}"/>`;
+<path d="M54 246h11v82h-11zM115 246h11v82h-11z" fill="${G('steel')}"/><path d="M46 220h88v30h-88z" fill="${G('paint')}"/><path d="M46 220l6 -7h88l-6 7z" fill="#8DBDB2"/><path d="M134 220l6 -7v30l-6 7z" fill="#12332D"/><path d="M68 320h44v8h-44z" fill="${G('steel')}"/><g transform="translate(90 320)">${K.cylinder()}<g id="sm-crack">${B.art(7.5,30)}</g></g><path id="sm-ram" fill="${G('steel')}"/><path id="sm-plat" d="M68 256h44v9h-44z" fill="${G('steel')}"/>`;
 
 /* 2. Handoff: the maker's store on the left, and the pickup waiting. The pickup is drawn apart, because it drives on to the jobsite */
 const store=`${shadow(-104,401,70)}<path d="M-236 186H-104V400H-236z" fill="url(#sm-warm)"/>${times(5,i=>`<path d="M${-214+i*24} 186V400" stroke="#B9B39C" stroke-width="1.4"/>`)}<path d="M-222 246H-130V400H-222z" fill="#2B3B37"/><path d="M-222 246H-130V278H-222z" fill="${G('steel')}"/>${times(4,i=>`<path d="M-222 ${253+i*7}H-130" stroke="#6C7976" stroke-width="1.2"/>`)}<path d="M-232 200H-112V228H-232z" fill="${INK}"/>${words(-172,218.6,13,'SCM maker','#fff','text-anchor="middle"')}<path d="M-250 170H-92L-98 188H-250z" fill="url(#hs-roof)"/>
@@ -135,14 +135,14 @@ const left=(id,o)=>pose(id,{hip:[-130,352],lean:6,head:0,hf:[-72,340],hb:[-80,34
 const still=(id,x,o)=>{const d=FIG[id].d;pose(id,{hip:[x,311],lean:2*d,head:0,hf:[x+12*d,334],hb:[x+4*d,336],ff:[x+12*d,GY],fb:[x-11*d,GY-2],...o})};
 const ticks=(k,u,at,x)=>at.forEach((a,i)=>{const s=clamp((u-a)/.3);show(el[k+i],s>.01);el[k+i].setAttribute('transform',`translate(${f(x*(1-s))} 0) scale(${s.toFixed(2)})`)});
 
+const PRESS={start:.3,touch:.85,peak:2.7,rest:3.4,clear:4.2};
 function labScene(u){const w=wave(u);
- /* three scoops go into the bowl; the press comes down until the cylinder cracks; each test is ticked */
+ /* three scoops go into the bowl; the platen meets the cylinder, the load climbs until it cracks, and the platen lifts once the load is gone; each test is ticked */
  const c=clamp(u,0,3.9)%1.3/1.3,go=ease(c/.45)*ease((1-c)/.4),on=u>0&&u<3.9,h=on?[mix(-88,-70,go),mix(326,306,go)]:[-88,326],tip=on&&c>.45&&c<.72,n=on?Math.floor(u/1.3)+ease((c-.5)/.2):u>=3.9?3:0;
  hold('sma',h,tip?24:0);show(dose,on&&c<.58);const q=4*n;el.heap.setAttribute('d',`M-59 327Q-46 ${f(326-2*q)} -33 327Q-46 334 -59 327z`);show(el.heap,n>.05);
  still('sma',-134+2*go,{lean:5+3*go,head:mix(3,7,go),hf:h,hb:[-112,336]});
- const down=38*ease((u-.6)/1.3)+1.5*clamp((u-1.9)/.8)-39.5*ease((u-3.7)/.9),y=f(Math.max(0,down)*.61),br=u>2.7;
- el.plat.setAttribute('transform',`translate(0 ${y})`);el.ram.setAttribute('d',`M79 248h22v${f(8+ +y)}h-22z`);show(el.crack,br);
- const l=u<2.7?ease((u-1.6)/1.1):ease((3.2-u)/.5);el.read.setAttribute('d',`M103 361L108 ${f(361-2*l)}L113 ${f(361-6*l)}L118 ${f(361-9*l)}L123 ${f(361-10*l)}`);
+ const s=B.at(u,PRESS),y=f(25*s.down);
+ el.plat.setAttribute('transform',`translate(0 ${y})`);el.ram.setAttribute('d',`M79 248h22v${f(8+ +y)}h-22z`);B.draw(el.crack.firstElementChild,s);el.read.setAttribute('d',B.trace(102.5,362,21,11,u,PRESS));
  ticks('k',u,[.9,2,3.2],-3);
  const b=[162,302],wr=ease((u-2.8)/.3)*ease((4.6-u)/.4);hold('smb',[b[0]+3,b[1]+4]);
  still('smb',186+.5*w(3.6),{head:mix(1,-10,wr)-3*clamp((u-2.7)/.1)*Math.exp(-3*Math.max(0,u-2.7)),hf:[b[0]-5+2.6*wr*w(.36),b[1]-3+wr*w(.8)],hb:[b[0]+5,b[1]+8]})}

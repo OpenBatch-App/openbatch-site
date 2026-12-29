@@ -6,7 +6,7 @@
    Figures and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; the stones and lights are timed
    with Anime.js 5 (MIT, start-scene/vendor/) and light and dust are added by scene-fx/fx.js. An illustration: no quantities or results. */
 (()=>{
-const K=window.__obKitFirst,{grip,clasp}=window.__obArt,root=document.getElementById('csScene'),home=K&&K.defs;if(!K||!K.plant||!root||!home)return;
+const K=window.__obKit,{grip,clasp}=window.__obArt,root=document.getElementById('csScene'),home=document.querySelector('#homeScene defs');if(!K||!K.plant||!root||!home)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.cs-view'),svg=view.querySelector('svg'),btn=view.querySelector('.pausebtn'),stones=[...root.querySelectorAll('.stone')];
 const TAU=2*Math.PI,GY=398,W=1440,HV=340,BOT=436,LOOP=16,f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p,smooth=x=>x*x*(3-2*x);
 let seed=91;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
@@ -20,7 +20,7 @@ for(const k of['far','hill','mid','gnd'])kit.querySelector('#cs-'+k)?.remove();
 /* ---------- cement: a bulk sack, and the lens that looks inside it ---------- */
 /* origin at the hook; the straps meet there and the bag hangs below */
 const bag=(id='')=>`<g ${id}><path d="M0 0L-22 28M0 0L-8 26M0 0L9 26M0 0L22 28" stroke="#C9A24E" stroke-width="2.2"/><path d="M-25 27Q-31 56 -24 87Q-23 91 -17 91H18Q24 91 25 87Q31 56 25 27Q0 33 -25 27z" fill="${G('white')}"/><path d="M-25 27Q0 21 25 27Q0 33 -25 27z" fill="#D9DBD2"/><path d="M-15 34Q-19 60 -14 86M14 34Q19 60 15 86M-4 36Q-6 50 -3 62" fill="none" stroke="#B9BEB4" stroke-width="1.5"/><path d="M-11 52H12V72H-11z" fill="#6F8E85"/><path d="M-7 58H8M-7 63H8M-7 67.4H2" stroke="#EDF0EC" stroke-width="1.6"/></g>`;
-const LX=122,LY=196,LR=80,GRAINS=[[-46,-34,19],[8,-50,15],[48,-20,20],[-6,-2,17],[-54,20,15],[28,32,19],[-18,48,18],[62,34,12],[-22,-66,10],[60,-54,10]];
+const LX=72,LY=182,LR=80,GRAINS=[[-46,-34,19],[8,-50,15],[48,-20,20],[-6,-2,17],[-54,20,15],[28,32,19],[-18,48,18],[62,34,12],[-22,-66,10],[60,-54,10]];
 const poly=(r,n=8)=>{const a0=rnd()*TAU;return'M'+times(n,i=>{const a=a0+i/n*TAU,q=r*rr(.78,1.08);return`${i?'L':''}${f(Math.cos(a)*q)} ${f(Math.sin(a)*q)}`})+'z'};
 const needles=[];GRAINS.forEach(([x,y,r],g)=>{const n=Math.round(r*1.25);for(let i=0;i<n;i++){const a=i/n*TAU+rr(-.16,.16),l=rr(12,27);needles.push([x+Math.cos(a)*r*.8,y+Math.sin(a)*r*.8,Math.cos(a+rr(-.3,.3))*l,Math.sin(a+rr(-.3,.3))*l,rr(0,.45)])}});
 const lens=`<path d="M${LX-52} ${LY+58}L46 338L${LX+18} ${LY+76}z" fill="#CFF39A" opacity=".2"/><circle cx="46" cy="338" r="4" fill="#BDEB73" stroke="#0E2F28" stroke-width="1.5"/>
@@ -28,12 +28,8 @@ const lens=`<path d="M${LX-52} ${LY+58}L46 338L${LX+18} ${LY+76}z" fill="#CFF39A
 ${GRAINS.map(([x,y,r])=>`<g class="gr" transform="translate(${x} ${y})"><path d="${poly(r)}" fill="#B9C2BC" stroke="#EEF2EC" stroke-width="1.2"/><path d="${poly(r*.62,6)}" fill="#8D9993"/><path d="M${f(-r*.5)} ${f(-r*.35)}l${f(r*.5)} ${f(-r*.25)}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></g>`).join('')}</g>
 <path d="M-62 -34A71 71 0 0 1 -18 -68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/><circle r="${LR+2}" fill="none" stroke="#0E2F28" stroke-width="9"/><circle r="${LR+2}" fill="none" stroke="#BDEB73" stroke-width="4"/></g>`;
 
-/* ---------- telehandler: origin on the ground under the rear axle ---------- */
-const tyre=(id,x)=>`<g transform="translate(${x} -25)"><circle r="25" fill="#141A18"/><circle r="21" fill="none" stroke="#38423F" stroke-width="4" stroke-dasharray="6 4"/><g id="cs-${id}"><circle r="12.5" fill="${G('steel')}"/>${times(5,i=>`<circle cx="${f(8*Math.cos(i/5*TAU))}" cy="${f(8*Math.sin(i/5*TAU))}" r="1.7" fill="#4B5753"/>`)}</g></g>`;
-const lift=`<path d="M-40 -2Q50 -12 150 -3Q162 3 130 6H-40z" fill="url(#cs-cast)"/><path d="M-34 -52H122V-26H-34z" fill="#26302D"/><path d="M-38 -74H30V-38H-38z" fill="url(#cs-amber)"/><path d="M-38 -73H30" stroke="#FFE0A6" stroke-width="2"/><path d="M-30 -64h26M-30 -58h26M-30 -52h26" stroke="#8E5517" stroke-width="2"/>
-<path d="M84 -48H126V-32H84z" fill="url(#cs-amber)"/>${tyre('tw1',0)}${tyre('tw2',100)}`;
-const cab=`<path d="M30 -30V-92Q30 -104 42 -104H66Q74 -104 76 -98L86 -58V-30z" fill="url(#cs-amber)"/><path d="M37 -62V-91Q37 -97 43 -97H64Q69 -97 70 -93L78 -62z" fill="url(#cs-glass)"/><path d="M48 -62C48 -74 52 -76 57 -76C54 -88 69 -88 67 -76L73 -62z" fill="#22312E" opacity=".62"/><path d="M52 -81Q61 -91 71 -81z" fill="#F1EFE6"/><path d="M42 -65L54 -95" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M34 -108h12v5h-12z" fill="#FFB43A"/>`;
-
+/* ---------- telehandler, plant and buggy: the shared true-scale drawings (scene-kit/kit.js), smaller where they stand farther back ---------- */
+const ART=window.__obArt,TS=1.27,PX=392,PY=354;
 /* ---------- slab, shared by placing and finishing ---------- */
 const DX=726,SF=372,SB=306,SD=44,X0=850,X1=1396,along=(x,u)=>[x+SD*u,SF-(SF-SB)*u],quad=(a,b)=>`M${f(a)} ${SF}L${f(b)} ${SF}L${f(b+SD)} ${SB}L${f(a+SD)} ${SB}z`;
 const onSlab=(a,b)=>{const u=rnd();return[...along(rr(a,b),u),1-.45*u]};
@@ -67,10 +63,9 @@ svg.innerHTML=`<defs>${kit.innerHTML}${ramp('far',['#6D8F93','#345A59'])}${ramp(
 <g transform="translate(0 14)">${[0,700,1400].map(x=>`<g transform="translate(${x} 0)">${K.peaks}</g>`).join('')}</g>${[0,1,2].map(i=>`<g transform="translate(${i*K.hillP} 12)">${K.hills}</g>`).join('')}${trees.join('')}
 <path d="M0 304H${W}V440H0z" fill="url(#hs-gnd)"/><path d="M0 390H${W}V412H0z" fill="#3E4237" opacity=".5"/>${pebbles}
 ${LAMPS.map(([x,y,a,b],i)=>`<path class="lit${i}" d="M${x} ${y}L${a} 404H${b}z" fill="url(#hs-beam)"/>`).join('')}${mast(6)}${mast(706)}${mast(1434)}${head(3,112,1)}${head(706,112,-1)}${head(706,112,1)}${head(1437,112,-1)}
-<g transform="translate(46 300)">${bag()}</g>${lens}<g transform="translate(300 300)">${bag('id="hs-next"')}</g>
-<g id="hs-plant" transform="translate(432 396) scale(.92)"><g id="hs-shake">${K.plant(0).replace(K.logo(11,-95,.2,'#2F665C'),'')}<path id="hs-belt" d="M121 -71L173 -129" stroke="#66736E" stroke-width="5" stroke-dasharray="5 7"/></g></g>
+<g id="hs-plant" transform="translate(${PX} ${PY}) scale(1.12)"><g id="hs-shake">${K.plant(0).replace(K.logo(23,-101,.15,'#2F665C'),'')}</g></g>
 <path id="hs-powder" fill="#D9DBD2" opacity=".9"/>
-<g id="hs-lift">${lift}</g><path id="hs-bm1" stroke="#A9641A" stroke-width="19" stroke-linecap="round"/><path id="hs-bm1b" stroke="#EDAF49" stroke-width="13" stroke-linecap="round"/><path id="hs-bm2" stroke="#33433F" stroke-width="11" stroke-linecap="round"/><path id="hs-bm2b" stroke="#7D8C87" stroke-width="4" stroke-linecap="round"/><g id="hs-cab">${cab}</g><g id="hs-load">${bag('id="hs-bagin"')}<circle r="4.5" fill="#33433F"/></g>
+<g id="hs-lift"><g transform="scale(${TS})">${ART.tele('hs-th')}</g></g><g id="hs-load">${bag('id="hs-bagin"')}<circle r="4.5" fill="#33433F"/></g><g transform="translate(46 300)">${bag()}</g>${lens}
 <path id="hs-stream" fill="#9DA59F"/>${who('ca',-1,{hat:1,skin:'s2',top:'teal',sleeve:'teal',pants:'khaki',glasses:1,hair:'#17110E'})}
 ${slab}${who('cr',-1,{hat:1,skin:'s3',boots:'rubber',glove:'glove',belt:1,hair:'#2A1C14'})}<path id="hs-rk" stroke="#EAF0EE" stroke-width="3" stroke-linecap="round"/><path id="hs-rk2" stroke="#26302D" stroke-width="5" stroke-linecap="round"/>
 ${who('c2',1,{skin:'s3',hat:1,boots:'rubber',glove:'glove',glasses:1})}${who('c5',1,{hat:1,skin:'s5',boots:'rubber',glove:'glove',cut:'long',hair:'#7A4A2A'})}<g id="hs-fl2"></g>
@@ -91,8 +86,9 @@ for(const k of['c4','c5']){FIG[k].el.tool.innerHTML='<path fill="none" stroke="#
 function at(k,t){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],p=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(b[2]==='lin'?p:smooth(p))}return k[k.length-1][1]}
 const PART=[0,4.3,7.9,12];/* when the concrete reaches each organization */
 const CAMX=[186,556,892,1250],STILL=[2.6,6.4,10.1,14];
-const TRUCK=[[0,86],[1.3,86],[3.1,180],[5.3,180],[8,86]],TIPX=[[0,300],[1.3,300],[3.1,494],[5.3,494],[8,300]],TIPY=[[0,300],[.5,300],[2.6,140],[3.4,140],[5.3,140],[8,300]];
-const BUG=[[0,606],[8.1,606],[9.3,768],[11.2,768],[13.2,606]],bugAt=t=>at(BUG,t);
+/* after emptying the bag the telehandler backs out of the picture and drives in again with a full one */
+const TRUCK=[[0,34],[1.3,34],[3.1,62],[5.3,62],[7,34],[9.4,-420],[12.6,-420],[15,34]],TIPX=[[0,326],[1.3,326],[3.1,470],[5.3,470],[7,300],[9.4,-154],[12.6,-154],[15,300],[15.9,326]],TIPY=[[0,276],[.5,276],[2.6,112],[3.4,116],[5.3,116],[7,214],[15,214],[15.9,276]];
+const BUG=[[0,570],[8.1,570],[9.3,758],[11.2,758],[13.2,570]],bugAt=t=>at(BUG,t);
 const stream=(x,y0,y1,w,t)=>w<.3?'':`M${f(x-w)} ${y0}Q${f(x-w-1+Math.sin(t*19))} ${f((y0+y1)/2)} ${f(x-w*1.5)} ${y1}H${f(x+w*1.5)}Q${f(x+w+1+Math.sin(t*23))} ${f((y0+y1)/2)} ${f(x+w)} ${y0}z`;
 const pulse=(t,a,b,e=.3)=>clamp((t-a)/e)*clamp((b-t)/e);
 const S={l0:0,l1:0,l2:0,l3:0};/* work lights, 0 to 1 */
@@ -115,23 +111,21 @@ function render(t,now){
  needles.forEach((n,i)=>{const p=clamp((g*1.45-n[4])/1),e=ndl[i];e.setAttribute('d',p>.02?`M${f(n[0])} ${f(n[1])}l${f(n[2]*p)} ${f(n[3]*p)}`:'')});
  GRAINS.forEach(([x,y],i)=>grains[i].setAttribute('transform',`translate(${f(x+1.6*wave(5,i*2))} ${f(y+1.6*wave(6,i*3))}) rotate(${f(3*wave(9,i))})`));
  /* telehandler */
- const tx=at(TRUCK,t),px=at(TIPX,t),py=at(TIPY,t),piv=[tx-24,320],dx=px-piv[0],dy=py-piv[1],l=Math.hypot(dx,dy),B=q=>`${f(piv[0]+dx*q)} ${f(piv[1]+dy*q)}`,drop=at([[0,0],[3.5,0],[4.9,1],[16,1]],t),mid=Math.min(.86,205/l);
- place(el.lift,tx,GY);place(el.cab,tx,GY);for(const k of['tw1','tw2'])el[k].setAttribute('transform',`rotate(${f(tx/25*57.3%360)})`);
- for(const k of['bm1','bm1b'])el[k].setAttribute('d',`M${B(0)}L${B(mid)}`);for(const k of['bm2','bm2b'])el[k].setAttribute('d',`M${B(mid)}L${B(1)}`);
- const sway=(t>.6&&t<8?3.2:0)*wave(1.9)*clamp((t-.6)/1)*clamp((8-t)/1);place(el.load,px,py,sway);
- /* the bag empties into the hopper and goes back flat; the next one is already standing there */
- el.bagin.setAttribute('transform',`scale(${f((1-.62*drop)*100)/100} ${f((1-.12*drop)*100)/100})`);el.bagin.setAttribute('opacity',clamp((8.2-t)/.5)||(t<1?1:0));el.next.setAttribute('opacity',t<8?0:clamp((t-8)/1.2));if(t<.05)el.bagin.setAttribute('opacity',1);
- el.powder.setAttribute('d',stream(px,Math.round(py+88-10*drop),240,8*pulse(t,3.5,4.9),now));
+ const tx=at(TRUCK,t),px=at(TIPX,t),py=at(TIPY,t),hp=at([[0,0],[1.3,0],[3.1,1],[5.3,1],[8,0]],t),drop=at([[0,0],[3.5,0],[4.9,1],[11,1],[11.1,0]],t);
+ place(el.lift,tx,PY+4);ART.teleReach('cs-th',(px-tx)/TS,(py-PY-4)/TS);
+ const sway=3.2*wave(1.9)*clamp((t-.6)/1)*clamp((15.6-t)/1);place(el.load,px,py,sway);
+ /* the bag empties into the hopper and hangs flat until the telehandler has left */
+ el.bagin.setAttribute('transform',`scale(${f((1-.62*drop)*100)/100} ${f((1-.12*drop)*100)/100})`);(el.tyres||=[...el.lift.querySelectorAll('.tk-w')]).forEach(q=>q.setAttribute('transform',`rotate(${f(tx/TS/q.dataset.r*57.3%360)})`));
+ el.powder.setAttribute('d',stream(px,Math.round(py+88-10*drop),218,8*pulse(t,3.5,4.9),now));
  /* plant and buggy */
- const run=pulse(t,3.9,8,.5);el.shake.setAttribute('transform',`translate(${f(.9*run*Math.sin(now*47))} ${f(.7*run*Math.sin(now*61))})`);el.belt.setAttribute('stroke-dashoffset',f(-now*34*(run>0?1:0)));
- const fill=pulse(t,5.4,7.8,.25);el.stream.setAttribute('d',stream(597,304,326,5*fill,now));
+ const run=pulse(t,3.9,8,.5);el.shake.setAttribute('transform',`translate(${f(.9*run*Math.sin(now*47))} ${f(.7*run*Math.sin(now*61))})`);ART.mobileRun('cs-mp0',now,{turn:0,belt:run>.05?1:0});
+ const fill=pulse(t,5.4,7.8,.25);el.stream.setAttribute('d',stream(600,272,300,4.6*fill,now));
  const b=bugAt(t),go=(bugAt(Math.min(LOOP,t+.04))-bugAt(Math.max(0,t-.04)))/.08,tip=at([[0,0],[9.3,0],[9.9,50],[10.7,50],[11.2,0]],t),ld=t<5.4?0:t<9.7?clamp((t-5.4)/2.3):clamp((10.6-t)/.9);
- el.bug.setAttribute('transform',`translate(${f(b)} ${f(GY+(Math.abs(go)>8?.6*Math.sin(now*40):0))}) scale(.8)`);el.tread.setAttribute('stroke-dashoffset',f(-b*1.25));el.tub.setAttribute('transform',`rotate(${f(tip)} 46 -50)`);el.ld.setAttribute('transform',`translate(0 ${f(24*(1-ld))})`);
- const dp=pulse(t,9.75,10.7,.2);el.dump.setAttribute('d',dp>.05?`M${f(b+50)} 341Q${f(b+66)} 336 ${f(b+76)} 344Q${f(b+86)} 352 ${f(b+80+8*dp)} 366H${f(b+88-14*dp)}Q${f(b+72)} 352 ${f(b+50)} 348z`:'');
+ el.bug.setAttribute('transform',`translate(${f(b)} ${f(386+(Math.abs(go)>8?.6*Math.sin(now*40):0))}) scale(1.29)`);el.tread.setAttribute('stroke-dashoffset',f(-b*1.25));el.tub.setAttribute('transform',`rotate(${f(tip)} ${ART.TIP})`);el.ld.setAttribute('transform',`translate(0 ${f(24*(1-ld))})`);
+ const dp=pulse(t,9.75,10.7,.2);el.dump.setAttribute('d',dp>.05?`M${f(b+92)} 330Q${f(b+108)} 332 ${f(b+116)} 344Q${f(b+122)} 354 ${f(b+118+8*dp)} 368H${f(b+122-16*dp)}Q${f(b+110)} 350 ${f(b+90)} 338z`:'');
  const h=at([[0,0],[9.8,0],[10.7,1],[13,0]],t);el.heap.setAttribute('d',h>.02?`M${f(858-6*h)} 366Q${f(868)} ${f(364-32*h)} ${f(892)} ${f(362-34*h)}T${f(926+8*h)} 366z`:'');el.heap2.setAttribute('d',h>.02?`M${f(866)} ${f(360-8*h)}Q${f(876)} ${f(360-26*h)} ${f(893)} ${f(361-31*h)}Q${f(886)} ${f(361-12*h)} ${f(866)} ${f(360-8*h)}z`:'');
- /* the buggy operator walks behind it, and backs up with it */
- {const s=Math.abs(go)>8?1:0,ph=b/15,x=b-66,k=.8,step=q=>[24*Math.sin(q)*s,GY-7*Math.max(0,Math.cos(q)*Math.sign(go||1))*s];el.walk.setAttribute('transform',`translate(${f(x)} ${f(GY-GY*k)}) scale(${k})`);
-  const p1=step(ph),p2=step(ph+Math.PI);pose('co',{hip:[0,319-1.5*Math.abs(Math.cos(ph))*s],lean:5,head:2+wave(4),hf:[26,302],hb:[22,306],ff:s?p1:[9,GY],fb:s?p2:[-11,GY-1]})}
+ /* the operator rides on the platform at the back */
+ {const k=.72;el.walk.setAttribute('transform',`translate(${f(b+ART.RIDE[0]*1.29)} ${f(386+ART.RIDE[1]*1.29-GY*k)}) scale(${k})`);pose('co',{hip:[0,318],lean:5+tip*.08,head:2+wave(4),hf:[26,322],hb:[22,327],ff:[9,GY],fb:[-9,GY-1]})}
  /* plant attendant checks the panel while the plant runs */
  {const k=.74;FIG.ca.el.root.setAttribute('transform',`translate(676 ${f(334-GY*k)}) scale(${k})`);const up=pulse(t,4,8,.6);pose('ca',{hip:[0,318],lean:mix(0,3,up),head:mix(2,-3,up)+wave(5),hf:[mix(-10,-34,up),mix(334,mix(286,280,.5+.5*wave(1.1)),up)],hb:[9,330],ff:[-11,GY],fb:[10,GY-1]})}
  /* raking the load out */
