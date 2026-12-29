@@ -22,7 +22,7 @@
   { "name": "About", "url": "/partners/",
     "row": [["Why OpenBatch?", "/why-openbatch/"], ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/"], ["OpenMerch", "/merch/"]],
     "links": [
-    ["Why OpenBatch?", "/why-openbatch/", "Two routes to the same forms"], ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/", "Find your way in by the work you do"], ["OpenMerch", "/merch/", "Coming soon"] ] },
+    ["Why OpenBatch?", "/why-openbatch/", "Making concrete where it’s needed"], ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/", "Find your way in by the work you do"], ["OpenMerch", "/merch/", "Coming soon"] ] },
   { "name": "Get Involved", "url": "/get-involved/",
     "row": [["Overview", "/get-involved/"], ["Ask for help", "/get-involved/#ask"], ["Offer a project or material", "/get-involved/#offer"], ["Contribute research", "/get-involved/#contribute"], ["Volunteer or fund", "/get-involved/#volunteer"], ["OpenGrants", "/open-grants/"]], "action": true,
     "links": [
