@@ -2463,3 +2463,11 @@ main:has(.oo-stage){overflow-anchor:none}
 .wh-how{margin:clamp(40px,5vw,64px) 0 0;font-size:clamp(24px,2.5vw,32px)}.wh-t{margin:10px 0 0;max-width:72ch;color:var(--mut);font-size:18px;line-height:1.55;text-wrap:balance}
 .ac h1{font-size:clamp(34px,4vw,54px);margin-top:12px;text-wrap:balance}.ac .why-ph{margin:clamp(32px,4vw,52px) 0 0}.why-ph .ac-h{margin:0;font-size:clamp(22px,2.3vw,30px);text-wrap:balance}.why-ph .ac-h+p{margin:12px 0 0;max-width:64ch;color:var(--mut);font-size:18px;line-height:1.55;text-wrap:pretty}
 @media(max-width:760px){.mvs ol,.mv-proof,.wh{grid-template-columns:minmax(0,1fr)}.mvs ol{gap:28px}.mvs li .mvs-view.mvs-view{border-radius:12px}.wh{gap:26px}}
+
+/* OpenMaterials "From one good pour to regular supply" and Technology "For ready-mix producers"; pictures from yard/market.js */
+.mk .mvs-view{position:relative}.mk .mvs-view img{display:block;width:100%;height:100%;object-fit:cover}.mk .mvs li .evi{margin:18px 0 0}.mk .mvs h3{margin-top:10px}.mk .mvs .ws-ill{top:auto;bottom:12px}.mk .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mk4 ol{grid-template-columns:repeat(4,minmax(0,1fr))}.mk4 li p{padding-right:16px}
+.mk2 ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,44px)}.mk2 li .mvs-view.mvs-view{border-radius:12px}.mk2 h3::before{display:none}.mk .mk2 li p{padding-left:0;max-width:56ch;text-wrap:pretty}.mk2 li>a{display:inline-block;padding-block:12px;font-weight:700;color:var(--em);text-underline-offset:4px}
+.mk-say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,44px);margin-top:clamp(28px,3vw,40px);padding-top:26px;border-top:1px solid var(--line)}.mk-say h3{margin:0;font-size:19px}.mk-say p{margin:8px 0 0;max-width:60ch;color:var(--mut);font-size:17px;line-height:1.55;text-wrap:pretty}
+@media(max-width:1000px){.mk4 ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 3px}.mk4 li .mvs-view.mvs-view{border-radius:12px}}
+@media(max-width:760px){.mk4 ol,.mk2 ol,.mk-say{grid-template-columns:minmax(0,1fr)}.mk2 ol{gap:32px}}
