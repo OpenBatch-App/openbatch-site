@@ -1,4 +1,4 @@
-/* OpenBinder page, top: a 25.6 s loop of what holds concrete together. Four powders go into one sack, the powder meets water and a
+/* OpenBinder page, top: a 27.8 s loop of what holds concrete together. Four powders go into one sack, the powder meets water and a
    magnifying glass shows it knitting, two masons place and finish a slab with it, and a ring binder opens to what is known and what isn't.
    The camera travels from one scene to the next and back round to the start without a cut. The buttons name each scene and jump to it.
    Figures, colours, hills and trees come from home-scene/scene.js, so it matches the other scenes. Built like scm-scene/scene.js.
@@ -10,7 +10,7 @@ const {PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.as-view'),svg=vi
 const TAU=2*Math.PI,GY=398,W=448,H=280,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*p*(p*(6*p-15)+10)};
 let seed=137;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 /* four scenes, STEP apart. Hills and distant trees move at fractions of the camera's speed that line up again after one lap. */
-const N=4,STEP=640,LEN=N*STEP,SHOT=6.4,MOVE=1.4,LOOP=SHOT*N,STILL=[4.8,11.3,15.6,24],CX=[0,1,2,3].map(i=>230+i*STEP),HILL=K.hillP/LEN,MID=K.midP/LEN;
+const N=4,STEP=640,LEN=N*STEP,MOVE=1.4,START=[0,8.6,15,21.4],LOOP=27.8,STILL=[7.05,13.5,17.7,26.2],CX=[0,1,2,3].map(i=>230+i*STEP),HILL=K.hillP/LEN,MID=K.midP/LEN;
 const INK='#123B32',LIME='#BDEB73';
 /* the four powders, bottom of the sack first */
 const POWDER=[['Clinker','#7E898D','#5F6B70'],['Slag','#B9CEC4','#93AFA4'],['Heated clay','#D28A62','#A9623F'],['Limestone','#EFE6CF','#CFC3A2']];
@@ -27,8 +27,8 @@ const bag=(x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(
 const E=236,room=art=>`<path d="M${E} 402q25 -7 84 -2q4 5 -13 6q-42 3 -71 -4z" fill="url(#hs-cast)"/><path d="M${-E} 168H${E}V402H${-E}z" fill="url(#bn-warm)"/><path d="M${-E} 366H${E}V402H${-E}z" fill="url(#bn-floor)"/><path d="M${-E} 365H${E}" stroke="#8FA097" stroke-width="3"/>${art}<path d="M${-E-14} 150H${E+14}V170H${-E-14}z" fill="#22322E"/><path d="M${-E} 170H${E}V178H${-E}z" fill="#22322E" opacity=".16"/><path d="M${-E-8} 168h14v236h-14zM${E-6} 168h14v236h-14z" fill="${G('paint')}"/>`;
 const pane=(x,w)=>`<path d="M${x} 196h${w}v86h${-w}z" fill="url(#hs-sky)"/><path d="M${x} 262l${w*.24} -20l${w*.2} 12l${w*.26} -22l${w*.3} 18v32h${-w}z" fill="#8FB0AC"/>${fir(x+w*.24,281,42,1)}${fir(x+w*.72,281,34,0)}<path d="M${x} 196h${w}v86h${-w}zM${x+w/2} 196v86" fill="none" stroke="#fff" stroke-width="5"/><path d="M${x-6} 283h${w+12}v6h${-w-12}z" fill="#C4CEC6"/>`;
 const board=`<path d="M-213 183H-85V291H-213z" fill="#1B2825"/><path d="M-210 186H-88V288H-210z" fill="#FDFCF6"/><path d="M-210 186H-88V207H-210z" fill="${INK}"/>${words(-201,201,12,'What goes in')}${POWDER.map((c,i)=>`<g transform="translate(0 ${219+i*18.6})"><circle cx="-195" r="6.4" fill="#fff" stroke="#A9B7B0" stroke-width="1.6"/><circle id="bn-c${i}" cx="-195" r="6.4" fill="${c[1]}" stroke="${INK}" stroke-width="1.6"/>${words(-182,4.3,12,c[0],INK)}</g>`).join('')}`;
-const TUB=[-104,-58,58,104],BAG=0,tub=(x,c)=>`<path d="M${x-19} 316H${x+19}L${x+16} 345Q${x} 349 ${x-16} 345z" fill="${G('paint')}"/><ellipse cx="${x}" cy="316" rx="19" ry="5" fill="#12332D"/><path d="M${x-17} 316Q${x-5} 305 ${x+3} 307T${x+17} 316Q${x} 321 ${x-17} 316z" fill="${c[1]}"/><path d="M${x-9} 312Q${x-3} 307.6 ${x+3} 308.4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/><path d="M${x-9} 328H${x+9}V339H${x-9}z" fill="${c[1]}" stroke="#fff" stroke-width="1.6"/>`;
-const bench=`<path d="M-140 404L140 398L172 405H-130z" fill="url(#hs-cast)"/><path d="M-136 354H136V402H-136z" fill="${G('paint')}"/><path d="M-142 346H142V355H-142z" fill="${G('wood')}"/><path d="M-142 346H142" stroke="#F3D6A8" stroke-width="1.8"/><path d="M-126 364h78v30h-78zM-39 364h78v30h-78zM48 364h78v30h-78z" fill="none" stroke="#12332D" stroke-opacity=".5" stroke-width="1.6"/>${TUB.map((x,i)=>tub(x,POWDER[i])).join('')}<path d="M-26 340h52v6h-52z" fill="#33473F"/><path d="M-22 336h44v4h-44z" fill="${G('steel')}"/>`;
+const TUB=[-121,-82,82,121],BAG=0,tub=(x,c)=>`<path d="M${x-19} 316H${x+19}L${x+16} 345Q${x} 349 ${x-16} 345z" fill="${G('paint')}"/><ellipse cx="${x}" cy="316" rx="19" ry="5" fill="#12332D"/><path d="M${x-17} 316Q${x-5} 305 ${x+3} 307T${x+17} 316Q${x} 321 ${x-17} 316z" fill="${c[1]}"/><path d="M${x-9} 312Q${x-3} 307.6 ${x+3} 308.4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/><path d="M${x-9} 328H${x+9}V339H${x-9}z" fill="${c[1]}" stroke="#fff" stroke-width="1.6"/>`;
+const bench=`<path d="M-144 404L144 398L176 405H-134z" fill="url(#hs-cast)"/><path d="M-140 354H140V402H-140z" fill="${G('paint')}"/><path d="M-146 346H146V355H-146z" fill="${G('wood')}"/><path d="M-146 346H146" stroke="#F3D6A8" stroke-width="1.8"/><path d="M-129 364h80v30h-80zM-40 364h80v30h-80zM49 364h80v30h-80z" fill="none" stroke="#12332D" stroke-opacity=".5" stroke-width="1.6"/>${TUB.map((x,i)=>tub(x,POWDER[i])).join('')}<path d="M-26 340h52v6h-52z" fill="#33473F"/><path d="M-22 336h44v4h-44z" fill="${G('steel')}"/>`;
 
 /* 2. Add water: a drum mixer, open toward the reader, and the close-up */
 const mixer=`<path d="M-104 402L8 396L48 404H-96z" fill="url(#hs-cast)"/><path d="M-92 398L-74 330M8 398L-10 330" stroke="#33473F" stroke-width="7" stroke-linecap="round"/><path d="M-100 398H-80M0 398H18" stroke="#22322E" stroke-width="6" stroke-linecap="round"/>
@@ -62,6 +62,12 @@ const P={
  e:figure('bne',1,{skin:'s1',hat:1,sleeve:'navy',pants:'denim',boots:'rubber',belt:1,glove:'glove',hair:'#6B4526'}),g:figure('bng',-1,{skin:'s2',hat:1,sleeve:'teal',pants:'pants',glove:'glove',boots:'rubber',hair:'#1D1411'}),
  h:figure('bnh',1,LEAD),i:figure('bni',-1,{...MAKER,top:'lime',hat:1})};
 
+/* the maker seen from the front, for the moment when she turns round: her face slides across as she comes about. Origin on her middle line, heights as in the scene */
+const turned=`<g id="bn-front"><path d="M-12 346L-11.500 314H11.500L12 346H1L0 326L-1 346z" fill="#6B7772"/><path d="M1 346L0 326V314H11.500L12 346z" fill="#505C57"/><path d="M-10 262C-14.500 256 -13.500 234 0 234S14.500 256 10 262Q0 266 -10 262z" fill="#2A1C14"/><path d="M-4.200 254H4.200V268H-4.200z" fill="#B57C52"/>
+<path id="bn-far" fill="none" stroke="#9C5A33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle id="bn-fist" r="4.400" fill="#5890AC"/><path d="M-5 263.500Q-15 265 -16.500 272L-13 317.500Q0 321 13 317.500L16.500 272Q15 265 5 263.500L0 272z" fill="#C4794A"/><path d="M3 264.500L5 263.500Q15 265 16.500 272L13 317.500Q8 319 4 319.300Q9 292 3 264.500z" fill="#9C5A33" opacity=".7"/><path d="M-5 262.500L0 276L5 262.500Q0 266.500 -5 262.500z" fill="#F7F7F2"/><path d="M0 276V319.500" stroke="#9C5A33" stroke-width="1.100"/>
+<g id="bn-look"><path d="M-8 244C-8 236 8 236 8 244C8.600 254 5 261.500 0 261.500S-8.600 254 -8 244z" fill="#D49C70"/><path d="M-8.600 247C-9 236 -4 235 0 235S9 236 8.600 247C6 243 4 240.500 1 239.500C-3 240.500 -6 243 -8.600 247z" fill="#2A1C14"/><path d="M-6.400 244.600h5v3.200q-2.500 2 -5 0zM1.400 244.600h5v3.200q-2.500 2 -5 0z" fill="#E4EFEA" fill-opacity=".35" stroke="#2B3A37" stroke-width=".8"/><path d="M-1.400 245.400H1.400" stroke="#2B3A37" stroke-width=".9"/><circle cx="-3.900" cy="246.700" r="1" fill="#1D1714"/><circle cx="3.900" cy="246.700" r="1" fill="#1D1714"/><path d="M0 248V252H1.600M-2.400 256Q0 257.400 2.400 256" fill="none" stroke="#B57C52" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path id="bn-arm" fill="none" stroke="#C4794A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="bn-crease" fill="none" stroke="#9C5A33" stroke-width="1.200" stroke-linecap="round"/><circle id="bn-hand" r="5" fill="#7DB4CF"/></g>`;
+
 /* ---------- ground and assembly ---------- */
 const turf=(x0,x1,y,s)=>{let o='';for(let x=x0;x<x1;x+=rr(12,38))o+=K.tuft(x,rr(y,y+8),s,['#7E9B62','#5F8056','#6F9059'][Math.floor(rnd()*3)]);return o};
 const pebbles=times(430,()=>{const y=rr(338,424),r=rr(.7,1.9)*(y-300)/90;return`<ellipse cx="${f(rr(-20,LEN+500))}" cy="${f(y)}" rx="${f(r*1.3)}" ry="${f(r*.7)}" fill="${['#6F6A5B','#D9D0B8','#8D8673','#EDE5CF'][Math.floor(rnd()*4)]}" opacity=".75"/>`});
@@ -77,16 +83,19 @@ svg.innerHTML=mine(`<defs>${lg('warm','#F6EFDD','#DDD9C6','x1="0" y1="0" x2="1" 
 ${at('s3',CX[3],`${fir(-232,324,118,1)}${fir(226,322,130,1)}${far}${P.h}${P.i}${table}${mug(-78,350,'#437778')}<g transform="translate(72 352) scale(.8)">${K.cylinder()}</g>${book}`)}
 ${at('s2',CX[2],`${fir(-226,322,120,1)}${fir(214,322,126,1)}${bag(-206,366,.8)}${slab}${P.e}<g id="bn-float"></g>${P.g}<g id="bn-rake"></g>`)}
 ${at('s1',CX[1],`${fir(-222,322,130,1)}${fir(-196,320,86,0)}${bag(-196,392)}<path id="bn-cone" fill="#fff"/>${P.d}${mixer}<path id="bn-dust" stroke="#C6BFAE" stroke-linecap="round" fill="none"/><path id="bn-water" stroke="#7FC0DD" stroke-linecap="round" fill="none"/><g id="bn-pail"><path d="M-12 -12H12L9 10Q0 13 -9 10z" fill="${G('steel')}"/><ellipse cy="-12" rx="12" ry="3.2" fill="#7FC0DD" stroke="#6C7976" stroke-width="1.4"/></g><g id="bn-tip">${sack(0,1)}</g>${P.c}${glass}`)}
-${at('s0',CX[0],room(`${board}${pane(142,72)}${P.b}${P.a}${P.j}${bench}<g transform="translate(${BAG} 336)">${sack(1,0)}</g><path id="bn-fall" stroke-linecap="round" fill="none"/>`))}</g>`);
+${at('s0',CX[0],room(`${board}${pane(142,72)}${P.b}${P.a}${P.j}${turned}<g id="bn-bench">${bench}</g><g transform="translate(${BAG} 336)">${sack(1,0)}</g><path id="bn-fall" stroke-linecap="round" fill="none"/>`))}</g>`);
 const $=id=>svg.querySelector('#bn-'+id),el={};
-for(const k of['sky','hills','mids','world','s0','s1','s2','s3','fall','dust','water','pail','tip','cone','glass','ties','spk','mixt','swirl','float','rake','lumps','book','cl2','cover',...[0,1,2,3].flatMap(i=>['y'+i,'c'+i]),...GR.map((_,i)=>'g'+i),...[0,1,2].flatMap(i=>['k'+i,'q'+i])])el[k]=$(k);
+for(const k of['bench','front','look','far','fist','arm','crease','hand','sky','hills','mids','world','s0','s1','s2','s3','fall','dust','water','pail','tip','cone','glass','ties','spk','mixt','swirl','float','rake','lumps','book','cl2','cover',...[0,1,2,3].flatMap(i=>['y'+i,'c'+i]),...GR.map((_,i)=>'g'+i),...[0,1,2].flatMap(i=>['k'+i,'q'+i])])el[k]=$(k);
 for(const n in P){const id='bn'+n,q=k=>svg.querySelector('#hs-'+id+k);FIG[id].el={root:q(''),t:q('t'),hd:q('hd'),ab:q('ab'),af:q('af'),lb:q('lb'),lf:q('lf'),hbe:q('hb'),hfe:q('hf'),fbe:q('fb'),ffe:q('ff'),sh:q('sh'),tool:q('tool')};
  q('hd').insertAdjacentHTML('beforeend',`<ellipse cx="${FIG[id].d*7}" cy="-6.7" rx="2" ry="0" fill="#5A211B"/>`);FIG[id].m=q('hd').lastElementChild}
 for(const k of['bna','bnb','bnj']){const d=FIG[k].d;FIG[k].el.t.insertAdjacentHTML('beforeend',`<path d="M${d} -49L${d*7} -36L${d*10} -46z" fill="#F7F7F2"/>`)}
-/* the scoop is drawn on its own, over both hands, because she uses the nearer hand for each tub */
+/* the scoop is drawn on its own, since it goes behind the tubs to dig and in front of the sack to pour */
 el.s0.insertAdjacentHTML('beforeend','<g id="bn-scoop"><path d="M-3 0L10 1" stroke="#6C7976" stroke-width="3" stroke-linecap="round"/><path d="M9 -4H23Q25 3 20 6H12Q8 3 9 -4z" fill="#B4BFBD" stroke="#6C7976" stroke-width="1"/><path id="bn-dose" d="M10 -4Q16 -11 22 -4z"/></g>');el.scoop=$('scoop');el.dose=$('dose');
 FIG.bnb.el.tool.innerHTML=mine(`<g transform="scale(-1 1) rotate(-12)"><path d="M-4 -24h25v32h-25z" fill="#437778"/><path d="M-2 -21h21v27h-21z" fill="#fff"/><path d="M4 -26h9v5h-9z" fill="${G('steel')}"/><path d="M1 -15h15M1 -10h15M1 -5h10M1 0h13" stroke="#8FA097" stroke-width="1.6"/></g>`);
 FIG.bnh.el.tool.innerHTML='<path d="M-2 8L6 -11" stroke="#E0B23C" stroke-width="2.6" stroke-linecap="round"/>';
+/* long handles run under both hands, the way the shared kit holds them */
+const{grip,clasp}=window.__obArt,handle=(id,a,b)=>{for(const l of FIG[id].el.tool.children)l.setAttribute('d',`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`)};
+for(const[id,c,w]of[['bne',['#6C7976','#F2F6F5'],3.8],['bng',['#8A6238','#B98A55'],4]]){FIG[id].el.tool.innerHTML=c.map((k,i)=>`<path stroke="${k}" stroke-width="${i?1.3:w}" stroke-linecap="round"/>`).join('');clasp(FIG[id].el)}
 /* spikes round each grain in the glass, drawn once and stretched */
 const SPK=GR.map(g=>Array.from({length:Math.round(g[2]*1.6)},(_,i)=>{const a=TAU*i/Math.round(g[2]*1.6)+rr(-.1,.1);return[Math.cos(a),Math.sin(a),rr(6,13)]}));
 
@@ -97,21 +106,27 @@ const talk=(id,t,a,b)=>{const on=clamp((t-a)/.15)*clamp((b-t)/.15);FIG[id].m.set
 const hold=(id,h,r=0)=>place(FIG[id].el.tool,h[0],h[1],r),nod=(t,a,b)=>3.5*Math.sin((t-a)*7)*clamp((t-a)/.3)*clamp((b-t)/.3),wave=u=>(p,o=0)=>Math.sin(TAU*u/p+o);
 const still=(id,x,o)=>{const d=FIG[id].d;pose(id,{hip:[x,311],lean:2*d,head:0,hf:[x+12*d,334],hb:[x+4*d,336],ff:[x+12*d,GY],fb:[x-11*d,GY-2],...o})};
 
-/* she works along the bench from left to right, and the powders stack in that order. She passes behind the sack halfway and turns round there */
-const T0=.3,TS=1.15;let at0;
+/* She works along the bench from left to right, and the powders stack in that order. She stands between the tubs and the sack and always faces
+   what she reaches for: she faces the tub to dig, turns round, and faces the sack to pour. Nobody in these scenes reaches behind their back.
+   GOES is when each scoop begins, WALK how long she takes to get to that tub; the rest is the same every time */
+const STAND=[-79,-42,42,79],WALK=[0,.5,.75,.5],DIG=1.3,GOES=[.3];for(let i=0;i<4;i++)GOES.push(GOES[i]+WALK[i]+DIG);let at0;
 function sackScene(u){const w=wave(u);
- const n=Math.floor(clamp((u-T0)/TS,0,4)),c=n<4?clamp((u-T0)/TS-n):0,i=Math.min(n,3),x=TUB[i],go=ease((c-.38)/.24),s=x<0?-1:1,busy=u>T0&&n<4,was=n&&TUB[n-1]<0?-1:1;
- /* hand: across to the tub, down into it, up, over the sack, tip */
- const px=n>0&&c<.22?mix(BAG+12*was,x,ease(c/.2)):mix(x,BAG+12*s,go),py=c<.26?mix(n?262:284,316,ease((c-.06)/.18)):mix(316,266,ease((c-.27)/.19)),tip=busy?ease((c-.62)/.1)*ease((1.04-c)/.1):0,rest=ease((u-T0-4*TS)/.5);
- const h=busy?[px,py]:u<T0?[TUB[0]+4,mix(300,284,ease((u+.5)/.8))]:[mix(BAG+12,28,rest),mix(270,333,rest)];
- const from=n>0&&c<.3?mix(36*was,x*.72,ease(c/.3)):x*.72,body=busy?mix(from,36*s,go):u<T0?TUB[0]*.72:40,sx=busy?(px<0?1:-1):1,way=body<0?1:-1,id=way>0?'bna':'bnj';
- show(FIG.bna.el.root,way>0);show(FIG.bnj.el.root,way<0);
- still(id,f(body),{lean:busy?mix(-way*7,way*2,go):way,head:busy?mix(-6,3,go)*way:nod(u,5,6),hb:h,hf:[body+way*(n<4?14:8),333]});
- /* the scoop goes behind her while it crosses to the tub, and in front of the sack to tip */
- const layer=c<.4?FIG.bna.el.root:null;if(layer!==at0){at0=layer;el.s0.insertBefore(el.scoop,layer||el.fall)}
- show(el.scoop,busy);el.scoop.setAttribute('transform',`translate(${f(h[0])} ${f(h[1])}) scale(${sx} 1) rotate(${f(46*tip)})`);el.dose.setAttribute('fill',POWDER[i][1]);show(el.dose,c>.2&&c<.72);
- const fall=busy&&c>.68&&c<.98;show(el.fall,fall);if(fall){const fx=h[0]+sx*14;el.fall.setAttribute('d',`M${f(fx)} ${f(h[1]+18)}V${f(276+4*w(.2))}`);el.fall.setAttribute('stroke',POWDER[i][1]);el.fall.setAttribute('stroke-width',f(7+w(.13)))}
- for(let k=0;k<4;k++){const p=u<T0?0:k<n?1:k===n?ease((c-.72)/.26):0;show(el['y'+k],p>.01);el['y'+k].setAttribute('d',`M-13 ${f(-7-k*11-11*p)}H13V${-7-k*11}H-13z`);const q=k<n?1:k===n?clamp((c-.75)/.2):0;show(el['c'+k],q>.01);el['c'+k].setAttribute('r',f(6.4*q))}
+ const n=u<GOES[0]?0:GOES.filter(g=>g<=u).length-1,i=Math.min(n,3),done=n>3,x=TUB[i],s=x<0?-1:1,q=u-GOES[i],e=q-WALK[i],on=(a,b)=>ease((e-a)/(b-a));
+ /* k is the way she faces, 1 right and -1 left; between the two she is turning toward the reader and looks narrower */
+ const came=i?(TUB[i-1]<0?1:-1):s,walk=WALK[i]?ease(q/WALK[i]):1,turn=on(.42,.8),k=mix(mix(came,s,walk),-s,turn),d=k<0?-1:1,ak=Math.abs(k),thin=.78+.22*ak,facing=ak<.6;
+ const near=STAND[s<0?1:2],body=mix(mix(i?STAND[TUB[i-1]<0?1:2]:STAND[0],STAND[i],walk),near,turn);
+ /* hand: out in front of her, down into the tub, up, round with her, over the sack, tip, back in */
+ const dig=on(0,.22)*(1-on(.26,.46)),over=on(.7,.88)*(1-on(1.16,1.3)),tip=on(.86,.99)*(1-on(1.14,1.26)),rest=done?ease((u-GOES[4])/.5):0;
+ const reach=20+7*dig+9*over-3*rest,hy=288+11*dig-29*over+10*rest,hx=body+d*reach*ak,sx=d*Math.max(.4,ak);
+ for(const[id,z]of[['bna',1],['bnj',-1]]){const o=FIG[id].el.root;show(o,z===d&&!facing);if(z!==d||facing)continue;o.setAttribute('transform',`translate(${f(body*(1-thin))} 0) scale(${thin.toFixed(3)} 1)`);
+  still(id,f(body),{lean:d*(2+5*dig+3*over)*ak,head:d*(7*dig+4*over)*ak+nod(u,7.4,8.4),hf:[body+d*reach*ak/thin,hy],hb:[body+d*13,331]})}
+ /* half way round: the arm that was nearer the reader holds the scoop in front of her, the other hangs */
+ show(el.front,facing);if(facing){const a=-(turn>0?s:came),X=hx-body;el.front.setAttribute('transform',`translate(${f(body)} 0)`);el.look.setAttribute('transform',`translate(${f(5*k)} 0)`);
+  el.arm.setAttribute('d',`M${a*13} 271L${a*17} 291L${f(X+a*3)} ${f(hy+1)}`);el.crease.setAttribute('d',`M${a*13.5} 288L${a*17.5} 285`);place(el.hand,X,hy);el.far.setAttribute('d',`M${-a*13} 271L${-a*17} 293L${-a*16} 318`);place(el.fist,-a*15.5,326)}
+ const layer=over>.02?el.fall:el.bench;if(layer!==at0){at0=layer;el.s0.insertBefore(el.scoop,layer)}
+ el.scoop.setAttribute('transform',`translate(${f(hx)} ${f(hy)}) scale(${sx.toFixed(3)} 1) rotate(${f(38*dig+62*tip)})`);el.dose.setAttribute('fill',POWDER[i][1]);show(el.dose,!done&&e>.22&&e<1.04);
+ const fall=!done&&e>.94&&e<1.18;show(el.fall,fall);if(fall){const fx=hx+d*10;el.fall.setAttribute('d',`M${f(fx)} ${f(hy+17)}V${f(280+2*w(.2))}`);el.fall.setAttribute('stroke',POWDER[i][1]);el.fall.setAttribute('stroke-width',f(7+w(.13)))}
+ for(let k=0;k<4;k++){const p=k<n?1:k===n?ease((e-.96)/.3):0;show(el['y'+k],p>.01);el['y'+k].setAttribute('d',`M-13 ${f(-7-k*11-11*p)}H13V${-7-k*11}H-13z`);const c=k<n?1:k===n?clamp((e-.99)/.22):0;show(el['c'+k],c>.01);el['c'+k].setAttribute('r',f(6.4*c))}
  const g=[166,303];hold('bnb',[g[0]+3,g[1]+4]);still('bnb',192+.5*w(3.6),{head:mix(0,-7,.5+.5*Math.sin(u*2.7)),hf:[g[0]-5+1.6*w(.4),g[1]-3+w(.8)],hb:[g[0]+5,g[1]+8]})}
 
 function waterScene(u){const w=wave(u);
@@ -131,13 +146,15 @@ function waterScene(u){const w=wave(u);
  el.spk.innerHTML=q>.02?`<path d="${d}"/>`:'';const j=ease((u-3.7)/1.5);show(el.ties,j>.01);el.ties.setAttribute('stroke-width',f(11*j));el.ties.setAttribute('d',TIE.map(([m,n])=>{const A=GR[m],B=GR[n],x=(A[0]+B[0])/2,y=(A[1]+B[1])/2;return`M${f(mix(A[0],x,j))} ${f(mix(A[1],y,j))}L${A[0]} ${A[1]}M${f(mix(B[0],x,j))} ${f(mix(B[1],y,j))}L${B[0]} ${B[1]}`}).join(''))}
 
 function slabScene(u){const w=wave(u);
- /* one mason floats the near end, out and back; the other pulls the last fresh concrete level */
- const go=.5-.5*Math.cos(TAU*u/3.25),fx=mix(-66,-8,go),fy=358,h1=[mix(-130,-112,go),mix(312,306,go)],h2=[h1[0]-20,h1[1]-9];
- el.float.innerHTML=`<path d="M${f(h2[0]-10)} ${f(h2[1]-5)}L${f(fx)} ${fy-3}" stroke="#6C7976" stroke-width="3.6" stroke-linecap="round"/><path d="M${f(h2[0]-10)} ${f(h2[1]-5.8)}L${f(fx)} ${fy-3.8}" stroke="#F2F6F5" stroke-width="1.2" stroke-linecap="round"/><path d="M${f(fx-20)} ${fy+5}L${f(fx-2)} ${fy-9}H${f(fx+10)}L${f(fx-7)} ${fy+5}z" fill="#D5DCDA" stroke="#6C7976" stroke-width="1.2"/><path d="M${f(fx-20)} ${fy+5}H${f(fx-7)}v2.4H${f(fx-20)}z" fill="#6C7976"/>`;
- pose('bne',{hip:[mix(-154,-142,go),312],lean:mix(3,11,go),head:mix(3,-2,go),hf:h1,hb:h2,ff:[-126,GY-4],fb:[-162,GY-2]});
- const v=.5-.5*Math.cos(TAU*u/1.6),rx=mix(72,104,v),lift=Math.sin(TAU*u/1.6)<0?5:0,a=[mix(136,146,v),mix(312,308,v)],b=[a[0]+17,a[1]-13];
- el.rake.innerHTML=`<path d="M${f(b[0]+8)} ${f(b[1]-7)}L${f(rx)} ${358-lift}" stroke="#8A6238" stroke-width="3.8" stroke-linecap="round"/><path d="M${f(rx-15)} ${364-lift}L${f(rx+7)} ${351-lift}l3 9L${f(rx-12)} ${373-lift}z" fill="#B4BFBD" stroke="#6C7976" stroke-width="1.3" stroke-linejoin="round"/>`;
- pose('bng',{hip:[mix(162,168,v),312],lean:mix(-13,-5,v),head:mix(-2,2,v),hf:a,hb:b,ff:[146,GY+4],fb:[178,GY+2]});
+ /* one mason floats the near end, out and back; the other pulls the last fresh concrete level. Tool and hands move together, so each handle keeps its length */
+ const go=.5-.5*Math.cos(TAU*u/3.25),fx=mix(-62,-32,go),fy=358,g=grip([fx,fy-3],[fx-79,298],28);
+ handle('bne',[fx,fy-3],g.end);
+ el.float.innerHTML=`<path d="M${f(fx-20)} ${fy+5}L${f(fx-2)} ${fy-9}H${f(fx+10)}L${f(fx-7)} ${fy+5}z" fill="#D5DCDA" stroke="#6C7976" stroke-width="1.2"/><path d="M${f(fx-20)} ${fy+5}H${f(fx-7)}v2.4H${f(fx-20)}z" fill="#6C7976"/>`;
+ pose('bne',{hip:[mix(-157,-141,go),312],lean:mix(6,14,go),head:mix(3,-2,go),hf:g.near,hb:g.far,ff:[-126,GY-4],fb:[-162,GY-2]});
+ const v=.5-.5*Math.cos(TAU*u/1.6),rx=mix(78,98,v),lift=4*Math.max(0,-Math.sin(TAU*u/1.6)),q=grip([rx,358-lift],[rx+68,298-lift],28);
+ handle('bng',[rx,358-lift],q.end);
+ el.rake.innerHTML=`<path d="M${f(rx-15)} ${f(364-lift)}L${f(rx+7)} ${f(351-lift)}l3 9L${f(rx-12)} ${f(373-lift)}z" fill="#B4BFBD" stroke="#6C7976" stroke-width="1.3" stroke-linejoin="round"/>`;
+ pose('bng',{hip:[mix(161,171,v),312],lean:mix(-13,-6,v),head:mix(-2,2,v),hf:q.near,hb:q.far,ff:[146,GY+4],fb:[178,GY+2]});
  el.lumps.setAttribute('opacity',mix(1,.12,ease((u+.2)/5.2)).toFixed(2))}
 
 function bookScene(u){const w=wave(u);
@@ -152,13 +169,13 @@ const SCENE=[sackScene,waterScene,slabScene,bookScene];
 
 let cap=-1;
 function draw(t){
- const k=Math.floor(t/SHOT)%N,u=t-k*SHOT,p=ease((u-(SHOT-MOVE))/MOVE),next=k<N-1?CX[k+1]:CX[0]+LEN;
+ const k=START.findLastIndex(s=>t>=s),SHOT=(START[k+1]||LOOP)-START[k],u=t-START[k],p=ease((u-(SHOT-MOVE))/MOVE),next=k<N-1?CX[k+1]:CX[0]+LEN;
  /* a slow drift while people work, then the move to the next place */
  const a=CX[k]+10*(Math.min(u,SHOT-MOVE)/(SHOT-MOVE)-.5),cx=mix(a,next-5,p),x=cx-W/2;
  el.world.setAttribute('transform',`translate(${f(-x)} 0)`);el.hills.setAttribute('transform',`translate(${f(-(x+100)*HILL)} 18)`);el.mids.setAttribute('transform',`translate(${f(-(x+100)*MID)} 14)`);el.sky.setAttribute('transform',`translate(${f(8*Math.sin(TAU*t/LOOP))} 0)`);
  for(let i=0;i<N;i++){const wrap=i===0&&cx>CX[N-1],c=CX[i]+(wrap?LEN:0),on=Math.abs(cx-c)<W/2+270;show(el['s'+i],on);if(!on)continue;
   /* each scene's clock runs a little past its shot, so nobody freezes as the camera leaves */
-  let v=t-i*SHOT;if(v>LOOP/2)v-=LOOP;else if(v<-LOOP/2)v+=LOOP;el['s'+i].setAttribute('transform',`translate(${c} 0)`);SCENE[i](v)}
+  let v=t-START[i];if(v>LOOP/2)v-=LOOP;else if(v<-LOOP/2)v+=LOOP;el['s'+i].setAttribute('transform',`translate(${c} 0)`);SCENE[i](v)}
  const c=(u>SHOT-MOVE/2?k+1:k)%N;if(c!==cap){cap=c;tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===c))}}
 
 /* ---------- play, pause, reduced motion ---------- */
@@ -167,7 +184,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');let clock=0,prev=0,r
 const loop=n=>{clock=(clock+clamp((n-prev)/1000,0,.1))%LOOP;prev=n;draw(clock);raf=requestAnimationFrame(loop)};
 function run(){cancelAnimationFrame(raf);raf=0;if(reduce.matches)draw(stillAt);else if(seen&&!held&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(loop)}else draw(clock);
  btn.hidden=reduce.matches;btn.setAttribute('aria-label',held?'Play animation':'Pause animation');btn.querySelector('path').setAttribute('d',held?'M3 1.5v11l9.5-5.5z':'M2 1h3.5v12H2zM8.5 1H12v12H8.5z')}
-btn.addEventListener('click',()=>{held=!held;run()});tabs.forEach((b,i)=>b.addEventListener('click',()=>{stillAt=STILL[i];clock=held?stillAt:i*SHOT;run()}));document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);
+btn.addEventListener('click',()=>{held=!held;run()});tabs.forEach((b,i)=>b.addEventListener('click',()=>{stillAt=STILL[i];clock=held?stillAt:START[i];run()}));document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);
 run();root.classList.add('on');
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()},{threshold:.25}).observe(view);
 window.__obBinder={seek(t){held=true;run();clock=t;draw(t)}};
