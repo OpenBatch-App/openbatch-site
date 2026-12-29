@@ -83,8 +83,17 @@ const a7=()=>{const[id,s]=mason({skin:'s3',hat:1,sleeve:'shirt',pants:'khaki',gl
 +L(-2,`<g transform="translate(-10 -46) scale(1.12)">${K.peaks}</g>`)
 +L(0,`<g transform="translate(0 -44)">${K.hills}</g><path d="M-60 236H700V420H-60z" fill="url(#tk-gnd)"/>${times(11,i=>`<g transform="translate(${-10+i*66+i%3*12} ${246+i%2*5})">${K.firArt([96,140,78,120,64,92,132,74,116,146,100][i],['#5F8A6B','#2F5545'])}</g>`)}`)
 +L(3,`<path d="M-60 344L20 262H700V344z" fill="url(#tk-road)"/><path d="M-60 344H700V360H-60z" fill="url(#tk-form)"/><path d="M-60 344H700" stroke="#F0CD9A" stroke-width="3"/>${times(8,i=>`<path d="M${30+i*92} 344l58 -82" stroke="#7C8580" stroke-width="2.4"/>`)}${times(34,()=>`<path d="M${f(rr(0,330))} ${f(rr(274,338))}h${f(rr(20,60))}" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>`)}<path d="M-60 360H700V420H-60z" fill="#6E6652"/>`)
-+L(6,`<g transform="translate(330 -292) scale(1.54)">${s2}</g><g class="a-float"><path d="M196 318L252 290L276 294L220 324z" fill="url(#tk-stl)"/><path d="M238 304L470 176" stroke="#5E6B67" stroke-width="8" stroke-linecap="round"/><path d="M238 304L470 176" stroke="#EAF0EE" stroke-width="3" stroke-linecap="round"/></g>`),
- ()=>pose(i2,{hip:[92,318],lean:9,head:2,hf:[44,325],hb:[72,310],ff:[72,402],fb:[110,400]}),i2]};
++L(6,`<g transform="translate(330 -292) scale(1.54)">${s2}</g>`),
+ (v=0)=>float(i2,v),i2,1]};
+/* The grip: both hands on the pole, a forearm apart, the near one by the ribs and the far one down the pole, as in the Point Edwards photographs.
+   v is the stroke: 0 with the blade pushed out, 1 with it drawn in. The pole keeps its length and passes in front of the body, and the hands are
+   worked out from it, so they never leave it. It is drawn in the figure's tool layer, over the vest, and both hands close over it */
+const POLE=150,GRIP=33,END=9;
+function float(id,v){const{tool,hbe,hfe}=FIG[id].el,b=[-60+20*v,387],y=309-4*v,h=[b[0]+Math.sqrt(POLE*POLE-(b[1]-y)**2),y],on=q=>[b[0]+(h[0]-b[0])*q/POLE,b[1]+(h[1]-b[1])*q/POLE],e=on(POLE+END);
+ if(!tool.firstChild){tool.innerHTML=`<path fill="url(#tk-stl)"/><path stroke="#5E6B67" stroke-width="5.2" stroke-linecap="round"/><path stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>`;hbe.innerHTML=hfe.innerHTML;tool.after(hbe)}
+ const[blade,...pole]=tool.children;blade.setAttribute('d',`M${f(b[0]-27)} 396L${f(b[0]+9.4)} 378L${f(b[0]+25)} 380.5L${f(b[0]-11.4)} 400z`);
+ pole.forEach(k=>k.setAttribute('d',`M${f(b[0])} ${b[1]}L${f(e[0])} ${f(e[1])}`));
+ pose(id,{hip:[91+7*v,322],lean:9*v-16,head:-1-2*v,hf:h,hb:on(POLE-GRIP),ff:[78,402],fb:[111,400]})}
 
 /* 08: a road into a lime sunrise */
 const a8=()=>bg('url(#tk-b8)')+L(-4,times(40,()=>`<circle cx="${f(rr(-30,670))}" cy="${f(rr(-30,110))}" r="${f(rr(.8,2.2))}" fill="#fff" opacity="${f(rr(.3,.9))}"/>`)+`<g class="a-glow"><circle cx="320" cy="218" r="230" fill="url(#tk-gl)"/></g>${times(4,i=>`<circle class="a-ring" style="animation-delay:${i*.3}s;transform-origin:320px 218px" cx="320" cy="218" r="${112+i*34}" fill="none" stroke="#DDF7A6" stroke-width="3" opacity="${.5-i*.11}"/>`)}<circle cx="320" cy="218" r="86" fill="#DDF7A6"/>`)
@@ -93,11 +102,11 @@ const a8=()=>bg('url(#tk-b8)')+L(-4,times(40,()=>`<circle cx="${f(rr(-30,670))}"
 +L(4,`<path d="M300 236H340L560 420H80z" fill="url(#tk-road)"/><path d="M300 236L80 420M340 236L560 420" stroke="#F4F6F0" stroke-width="5"/>${times(6,i=>{const p=i/6,q=p*p,y=242+q*170;return`<path d="M${f(320-20-q*200)} ${f(y)}H${f(320+20+q*200)}" stroke="#6C746F" stroke-width="${f(1.4+q*4)}" opacity=".6"/>`})}<path class="a-flow" d="M320 240V420" stroke="#BDEB73" stroke-width="9" stroke-dasharray="22 18"/>`);
 
 const DRAW=[a1,a2,a3,a4,a5,a6,a7,a8];
-/* art(n): a new <svg> for talk n (1 to 8) */
+/* art(n): a new <svg> for talk n (1 to 8). One whose figure moves has tkMove(v), which scene.js calls while the picture plays */
 window.__obTalkArt={own,defs,rig,art(n){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 640 360');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('class','tk-svg');svg.setAttribute('aria-hidden','true');
- seed=57+n*1013;const r=DRAW[n-1](),[s,go,id]=Array.isArray(r)?r:[r];svg.innerHTML=own(s);
- if(id){rig(id,svg);go()}
+ seed=57+n*1013;const r=DRAW[n-1](),[s,go,id,moves]=Array.isArray(r)?r:[r];svg.innerHTML=own(s);
+ if(id){rig(id,svg);go();if(moves)svg.tkMove=go}
  return svg}};
 function rig(id,at){const $=k=>at.querySelector('#tk-'+id+k);
  FIG[id].el={root:$(''),sh:$('sh'),t:$('t'),hd:$('hd'),tool:$('tool'),ab:$('ab'),af:$('af'),lb:$('lb'),lf:$('lf'),hbe:$('hb'),hfe:$('hf'),fbe:$('fb'),ffe:$('ff')}}
