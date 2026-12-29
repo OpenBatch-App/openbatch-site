@@ -28,7 +28,7 @@ const A=window.__obArt,{FIG,figure,pose,place}=A.people('js');
 const rot=(p,o,deg)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[o[0]+p[0]*c-p[1]*s,o[1]+p[0]*s+p[1]*c]};
 
 
-const BEATS=[[0,'A lot-numbered supersack of dry, pre-proportioned material empties into the plant hopper',0,-1],
+const BEATS=[[0,'A lot-numbered supersack of pre-proportioned material empties into the plant hopper',0,-1],
  [1.2,'Water goes in at the plant. Hydration starts the clock',2,-1],
  [3.0,'Mixed beside the pour and discharged into a tracked buggy',1,-1],
  [6.9,'Placed immediately at the leading edge and raked in',3,0],
