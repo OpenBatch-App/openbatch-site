@@ -1,4 +1,4 @@
-// Plays the opening over the home page, then removes itself. src/_includes/opening-start.js decides whether it runs.
+// Plays the opening over the home page, then removes itself. It runs only when someone presses the hero's #obPlay button (src/_includes/opening-start.js).
 import {create} from './search.js';
 import {WEBSITE_PLANT} from './cuts.js'; // the words and timings; sound.mp3 is made to match them
 const html=document.documentElement;
@@ -48,3 +48,4 @@ async function play(loud){
   }catch(e){console.warn('Opening skipped:',e);end(true)}
 }
 if(html.classList.contains('ob-cover'))play(false);
+window.obOpening=()=>play(false);
