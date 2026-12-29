@@ -1,0 +1,23 @@
+{# Place, Test and Publish on the home page, as one journey: the slab, the press and the shelf. Every stop comes from
+   src/_data/journey.js. The drawing and the switching are journey-scene/. Without JavaScript each step lists its four stops. #}
+{% macro stops(list, key, from) %}<div class="jny-at">
+    <p class="jny-pe">At Point Edwards Place</p>
+    <div class="jny-tabs" role="tablist" aria-label="{{ key }} at Point Edwards Place" hidden>{% for s in list %}<button type="button" role="tab" id="jt-{{ from + loop.index }}" aria-controls="jp-{{ from + loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-stop="{{ from + loop.index }}">{{ s.tab }}</button>{% endfor %}</div>
+    <div class="jny-panels">{% for s in list %}<div class="jny-stop{% if loop.first %} on{% endif %}" id="jp-{{ from + loop.index }}"><h4>{{ s.tab }}</h4><p class="jny-big">{% if s.gone %}<del><span class="vh">Withdrawn: </span>{{ s.big }}</del>{% else %}<b>{{ s.big }}</b>{% endif %}{% if s.at %} <small>{{ s.at }}</small>{% endif %}</p>{% for t in s.text %}<p>{{ t }}</p>{% endfor %}<p><span class="tag {{ s.tag.kind }}">{{ s.tag.name }}</span></p></div>{% endfor %}</div>
+   </div>{% endmacro %}
+<div class="jny-app">
+ <div class="jny-stage">
+  <img class="jny-still on" data-step="0" src="/journey-scene/still-place.webp" width="1300" height="520" loading="lazy" alt="Illustration: a slab in timber forms with a broom drawn across it, beside a cooler holding four capped test cylinders">
+  <img class="jny-still" data-step="1" src="/journey-scene/still-test.webp" width="1300" height="520" loading="lazy" alt="Illustration: a test cylinder broken in a laboratory press while others wait on a bench">
+  <img class="jny-still" data-step="2" src="/journey-scene/still-publish.webp" width="1300" height="520" loading="lazy" alt="Illustration: four broken cylinders on a shelf with their record sheets. One sheet is missing, and a withdrawn result is shown as an empty outline">
+  <div class="jny-gl" role="img" aria-label="Illustration. A slab is screeded, floated, edged and broomed. Four test cylinders cast beside it travel to a laboratory, where a press breaks one at each test age. The broken cylinders then stand on an open shelf with their record sheets. One sheet is missing, and a withdrawn result is an empty outline."></div>
+  <div class="jny-lay" aria-hidden="true">{% for s in journey.test %}<span class="jny-age" data-i="{{ loop.index0 }}">{{ s.tab | replace("ays", "") }}<i>ays</i></span>{% endfor %}{% for s in journey.shelf %}<span class="jny-res{% if s.gone %} gone{% endif %}" data-i="{{ loop.index0 }}">{{ s.age }}<b>{{ s.value | replace(' psi', '<i> psi</i>') | safe }}</b></span>{% endfor %}</div>
+  <div class="in jny-bar"><small>Illustration<span>, one cylinder drawn for each test age</span></small><button class="jny-play" type="button" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg><span>Play</span></button></div>
+ </div>
+ <div class="jny-track" hidden><label class="vh" for="jnyAt">Move from the pour to the public record</label><input type="range" id="jnyAt" min="0" max="12" step="0.01" value="0"><i aria-hidden="true">{% for n in [1,2,3,4,5,6,7,8,9,10,11,12] %}<b style="--n:{{ n }}"></b>{% endfor %}</i></div>
+ <ol class="steps3 jny-steps" aria-label="How an OpenBatch project works">
+  <li class="on"><h3>Place</h3><p>A crew places the mix on a working jobsite. We record how the concrete was made, when it was placed and how long the crew could work it.</p>{{ stops(journey.place, "Place", 0) }}<p class="jny-key">Hours and minutes after placement started, as reported by the crew.</p><a href="/field/#worktime">Working time at Point Edwards</a></li>
+  <li><h3>Test</h3><p>Specimens cast during the pour go to an outside laboratory. Each result is listed at its actual test age, and a missing report is marked as missing.</p>{{ stops(journey.test, "Test", 4) }}<p class="jny-key">Compressive strength. <b>*</b> Under review.</p><a href="/field/#specimens">What the specimens show</a></li>
+  <li><h3>Publish</h3><p>Results go online with their sources, including what fell short. Corrections and withdrawn figures stay on the record.</p>{{ stops(journey.publish, "Publish", 8) }}<p class="jny-key"><b>*</b> Under review.</p><a href="/research/#revisions">Revision history</a></li>
+ </ol>
+</div>

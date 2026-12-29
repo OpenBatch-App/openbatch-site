@@ -4,7 +4,7 @@ section: "home"
 fullTitle: "OpenBatch | Low-carbon concrete, tested in the field"
 description: "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites and publish the results."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js", "journey-scene/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
@@ -207,21 +207,10 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
  </div>
 </section>
 
-<section class="band" aria-labelledby="h-what">
+<section class="band jny" aria-labelledby="h-what">
  <div class="in">
-  <div class="what">
-  <div><div class="eyebrow">About OpenBatch</div><h2 id="h-what" style="margin-top:8px">What is OpenBatch?</h2><p class="lede">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="/partners/#about">About OpenBatch and our partners →</a></p></div>
-  <div class="hs" id="homeScene">
-   <div class="hs-view"><svg role="img" aria-label="Animated illustration. Two masons finish fresh concrete on a jobsite. Test cylinders ride in a pickup to a laboratory, where a press loads one until it breaks. Jobsite observations, lab results and project records are then checked off on one board while three people review it." preserveAspectRatio="xMidYMax slice"></svg>
-   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
-   <p class="hs-cap"><span>Crews place and finish the mix on a real jobsite</span><small>Illustration</small></p>
-  </div>
-  </div>
-  <ol class="steps3" id="howSteps" aria-label="How an OpenBatch project works">
-   <li><h3>Place</h3><p>A crew places the mix on a working jobsite. We record how the concrete was made, when it was placed and how long the crew could work it.</p><a href="/field/#worktime">Working time at Point Edwards</a></li>
-   <li><h3>Test</h3><p>Specimens cast during the pour go to an outside laboratory. Each result is listed at its actual test age, and a missing report is marked as missing.</p><a href="/field/#specimens">What the specimens show</a></li>
-   <li><h3>Publish</h3><p>Results go online with their sources, including what fell short. Corrections and withdrawn figures stay on the record.</p><a href="/research/#revisions">Revision history</a></li>
-  </ol>
+  <div class="jny-head"><div><div class="eyebrow">About OpenBatch</div><h2 id="h-what">What is OpenBatch?</h2></div><div><p class="lede">A concrete mix has to work for the people who produce it, the crews who place it and the owners who rely on it. OpenBatch connects observations from the jobsite with laboratory results and project records so others can judge the evidence for themselves.</p><p class="tlink"><a href="/partners/#about">About OpenBatch and our partners →</a></p></div></div>
+  {% include "journey.html" %}
   <p class="what-q">Every project is judged on four questions, and each result is reported separately: <b>constructability</b>, <b>performance</b>, <b>economics</b> and <b>carbon</b>. <a href="/constructability/">How the methodology works</a></p>
  </div>
 </section>
