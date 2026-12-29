@@ -3,6 +3,7 @@
    Figures, colours, trees, the lab and the pickup match site-scene/scene.js and home-scene/scene.js
    and are copied here so that each page can change on its own. Everything shown is an illustration with sample data. */
 window.OBGuideScene=(()=>{
+const B=window.__obBreak,TEST={start:2.1,touch:2.7,peak:4.9,rest:5.6,clear:6.5};
 const STEP=760,N=10,L=STEP*N,D=12,TAU=2*Math.PI,GY=398;
 let seed=47;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
 const f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
@@ -203,8 +204,8 @@ ${shelf(276,[1044,1064,1104])}${shelf(334,[1044,1064,1084,1104])}
 <path d="M1240 398L1292 392L1310 400L1160 404z" fill="url(#fg-cast)"/><path d="M1144 332h96v66h-96z" fill="${G('paint')}"/><path d="M1144 332l6 -7h96l-6 7z" fill="#8DBDB2"/><path d="M1240 332l6 -7v66l-6 7z" fill="#12332D"/><path d="M1156 346h40v36h-40z" fill="none" stroke="#12332D" stroke-opacity=".6" stroke-width="1.6"/>
 <path d="M1206 346h26v18h-26z" fill="#0E211D"/><path id="fg-read" d="M1209 360h20" stroke="#BDEB73" stroke-width="2.4" fill="none"/><circle cx="1212" cy="374" r="3.4" fill="#D65A40"/><circle cx="1224" cy="374" r="3.4" fill="#BDEB73"/>
 <path d="M1153 240h11v86h-11zM1221 240h11v86h-11z" fill="${G('steel')}"/><path d="M1144 214h96v32h-96z" fill="${G('paint')}"/><path d="M1144 214l6 -7h96l-6 7z" fill="#8DBDB2"/><path d="M1240 214l6 -7v32l-6 7z" fill="#12332D"/><path d="M1150 220h52" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
-<path d="M1240 302h8v6h-8z" fill="#3B4643"/><path d="M1246 290h11v30h-11z" fill="#1B2D28"/><path d="M1248 293h7v9h-7z" fill="#BDEB73" opacity=".85"/><path d="M1168 318h48v8h-48z" fill="${G('steel')}"/><path id="fg-ram" fill="${G('steel')}"/><path id="fg-platen" d="M1168 254h48v9h-48z" fill="${G('steel')}"/><path d="M1168 318h48" stroke="#fff" stroke-width="1.4"/>`;
-const s8=`<g transform="translate(-1190 0)">${lab}<g id="fg-core">${cylinder()}<path id="fg-crack" d="M-3 -29L1 -22L-4 -15L2 -9L-1 -1M1 -22L6 -17M-4 -15L-7 -11" fill="none" stroke="#2B3733" stroke-width="1.5" stroke-linejoin="round"/></g>${times(6,i=>`<circle id="fg-pf${i}" fill="#E3E4DC" opacity="0"/>`)}${figure('i1',-1,{skin:'s5',top:'coat',coat:1,sleeve:'coat',pants:'navy',glove:'nitrile',glasses:1,hair:'#7A4A2A',cut:'long'})}</g>`;
+<path d="M1240 302h8v6h-8z" fill="#3B4643"/><path d="M1246 290h11v30h-11z" fill="#1B2D28"/><path d="M1248 293h7v9h-7z" fill="#BDEB73" opacity=".85"/><path d="M1168 318h48v8h-48z" fill="${G('steel')}"/><path d="M1168 318h48" stroke="#fff" stroke-width="1.4"/>`;
+const s8=`<g transform="translate(-1190 0)">${lab}<g id="fg-core">${cylinder()}<g id="fg-crack">${B.art(7.5,30)}</g></g><path id="fg-ram" fill="${G('steel')}"/><path id="fg-platen" d="M1168 254h48v9h-48z" fill="${G('steel')}"/>${figure('i1',-1,{skin:'s5',top:'coat',coat:1,sleeve:'coat',pants:'navy',glove:'nitrile',glasses:1,hair:'#7A4A2A',cut:'long'})}</g>`;
 
 /* ---------- 10 review ---------- */
 const ROWS=['Specimen 7: fiber','Volume difference','Slump: two readings'];
@@ -327,10 +328,9 @@ function mount(svg,o={}){
   const A=[3,2,3],B=[2,3,1];record('h1',-150,u,TAPS[7],w(3.3));record('h2',148,u,TAPS[7].map(t=>t+.7),w(3.9,1));
   for(let r=0;r<3;r++)for(const[k,v,o]of[['ra',A,0],['rb',B,.7]]){const p=clamp((u-1-r*1.6-o)/.25)*clamp((11.5-u)/.4);set(k+r,'opacity',f(p*10)/10);set(k+r,'cx',-14+v[r]*14)}},
  (u,now,w)=>{/* the lab: load, press, record */
-  const sx=K([[0,1262],[.6,1262],[1.5,1205],[1.9,1192]],u),sy=K([[0,300],[.6,300],[1.5,296],[1.9,318]],u),held=u<2,pr=K([[0,0],[2.4,0],[3.4,24.5],[4.9,26,'lin'],[6.2,0]],u),hit=u-4.9,brk=hit>0,back=clamp((u-10.4)/.9),vis=u<9.8?1:u<11.2?0:clamp((u-11.2)/.5);
-  const hx=u>11?1262:sx,hy=u>11?300:sy,h2=held||u>11;place(e('core'),hx,hy);set('core','opacity',f(vis*clamp((10.2-u)*3+(u>11?9:0))*10)/10);set('crack','opacity',brk&&u<11?1:0);
-  const y=Math.min(25.5,pr);place(e('platen'),0,y);set('ram','d',`M1181 244h22v${f(y+12)}h-22z`);const ld=K([[0,0],[3.4,0],[4.9,1,'in'],[5,.05],[6.2,0]],u);set('read','d',`M1209 360L1214 ${f(360-3*ld)}L1219 ${f(360-7*ld)}L1224 ${f(360-10*ld)}L1229 ${f(360-12*ld)}`);
-  puffs('pf',6,hit/1.1,1192,304,26);
+  const sx=K([[0,1262],[.6,1262],[1.5,1205],[1.9,1192]],u),sy=K([[0,300],[.6,300],[1.5,296],[1.9,318]],u),held=u<2,s=B.at(u,TEST),back=clamp((u-10.4)/.9),vis=u<9.8?1:u<11.2?0:clamp((u-11.2)/.5);
+  const hx=u>11?1262:sx,hy=u>11?300:sy,h2=held||u>11;place(e('core'),hx,hy);set('core','opacity',f(vis*clamp((10.2-u)*3+(u>11?9:0))*10)/10);B.draw(e('crack').firstElementChild,u<11?s:B.at(0,TEST));
+  const y=f(25*s.down);place(e('platen'),0,y);set('ram','d',`M1181 244h22v${f(y+12)}h-22z`);set('read','d',B.trace(1209,361,20,12,u<11?u:0,TEST));
   const rl=h2?0:smooth(clamp((u-2)/.6)),lk=[1254,305+1.2*w(2.4)],m=clamp((1262-hx)/70)*(1-rl);
   pose('i1',{hip:[1277-10*m,318],lean:-3-7*m,head:-2,hf:h2?[hx+7,hy-12]:[mix(hx+7,lk[0],rl),mix(hy-12,lk[1],rl)],hb:h2?[hx+4,hy-21]:[mix(hx+4,1262,rl),mix(hy-21,330,rl)],ff:[1264,GY],fb:[1290,GY-2]})},
  (u,now,w)=>{/* review */
