@@ -30,7 +30,7 @@ for (const [url, doc] of pages) {
   for (const h of doc.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6)')) { const n = +h.tagName[1]; if (level && n > level + 1) say(`skips from h${level} to h${n} at "${h.textContent.trim().slice(0, 50)}"`); level = n }
   const ids = [...doc.querySelectorAll('[id]')].map(e => e.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (twice.length) say('repeats ids: ' + [...new Set(twice)].join(', '));
-  for (const img of doc.querySelectorAll('img')) if (PHOTO.test(img.getAttribute('src')) && !img.closest('figure.photo, .fp-photos figure, .pcw')?.querySelector('.pcr')) say(`shows ${img.getAttribute('src')} without a photo credit`);
+  for (const img of doc.querySelectorAll('img')) if (PHOTO.test(img.getAttribute('src')) && !img.closest('figure.photo, .fp-photos figure, .pcw')?.querySelector('.pcr') && !/Photo: /.test(img.closest('.sheet')?.querySelector('footer')?.textContent)) say(`shows ${img.getAttribute('src')} without a photo credit`);
   for (const el of doc.querySelectorAll('[href],[src]')) {
     const raw = el.getAttribute('href') ?? el.getAttribute('src');
     if (/^(https?:|mailto:|data:)/.test(raw) || raw === '') continue;

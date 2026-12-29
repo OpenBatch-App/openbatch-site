@@ -47,3 +47,11 @@ test('missing or zero denominators give a message and no figure', () => {
   const r = sums.carbon({ a: 0, b: 212.1 }); assert.equal(r.percent, null); assert.ok(r.note);
   assert.ok(sums.day({ output: 0, supply: 25, stock: 60, hours: 10 }).note); assert.equal(sums.day({ output: 0, supply: 25, stock: 60, hours: 10 }).made, undefined);
 });
+test('haul distance: the two routes tie at 36.5 miles one way', () => {
+  const r = sums.haul(15); near(r.base, 185.4346, 1e-4); near(r.site, 212.0582, 1e-4); near(r.perMile, .7293, 1e-4); near(r.tie, 36.5064, 1e-3);
+  assert.ok(r.ready < r.site); assert.ok(sums.haul(60).ready > r.site); assert.equal(sums.haul('').ready, null);
+});
+test('the haul inputs are the ones CarbonLab uses', async () => {
+  const fs = await import('node:fs'), js = ['compare.js', 'model.js'].map(f => new URL('../carbonlab/' + f, import.meta.url)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const s of ['DIESEL = 10.21', 'TON_MILE = .186']) assert.ok(js.includes(s), s);
+});
