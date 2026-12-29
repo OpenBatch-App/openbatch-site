@@ -30,7 +30,7 @@ function problems(list, { samples = false } = {}) {
       if (!real(p.published) || new Date(p.published) < new Date(p.closes)) say('needs a publication time after it closed');
       if (!o.some(x => x.votes > 0)) say('has no votes to publish');
       if (p.comments != null && !(Number.isInteger(p.comments) && p.comments >= 0)) say('needs a whole number of comments read, or none');
-      if (!p.takeaway || !p.next) say('needs what we take from it and what happens next');
+      if (!p.takeaway || !p.next) say('needs what we take from it and what needs more research (next)');
       for (const c of p.corrections || []) if (!c.date || !c.what || !c.why) say('has a correction without a date, what changed or why');
     }
   }
