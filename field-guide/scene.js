@@ -3,12 +3,15 @@
    Figures, colours, trees, the lab and the pickup match site-scene/scene.js and home-scene/scene.js
    and are copied here so that each page can change on its own. Everything shown is an illustration with sample data. */
 window.OBGuideScene=(()=>{
+const B=window.__obBreak,TEST={start:2.1,touch:2.7,peak:4.9,rest:5.6,clear:6.5};
 const STEP=760,N=10,L=STEP*N,D=12,TAU=2*Math.PI,GY=398;
 let seed=47;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
 const f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const text=(x,y,t,size,fill,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="${size}" fill="${fill}" ${o}>${t}</text>`;
 const logo=(x,y,s,c='#BDEB73')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M50 4L94 29L77 39L50 24L23 39L6 29zM6 37L23 47V69L43 81V100L6 79zM94 37V79L57 100V81L77 69V47z"/></g>`;
+/* our logo on a door, the way a sign company's magnet sits on it: w is its width, light is for a colored door */
+const magnet=(x,y,w,light)=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${w*.12}" fill="${light?'#FBFAF3':'#123B32'}" stroke="#12332D" stroke-opacity=".28" stroke-width="${w*.035}"/>${logo(x+w*.13,y+w*.11,w*.0074,light?'#2F665C':'#BDEB73')}`;
 
 /* ---------- colour: [lit, base, shade] ---------- */
 const PAL={lime:['#DDF7A6','#B4E365','#7FA947'],shirt:['#5F7A73','#435A54','#2B3D39'],navy:['#5C7690','#3E566E','#28394B'],
@@ -92,7 +95,7 @@ const spot=(a,b)=>{const u=rnd(),x=rr(a,b);return[...along(x,u),1-.45*u]};
 const forms=(a,b,inner)=>`<path d="${quad(a,b)}" fill="url(#fg-base)"/>${inner}
 <path d="M${a+SD} ${SB}H${b+SD}" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M${a+SD} ${SB-2}H${b+SD}" stroke="${PAL.wood[0]}" stroke-width="1.8"/><path d="M${a} ${SF}L${a+SD} ${SB}" stroke="${PAL.wood[1]}" stroke-width="4"/>
 <path d="M${b} ${SF}L${b+SD} ${SB}L${b+SD} ${SB+11}L${b} ${SF+15}z" fill="${PAL.wood[2]}"/><path d="M${b} ${SF+15}L${b+SD} ${SB+11}L${b+90} ${SB+16}L${b+44} ${SF+20}z" fill="url(#fg-cast)"/>
-<path d="M${a-3} ${SF}H${b}V${SF+15}H${a-3}z" fill="url(#fg-form)"/><path d="M${a-3} ${SF}H${b}" stroke="#F0CD9A" stroke-width="2"/>${times(Math.floor((b-a-20)/88)+1,i=>{const x=a+18+i*88;return`<path d="M${x+6} ${SF+24}l26 -1l4 3l-28 2z" fill="#25302C" opacity=".3"/><path d="M${x} ${SF+2}h7v24h-7z" fill="${G('wood')}"/><path d="M${x} ${SF+2}h7" stroke="#F0CD9A" stroke-width="1.6"/>`})}`;
+<path d="M${a-3} ${SF}H${b}V${SF+15}H${a-3}z" fill="url(#fg-form)"/><path d="M${a-3} ${SF}H${b}" stroke="#F0CD9A" stroke-width="2"/>${times(Math.floor((b-a-20)/88)+1,i=>{const x=a+18+i*88;return`<path d="M${x+6} ${SF+24}l26 -1l4 3l-28 2z" fill="#25302C" opacity=".3"/><path d="M${x} ${SF}h7v26h-7z" fill="${G('wood')}"/><path d="M${x} ${SF}h7" stroke="#F0CD9A" stroke-width="1.6"/>`})}`;
 const gravel=(a,b,n)=>times(n,()=>{const[x,y,k]=spot(a,b),r=rr(2,4.6)*k;return`<path d="M${f(x-r)} ${f(y)}L${f(x-r*.3)} ${f(y-r*.9)}L${f(x+r)} ${f(y-r*.3)}L${f(x+r*.5)} ${f(y+r*.6)}z" fill="${['#8F8874','#C3B99F','#77715F','#DBD2BB'][Math.floor(rnd()*4)]}"/>`});
 const lumps=(a,b,n)=>times(n,()=>{const[x,y,k]=spot(a,b),r=rr(3,9)*k,t=rr(-16,16),q=rr(.3,.5);return`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(t)})"><path d="M${f(-r)} ${f(r*q)}Q${f(-r*.6)} ${f(-r*q*1.6)} ${f(r*.1)} ${f(-r*q)}T${f(r*1.1)} ${f(r*q*.8)}Q${f(r*.2)} ${f(r*q*1.9)} ${f(-r)} ${f(r*q)}z" fill="#7C8580"/><path d="M${f(-r)} ${f(r*q*.6)}Q${f(-r*.6)} ${f(-r*q*1.8)} ${f(r*.1)} ${f(-r*q*1.2)}T${f(r*.9)} ${f(r*q*.3)}Q${f(r*.1)} ${f(r*q)} ${f(-r)} ${f(r*q*.6)}z" fill="${['#9BA39E','#A8AFA9','#B6BCB5'][Math.floor(rnd()*3)]}"/></g>`});
 const swirl=(a,b,n,o)=>times(n,()=>{const[x,y,k]=spot(a,b),w=rr(26,60)*k;return`<path d="M${f(x-w/2)} ${f(y)}q${f(w/2)} ${f(-9*k)} ${f(w)} 0" fill="none" stroke="${rnd()<.6?'#EEF1EA':'#7E8782'}" stroke-width="${f(1+k*.6)}" stroke-linecap="round" opacity="${f(rr(.25,.5)*o)}"/>`});
@@ -120,7 +123,7 @@ const mixer=k=>`<path d="M-10 398Q160 382 344 394Q358 402 330 406Q120 409 -10 40
 <path d="M14 340H322V356H14z" fill="#1C2321"/><path d="M14 341H322" stroke="#5F6B67" stroke-width="1.6"/><path d="M40 340L58 282H74L62 340zM206 340L214 300H230L226 340z" fill="#3B4643"/>
 <clipPath id="fg-dr${k}"><path d="${DRUM}"/></clipPath><path d="${DRUM}" fill="url(#fg-drum)"/><g clip-path="url(#fg-dr${k})"><g id="fg-dm${k}">${times(9,i=>`<path d="M${-60+i*46} 190q38 72 -6 146h17q44 -74 6 -146z" fill="${i%2?'#D9B98A':'#5B7F92'}"/>`)}</g><path d="M30 236Q120 190 236 232L236 214L30 200z" fill="#fff" opacity=".35"/><path d="M36 280Q130 330 232 292L236 330L30 330z" fill="#0E2620" opacity=".26"/></g><path d="${DRUM}" fill="none" stroke="#12332D" stroke-opacity=".35" stroke-width="1.4"/>
 <path d="M8 224H50L42 250H22z" fill="${G('steel')}"/><path d="M8 224H50" stroke="#fff" stroke-width="2.4"/><path d="M16 250L10 340M34 252L30 340" stroke="#59645F" stroke-width="4"/><path d="M14 268h18M12 288h18M12 308h18" stroke="#8E9A94" stroke-width="3"/>
-<path d="M238 268Q238 256 250 256H292Q303 256 307 266L320 300Q326 304 326 314V348H238z" fill="${G('truck')}"/><path d="M238 326H326V348H238z" fill="#5B7F92"/><path d="M262 264H290Q297 264 300 271L311 299H262z" fill="url(#fg-glass)"/><path d="M270 296L282 268" stroke="#fff" stroke-opacity=".5" stroke-width="5"/><path d="M258 262V346" stroke="#8B9791" stroke-width="1.4"/><path d="M264 310h12" stroke="#7B8782" stroke-width="3" stroke-linecap="round"/><path d="M314 316h13v11h-10z" fill="#FFF3C4"/><path d="M306 344h26v12h-26z" fill="#26302D"/>
+<path d="M238 268Q238 256 250 256H292Q303 256 307 266L320 300Q326 304 326 314V348H238z" fill="${G('truck')}"/><path d="M238 326H326V348H238z" fill="#5B7F92"/><path d="M262 264H290Q297 264 300 271L311 299H262z" fill="url(#fg-glass)"/><path d="M270 296L282 268" stroke="#fff" stroke-opacity=".5" stroke-width="5"/><path d="M258 262V346" stroke="#8B9791" stroke-width="1.4"/><path d="M264 310h12" stroke="#7B8782" stroke-width="3" stroke-linecap="round"/>${magnet(279,309,28)}<path d="M314 316h13v11h-10z" fill="#FFF3C4"/><path d="M306 344h26v12h-26z" fill="#26302D"/>
 <path d="M44 336a30 30 0 0 1 58 0M92 336a30 30 0 0 1 58 0M246 348a31 31 0 0 1 60 0" fill="none" stroke="#12332D" stroke-width="6"/>${tyre('x'+k,72,371,27)}${tyre('y'+k,122,371,27)}${tyre('z'+k,276,371,27)}`;
 
 /* ---------- 2 water contact, at the batch plant ---------- */
@@ -184,7 +187,7 @@ const truckFront=`<path d="M22 -30H280V-16H22z" fill="#1C2321"/>
 <path d="M134 -86L138 -118Q139 -122 144 -122H163V-86zM169 -86V-122H188Q193 -122 196 -118L214 -86z" fill="url(#fg-glass)"/>
 <path d="M176 -86C176 -98 181 -101 186 -101C184 -113 199 -113 197 -101L203 -86z" fill="#22312E" opacity=".62"/><path d="M181 -106Q190 -117 201 -106z" fill="#F1EFE6" opacity=".9"/>
 <path d="M142 -88L156 -120M174 -88L186 -118" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
-<path d="M121 -80V-24M166 -122V-26M219 -84Q222 -60 214 -46" fill="none" stroke="#8B9791" stroke-width="1.4"/><path d="M144 -72h12M174 -72h12" stroke="#7B8782" stroke-width="3" stroke-linecap="round"/>
+<path d="M121 -80V-24M166 -122V-26M219 -84Q222 -60 214 -46" fill="none" stroke="#8B9791" stroke-width="1.4"/><path d="M144 -72h12M174 -72h12" stroke="#7B8782" stroke-width="3" stroke-linecap="round"/>${magnet(178,-65,28)}
 <path d="M208 -90q9 -6 11 2v6h-10z" fill="#33413D"/><path d="M279 -70h12v13h-9z" fill="#FFF3C4"/><path d="M0 -72h6v18H0z" fill="#C2543B"/><path d="M280 -36h16v12h-16zM-5 -36h12v11H-5z" fill="#3B4643"/><path d="M284 -54h8v12h-8z" fill="#2A3431"/>`+wheel('w1',58)+wheel('w2',236);
 const rate=(id,x)=>`<g transform="translate(${x} 150)"><path d="M-52 -30a6 6 0 0 1 6 -6h92a6 6 0 0 1 6 6v54a6 6 0 0 1 -6 6h-38l-8 12l-8 -12h-38a6 6 0 0 1 -6 -6z" fill="#0E2F28"/>${[0,1,2].map(r=>`<path d="M-44 ${-22+r*18}h16" stroke="#7FA398" stroke-width="3" stroke-linecap="round"/>${times(5,i=>`<circle cx="${-14+i*14}" cy="${-22+r*18}" r="4.6" fill="none" stroke="#7FA398" stroke-width="1.6"/>`)}<circle id="fg-${id}${r}" cy="${-22+r*18}" r="5.6" fill="#BDEB73" opacity="0"/>`).join('')}</g>`;
 const s7=`<path d="M0 108V300" stroke="#0E2F28" stroke-width="2.4" stroke-dasharray="4 7" opacity=".55"/><g transform="translate(-122 398) scale(.84)">${truckBack}<g transform="translate(64 -52)">${cylinder(G('paint'))}</g>${truckFront}</g>
@@ -203,8 +206,8 @@ ${shelf(276,[1044,1064,1104])}${shelf(334,[1044,1064,1084,1104])}
 <path d="M1240 398L1292 392L1310 400L1160 404z" fill="url(#fg-cast)"/><path d="M1144 332h96v66h-96z" fill="${G('paint')}"/><path d="M1144 332l6 -7h96l-6 7z" fill="#8DBDB2"/><path d="M1240 332l6 -7v66l-6 7z" fill="#12332D"/><path d="M1156 346h40v36h-40z" fill="none" stroke="#12332D" stroke-opacity=".6" stroke-width="1.6"/>
 <path d="M1206 346h26v18h-26z" fill="#0E211D"/><path id="fg-read" d="M1209 360h20" stroke="#BDEB73" stroke-width="2.4" fill="none"/><circle cx="1212" cy="374" r="3.4" fill="#D65A40"/><circle cx="1224" cy="374" r="3.4" fill="#BDEB73"/>
 <path d="M1153 240h11v86h-11zM1221 240h11v86h-11z" fill="${G('steel')}"/><path d="M1144 214h96v32h-96z" fill="${G('paint')}"/><path d="M1144 214l6 -7h96l-6 7z" fill="#8DBDB2"/><path d="M1240 214l6 -7v32l-6 7z" fill="#12332D"/><path d="M1150 220h52" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
-<path d="M1240 302h8v6h-8z" fill="#3B4643"/><path d="M1246 290h11v30h-11z" fill="#1B2D28"/><path d="M1248 293h7v9h-7z" fill="#BDEB73" opacity=".85"/><path d="M1168 318h48v8h-48z" fill="${G('steel')}"/><path id="fg-ram" fill="${G('steel')}"/><path id="fg-platen" d="M1168 254h48v9h-48z" fill="${G('steel')}"/><path d="M1168 318h48" stroke="#fff" stroke-width="1.4"/>`;
-const s8=`<g transform="translate(-1190 0)">${lab}<g id="fg-core">${cylinder()}<path id="fg-crack" d="M-3 -29L1 -22L-4 -15L2 -9L-1 -1M1 -22L6 -17M-4 -15L-7 -11" fill="none" stroke="#2B3733" stroke-width="1.5" stroke-linejoin="round"/></g>${times(6,i=>`<circle id="fg-pf${i}" fill="#E3E4DC" opacity="0"/>`)}${figure('i1',-1,{skin:'s5',top:'coat',coat:1,sleeve:'coat',pants:'navy',glove:'nitrile',glasses:1,hair:'#7A4A2A',cut:'long'})}</g>`;
+<path d="M1240 302h8v6h-8z" fill="#3B4643"/><path d="M1246 290h11v30h-11z" fill="#1B2D28"/><path d="M1248 293h7v9h-7z" fill="#BDEB73" opacity=".85"/><path d="M1168 318h48v8h-48z" fill="${G('steel')}"/><path d="M1168 318h48" stroke="#fff" stroke-width="1.4"/>`;
+const s8=`<g transform="translate(-1190 0)">${lab}<g id="fg-core">${cylinder()}<g id="fg-crack">${B.art(7.5,30)}</g></g><path id="fg-ram" fill="${G('steel')}"/><path id="fg-platen" d="M1168 254h48v9h-48z" fill="${G('steel')}"/>${figure('i1',-1,{skin:'s5',top:'coat',coat:1,sleeve:'coat',pants:'navy',glove:'nitrile',glasses:1,hair:'#7A4A2A',cut:'long'})}</g>`;
 
 /* ---------- 10 review ---------- */
 const ROWS=['Specimen 7: fiber','Volume difference','Slump: two readings'];
@@ -327,10 +330,9 @@ function mount(svg,o={}){
   const A=[3,2,3],B=[2,3,1];record('h1',-150,u,TAPS[7],w(3.3));record('h2',148,u,TAPS[7].map(t=>t+.7),w(3.9,1));
   for(let r=0;r<3;r++)for(const[k,v,o]of[['ra',A,0],['rb',B,.7]]){const p=clamp((u-1-r*1.6-o)/.25)*clamp((11.5-u)/.4);set(k+r,'opacity',f(p*10)/10);set(k+r,'cx',-14+v[r]*14)}},
  (u,now,w)=>{/* the lab: load, press, record */
-  const sx=K([[0,1262],[.6,1262],[1.5,1205],[1.9,1192]],u),sy=K([[0,300],[.6,300],[1.5,296],[1.9,318]],u),held=u<2,pr=K([[0,0],[2.4,0],[3.4,24.5],[4.9,26,'lin'],[6.2,0]],u),hit=u-4.9,brk=hit>0,back=clamp((u-10.4)/.9),vis=u<9.8?1:u<11.2?0:clamp((u-11.2)/.5);
-  const hx=u>11?1262:sx,hy=u>11?300:sy,h2=held||u>11;place(e('core'),hx,hy);set('core','opacity',f(vis*clamp((10.2-u)*3+(u>11?9:0))*10)/10);set('crack','opacity',brk&&u<11?1:0);
-  const y=Math.min(25.5,pr);place(e('platen'),0,y);set('ram','d',`M1181 244h22v${f(y+12)}h-22z`);const ld=K([[0,0],[3.4,0],[4.9,1,'in'],[5,.05],[6.2,0]],u);set('read','d',`M1209 360L1214 ${f(360-3*ld)}L1219 ${f(360-7*ld)}L1224 ${f(360-10*ld)}L1229 ${f(360-12*ld)}`);
-  puffs('pf',6,hit/1.1,1192,304,26);
+  const sx=K([[0,1262],[.6,1262],[1.5,1205],[1.9,1192]],u),sy=K([[0,300],[.6,300],[1.5,296],[1.9,318]],u),held=u<2,s=B.at(u,TEST),back=clamp((u-10.4)/.9),vis=u<9.8?1:u<11.2?0:clamp((u-11.2)/.5);
+  const hx=u>11?1262:sx,hy=u>11?300:sy,h2=held||u>11;place(e('core'),hx,hy);set('core','opacity',f(vis*clamp((10.2-u)*3+(u>11?9:0))*10)/10);B.draw(e('crack').firstElementChild,u<11?s:B.at(0,TEST));
+  const y=f(25*s.down);place(e('platen'),0,y);set('ram','d',`M1181 244h22v${f(y+12)}h-22z`);set('read','d',B.trace(1209,361,20,12,u<11?u:0,TEST));
   const rl=h2?0:smooth(clamp((u-2)/.6)),lk=[1254,305+1.2*w(2.4)],m=clamp((1262-hx)/70)*(1-rl);
   pose('i1',{hip:[1277-10*m,318],lean:-3-7*m,head:-2,hf:h2?[hx+7,hy-12]:[mix(hx+7,lk[0],rl),mix(hy-12,lk[1],rl)],hb:h2?[hx+4,hy-21]:[mix(hx+4,1262,rl),mix(hy-21,330,rl)],ff:[1264,GY],fb:[1290,GY-2]})},
  (u,now,w)=>{/* review */

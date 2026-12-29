@@ -14,6 +14,8 @@ const f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const text=(x,y,t,size,fill,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="${size}" fill="${fill}" ${o}>${t}</text>`;
 const logo=(x,y,s,c='#BDEB73')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M50 4L94 29L77 39L50 24L23 39L6 29zM6 37L23 47V69L43 81V100L6 79zM94 37V79L57 100V81L77 69V47z"/></g>`;
+/* our logo on a door, the way a sign company's magnet sits on it: w is its width, light is for a colored door */
+const magnet=(x,y,w,light)=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${w*.12}" fill="${light?'#FBFAF3':'#123B32'}" stroke="#12332D" stroke-opacity=".28" stroke-width="${w*.035}"/>${logo(x+w*.13,y+w*.11,w*.0074,light?'#2F665C':'#BDEB73')}`;
 
 /* ---------- colour: [lit, base, shade] ---------- */
 const PAL={lime:['#DDF7A6','#B4E365','#7FA947'],shirt:['#5F7A73','#435A54','#2B3D39'],navy:['#5C7690','#3E566E','#28394B'],
@@ -52,7 +54,7 @@ const site=sack(-32,366)+sack(48,364)+`<path d="${quad(X0,X1)}" fill="url(#hs-sl
 <path d="M${X0+SD} ${SB}H${X1+SD}" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M${X0+SD} ${SB-2}H${X1+SD}" stroke="${PAL.wood[0]}" stroke-width="1.8"/>
 <path d="M${X1} ${SF}L${X1+SD} ${SB}L${X1+SD} ${SB+11}L${X1} ${SF+15}z" fill="${PAL.wood[2]}"/><path d="M${X1} ${SF+15}L${X1+SD} ${SB+11}L${X1+90} ${SB+16}L${X1+44} ${SF+20}z" fill="url(#hs-cast)"/>
 <path d="M${X0-4} ${SF}H${X1}V${SF+15}H${X0-4}z" fill="url(#hs-form)"/><path d="M${X0-4} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/><path d="M${X0+20} ${SF+6}q60 3 130 0t150 1t170 -1M${X0+60} ${SF+11}q90 -2 180 0t190 0" fill="none" stroke="${PAL.wood[2]}" stroke-opacity=".55"/>
-${[150,246,342,438,534].map(x=>`<path d="M${x+6} ${SF+24}l26 -1l4 3l-28 2z" fill="#25302C" opacity=".3"/><path d="M${x} ${SF+2}h7v24h-7z" fill="${G('wood')}"/><path d="M${x} ${SF+2}h7" stroke="#F0CD9A" stroke-width="1.6"/>`).join('')}`;
+${[150,246,342,438,534].map(x=>`<path d="M${x+6} ${SF+24}l26 -1l4 3l-28 2z" fill="#25302C" opacity=".3"/><path d="M${x} ${SF}h7v26h-7z" fill="${G('wood')}"/><path d="M${x} ${SF}h7" stroke="#F0CD9A" stroke-width="1.6"/>`).join('')}`;
 const crate=`<path d="M700 ${GY}l66 -4l12 6l-60 4z" fill="url(#hs-cast)"/><path d="M690 ${GY-46}h32v46h-32z" fill="${G('wood')}"/><path d="M690 ${GY-46}l5 -5h32l-5 5z" fill="#EBC793"/><path d="M722 ${GY-46}l5 -5v46l-5 5z" fill="${PAL.wood[2]}"/><path d="M690 ${GY-31}h32M690 ${GY-15}h32" stroke="${PAL.wood[2]}" stroke-width="1.6"/>`;
 
 /* ---------- pickup: origin at the tailgate, on the ground ---------- */
@@ -65,7 +67,7 @@ const truckFront=`<path d="M22 -30H280V-16H22z" fill="#1C2321"/>
 <path d="M134 -86L138 -118Q139 -122 144 -122H163V-86zM169 -86V-122H188Q193 -122 196 -118L214 -86z" fill="url(#hs-glass)"/>
 <path d="M176 -86C176 -98 181 -101 186 -101C184 -113 199 -113 197 -101L203 -86z" fill="#22312E" opacity=".62"/><path d="M181 -106Q190 -117 201 -106z" fill="#F1EFE6" opacity=".9"/>
 <path d="M142 -88L156 -120M174 -88L186 -118" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
-<path d="M121 -80V-24M166 -122V-26M219 -84Q222 -60 214 -46" fill="none" stroke="#8B9791" stroke-width="1.4"/><path d="M144 -72h12M174 -72h12" stroke="#7B8782" stroke-width="3" stroke-linecap="round"/>
+<path d="M121 -80V-24M166 -122V-26M219 -84Q222 -60 214 -46" fill="none" stroke="#8B9791" stroke-width="1.4"/><path d="M144 -72h12M174 -72h12" stroke="#7B8782" stroke-width="3" stroke-linecap="round"/>${magnet(178,-65,28)}
 <path d="M208 -90q9 -6 11 2v6h-10z" fill="#33413D"/><path d="M279 -70h12v13h-9z" fill="#FFF3C4"/><path d="M0 -72h6v18H0z" fill="#C2543B"/><path d="M280 -36h16v12h-16zM-5 -36h12v11H-5z" fill="#3B4643"/><path d="M284 -54h8v12h-8z" fill="#2A3431"/>`+wheel('w1',58)+wheel('w2',236);
 
 /* ---------- testing lab ---------- */
@@ -166,13 +168,13 @@ function render(t,now){
  const near=(a,b)=>left+V+30>a&&left-30<b,ox=t>RESET?L:0;
  place(el.site,ox,0);place(el.ldr,ox,0);place(el.lh,ox,0);
  if(shown(el.site,near(ox-60,ox+720))){
-  /* strike-off: both masons draw the straightedge along the forms with a short sawing stroke */
-  const s=wave(6),sx=284+10*s,saw=2.6*wave(.9),A=along(sx+saw,-.06),B=along(sx+saw,1.05);
-  el.edge.setAttribute('d',`M${f(A[0]-4)} ${f(A[1]-1)}L${f(B[0]-3)} ${f(B[1]-1)}L${f(B[0]+3)} ${f(B[1]-6)}L${f(A[0]+4)} ${f(A[1]-8)}L${f(A[0]+4)} ${f(A[1]-2)}z`);
-  rough.setAttribute('d',quad(X0-60,sx));
+  /* strike-off: both masons slide the straightedge along both forms, resting on them, with a short sawing stroke from end to end */
+  const s=wave(6),sx=284+10*s,saw=.02*wave(.9),A=along(sx,saw-.08),B=along(sx,saw+1.07);
+  el.edge.setAttribute('d',`M${f(A[0]-4)} ${f(A[1])}L${f(B[0]-3)} ${f(B[1])}L${f(B[0]+3)} ${f(B[1]-5)}L${f(A[0]+4)} ${f(A[1]-7)}z`);
+  rough.setAttribute('d',quad(X0-60,274));
   pose('m1',{hip:[sx*.6+66+1.4*wave(.9),332+1.2*s],lean:56+1.6*wave(.9),head:-16,hf:[A[0]+1,A[1]-9],hb:[A[0]+9,A[1]-15],ff:[249,GY],fb:[212,GY-2]});
   const k=.8,o=[B[0]-36-10*s,SB-1],T=(x,y)=>[(x-o[0])/k,(y-o[1])/k];FIG.m2.el.root.setAttribute('transform',`translate(${f(o[0])} ${o[1]}) scale(${k})`);
-  pose('m2',{hip:[-1+1.4*wave(.9),-64],lean:54+1.6*wave(.9),head:-14,hf:T(B[0],B[1]-6),hb:T(B[0]-8,B[1]-9),ff:[10,0],fb:[-24,-1]});
+  pose('m2',{hip:[2+.6*wave(.9),-55],lean:66+1.2*wave(.9),head:-14,hf:T(B[0],B[1]-6),hb:T(B[0]-8,B[1]-9),ff:[10,0],fb:[-24,-1]});
   /* bull float: pushed out and drawn back, body weight following */
   const b=wave(4.6),bx=528+16*b,u=.46,b1=along(bx,u-.34),b2=along(bx,u+.34),c=along(bx+5,u);
   el.blade.setAttribute('d',`M${f(b1[0]-7)} ${f(b1[1])}L${f(b2[0]-5)} ${f(b2[1])}L${f(b2[0]+6)} ${f(b2[1]-2)}L${f(b1[0]+8)} ${f(b1[1]-3)}z`);el.hub.setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
@@ -214,7 +216,7 @@ function render(t,now){
 /* start-scene/scene.js, further down the same page, draws with these figures, colours and trees */
 /* a hidden copy's gradients can't be painted with, so scenes that point at them get a copy the browser does draw, with no size */
 if(root.hidden)document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${svg.querySelector('defs').outerHTML}</svg>`);
-window.__obKit={PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,cloud,peaks,hills,hillP,midBase,midP,mids,tuft};
+window.__obKit={PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,magnet,cloud,peaks,hills,hillP,midBase,midP,mids,tuft};
 
 /* ---------- play, pause, reduced motion ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

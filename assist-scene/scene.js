@@ -60,7 +60,7 @@ const FS=.82,FY=57,FAR={asa:200,asb:253,asl:306,asm:359,asn:412};
 const FX0=868,FX1=1190,FF=378,FB=334,FD=40;
 const slab=`<path d="M${FX0} ${FF}H${FX1}L${FX1+FD} ${FB}H${FX0+FD}z" fill="#AEB6B1"/><path d="M${FX0} ${FF}H${FX1}L${FX1+FD} ${FB}H${FX0+FD}z" fill="url(#as-wet)"/>${times(26,()=>{const u=rnd(),x=rr(FX0+14,FX1-50)+FD*u,y=FF-(FF-FB)*u;return`<path d="M${f(x)} ${f(y)}q16 -4 34 0" fill="none" stroke="${rnd()<.6?'#E9EDE8':'#828B86'}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>`})}
 <path d="M${FX0+FD} ${FB}H${FX1+FD}" stroke="${wood}" stroke-width="4"/><path d="M${FX0+FD} ${FB-2}H${FX1+FD}" stroke="${PAL.wood[0]}" stroke-width="1.8"/><path d="M${FX0-3} ${FF}L${FX0+FD-3} ${FB-2}h5L${FX0+3} ${FF}z" fill="${PAL.wood[1]}"/>
-<path d="M${FX0-3} ${FF}H${FX1}V${FF+13}H${FX0-3}z" fill="${G('wood')}"/><path d="M${FX0-3} ${FF}H${FX1}" stroke="#F0CD9A" stroke-width="2"/>${times(4,i=>`<path d="M${FX0+26+i*84} ${FF+2}h7v22h-7z" fill="${G('wood')}"/>`)}`;
+<path d="M${FX0-3} ${FF}H${FX1}V${FF+13}H${FX0-3}z" fill="${G('wood')}"/><path d="M${FX0-3} ${FF}H${FX1}" stroke="#F0CD9A" stroke-width="2"/>${times(4,i=>`<path d="M${FX0+26+i*84} ${FF}h7v24h-7z" fill="${G('wood')}"/>`)}`;
 const field=K.sack(612,372)+K.sack(690,369);
 const cone=(x,y)=>`${shadow(x-9,y+1,34)}<path d="M${x-11} ${y-3}h22v4h-22z" fill="#A9481F"/><path d="M${x-7} ${y-3}L${x-2} ${y-27}h4L${x+7} ${y-3}z" fill="#DD7434"/><path d="M${x-5} ${y-12}l1.5 -6h7l1.5 6z" fill="#fff"/>`;
 
