@@ -19,6 +19,29 @@ const FEEDS = [
   { id: 'training', name: 'Certification and training', keep: e => e.topics.includes('training') }
 ];
 
+/* the organizations people can pick on /calendar/. SHORT adds the initials people know them by, and JOINT splits an organizer
+   line that names more than one. An id is in links people share, so keep the initials once they are set. */
+const SHORT = {
+  'American Coal Ash Association': 'ACAA', 'American Concrete Institute': 'ACI', 'American Concrete Pavement Association': 'ACPA', 'American Shotcrete Association': 'ASA', 'Concrete Sawing and Drilling Association': 'CSDA',
+  'Deep Foundations Institute': 'DFI', 'International Concrete Repair Institute': 'ICRI', 'International Living Future Institute': 'ILFI', 'National Concrete Pavement Technology Center': 'CP Tech Center', 'National Precast Concrete Association': 'NPCA',
+  'National Ready Mixed Concrete Association': 'NRMCA', 'Oregon Concrete & Aggregate Producers Association': 'OCAPA', 'Post-Tensioning Institute': 'PTI', 'Precast/Prestressed Concrete Institute': 'PCI', 'Slag Cement Association': 'SCA',
+  'Structural Engineers Association of Washington': 'SEAW', 'Washington Aggregates & Concrete Association': 'WACA', 'Informa': 'World of Concrete, Greenbuild',
+  'Building Industry Association of Washington': 'BIAW', 'Home Building Association of Greater Portland': 'HBA', 'Master Builders Association of King and Snohomish Counties': 'MBAKS', 'Portland Building Enclosure Council': 'Portland BEC',
+  'Seattle Building Enclosure Council': 'SeaBEC', 'Specification Consultants in Independent Practice': 'SCIP', 'Spokane Home Builders Association': 'SHBA', 'Structural Engineers Association of California': 'SEAOC',
+  'Structural Engineers Association of Northern California': 'SEAONC', 'Urban Land Institute': 'ULI'
+};
+const JOINT = { 'IEEE-IAS and American Cement Association': ['IEEE-IAS', 'American Cement Association'], 'SEAOC Central California and ACI Northern California': ['Structural Engineers Association of California', 'ACI Northern California Chapter'] };
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const org = name => ({ id: slug(name === 'Informa' ? name : SHORT[name] || name), name: SHORT[name] ? `${name} (${SHORT[name]})` : name });
+const orgs = e => (JOINT[e.organizer] || [e.organizer]).map(org);
+/* every organization with an event in the list, and each one we follow that has none yet, with its page */
+function orgList(events, sources) {
+  const all = new Map();
+  for (const e of events) for (const o of orgs(e)) all.set(o.id, { ...o, count: (all.get(o.id)?.count || 0) + 1 });
+  for (const s of sources) { const o = org(s.organizer || s.name); all.set(o.id, { count: 0, ...o, ...all.get(o.id), page: s.page }) }
+  return [...all.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 const last = e => e.end || e.start;
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(new Date());
 const day = d => new Date(d + 'T00:00:00Z');
@@ -71,4 +94,4 @@ function problems(events) {
   }
   return bad;
 }
-module.exports = { LEVELS, TOPICS, PLACES, KINDS, NORTHWEST, FEEDS, last, today, day, fmt, clock, moment, when, days, problems };
+module.exports = { LEVELS, TOPICS, PLACES, KINDS, NORTHWEST, FEEDS, orgs, orgList, last, today, day, fmt, clock, moment, when, days, problems };
