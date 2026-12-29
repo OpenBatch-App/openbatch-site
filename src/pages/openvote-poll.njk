@@ -1,0 +1,40 @@
+---
+pagination: { data: openvote.all, size: 1, alias: p, addAllPagesToCollections: true }
+permalink: "{{ p.url }}"
+section: "openvote-poll"
+image: "/img/pe-screeding.jpg"
+scripts: ["openvote/openvote.js"]
+eleventyComputed:
+  title: "OpenVote: {{ p.title | safe }}"
+  description: "{{ p.id }}: {{ p.question | safe }}"
+---
+<section class="hero" aria-labelledby="h-ovp">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
+  <p class="rcrumb"><a href="/openvote/">OpenVote</a> / {{ p.id }}</p>
+  <h1 id="h-ovp" tabindex="-1" style="margin-top:12px;max-width:24ch">{{ p.question }}</h1>
+  <p class="lede">{{ p.why }}</p>
+  <p class="ov-now"><span data-status><b>{{ p.statusName }}</b></span>{% if p.sample %} <span class="ov-ex">Made-up example</span>{% endif %}</p>
+  {% if p.status == "open" %}<div class="cta" data-closes="{{ p.closes }}"><a class="btn lime" data-vote href="{{ p.poll }}" target="_blank" rel="noopener">{% include "linkedin-icon.html" %}Vote on LinkedIn</a></div>{% endif %}
+ </div></div>
+</section>
+<section class="band" aria-labelledby="h-ovp-r">
+ <div class="in two ov-rep">
+  <div>
+   {% if p.status == "published" %}<h2 id="h-ovp-r">What people chose</h2>
+   <table class="ov-t"><caption>{{ p.total }} votes on LinkedIn, {{ p.opensDay }} to {{ p.closesDay }}</caption><thead><tr><th scope="col">Choice</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead>
+    <tbody>{% for o in p.options %}<tr{% if o.most %} class="most"{% endif %}><th scope="row">{{ o.label }}<span class="ov-bar" aria-hidden="true"><i style="width:{{ o.share }}%"></i></span></th><td>{{ o.votes }}</td><td>{{ o.share }}%</td></tr>{% endfor %}</tbody></table>
+   <p class="sm">Choices are in the order people saw them. Shares are rounded, so they may not add up to exactly 100%.</p>
+   {% if p.themes.length %}<h2 class="ov-h">What people said</h2><p>{% if p.comments != null %}We read {{ p.comments }} comments. {% endif %}These are themes, not extra votes.</p><ul class="ov-th">{% for t in p.themes %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+   <h2 class="ov-h">What we take from it</h2><p>{{ p.takeaway }}</p>
+   <h2 class="ov-h">What happens next</h2><p>{{ p.next }}</p>
+   {% if p.corrections.length %}<h2 class="ov-h">Corrections</h2><ul class="ov-th">{% for c in p.corrections %}<li><b>{{ c.date }}:</b> {{ c.what }} {{ c.why }}</li>{% endfor %}</ul>{% endif %}
+   {% else %}<h2 id="h-ovp-r">The choices</h2><ul class="ov-th">{% for o in p.options %}<li>{{ o.label }}</li>{% endfor %}</ul><p>If none of them fits, say so in the comments. Four choices can’t cover everything.</p>
+   <p>{% if p.status == "open" %}Voting closes {{ p.closesDay }}. {% else %}Voting closed {{ p.closesDay }}. {% endif %}We’ll publish the results here after we’ve checked the totals and read the comments.</p>{% endif %}
+  </div>
+  <div class="ob-boxes">
+   <div class="ob-summary"><div><h3>How to read this</h3><p>People chose to take part, mostly through our LinkedIn page, so this speaks for those who answered and not for the whole industry. The wording and the choices also shape the answers.</p></div></div>
+   <div class="ob-summary"><div><h3>The record</h3><ul><li>Question {{ p.id }}</li><li>Opened {{ p.opensDay }}</li><li>{% if p.status == "open" %}Closes{% else %}Closed{% endif %} {{ p.closesDay }}</li>{% if p.publishedDay %}<li>Published {{ p.publishedDay }}</li>{% endif %}<li><a href="{{ p.poll }}" target="_blank" rel="noopener">The original poll</a></li>{% if p.disclosure %}<li>{{ p.disclosure }}</li>{% endif %}</ul></div></div>
+   <div class="ob-summary"><div><h3>See it differently?</h3><p><a href="/get-involved/?for=openvote#join" data-ask="{{ p.question }}">Tell us in your own words</a>, or <a href="/openvote/#ask">suggest the next question</a>.</p></div></div>
+  </div>
+ </div>
+</section>
