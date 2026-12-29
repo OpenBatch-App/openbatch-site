@@ -34,7 +34,7 @@ ${live?`<g id="vs-done">${words(9,29,10.4,'Your vote is in',INK)}</g><g id="vs-t
 const monitor=`<path d="M216 336L292 334L306 340L228 342z" fill="#24403A" opacity=".2"/><path d="M243 312h23v22h-23z" fill="#33473F"/><path d="M243 312h23v6h-23z" fill="#1B2825"/><path d="M222 336Q222 331.500 230 331.500H279Q287 331.500 287 336V338H222z" fill="#3B4643"/><path d="M226 332.800Q228 331.500 230 331.500H279Q282 331.500 284 332.800z" fill="#6C7A75"/>
 <g transform="translate(${SX} ${SY}) scale(${Z})"><rect x="-4.500" y="-4.500" width="133" height="98" rx="4" fill="#1B2825"/><path d="M-1 -3.600H125" stroke="#4C5F59" stroke-width="1" stroke-linecap="round"/><g clip-path="url(#vs-scr)"><rect width="124" height="88" fill="#F4F6EF"/><g id="vs-pages">${card('now',1)}<g transform="translate(132 0)">${card('next')}</g></g><path d="M0 0H124V14.500H0z" fill="${INK}"/>${K.logo(6,2.6,.092)}${words(18.500,10.600,8.600,'OpenVote','#fff')}<g id="vs-cur"><path d="M0 0V10.500L2.600 8.200L4.600 12.600L6.600 11.700L4.700 7.400H8z" fill="#fff" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/></g></g></g>`;
 const keys=`<path d="M222 343H282L286 350H218z" fill="#EDEFE6"/><path d="M218 350H286V351.600H218z" fill="#AEB6AE"/><path d="M224 345.200H280.500M222.500 347.800H282" stroke="#9AA69F" stroke-width="1.500" stroke-dasharray="3 1"/>`;
-const mug=`<path d="M-6 -15H7V-1.500Q.5 1.200 -6 -1.500z" fill="#2F665C"/><path d="M3 -15H7V-1.500Q5 -.6 3 -.3z" fill="#1D4940"/><ellipse cx=".5" cy="-15" rx="6.500" ry="1.900" fill="#7FB0A3"/><ellipse cx=".5" cy="-14.800" rx="5.300" ry="1.300" fill="#4A2F20"/>${K.logo(-4,-11.500,.07)}`;
+const mug=`<path d="M6 -12.500H11Q16.500 -12.500 16.500 -7.500T11 -2.800H6" fill="none" stroke="#1D4940" stroke-width="3" stroke-linejoin="round"/><path d="M6 -13H11Q15.500 -13 16 -9" fill="none" stroke="#5B9384" stroke-width="1.200" stroke-linecap="round"/><path d="M-6 -15H7V-1.500Q.5 1.200 -6 -1.500z" fill="#2F665C"/><path d="M3 -15H7V-1.500Q5 -.6 3 -.3z" fill="#1D4940"/><ellipse cx=".5" cy="-15" rx="6.500" ry="1.900" fill="#7FB0A3"/><ellipse cx=".5" cy="-14.800" rx="5.300" ry="1.300" fill="#4A2F20"/>${K.logo(-4,-11.500,.07)}`;
 
 /* ---------- the person, from behind, turned a little to the right. 0 0 is the base of the neck ---------- */
 const SK=['#74492F','#573320'],HAIR='#17110E',NAVY=['#48627A','#33495E'],PX=112,PY=300;
@@ -47,17 +47,17 @@ const head=`<path d="M-8.500 -20H9.500L10.500 0Q1 6 -10 0z" fill="${SK[0]}"/><pa
 <path d="M-14 -30H9L8 -14Q-1 -9 -8.500 -16z" fill="${SK[0]}"/><path d="M8.500 -31C11 -27 15 -28 20.300 -27.500Q20.600 -20 17.500 -15.500C14 -11.500 8 -11 4.500 -13.500C8 -18 8.500 -24 8.500 -31z" fill="${HAIR}"/><path d="M-18 -38C-20 -56 -8 -64 3 -63.500C14 -63 21 -56 20.600 -46C16 -49 12.500 -47 11.500 -42L10 -33C8.500 -29.500 8 -27 6 -25C0 -21.500 -8 -21.500 -13 -25C-16 -28.500 -17.500 -33 -18 -38z" fill="${HAIR}"/><path d="M-14.500 -42C-14 -53 -6 -59 2 -59" fill="none" stroke="#4A372C" stroke-width="2.200" stroke-linecap="round" opacity=".8"/>
 <path d="M6.500 -40C9 -43.500 14 -42 13.500 -36.500C13 -32 10 -28.500 7.500 -30C5.500 -31.500 5 -37 6.500 -40z" fill="${SK[0]}"/><path d="M8.500 -38.500Q11.500 -39.500 11 -35.500" fill="none" stroke="${SK[1]}" stroke-width="1.200" stroke-linecap="round"/>`;
 const limb=k=>`<path id="vs-${k}d" fill="none" stroke="${NAVY[1]}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path id="vs-${k}l" fill="none" stroke="${NAVY[0]}" stroke-width="11.500" stroke-linecap="round" stroke-linejoin="round"/>`;
-/* two hands for one arm: flat on the mouse, and closed round the mug. Drawn pointing away from the wrist, to the right */
+/* two hands for one arm: flat on the mouse, and closed round the handle of the mug, thumb on top */
 const flat=`<path d="M-6 -5Q2 -7.500 9 -6.500L16 -4.500Q18.500 -3 16.500 -1.500L18 0Q18.500 2 16 2.500L16 4Q14 6 10 5.500Q2 7.500 -6 5z" fill="${SK[0]}"/><path d="M-6 5Q0 2 8 3Q13 4 16 4Q14 6 10 5.500Q2 7.500 -6 5z" fill="${SK[1]}"/><path d="M9.500 -1.800L16.500 -1.500M9.500 1.600L16 2.500" stroke="${SK[1]}" stroke-width=".9" stroke-linecap="round"/>`;
-const fist=`<path d="M-6.500 -5.500Q1 -9 7 -7.500Q10.500 -6 10 0Q10.500 6 6 7Q0 8.500 -6.500 5.500z" fill="${SK[0]}"/><path d="M-6.500 5.500Q-2 3 4 4Q8 4.500 10 0Q10.500 6 6 7Q0 8.500 -6.500 5.500z" fill="${SK[1]}"/><path d="M4 -6Q9 -5 9 -2.800M4 -2.400Q9.500 -1.800 9.200 .6M3.600 1.200Q9 1.600 8.800 3.800" fill="none" stroke="${SK[1]}" stroke-width="1" stroke-linecap="round"/>`;
+const fist=`<path d="M-5 -5Q-6.500 -8.500 -1 -8.500Q6 -9 8 -3L9.500 5Q9 9.500 3 9.500L-3.500 8Q-6.500 7 -6 4z" fill="${SK[0]}"/><path d="M8 -3L9.500 5Q9 9.500 3 9.500L-3.500 8Q-5 7.500 -5.600 6.400Q2 7.500 4.500 3T5 -7Q7.200 -5.600 8 -3z" fill="${SK[1]}"/><path d="M-6 -3.800H1.500M-6.200 0H2M-6 3.800H1.500" stroke="${SK[1]}" stroke-width="1.100" stroke-linecap="round"/><path d="M4 -6.500Q-1 -10.500 -7.500 -9.200Q-9 -8 -7.500 -6.800Q-3 -6.500 .5 -4.200z" fill="${SK[0]}"/><path d="M-7 -6.700Q-3 -6.500 .5 -4.200" fill="none" stroke="${SK[1]}" stroke-width="1" stroke-linecap="round"/>`;
 
 /* gradients in a hidden drawing can't be used from another one, so this scene keeps its own copies under its own names */
 const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="vk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#vk-');
 svg.setAttribute('viewBox',`0 ${TOP} ${W} ${H}`);
 svg.innerHTML=mine(`<defs>${kit}<clipPath id="vs-win"><path d="M${WX} ${WY}h${WW}v${WH}h${-WW}z"/></clipPath><clipPath id="vs-scr"><rect width="124" height="88" rx="1.500"/></clipPath><linearGradient id="vs-wall" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#F6EFDD"/><stop offset="1" stop-color="#DAD8C7"/></linearGradient><linearGradient id="vs-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9B5A2"/><stop offset="1" stop-color="#8F8C7C"/></linearGradient></defs>
 <g id="vs-cam"><path d="M-10 170H${W+10}V430H-10z" fill="url(#vs-wall)"/><path d="M150 190L300 186L372 328H208z" fill="#FFF8DC" opacity=".3"/>
-${window_}${desk}${plans}${monitor}${keys}${hat}<g id="vs-mouse"><ellipse cx="2" cy="3.500" rx="10" ry="2.600" fill="#24403A" opacity=".22"/><path d="M-8 2.500Q-8 -5 1 -5T10 2.500V3.500H-8z" fill="#22322E"/></g><g id="vs-mug"><ellipse id="vs-mugsh" cx="3" cy="0" rx="10" ry="2.200" fill="#24403A" opacity=".22"/>${mug}</g>
-<ellipse cx="${PX}" cy="416" rx="62" ry="6" fill="#12332D" opacity=".35"/><g id="vs-man">${limb('b')}<g id="vs-hand"><g id="vs-flat">${flat}</g><g id="vs-fist">${fist}</g></g>${limb('a')}<g transform="translate(${PX} ${PY})">${torso}</g><g id="vs-head">${head}</g><g transform="translate(${PX} ${PY})">${chair}</g></g></g>`);
+${window_}${desk}${plans}${monitor}${keys}${hat}<g id="vs-mouse"><ellipse cx="2" cy="3.500" rx="10" ry="2.600" fill="#24403A" opacity=".22"/><path d="M-8 2.500Q-8 -5 1 -5T10 2.500V3.500H-8z" fill="#22322E"/></g><g id="vs-mug"><ellipse id="vs-mugsh" cx="3" cy="0" rx="10" ry="2.200" fill="#24403A" opacity=".22"/><g transform="scale(1.2)">${mug}</g></g>
+<ellipse cx="${PX}" cy="416" rx="62" ry="6" fill="#12332D" opacity=".35"/><g id="vs-man">${limb('b')}${limb('a')}<g id="vs-hand"><g id="vs-flat">${flat}</g><g id="vs-fist">${fist}</g></g><g transform="translate(${PX} ${PY})">${torso}</g><g id="vs-head">${head}</g><g transform="translate(${PX} ${PY})">${chair}</g></g></g>`);
 const $=k=>svg.querySelector('#vs-'+k),el={};
 for(const k of['cam','cloud','mouse','mug','mugsh','pages','ask','done','tick','ring','cur','hand','flat','fist','head','ad','al','bd','bl',...[0,1,2,3].flatMap(i=>['o'+i,'h'+i])])el[k]=$(k);
 
@@ -69,7 +69,8 @@ const CLICK=7.200,END=14.400;
 const arrow=t=>{if(t>END)return[mix(84,92,ease((t-END)/1.2)),mix(49,80,ease((t-END)/1.2))];let i=GO.length-1;while(i&&GO[i][0]>t)i--;const a=GO[i],b=GO[i+1];if(!b)return[a[1],a[2]];const p=ease((t-a[0])/(b[0]-a[0]));return[mix(a[1],b[1],p),mix(a[2],b[2],p)]};
 const TX=t=>mix(-420,1300,clamp((t-.6)/14));
 /* the sip, as places the right hand passes through: [time, x, y]. A smooth curve runs through them, so the hand never stops dead or turns a corner */
-const REST=[197,344],CUP=[199,326],LIP=[149,282],HAND=[[9.300,0,0],[9.700,3,-10],[10.150,CUP[0]-REST[0],CUP[1]-REST[1]],[10.400,CUP[0]-REST[0],CUP[1]-REST[1]],[10.900,-14,-42],[11.500,LIP[0]-REST[0],LIP[1]-REST[1]+1],[12,LIP[0]-REST[0]-1,LIP[1]-REST[1]-1.500],[12.600,LIP[0]-REST[0],LIP[1]-REST[1]+1],[13.250,-13,-41],[13.800,CUP[0]-REST[0],CUP[1]-REST[1]],[14.050,CUP[0]-REST[0],CUP[1]-REST[1]],[14.400,3,-9],[14.800,0,0]];
+/* CUP and LIP are where the fist is, which stays closed on the handle; the mug hangs from it */
+const REST=[197,344],CUP=[191,325],LIP=[154,273],GRIP=[17,-9.500],by=(a,x,y)=>[x+a[0]-REST[0],y+a[1]-REST[1]],HAND=[[9.300,0,0],[9.700,4,-9],[10.150,...by(CUP,0,0)],[10.400,...by(CUP,0,0)],[10.900,...by(CUP,-6,-22)],[11.500,...by(LIP,0,1)],[12,...by(LIP,-1,-.5)],[12.600,...by(LIP,0,1)],[13.250,...by(CUP,-5,-20)],[13.800,...by(CUP,0,0)],[14.050,...by(CUP,0,0)],[14.400,5,-8],[14.800,0,0]];
 const HOLD=[10.300,13.950];
 function through(k,t){const n=k.length-1;if(t<=k[0][0])return k[0].slice(1);if(t>=k[n][0])return k[n].slice(1);let i=0;while(k[i+1][0]<t)i++;const a=k[i],b=k[i+1],h=b[0]-a[0],p=(t-a[0])/h;
  return[1,2].map(j=>{const m=q=>{if(q<=0||q>=n)return 0;const l=(k[q][j]-k[q-1][j])/(k[q][0]-k[q-1][0]),r=(k[q+1][j]-k[q][j])/(k[q+1][0]-k[q][0]);return l*r<=0?0:2*l*r/(l+r)},p2=p*p,p3=p2*p;return(2*p3-3*p2+1)*a[j]+(p3-2*p2+p)*h*m(i)+(3*p2-2*p3)*b[j]+(p3-p2)*h*m(i+1)})}
@@ -90,13 +91,13 @@ function draw(t){
  /* the person. They breathe all the time; the shoulder and elbow follow the hand, a little late */
  const br=.7*w(4),sway=.8*w(8,1),m=[(c[0]-88)*.35,(c[1]-62)*.07],o=through(HAND,t),late=through(HAND,t-.09),off=ease((t-9.300)/.4)*ease((14.800-t)/.4);
  place(el.mouse,REST[0]+6+m[0],REST[1]+4+m[1]);
- const h=[REST[0]+o[0]+m[0]*(1-off),REST[1]+o[1]+m[1]*(1-off)+press],up=clamp(-late[1]/(REST[1]-LIP[1])),sipping=ease((t-11.250)/.55)*ease((12.850-t)/.55);
- const shoulder=[PX+31+sway*.5+1.500*up,PY+17+br*.6-3.500*up],elbow=[mix(174,180,up)+4*Math.sin(Math.PI*up)+late[0]*.12,mix(346,315,up)-2*Math.sin(Math.PI*up)+br*.4];
- const wrist=Math.atan2(h[1]-elbow[1],h[0]-elbow[0]),held=t>HOLD[0]&&t<HOLD[1],near=t>9.850&&t<14.250;
- arm('a',shoulder,elbow,[h[0]-6*Math.cos(wrist),h[1]-6*Math.sin(wrist)]);
- el.hand.setAttribute('transform',`translate(${f(h[0])} ${f(h[1])}) rotate(${f(wrist*180/Math.PI*mix(.45,1,ease((t-9.350)/.5)*ease((14.750-t)/.5))-32*up)})`);show(el.flat,!near);show(el.fist,near);
- /* the mug goes where the hand goes, stays level on the way, and tips only at the lips */
- const g=held?h:CUP;place(el.mug,g[0]-9,g[1]+8-3*(held?up:0),-26*sipping);show(el.mugsh,!held);
+ const h=[REST[0]+o[0]+m[0]*(1-off),REST[1]+o[1]+m[1]*(1-off)+press],up=clamp((REST[1]-late[1]-REST[1]-19)/52),grab=ease((t-9.300)/.8)*ease((14.800-t)/.8),sipping=ease((t-11.250)/.55)*ease((12.850-t)/.55);
+ const shoulder=[PX+31+sway*.5+1.500*up,PY+17+br*.6-3.500*up],elbow=[mix(174,186,grab)+4*Math.sin(Math.PI*up),mix(346+3*grab,316,up)-2*Math.sin(Math.PI*up)+br*.4];
+ const wrist=Math.atan2(h[1]-elbow[1],h[0]-elbow[0]),held=t>HOLD[0]&&t<HOLD[1],near=t>9.950&&t<14.200,tip=-26*sipping,rot=(x,y)=>{const a=tip*Math.PI/180;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]},joint=near?rot(7,8):[-6*Math.cos(wrist),-6*Math.sin(wrist)];
+ arm('a',shoulder,elbow,[h[0]+joint[0],h[1]+joint[1]]);
+ place(el.hand,h[0],h[1],near?tip:wrist*180/Math.PI*mix(.45,.8,grab));show(el.flat,!near);show(el.fist,near);
+ /* the mug hangs from the fist by its handle, stays level on the way, and tips only at the lips */
+ const g=held?h:CUP,m2=rot(...GRIP);place(el.mug,g[0]-m2[0],g[1]-m2[1],tip);show(el.mugsh,!held);
  arm('b',[PX-31+sway*.5,PY+18+br*.6],[PX-45+sway*.3,PY+47],[PX-26,PY+46]);
  const nod=3*Math.sin((t-8.100)*5.500)*span(t,8.100,9.300,.3,.5),look=(c[0]-88)*.12+(c[1]-62)*.05;
  place(el.head,PX+sway,PY+br*.6-.8*sipping,2.500+look*(1-off)-4.500*think-6.500*sipping+nod+.5*w(5.300))}
