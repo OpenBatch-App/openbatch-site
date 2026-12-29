@@ -1,7 +1,7 @@
 /* Technology page, "Four ways on-site production could be set up": one jobsite that rearranges itself. The road and the slab stay where
    they are; the plant changes. Every machine has a place it comes from and a number from 0 (gone) to 1 (in place).
    These are proposals to compare, not services on offer, and the drawing shows no sizes, outputs or results. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,random,show,at,words,own,defs,find,people,stand,land,turf,fir,truck,silo,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,random,show,at,words,own,defs,find,people,stand,land,turf,fir,truck,silo,slabBase,forms,floatArt,reduce,clock,tween,roll,TIP,RIDE}from'./kit.js';
 const P='yp',W=1320,H=430,X0=930,X1=1214,SF=392,SB=342,SD=38,{rr,rnd}=random(63);
 
 /* ---------- machines, each drawn round its own middle on the ground ---------- */
@@ -25,16 +25,16 @@ const far=`<path d="M-54 0H60V-26H-54z" fill="#A9B8B0"/><path d="M-54 -26l8 -9H5
 /* ---------- which machines each set-up uses: [name, art, x, y, size, from x, from y, how it arrives] ---------- */
 const M=[
  ['far',far,520,318,1,0,0,'fade',[3]],
- ['s0',silo(50,176),56,366,1,0,0,'rise',[2]],['s1',silo(50,176),110,366,1,0,0,'rise',[2]],['s2',silo(50,176),164,366,1,0,0,'rise',[2]],['s3',silo(50,176),218,366,1,0,0,'rise',[2]],
- ['tower',tower,380,372,1,0,0,'rise',[2]],['bt',belt(172,152,'b0'),636,360,1,0,0,'grow',[2],-1],
+ ['s0',silo(50,176),34,350,1.4,0,0,'rise',[2]],['s1',silo(50,176),108,350,1.4,0,0,'rise',[2]],['s2',silo(50,176),182,350,1.4,0,0,'rise',[2]],['s3',silo(50,176),256,350,1.4,0,0,'rise',[2]],
+ ['tower',tower,380,350,1.5,0,0,'rise',[2]],['bt',belt(150,268,'b0'),640,356,1,0,0,'grow',[2],-1],
  ['h1',heap(128,58,'#9A8F78','#C9BFA4'),650,372,1,0,0,'rise',[2]],['h2',heap(104,46,'#7B8488','#AAB3B5'),548,378,1,0,0,'rise',[2]],
- ['fence',fence,96,352,1,0,0,'fade',[1]],
- ['cab',cabin,150,374,1,-420,0,'slide',[1]],['ms',silo(46,128),252,374,1,0,0,'rise',[1]],['un',unit,388,376,1.05,0,-430,'slide',[1]],['dr',drumBox,388,316,1.05,0,-430,'slide',[1]],['mb',belt(182,88,'b1'),630,352,1,0,0,'grow',[1],-1],['bn',bin('#B9AE90','#DDD3B8'),620,378,.96,0,-430,'slide',[1]],
- ['plant',K.plant(0),262,384,1.02,-620,0,'slide',[0,3]],
+ ['fence',fence,880,340,1,0,0,'fade',[1]],
+ ['cab',cabin,800,352,1.6,420,0,'slide',[1]],['ms',silo(46,128),72,350,1.8,0,0,'rise',[1]],['bn',bin('#B9AE90','#DDD3B8'),206,356,1.4,0,-430,'slide',[1]],['mb',belt(172,118,'b1'),214,330,1,0,0,'grow',[1]],['dr',drumBox,432,268,1.5,0,-430,'slide',[1]],['md',belt(166,92,'b2'),496,340,1,0,0,'grow',[1]],['un',unit,432,358,1.5,0,-430,'slide',[1]],
+ ['plant',K.plant(0),318,384,1.78,-620,0,'slide',[0,3]],
  ['k0',K.sack(0,0),54,392,.8,0,-430,'slide',[0]],['k1',K.sack(0,0),122,396,.8,0,-430,'slide',[0]],
- ['bug',`<g transform="scale(.94)">${K.buggy}</g>`,0,0,1,0,0,'own',[0,1,3]],
- ['t0',truck(0),350,394,1.12,-700,0,'slide',[2]],['t1',truck(1),776,398,1.2,-1100,0,'slide',[2],-1],
- ['t2',truck(2,0),776,398,1.2,-1100,0,'slide',[3],-1],['ft',footing,612,402,1,0,0,'rise',[3]]];
+ ['bug',`<g transform="scale(1.63)">${K.buggy}</g>${figure('pc',1,{hat:1,glove:'glove',skin:'s2',beard:1,pants:'navy',hair:'#17110E'})}`,0,0,1,0,0,'own',[0,1,3]],
+ ['t0',truck(0),209,360,1,-700,0,'slide',[2],-1],['t1',truck(1),648,376,1.1,-1100,0,'slide',[2],-1],
+ ['t2',truck(2,0),660,368,1.02,-1100,0,'slide',[3],-1],['ft',footing,842,410,1,0,0,'rise',[3]]];
 const by=n=>M.find(m=>m[0]===n);
 const NAME=['Portable','Modular','Industrial','Hybrid'],FOCUS=[330,390,420,560];
 
@@ -47,25 +47,26 @@ export function start(root){
  ${rest}${slabBase(X0,X1,SF,SB,SD,17)}<path id="hs-wet" fill="#A9B1AC"/><path id="hs-lines" stroke="#EEF1EB" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/>${forms(X0,X1,SF,SB,SD)}<path id="hs-drop" d="M928 344Q946 348 954 382H930Q930 362 922 352z" fill="#8F9893"/><path id="hs-pour" fill="#8F9893"/>${g(by('bug'))}
  <g id="hs-hand">${figure('pa',1,{hat:1,glove:'glove',skin:'s3',belt:1,pants:'denim',hair:'#2A1C14'})}</g><g id="hs-flt"></g>${figure('pb',-1,{hat:1,glove:'glove',skin:'s4',boots:'rubber',sleeve:'navy',cut:'long',hair:'#15100E'})}
  ${turf(-20,W+20,421,1.15,5)}<g id="hs-name"><rect id="hs-nr" y="-19" height="38" rx="7" fill="${INK}"/><rect id="hs-nb" x="3" y="-16" height="32" rx="5" fill="none" stroke="${LIME}" stroke-width="1.4" opacity=".75"/><text id="hs-nt" y="6.6" text-anchor="middle" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff"></text></g>`;
- svg.innerHTML=`<defs>${defs(P)}</defs>`+own(P,art);const el=find(svg,P);people(el,['pa','pb']);
+ svg.innerHTML=`<defs>${defs(P)}</defs>`+own(P,art);const el=find(svg,P);people(el,['pa','pb','pc']);
  const S={T:0,cx:FOCUS[0],px:196,nw:120},V=Object.fromEntries(M.map(m=>[m[0],{v:0}]));let shape=3,sel=0,auto=true,left=7,cam=null,want=0;
  const label=i=>{const w=NAME[i].length*11.4+34;el.nt.textContent=NAME[i];el.nt.setAttribute('x',f(w/2));el.nr.setAttribute('width',w);el.nb.setAttribute('width',w-6);S.nw=w};
  function draw(){const T=S.T,w=(s,o=0)=>Math.sin(TAU*T/s+o);
   for(const[n,,x,y,s,dx,dy,how,,flipX]of M){const v=V[n].v,e=el['m-'+n];if(how==='own')continue;show(e,v>.004);if(v<=.004)continue;const q=ease(v);
    let X=x+dx*(1-v),Y=y+dy*(1-ease(v)),sx=s,sy=s,o=1;if(how==='rise')sy=s*Math.max(.01,q);if(how==='fade')o=v;if(how==='grow'){sx=s*Math.max(.02,q);sy=sx}
    e.setAttribute('transform',`translate(${f(X)} ${f(Y)}) scale(${(flipX?-sx:sx).toFixed(3)} ${sy.toFixed(3)})`);e.setAttribute('opacity',o.toFixed(2))}
-  for(const n of['b0','b1'])el[n].setAttribute('stroke-dashoffset',f(-T*26));for(const n of[0,1,2])el['spin'+n].setAttribute('transform',`translate(${f(T*13%24)} 0)`);
+  for(const n of['b0','b1','b2'])el[n].setAttribute('stroke-dashoffset',f(-T*26));for(const n of[0,1,2]){const v=V['t'+n].v,go=v>.01&&v<.99?1:0;if(v>.004)roll(P,n,(n?-1100:-700)*(v-1),T,{go,ext:n?clamp(v*8-7):0,pour:n&&v>.97?1:0,spin:30})}
   /* the industrial trucks load and leave in turn; elsewhere a tracked buggy carries each batch to the slab */
-  const b=V.bug.v,from=sel===1?500:sel===3?425:470,end=sel===3?498:868,k=(T%9)/9,go=ease(clamp((k-.14)/.3)),home=ease(clamp((k-.6)/.32)),x=mix(from,end,go-home),tip=ease(clamp((k-.46)/.05))*ease(clamp((.6-k)/.05));
-  show(el['m-bug'],b>.01);at(el['m-bug'],x-900*(1-ease(b)),404);el.tub.setAttribute('transform',`rotate(${f(44*tip)} 46 -50)`);const full=k>.08&&k<.5;show(el.ld,full);el.tread.setAttribute('stroke-dashoffset',f(-x));
-  const dp=tip*b*(k<.56?1:0);show(el.drop,dp>.3);el.drop.setAttribute('transform',`translate(${f(x-868)} 0)`);
-  show(el.pour,Math.max(V.t1.v,V.t2.v)>.97);el.pour.setAttribute('d',`M922 354Q934 352 938 366L${f(946+w(1.3))} 386H930Q932 368 922 362z`);
+  const b=V.bug.v,from=612,end=sel===3?672:812,k=(T%9)/9,go=ease(clamp((k-.14)/.3)),home=ease(clamp((k-.6)/.32)),x=mix(from,end,go-home),tip=ease(clamp((k-.46)/.05))*ease(clamp((.6-k)/.05));
+  show(el['m-bug'],b>.01);at(el['m-bug'],x-900*(1-ease(b)),404);el.tub.setAttribute('transform',`rotate(${f(48*tip)} ${TIP})`);const full=k>.08&&k<.5;show(el.ld,full);el.tread.setAttribute('stroke-dashoffset',f(-x));
+  {const c=1.63,X=RIDE[0]*c,Y=RIDE[1]*c-GY;pose('pc',{hip:[X,Y+318],lean:5+3*tip,head:2*w(3.9),hf:[X+26,Y+322],hb:[X+22,Y+327],ff:[X+9,Y+GY],fb:[X-9,Y+GY-1]})}
+  const dp=tip*b*(k<.56?1:0);show(el.drop,dp>.3);el.drop.setAttribute('transform',`translate(${f(x-806)} ${sel===3?14:4})`);
+  show(el.pour,Math.max(V.t1.v,V.t2.v)>.97);el.pour.setAttribute('d',`M944 346Q954 348 958 362L${f(964+w(1.3))} 384H948Q950 364 940 354z`);
   /* the crew keeps finishing the same slab */
   const s=.82;el.wet.setAttribute('d',`M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z`);const r=.5-.5*Math.cos(TAU*T/5.4),bl=[mix(1160,1050,r),mix(368,364,r)],hf=[mix(1262,1232,r),mix(312,306,r)],hb=[hf[0]+20,hf[1]-8];
   el.lines.setAttribute('d',times(5,i=>`M${f(1040+i*8)} ${SF-8-i*9}H${f(X1-10+i*7)}`));el.flt.innerHTML=own(P,floatArt([hb[0]+12,hb[1]-5],bl));
   pose('pb',{hip:[mix(1292,1274,r),313],lean:mix(-4,-12,r),head:2,hf,hb,ff:[1272,GY+4],fb:[1300,GY+2]});
   /* someone looks after the plant */
-  const px=[196,212,560,196][sel];S.px+=(px-S.px)*.12;const hx=S.px;stand('pa',hx,{lean:3,head:1.5*w(3.3)-3,hf:[hx+mix(22,34,.5+.5*w(4)),mix(322,296,.5+.5*w(4))],hb:[hx+6,334],hip:[hx,315],ff:[hx+12,GY+8],fb:[hx-11,GY+6]});show(el.hand,true);
+  const px=[172,212,560,172][sel];S.px+=(px-S.px)*.12;const hx=S.px;stand('pa',hx,{lean:3,head:1.5*w(3.3)-3,hf:[hx+mix(22,34,.5+.5*w(4)),mix(322,296,.5+.5*w(4))],hb:[hx+6,334],hip:[hx,315],ff:[hx+12,GY+8],fb:[hx-11,GY+6]});show(el.hand,true);
   const wide=shape>2.4,vh=wide?W/shape:470,vw=wide?W:vh*shape,cx=clamp(wide?W/2:S.cx,vw/2,W-vw/2),x0=cx-vw/2;svg.setAttribute('viewBox',`${f(x0)} ${f(436-vh)} ${f(vw)} ${f(vh)}`);const z=wide?1:1.45;el.name.setAttribute('transform',wide?`translate(${f(x0+W/2-S.nw/2)} ${f(470-vh)})`:`translate(${f(x0+21)} ${f(436-vh+112)}) scale(${z})`)}
 
  const c=clock(view,d=>{S.T+=d;if(auto&&(left-=d)<=0){left=7;pick((sel+1)%4)}},draw);
