@@ -4,7 +4,7 @@
    comparison, which is also what reduced motion shows. Without this script the section reads as plain text.
    Figures, colours and trees come from home-scene/scene.js. All times are made-up sample data. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('glassesScene');if(!K||!root)return;
+const K=window.__obKit,{grip,clasp}=window.__obArt,root=document.getElementById('glassesScene');if(!K||!root)return;
 const {PAL,G,FIG,figure,pose,place}=K;
 const f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p,ease=x=>x*x*(3-2*x);
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -56,7 +56,7 @@ const sides=[...root.querySelectorAll('.sg-side')].map((e,k)=>{const q=s=>e.quer
  for(const c of['water','brc','blade','hub','rest','beam','shot','flash','t1','t2','t3'])o[c]=q('.'+c);o.rings=[...e.querySelectorAll('.rings circle')];return o});
 for(const id of['sg0','sg1','sgw']){const $=s=>root.querySelector('#hs-'+id+s);FIG[id].el={root:$(''),t:$('t'),hd:$('hd'),ab:$('ab'),af:$('af'),lb:$('lb'),lf:$('lf'),hbe:$('hb'),hfe:$('hf'),fbe:$('fb'),ffe:$('ff'),sh:$('sh'),tool:$('tool')}}
 const handle='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';
-FIG.sg0.el.tool.innerHTML=FIG.sg1.el.tool.innerHTML=handle;
+FIG.sg0.el.tool.innerHTML=FIG.sg1.el.tool.innerHTML=handle;clasp(FIG.sg0.el);clasp(FIG.sg1.el);
 /* the concept glasses: a heavier dark frame and a lit lens over the ordinary safety glasses */
 FIG.sg1.el.hd.insertAdjacentHTML('beforeend','<path d="M11.6 -18L4 -18.6L-3 -16.8" fill="none" stroke="#101816" stroke-width="2.6" stroke-linecap="round"/><path d="M4.4 -18.4L11.4 -17.8Q11.4 -13 7.8 -12.8Q4.4 -13 4.4 -18.4z" fill="#BDEB73" stroke="#101816" stroke-width="1.4"/>');
 const capE=root.querySelector('.sg-cap'),clockE=root.querySelector('.sg-clock'),sinceE=root.querySelector('.sg-since'),bar=root.querySelector('.sg-prog i'),btn=root.querySelector('.sg-btn');
@@ -65,7 +65,7 @@ const capE=root.querySelector('.sg-cap'),clockE=root.querySelector('.sg-clock'),
 function work(o,t){
  const id='sg'+o.k,wait=1-ease(clamp((t-FLOAT+.4)/.5)),stop=ease(clamp((t-DONE+.3)/.4)),go=(1-wait)*(1-stop);
  const b=-Math.cos((t-FLOAT)*2*Math.PI/1.9)*go-(1-go)*.8,brush=t>=BROOM;
- const bx=94+18*b,u=.44,p1=along(bx,u-.3),p2=along(bx,u+.3),c=along(bx+5,u),th=brush?7:2;
+ const bx=94+16*b,u=.44,p1=along(bx,u-.3),p2=along(bx,u+.3),c=along(bx+5,u),th=brush?7:2;
  o.blade.setAttribute('d',`M${f(p1[0]-7)} ${f(p1[1])}L${f(p2[0]-5)} ${f(p2[1])}L${f(p2[0]+6)} ${f(p2[1]-th)}L${f(p1[0]+8)} ${f(p1[1]-th-1)}z`);o.blade.setAttribute('fill',brush?'#8A6236':G('steel'));
  o.hub.setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1-(brush?5:0))}l12 -2l-2 -8l-8 1z`);
  const P=[c[0]-2,c[1]-6-(brush?5:0)];
@@ -74,11 +74,11 @@ function work(o,t){
  const away=o.k===0&&t>=WALK;o.rest.style.display=away?'':'none';
  FIG[id].el.root.style.display=away?'none':'';
  if(away){o.rest.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(P[0]-84)} 368`);return P}
- const h=[27+8*b,300-1.5*b],dx=h[0]-P[0],dy=h[1]-P[1],l=Math.hypot(dx,dy),at=q=>[P[0]+dx/l*q,P[1]+dy/l*q],e=at(l+44),g1=at(l-8),g2=at(l+20);
+ const{near:g1,far:g2,end:e}=grip(P,[20+16*b,300]);
  for(const q of FIG[id].el.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(e[0])} ${f(e[1])}`);
- /* the pinch: the near hand leaves the tool for a moment */
+ /* the pinch: the near hand leaves the tool for a moment, and the far hand keeps hold */
  const up=o.k?span(t,GONE,GONE+1.7,.45):0,say=o.k?span(t,FLOAT,FLOAT+1.7,.4):0,look=o.k?span(t,DONE-.1,DONE+1.7,.4):0,hf=[mix(g1[0],36,up),mix(g1[1],272,up)];
- pose(id,{hip:[6*b+2,318+b*b*.8],lean:mix(3,9+5*b,go),head:mix(5,1,go)-8*Math.max(up,say)+4*look,hf,hb:up>.01?[mix(g2[0],g1[0],up*.6),mix(g2[1],g1[1],up*.6)]:g2,ff:[22,GY],fb:[-20,GY-2]});
+ pose(id,{hip:[8*b+1,320+b*b],lean:mix(3,9+5*b,go),head:mix(5,1,go)-8*Math.max(up,say)+4*look,hf,hb:g2,ff:[22,GY],fb:[-20,GY-2]});
  if(o.k){const p=clamp((t-GONE-.45)/1);o.rings.forEach((r,i)=>{const q=clamp(p*1.4-i*.4);r.setAttribute('cx',f(hf[0]+4));r.setAttribute('cy',f(hf[1]-3));r.setAttribute('r',f(4+16*q));r.setAttribute('opacity',q>0&&q<1?f(1-q):0)})}
  return P}
 /* ---------- the walk to the clipboard, and writing ---------- */
