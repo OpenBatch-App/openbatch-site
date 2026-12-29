@@ -42,7 +42,7 @@ function place(f) { const set = (k, on, x, y, z, s, side) => { const e = tags[k]
   const seg = (k, z, a, b, n, word) => { const room = f.px(a, b, z), long = `${word} ${n} min`; set(k, n > 0 && (f.tall ? room > 15 : room > 22), (a + b) / 2, f.tall ? 0 : -.19, z + f.front + .07, f.tall ? `${n} min` : room > long.length * 7.6 + 14 ? long : `${n}`, f.tall && 'translate(calc(-100% - 7px),-50%)') };
   seg('drive', f.za, -f.la, -f.mv - f.wt, +v.drive, 'Drive'); seg('wait', f.za, -f.mv - f.wt, -f.mv, +v.wait, 'Wait'); seg('moveA', f.za, -f.mv, 0, +v.move, 'To the forms'); seg('moveB', f.zb, -f.mv, 0, +v.move, 'To the forms');
   const low = 'translate(-14px,10px)';
-  if (f.tall) { set('waterA', true, -f.la - .1, 5.4, f.za); set('waterB', true, -f.lb - 5.2, 3.6, f.zb) } else { set('waterA', true, -f.la + 1.35, 4.1, f.za, '', 'translate(0,-50%)'); set('waterB', true, -f.lb, -1.12, f.zb + f.front, '', low) }
+  if (f.tall) { set('waterA', true, -f.la - .1, 5.4, f.za); set('waterB', true, -f.lb - 7.6, 3.4, f.zb) } else { set('waterA', true, -f.la + 1.35, 4.1, f.za, '', 'translate(0,-50%)'); set('waterB', true, -f.lb, -1.12, f.zb + f.front, '', low) }
   set('mat', !f.tall, -f.lb - 6.2, -1.12, f.zb + f.front, '', low); set('forms', !f.tall, 1.9, 1.95, f.za - .6) }
 
 /* ---------- playing the run ---------- */
