@@ -48,6 +48,14 @@
     return { diff: x - y, percent: (x - y) / x * 100, note: '' };
   }
 
-  const api = { num, clock, age, day, surplus, crew, carbon };
+  /* Haul distance and the two routes through delivery (A1 to A4), kg CO2e per cubic yard, same recipe both ways.
+     The inputs are CarbonLab's example (carbonlab/compare.js): change them there and here together. Illustrative, not a field result. */
+  const HAUL = { diesel: 10.21, tonMile: .186, mpg: 3.5, load: 8, volume: 100, recipe: 170, tons: 1.87, plantMiles: 30, plantEnergy: 5, siteMiles: 60, siteEnergy: 12, siteGal: .5, moveGal: 40 };
+  function haul(miles, o = HAUL) {
+    const base = o.recipe + o.tons * o.plantMiles * o.tonMile + o.plantEnergy, perMile = 2 * o.diesel / (o.mpg * o.load), site = o.recipe + o.tons * o.siteMiles * o.tonMile + o.siteEnergy + (o.siteGal + o.moveGal / o.volume) * o.diesel, m = num(miles);
+    return { base, perMile, site, tie: (site - base) / perMile, ready: m === null ? null : base + perMile * m };
+  }
+
+  const api = { num, clock, age, day, surplus, crew, carbon, haul, HAUL };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.__obWhySums = api;
 })(typeof window === 'object' ? window : globalThis);
