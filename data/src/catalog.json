@@ -16,7 +16,7 @@
   "Do not state a carbon reduction for OpenBatch or Point Edwards. None is currently claimed.",
   "Do not estimate prices, availability dates or test results that are not listed here. Send the person to the contact page.",
   "Describe planned work and concepts as planned. Phase II has no results yet.",
-  "Do not describe one placement as proof that the mix suits other projects."
+  "Do not describe the Point Edwards placement as proof that the mix suits other projects."
  ],
  "services": [
   {
@@ -141,11 +141,11 @@
   {
    "id": "faq-real-job",
    "title": "Has this concrete been placed on a real job?",
-   "text": "Yes, once. On October 2, 2026, the team mixed sulfated slag cement concrete beside the pour at Point Edwards Place in Woodway, Washington, and placed {area} of roadway pavement. Whether it repeats across other batches and sites is still an open question.",
+   "text": "Yes. On October 2, 2026, the team mixed sulfated slag cement concrete beside the pour at Point Edwards Place in Woodway, Washington, and placed {area} of roadway pavement. Whether it repeats across other batches and sites is still an open question.",
    "status": "reported",
    "page": "https://openbatch.app/field/#record",
    "evidence": [
-    "Yes, once. On October 2, 2026 the concrete was mixed in a mobile plant beside the pour and placed by the crew."
+    "Yes. On October 2, 2026 the concrete was mixed in a mobile plant beside the pour and placed by the crew."
    ]
   },
   {
@@ -183,7 +183,7 @@
   {
    "id": "faq-finish",
    "title": "How did it finish, and how long did the crew have?",
-   "text": "The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures. Visible bleeding lasted about 90 minutes, and broom finishing took place about 2.5 hours after placement started. These are crew-reported times from one pour at a concrete temperature of about 64 to 65°F (under review).",
+   "text": "The project team reported a longer working time than typical Type IL concrete and familiar finishing, with no chemical admixtures. Visible bleeding lasted about 90 minutes, and broom finishing took place about 2.5 hours after placement started. These are crew-reported times at a concrete temperature of about 64 to 65°F (under review).",
    "status": "reported",
    "page": "https://openbatch.app/field/#worktime",
    "evidence": [
@@ -261,7 +261,7 @@
   {
    "id": "faq-buy",
    "title": "Can I buy it or specify it for my project?",
-   "text": "OpenBatch does not have a concrete product for sale. One placement does not qualify the mix for every use. An owner or contractor who wants to try it can propose a field placement.",
+   "text": "OpenBatch does not have a concrete product for sale. The mix has not been qualified for general use. An owner or contractor who wants to try it can propose a field placement.",
    "status": "not_offered",
    "page": "https://openbatch.app/get-involved/?for=placement#join",
    "evidence": [
