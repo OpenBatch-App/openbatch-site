@@ -1,7 +1,7 @@
 /* Home, "Help shape the future of concrete": one busy jobsite with six people on it, one for each way to take part. Pressing a person
    opens their card, and opening a card shows who it is for. Everyone keeps working at their own pace; the chosen person does more.
    Illustration only: these are not real people, products or documents. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,show,at,words,own,defs,find,people,stand,land,turf,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,times,show,at,words,own,defs,find,people,stand,land,turf,bag,truck,slabBase,forms,floatArt,reduce,clock,tween,roll}from'./kit.js';
 const P='yc',W=900,H=660;
 /* where each person stands: x, ground y, size, and the middle of the picture when a phone moves in on them */
 const WHO=[{x:112,y:404,s:.95,cx:190},{x:150,y:628,s:1.22,cx:200},{x:758,y:628,s:1.22,cx:724},{x:478,y:596,s:1.22,cx:470},{x:560,y:404,s:.95,cx:540},{x:712,y:404,s:.95,cx:748}];
@@ -27,7 +27,7 @@ export function start(root){
  const view=root.querySelector('.yd-view'),svg=view.querySelector('svg'),items=[...root.querySelectorAll('.yc-list>li')],icons=items.map(e=>e.querySelector('button svg').innerHTML);
  const art=`${land(W,43,[[20,118],[52,86],[318,92],[640,110],[668,80],[878,132]],-260).replace('<path d="M-300 322',beyond+'<path d="M-300 322')}<path d="M-300 420H1200V760H-300z" fill="#75694F" opacity=".22"/><path d="M-20 404Q440 392 940 408V424Q440 410 -20 420z" fill="#8D8673" opacity=".5"/>
  ${plan}${who(0,{d:1,...HAT,skin:'s2',top:'navy',sleeve:'navy',pants:'khaki',cut:'long',hair:'#1D1411'})}
- <g transform="translate(428 402) scale(1.16)">${truck(0)}</g>${who(4,{d:-1,...HAT,glove:0,skin:'s5',top:'teal',sleeve:'teal',pants:'denim',cut:'long',glasses:1,hair:'#8A4F2A'})}
+ <g transform="translate(474 372) scale(.86)">${truck(0)}</g>${who(4,{d:-1,...HAT,glove:0,skin:'s5',top:'teal',sleeve:'teal',pants:'denim',cut:'long',glasses:1,hair:'#8A4F2A'})}
  ${flip}${who(5,{d:1,...HAT,glove:0,skin:'s4',top:'rust',sleeve:'navy',pants:'pants',beard:1,hair:'#17110E'})}
  ${slab}<g id="hs-flt"></g>${who(3,{d:-1,...HAT,skin:'s1',belt:1,boots:'rubber',pants:'denim',hair:'#6B4526'})}
  ${pallet}${who(1,{d:1,...HAT,skin:'s3',pants:'navy',hair:'#2A1C14'})}
@@ -59,7 +59,7 @@ export function start(root){
   /* speaker: turns to the board and talks */
   {const u=.3+.7*a[5],g=w(1.7)*u;stand('cf',0,{lean:2,head:-3+2*w(1.1)*u,hf:[mix(30,52,u),mix(320,290,u)+8*g],hb:[-20,mix(330,316,u)-4*g]});say.forEach((e,i)=>{const o=a[5]*(.35+.65*clamp(w(1.2,-i*1.1)));e.setAttribute('opacity',o.toFixed(2));e.parentNode.setAttribute('transform',`translate(12 254)`)});for(let i=0;i<3;i++)el['n'+i].setAttribute('opacity',a[5]>.5?1:.8)}
   {const x=560+44*w(15),y=mix(96,150,.5+.5*w(11,1));at(el.hook,x,y);el.rope.setAttribute('d',`M0 ${f(24-y)}V-16`)}
-  el.spin0.setAttribute('transform',`translate(${f(T*12%24)} 0)`);
+  roll(P,0,0,T,{spin:22});
   /* a phone moves in on the chosen person */
   const vw0=Math.max(W,H*shape),vw=mix(vw0,Math.max(450,360*shape),S.z),vh=vw/shape,cx=clamp(mix(W/2,S.x,S.z),vw/2-(vw0-W)/2,W-vw/2+(vw0-W)/2),low=WHO[sel].y>500;S.b??=H;const y1=mix(H,S.b,S.z);svg.setAttribute('viewBox',`${f(cx-vw/2)} ${f(y1-vh)} ${f(vw)} ${f(vh)}`)}
 

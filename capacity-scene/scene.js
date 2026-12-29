@@ -4,7 +4,7 @@
    carry no quantities. Figures, colours and trees come from home-scene/scene.js; the timelines use Anime.js 5
    (MIT, start-scene/vendor/). Every chapter also has a finished state, which is all that reduced motion shows. */
 (()=>{
-const K=window.__obKitFirst,root=document.getElementById('capScene'),grid=document.getElementById('capPoints'),home=K&&K.defs;if(!K||!home)return;
+const K=window.__obKit,root=document.getElementById('capScene'),grid=document.getElementById('capPoints'),home=document.querySelector('#homeScene defs');if(!K||!home)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K;
 const TAU=2*Math.PI,GY=398,f=n=>Math.round(n*10)/10;
 let seed=57;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
@@ -12,19 +12,11 @@ const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 /* the kit draws with ids that start hs-; they are renamed here because its own gradients are hidden with the home page */
 const own=s=>s.replaceAll('hs-','dc-');
 
-/* ---------- plant on a trailer, origin at the rear, on the ground ---------- */
-const wheel=(x,r)=>`<circle cx="${x}" cy="${-r}" r="${r}" fill="#171D1B"/><circle cx="${x}" cy="${-r}" r="${r-2.6}" fill="none" stroke="#3A4441" stroke-width="3"/><circle cx="${x}" cy="${-r}" r="${f(r*.52)}" fill="${G('steel')}"/><circle cx="${x}" cy="${-r}" r="${f(r*.17)}" fill="#3B4643"/>`;
-const tractor=`<path d="M-6 -2Q60 -10 126 -3Q134 3 112 5H-6z" fill="url(#hs-cast)"/><path d="M-22 -34H112V-24H-22z" fill="#26302D"/><path d="M44 -28V-86Q45 -98 57 -98H86Q95 -98 98 -90L108 -62L118 -58Q122 -56 122 -50V-22H44z" fill="${G('paint')}"/><path d="M46 -88Q48 -96 57 -96.4H86" stroke="#A9D2C8" stroke-width="1.8" fill="none"/><path d="M64 -62V-86Q64 -89 68 -89H84Q88 -89 90 -84L98 -62z" fill="url(#hs-glass)"/><path d="M60 -92V-26M46 -44H120" stroke="#12332D" stroke-width="1.3" opacity=".7"/><path d="M114 -50h8v10h-8z" fill="#FFF3C4"/><path d="M36 -100h5v66h-5z" fill="${G('steel')}"/>${wheel(-2,16)}${wheel(26,16)}${wheel(98,16)}`;
-const plant=i=>`<g id="hs-u${i}"><path d="M-4 -4Q92 -14 200 -5Q212 3 180 6H-4z" fill="url(#hs-cast)"/><path d="M0 -46H136V-36H0z" fill="#26302D"/><path id="hs-leg${i}" d="M118 -40v36h-6v4h20v-4h-6v-36zM6 -40v36H0v4h20v-4h-6v-36z" fill="#59645F"/>${wheel(42,18)}${wheel(82,18)}
-<path d="M14 -172H110L92 -126H32z" fill="${G('steel')}"/><path d="M110 -172l8 -7L100 -133l-8 7z" fill="#6C7976"/><path d="M14 -172l8 -7h96l-8 7z" fill="#A08F6D"/><path d="M24 -174q14 -11 32 -8t44 4l-3 5z" fill="#CDB98F"/><path d="M14 -172l8 -7h96l-8 7z" fill="none" stroke="#F4F7F5" stroke-width="2.2"/><path d="M38 -168l9 38M62 -168v38M87 -168l-9 38" stroke="#5E6A66" stroke-opacity=".5" stroke-width="1.6"/>
-<g id="hs-sp${i}"><path d="M126 -64L178 -122" stroke="#59645F" stroke-width="24" stroke-linecap="round"/><path d="M125 -67L177 -125" stroke="#AEB9B6" stroke-width="17" stroke-linecap="round"/><path d="M120 -72L172 -130" stroke="#F2F6F5" stroke-width="5" stroke-linecap="round"/><path d="M164 -136h28v17h-28z" fill="#3B4643"/><path d="M170 -119h20l-3 15h-14z" fill="#1C2321"/></g>
-<path d="M0 -126H130V-45H0z" fill="${G('white')}"/><path d="M0 -126l8 -7h130l-8 7z" fill="#FDFDF9"/><path d="M130 -126l8 -7v80l-8 8z" fill="#98A19A"/><path d="M0 -66H130V-45H0z" fill="#A9AFA6" opacity=".5"/><path d="M0 -110H130V-105H0z" fill="#2F665C"/><path d="M42 -126v81M86 -126v81" stroke="#B3B8AE" stroke-width="1.5"/>${times(4,k=>`<path d="M50 ${-94+k*5}h28" stroke="#A3A99F" stroke-width="2"/>`)}${K.logo(11,-95,.2,'#2F665C')}
-<path d="M96 -98h26v30h-26z" fill="#1B2D28"/><path d="M100 -94h18v11h-18z" fill="#0E211D"/><path d="M102 -86l4 -4l4 2l5 -4" stroke="#BDEB73" stroke-width="1.6" fill="none"/><circle cx="104" cy="-75" r="3" fill="#D65A40"/><circle cx="114" cy="-75" r="3.6" fill="#BDEB73"/></g>`;
-
-/* ---------- tracked buggy, origin on the ground under its middle ---------- */
-const buggy=`<path d="M-78 -2Q0 -10 112 -3Q122 4 92 6H-78z" fill="url(#hs-cast)"/><path d="M-58 -26V-88q0 -8 8 -8h-14" stroke="#3B4643" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-54 -48H56V-28H-54z" fill="${G('paint')}"/><path d="M-54 -47H56" stroke="#A9D2C8" stroke-width="1.6"/>
-<g id="hs-tub"><path id="hs-ld" d="M-32 -100Q-8 -116 16 -110T66 -100V-86H-32z" fill="#A8AFA9"/><path d="M-34 -98H56L46 -48H-22z" fill="${G('white')}"/><path d="M56 -98l7 -6l-9 47l-8 9z" fill="#98A19A"/><path d="M-34 -98H56" stroke="#fff" stroke-width="3"/><path d="M-24 -80H-8M28 -80H52" stroke="#B3B8AE" stroke-width="1.6"/>${K.logo(-6,-91,.34,'#2F665C')}</g>
-<rect x="-62" y="-36" width="124" height="36" rx="18" fill="#1C2321"/><path id="hs-tread" d="M-44 -34.5H44A16.5 16.5 0 0 1 44 -1.5H-44A16.5 16.5 0 0 1 -44 -34.5z" fill="none" stroke="#46514D" stroke-width="4.4" stroke-dasharray="6 5"/>${[-43,43].map(x=>`<circle cx="${x}" cy="-18" r="11" fill="${G('steel')}"/><circle cx="${x}" cy="-18" r="4" fill="#59645F"/>`).join('')}${[-18,0,18].map(x=>`<circle cx="${x}" cy="-11" r="5" fill="#59645F"/>`).join('')}`;
+/* ---------- plant, buggy and tow truck are the shared true-scale drawings in scene-kit/kit.js ---------- */
+const A0=window.__obArt,TOW=.95;
+const plant=i=>A0.plantRig(i),buggy=A0.buggyRig();
+/* the same truck chassis as everywhere else, with its deck empty, pulling a plant that rides on its own axle */
+const tractor=i=>{let t=A0.truck('hs-tow'+i,'flat');for(const x of[26,71,116,161,206])t=t.replace(A0.bag(x+5,-52),'');return t.replace(/<path d="M\d+ -51L[^>]*stroke="#D8694A"[^>]*>/g,'')};
 /* status-scene/ draws with the same plant and buggy */
 Object.assign(K,{plant,buggy});
 if(!root||!grid)return;/* the home page only needs the drawings above */
@@ -45,7 +37,7 @@ const slab=`<path d="${quad(X0,X1)}" fill="#A59C85"/>${base}<path d="${times(9,i
 const forms=`<path d="M${X0} ${SF}H${X1}V${SF+12}H${X0}z" fill="url(#hs-form)"/><path d="M${X0} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="1.8"/>${times(5,i=>`<path d="M${X0+20+i*64} ${SF}h6v20h-6z" fill="${G('wood')}"/>`)}`;
 
 const bench=`<path d="M1150 402L1262 393L1282 402L1160 408z" fill="url(#hs-cast)"/><path d="M1152 368h5v33h-5zM1246 368h5v33h-5z" fill="${G('wood')}"/><path d="M1144 362H1259V368H1144z" fill="${G('wood')}"/><path d="M1144 362H1259" stroke="#F0CD9A" stroke-width="1.6"/>${times(4,i=>`<g transform="translate(${1164+i*25} 362) scale(.92)">${K.cylinder()}<g id="hs-lab${i}"><path d="M-6.4 -22h12.8v12h-12.8z" fill="#FFFEF6" stroke="#A7B2AB" stroke-width=".7"/><path d="M-4 -18.4h8M-4 -15h8M-4 -12.4h4" stroke="#2F665C" stroke-width="1.3"/></g></g>`)}`;
-const PINS=[['Cement',472,318],['Mixed concrete',606,186],['Placed pavement',884,300]];
+const PINS=[['Cement',472,318],['Mixed concrete',592,214],['Placed pavement',884,300]];
 const pin=(i,[t,x,y])=>{const w=t.length*8.1+42;return`<g id="hs-pin${i}"><path d="M${x} ${y+4}v${[14,20,58][i]}" stroke="#0E2F28" stroke-width="2"/><circle cx="${x}" cy="${y+[18,24,62][i]}" r="4" fill="#BDEB73" stroke="#0E2F28" stroke-width="2"/><rect x="${f(x-w/2)}" y="${y-22}" width="${f(w)}" height="28" rx="14" fill="#0E2F28"/><circle cx="${f(x-w/2+14)}" cy="${y-8}" r="9" fill="#BDEB73"/><text x="${f(x-w/2+14)}" y="${y-3.6}" text-anchor="middle" fill="#123B32">${i+1}</text><text x="${f(x-w/2+29)}" y="${y-3}" fill="#fff">${t}</text></g>`};
 
 const trees=[];for(let x=-500;x<1700;x+=rr(52,170))if(x<700||x>1360)trees.push(`<g transform="translate(${f(x)} ${f(rr(308,314))})">${K.firArt(rr(64,128),['#5F8A6B','#35594A'])}</g>`);
@@ -54,7 +46,7 @@ const who=(id,d,o)=>`<g id="hs-${id}g">${figure(id,d,o)}</g>`;
 svg.innerHTML=`<defs>${own(home.innerHTML)}<clipPath id="dc-wetc"><path id="dc-wetp"/></clipPath><linearGradient id="dc-sky2" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#6F9DA8"/><stop offset=".5" stop-color="#A9C7C5"/><stop offset=".84" stop-color="#F3E4C3"/><stop offset="1" stop-color="#F6DDB0"/></linearGradient></defs>`+own(`<rect x="-900" y="-500" width="3000" height="840" fill="url(#dc-sky2)"/><g id="hs-l0"><circle cx="20" cy="150" r="230" fill="url(#hs-sun)"/><g id="hs-cl">${times(5,i=>K.cloud(-500+i*520,80+i%2*40,1.1)+K.cloud(-250+i*520,152,.8))}</g>${[-700,0,700,1400].map(x=>`<g transform="translate(${x} 0)">${K.peaks}</g>`).join('')}</g>
 <g id="hs-l1">${times(5,i=>`<g transform="translate(${(i-2)*K.hillP} 0)">${K.hills}</g>`)}</g><g id="hs-l2">${times(4,i=>`<g transform="translate(${(i-1)*K.midP} 0)">${K.midBase}${K.mids.map(m=>m[1]).join('')}</g>`)}</g><rect x="-900" y="244" width="3000" height="74" fill="url(#hs-mist)"/>
 ${campus}${trees.join('')}<path d="M-900 306H2100V470H-900z" fill="url(#hs-gnd)"/><path d="M-900 319H2100V338H-900z" fill="#9C9078" opacity=".7"/><path d="M-900 324H2100M-900 333H2100" stroke="#7D735F" stroke-width="2.4" opacity=".45"/>${pebbles}
-${[2,1,0].map(i=>`<g id="hs-tr${i}">${tractor}</g>${plant(i)}`).join('')}<path id="hs-pour" fill="#9DA59F"/>
+${[2,1,0].map(i=>`<g id="hs-tr${i}"><g transform="scale(${TOW})">${tractor(i)}</g></g>`).join('')}${[2,1,0].map(i=>A0.plantRig(i,{axle:1})).join('')}<path id="hs-pour" fill="#9DA59F"/>
 ${who('dm',-1,{hat:1,skin:'s3',boots:'rubber',glove:'glove',belt:1,hair:'#2A1C14'})}${slab}<path id="hs-rk1" stroke="#EAF0EE" stroke-width="3" stroke-linecap="round"/><path id="hs-rk2" fill="#3B4643"/>
 <g id="hs-bug">${buggy}</g><path id="hs-dump" fill="#9DA59F"/>${who('do',1,{hat:1,skin:'s2',glove:'glove',pants:'navy',beard:1,hair:'#17110E'})}${forms}
 <g transform="translate(440 122) scale(.7)">${K.sack(0,398)}</g>${bench}${who('dt',1,{hat:1,skin:'s5',top:'rust',sleeve:'teal',pants:'khaki',glove:'nitrile',glasses:1,hair:'#7A4A2A',cut:'long'})}${who('de',-1,{hat:1,skin:'s4',sleeve:'navy',pants:'denim',hair:'#15100E'})}
@@ -74,7 +66,7 @@ const c1=`${T(4,15,'Concrete needed each day','class="b"')}${DAY.map((v,i)=>`<re
 ${T(4,168,'Example schedule, day by day','class="m"')}${LV.map((l,k)=>`<g class="lv${k}"${k<2?' data-off':''}><path d="M4 ${ly(k)}H262" stroke="#123B32" stroke-width="2" stroke-dasharray="6 4"/>${T(268,ly(k)+4.5,k?`${k+1} plants`:'1 plant','class="b"')}</g>`).join('')}<g class="pk">${T(f(bx(peak)+8.5),f(BY-7),'peak','text-anchor="middle" transform="rotate(-90 '+f(bx(peak)+8.5)+' '+(BY-7)+') translate(22 4.4)" fill="#fff"')}</g>`;
 /* 2: the same working time, spent two ways */
 const c2=(()=>{const w=[14,316],y1=57,y2=134,bar=(y,a,b,c,k)=>`<path class="${k}" d="M${a} ${y}H${b}" stroke="${c}" stroke-width="18"/>`;
- const truck=`<path d="M0 -5H32V-2H0z" fill="#3B4643"/><path d="M1 -13L8 -22L26 -19L30 -10L22 -5L6 -5z" fill="#F4F5EF" stroke="#8B958F"/><path d="M9 -21L14 -5M19 -20L24 -6" stroke="#2F665C" stroke-width="2.6"/><path d="M33 -17h8l5 7v8H33z" fill="#2F665C"/><path d="M36 -15h4l3 5h-7z" fill="#CFE2DF"/>${[7,16,40].map(x=>`<circle cx="${x}" r="4" fill="#1C2321"/><circle cx="${x}" r="1.5" fill="#C9D0CC"/>`).join('')}`;
+ const truck=`<g transform="translate(0 4) scale(.115)">${A0.truckIcon()}</g>`;
  return`${T(4,15,'Hauled from a distant plant','class="b"')}${drop(10,y1-19,'d1')}${T(20,y1-16,'water in','class="d1" fill="#2B6F90"')}<path d="M${w[0]-4} ${y1}H${w[1]+2}" stroke="#E3E5DC" stroke-width="18" stroke-linecap="round"/>${bar(y1,w[0],190,'#A9B1AB','r1')}${bar(y1,190,w[1],'#4E8F2E','g1')}${T(100,y1+4.5,'on the road','text-anchor="middle" class="r1t" fill="#182523"')}${T(254,y1+4.5,'left to place','text-anchor="middle" class="g1t" fill="#fff"')}<g class="tk" transform="translate(140 ${y1-13})">${truck}</g>
  <path d="M4 81H326" stroke="#D3D7CE"/><g class="l2">${T(4,100,'Batched beside the pour','class="b"')}${drop(10,y2-18,'d2')}${T(20,y2-15,'water in','class="d2" fill="#2B6F90"')}<path d="M${w[0]-4} ${y2}H${w[1]+2}" stroke="#E3E5DC" stroke-width="18" stroke-linecap="round"/>${bar(y2,w[0],26,'#A9B1AB','r2')}${bar(y2,26,w[1],'#4E8F2E','g2')}${T(171,y2+4.5,'left to place','text-anchor="middle" class="g2t" fill="#fff"')}</g>${T(4,168,'Bars show working time, not to scale','class="m"')}`})();
 /* 3: each state includes the one before it. Equal blocks, because no quantities are shown */
@@ -90,32 +82,33 @@ const c4=`<path d="M4 4H326V172H4z" fill="#FFFEF8" stroke="#8B958F"/><path d="M4
 <g class="r2">${T(14,144,'Test','class="b"')}${T(14,160,'records','class="b"')}</g>${[['Slump',104],['Air',182],['Strength',240]].map(([t,x],i)=>`${tick(x,147,'tk'+i)}<g class="tt${i}">${T(x+13,151.4,t)}</g>`).join('')}`;
 
 /* ---------- four chapters ---------- */
-const UX=[-20,196,412],OFF=-900,BUG=[618,700];
+const UX=[-154,126,406],OFF=-1100,BUG=[566,694];
 /* px: plants, sp: chutes out, tr: tow trucks, bug/tub/ld/pour/dump: the buggy, fill: slab, pins and labels */
 const ALL={u0:0,u1:0,u2:0,s0:1,s1:1,s2:1,t0:1500,t1:1500,t2:1500,bug:BUG[0],tub:0,ld:1,pour:0,dump:0,fill:X0,heap:0,pin0:0,pin1:0,pin2:0,lab:4,mw:0};
 const CH=[
- {ms:9400,cam:[-40,930],card:c1,text:'A big project’s demand rises and falls. Mobile plants would be added until they can cover the busiest day.',from:{u0:OFF,u1:OFF,u2:OFF-150,s0:0,s1:0,s2:0,t0:0,t1:0,t2:0,ld:0,lab:0},to:{ld:0,lab:0}},
- {ms:9200,cam:[400,960],card:c2,text:'Working time starts when water goes in. Batched beside the pour, almost none of it would be spent on the road.',from:{ld:0,lab:0,fill:X0},to:{ld:0,lab:0,fill:850,heap:1,bug:BUG[1]}},
- {ms:8200,cam:[400,980],card:c3,text:'Each batch would get its own record in three states you can check. No reduction is claimed here.',from:{ld:0,fill:850,lab:0},to:{ld:0,fill:930,heap:1,pin0:1,pin1:1,pin2:1,lab:0,bug:BUG[1]}},
+ {ms:9400,cam:[-250,930],card:c1,text:'A big project’s demand rises and falls. Mobile plants would be added until they can cover the busiest day.',from:{u0:OFF,u1:OFF,u2:OFF-150,s0:0,s1:0,s2:0,t0:0,t1:0,t2:0,ld:0,lab:0},to:{ld:0,lab:0}},
+ {ms:9200,cam:[330,960],card:c2,text:'Working time starts when water goes in. Batched beside the pour, almost none of it would be spent on the road.',from:{ld:0,lab:0,fill:X0},to:{ld:0,lab:0,fill:850,heap:1,bug:BUG[1]}},
+ {ms:8200,cam:[330,980],card:c3,text:'Each batch would get its own record in three states you can check. No reduction is claimed here.',from:{ld:0,fill:850,lab:0},to:{ld:0,fill:930,heap:1,pin0:1,pin1:1,pin2:1,lab:0,bug:BUG[1]}},
  {ms:9000,cam:[1010,1390],card:c4,text:'Where the materials came from, how water was corrected and how the concrete tested would sit in one record.',from:{ld:0,fill:X1,lab:0},to:{ld:0,fill:X1}}];
 const S={...ALL,...CH[0].to,cx:0,cw:900};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let W=0,H=0,cur=0,A=null,tl=null,all=true,done=false,held=false,seen=false,started=false,clock=0,prev=0,raf=0;
-const goal=()=>{const r=W/H||1.9,[a,b]=cur||r>1.6?CH[cur].cam:[-40,670],w=Math.max(b-a,r*(cur===3?170:cur?272:300));return{cx:(a+b)/2,cw:w}};
+const goal=()=>{const r=W/H||1.9,[a,b]=cur||r>1.6?CH[cur].cam:[-250,670],w=Math.max(b-a,r*(cur===3?170:cur?272:300));return{cx:(a+b)/2,cw:w}};
 const stream=(x,y0,y1,w,t)=>`M${f(x-w)} ${y0}Q${f(x-w-1.5+Math.sin(t*19))} ${(y0+y1)/2} ${f(x-w*1.4)} ${y1}H${f(x+w*1.4)}Q${f(x+w+1.5+Math.sin(t*23))} ${(y0+y1)/2} ${f(x+w)} ${y0}z`;
 const man=(id,x,y,p)=>{el[id+'g'].setAttribute('transform',`translate(${f(x)} ${f(y)}) scale(${SC}) translate(0 ${-GY})`);pose(id,p)};
+const show2=(e,v)=>{e.style.display=v?'':'none'};
 function draw(){
  if(!W)return;const r=W/H,h=S.cw/r,x0=S.cx-S.cw/2,t=reduce.matches?0:clock,n=Math.sin(TAU*t/3.4),m=Math.sin(TAU*t/4.3+1),off=S.cx-430;
  svg.setAttribute('viewBox',`${f(x0)} ${f(420-h)} ${f(S.cw)} ${f(h)}`);
  place(el.l0,off*.8,0);place(el.l1,off*.55,0);place(el.l2,off*.3,0);place(el.cl,(t*2.4)%520-260,0);
- for(let i=0;i<3;i++){const x=UX[i]+S['u'+i],s=S['s'+i];place(el['u'+i],x,330+(s<.02?Math.sin(x*.09)*.7:0));el['sp'+i].setAttribute('transform',`translate(122 -62) scale(${f(35+65*s)/100}) translate(-122 62)`);el['leg'+i].setAttribute('opacity',s>.05?1:0);place(el['tr'+i],x+152+S['t'+i],330)}
+ for(let i=0;i<3;i++){const x=UX[i]+S['u'+i],s=S['s'+i];place(el['u'+i],x,330+(s<.02?Math.sin(x*.09)*.7:0));el['sp'+i].setAttribute('transform',`translate(112 -31) scale(${f(30+70*s)/100}) translate(-112 31)`);el['leg'+i].setAttribute('opacity',s>.05?1:0);{const d=S['t'+i],X=x+176+d;el['tr'+i].setAttribute('transform','translate(0 328)');show2(el['tr'+i],d<1490&&X<1700);if(d<1490)A0.drive('dc-tow'+i,X/TOW,t,{go:Math.abs(S['u'+i])>1||d>1?1:0,load:.2})}}
  /* crane */
  {const x=1330+26*Math.sin(TAU*t/15),y=176+10*Math.sin(TAU*t/11);el.rope.setAttribute('d',`M${f(x)} 98V${f(y-16)}L${f(x-22)} ${f(y)}M${f(x)} ${f(y-16)}L${f(x+22)} ${f(y)}`);el.rope.setAttribute('fill','none');el.beam.setAttribute('d',`M${f(x-28)} ${f(y)}h56`)}
  /* buggy and operator */
- const b=S.bug;place(el.bug,b,362);el.bug.setAttribute('transform',`translate(${f(b)} 362) scale(.8)`);el.tread.setAttribute('stroke-dashoffset',f(-b));
- el.tub.setAttribute('transform',`rotate(${f(S.tub)} 46 -50)`);place(el.ld,0,(1-S.ld)*17);el.ld.setAttribute('opacity',S.ld>.03?1:0);
- el.pour.setAttribute('d',S.pour>.02?stream(594,224,286,5*S.pour,t):'');el.dump.setAttribute('d',S.dump>.02?`M${f(b+44)} 303Q${f(b+66)} 312 ${f(b+73)} 366h${f(18*S.dump)}Q${f(b+82)} 308 ${f(b+56)} 293z`:'');
- {const st=Math.sin(b*.16),l=S.tub*.12;man('do',b-78,366,{hip:[0,317],lean:8+l,head:-2+m,hf:[44,309-S.tub*.1],hb:[42,313],ff:[8+15*st,GY-Math.max(0,Math.cos(b*.16))*4],fb:[-8-15*st,GY-Math.max(0,-Math.cos(b*.16))*4]})}
+ const b=S.bug;place(el.bug,b,362);el.bug.setAttribute('transform',`translate(${f(b)} 362) scale(.86)`);el.tread.setAttribute('stroke-dashoffset',f(-b));
+ el.tub.setAttribute('transform',`rotate(${f(S.tub)} ${A0.TIP})`);place(el.ld,0,(1-S.ld)*17);el.ld.setAttribute('opacity',S.ld>.03?1:0);
+ el.pour.setAttribute('d',S.pour>.02?stream(592,256,298,4.4*S.pour,t):'');el.dump.setAttribute('d',S.dump>.02?`M${f(b+68)} 326Q${f(b+82)} 330 ${f(b+86)} 372h${f(16*S.dump)}Q${f(b+96)} 326 ${f(b+80)} 318z`:'');
+ {const l=S.tub*.12;/* he rides on the platform at the back, hands on the controls */man('do',b-83,345,{hip:[0,318],lean:6+l,head:-2+m,hf:[24,320-S.tub*.1],hb:[22,325],ff:[8,GY],fb:[-8,GY-1]})}
  /* slab */
  const x=S.fill,wet=x>X0+1;el.wet.setAttribute('d',wet?`M${X0} ${SF}H${f(x)}Q${f(x+20)} ${(SF+SB)/2} ${f(x+SD)} ${SB}H${X0+SD}z`:'');el.wetp.setAttribute('d',quad(X0,Math.max(X0+.1,x)));
  const k=S.heap*(x<X1-4?1:0);for(const[e,q]of[['heap',1],['heap2',.72]])el[e].setAttribute('d',k>.02?`M${f(X0+4+22*(1-q))} ${f(SF-10-5*(1-q))}Q${X0+24} ${f(SF-22-20*k*q)} ${X0+48} ${f(SF-28-16*k*q)}T${f(X0+94-22*(1-q))} ${f(SF-14-6*(1-q))}Q${X0+52} ${SF-4} ${f(X0+4+22*(1-q))} ${f(SF-10-5*(1-q))}z`:'');
