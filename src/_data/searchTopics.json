@@ -17,6 +17,7 @@
   "icon": "<path d=\"M9 3l6 0\"/><path d=\"M10 9l4 0\"/><path d=\"M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6\"/>",
   "topics": [
    {"q": "Roadways", "url": "/roadways/", "page": "Low-carbon concrete roadways"},
+   {"q": "On-site mixing", "url": "/why-openbatch/", "page": "Why mix concrete beside the pour?"},
    {"q": "Slag cement", "url": "/research/binders/sulfated-slag/", "page": "Sulfated slag at Point Edwards"},
    {"q": "SCM", "url": "/open-scm/", "page": "OpenSCM: take a material to the field"},
    {"q": "Fly ash", "url": "/open-scm/coal-ash/", "page": "Fly ash and harvested coal ash"},

@@ -248,6 +248,8 @@ function mount(svg,o={}){
  for(const id in FIG)F[id]={d:FIG[id].d,el:{root:$(id),t:$(id+'t'),hd:$(id+'hd'),ab:$(id+'ab'),af:$(id+'af'),lb:$(id+'lb'),lf:$(id+'lf'),hbe:$(id+'hb'),hfe:$(id+'hf'),fbe:$(id+'fb'),ffe:$(id+'ff'),sh:$(id+'sh'),tool:$(id+'tool')}};
  for(const id of['a1','b1','c1','d1','e4','f1','g1','h1','h2']){F[id].el.tool.innerHTML=handset;F[id].el.root.insertAdjacentHTML('beforeend','<circle fill="none" stroke="#BDEB73" stroke-width="3" opacity="0"/>');F[id].ring=F[id].el.root.lastElementChild}
  for(const[id,a,b]of[['e1','#6C7976','#EAF0EE'],['e3',PAL.wood[2],PAL.wood[0]],['c2',PAL.wood[2],PAL.wood[0]]])F[id].el.tool.innerHTML=`<path fill="none" stroke="${a}" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="${b}" stroke-width="2" stroke-linecap="round"/>`+(id==='c2'?`<g><path d="M-3 -9L5 9" stroke="#26302D" stroke-width="5" stroke-linecap="round"/><path d="M-6 -8l-3 7M-3 -2l-3 7M0 4l-3 7" stroke="#26302D" stroke-width="2.4" stroke-linecap="round"/></g>`:'');
+ /* the handle passes under both hands */
+ for(const id of['e1','e3','c2']){const q=F[id].el;q.hbe.innerHTML=q.hfe.innerHTML;q.tool.after(q.hbe)}
  const pcs=LAY.map(([k,v,p])=>[k,v,p,[...e(k).children].filter(q=>q.classList.contains('fg-pc')).map(q=>[+q.dataset.x,q])]);
  const sheen=$('sheen'),bleed=$('bleed');
  /* hip, lean and head angle, two hands and two feet */
@@ -257,10 +259,11 @@ function mount(svg,o={}){
   arm(sb,p.hb,q.ab,q.hbe);arm(sf,p.hf,q.af,q.hfe);
   const leg=(h,t,g,b)=>{const an=[t[0]-1*d,t[1]-10],[kn,a2]=bend(h,an,37,35,d);setLimb(g,[h,kn,a2],[8.6,7,5.4]);place(b,t[0],t[1],0)};
   leg(at(-3,2),p.fb,q.lb,q.fbe);leg(at(3,2),p.ff,q.lf,q.ffe);place(q.sh,(p.fb[0]+p.ff[0])/2,Math.max(p.fb[1],p.ff[1]),0)}
- /* a finisher with a long-handled tool: its head rests on the slab at T */
- function reach(id,x,b,T,tail=50){const d=F[id].d,h=[x+d*(30+11*b),296-1.5*b],dx=h[0]-T[0],dy=h[1]-T[1],n=Math.hypot(dx,dy),at=q=>[T[0]+dx/n*q,T[1]+dy/n*q],g=at(n+tail),tl=F[id].el.tool.children;
+ /* a finisher with a long-handled tool: its head rests on the slab at T, the near hand is by the ribs and the far one a forearm further down.
+    b runs from -1 (drawn in) to 1 (pushed out). The tool head T has to travel 16 each way with it, or the handle would change length */
+ function reach(id,x,b,T){const d=F[id].d,h=[x+d*(19+16*b),300],dx=h[0]-T[0],dy=h[1]-T[1],n=Math.hypot(dx,dy),at=q=>[T[0]+dx/n*q,T[1]+dy/n*q],g=at(n+9),tl=F[id].el.tool.children;
   for(let i=0;i<2;i++)tl[i].setAttribute('d',`M${f(T[0])} ${f(T[1])}L${f(g[0])} ${f(g[1])}`);if(tl[2])place(tl[2],T[0],T[1],0);
-  pose(id,{hip:[x+d*7*b,319+1.4*b*b],lean:d*(9+6*b),head:d*4,hf:at(n-8),hb:at(n+20),ff:[x+d*22,GY],fb:[x-d*20,GY-2]})}
+  pose(id,{hip:[x+d*8*b,320+b*b],lean:d*(12+6*b),head:d*2,hf:h,hb:at(n-29),ff:[x+d*22,GY],fb:[x-d*20,GY-2]})}
  function blade(k,x,u,half,w){const a=along(x,u-half),b=along(x,u+half),c=along(x+2,u);set(k,'d',`M${f(a[0]-w)} ${f(a[1])}L${f(b[0]-w*.75)} ${f(b[1])}L${f(b[0]+w*.8)} ${f(b[1]-2)}L${f(a[0]+w*1.1)} ${f(a[1]-3)}z`);set(k+'h','d',`M${f(c[0]-6)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);return[c[0],c[1]-6]}
  /* someone recording: one hand holds the phone, the other taps it */
  function record(id,x,u,taps,sway=0,look=0){const d=F[id].d,q=F[id].el;let hit=0,ring=2;for(const t of taps){const p=u-t;if(p>-.35&&p<.35)hit=1-Math.abs(p)/.35;if(p>=0&&p<.9)ring=p/.9}
@@ -290,7 +293,7 @@ function mount(svg,o={}){
   set('fall','d',`M${f(cx-6)} 324L${f(cx+6)} 330Q${f(cx+12+q)} 338 ${f(cx+11+q)} 354H${f(cx-11+q)}Q${f(cx-6)} 340 ${f(cx-6)} 324z`);
   const far=K([[0,-70],[3.4,-70],[7.8,96,'lin'],[12,96]],u);set('fill','d',quad(-90,far));const gone=1-clamp((u-11.2)/.6);set('fresh','opacity',f(gone*10)/10);
   const h=K([[0,0],[3.3,0],[4.4,20],[7.4,18],[9,2]],u);set('pile','opacity',h>1?1:0);set('pile','d',`M${f(cx-38)} 356Q${f(cx-16)} ${f(352-h*1.2)} ${f(cx+4)} ${f(352-h)}T${f(cx+46)} 358Q${f(cx)} 366 ${f(cx-38)} 356z`);
-  const r=w(2.3),k=clamp((u-3.6)*2)*clamp((9.4-u)*2),T=along(mix(28,2+14*r,k),.36);reach('c2',76,-r*.8*k,[T[0],T[1]-3],26);
+  const r=w(2.3),k=clamp((u-3.6)*2)*clamp((9.4-u)*2),T=along(4+16*r*k,.36);reach('c2',76,-r*k,[T[0],T[1]-3]);
   record('c1',164,u,TAPS[2],w(3),u<2?11:0)},
  (u,now,w)=>{/* slump: lift the cone, let it settle, measure */
   const up=K([[0,0],[.9,0],[1.9,30],[2.7,30],[3.2,30],[11,30],[11.8,0]],u),sx=K([[0,0],[1.9,0],[2.7,34],[11,34],[11.8,0]],u),low=K([[0,0],[1.9,0],[2.7,30],[11,30],[11.8,0]],u),sag=K([[0,0],[1.75,0],[3,1,'out'],[11,1],[11.7,0]],u);
@@ -303,9 +306,9 @@ function mount(svg,o={}){
   set('needle','d',`M138 332L${f(138+11*Math.sin(.9*clamp((u-4)/1.2)*clamp((11-u))-.6+.05*w(.5)))} ${f(332-11*Math.cos(.9*clamp((u-4)/1.2)*clamp((11-u))-.6))}`);
   record('d1',-66,u,TAPS[3],w(3.2))},
  (u,now,w)=>{/* finishing */
-  const b=w(4),x=-98+30*b,a=along(x,.12),c=along(x,.8);reach('e1',-216,b,blade('bl1',x,.46,.34,7));set('trk','d',`M${f(a[0]-90)} ${f(a[1])}L${f(c[0]-90)} ${f(c[1])}L${f(c[0]-4)} ${f(c[1])}L${f(a[0]-4)} ${f(a[1])}z`);
+  const b=w(4),x=-98+16*b,a=along(x,.12),c=along(x,.8);reach('e1',-216,b,blade('bl1',x,.46,.34,7));set('trk','d',`M${f(a[0]-90)} ${f(a[1])}L${f(c[0]-90)} ${f(c[1])}L${f(c[0]-4)} ${f(c[1])}L${f(a[0]-4)} ${f(a[1])}z`);
   const s=w(1.7),q=26+13*s;place(e('etl'),q,369,0);pose('e2',{hip:[-32+5*s,361],lean:43+4*s,head:-8,hf:[q-2,358],hb:[q+7,358],ff:[-8,GY],fb:[-76,GY-1]});
-  const g=w(3.2,1);reach('e3',206,g,blade('bl2',122-24*g,.5,.3,6));F.e4.el.root.setAttribute('transform','translate(66 -11) scale(.8)');record('e4',0,u,TAPS[4],w(3.3),4)},
+  const g=w(3.2,1);reach('e3',206,g,blade('bl2',122-16*g,.5,.3,6));F.e4.el.root.setAttribute('transform','translate(66 -11) scale(.8)');record('e4',0,u,TAPS[4],w(3.3),4)},
  (u,now,w)=>{/* specimens */
   const i=Math.min(5,Math.floor(Math.max(0,u-.6)/1.4)),v=u-.6-i*1.4,on=u>.6&&u<9.2,beam=on?Math.min(1,v*5)*clamp((1.15-v)*6):0,tx=SPX[i];
   for(let k=0;k<6;k++)set('hi'+k,'opacity',u<11.4&&u>.9+k*1.4?(k===i&&u<9.2?1:.45):0);

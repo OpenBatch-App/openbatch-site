@@ -1,0 +1,30 @@
+{# The two concrete clocks: why-scene/. Used on the home page (cc.full false) and on /why-openbatch/ (cc.full true).
+   The numbers written here are the example the script starts from, so the section reads the same without it. #}
+{% macro dial(k, name, mins) %}<div class="cc-read" data-k="{{ k }}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="cc-ring" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{ 100 - mins / 60 * 100 }}" transform="rotate(-90 22 22)"/><path d="M22 12v10l6 4"/></svg><div><p class="cc-name">{{ name }}</p><p class="cc-min"><b>{{ mins }}</b> min</p><p class="cc-where">At the forms</p></div></div>{% endmacro %}
+<div class="cc{% if cc.full %} cc-full{% endif %}" data-drive="45" data-wait="10" data-move="5">
+ <div class="cc-stage" role="img" aria-label="Illustration of two strips of ground that both end at the same forms. The longer strip is ready-mix: water goes in at a plant, a truck drives to the site, waits and hands over to a buggy. The short strip is on-site mixing: the materials and a mobile plant are already beside the forms, and water goes in just before the concrete is placed. The length of each strip is the age of the concrete. The table gives the same times.">
+  <img class="cc-still" src="/why-scene/still.webp" width="1440" height="662" alt="" loading="lazy" decoding="async">
+  <div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div>
+  <div class="cc-reads" aria-hidden="true">{{ dial("a", "Ready-mix", 60) }}{{ dial("b", "Mixed on site", 5) }}</div>
+ </div>
+ <div class="cc-under"><p>The colored edge is as long as the concrete is old. <span>Illustration, with example times</span></p><button class="cc-play" type="button" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5v11l9-5.5z"/></svg><span>Play the run</span></button></div>
+ <div class="cc-ctl">
+  <div class="cc-in">
+   {% if cc.full %}<div class="cc-sets" role="group" aria-label="Try an example"><button type="button" data-set="45,10,5" aria-pressed="true">Across town</button><button type="button" data-set="10,5,5" aria-pressed="false">Plant down the road</button><button type="button" data-set="45,60,5" aria-pressed="false">Crew isn’t ready</button><button type="button" data-set="90,15,10" aria-pressed="false">Remote site</button></div>{% endif %}
+   <label class="cc-r"><span>Drive from the plant <output data-o="drive">45 minutes</output></span><input type="range" data-in="drive" min="0" max="90" step="5" value="45"></label>
+   <label class="cc-r"><span>Wait until the crew is ready <output data-o="wait">10 minutes</output></span><input type="range" data-in="wait" min="0" max="60" step="5" value="10"></label>
+   {% if cc.full %}<label class="cc-r"><span>Move it to the forms <output data-o="move">5 minutes</output></span><input type="range" data-in="move" min="0" max="20" step="1" value="5"></label>
+   <div class="cc-lim"><label for="ccLimit">Working time your mix allows, if you know it</label><div><input id="ccLimit" data-in="limit" inputmode="numeric" autocomplete="off" aria-describedby="ccErr"><span>minutes from first water</span><button type="button" class="cc-example">Try 120 as an example</button></div><p class="cc-err" id="ccErr" role="status"></p></div>{% endif %}
+  </div>
+  <div class="cc-out">
+   <p class="cc-say" aria-live="polite">Ready-mix reaches the forms 60 minutes after the water goes in. Mixed on site, it’s 5 minutes.</p>
+   {% if cc.full %}<table class="cc-tab"><caption>Minutes since the water went in</caption><thead><tr><th scope="col">Part of the trip</th><th scope="col">Ready-mix</th><th scope="col">Mixed on site</th></tr></thead><tbody>
+    <tr><th scope="row"><i class="k-drive"></i>Drive</th><td data-o="drive">45 minutes</td><td>Before water</td></tr>
+    <tr><th scope="row"><i class="k-wait"></i>Wait</th><td data-o="wait">10 minutes</td><td>Before water</td></tr>
+    <tr><th scope="row"><i class="k-move"></i>To the forms</th><td data-o="move">5 minutes</td><td data-o="move">5 minutes</td></tr>
+    <tr class="sum"><th scope="row">Age at the forms</th><td data-o="ready">60 minutes</td><td data-o="site">5 minutes</td></tr>
+    <tr class="lim"><th scope="row">Working time left</th><td data-o="readyLeft">Add your mix’s time</td><td data-o="siteLeft">Add your mix’s time</td></tr>
+   </tbody></table>{% endif %}
+  </div>
+ </div>
+</div>

@@ -28,7 +28,7 @@ const grad=(id,c,v)=>`<linearGradient id="hs-${id}" ${v||'x1="0" y1=".25" x2="1"
 const G=k=>`url(#hs-${k})`;
 
 /* ---------- people, trees and land come from scene-kit/kit.js ---------- */
-const A=window.__obArt,{FIG,figure,pose,place}=A.people('hs');
+const A=window.__obArt,{FIG,figure,pose,place}=A.people('hs'),{grip,clasp}=A;
 
 /* ---------- landscape ---------- */
 /* a layer is a row of pieces, each a list of [x, art]; pieces out of view are not drawn */
@@ -137,7 +137,7 @@ const $=id=>svg.querySelector('#hs-'+id),el={};
 for(const id in FIG)FIG[id].el={root:$(id),t:$(id+'t'),hd:$(id+'hd'),ab:$(id+'ab'),af:$(id+'af'),lb:$(id+'lb'),lf:$(id+'lf'),hbe:$(id+'hb'),hfe:$(id+'hf'),fbe:$(id+'fb'),ffe:$(id+'ff'),sh:$(id+'sh'),tool:$(id+'tool')};
 /* the loader's near arm passes in front of the pickup's tailgate */
 el.lh.append(FIG.ld.el.af,FIG.ld.el.hfe);
-FIG.m3.el.tool.innerHTML=`<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>`;
+FIG.m3.el.tool.innerHTML=`<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>`;clasp(FIG.m3.el);
 const LAYERS=[['L2',.5],['L3',.8],['L4',1],['L5',1.3]].map(([k,v])=>[v,[...el[k].children].filter(e=>e.classList.contains('hs-pc')).map(e=>[+e.dataset.x,e])]);
 const sheen=svg.querySelector('#hs-sheen');
 el.lumps.setAttribute('clip-path','url(#hs-roughc)');const rough=$('rough');
@@ -174,12 +174,12 @@ function render(t,now){
   const k=.8,o=[B[0]-36-10*s,SB-1],T=(x,y)=>[(x-o[0])/k,(y-o[1])/k];FIG.m2.el.root.setAttribute('transform',`translate(${f(o[0])} ${o[1]}) scale(${k})`);
   pose('m2',{hip:[-1+1.4*wave(.9),-64],lean:54+1.6*wave(.9),head:-14,hf:T(B[0],B[1]-6),hb:T(B[0]-8,B[1]-9),ff:[10,0],fb:[-24,-1]});
   /* bull float: pushed out and drawn back, body weight following */
-  const b=wave(4.6),bx=528+34*b,u=.46,b1=along(bx,u-.34),b2=along(bx,u+.34),c=along(bx+5,u);
+  const b=wave(4.6),bx=528+16*b,u=.46,b1=along(bx,u-.34),b2=along(bx,u+.34),c=along(bx+5,u);
   el.blade.setAttribute('d',`M${f(b1[0]-7)} ${f(b1[1])}L${f(b2[0]-5)} ${f(b2[1])}L${f(b2[0]+6)} ${f(b2[1]-2)}L${f(b1[0]+8)} ${f(b1[1]-3)}z`);el.hub.setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
   el.track.setAttribute('d',`M${f(b1[0]-90)} ${f(b1[1])}L${f(b2[0]-90)} ${f(b2[1])}L${f(b2[0]-4)} ${f(b2[1])}L${f(b1[0]-4)} ${f(b1[1])}z`);
-  const h=[416+11*b,296-1.5*b],P=[c[0]-2,c[1]-6],dx=h[0]-P[0],dy=h[1]-P[1],dl=Math.hypot(dx,dy),at=q=>[P[0]+dx/dl*q,P[1]+dy/dl*q],g1=at(dl-8),g2=at(dl+20),e=at(dl+52),tl=FIG.m3.el.tool.children;
-  for(const q of tl)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(e[0])} ${f(e[1])}`);
-  pose('m3',{hip:[386+7*b,319+1.4*b*b],lean:9+6*b,head:4,hf:g1,hb:g2,ff:[408,GY],fb:[366,GY-2]})}
+  const P=[c[0]-2,c[1]-6],g=grip(P,[405+16*b,300]);
+  for(const q of FIG.m3.el.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(g.end[0])} ${f(g.end[1])}`);
+  pose('m3',{hip:[386+8*b,320+b*b],lean:9+6*b,head:4,hf:g.near,hb:g.far,ff:[408,GY],fb:[366,GY-2]})}
  /* loading the last cylinder; the pickup leaves, wheels turning at road speed */
  const tx=K(DRIVE,w),go=w>3.95&&w<7.3,sp=go?Math.sin(Math.PI*(w-3.95)/3.35):0,bob=.9*sp*wave(.42);
  place(el.tb,tx+ox,404);place(el.tf,tx+ox,404+bob);const wr=(tx-TX0)/24*180/Math.PI%360;el.w1.setAttribute('transform',`rotate(${f(wr)})`);el.w2.setAttribute('transform',`rotate(${f(wr)})`);

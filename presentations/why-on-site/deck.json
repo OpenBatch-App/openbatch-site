@@ -1,0 +1,264 @@
+{
+ "title": "Why on-site concrete production matters",
+ "slides": [
+  {
+   "kind": "cover",
+   "photo": "blendplant",
+   "title": "Why on-site concrete production matters",
+   "lead": "What changes when the crew decides when to add water?",
+   "date": "December 2026",
+   "refs": "FP",
+   "notes": "Ask the audience to picture a morning pour. The materials arrived yesterday, but the forms still need work. What would they want to have waiting on site?"
+  },
+  {
+   "kind": "photo",
+   "photo": "hauling",
+   "title": "The crew can stage materials before mixing",
+   "h1": "A delayed start",
+   "p1": "If the forms need another hour, the materials wait under cover. The crew holds the water until the site is ready.",
+   "hm": "Moisture in real time",
+   "pm": "Whether materials are wet, SSD wet, semi-dry or dry, the Blend Plant monitors aggregate and sand moisture levels in real time and responds with immediate modifications to the water-cement ratio.",
+   "h2": "The trade-off",
+   "p2": "The site needs secure storage, suitable water and a reliable way to load the plant.",
+   "source": "OpenBatch, Production technology and introduction film",
+   "refs": "PIB",
+   "notes": "Ask what has delayed a recent placement. The Blend Plant monitors aggregate and sand moisture in real time and adjusts the water-cement ratio to match. For an island project, compare ferry access with storage capacity. Track damaged inventory, moisture and actual downtime."
+  },
+  {
+   "kind": "photo",
+   "photo": "screeding",
+   "title": "What the crew did at Point Edwards",
+   "h1": "1,860 ft²",
+   "p1": "The project team reported this pavement area in Woodway, Washington, on October 2, 2026.",
+   "h2": "About 2½ hours",
+   "p2": "The crew reported broom finishing that long after placement began. The trial did not measure time saved against ready-mix.",
+   "source": "OpenBatch, Point Edwards Phase I field record",
+   "refs": "F",
+   "notes": "The crew mixed concrete with sulfated slag cement beside the pour and carried it to the forms in buggies. Finishers reported familiar methods. The area is a project report, and the time is a field observation. OpenBatch withdrew the earlier carbon estimate."
+  },
+  {
+   "kind": "pair",
+   "title": "How much working time reaches the forms?",
+   "h1": "60 minutes",
+   "p1": "With a 120-minute working window, 45 minutes on the road and 15 minutes of waiting and handling leave an hour for the crew.",
+   "h2": "115 minutes",
+   "p2": "With the same assumed window, mixing on site and allowing five minutes for handling leaves 115 minutes.",
+   "take": "The example preserves 55 minutes by changing when water enters the mix. Actual workability depends on the mixture and field conditions.",
+   "source": "Illustrative time budget from the OpenBatch research brief. The 120-minute window is an assumption.",
+   "refs": "BT",
+   "notes": "Start both clocks at first water contact. Record discharge, arrival at the forms, finishing milestones and temperatures. Never treat this example as a delivery deadline or a prediction of set time."
+  },
+  {
+   "kind": "photo",
+   "photo": "tipping",
+   "title": "A field trial can start without a spare silo",
+   "h1": "A producer’s constraint",
+   "p1": "A local producer may have a customer for a new binder but no spare silo for a small trial.",
+   "h2": "A trial worth running",
+   "p2": "Stage one material lot separately. Check for segregation and residue, then compare batch accuracy and changeover time.",
+   "source": "OpenBatch, OpenSCM and Production technology",
+   "refs": "OP",
+   "notes": "Ask a producer which constraint actually prevents a trial. Agree on specifications, sampling, cleaning, storage and publication rights before bringing a new binder to the job. The potential savings depend on the existing plant."
+  },
+  {
+   "kind": "photo",
+   "photo": "discharge",
+   "title": "Some mixes leave little time for travel",
+   "h1": "A precedent in bridge work",
+   "p1": "FHWA course notes say latex-modified overlays need mobile mixers, calibrated for the specific mixture.",
+   "h2": "A question for the next trial",
+   "p2": "Can a repair crew finish and start curing a short-window mix before it loses workability?",
+   "source": "FHWA, Portland Cement Concrete, Module G, Lesson 10, slide 57. The photo shows Point Edwards, not a bridge deck.",
+   "refs": "HB",
+   "notes": "Use this as an example of established practice. The equipment photographed here is from Point Edwards. It does not depict a bridge overlay. Early traffic opening requires its own engineering criteria and evidence."
+  },
+  {
+   "kind": "pair",
+   "title": "A peak pour depends on the whole supply chain",
+   "h1": "40 yd³/hour",
+   "p1": "A mobile plant could produce at this assumed rate while it draws on material already on site.",
+   "h2": "25 yd³/hour",
+   "p2": "If deliveries replenish only this much, the crew draws down inventory by 15 yd³ each hour at full output.",
+   "take": "A 60 yd³ reserve would last four hours at that pace. A longer pour needs more supply, a slower pace or backup from a local producer.",
+   "source": "Illustrative capacity model. OpenBatch describes dedicated capacity as a future concept.",
+   "refs": "AB",
+   "notes": "Divide 60 by the difference between 40 and 25. Check sustained rates for water, power, loading and placement. Consider hybrid supply and backup plans. The example does not describe the rated output at Point Edwards."
+  },
+  {
+   "kind": "photo",
+   "photo": "raking",
+   "title": "The last cubic yard can change the order",
+   "h1": "A contractor’s dilemma",
+   "p1": "Order too little and the crew waits for a balance load. Order extra and some fresh concrete may come back.",
+   "h2": "What to count",
+   "p2": "On a 1,000 yd³ job, a 2% allowance adds 20 yd³. Track how much each route installs, recovers or discards.",
+   "source": "NRMCA, Technology in Practice 19, p. 1. The 2% allowance is illustrative.",
+   "refs": "WB",
+   "notes": "Ask whether unused, unmixed material remains suitable for another pour. Record damaged packaging, minimum batch size, returned concrete recovery and disposal. Returned volume alone cannot establish waste."
+  },
+  {
+   "kind": "hero",
+   "title": "What does an hour of waiting cost?",
+   "big": "$1,700",
+   "p1": "One hour for a 20-person crew at an assumed $85 per person per hour, including labor burden.",
+   "p2": "A contractor can count savings only after checking who stood idle, what work the crew could shift and what the site plant cost to run.",
+   "source": "Illustrative labor calculation from the OpenBatch research brief. Phase I has no complete installed-cost comparison.",
+   "refs": "BM",
+   "notes": "Proposed CostLab measure: total attributable cost divided by accepted installed volume. Include mobilization, equipment, quality control, overtime and recovery costs. Check bundled charges. Half an hour in this example represents $850 in labor."
+  },
+  {
+   "kind": "pair",
+   "title": "Binder access can change the comparison",
+   "h1": "248.7 kg CO₂e/yd³",
+   "p1": "The local plant uses the binder it can obtain. Its assumed ingredient impact is 230 kg CO₂e per cubic yard.",
+   "h2": "212.1 kg CO₂e/yd³",
+   "p2": "The mobile plant uses another binder. Its assumed ingredient impact is 170 kg CO₂e per cubic yard.",
+   "take": "Both the recipe and the production route change. To isolate the effect of transport, run the comparison again with the same recipe.",
+   "source": "OpenBatch CarbonLab, illustrative production estimates for 100 yd³, stages A1–A3. No project savings claim.",
+   "refs": "CBE",
+   "notes": "The 36.6 kg CO₂e per yard difference uses rounded model results. It combines ingredient and logistics assumptions. Keep the same specified strength, exposure and service requirements before comparing alternatives."
+  },
+  {
+   "kind": "chart",
+   "title": "Haul distance can reverse the carbon comparison",
+   "h1": "36.5 miles",
+   "p1": "At this one-way haul, the two routes have equal modeled emissions through delivery, with freight to the site held at 60 miles.",
+   "take": "At 15 miles, ready-mix is lower. At 60 miles, mixing on site is lower.",
+   "source": "OpenBatch CarbonLab inputs and EPA 2025 combustion factors. Illustrative 100 yd³ placement, same recipe.",
+   "refs": "CE",
+   "notes": "The fixed plant starts at 185.4346 kg CO₂e/yd³. Add round-trip miles × 10.21 / (3.5 × 8). The site estimate is 212.0582. Equality occurs at 36.5064 miles one way. Vary only ready-mix distance. This simplified model omits upstream fuel and site activities. See the calculation appendix."
+  },
+  {
+   "kind": "pair",
+   "title": "Which emissions belong in the comparison?",
+   "h1": "Production",
+   "p1": "A1–A3 covers raw materials, transport to manufacturing and production. When trucks do the mixing, 30% of the fleet’s fuel counts here by default.",
+   "h2": "Through delivery",
+   "p2": "A1–A4 adds delivery to the site. For concrete mixed beside the pour, count incoming materials and plant movement once.",
+   "take": "For LEED v5 pilot credit MRpc182, check the applicable production benchmark and evidence separately. Delivery savings alone earn no point.",
+   "source": "NSF 1112-26, p. 26. USGBC, LEED v5 pilot credit MRpc182.",
+   "refs": "NL",
+   "notes": "The NSF rule allocates 30% of transit mixing fleet energy to A3 by default. The example applies that share to trip fuel as a proxy and includes the balance once in A4. Check actual declarations. Option 1 requires an eligible innovation and at least 20% lower whole-mix GWP against the applicable benchmark, plus quantity and documentation requirements."
+  },
+  {
+   "kind": "photo",
+   "photo": "controls",
+   "title": "Can we trace a panel back to its batch?",
+   "h1": "At the mixer",
+   "p1": "Link each material lot to the batch ticket, calibration record and water correction. Record which batches fed each panel.",
+   "h2": "Back at the pavement",
+   "p2": "Connect the panel to its specimens and later inspections. At Point Edwards, the strength cylinders contained no fiber, while later panels did.",
+   "source": "OpenBatch, Field Record demonstration and Point Edwards Phase I",
+   "refs": "TF",
+   "notes": "A material passport is proposed. Demonstrate one traceable lot-to-batch-to-panel record first. Then handle several batches in a single panel. The fiber sequence at Point Edwards was observational. It cannot establish a fiber effect."
+  },
+  {
+   "kind": "photo",
+   "photo": "jointing",
+   "title": "Consistency takes more than one pour",
+   "h1": "Across batches",
+   "p1": "Compare actual yield, air content and workability at the same elapsed time. Record the weather and every water adjustment.",
+   "h2": "Across projects",
+   "p2": "Group strength results by test age and curing method. Publish how many independent batches each result represents.",
+   "source": "OpenBatch, Constructability framework and Field Record guide",
+   "refs": "MT",
+   "notes": "Separate independent batches from replicate cylinders. Collect crew feedback with the test results. A record of difficult placements is as valuable as a record of successful ones. Publish uncertainty and the reason for any exclusions."
+  },
+  {
+   "kind": "photo",
+   "photo": "finishing",
+   "title": "What would a fair field trial look like?",
+   "h1": "Hold the mixture constant",
+   "p1": "Compare two delivery routes under similar conditions. Keep strength, exposure and finish requirements the same.",
+   "h2": "Then test material access",
+   "p2": "Change the binder deliberately. Report the combined effect of supply and mixture changes, including any extra labor.",
+   "source": "OpenBatch, proposed research design and Phase II plan",
+   "refs": "BF",
+   "notes": "Phase II proposes cooler weather and changes to the mixture and protection. It can inform field practice but cannot isolate the effect of delivery. Agree on test methods, responsibilities and publication terms before placement."
+  },
+  {
+   "kind": "close",
+   "photo": "completed",
+   "title": "Which placement should we study next?",
+   "h1": "Bring a project where timing, material access or peak demand makes the choice of production method difficult.",
+   "p1": "A producer, crew and testing partner can agree on a comparison and publish what they learn, including where the method falls short.",
+   "link": "openbatch.app/get-involved/",
+   "source": "OpenBatch, research participation and roadway monitoring",
+   "refs": "RB",
+   "notes": "Invite an owner, a producer, a crew and a testing partner to identify one practical constraint. Discuss a common record of timing, installed cost and carbon, then schedule panel inspections. Agree how to share unfavorable findings as well."
+  },
+  {
+   "kind": "pair",
+   "title": "How the 36.5-mile example works",
+   "h1": "Ready-mix",
+   "p1": "Each yard starts at 185.43 kg CO₂e before truck fuel. Assume an 8 yd³ load, 3.5 mpg and 10.21 kg CO₂ per gallon of diesel.",
+   "h2": "On-site batching",
+   "p2": "Each yard totals 212.06 kg CO₂e. This includes 60 miles of material freight and 40 gallons to move the plant, spread across 100 yd³.",
+   "take": "The 26.62 kg difference closes at 0.729 kg per one-way mile, counting the return trip. Different freight or equipment assumptions move the crossover.",
+   "source": "Calculation appendix. CarbonLab example inputs and EPA 2025 GHG Emission Factors Hub, pp. 2 and 4.",
+   "refs": "CE",
+   "notes": "Both routes assume 170 kg CO₂e per yard of ingredients and 1.87 short tons of materials per yard, before water. Fixed plant = 170 + 1.87 × 30 × 0.186 + 5. Site = 170 + 1.87 × 60 × 0.186 + 12 + (0.5 + 40/100) × 10.21. Divide the unrounded difference by (2 × 10.21)/(3.5 × 8). The result is a planning estimate, not a verified life-cycle assessment."
+  }
+ ],
+ "sources": {
+  "F": {
+   "text": "OpenBatch, Point Edwards Place Phase I field record, October 2, 2026.",
+   "url": "https://openbatch.app/field/"
+  },
+  "P": {
+   "text": "OpenBatch, Production technology.",
+   "url": "https://openbatch.app/products/"
+  },
+  "I": {
+   "text": "OpenBatch, introduction film.",
+   "url": "https://openbatch.app/film/"
+  },
+  "C": {
+   "text": "OpenBatch, CarbonLab scenario inputs.",
+   "url": "https://github.com/OpenBatch-App/openbatch-site/blob/main/carbonlab/compare.js"
+  },
+  "O": {
+   "text": "OpenBatch, OpenSCM field trial process.",
+   "url": "https://openbatch.app/open-scm/"
+  },
+  "T": {
+   "text": "OpenBatch, Field Record guide.",
+   "url": "https://openbatch.app/field-record-guide/"
+  },
+  "M": {
+   "text": "OpenBatch, Constructability assessment.",
+   "url": "https://openbatch.app/constructability/"
+  },
+  "W": {
+   "text": "NRMCA, Technology in Practice 19, p. 1.",
+   "url": "https://www.nrmca.org/wp-content/uploads/2020/04/TIP19w.pdf"
+  },
+  "H": {
+   "text": "FHWA, Portland Cement Concrete, Module G, Lesson 10, slide 57.",
+   "url": "https://www.fhwa.dot.gov/pavement/materials/hmec/pubs/module_g/participant_workbook.pdf#page=247"
+  },
+  "E": {
+   "text": "US EPA, GHG Emission Factors Hub, 2025, pp. 2 and 4.",
+   "url": "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf"
+  },
+  "N": {
+   "text": "NSF 1112-26, Concrete PCR, p. 26, A3 fleet allocation.",
+   "url": "https://d2evkimvhatqav.cloudfront.net/documents/PCR-Product-Category-Rules/29263-12.pdf?v=1796216024"
+  },
+  "L": {
+   "text": "USGBC, LEED v5 pilot credit MRpc182, requirements and documentation.",
+   "url": "https://www.usgbc.org/credits/new-construction-core-and-shell-commercial-interiors/v5/mrpc182"
+  },
+  "B": {
+   "text": "OpenBatch, Why on-site concrete production matters, December 28, 2026. Illustrative assumptions and proposed research."
+  },
+  "R": {
+   "text": "OpenBatch, roadway monitoring questions.",
+   "url": "https://openbatch.app/roadways/"
+  },
+  "A": {
+   "text": "OpenBatch, proposed production configurations.",
+   "url": "https://openbatch.app/in-development/"
+  }
+ }
+}

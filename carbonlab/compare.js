@@ -145,7 +145,7 @@
   };
   const drawWhat = s => {
     const i = s.i, twice = (k, name, unit, zero) => (i[k] ? [i[k] / 2, i[k] * 2] : [zero]).map(x => [`${name}: ${n(i[k])} to ${n(x)} ${unit}`, { [k]: x }, k]);
-    const list = [...twice('milesB', 'Dry freight to the jobsite', 'miles', 60), ...twice('mobilize', 'Diesel to bring the plant', 'gallons', 40), ...twice('volume', 'Pour size', 'yd³', 100),
+    const list = [...twice('milesB', 'Material freight to the jobsite', 'miles', 60), ...twice('mobilize', 'Diesel to bring the plant', 'gallons', 40), ...twice('volume', 'Pour size', 'yd³', 100),
       [`Average truck load: ${n(i.load)} to ${n(i.load / 2)} yd³`, { load: i.load / 2 }, 'load'], [`Binder supply: ready-mix ingredients ${n(i.ingredientsA)} to ${n(i.ingredientsA + 60)} kg CO₂e/yd³. This is a different mix, not only a different route`, { ingredientsA: i.ingredientsA + 60 }, 'ingredientsA']];
     s.what = list.map(([name, change, key]) => {
       if (i.recordB && ['milesB', 'mobilize', 'volume'].includes(key)) return [name, null, 'Needs a new on-site record'];
@@ -158,7 +158,7 @@
     const t = s.t = M.targets(s.i, s.bench.limit), what = `${n1(s.bench.limit)} ${UNIT}`;
     put('beTargetName', `Target: ${what}. That is 20% below ${s.bench.name}, which is ${n(s.bench.average)}.`);
     const vol = { blocked: ['–', t.volume.why], any: ['Any size', 'The pour size doesn’t matter here.'], none: ['None', 'No pour size gets on-site production down to the target.'], min: [`${(t.volume.whole || 0).toLocaleString('en-US')} yd³`, `Smallest whole-yard pour where on-site production is at or under the target (exactly ${n(t.volume.at || 0)}).`] }[t.volume.type];
-    const mi = { blocked: ['–', t.miles.why], any: ['Any distance', 'Dry freight distance doesn’t matter here.'], none: ['None', 'Even with no dry freight, on-site production is over the target.'], max: [`${(t.miles.whole || 0).toLocaleString('en-US')} miles`, `Longest whole-mile dry freight for your ${n(s.i.volume)} yd³ pour (exactly ${n(t.miles.at || 0)}).`] }[t.miles.type];
+    const mi = { blocked: ['–', t.miles.why], any: ['Any distance', 'Material freight distance doesn’t matter here.'], none: ['None', 'Even with no material freight, on-site production is over the target.'], max: [`${(t.miles.whole || 0).toLocaleString('en-US')} miles`, `Longest whole-mile material freight for your ${n(s.i.volume)} yd³ pour (exactly ${n(t.miles.at || 0)}).`] }[t.miles.type];
     put('beMinVol', vol[0]); put('beMinVolSay', vol[1]); put('beMaxMi', mi[0]); put('beMaxMiSay', mi[1]); s.targetSay = [vol, mi];
     put('beTargetBoth', ['a', 'b'].map(k => `${ROUTE[k]} production is ${pair(s.c[k].production, s.bench.limit)[0]}, ${M.against(s.c[k].production, s.bench.limit)} the target.`).join(' '));
   };
@@ -238,7 +238,7 @@
     const x = q => q === null ? 'Not known' : +q.toFixed(6);
     rows.push(['Ready-mix distance, one way (miles)', x(s.i.oneWay)], [], ['Result, kg CO2e per yd3', 'Stage', 'Ready-mix', 'On-site batching', 'On-site minus ready-mix'], ['Production', 'A1-A3', x(s.c.a.production), x(s.c.b.production), x(s.c.b.production - s.c.a.production)], ['Delivery', 'A4', x(s.c.a.delivery), x(s.c.b.delivery)], ['Through delivery', 'A1-A4', x(s.c.a.delivered), x(s.c.b.delivered), x(s.c.difference)], ['Through placement', 'A1-A5', 'Site records needed', 'Site records needed'], []);
     for (const k of ['a', 'b']) for (const [name, stage, q] of [...s.c[k].rows, s.c[k].deliveryRow]) rows.push([`${ROUTE[k]}: ${name}`, stage, k === 'a' ? x(q) : '', k === 'b' ? x(q) : '']);
-    rows.push([], ['Break-even distance, one way (miles)', s.d.type === 'cross' ? x(s.d.at) : breakSay(s)[2]], ['Break-even volume (yd3)', s.v.type === 'cross' ? x(s.v.at) : s.volumeSay], ['Production target (kg CO2e per yd3)', x(s.bench.limit), `20% below ${s.bench.name}`], ['Smallest pour under the target', s.targetSay[0][0], s.targetSay[0][1]], ['Longest dry freight under the target', s.targetSay[1][0], s.targetSay[1][1]], [], ['Pilot credit screening (MRpc182)', 'Ready-mix', 'On-site batching']);
+    rows.push([], ['Break-even distance, one way (miles)', s.d.type === 'cross' ? x(s.d.at) : breakSay(s)[2]], ['Break-even volume (yd3)', s.v.type === 'cross' ? x(s.v.at) : s.volumeSay], ['Production target (kg CO2e per yd3)', x(s.bench.limit), `20% below ${s.bench.name}`], ['Smallest pour under the target', s.targetSay[0][0], s.targetSay[0][1]], ['Longest material freight under the target', s.targetSay[1][0], s.targetSay[1][1]], [], ['Pilot credit screening (MRpc182)', 'Ready-mix', 'On-site batching']);
     const q = s.screen; for (const [name, get] of [['Option', o => o.option], ['Status', o => o.stateSay], ['Carbon', o => o.carbonSay], ['Installed minimum', o => `${o.enough ? 'At or above' : 'Below'} ${o.minimum} yd3`], ['New material', o => ({ documented: 'Documented, as entered', needed: 'Not documented', notNeeded: 'Not asked for' })[o.novel]], ['Record still needs', o => o.lacks.join('; ') || 'Nothing listed. Not checked by OpenBatch']]) rows.push([name, get(q.a), get(q.b)]);
     rows.push([], ['Industry average edition', 'Average', '20% below', 'Ready-mix', 'On-site batching'], ...s.editions.map(e => [e[0], x(e[1]), x(e[2]), e[3], e[4]]), [], ['Source', 'Used for'],
       ...SOURCES, [], ...LIMITS, ['Made with', 'https://openbatch.app/carbonlab/#break-even']);

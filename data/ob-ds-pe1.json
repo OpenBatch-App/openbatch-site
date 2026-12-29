@@ -1708,7 +1708,7 @@
      ],
      [
       "Production",
-      "Phase I: dry materials in supersacks, mixed in a BlendPlants mobile plant beside the pour. Phase II: planned ready-mix delivery.",
+      "Phase I: materials in supersacks, mixed in a BlendPlants mobile plant beside the pour. Phase II: planned ready-mix delivery.",
       "project"
      ],
      [
@@ -3965,7 +3965,7 @@
   "siteRevision": "1.10",
   "platformRevision": "1.1",
   "revision": "1.10+p1.1",
-  "siteHash": "84fda84299439d8c",
+  "siteHash": "02902edcd6e6db68",
   "platformHash": "701f7491dddf8c49"
  }
 }
