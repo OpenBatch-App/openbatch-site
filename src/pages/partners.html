@@ -4,7 +4,7 @@ section: "partners"
 title: "About OpenBatch & Partners"
 description: "Who is behind OpenBatch, how Amrize, BlendPlants, GLY Construction and Local 528 took part at Point Edwards, and how the research is reviewed."
 image: "/img/pe-finished.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/first.js", "explain-scene/scene.js", "capacity-scene/scene.js", "yard/load.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "explain-scene/scene.js", "capacity-scene/scene.js", "yard/load.js", "review-scene/scene.js"]
 ---
 <section class="hero" id="about" aria-labelledby="h-par">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -45,13 +45,14 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "explain-scene/scene.js", "c
   </div>
  </div>
 </section>
-<section class="band" id="review" aria-labelledby="h-rvw">
- <div class="in two">
-  <div><h2 id="h-rvw">How research is reviewed</h2><p class="lede">What we publish, and how we label it.</p></div>
-  <div>
-   <p>Each figure carries an evidence label that says where it came from: a primary laboratory report, a third-party result reported by the project lead, a project-team report, a calculation or a field observation. <a href="/research/#labels">Evidence labels</a></p>
-   <p>When sources disagree, both values are shown with their sources. Figures still being checked carry an asterisk and a note. Corrections and withdrawn figures stay on the record with their reason and date. <a href="/research/#revisions">Revision history</a></p>
-   <p>The technical lead, David Landrey of Masons Supply, compiles the Phase I data and decides when a record is ready for release.</p>
+<section class="band rvw" id="review" aria-labelledby="h-rvw">
+ <div class="in">
+  <div class="head"><h2 id="h-rvw">How research is reviewed</h2><p class="lede">What we publish, and how we label it.</p></div>
+  {% include "review-trail.html" %}
+  <div class="rvw-rules">
+   <div><h3>Every figure has a label</h3><p>Each figure carries an evidence label that says where it came from: a primary laboratory report, a third-party result reported by the project lead, a project-team report, a calculation or a field observation. <a href="/research/#labels">Evidence labels</a></p></div>
+   <div><h3>Changes stay on the record</h3><p>When sources disagree, both values are shown with their sources. Figures still being checked carry an asterisk and a note. Corrections and withdrawn figures stay on the record with their reason and date. <a href="/research/#revisions">Revision history</a></p></div>
+   <div><h3>The technical lead decides on release</h3><p>The technical lead, David Landrey of Masons Supply, compiles the Phase I data and decides when a record is ready for release.</p></div>
   </div>
  </div>
 </section>
