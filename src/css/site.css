@@ -2508,3 +2508,4 @@ main:has(.oo-stage){overflow-anchor:none}
 .prog{margin:0 0 18px;font-size:clamp(24px,2.2vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.025em;color:var(--em)}.prog .fr-soon{display:inline-block;margin-left:6px;line-height:1.3;font-weight:700;vertical-align:middle}
 :is(.hero,.dk,.fr,.gi-now,.oo-emp) .prog{color:var(--lime)}:is(.hero,.dk,.fr,.gi-now,.oo-emp,.pp-who) .by-ob{color:#C9D8D1}
 .hero.cl-hero h1:has(+.by-ob){margin-bottom:0}.cl-hero h1+.by-ob{margin:12px 0 20px;font-size:18px}
+@media(max-width:600px){.oo-name{line-height:1.15}.by-ob{margin-top:1px;font-size:12px;line-height:1.2}h1+.by-ob,.wg-top .by-ob{margin-top:2px;font-size:12.5px}.cl-hero h1+.by-ob{margin-top:3px;font-size:13px}}

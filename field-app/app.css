@@ -207,6 +207,7 @@ dialog .df .b{flex:1 1 auto}
 .launch h1{font-size:clamp(32px,7vw,46px);font-weight:800;margin:0 0 12px}
 .launch p{font-size:18px;color:#D3DED9;margin:0 0 20px}
 .launch h1:has(+.by-ob){margin-bottom:4px}.launch .by-ob{font-size:15px;font-weight:600;color:#C9D8D1;margin-bottom:16px}
+@media(max-width:600px){.launch h1:has(+.by-ob){margin-bottom:1px}.launch .by-ob{font-size:12.5px;line-height:1.2}.pp-eye small{margin-top:1px;font-size:12px}}
 .launch .opts{display:grid;gap:10px;margin:22px 0}
 .launch .opt{display:block;background:#0E2F28;border:1px solid #2F5A52;border-radius:14px;padding:16px;color:#fff;text-decoration:none;text-align:left;cursor:pointer;width:100%}
 .launch .opt b{display:block;font-size:18px;color:var(--lime);margin-bottom:2px}
