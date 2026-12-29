@@ -3,7 +3,7 @@
    home-scene/scene.js, so it matches the other scenes. Snow starts only once the slab is covered: fresh concrete is kept dry.
    Illustration only: Phase II is planned, so no times, temperatures or results are shown. Reduced motion shows the last shot, still. */
 (()=>{
-const K=window.__obKit,root=document.getElementById('coldScene');if(!K||!root)return;
+const K=window.__obKit,{grip,clasp}=window.__obArt,root=document.getElementById('coldScene');if(!K||!root)return;
 const {PAL,G,FIG,figure,pose,place}=K,svg=root.querySelector('.cw-view>svg'),view=root.querySelector('.cw-view'),line=root.querySelector('.cw-line'),btn=root.querySelector('.pausebtn');
 const TAU=2*Math.PI,GY=398,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=clamp(p);return p*p*(3-2*p)};
 let seed=57;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd(),times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -62,7 +62,7 @@ const $=id=>svg.querySelector('#'+id),el={};for(const k of['dim','done','track',
 const fl=[...svg.querySelectorAll('.cw-fl')],show=(e,on)=>{e.style.display=on?'':'none'};
 for(const id of['cwa','cwb']){const q=k=>$('hs-'+id+k);FIG[id].el={root:q(''),t:q('t'),hd:q('hd'),ab:q('ab'),af:q('af'),lb:q('lb'),lf:q('lf'),hbe:q('hb'),hfe:q('hf'),fbe:q('fb'),ffe:q('ff'),sh:q('sh'),tool:q('tool')}}
 const A=FIG.cwa.el,B=FIG.cwb.el;A.hd.insertAdjacentHTML('beforeend',warm('#D9643A','#A5421F'));B.hd.insertAdjacentHTML('beforeend',warm('#E0B23C','#A77C1B'));
-A.tool.innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';
+A.tool.innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';clasp(A);
 
 /* ---------- movement ---------- */
 const mouth=(e,m)=>{const t=e.hd.transform.baseVal.consolidate().matrix,p=[10.5*t.a-7*t.c+t.e,10.5*t.b-7*t.d+t.f];return m?m(p):p};
@@ -90,11 +90,11 @@ function draw(t){
  show(el.done,k>0);show(el.track,k===0);show(el.blade,k===0);show(el.hub,k===0);show(A.tool,k===0);show(B.root,k>0);show(el.cover,k>0);show(el.rollb,k===1);show(el.rolle,k===1);show(el.snowed,k===2);
  el.dim.setAttribute('opacity',k===2?f(mix(.12,.34,e)*100)/100:0);let ma,mb=[0,0],dir=1;
  if(k===0){/* bull float: out, back, out, back, with the body following */
-  const b=-Math.cos(TAU*u/2.5),bx=286+52*b,v=.44,p1=along(bx,v-.34),p2=along(bx,v+.34),c=along(bx+5,v);
+  const b=-Math.cos(TAU*u/2.5),bx=286+16*b,v=.44,p1=along(bx,v-.34),p2=along(bx,v+.34),c=along(bx+5,v);
   el.blade.setAttribute('d',`M${f(p1[0]-8)} ${f(p1[1])}L${f(p2[0]-6)} ${f(p2[1])}L${f(p2[0]+7)} ${f(p2[1]-2)}L${f(p1[0]+9)} ${f(p1[1]-3)}z`);el.hub.setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
   el.track.setAttribute('d',`M${f(bx+p1[0]-bx-2)} ${f(p1[1])}L${f(p2[0]-2)} ${f(p2[1])}L560 ${f(p2[1])}L560 ${f(p1[1])}z`);
-  const g=[136+17*b,299-2*b],P=[c[0]-2,c[1]-6],dx=g[0]-P[0],dy=g[1]-P[1],l=Math.hypot(dx,dy),at=q=>[P[0]+dx/l*q,P[1]+dy/l*q],end=at(l+62);for(const q of A.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(end[0])} ${f(end[1])}`);
-  pose('cwa',{hip:[104+11*b,319+b*b],lean:10+8*b,head:2-2*b,hf:at(l-8),hb:at(l+22),ff:[128,GY],fb:[82,GY-2]})}
+  const P=[c[0]-2,c[1]-6],g=grip(P,[123+16*b,300]);for(const q of A.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(g.end[0])} ${f(g.end[1])}`);
+  pose('cwa',{hip:[104+8*b,320+b*b],lean:9+6*b,head:2-2*b,hf:g.near,hb:g.far,ff:[128,GY],fb:[82,GY-2]})}
  else if(k===1){/* two people roll the blanket out, one on each side of the slab */
   const d=250*u/D,x=96+d,r=Math.sqrt(mix(23*23,11*11,u/D)),bob=1.4*Math.cos(TAU*d/32);cover(x,r);
   const y=SF-3-r;A.root.removeAttribute('transform');pose('cwa',{hip:[x-52,322+bob],lean:38,head:-14,hf:[x-r*.55,y-r*.72],hb:[x-r*.2+5,y-r*.95],ff:[x-50-d+walk(d,0)[0]-18+0,walk(d,0)[1]],fb:[x-50-d+walk(d,.5)[0]-18,walk(d,.5)[1]-2]});
