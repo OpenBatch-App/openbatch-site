@@ -42,7 +42,7 @@ for (const [url, doc] of pages) {
 }
 /* Scene scripts share tools: explain-scene plays the animations (__obPlayer), home-scene draws the figures (__obKit), talk-scene/art.js
    draws the posters (__obTalkArt). A page that loads a scene must load the tools it uses first, or the scene stays a still picture. */
-const TOOLS = { __obArt: '/scene-kit/kit.js', __obKitFirst: '/scene-kit/first.js', __obPlayer: '/explain-scene/scene.js', __obKit: '/home-scene/scene.js', __obTalkArt: '/talk-scene/art.js' };
+const TOOLS = { __obArt: '/scene-kit/kit.js', __obKitFirst: '/scene-kit/first.js', __obPlayer: '/explain-scene/scene.js', __obKit: '/home-scene/scene.js', __obTalkArt: '/talk-scene/art.js', __obBreak: '/scene-kit/break.js' };
 for (const [url, doc] of pages) {
   const own = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src').split('?')[0]).filter(s => s.startsWith('/') && fs.existsSync(path.join(OUT, s)));
   /* onboarding/figures.js stands in for home-scene on the pages that load it */
