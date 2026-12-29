@@ -24,7 +24,7 @@ const grad=(id,c,v)=>`<linearGradient id="js-${id}" ${v||'x1="0" y1=".25" x2="1"
 const G=k=>`url(#js-${k})`;
 
 /* ---------- people, trees and land come from scene-kit/kit.js ---------- */
-const A=window.__obArt,{FIG,figure,pose,place}=A.people('js');
+const A=window.__obArt,{FIG,figure,pose,place}=A.people('js'),{grip,clasp}=A;
 const rot=(p,o,deg)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[o[0]+p[0]*c-p[1]*s,o[1]+p[0]*s+p[1]*c]};
 
 
@@ -154,6 +154,7 @@ const $=id=>svg.querySelector('#js-'+id),el={};
 for(const id in FIG)FIG[id].el={root:$(id),t:$(id+'t'),hd:$(id+'hd'),ab:$(id+'ab'),af:$(id+'af'),lb:$(id+'lb'),lf:$(id+'lf'),hbe:$(id+'hb'),hfe:$(id+'hf'),fbe:$(id+'fb'),ffe:$(id+'ff'),sh:$(id+'sh'),tool:$(id+'tool')};
 for(const k of['b1','b2','b3'])el[k].setAttribute('fill',G('steel'));el.b4.setAttribute('fill',PAL.wood[2]);
 for(const[id,a,b]of[['rk',PAL.wood[2],PAL.wood[0]],['bf','#6C7976','#EAF0EE'],['f2','#6C7976','#EAF0EE'],['fr','#6C7976','#EAF0EE'],['br',PAL.wood[2],PAL.wood[0]]])FIG[id].el.tool.innerHTML=`<path fill="none" stroke="${a}" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="${b}" stroke-width="2" stroke-linecap="round"/>`+(id==='rk'?`<g><path d="M-3 -9L5 9" stroke="#26302D" stroke-width="5" stroke-linecap="round"/><path d="M-6 -8l-3 7M-3 -2l-3 7M0 4l-3 7" stroke="#26302D" stroke-width="2.4" stroke-linecap="round"/></g>`:'');
+for(const id of['rk','bf','f2','fr','br'])clasp(FIG[id].el);
 el.oph.append(FIG.op.el.af,FIG.op.el.hfe);
 const dust=times(12,()=>'x').split('').map((_,i)=>$('d'+i)),zt=Z.map((_,i)=>({g:$('g'+i),a:$('a'+i),x:$('x'+i),u:$('u'+i)})),bleed=$('bleed'),sheen=$('sheen');
 const LAYERS=[['L2',.5],['L3',.8],['L4',1],['L5',1.3]].map(([k,v])=>[v,[...el[k].children].filter(e=>e.classList.contains('js-pc')).map(e=>[+e.dataset.x,e])]);
@@ -170,9 +171,10 @@ const TRIP=228,BX=[[0,0],[6.9,0],[9,TRIP,'cam'],[10.5,TRIP],[13.2,0,'cam']],TILT
 let V=1200,lastCap=-1,lastSt=-1,reduceMotion=false;
 const shown=(e,on)=>{const v=on?'':'none';if(e.style.display!==v)e.style.display=v;return on};
 /* a finisher with a long-handled tool: its head rests on the slab at T */
-function reach(id,x,b,T,tail=50){const d=FIG[id].d,h=[x+d*(30+11*b),296-1.5*b],dx=h[0]-T[0],dy=h[1]-T[1],n=Math.hypot(dx,dy),at=q=>[T[0]+dx/n*q,T[1]+dy/n*q],e=at(n+tail),tl=FIG[id].el.tool.children;
- for(let i=0;i<2;i++)tl[i].setAttribute('d',`M${f(T[0])} ${f(T[1])}L${f(e[0])} ${f(e[1])}`);if(tl[2])place(tl[2],T[0],T[1],0);
- pose(id,{hip:[x+d*7*b,319+1.4*b*b],lean:d*(9+6*b),head:d*4,hf:at(n-8),hb:at(n+20),ff:[x+d*22,GY],fb:[x-d*20,GY-2]})}
+/* b runs from -1 (drawn in) to 1 (pushed out). The tool head T has to travel 16 each way with it, or the handle would change length */
+function reach(id,x,b,T){const d=FIG[id].d,g=grip(T,[x+d*(19+16*b),300]),tl=FIG[id].el.tool.children;
+ for(let i=0;i<2;i++)tl[i].setAttribute('d',`M${f(T[0])} ${f(T[1])}L${f(g.end[0])} ${f(g.end[1])}`);if(tl[2])place(tl[2],T[0],T[1],0);
+ pose(id,{hip:[x+d*8*b,320+b*b],lean:d*(9+6*b),head:d*4,hf:g.near,hb:g.far,ff:[x+d*22,GY],fb:[x-d*20,GY-2]})}
 /* a flat blade or broom lying across the slab */
 function blade(k,x,u,half,w){const a=along(x,u-half),b=along(x,u+half),c=along(x+2,u);el[k].setAttribute('d',`M${f(a[0]-w)} ${f(a[1])}L${f(b[0]-w*.75)} ${f(b[1])}L${f(b[0]+w*.8)} ${f(b[1]-2)}L${f(a[0]+w*1.1)} ${f(a[1]-3)}z`);el[k+'h'].setAttribute('d',`M${f(c[0]-6)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);return[c[0],c[1]-6]}
 function render(t,o={}){
@@ -215,7 +217,7 @@ function render(t,o={}){
   const pr=K([[0,0],[9.3,0],[9.6,1],[10,1],[10.4,0]],t);if(shown(el.pour,pr>.02)){const x=1482;el.tongue.setAttribute('opacity',f(clamp(pr*2)));el.tongue.setAttribute('d',`M${x-18} 318Q${x+6} 314 ${x+16} 330Q${x+24} ${f(338)} ${x+24} ${f(338+16*pr)}H${x-14}Q${x-10} 334 ${x-18} 318z`);el.tongue2.setAttribute('d',`M${x-8} 319Q${x+8} 322 ${x+12} ${f(334+12*pr)}`)}
   const hh=K([[0,0],[9.4,0],[10.1,30],[10.9,16],[11.6,14,'lin'],[13.4,0]],t),hw=K([[0,50],[9.4,50],[10.1,84],[11,128],[13.4,150]],t),on=hh>.4;for(const k of['heap','heap2','heap3'])shown(el[k],on);
   if(on){const[x,y0]=along(1482,.4),y=y0+9,m=(k,u,v)=>`M${f(x-hw*k)} ${f(y+v)}Q${f(x-hw*k*.7)} ${f(y-hh*u*.5)} ${f(x-hw*k*.34)} ${f(y-hh*u*.86)}Q${f(x-hw*.02)} ${f(y-hh*u*1.16)} ${f(x+hw*k*.36)} ${f(y-hh*u*.8)}Q${f(x+hw*k*.76)} ${f(y-hh*u*.44)} ${f(x+hw*k)} ${f(y+v)}Q${f(x)} ${f(y+v+7)} ${f(x-hw*k)} ${f(y+v)}z`;el.heap.setAttribute('d',m(.5,1,0));el.heap2.setAttribute('d',m(.43,.96,-3));el.heap3.setAttribute('d',`M${f(x-hw*.24)} ${f(y-hh*.66-3)}Q${f(x-hw*.1)} ${f(y-hh*.98)} ${f(x+hw*.08)} ${f(y-hh*.92)}`)}
-  if(shown(FIG.rk.el.root,see(1480,1680))){const r=wave(2.3),q=along(1516+16*r,.36);reach('rk',1588,-r*.8,[q[0],q[1]-3],26)}
+  if(shown(FIG.rk.el.root,see(1480,1680))){const r=wave(2.3),q=along(1516+16*r,.36);reach('rk',1588,-r,[q[0],q[1]-3])}
   const m=see(1540,1800);for(const e of[FIG.m1.el.root,FIG.m2.el.root,el.edge])shown(e,m);
   const s=wave(6),sx=1712+10*s;el.rough.setAttribute('d',quad(sx,1790));
   if(m){const saw=2.6*wave(.9),A=along(sx+saw,-.06),B=along(sx+saw,1.05);
@@ -224,11 +226,11 @@ function render(t,o={}){
    const k=.8,o2=[B[0]-36-10*s,SB-1],T=(x,y)=>[(x-o2[0])/k,(y-o2[1])/k];FIG.m2.el.root.setAttribute('transform',`translate(${f(o2[0])} ${o2[1]}) scale(${k})`);
    pose('m2',{hip:[-1+1.4*wave(.9),-64],lean:54+1.6*wave(.9),head:-14,hf:T(B[0],B[1]-6),hb:T(B[0]-8,B[1]-9),ff:[10,0],fb:[-24,-1]})}
   for(const[k,a,b]of[['b1',1700,2000],['b2',1980,2230],['b3',2300,2520],['b4',2480,2760]]){const on=see(a,b);shown(el[k],on);shown(el[k+'h'],on)}
-  if(shown(FIG.bf.el.root,see(1700,2000))){const b=wave(4.6),x=1916+30*b,a=along(x,.12),c=along(x,.8);reach('bf',1796,b,blade('b1',x,.46,.34,7));el.track.setAttribute('d',`M${f(a[0]-90)} ${f(a[1])}L${f(c[0]-90)} ${f(c[1])}L${f(c[0]-4)} ${f(c[1])}L${f(a[0]-4)} ${f(a[1])}z`)}
-  if(shown(FIG.f2.el.root,see(1980,2230)))reach('f2',2176,wave(5,1),blade('b2',2050-34*wave(5,1),.5,.34,7));
+  if(shown(FIG.bf.el.root,see(1700,2000))){const b=wave(4.6),x=1916+16*b,a=along(x,.12),c=along(x,.8);reach('bf',1796,b,blade('b1',x,.46,.34,7));el.track.setAttribute('d',`M${f(a[0]-90)} ${f(a[1])}L${f(c[0]-90)} ${f(c[1])}L${f(c[0]-4)} ${f(c[1])}L${f(a[0]-4)} ${f(a[1])}z`)}
+  if(shown(FIG.f2.el.root,see(1980,2230)))reach('f2',2176,wave(5,1),blade('b2',2050-16*wave(5,1),.5,.34,7));
   if(shown(FIG.ed.el.root,see(2200,2380))){const e=wave(1.7),x=2312+13*e;place(el.etool,x,369,0);pose('ed',{hip:[2256+5*e,361],lean:43+4*e,head:-8,hf:[x-2,358],hb:[x+7,358],ff:[2280,GY],fb:[2212,GY-1]})}
-  if(shown(FIG.fr.el.root,see(2300,2520)))reach('fr',2462,wave(4.3,2),blade('b3',2364-28*wave(4.3,2),.64,.27,5));
-  if(shown(FIG.br.el.root,see(2480,2760))){const b=wave(3.2);reach('br',2536,b,blade('b4',2634+28*b,.5,.3,6))}
+  if(shown(FIG.fr.el.root,see(2300,2520)))reach('fr',2472,wave(4.3,2),blade('b3',2350-16*wave(4.3,2),.64,.27,5));
+  if(shown(FIG.br.el.root,see(2480,2760))){const b=wave(3.2);reach('br',2546,b,blade('b4',2644+16*b,.5,.3,6))}
   if(see(2700,3060)){const v=wave(3),v2=wave(2.3,1),c=[2800+2*v,337+2*v2];
    el.blk1.setAttribute('d',`M${f(c[0])} ${f(c[1])}Q2822 ${f(352+2*v)} 2838 ${SF-2}V${SF+17}Q2900 ${f(SF+20+v)} ${X1+4} ${SF+17}V${SF-3}L${X1+SD+5} ${SB-4}Q2930 ${f(SB-8-v2)} 2866 ${SB-3}Q2836 ${f(SB+2+2*v)} ${f(c[0])} ${f(c[1])}z`);
    el.blk2.setAttribute('d',`M2838 ${SF-2}H${X1+4}M2880 ${SF+17}V${SF-2}L2920 ${SB-5}M2930 ${SF+18}V${SF-2}L2970 ${SB-5}M2860 ${f(SF-34)}H${X1+24}M${f(c[0]+4)} ${f(c[1]+1)}Q2834 ${f(336+v)} 2862 ${SB+4}`)}

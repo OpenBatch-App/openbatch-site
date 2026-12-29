@@ -4,6 +4,7 @@
    Illustration only: no results are shown, and the packaged concrete is marked as a concept. */
 (()=>{
 const root=document.getElementById('routeScene');if(!root)return;
+const{grip,clasp}=window.__obArt;
 root.hidden=false;
 const svg=root.querySelector('svg'),view=root.querySelector('.hs-view'),cap=root.querySelector('.hs-cap span'),btn=root.querySelector('.pausebtn'),route=document.getElementById('routeSteps');
 const L=1200,TAU=2*Math.PI,GY=398,START=[0,4,8,12,16.4],LOOP=21;
@@ -195,7 +196,7 @@ for(const e of svg.querySelectorAll('[id^=rt-]'))el[e.id.slice(3)]=e;
 for(const id in FIG)FIG[id].el={root:$(id),t:$(id+'t'),hd:$(id+'hd'),ab:$(id+'ab'),af:$(id+'af'),lb:$(id+'lb'),lf:$(id+'lf'),hbe:$(id+'hb'),hfe:$(id+'hf'),fbe:$(id+'fb'),ffe:$(id+'ff'),sh:$(id+'sh'),tool:$(id+'tool')};
 /* near hands pass in front of what they hold */
 for(const[h,g]of[['rd','rdh'],['ob','obh'],['pk','pkh'],['wb','wbh']])el[g].append(FIG[h].el.af,FIG[h].el.hfe);
-FIG.fl.el.tool.innerHTML=`<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>`;
+FIG.fl.el.tool.innerHTML=`<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>`;clasp(FIG.fl.el);
 FIG.sc.el.tool.innerHTML=`<path d="M4 0L-16 6" stroke="#59645F" stroke-width="3" stroke-linecap="round"/><path d="M-14 1l-13 4q-1 8 8 8q8 -3 7 -10z" fill="${G('steel')}"/>`;
 FIG.sc.el.root.insertBefore(FIG.sc.el.tool,FIG.sc.el.af);
 const LAYERS=[['L2',.5],['L3',.8],['L4',1],['L5',1.3]].map(([k,v])=>[v,[...el[k].children].filter(e=>e.classList.contains('rt-pc')).map(e=>[+e.dataset.x,e])]);
@@ -235,12 +236,12 @@ function render(t,now,still){
 
  if(at(el.p1,360,190)){const q=w(1),on=q>0&&q<4,b=on?-Math.cos(TAU*q/2):-1;
   /* bull float: pushed out and drawn back twice, body weight following */
-  const bx=390+30*b,u=.46,b1=along(bx,u-.32),b2=along(bx,u+.32),c=along(bx+4,u);
+  const bx=390+14*b,u=.46,b1=along(bx,u-.32),b2=along(bx,u+.32),c=along(bx+4,u);
   el.bl.setAttribute('d',`M${f(b1[0]-7)} ${f(b1[1])}L${f(b2[0]-5)} ${f(b2[1])}L${f(b2[0]+6)} ${f(b2[1]-2)}L${f(b1[0]+8)} ${f(b1[1]-3)}z`);el.blh.setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
   el.track.setAttribute('d',`M${f(b1[0]-70)} ${f(b1[1])}L${f(b2[0]-70)} ${f(b2[1])}L${f(b2[0]-4)} ${f(b2[1])}L${f(b1[0]-4)} ${f(b1[1])}z`);
-  const h=[300+11*b,296-1.5*b],P=[c[0]-2,c[1]-6],dx=h[0]-P[0],dy=h[1]-P[1],n=Math.hypot(dx,dy),pt=k=>[P[0]+dx/n*k,P[1]+dy/n*k],e=pt(n+40);
-  for(const k of FIG.fl.el.tool.children)k.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(e[0])} ${f(e[1])}`);
-  pose('fl',{hip:[270+7*b,319+1.4*b*b],lean:9+6*b,head:4,hf:pt(n-8),hb:pt(n+20),ff:[292,GY],fb:[250,GY-2]});
+  const P=[c[0]-2,c[1]-6],g=grip(P,[285+14*b,300],30);
+  for(const k of FIG.fl.el.tool.children)k.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(g.end[0])} ${f(g.end[1])}`);
+  pose('fl',{hip:[270+8*b,320+b*b],lean:10+6*b,head:4,hf:g.near,hb:g.far,ff:[292,GY],fb:[250,GY-2]});
   /* the contractor writes down what the crew sees */
   const wr=q<0||q>3.8?1:q<.3?1-smooth(q/.3):clamp((q-.4)/3),wg=on&&q>.4&&q<3.4?1:0;dash(el.cl,wr);
   const px=447,py=302+.6*wave(3.1);place(el.clip,px,py,-8);

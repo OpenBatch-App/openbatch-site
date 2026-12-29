@@ -276,6 +276,11 @@ const GRADS={sky:`<linearGradient id="hs-sky" x1="0" y1="0" x2="0" y2="1"><stop 
  cloud:`<linearGradient id="hs-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EA"/><stop offset="1" stop-color="#EFD9B8"/></linearGradient>`};
 
 {const h=document.createElement('div');h.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${defs}${tkDefs}</defs></svg>`;(document.body||document.documentElement).prepend(h.firstChild)}
-return{people,P,Ln,R,U,T,at,words,logo,fir,firArt,mount,cloud:(x,y,s)=>cloud(x,y,f(s*70)/100),tuft:(x,y,s,c)=>tuft(x,y,s*1.9,c),shrub,clump,rock,slumpCone,cylinder:()=>cylinder(),testPress,peaks:far,hills,hillP:HP,midBase,midP:MP,mids,sack:bulk,bag,GRADS,SCALE:2.38,
+/* Two hands on a long handle, as the crews in the Point Edwards photographs hold it. T is where the handle meets the tool and h the near hand, by the ribs;
+   the far hand is a forearm further down and the handle ends just past the near one. Move T and h by the same amount and the handle keeps its length.
+   clasp() puts a figure's handle, kept in its tool layer, under both hands */
+const grip=(T,h,gap=33)=>{const dx=h[0]-T[0],dy=h[1]-T[1],n=Math.hypot(dx,dy),at=q=>[T[0]+dx/n*q,T[1]+dy/n*q];return{near:h,far:at(n-gap),end:at(n+9)}};
+const clasp=e=>{e.hbe.innerHTML=e.hfe.innerHTML;e.tool.after(e.hbe)};
+return{people,grip,clasp,P,Ln,R,U,T,at,words,logo,fir,firArt,mount,cloud:(x,y,s)=>cloud(x,y,f(s*70)/100),tuft:(x,y,s,c)=>tuft(x,y,s*1.9,c),shrub,clump,rock,slumpCone,cylinder:()=>cylinder(),testPress,peaks:far,hills,hillP:HP,midBase,midP:MP,mids,sack:bulk,bag,GRADS,SCALE:2.38,
  truck:truckArt,own,wheel,bend:bendAt,mobile,hose,buggy,tele,drive,mobileRun,buggyRun,teleReach,plantRun,deck,silo,plantBack,plantFront,reseed,rr,INK,LIME,plantRig,buggyRig,truckIcon,RIDE,TIP};
 })();
