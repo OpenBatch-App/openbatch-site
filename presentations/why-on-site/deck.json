@@ -16,11 +16,13 @@
    "title": "The crew can stage materials before mixing",
    "h1": "A delayed start",
    "p1": "If the forms need another hour, the materials wait under cover. The crew holds the water until the site is ready.",
+   "hm": "Moisture in real time",
+   "pm": "Whether materials are wet, SSD wet, semi-dry or dry, the Blend Plant monitors aggregate and sand moisture levels in real time and responds with immediate modifications to the water-cement ratio.",
    "h2": "The trade-off",
    "p2": "The site needs secure storage, suitable water and a reliable way to load the plant.",
-   "source": "OpenBatch, Production technology",
-   "refs": "PB",
-   "notes": "Ask what has delayed a recent placement. For an island project, compare ferry access with storage capacity. Track damaged inventory, moisture and actual downtime."
+   "source": "OpenBatch, Production technology and introduction film",
+   "refs": "PIB",
+   "notes": "Ask what has delayed a recent placement. The Blend Plant monitors aggregate and sand moisture in real time and adjusts the water-cement ratio to match. For an island project, compare ferry access with storage capacity. Track damaged inventory, moisture and actual downtime."
   },
   {
    "kind": "photo",
@@ -206,6 +208,10 @@
   "P": {
    "text": "OpenBatch, Production technology.",
    "url": "https://openbatch.app/products/"
+  },
+  "I": {
+   "text": "OpenBatch, introduction film.",
+   "url": "https://openbatch.app/film/"
   },
   "C": {
    "text": "OpenBatch, CarbonLab scenario inputs.",
