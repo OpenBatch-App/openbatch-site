@@ -1,7 +1,5 @@
-/* The first drawing set, kept as it was for the scenes with trucks or plant that wait for an equipment check:
-   capacity, cornerstone, people, road, status and three in yard/. Everything else uses scene-kit/kit.js.
-   It draws nothing on the page: window.__obKitFirst holds the figures, and .defs their gradients.
-   Delete this file, yard/kit-first.js and explain-scene/routes.js once those scenes have been redrawn. */
+/* The first drawing set, from before the redraw of December 28, 2026, with the earlier plant and buggy. move-scene/ and yard/kit-first.js use it;
+   everything else uses scene-kit/kit.js. It draws nothing on the page: window.__obKitFirst holds the figures, and .defs their gradients. */
 (()=>{
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
 const L=2400,LOOP=20,TAU=2*Math.PI,GY=398;
@@ -182,5 +180,17 @@ svg.innerHTML=`<defs>${Object.entries(PAL).map(([k,c])=>grad(k,c)).join('')}
 <g id="hs-ldr">${figure('ld',1,{skin:'s3',hat:1,glove:'glove',belt:1,hair:'#2A1C14'})}</g><g id="hs-tb">${truckBack}</g><g id="hs-c1">${cylinder()}</g><g id="hs-c2">${cylinder()}</g><g id="hs-c3">${cylinder()}</g><g id="hs-tf">${truckFront}</g><g id="hs-lh"></g></g>
 <g id="hs-L5">${TILE(front,frontP,frontP+700)}</g></g><rect id="hs-shade" y="80" width="900" height="360" fill="url(#hs-vig)"/>`;
 
-window.__obKitFirst={PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,magnet,cloud,peaks,hills,hillP,midBase,midP,mids,tuft,defs:svg.querySelector('defs')};
+/* ---------- plant on a trailer, origin at the rear, on the ground ---------- */
+const rubber=(x,r)=>`<circle cx="${x}" cy="${-r}" r="${r}" fill="#171D1B"/><circle cx="${x}" cy="${-r}" r="${r-2.6}" fill="none" stroke="#3A4441" stroke-width="3"/><circle cx="${x}" cy="${-r}" r="${f(r*.52)}" fill="${G('steel')}"/><circle cx="${x}" cy="${-r}" r="${f(r*.17)}" fill="#3B4643"/>`;
+const plant=i=>`<g id="hs-u${i}"><path d="M-4 -4Q92 -14 200 -5Q212 3 180 6H-4z" fill="url(#hs-cast)"/><path d="M0 -46H136V-36H0z" fill="#26302D"/><path id="hs-leg${i}" d="M118 -40v36h-6v4h20v-4h-6v-36zM6 -40v36H0v4h20v-4h-6v-36z" fill="#59645F"/>${rubber(42,18)}${rubber(82,18)}
+<path d="M14 -172H110L92 -126H32z" fill="${G('steel')}"/><path d="M110 -172l8 -7L100 -133l-8 7z" fill="#6C7976"/><path d="M14 -172l8 -7h96l-8 7z" fill="#A08F6D"/><path d="M24 -174q14 -11 32 -8t44 4l-3 5z" fill="#CDB98F"/><path d="M14 -172l8 -7h96l-8 7z" fill="none" stroke="#F4F7F5" stroke-width="2.2"/><path d="M38 -168l9 38M62 -168v38M87 -168l-9 38" stroke="#5E6A66" stroke-opacity=".5" stroke-width="1.6"/>
+<g id="hs-sp${i}"><path d="M126 -64L178 -122" stroke="#59645F" stroke-width="24" stroke-linecap="round"/><path d="M125 -67L177 -125" stroke="#AEB9B6" stroke-width="17" stroke-linecap="round"/><path d="M120 -72L172 -130" stroke="#F2F6F5" stroke-width="5" stroke-linecap="round"/><path d="M164 -136h28v17h-28z" fill="#3B4643"/><path d="M170 -119h20l-3 15h-14z" fill="#1C2321"/></g>
+<path d="M0 -126H130V-45H0z" fill="${G('white')}"/><path d="M0 -126l8 -7h130l-8 7z" fill="#FDFDF9"/><path d="M130 -126l8 -7v80l-8 8z" fill="#98A19A"/><path d="M0 -66H130V-45H0z" fill="#A9AFA6" opacity=".5"/><path d="M0 -110H130V-105H0z" fill="#2F665C"/><path d="M42 -126v81M86 -126v81" stroke="#B3B8AE" stroke-width="1.5"/>${times(4,k=>`<path d="M50 ${-94+k*5}h28" stroke="#A3A99F" stroke-width="2"/>`)}${logo(11,-95,.2,'#2F665C')}
+<path d="M96 -98h26v30h-26z" fill="#1B2D28"/><path d="M100 -94h18v11h-18z" fill="#0E211D"/><path d="M102 -86l4 -4l4 2l5 -4" stroke="#BDEB73" stroke-width="1.6" fill="none"/><circle cx="104" cy="-75" r="3" fill="#D65A40"/><circle cx="114" cy="-75" r="3.6" fill="#BDEB73"/></g>`;
+
+/* ---------- tracked buggy, origin on the ground under its middle ---------- */
+const buggy=`<path d="M-78 -2Q0 -10 112 -3Q122 4 92 6H-78z" fill="url(#hs-cast)"/><path d="M-58 -26V-88q0 -8 8 -8h-14" stroke="#3B4643" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-54 -48H56V-28H-54z" fill="${G('paint')}"/><path d="M-54 -47H56" stroke="#A9D2C8" stroke-width="1.6"/>
+<g id="hs-tub"><path id="hs-ld" d="M-32 -100Q-8 -116 16 -110T66 -100V-86H-32z" fill="#A8AFA9"/><path d="M-34 -98H56L46 -48H-22z" fill="${G('white')}"/><path d="M56 -98l7 -6l-9 47l-8 9z" fill="#98A19A"/><path d="M-34 -98H56" stroke="#fff" stroke-width="3"/><path d="M-24 -80H-8M28 -80H52" stroke="#B3B8AE" stroke-width="1.6"/>${logo(-6,-91,.34,'#2F665C')}</g>
+<rect x="-62" y="-36" width="124" height="36" rx="18" fill="#1C2321"/><path id="hs-tread" d="M-44 -34.5H44A16.5 16.5 0 0 1 44 -1.5H-44A16.5 16.5 0 0 1 -44 -34.5z" fill="none" stroke="#46514D" stroke-width="4.4" stroke-dasharray="6 5"/>${[-43,43].map(x=>`<circle cx="${x}" cy="-18" r="11" fill="${G('steel')}"/><circle cx="${x}" cy="-18" r="4" fill="#59645F"/>`).join('')}${[-18,0,18].map(x=>`<circle cx="${x}" cy="-11" r="5" fill="#59645F"/>`).join('')}`;
+window.__obKitFirst={plant,buggy,PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,magnet,cloud,peaks,hills,hillP,midBase,midP,mids,tuft,defs:svg.querySelector('defs')};
 })();

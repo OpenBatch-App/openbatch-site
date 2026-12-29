@@ -1,11 +1,11 @@
 /* About page, "Why OpenBatch exists": one jobsite that holds the three areas of work and the four questions. A card or a question
    moves the camera to the place where that work happens. Left to itself it visits each one in turn.
    Illustration only: the scale never settles, the press shows no reading and the record shows no figures, because nothing here is a result. */
-import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,span,times,show,at,words,own,defs,find,people,stand,land,turf,fir,bag,truck,slabBase,forms,floatArt,reduce,clock,tween}from'./kit-first.js';
-const B=window.__obBreak,P='yw',W=1320,X0=905,X1=1150,SF=392,SB=342,SD=38,B0=722,B1=843;
+import{K,PAL,G,FIG,figure,pose,place,TAU,GY,INK,LIME,f,mix,clamp,ease,span,times,show,at,words,own,defs,find,people,stand,land,turf,fir,bag,truck,slabBase,forms,floatArt,reduce,clock,tween,roll,TIP,RIDE}from'./kit.js';
+const B=window.__obBreak,P='yw',W=1320,X0=905,X1=1150,SF=392,SB=342,SD=38,B0=684,B1=812;
 
 /* ---------- the lab: a press, and a new mix weighed against the usual one ---------- */
-const press=`<path d="M46 402L134 396L152 404H52z" fill="url(#hs-cast)"/><path d="M52 384H132V402H52z" fill="${G('paint')}"/><path d="M58 270h9v116h-9zM117 270h9v116h-9z" fill="${G('steel')}"/><path d="M48 252H136V274H48z" fill="${G('paint')}"/><path d="M48 252H136" stroke="#A9D2C8" stroke-width="2"/><path d="M74 376h36v8H74z" fill="#3B4643"/><g transform="translate(92 376) scale(1.5)">${K.cylinder()}<g id="hs-crk">${B.art(7.5,30)}</g></g><g id="hs-ram"><path d="M85 -40h14v44H85z" fill="${G('steel')}"/><path d="M74 2h36v8H74z" fill="#3B4643"/></g><path d="M52 254h80v18H52z" fill="${G('paint')}"/>
+const press=`<path d="M46 402L134 396L152 404H52z" fill="url(#hs-cast)"/><path d="M52 384H132V402H52z" fill="${G('paint')}"/><path d="M58 270h9v116h-9zM117 270h9v116h-9z" fill="${G('steel')}"/><path d="M48 252H136V274H48z" fill="${G('paint')}"/><path d="M48 252H136" stroke="#A9D2C8" stroke-width="2"/><path d="M74 376h36v8H74z" fill="#3B4643"/><g transform="translate(92 376) scale(1.5)">${K.cylinder()}<g id="hs-crk">${B.art(7.5,30)}</g></g><g id="hs-ram"><path d="M85 -50h14v54H85z" fill="${G('steel')}"/><path d="M74 2h36v8H74z" fill="#3B4643"/></g><path d="M52 254h80v18H52z" fill="${G('paint')}"/>
 <g transform="translate(-58 -74)"><path d="M144 320h12v8h-12z" fill="#3B4643"/><circle cx="150" cy="306" r="16" fill="#3B4643"/><circle cx="150" cy="306" r="13" fill="#FDFCF6"/>${times(7,i=>{const a=Math.PI*(1+i/6);return`<path d="M${f(150+9*Math.cos(a))} ${f(308+9*Math.sin(a))}L${f(150+11.4*Math.cos(a))} ${f(308+11.4*Math.sin(a))}" stroke="#59645F" stroke-width="1.2"/>`})}<path id="hs-ndl" d="M0 1V-9.6" stroke="#B5522F" stroke-width="1.8" stroke-linecap="round"/><circle cx="150" cy="308" r="2" fill="#22322E"/></g>`;
 const puff='<path d="M-19 0Q-27 -1 -25 -9Q-22 -16 -14 -14Q-10 -25 2 -22Q10 -21 12 -14Q23 -16 25 -7Q25 0 17 0z" fill="#8FA39C"/><path d="M-20 -8Q-17 -13 -11 -11M-9 -17Q-4 -21 2 -19" stroke="#DCE5E0" stroke-width="2" fill="none" stroke-linecap="round"/>';
 const pan=(id,t)=>`<g id="hs-${id}"><path d="M0 0L-23 34M0 0L23 34" stroke="#59645F" stroke-width="1.4"/><path d="M-27 34H27Q24 42 0 42T-27 34z" fill="${G('steel')}"/><g transform="translate(0 34) scale(.86)">${puff}${words(0,-3.6,10.5,'CO₂','#fff',1)}</g>${words(0,54,10,t,INK,1)}</g>`;
@@ -27,10 +27,10 @@ const art=`${land(W,47,[[426,120],[660,92],[884,112],[1010,130],[1262,118],[1300
 <path d="M640 344Q900 338 1620 344V354Q900 348 640 354z" fill="#8D8673" opacity=".5"/><g id="hs-rm">${truck(0,0)}</g>
 <path d="M420 404Q640 394 900 402L896 412Q640 404 424 412z" fill="#8D8673" opacity=".5"/>
 ${lab}${figure('wa',-1,{skin:'s4',top:'coat',coat:1,sleeve:'coat',pants:'navy',cut:'long',glasses:1,hair:'#15100E'})}
-${tally}<g transform="translate(446 384)">${K.plant(0)}</g>${figure('wb',-1,{...H,skin:'s2',beard:1,pants:'denim',hair:'#17110E'})}
+<g transform="translate(108 0)">${tally}</g><g transform="translate(500 354) scale(1.12)">${K.plant(0)}</g>
 ${record}<g id="hs-rec">${figure('wc',1,{skin:'s1',hat:1,top:'teal',sleeve:'teal',pants:'khaki',cut:'long',hair:'#7A4A2A'})}</g>
 ${slabBase(X0,X1,SF,SB,SD,17)}<path d="M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z" fill="#A9B1AC"/><path id="hs-shine" fill="#DDE3DC" opacity=".6"/><path id="hs-lines" stroke="#EEF1EB" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/>${forms(X0,X1,SF,SB,SD)}
-<path id="hs-drop" d="M902 344Q920 348 928 382H904Q904 362 896 352z" fill="#8F9893"/><g id="hs-bug"><g transform="scale(.94)">${K.buggy}</g></g>
+<path id="hs-drop" d="M902 344Q920 348 928 382H904Q904 362 896 352z" fill="#8F9893"/><g id="hs-bug"><g transform="scale(1.3)">${K.buggy}</g><g transform="translate(${RIDE[0]*1.3} ${RIDE[1]*1.3}) scale(.72) translate(0 ${-GY})">${figure('wb',1,{...H,skin:'s2',beard:1,pants:'denim',hair:'#17110E'})}</g></g>
 <g id="hs-flt"></g>${figure('wd',-1,{...H,skin:'s3',sleeve:'navy',pants:'pants',boots:'rubber',cut:'long',hair:'#2A1C14'})}${turf(-60,W+60,421,1.15,5)}`;
 
 /* where the camera goes: middle x, middle y, height on a wide screen, height on a phone. Areas first, then the four questions */
@@ -48,10 +48,10 @@ export function start(root){
   const u=T%8,s=B.at(u,{start:.5,touch:1.2,peak:4,rest:4.8,clear:5.8});at(el.ram,0,mix(290,321,s.down));at(el.ndl,150,308,1.001,mix(-88,30,s.load));B.draw(el.crk.firstElementChild,s);el.crk.style.opacity=u>7.2?f(clamp((7.8-u)/.5)*10)/10:'';
   /* batches go to the slab one after another; each trip adds a mark to the board */
   const n=Math.floor(T/7.4),k=(T%7.4)/7.4,go=ease(span(k,.12,.4)),home=ease(span(k,.62,.92)),x=mix(B0,B1,go-home),tip=ease(span(k,.42,.48))*(1-ease(span(k,.56,.61)));
-  at(el.bug,x,406);el.tub.setAttribute('transform',`rotate(${f(44*tip)} 46 -50)`);show(el.ld,k>.05&&k<.47);el.tread.setAttribute('stroke-dashoffset',f(-x));show(el.drop,tip>.4&&k<.54);
+  at(el.bug,x,392);el.tub.setAttribute('transform',`rotate(${f(48*tip)} ${TIP})`);show(el.ld,k>.05&&k<.47);el.tread.setAttribute('stroke-dashoffset',f(-x));show(el.drop,tip>.4&&k<.54);el.drop.setAttribute('transform','translate(8 -4)');
   for(let i=0;i<5;i++)el['tl'+i].setAttribute('stroke-dashoffset',f(100-100*(i<n%6?1:i===n%6?ease(span(k,.62,.7)):0))/100);
-  stand('wb',648,{lean:-3,head:2*w(3.7),hf:[614,mix(312,304,.5+.5*w(1.9))],hb:[628,334],ff:[634,GY],fb:[658,GY-2]});
-  at(el.rm,mix(846,854,.5+.5*w(9)),349,.62);el.spin0.setAttribute('transform',`translate(${f(T*13%24)} 0)`);
+  pose('wb',{hip:[0,318],lean:5+4*tip,head:2*w(3.7),hf:[26,322],hb:[22,327],ff:[9,GY],fb:[-9,GY-1]});
+  at(el.rm,mix(920,1010,.5-.5*Math.cos(TAU*T/36)),338,.74);roll(P,0,(920+90*(.5-.5*Math.cos(TAU*T/36)))/.74,T,{go:1});
   /* the mason closes the surface while someone writes it down, and both halves of the record fill in */
   const m=.5-.5*Math.cos(TAU*T/5.4),bl=[mix(1096,970,m),mix(369,364,m)],hf=[mix(1198,1162,m),mix(312,306,m)],hb=[hf[0]+20,hf[1]-8];
   el.shine.setAttribute('d',`M${f(bl[0])} ${SF}H${X1}L${X1+SD} ${SB}H${f(bl[0]+SD)}z`);el.lines.setAttribute('d',times(4,i=>`M${f(Math.max(bl[0],960)+20+i*8)} ${SF-8-i*10}H${f(X1-10+i*7)}`));el.flt.innerHTML=own(P,floatArt([hb[0]+12,hb[1]-5],bl));
