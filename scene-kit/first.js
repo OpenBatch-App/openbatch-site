@@ -10,6 +10,8 @@ const f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const text=(x,y,t,size,fill,o='')=>`<text x="${x}" y="${y}" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="${size}" fill="${fill}" ${o}>${t}</text>`;
 const logo=(x,y,s,c='#BDEB73')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M50 4L94 29L77 39L50 24L23 39L6 29zM6 37L23 47V69L43 81V100L6 79zM94 37V79L57 100V81L77 69V47z"/></g>`;
+/* our logo on a door, the way a sign company's magnet sits on it: w is its width, light is for a colored door */
+const magnet=(x,y,w,light)=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${w*.12}" fill="${light?'#FBFAF3':'#123B32'}" stroke="#12332D" stroke-opacity=".28" stroke-width="${w*.035}"/>${logo(x+w*.13,y+w*.11,w*.0074,light?'#2F665C':'#BDEB73')}`;
 
 /* ---------- colour: [lit, base, shade] ---------- */
 const PAL={lime:['#DDF7A6','#B4E365','#7FA947'],shirt:['#5F7A73','#435A54','#2B3D39'],navy:['#5C7690','#3E566E','#28394B'],
@@ -180,5 +182,5 @@ svg.innerHTML=`<defs>${Object.entries(PAL).map(([k,c])=>grad(k,c)).join('')}
 <g id="hs-ldr">${figure('ld',1,{skin:'s3',hat:1,glove:'glove',belt:1,hair:'#2A1C14'})}</g><g id="hs-tb">${truckBack}</g><g id="hs-c1">${cylinder()}</g><g id="hs-c2">${cylinder()}</g><g id="hs-c3">${cylinder()}</g><g id="hs-tf">${truckFront}</g><g id="hs-lh"></g></g>
 <g id="hs-L5">${TILE(front,frontP,frontP+700)}</g></g><rect id="hs-shade" y="80" width="900" height="360" fill="url(#hs-vig)"/>`;
 
-window.__obKitFirst={PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,cloud,peaks,hills,hillP,midBase,midP,mids,tuft,defs:svg.querySelector('defs')};
+window.__obKitFirst={PAL,G,FIG,figure,pose,place,firArt,cylinder,sack,logo,magnet,cloud,peaks,hills,hillP,midBase,midP,mids,tuft,defs:svg.querySelector('defs')};
 })();
