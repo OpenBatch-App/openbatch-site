@@ -9,7 +9,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js"]
 <section class="hero" aria-labelledby="h-wg">
  <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
   <div class="eyebrow">OpenTools</div>
-  <h1 id="h-wg" tabindex="-1" style="margin-top:12px">OpenWidgets</h1>
+  <h1 id="h-wg" tabindex="-1" style="margin-top:12px">OpenWidgets</h1><p class="by-ob">by OpenBatch</p>
   <p class="lede">Small tools that each answer one question. Use them here, or keep them on your phone’s home screen.</p>
   <div class="cta"><a class="btn lime" href="#widgets">See the widgets</a><a class="btn line" href="#install">How to install one</a><a class="btn line" href="#safety">Is it safe?</a></div>
  </div></div>
@@ -20,7 +20,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js"]
   {% for w in widgets %}
   <article class="wg" id="{{ w.id }}" aria-labelledby="wg-{{ w.id }}">
    <div>
-    <div class="wg-top"><img src="/{{ w.id }}/icon-192.png" width="72" height="72" alt=""><div><h2 id="wg-{{ w.id }}">{{ w.name }}</h2><p>{{ w.task }}</p></div></div>
+    <div class="wg-top"><img src="/{{ w.id }}/icon-192.png" width="72" height="72" alt=""><div><h2 id="wg-{{ w.id }}">{{ w.name | replace("OpenBatch ", "") }}</h2><p class="by-ob">by OpenBatch</p><p>{{ w.task }}</p></div></div>
     <p class="wg-what">{{ w.what }}</p>
     <h3>Who it’s for</h3>
     <ul>{% for f in w.for %}<li>{{ f }}</li>{% endfor %}</ul>
