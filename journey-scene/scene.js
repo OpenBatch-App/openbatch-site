@@ -6,7 +6,7 @@
 const here = document.currentScript.src.replace(/[^/]*$/, ''), box = document.querySelector('.jny-app'); if (!box) return;
 const $ = (s, p = box) => p.querySelector(s), all = (s, p = box) => [...p.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width:820px)');
 const stage = $('.jny-stage'), tabs = all('[role=tab]'), panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls'))), steps = all('.jny-steps>li'), slide = $('#jnyAt'), play = $('.jny-play'), ages = all('.jny-age'), res = all('.jny-res'), stills = all('.jny-still');
-const SECONDS = [2.4, 3.6, 2.4, 3.4, 5.2, 3.6, 3.6, 3.6, 3.4, 2, 1.6, 1.6], REST = [.9, .9, .9, 1.1, 1.1, 1, 1, 1.2, 2.2, 2.4, 2.4, 0], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const SECONDS = [2.4, 3.6, 2.4, 3.4, 8.6, 5.6, 5.6, 5.6, 3.4, 2, 1.6, 1.6], REST = [.9, .9, .9, 1.1, 1.1, 1, 1, 1.2, 2.2, 2.4, 2.4, 0], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let t = 0, world = null, raf = 0, touring = false, until = 12, shownStop = 0, met = false, settle = 0;
 
 box.classList.add('js'); all('.jny-tabs').forEach(e => { e.hidden = false }); $('.jny-track').hidden = false;

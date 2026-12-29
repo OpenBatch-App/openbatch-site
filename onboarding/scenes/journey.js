@@ -1,7 +1,7 @@
 /* Lesson 7, "Ride along": one truckload from the order to the cured slab. The truck really drives from stop to stop; the camera goes with it. */
 (()=>{
 const C=window.__obCourse;if(!C)return;const {K,INK,LIME,f,mix,clamp,ease,times,rnd,rr,at,words,say,fine:F}=C,{P,Ln,R,U,lin,fir,tree,shrub,tuft,rock}=F;
-const S=560,X=i=>280+i*S,W=S*6,Q=.95,GY=424,TX=[640,742,1200,1846,2436,2436];
+const B=window.__obBreak,S=560,X=i=>280+i*S,W=S*6,Q=.95,GY=424,TX=[640,742,1200,1846,2436,2436];
 /* a room with its front wall taken away: floor at 0, h high */
 const room=(x,y,w,h,wall,art,roof='#2F665C')=>at(x,y,1,`${P(`M${-w/2-10} 0H${w/2+10}L${w/2+40} 12H${-w/2-4}z`,'#3A2E1C','opacity=".2"')}${R(-w/2,-h,w,h,wall)}${P(`M${-w/2} -26H${w/2}V0H${-w/2}z`,'#B9AE95')}${P(`M${-w/2} -26H${w/2}V-23H${-w/2}z`,'#8F866F')}${P(`M${-w/2} ${-h}H${w/2}V${-h+12}H${-w/2}z`,'#24403A','opacity=".14"')}${art}${R(-w/2-6,-h,12,h+2,'#E3E1D3')}${R(-w/2+2,-h,4,h+2,'#AEB6AE')}${R(w/2-6,-h,12,h+2,'#C9CBBB')}${R(w/2+2,-h,4,h+2,'#8F9A93')}${P(`M${-w/2-16} ${-h}L${-w/2-4} ${-h-18}H${w/2+18}L${w/2+16} ${-h}z`,roof)}${R(-w/2-16,-h,w+32,6,'#14352E')}`);
 const phone=R(-3,-10,6,17,'#24332F','rx="1.6"')+R(-1.8,-8,3.6,11,'#8FBDC0');
@@ -57,6 +57,6 @@ ${F.worker('j10',2500,502,.96,{skin:'d',hair:'#17110E',hat:'white',shirt:'teal',
   F.pose('j10',{hip:[-2,-86],lean:12,head:12,hf:[30,-70+4*h],rf:60,hb:[12,-88+4*h],rb:40,ff:[12,0],fb:[-12,0]});{const x=2500-30*.96,y=502-(70-4*h)*.96;set('oo-vib','d',`M${f(x+90)} 520Q${f(x+70)} ${f(y+10)} ${f(x+20)} ${f(y-14)}T${f(x-14)} ${f(y+24)}L${f(x-20)} ${f(y+42)}`)}
   F.pose('j6',{hip:[4*h,-85],lean:9+3*h,head:7,hf:[36+10*h,-92],rf:18,hb:[18+10*h,-102],rb:18,ff:[14,0],fb:[-14,0]});{const x=2690-(36+10*h)*.92,y=476-92*.92;$('oo-bull').innerHTML=Ln(`M${f(x+34)} ${f(y-14)}L${f(x-74)} ${f(y+56)}`,'#C9CFC8',3.4)+P(`M${f(x-104)} ${f(y+60)}H${f(x-44)}L${f(x-38)} ${f(y+54)}H${f(x-98)}z`,'#DEDED2')+P(`M${f(x-104)} ${f(y+60)}H${f(x-44)}V${f(y+63)}H${f(x-104)}z`,'#7F8983')}
   /* 6 */F.pose('j11',{hf:[24,-92],rf:10,hb:[8,-84],head:8+2*Math.sin(t*.9),lean:2,tool:[8,0,6+4*Math.sin(t*.9)]});{const w=10*Math.sin(t*.9);set('oo-spr','d',[-10,0,10].map(a=>`M2884 372Q${f(2912+a)} ${f(370-a*.3)} ${f(2930+a*2.6+w)} ${f(410+a*.8)}`).join(''));set('oo-spr','stroke-dashoffset',f(-t*46%12))}F.pose('j7',{hf:[25,-102],hb:[20,-94+1.5*Math.sin(t*5)],head:11+2*Math.sin(t*.8),lean:3,tool:[3,0,0]});
-  const q=s.on===5?(s.still?1:clamp((s.p-1.4)/1.6)):0;all('.oo-ram').forEach(r=>r.setAttribute('transform',`translate(0 ${f(15.5*q)})`));one('.oo-crack').setAttribute('opacity',q>.98?1:0)}
+  const q=B.at(s.on===5?(s.still?99:s.p):0,{start:1,touch:1.6,peak:3.4,rest:4.1,clear:4.9});all('.oo-ram').forEach(r=>r.setAttribute('transform',`translate(0 ${f(15.5*q.down)})`));B.draw(one('.ob-break'),q)}
 };
 })();

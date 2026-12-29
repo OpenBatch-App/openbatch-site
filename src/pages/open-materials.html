@@ -4,7 +4,7 @@ section: "open-materials"
 title: "OpenMaterials: Propose a Lower-Carbon Concrete Material"
 description: "Have a recycled aggregate, fiber, admixture or binder that could improve concrete? See how a new material goes from first questions to a field trial."
 image: "/img/pe-mixing.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/first.js", "material-lab/load.js", "home-scene/scene.js", "trial-scene/scene.js", "people-scene/scene.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "scene-kit/break.js", "material-lab/load.js", "home-scene/scene.js", "trial-scene/scene.js", "people-scene/scene.js", "capacity-scene/scene.js", "yard/load.js"]
 ---
 {% macro pic(id, action, alt, hint) %}<div class="om-pic" data-mat="{{ id }}"><img src="/material-lab/still-{{ id }}.webp" alt="{{ alt }}" width="720" height="360" loading="lazy">{% if hint %}<span class="om-hint">{{ hint }}</span>{% endif %}<button type="button" hidden>{{ action }}</button></div>{% endmacro %}
 <section class="hero" aria-labelledby="h-om">
@@ -54,6 +54,24 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "material-lab/load.js", "hom
    <div><h3>What to hold back</h3><p>Please <span class="ft-m" data-c="#C4672F">don’t send</span> samples, confidential formulas or files yet. We’ll agree on those with you first.</p></div>
    <div><h3>Where this stands</h3><p>OpenMaterials is new, and no material has gone through all five steps. The closest is the slag cement placed at Point Edwards. <a href="/research/binders/sulfated-slag/">Read its profile</a></p></div>
   </div>
+ </div>
+</section>
+
+{# What comes after a trial. The step that has happened is a photograph; the three that haven't are drawings, from yard/market.js. #}
+<section class="band mk" id="market" aria-labelledby="h-om-k">
+ <div class="in">
+  <div class="head"><div class="eyebrow">After the trial</div><h2 id="h-om-k">From one good pour to regular supply</h2><p class="lede">A trial isn’t the finish line. A material that proves itself should end up with a local producer who can supply it.</p></div>
+  <div class="mvs mk4" data-yard="market">
+   <ol>
+    <li><div class="mvs-view"><img src="/img/pe-screeding.jpg" alt="Masons strike off fresh concrete between wooden forms at Point Edwards Place" width="1600" height="1205" loading="lazy" decoding="async"></div><span class="evi done">Done once</span><h3>A crew places it</h3><p>At Point Edwards, a sulfated slag cement was mixed on site and placed as a roadway. <a href="/field/">See the record</a></p></li>
+    <li><div class="mvs-view"><svg data-pic="repeat" viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: on a second jobsite, a mason floats a slab while a colleague writes down what happens, with three test cylinders nearby"></svg><small class="ws-ill">Illustration</small></div><span class="evi idea">Our goal</span><h3>Another crew repeats it</h3><p>We ask the same questions on a second job. One good day isn’t a track record.</p></li>
+    <li><div class="mvs-view"><svg data-pic="order" viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: an owner and an engineer look over a drawing, with sacks of a new material and a mobile plant behind them"></svg><small class="ws-ill">Illustration</small></div><span class="evi idea">Our goal</span><h3>A project orders it</h3><p>An owner picks it for what it does, and the engineer approves it. Sacks and a mobile plant could cover a small order.</p></li>
+    <li><div class="mvs-view"><svg data-pic="stock" viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a ready-mix truck passes three silos at a local plant, one of them holding the new material"></svg><small class="ws-ill">Illustration</small></div><span class="evi idea">Our goal</span><h3>A local producer stocks it</h3><p>Steady orders make a silo worth filling. The producer supplies the work, and we step back.</p></li>
+   </ol>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button>
+  </div>
+  <p class="mv-note">Only the first step has happened, and only once. A material can stop at any step, and we can’t promise orders.</p>
+  <div class="cta"><a class="btn dark" href="/get-involved/?for=materials#join">Propose a material</a><a class="btn line" href="/products/#producers">For ready-mix producers</a></div>
  </div>
 </section>
 

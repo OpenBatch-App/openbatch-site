@@ -2472,3 +2472,11 @@ main:has(.oo-stage){overflow-anchor:none}
 .ov-h{margin-top:40px}.ov-h+p,.ov-rep p{max-width:62ch;font-size:18px;line-height:1.6}.ov-rep .sm{font-size:15px;color:var(--mut)}.ov-rep .ob-summary p{font-size:17px}.ov-th{margin:14px 0 0;padding-left:22px;font-size:18px;line-height:1.6}.ov-th li+li{margin-top:8px}
 @media(max-width:820px){.ov-two,.ov-list>li{grid-template-columns:minmax(0,1fr)}}
 .ov-hero .lede{max-width:58ch;text-wrap:balance}
+
+/* OpenMaterials "From one good pour to regular supply" and Technology "For ready-mix producers"; pictures from yard/market.js */
+.mk .mvs-view{position:relative}.mk .mvs-view img{display:block;width:100%;height:100%;object-fit:cover}.mk .mvs li .evi{margin:18px 0 0}.mk .mvs h3{margin-top:10px}.mk .mvs .ws-ill{top:auto;bottom:12px}.mk .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mk4 ol{grid-template-columns:repeat(4,minmax(0,1fr))}.mk4 li p{padding-right:16px}
+.mk2 ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,44px)}.mk2 li .mvs-view.mvs-view{border-radius:12px}.mk2 h3::before{display:none}.mk .mk2 li p{padding-left:0;max-width:56ch;text-wrap:pretty}.mk2 li>a{display:inline-block;padding-block:12px;font-weight:700;color:var(--em);text-underline-offset:4px}
+.mk-say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,44px);margin-top:clamp(28px,3vw,40px);padding-top:26px;border-top:1px solid var(--line)}.mk-say h3{margin:0;font-size:19px}.mk-say p{margin:8px 0 0;max-width:60ch;color:var(--mut);font-size:17px;line-height:1.55;text-wrap:pretty}
+@media(max-width:1000px){.mk4 ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 3px}.mk4 li .mvs-view.mvs-view{border-radius:12px}}
+@media(max-width:760px){.mk4 ol,.mk2 ol,.mk-say{grid-template-columns:minmax(0,1fr)}.mk2 ol{gap:32px}}

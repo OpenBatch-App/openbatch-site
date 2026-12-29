@@ -6,7 +6,7 @@
    Figures, landscape and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; timing is
    Anime.js 5 (MIT, start-scene/vendor/). Illustrations only: no strengths, times or carbon figures; the ratings are an example. */
 (()=>{
-const K=window.__obKitFirst,grid=document.getElementById('statusCards'),home=K&&K.defs;if(!K||!K.plant||!grid||!home)return;
+const K=window.__obKitFirst,B=window.__obBreak,grid=document.getElementById('statusCards'),home=K&&K.defs;if(!K||!B||!K.plant||!grid||!home)return;
 const src=document.currentScript.src,{G,FIG,figure,pose}=K,reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const GY=398,TAU=2*Math.PI,H=210,GR=178,f=n=>Math.round(n*100)/100,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p;
 const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -26,9 +26,8 @@ const PRESS=[180,84];
 const science=p=>own(`<g class="c"><path d="M0 0H360V${H}H0z" fill="url(#sx-wall)"/><path d="M0 0H150L60 ${GR}H0z" fill="#fff" opacity=".28"/><path d="M0 ${GR-6}H360V${GR+4}H0z" fill="#DDB37C"/><path d="M0 ${GR+4}H360V${H}H0z" fill="#8A6236"/><path d="M0 ${GR-6}H360" stroke="#F0CD9A" stroke-width="1.6"/><path d="M34 ${GR-2}h92l10 4H40zM138 ${GR-2}h96l12 4H146zM244 ${GR-2}h96l10 4H252z" fill="#4A3524" opacity=".32"/></g>${ground}
 <g transform="rotate(-3 76 110)"><path d="M27 46H113V${GR-6}H27z" fill="#FFFEF8" stroke="#A7B2AB"/><path d="M27 46H113V64H27z" fill="#123B32"/>${T(31,59.5,'Test method','class="inv"')}${times(4,i=>`<path class="row" d="M40 ${80+i*21}H${[74,66,78,70][i]}" fill="none" stroke="#52635D" stroke-width="3" stroke-linecap="round"/><path class="row" d="M86 ${80+i*21}H${[100,97,100,95][i]}" fill="none" stroke="#4E8F2E" stroke-width="3" stroke-linecap="round"/>`)}</g>
 <path d="M144 ${GR-6}V44H216V${GR-6}H204V58H156V${GR-6}z" fill="${G('paint')}"/><path d="M144 44H216V58H144z" fill="${G('paint')}"/><path class="c" d="M146 46H214" stroke="#A9D2C8" stroke-width="1.6"/><path d="M156 156H204V${GR-6}H156z" fill="${G('steel')}"/>
+<path d="M165 108V154Q180 158 195 154V108z" fill="${G('conc')}"/><ellipse cx="180" cy="108" rx="15" ry="4" fill="#DADED8"/><g class="c crack" transform="translate(180 153)">${B.art(15,45)}</g>
 <g class="ram"><path d="M173 58H187V88H173z" fill="${G('steel')}"/><path d="M162 88H198V95H162z" fill="#59645F"/></g>
-<path d="M165 108V154Q180 158 195 154V108z" fill="${G('conc')}"/><ellipse cx="180" cy="108" rx="15" ry="4" fill="#DADED8"/><path class="c crack" d="M184 111L177 122L185 131L176 141L181 154" fill="none" stroke="#3B4643" stroke-width="2.2" stroke-linejoin="round" pathLength="1"/>
-<g class="c dust">${[[-22,0],[-17,5],[19,-2],[24,4]].map(([x,y])=>`<path d="M${180+x} ${148+y}l5 -3l3 4l-5 3z" fill="#8B938D"/>`).join('')}</g>
 <g><path d="M250 158H334V${GR-6}H250z" fill="${G('paint')}"/><path d="M246 145H328V158H246z" fill="${G('white')}"/><path class="c" d="M254 163h12M250 150h14" stroke="#BDEB73" stroke-width="3"/>
 <path d="M290 74Q270 62 246 70V140Q270 132 290 144z" fill="#FFFEF8" stroke="#A7B2AB"/><path d="M290 74Q310 62 334 70V140Q310 132 290 144z" fill="#F4F3EA" stroke="#A7B2AB"/>${times(4,i=>`<path class="c" d="M253 ${84+i*12}Q268 ${79+i*12} 283 ${87+i*12}" fill="none" stroke="#9BA8A1" stroke-width="2.4" stroke-linecap="round"/>`)}<path class="n" d="M253 90Q268 85 283 93M253 106Q268 101 283 109M253 122Q268 117 283 125" fill="none"/><path class="chart" d="M298 122L307 108L315 112L327 86" fill="none" stroke="#4E8F2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path class="c leaf" fill="#FFFEF8" stroke="#A7B2AB"/></g>`,p);
 
@@ -68,10 +67,10 @@ const bind=(id,p,svg)=>{const q=s=>svg.querySelector(`#${p}-${id}${s}`);FIG[id].
 const stream=(x,y0,y1,w,t)=>w<.2?'':`M${f(x-w)} ${y0}Q${f(x-w-1+Math.sin(t*19))} ${(y0+y1)/2} ${f(x-w*1.4)} ${y1}H${f(x+w*1.4)}Q${f(x+w+1+Math.sin(t*23))} ${(y0+y1)/2} ${f(x+w)} ${y0}z`;
 const BUG=[126,206];
 const CARDS={
- science:{art:science,ms:3900,start:{rows:0,ram:0,crack:0,leaf:0,chart:0},end:{rows:1,ram:1,crack:1,leaf:1,chart:1},
-  plan(t,A){A({rows:1},1500,250,'linear');A({ram:.72},800,900,'inOut(2)');A({ram:1},500,1800,'in(2)');A({crack:1},350,2050,'linear');A({leaf:1},900,2350,'inOut(2)');A({chart:1},900,2950,'inOut(2)')},
+ science:{art:science,ms:4700,start:{rows:0,test:0,leaf:0,chart:0},end:{rows:1,test:3,leaf:1,chart:1},
+  plan(t,A){A({rows:1},1500,250,'linear');A({test:3},3000,500,'linear');A({leaf:1},900,3100,'inOut(2)');A({chart:1},900,3700,'inOut(2)')},
   draw(g,s){g.all('.row').forEach((e,i)=>{const p=clamp(s.rows*8-i);e.style.opacity=p?1:0;e.style.strokeDasharray=`${f(40*p)} 99`});
-   g.one('.ram').setAttribute('transform',`translate(0 ${f(mix(-14,10.5,s.ram))})`);g.one('.crack').style.strokeDasharray=`${s.crack} 2`;g.one('.crack').style.opacity=s.crack?1:0;g.one('.dust').setAttribute('opacity',s.crack);
+   const b=B.at(s.test,{start:0,touch:.45,peak:1.95,rest:2.5,clear:3});g.one('.ram').setAttribute('transform',`translate(0 ${f(mix(-14,13,b.down))})`);B.draw(g.one('.ob-break'),b);
    /* one page turns from right to left */
    const a=Math.cos(Math.PI*s.leaf),x=290+44*a,l=9*Math.sin(Math.PI*s.leaf),e=g.one('.leaf');e.setAttribute('d',s.leaf>0&&s.leaf<1?`M290 74Q${f(290+20*a)} ${f(62-l)} ${f(x)} ${f(70-l)}V${f(140-l)}Q${f(290+20*a)} ${f(132-l)} 290 144z`:'');
    g.one('.chart').style.strokeDasharray=`${s.chart} 2`;g.one('.chart').style.opacity=s.chart?1:0}},
