@@ -15,6 +15,8 @@ module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
   config.addPassthroughCopy({ 'src/css/site.css': 'assets/site.css', 'src/js/scorecard.js': 'assets/scorecard.js', 'src/js/form.js': 'assets/form.js' });
   config.addWatchTarget('src/js');
+  /* the haul-distance chart as it stands before anyone moves the slider, so the page has it without JavaScript */
+  config.addShortcode('haulChart', () => require('./why-scene/haul.js').chart({ w: 800, h: 448, miles: 15 }).svg);
   config.addFilter('sectionRow', url => sectionRow(url));
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
