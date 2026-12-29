@@ -56,23 +56,25 @@ export function slab() {
   const body = box(W, TOP - .04, D, m('#8D9691', .8), 0, (TOP - .04) / 2, 0, .01);
   const wood = m('#fff', .72, 0, { map: grain() }), wood2 = M.wood2, H = TOP + .015, F = .1;
   g.add(top, body, box(W + F * 2, H, F, wood, 0, H / 2, D / 2 + F / 2, .012), box(W + F * 2, H, F, wood, 0, H / 2, -D / 2 - F / 2, .012), box(F, H, D, wood, -W / 2 - F / 2, H / 2, 0, .012), box(F, H, D, wood, W / 2 + F / 2, H / 2, 0, .012));
-  for (const x of [-1.45, -.05, 1.35]) g.add(box(.12, H + .16, .07, wood2, x, (H + .16) / 2, D / 2 + F + .035, .01));
+  /* the stakes stop level with the top of the forms: nothing may stand above the plane the screed slides on */
+  for (const x of [-1.45, -.05, 1.35]) g.add(box(.12, H, .07, wood2, x, H / 2, D / 2 + F + .035, .012));
 
   /* tools: no people, so nothing here says who did the work or how they held it. Handles fade out above the slab */
   const pole = (from, to, r) => { const a = new T.Vector3(...from), d = new T.Vector3(...to).sub(a), o = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 20, 1, true), new T.ShaderMaterial({ transparent: true, vertexShader: 'varying float y;varying vec3 n;void main(){y=uv.y;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float y;varying vec3 n;void main(){float l=.42+.6*max(0.,dot(n,normalize(vec3(-.5,.6,.65))));gl_FragColor=vec4(pow(vec3(.62,.66,.65)*l,vec3(.4545)),1.-smoothstep(.35,.95,y));}' })); o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return o };
   const steel = m('#C9D1CE', .28, .85), mag = m('#D8DCD8', .36, .6);
-  const screed = group(box(.13, .24, D + .75, wood, 0, .135, 0, .012));
+  /* the bar's underside is at H, so it rests on the front and back forms */
+  const screed = group(box(.13, .24, D + .75, wood, 0, H - TOP + .12, 0, .012));
   const fl = group(box(.74, .035, .3, mag, 0, .03, 0, .015), box(.6, .05, .06, mag, 0, .065, 0, .02), box(.1, .1, .14, M.dark, 0, .1, 0, .02), pole([0, .12, -.02], [0, 1.5, -2.6], .026));
   const edger = group(box(.36, .02, .2, steel, 0, .02, .0, .008), box(.05, .1, .05, steel, 0, .07, 0, .01), (() => { const h = cyl(.035, .042, .3, M.wood2, 0, .15, 0, 20); h.rotation.z = Math.PI / 2; return h })());
   const bristles = new T.InstancedMesh(new T.CylinderGeometry(.006, .004, .16, 5), m('#2F665C', .8), 260), o = new T.Object3D(); for (let i = 0; i < 260; i++) { o.position.set(K.rr(-.44, .44), .08, K.rr(-.045, .045)); o.rotation.set(K.rr(-.12, .22), 0, K.rr(-.1, .1)); o.updateMatrix(); bristles.setMatrixAt(i, o.matrix) } bristles.castShadow = true;
   const broom = group(box(.92, .07, .13, M.wood, 0, .19, 0, .02), bristles, pole([0, .2, -.02], [0, 1.75, -2.5], .026)); g.add(screed, fl, edger, broom);
   /* show a tool while p runs 0..1, lifting it on and off */
   const use = (tool, p, x, z, y = 0) => { tool.visible = p > 0 && p < 1; if (!tool.visible) return; const k = smooth(clamp(p / .1)) * smooth(clamp((1 - p) / .1)); tool.position.set(x, TOP + y + (1 - k) * .7, z); tool.scale.setScalar(.6 + .4 * k) };
-  const strokes = (tool, n, p, v) => { const q = clamp((p - .1) / .8) * n, k = Math.min(n - 1, Math.floor(q)), f = p >= .9 ? 1 : q - k, go = clamp(f / .8), rest = clamp((f - .8) / .2), next = Math.min(n - 1, k + (p < .9 ? smooth(rest) : 0)), z = mix(D / 2 - .1, -D / 2 + .1, rest > 0 && k < n - 1 ? 1 - smooth(rest) : smooth(go));
+  const strokes = (tool, n, p, v, inset) => { const q = clamp((p - .1) / .8) * n, k = Math.min(n - 1, Math.floor(q)), f = p >= .9 ? 1 : q - k, go = clamp(f / .8), rest = clamp((f - .8) / .2), next = Math.min(n - 1, k + (p < .9 ? smooth(rest) : 0)), z = mix(D / 2 - inset, -D / 2 + inset, rest > 0 && k < n - 1 ? 1 - smooth(rest) : smooth(go));
     use(tool, p, -W / 2 + W / n * (next + .5), z, rest > 0 && k < n - 1 ? .3 * Math.sin(Math.PI * rest) : 0); if (p >= .9) v.set(n, 1); else if (p <= .1) v.set(-1, 0); else v.set(k, rest > 0 ? 1.1 : smooth(go) * 1.04) };
   /* t: 0 placed, 1 struck off, 2 floated, 3 edged, 4 broomed */
-  g.set = t => { const p = (a, b) => clamp((t - a) / (b - a)), s = p(.04, .96), sx = -W / 2 - .12 + (W + .24) * smooth(clamp((s - .08) / .84)); u.uScreed.value = s <= 0 ? -9 : s >= 1 ? 9 : sx; use(screed, s, sx, .04 * Math.sin(s * 46), -.0);
-    u.uBleed.value = smooth(p(.95, 1.2)) * (1 - .35 * smooth(p(1.3, 1.5))); strokes(fl, FLOATS, p(1.36, 1.99), u.uFloat.value);
-    const e = p(2.08, 2.98), ex = -W / 2 + .1 + (W - .2) * smooth(clamp((e - .08) / .84)); u.uEdge.value = e <= 0 ? -9 : e >= 1 ? 9 : ex; use(edger, e, ex, D / 2 - .09, -.012);
-    strokes(broom, BROOMS, p(3.08, 3.99), u.uBroom.value); u.uDry.value = smooth(p(3.9, 5)) };
+  g.set = t => { const p = (a, b) => clamp((t - a) / (b - a)), s = p(.04, .96), sx = (W / 2 + F / 2) * (2 * smooth(clamp((s - .1) / .8)) - 1); u.uScreed.value = s <= 0 ? -9 : s >= 1 ? 9 : sx; use(screed, s, sx, .04 * Math.sin(s * 46) * smooth(clamp((s - .1) / .06)) * smooth(clamp((.9 - s) / .06)));
+    u.uBleed.value = smooth(p(.95, 1.2)) * (1 - .35 * smooth(p(1.3, 1.5))); strokes(fl, FLOATS, p(1.36, 1.99), u.uFloat.value, .16);
+    const e = p(2.08, 2.98), eu = 2 * smooth(clamp((e - .1) / .8)) - 1, ex = (W / 2 - .185) * eu; u.uEdge.value = e <= 0 ? -9 : e >= 1 ? 9 : (W / 2 + .03) * eu; use(edger, e, ex, D / 2 - .105, -.008);
+    strokes(broom, BROOMS, p(3.08, 3.99), u.uBroom.value, .1); u.uDry.value = smooth(p(3.9, 5)) };
   return g }
