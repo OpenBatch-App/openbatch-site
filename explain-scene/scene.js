@@ -212,7 +212,7 @@ window.__obPlayer=player;
 
 const BTN='<button class="pausebtn" type="button" hidden aria-label="Play animation"><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor"/></svg></button>';
 for(const sc of[routes,shrink,carbon]){const still=document.querySelector(`[data-explain="${sc.n}"] .obfig .obfig-btn`);if(!still)continue;
- const box=document.createElement('div');box.className='hs xs';box.innerHTML=`<div class="hs-view"><svg role="img" viewBox="0 0 720 540"></svg></div><div class="hs-cap"><p><span></span><small>Illustration</small></p>${BTN}</div>`;
+ const box=document.createElement('div');box.className='hs xs';box.innerHTML=`<div class="hs-view"><svg role="img" viewBox="0 0 720 540"></svg>${sc===routes?'<i class="ob-mark" aria-hidden="true"></i>':''/* the other two have words in that corner */}</div><div class="hs-cap"><p><span></span></p>${BTN}</div>`;
  const svg=box.querySelector('svg'),cap=box.querySelector('.hs-cap span');svg.setAttribute('aria-label',sc.label);sc.build(svg);still.replaceWith(box);
  let was=-1;sc.view=box.querySelector('.hs-view');sc.btn=box.querySelector('.pausebtn');
  sc.note=t=>{const i=t===null?sc.caps.length-1:sc.caps.reduce((a,c,k)=>t>=c[0]?k:a,0);if(i!==was){was=i;cap.textContent=sc.caps[i][1]}};

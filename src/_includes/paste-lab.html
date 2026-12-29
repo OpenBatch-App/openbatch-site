@@ -2,7 +2,7 @@
 <div class="obd-lab{% if onlyPaste %} one{% endif %}" id="pasteLab">
  <figure class="obd-view"><div class="obd-glass" data-paste="{{ onlyPaste or 'portland' }}"><img src="/binder-lab/still-{{ onlyPaste or 'portland' }}.webp" width="1200" height="800" loading="lazy" alt="Illustration: grains of powder in water, close up, joined by what has grown between them"></div>
   <figcaption><div class="obd-time" hidden><button class="obd-play" type="button" aria-label="Pause"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><label><span class="sr">How far the binder has hardened</span><input type="range" min="0" max="100" value="100" step="1"></label><span aria-hidden="true"><i>Just mixed</i><i>Hardened</i></span></div>
-   <ul class="obd-key">{% for p in pastes %}{% if p.id == (onlyPaste or 'portland') %}{% for k in p.key %}<li><i style="background:{{ k[1] }}"></i>{{ k[0] }}</li>{% endfor %}{% endif %}{% endfor %}</ul><small>Illustration, enlarged thousands of times. Not to scale, and not a test result.</small></figcaption></figure>
+   <ul class="obd-key">{% for p in pastes %}{% if p.id == (onlyPaste or 'portland') %}{% for k in p.key %}<li><i style="background:{{ k[1] }}"></i>{{ k[0] }}</li>{% endfor %}{% endif %}{% endfor %}</ul><small>Enlarged thousands of times. Not to scale, and not a test result.</small></figcaption></figure>
 {%- if not onlyPaste %}
  <ol class="obd-kinds">
 {%- for p in pastes %}

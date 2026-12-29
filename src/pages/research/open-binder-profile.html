@@ -18,7 +18,7 @@ eleventyComputed: { title: "{{ b.title | safe }}", description: "{{ b.descriptio
     <p class="obd-facts"><span>{{ b.roleName }}</span><span>{{ b.stageName }}</span></p>
     <div class="cta"><a class="btn lime" href="/research/binders/?with={{ b.id }}#compare">Compare it</a><a class="btn line" href="#hardens">See how it hardens</a></div>
    </div>
-   <figure class="sc-big">{{ b.picture | safe }}<figcaption><span>Illustration, not to scale<span class="sc-hint">. Move over it to look around</span></span><button class="sc-still" type="button" hidden>Pause motion</button></figcaption></figure>
+   <figure class="sc-big"><div class="sc-pic">{{ b.picture | safe }}<i class="ob-mark" aria-hidden="true"></i></div><figcaption><span>Not to scale<span class="sc-hint">. Move over it to look around</span></span><button class="sc-still" type="button" hidden>Pause motion</button></figcaption></figure>
   </div>
  </div></div>
 </section>
