@@ -2502,3 +2502,9 @@ main:has(.oo-stage){overflow-anchor:none}
 .rw-del .eyebrow{margin:0 0 12px;color:var(--lime)}.rw-del h2{margin:0;color:#fff}.rw-del h2 span{display:block}
 .rw-del .lede{margin:0;max-width:none;color:#fff}.rw-del .lede~p{margin:18px 0 0;max-width:62ch;color:#D3DED9;text-wrap:pretty}.rw-del .cta{margin-top:26px}
 @media(max-width:900px){.rw-del-in{grid-template-columns:minmax(0,1fr)}}
+/* ---------- Program names. Every program we name (OpenVote, CarbonLab, Field Record...) carries a small "by OpenBatch" under it where the
+   name stands as a title. .by-ob goes after a heading or inside .prog, .tl-n or .oo-name; .prog is the name above a page's headline. Not used in running text, menus or links. ---------- */
+.by-ob{display:block;margin:4px 0 0;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--mut)}h1+.by-ob{margin:8px 0 14px;font-size:16px}.oo-name .by-ob{margin-bottom:16px}.pp-who .by-ob{margin-bottom:8px}.wg-top .by-ob{margin-top:4px;font-size:16px}
+.prog{margin:0 0 18px;font-size:clamp(24px,2.2vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.025em;color:var(--em)}.prog .fr-soon{display:inline-block;margin-left:6px;line-height:1.3;font-weight:700;vertical-align:middle}
+:is(.hero,.dk,.fr,.gi-now,.oo-emp) .prog{color:var(--lime)}:is(.hero,.dk,.fr,.gi-now,.oo-emp,.pp-who) .by-ob{color:#C9D8D1}
+.hero.cl-hero h1:has(+.by-ob){margin-bottom:0}.cl-hero h1+.by-ob{margin:12px 0 20px;font-size:18px}

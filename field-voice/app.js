@@ -29,7 +29,7 @@ const ICON = {
   end: '<path d="M12 47V6M12 9c10-6 16 6 28 0v18c-12 6-18-6-28 0"/>',
 };
 const icon = k => `<svg viewBox="0 0 52 52" aria-hidden="true">${ICON[k]}</svg>`;
-const bar = (title, back = 'home') => `<header class="bar"><div>${back ? `<button data-do="go" data-to="${back}">Back</button>` : ''}<h1 tabindex="-1">${esc(title)}</h1>${S.ctx?.trial_id ? '<span class="tag">Sample</span>' : ''}</div></header>`;
+const bar = (title, back = 'home') => `<header class="bar"><div>${back ? `<button data-do="go" data-to="${back}">Back</button>` : ''}${back ? `<h1 tabindex="-1">${esc(title)}</h1>` : `<div class="nm"><h1 tabindex="-1">${esc(title)}</h1><small>by OpenBatch</small></div>`}${S.ctx?.trial_id ? '<span class="tag">Sample</span>' : ''}</div></header>`;
 const chips = (id, opts, value, label) => `<div class="opts" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" id="${id}-${esc(v)}" data-do="pick" data-f="${id}" data-v="${esc(v)}" aria-pressed="${[].concat(value ?? []).includes(v)}">${esc(t)}</button>`).join('')}</div>`;
 const warnStore = () => store.lasting ? '' : '<p class="warn">This browser can’t save notes. Get a copy before you close this page, or they’ll be lost.</p>';
 const where = c => c?.trial_id ? M.findTrial(c.trial_id)?.name || c.trial_id : 'Trial not known';

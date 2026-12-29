@@ -102,7 +102,7 @@ function phonePage() {
   $('#app').innerHTML = `<main class="pp">
    <div class="pp-txt">
     <a class="pp-wm" href="${SITE}#/field-record" aria-label="Back to OpenBatch"><img src="icons/wordmark.svg" alt="OpenBatch" width="180" height="46"></a>
-    <p class="pp-eye">OpenBatch Field Record <span>Coming soon</span></p>
+    <p class="pp-eye"><b>Field Record<small>by OpenBatch</small></b> <span>Coming soon</span></p>
     <h1>This is what your crew sees on their phone</h1>
     <p class="pp-lede">A working demo filled with made-up sample data. Tap through it: everything works, and nothing you enter leaves this browser.</p>
     <ol class="pp-tabs">
@@ -486,6 +486,7 @@ function renderLaunch() {
   app.innerHTML = `<div class="launch"><div class="in">
    <img class="wm" src="icons/wordmark.svg" alt="OpenBatch" width="200" height="51">
    <h1>Field Record</h1>
+   <p class="by-ob">by OpenBatch</p>
    <p>Track each load from first water contact through placement, testing and review. Keep crew observations and laboratory results connected to the same pour.</p>
    ${S.locked ? `<p class="banner warn" role="alert">${esc(S.locked)}</p>` : ''}
    <div class="opts">

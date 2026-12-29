@@ -206,6 +206,7 @@ dialog .df .b{flex:1 1 auto}
 .launch .wm{width:200px;height:auto;display:block;margin-bottom:24px}
 .launch h1{font-size:clamp(32px,7vw,46px);font-weight:800;margin:0 0 12px}
 .launch p{font-size:18px;color:#D3DED9;margin:0 0 20px}
+.launch h1:has(+.by-ob){margin-bottom:4px}.launch .by-ob{font-size:15px;font-weight:600;color:#C9D8D1;margin-bottom:16px}
 .launch .opts{display:grid;gap:10px;margin:22px 0}
 .launch .opt{display:block;background:#0E2F28;border:1px solid #2F5A52;border-radius:14px;padding:16px;color:#fff;text-decoration:none;text-align:left;cursor:pointer;width:100%}
 .launch .opt b{display:block;font-size:18px;color:var(--lime);margin-bottom:2px}
@@ -262,6 +263,7 @@ html.phonepage,html.phonepage body{background:var(--forest);color:#fff;color-sch
 .pp{box-sizing:border-box;min-height:100vh;display:grid;grid-template-columns:minmax(0,520px) auto;justify-content:center;align-items:center;gap:clamp(40px,6vw,96px);padding:32px max(32px,5vw)}
 .pp-wm img{display:block;width:180px;height:auto;margin-bottom:34px}
 .pp-eye{color:var(--lime);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;display:flex;align-items:center;gap:12px;margin:0}
+.pp-eye b{font-size:26px;line-height:1.1;letter-spacing:-.02em;text-transform:none}.pp-eye small{display:block;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:0;color:#C9D8D1}
 .pp-eye span{white-space:nowrap;background:var(--lime);color:var(--forest);letter-spacing:0;text-transform:none;border-radius:999px;padding:4px 12px;font-size:14px}
 .pp h1{font-size:clamp(30px,3vw,42px);line-height:1.12;margin:14px 0 12px;color:#fff}
 .pp-lede{color:#D3DED9;font-size:18px;margin:0 0 22px}
