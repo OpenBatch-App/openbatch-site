@@ -1,10 +1,10 @@
 ---
 permalink: "/"
 section: "home"
-fullTitle: "OpenBatch | New concrete technologies, tested in the field"
-description: "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites and publish the results."
+fullTitle: "OpenBatch | Bringing new concrete materials to the jobsite"
+description: "OpenBatch helps new concrete materials reach real jobs: move the ingredients, make the concrete where it’s needed, and publish what happens."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js", "journey-scene/scene.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "move-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js", "journey-scene/scene.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
@@ -128,6 +128,27 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
  </div></div>
 </section>
 
+{# The idea OpenBatch is built on. The three pictures are move-scene/. #}
+<section class="band mv" id="on-site" aria-labelledby="h-mv">
+ <div class="in">
+  <div class="head"><div class="eyebrow">Rethinking concrete production</div><h2 id="h-mv">What if concrete manufacturing went where construction happens?</h2><p class="lede">A new cement can struggle to reach a job when no local plant has a silo to spare. Moving the ingredients, and making the concrete beside the pour, could give it another way in.</p></div>
+  <div class="mvs" id="moveScene">
+   <ol>
+    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a flatbed truck carries bulk sacks of cement, sand and stone along a road"></svg></div><h3>Move the ingredients</h3><p>Cement, sand and stone travel to the job unmixed.</p></li>
+    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a mobile plant at the jobsite fills a tracked buggy with fresh concrete"></svg></div><h3>Make the concrete there</h3><p>A mobile plant adds the water and mixes it beside the pour.</p></li>
+    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: masons strike off and float a new concrete roadway"></svg></div><h3>Place it</h3><p>The crew places and finishes it a short distance away.</p></li>
+   </ol>
+   <small class="ws-ill">Illustration</small><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button>
+  </div>
+  <div class="mv-proof">
+   <figure class="photo"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between wooden forms while the crew stands ready with rakes and shovels" width="1600" height="900" loading="lazy" decoding="async"></figure>
+   <div><span class="evi done">Demonstrated once</span><h3>We’ve done this on one roadway</h3><p>At Point Edwards Place, a sulfated slag cement went from bulk sacks, through a mobile plant, into a roadway.</p><p>One pour shows it can be done. It doesn’t show that it costs less, works at a larger scale or lowers carbon. Those are still open questions.</p><p class="tlink"><a href="/field/">See the Point Edwards record →</a></p></div>
+  </div>
+  <p class="mv-note">Mobile mixing isn’t new, and it won’t suit every job. We’re putting it together with new materials, working crews and published results. You can’t book a plant through us yet.</p>
+  <div class="cta"><a class="btn dark" href="/get-involved/?for=materials#join">Bring a material to the field</a><a class="btn line" href="/why-openbatch/">See where it could help</a></div>
+ </div>
+</section>
+
 {# What a visitor can use today and what is still planned. When something is released, move its line from the second list to the first. #}
 <section class="band av" id="available" aria-labelledby="h-av">
  <div class="in">
@@ -200,7 +221,14 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
 
 <section class="band jny" aria-labelledby="h-what">
  <div class="in">
-  <div class="jny-head"><div><div class="eyebrow">What is OpenBatch?</div><h2 id="h-what">A good lab result is where our work starts</h2></div><div><p class="lede">OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites. We put what the crew sees beside the laboratory results, so others can judge the evidence for themselves.</p><p class="tlink"><a href="/partners/#about">About OpenBatch and our partners →</a></p></div></div>
+  <div class="jny-head"><div><div class="eyebrow">What is OpenBatch?</div><h2 id="h-what">We help new concrete materials reach real jobs</h2></div><div><p class="lede">OpenBatch connects the people who develop concrete materials with the people who make and place concrete. The aim is to try new materials on working jobsites, mixed on site or delivered by a ready-mix producer, and to publish what happens.</p><p class="tlink"><a href="/partners/#about">About OpenBatch and our partners →</a></p></div></div>
+  <ul class="wh" aria-label="Who OpenBatch works with">
+   <li><h3>Material makers</h3><p>You have a promising cement, fiber or admixture, and no local plant that stocks it.</p><a href="/get-involved/?for=materials#join">Bring a material<span aria-hidden="true"> →</span></a></li>
+   <li><h3>Owners and road builders</h3><p>You have a placement where a new material could be tried. A roadway is a good place to start.</p><a href="/get-involved/?for=roadway#join">Propose a roadway<span aria-hidden="true"> →</span></a></li>
+   <li><h3>Ready-mix producers</h3><p>You’re a partner in this. Try a material before you give it a silo, or look at adding capacity for a big job.</p><a href="/get-involved/?for=scm-host#join">Explore a joint trial<span aria-hidden="true"> →</span></a></li>
+  </ul>
+  <h3 class="wh-how">A good lab result is where our work starts</h3>
+  <p class="wh-t">Testing is how we find out whether a material is ready for real work. We put what the crew sees beside the laboratory results, so others can judge the evidence for themselves.</p>
   <p class="tk"><b>Takeaway</b> <span>At Point Edwards, a crew placed the concrete, an outside laboratory tested it, and the results went online with the gaps marked. <a href="/field/#onthejob">See photographs of the pour</a></span></p>
   {% include "journey.html" %}
   <p class="what-q">Every project is judged on four questions, and each result is reported separately: <b>constructability</b>, <b>performance</b>, <b>economics</b> and <b>carbon</b>. <a href="/constructability/">How the methodology works</a></p>
@@ -233,12 +261,8 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
 {# The two-route feature: why-scene/ and src/_includes/concrete-clock.html. The full version is on /why-openbatch/. #}
 <section class="band whyb" id="why" aria-labelledby="h-why">
  <div class="in">
-  <div class="whyb-head"><div><div class="eyebrow">Why OpenBatch?</div><h2 id="h-why">What if the materials arrived today and the concrete was mixed when the crew was ready?</h2></div>
+  <div class="whyb-head"><div><div class="eyebrow">Why time matters</div><h2 id="h-why">What if the materials arrived today and the concrete was mixed when the crew was ready?</h2></div>
   <p class="lede">Concrete starts to age when the water goes in. Move the sliders to see how old it is at the forms, on each route.</p></div>
-  <div class="whyb-end whyb-proof">
-   <figure class="photo"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between wooden forms while the crew stands ready with rakes and shovels" width="1600" height="900" loading="lazy" decoding="async"></figure>
-   <div><span class="evi done">Demonstrated</span><p><b>A crew has mixed beside the pour.</b> At Point Edwards Place, a mobile plant filled buggies that carried the concrete to the forms.</p><p>Whether that saves time, money or carbon is still being studied.</p></div>
-  </div>
   <p class="tk"><b>Takeaway</b> <span>Concrete mixed beside the pour is younger when it reaches the forms, which may leave the crew more time to work it.</span></p>
   {% set cc = { full: false } %}{% include "concrete-clock.html" %}
   <div class="btnrow whyb-btns"><a class="btn lime" href="/why-openbatch/">Explore why it matters<span aria-hidden="true">→</span></a><a class="btn line" href="/field/">See the Point Edwards record</a></div>
