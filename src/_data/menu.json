@@ -8,25 +8,25 @@
     "links": [
     ["Low-carbon roadways", "/roadways/"], ["Our first roadway", "/roadways/#first"], ["What a road has to prove", "/roadways/#prove"], ["Where to start", "/roadways/#where"], ["Help place the next one", "/roadways/#next"] ] },
   { "name": "Research", "url": "/research/",
-    "row": [["Overview", "/research/"], ["Programs", "/research/programs/"], ["OpenQuestions", "/research/questions/"], ["OpenLibrary", "/research/library/"], ["Publications", "/research/publications/"], ["Opportunities", "/research/opportunities/"], ["Public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"]],
+    "row": [["Overview", "/research/"], ["Programs", "/research/programs/"], ["CarbonLab", "/carbonlab/"], ["OpenQuestions", "/research/questions/"], ["OpenLibrary", "/research/library/"], ["Publications", "/research/publications/"], ["Opportunities", "/research/opportunities/"], ["Public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"]],
     "links": [
-    ["Research overview", "/research/"], ["Research Programs", "/research/programs/", "What we’re working on"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["Publications", "/research/publications/"], ["Research opportunities", "/research/opportunities/", "Proposed studies"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
+    ["Research overview", "/research/"], ["CarbonLab", "/carbonlab/", "Does it matter where concrete is mixed?"], ["Research Programs", "/research/programs/", "What we’re working on"], ["OpenQuestions", "/research/questions/", "What is still being studied"], ["OpenLibrary", "/research/library/", "Records, methods and sources"], ["Publications", "/research/publications/"], ["Research opportunities", "/research/opportunities/", "Proposed studies"], ["Washington public projects", "/washington-public-projects/"], ["Facts and sources", "/catalog/"] ] },
   { "name": "Materials & Technology", "url": "/research/binders/",
     "row": [["OpenBinder", "/research/binders/"], ["OpenSCM", "/open-scm/"], ["OpenMaterials", "/open-materials/"], ["Production technology", "/products/"], ["In development", "/in-development/"]],
     "links": [
     ["OpenBinder", "/research/binders/", "What holds concrete together"], ["OpenSCM", "/open-scm/", "Take a cement replacement to the field"], ["OpenMaterials", "/open-materials/", "Propose any other material"], ["Production technology", "/products/", "On-site mixing and ready-mix"], ["In development", "/in-development/", "What we’re working on next"] ] },
   { "name": "OpenTools", "url": "/tools/",
-    "row": [["All tools", "/tools/"], ["OpenMap", "/map/"], ["OpenCalendar", "/calendar/"], ["OpenTerminology", "/terms/"], ["EPD Assist", "/epd-assist/"], ["OpenWidgets", "/widgets/"], ["Onboarding", "/onboarding/"], ["Employer Resources", "/onboarding/employers/"]],
+    "row": [["All tools", "/tools/"], ["OpenMap", "/map/"], ["OpenCalendar", "/calendar/"], ["OpenTerms", "/terms/"], ["EPD Assist", "/epd-assist/"], ["OpenWidgets", "/widgets/"], ["Onboarding", "/onboarding/"], ["Employer Resources", "/onboarding/employers/"]],
     "links": [
-    ["OpenMap", "/map/", "Find a company or project"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerminology", "/terms/", "Look up or add a term"], ["OpenBatch EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"], ["OpenWidgets", "/widgets/", "Small tools for your phone"], ["Onboarding", "/onboarding/", "Free lessons for people new to concrete"], ["Employer Resources", "/onboarding/employers/", "Send the course, plan the first week"] ] },
+    ["OpenMap", "/map/", "Find, fix or add a company"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerms", "/terms/", "Look up or add a term"], ["OpenBatch EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"], ["OpenWidgets", "/widgets/", "Small tools for your phone"], ["Water calculator", "/carbonlab/#water", "Weigh the mixing water, on CarbonLab"], ["LEED route check", "/carbonlab/#compare", "Ready-mix or on-site, tried against LEED v5"], ["Onboarding", "/onboarding/", "Free lessons for people new to concrete"], ["Employer Resources", "/onboarding/employers/", "Send the course, plan the first week"] ] },
   { "name": "Education", "url": "/speaking/",
     "row": [["Talks with David", "/speaking/"], ["All videos", "/videos/"], ["The film", "/film/"]],
     "links": [
     ["Invite David to Speak", "/speaking/#invite"], ["Presentation topics", "/speaking/#topics"], ["Speaker profile", "/speaking/#profile"], ["All videos", "/videos/"], ["Watch the film", "/film/"] ] },
   { "name": "About", "url": "/partners/",
-    "row": [["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/"], ["OpenMerch", "/merch/"]],
+    "row": [["Why OpenBatch?", "/why-openbatch/"], ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/"], ["OpenMerch", "/merch/"]],
     "links": [
-    ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/", "Find your way in by the work you do"], ["OpenMerch", "/merch/", "Coming soon"] ] },
+    ["Why OpenBatch?", "/why-openbatch/", "Two routes to the same forms"], ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/", "Find your way in by the work you do"], ["OpenMerch", "/merch/", "Coming soon"] ] },
   { "name": "Get Involved", "url": "/get-involved/",
     "row": [["Overview", "/get-involved/"], ["Ask for help", "/get-involved/#ask"], ["Offer a project or material", "/get-involved/#offer"], ["Contribute research", "/get-involved/#contribute"], ["Volunteer or fund", "/get-involved/#volunteer"], ["OpenGrants", "/open-grants/"]],
     "action": true, "links": [

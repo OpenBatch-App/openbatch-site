@@ -26,7 +26,7 @@ LOUDNESS = -16.5
 # how a few things should be said, where the written form trips the voice up
 SAY = [('Grade I.', 'Grade One.'), ('w/cm', 'W C M'), ('°F', 'degrees Fahrenheit'), ('1-800-321-6742', 'one, eight hundred, three two one, six seven four two'), ('(psi)', ''),
        ('psi', 'P.S.I.'), ('ACI’s', 'A.C. Eye’s'), ('ACI', 'A.C.I.'), ('ASTM', 'A.S.T.M.'), ('NRMCA', 'N.R.M.C.A.'), ('NPCA', 'N.P.C.A.'), ('PCI', 'P.C.I.'),
-       ('EPDs', 'E.P.D.s'), ('EPD', 'E.P.D.'), ('SCMs', 'S.C.M.s'), ('OpenBatch', 'Open Batch'), ('OpenTerminology', 'Open Terminology'),
+       ('EPDs', 'E.P.D.s'), ('EPD', 'E.P.D.'), ('SCMs', 'S.C.M.s'), ('OpenBatch', 'Open Batch'), ('OpenTerms', 'Open Terms'),
        ('OpenCalendar', 'Open Calendar'), ('OSHA', 'Osha'), ('“', '"'), ('”', '"'), ('’', "'")]
 NUMBERS = {w: str(i) for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve'.split())}
 

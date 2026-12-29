@@ -140,10 +140,10 @@ const waterTag=(k,x,y)=>`<g id="xs-${k}tag">${pill(x,y,136,38,'#fff')}${drop(x+2
 const HAT={hat:1,glove:'glove',boots:'rubber'};
 const PL='translate(615 238) scale(-.78 .78) translate(-850 -398)';
 const routes={n:'29R',aspect:'720/540',
- label:'Animated illustration of two production routes, each with its own clock. Ready-mix truck: water goes in at the plant, the clock starts there and keeps running during the drive to the pour. Mixed at the pour: dry materials travel by truck with the clock stopped, and it starts when water goes in at the mobile plant beside the slab. Both routes end with a crew placing and finishing. The clocks show order only, not measured times.',
+ label:'Animated illustration of two production routes, each with its own clock. Ready-mix truck: water goes in at the plant, the clock starts there and keeps running during the drive to the pour. Mixed at the pour: materials travel by truck with the clock stopped, and it starts when water goes in at the mobile plant beside the slab. Both routes end with a crew placing and finishing. The clocks show order only, not measured times.',
  end:{wa:1,wb:1,ta:1,tb:1,drive:1,ca:14,cb:6,chute:1,fa:1,fb:1,pa:0,pb:0,fl:2,hoist:1,gone:1,wk:1},
  start:{wa:0,wb:0,ta:0,tb:0,drive:0,ca:0,cb:0,chute:0,fa:0,fb:0,pa:0,pb:0,fl:0,hoist:0,gone:0,wk:0},
- caps:[[0,'Two routes to the same slab. Neither clock has started'],[1500,'Ready-mix: water goes in at the plant, so the clock starts there'],[4200,'The ready-mix clock runs during the drive. The other load travels dry'],[9300,'Mixed at the pour: water goes in beside the slab, and that clock starts'],[12600,'Both crews place and finish. What differs is where the clock started']],
+ caps:[[0,'Two routes to the same slab. Neither clock has started'],[1500,'Ready-mix: water goes in at the plant, so the clock starts there'],[4200,'The ready-mix clock runs during the drive. The other load is only materials'],[9300,'Mixed at the pour: water goes in beside the slab, and that clock starts'],[12600,'Both crews place and finish. What differs is where the clock started']],
  build(svg){const lane=(k,y,art,clip)=>`<g transform="translate(0 ${y})" clip-path="url(#xs-lane)">${art}</g>`;
   const m=(id,o)=>`<g transform="translate(300 252) scale(.6)">${figure(id,1,{...HAT,...o})}</g>`;
   this.el=mount(svg,'xa',`<clipPath id="xs-lane"><path d="M0 0H720V270H0z"/></clipPath>${drumClip}

@@ -6,7 +6,7 @@
    Figures and colours come from home-scene/scene.js, the plant and buggy from capacity-scene/scene.js; the stones and lights are timed
    with Anime.js 5 (MIT, start-scene/vendor/) and light and dust are added by scene-fx/fx.js. An illustration: no quantities or results. */
 (()=>{
-const K=window.__obKitFirst,root=document.getElementById('csScene'),home=K&&K.defs;if(!K||!K.plant||!root||!home)return;
+const K=window.__obKitFirst,{grip,clasp}=window.__obArt,root=document.getElementById('csScene'),home=K&&K.defs;if(!K||!K.plant||!root||!home)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K,view=root.querySelector('.cs-view'),svg=view.querySelector('svg'),btn=view.querySelector('.pausebtn'),stones=[...root.querySelectorAll('.stone')];
 const TAU=2*Math.PI,GY=398,W=1440,HV=340,BOT=436,LOOP=16,f=n=>Math.round(n*10)/10,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,p)=>a+(b-a)*p,smooth=x=>x*x*(3-2*x);
 let seed=91;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
@@ -84,7 +84,8 @@ ${LAMPS.map(([x,y],i)=>`<circle class="lit${i}" cx="${x+[16,-14,14,-16][i]}" cy=
 const el={};for(const e of svg.querySelectorAll('[id^=cs-]'))el[e.id.slice(3)]=e;
 for(const id of['ca','cr','c1','c2','c4','c5','c6','co'])FIG[id].el={root:el[id],t:el[id+'t'],hd:el[id+'hd'],ab:el[id+'ab'],af:el[id+'af'],lb:el[id+'lb'],lf:el[id+'lf'],hbe:el[id+'hb'],hfe:el[id+'hf'],fbe:el[id+'fb'],ffe:el[id+'ff'],sh:el[id+'sh'],tool:el[id+'tool']};
 const ndl=[...el.ndl.children],grains=[...svg.querySelectorAll('.gr')],lit=[0,1,2,3].map(i=>svg.querySelectorAll('.lit'+i)),dark=[0,1,2,3].map(i=>svg.querySelector('.dark'+i));
-el.edge.before(el.fl2);for(const k of['fl1','fl2'])el[k].innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/><path fill="#EDF1EE" stroke="#4B5753"/><path fill="#33433F"/>';
+el.edge.before(el.fl2);for(const k of['fl1','fl2'])el[k].innerHTML='<path fill="#EDF1EE" stroke="#4B5753"/><path fill="#33433F"/>';
+for(const k of['c4','c5']){FIG[k].el.tool.innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';clasp(FIG[k].el)}
 
 /* ---------- motion ---------- */
 function at(k,t){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],p=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(b[2]==='lin'?p:smooth(p))}return k[k.length-1][1]}
@@ -98,13 +99,13 @@ const S={l0:0,l1:0,l2:0,l3:0};/* work lights, 0 to 1 */
 let V=W,HT=HV,left=0,clock=0,cur=-1;
 function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;V=Math.min(W,HV*w/h);HT=V*h/w;left=clamp(CAMX[Math.max(0,cur)]-V/2,0,W-V)}
 /* bull float: pushed out and drawn back along the slab. The figure stands at (ox, oy), drawn at scale k */
-function floater(id,g,trk,now,o){const b=Math.sin(TAU*now/4.6+o.lag),bx=o.x+34*b,u=o.u,b1=along(bx,u-.3),b2=along(bx,u+.3),c=along(bx+5,u),k=o.k,T=(x,y)=>[(x-o.ox)/k,(y-o.oy)/k],q=g.children;
- q[2].setAttribute('d',`M${f(b1[0]-7)} ${f(b1[1])}L${f(b2[0]-5)} ${f(b2[1])}L${f(b2[0]+6)} ${f(b2[1]-2)}L${f(b1[0]+8)} ${f(b1[1]-3)}z`);q[3].setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
+function floater(id,g,trk,now,o){const b=Math.sin(TAU*now/4.6+o.lag),bx=o.x+14*o.k*b,u=o.u,b1=along(bx,u-.3),b2=along(bx,u+.3),c=along(bx+5,u),k=o.k,T=(x,y)=>[(x-o.ox)/k,(y-o.oy)/k],q=g.children;
+ q[0].setAttribute('d',`M${f(b1[0]-7)} ${f(b1[1])}L${f(b2[0]-5)} ${f(b2[1])}L${f(b2[0]+6)} ${f(b2[1]-2)}L${f(b1[0]+8)} ${f(b1[1]-3)}z`);q[1].setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
  trk.setAttribute('d',`M${f(b1[0]-90)} ${f(b1[1])}L${f(b2[0]-90)} ${f(b2[1])}L${f(b2[0]-4)} ${f(b2[1])}L${f(b1[0]-4)} ${f(b1[1])}z`);
- const h=[o.ox+(30+11*b)*k,o.oy+(-102-1.5*b)*k],P=[c[0]-2,c[1]-6],dx=h[0]-P[0],dy=h[1]-P[1],l=Math.hypot(dx,dy),A=n=>[P[0]+dx/l*n,P[1]+dy/l*n],e=A(l+52*k);
- for(const i of[0,1])q[i].setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(e[0])} ${f(e[1])}`);
+ const P=T(c[0]-2,c[1]-6),held=grip(P,[15+14*b,-98],30);
+ for(const s of FIG[id].el.tool.children)s.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(held.end[0])} ${f(held.end[1])}`);
  FIG[id].el.root.setAttribute('transform',`translate(${o.ox} ${o.oy}) scale(${k})`);
- pose(id,{hip:[7*b,-79+1.4*b*b],lean:9+6*b,head:4,hf:T(...A(l-8*k)),hb:T(...A(l+20*k)),ff:[22,0],fb:[-20,-2]})}
+ pose(id,{hip:[8*b,-78+b*b],lean:10+6*b,head:4,hf:held.near,hb:held.far,ff:[22,0],fb:[-20,-2]})}
 function render(t,now){
  const wave=(p,o=0)=>Math.sin(TAU*now/p+o);
  svg.setAttribute('viewBox',`${f(left)} ${f(BOT-HT)} ${f(V)} ${f(HT)}`);

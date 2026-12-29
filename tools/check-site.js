@@ -30,7 +30,7 @@ for (const [url, doc] of pages) {
   for (const h of doc.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6)')) { const n = +h.tagName[1]; if (level && n > level + 1) say(`skips from h${level} to h${n} at "${h.textContent.trim().slice(0, 50)}"`); level = n }
   const ids = [...doc.querySelectorAll('[id]')].map(e => e.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (twice.length) say('repeats ids: ' + [...new Set(twice)].join(', '));
-  for (const img of doc.querySelectorAll('img')) if (PHOTO.test(img.getAttribute('src')) && !img.closest('figure.photo, .fp-photos figure, .pcw')?.querySelector('.pcr')) say(`shows ${img.getAttribute('src')} without a photo credit`);
+  for (const img of doc.querySelectorAll('img')) if (PHOTO.test(img.getAttribute('src')) && !img.closest('figure.photo, .fp-photos figure, .pcw')?.querySelector('.pcr') && !/Photo: /.test(img.closest('.sheet')?.querySelector('footer')?.textContent)) say(`shows ${img.getAttribute('src')} without a photo credit`);
   for (const el of doc.querySelectorAll('[href],[src]')) {
     const raw = el.getAttribute('href') ?? el.getAttribute('src');
     if (/^(https?:|mailto:|data:)/.test(raw) || raw === '') continue;
@@ -56,6 +56,19 @@ for (const t of require('../src/_data/searchTopics.json').flatMap(g => g.topics)
   if (!doc || (u.hash && !doc.getElementById(u.hash.slice(1)))) bad.push(`searchTopics.json  "${t.q}" suggests ${t.url}, which doesn't exist`);
   else for (const w of t.q.toLowerCase().split(/[ -]/)) if (!text.includes(w.replace(/s$/, ''))) bad.push(`searchTopics.json  "${t.q}" suggests ${t.url}, which never says "${w}"`);
 }
+/* A withdrawn figure never reaches a title, share card or structured data, nor any part of CarbonLab and its home page feature.
+   It may appear only where the record explains it. */
+const { results } = require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src/js/data.js'), 'utf8') + ';OB.phase1');
+const model = require('../data/src/platform-records.json').carbonModel.withdrawn.flatMap(w => w.label.match(/\d+\.\d+/g));
+const gone = [...results.filter(r => r.status === 'withdrawn').map(r => [String(r.value), r.unit]), ...model.map(v => [v, '%'])]
+  .map(([v, u]) => [`${v} ${u}`, new RegExp(`(?<![\\d.,])${v.replace('.', '\\.').replace(/^(\d)(\d{3})$/, '$1,?$2')}(?![\\d,]*\\d)${u === 'psi' ? '\\s*psi' : ''}`)]);
+const clean = (where, text) => { for (const [name, re] of gone) if (re.test(text)) bad.push(`${where}  uses the withdrawn figure ${name}`) };
+for (const [url, doc] of pages) clean(`${url} (title, share card or structured data)`, [doc.title, ...[...doc.querySelectorAll('meta[content]')].map(m => m.content), ...[...doc.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent)].join('\n'));
+for (const f of fs.readdirSync(path.join(OUT, 'carbonlab'))) clean(`/carbonlab/${f}`, fs.readFileSync(path.join(OUT, 'carbonlab', f), 'utf8'));
+clean('/#carbonlab', pages.get('/').getElementById('carbonlab').textContent);
+/* the ledger is a blank form: 20 rows for each route, nothing filled in, and nothing a spreadsheet would run as a formula */
+const ledger = fs.readFileSync(path.join(OUT, 'carbonlab/OpenBatch-CarbonLedger.csv'), 'utf8').trim().split(/\r?\n/).map(l => l.split(','));
+if (ledger.length !== 41 || ledger.some(r => r.length !== 13 || r.some(c => /^[=+\-@\t]/.test(c))) || ledger.slice(1).some(r => r.slice(3).join(''))) bad.push('/carbonlab/OpenBatch-CarbonLedger.csv  should hold 40 blank rows of 13 columns');
 const map = [...fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
 for (const u of map) if (!fs.existsSync(path.join(OUT, u, 'index.html'))) bad.push(`sitemap lists ${u}, which is not built`);
 for (const [url, doc] of pages) if (map.includes(url) === !!doc.querySelector('meta[name=robots]')) bad.push(`${url}  sitemap and search setting disagree`);
@@ -64,6 +77,7 @@ const menu = require('../src/_data/menu.json').flatMap(m => [m.url, ...m.links.m
 const linked = new Set(['/', '/get-involved/', ...menu]);
 for (const [url, doc] of pages) for (const a of doc.querySelectorAll('main a[href^="/"]:not(.obf a)')) { const to = a.getAttribute('href').split(/[?#]/)[0]; if (to !== url) linked.add(to) }
 for (const u of map) if (!linked.has(u)) bad.push(`${u}  is not in the menu and no page links to it`);
+bad.push(...require('./map-community.js')());
 for (const app of ['map', 'platform', 'catalog']) if (!fs.readFileSync(path.join(OUT, app, 'index.html'), 'utf8').includes('aria-label="Main"')) bad.push(`/${app}/  has lost the site menu`);
 /* OpenTerms: only these fields may be public, and nothing goes out as more than a request until entries have a review step */
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';

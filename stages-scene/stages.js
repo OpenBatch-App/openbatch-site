@@ -31,7 +31,7 @@ function done(){const st=stage([.5,1.1,13.7,-.12,.24]),S=st.scene;
  const outer=beam(.12,Y),inner=beam(.085,M.steel),pin=cyl(.09,.09,.34,M.dark,0,0,0,24);pin.rotation.x=Math.PI/2;const forks=group(box(.46,.05,.07,M.dark,.12,0,.12,.01),box(.46,.05,.07,M.dark,.12,0,-.12,.01),box(.07,.26,.34,M.dark,-.12,.06,0,.01)),lines=[-1,1].flatMap(x=>[-1,1].map(z=>[beam(.009,M.strap),x,z]));
  S.add(pl,bg,fm,sk,dry,wet,fill,dump,hd,outer,inner,pin,forks,...lines.map(l=>l[0]));
  const P0=V(HX-.75,1.02,-.08),tips=[[-1.55,1.42,-.08],[-1.35,3.3,-.2],[PX-.12,3.42,-.35]].map(a=>V(...a)),OUTX=PX+K.OUT[0];
- return{st,len:15,end:{},caps:[[0,'A material handler lifts a sack of dry material'],[3.4,'The dry material goes into the mobile plant'],[5.9,'Water goes in beside the slab, so the working clock starts at the pour'],[8,'Buggies carry the concrete to the placement'],[14.4,'Done at Point Edwards in Phase I']],
+ return{st,len:15,end:{},caps:[[0,'A material handler lifts a sack of material'],[3.4,'The material goes into the mobile plant'],[5.9,'Water goes in beside the slab, so the working clock starts at the pour'],[8,'Buggies carry the concrete to the placement'],[14.4,'Done at Point Edwards in Phase I']],
   tags:[{t:'Water',at:[PX+.55,2.75,-.35],on:t=>t>5.9&&t<8.1}],
   draw(t){const up=smooth(clamp((t-.7)/1.4)),over=smooth(clamp((t-2)/1.4)),back=smooth(clamp((t-6.1)/1.6)),e=clamp((t-3.5)/2.1),q=t<6.1?over:1-back;
    const tip=tips[0].clone().lerp(tips[1],back>0?1-smooth(clamp(back*1.6-.6)):up).lerp(tips[2],q),dir=tip.clone().sub(P0).normalize();

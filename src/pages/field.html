@@ -20,7 +20,23 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
  </div></div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/field/#learned">What we learned</a><a href="/field/#record">Phase I record</a><a href="/field/#specimens">Fiber-free specimens</a><a href="/field/#worktime">Working time</a><a href="/field/#onthejob">On the job</a><a href="/field/#monitoring">Monitoring</a><a href="/field/#carbon">Carbon</a><a href="/field/#phase2">Phase II</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/field/#film">Watch the pour</a><a href="/field/#learned">What we learned</a><a href="/field/#record">Phase I record</a><a href="/field/#specimens">Fiber-free specimens</a><a href="/field/#worktime">Working time</a><a href="/field/#onthejob">On the job</a><a href="/field/#monitoring">Monitoring</a><a href="/field/#carbon">Carbon</a><a href="/field/#phase2">Phase II</a></div></nav>
+<section class="band film-band" id="film" aria-labelledby="h-fl">
+ <div class="in">
+  <div class="head"><h2 id="h-fl">Watch the pour</h2><p class="lede">Could this crew finish sulfated slag cement concrete with familiar tools? See Phase I in 75 seconds.</p></div>
+  {% include "field-film.html" %}
+  <details class="more"><summary>Read what the film says</summary>
+   <p>Could this crew finish sulfated slag cement concrete with familiar tools?</p>
+   <p>The team went from small trial mixes to a mobile plant beside the pour. Bulk bags held the dry materials. The plant added the water right there, on site.</p>
+   <p>The first panel had no added fiber. Later panels had synthetic fibers. The buggy carried it to the forms. The crew spread it and floated the surface.</p>
+   <p>The crew reported using familiar finishing methods. They reported broom finishing about 2½ hours after placement began. Then curing blankets covered the pavement.</p>
+   <p>The team cast cylinders and beams for testing. The strength cylinders were fiber-free. The project team reports 1,860 square feet of pavement. This is the same lane, about two months later.</p>
+   <p>How will cold-weather ready-mix delivery affect finishing time? Explore the Phase I field record at openbatch.app.</p>
+  </details>
+  <p class="xs mut" style="margin-top:14px">Photos and video: David Landrey / OpenBatch.</p>
+ </div>
+</section>
+
 <section class="band" id="learned" aria-labelledby="h-learn">
  <div class="in">
   <dl class="fkey"><div><dt>Phase I <span>Placed October 2, 2026</span></dt><dd>The sections from the record through <a href="/field/#carbon">carbon</a> cover this placement. An asterisk marks a figure we’re still checking.</dd></div><div><dt>Phase II <span>Planned</span></dt><dd>A cold-weather trial with ready-mix delivery. It has a <a href="/field/#phase2">plan</a> and no results yet.</dd></div></dl>
@@ -74,7 +90,7 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
   <div class="head"><h2 id="h-ph">On the job</h2><p class="lede">The pour in order, from the mobile plant to the finished slab.</p></div>
   {# field-photos/job.js moves these a little: data-depth has a depth map in field-photos/depth/, data-loop has a short silent clip in media/loops/ #}
   <div class="jobg" data-job>
-   <figure class="photo" data-depth=".5"><img src="/img/pe-blendplant.jpg" alt="A lift holds a white supersack of dry material over the BlendPlants mobile plant, which discharges into a tracked buggy" loading="lazy" width="1600" height="1205" style="object-position:62% 30%"><figcaption><b>1</b> Mixed beside the pour</figcaption></figure>
+   <figure class="photo" data-depth=".5"><img src="/img/pe-blendplant.jpg" alt="A lift holds a white supersack of material over the BlendPlants mobile plant, which discharges into a tracked buggy" loading="lazy" width="1600" height="1205" style="object-position:62% 30%"><figcaption><b>1</b> Mixed beside the pour</figcaption></figure>
    <figure class="photo" data-loop="/media/loops/pe-tipping.mp4"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" loading="lazy" width="1100" height="588"><figcaption><b>2</b> A buggy tips its load at the leading edge</figcaption></figure>
    <figure class="photo" data-depth=".5"><img src="/img/pe-screeding.jpg" alt="Crew screeding and edging the fresh pavement" loading="lazy" width="1333" height="1000" style="object-position:50% 60%"><figcaption><b>3</b> Screeding and edging</figcaption></figure>
    <figure class="photo" data-depth=".45"><img src="/img/pe-jointing.jpg" alt="A mason in a hard hat works a long-handled tool across the fresh slab, along a straightedge" loading="lazy" width="1080" height="930" style="object-position:40% 60%"><figcaption><b>4</b> Working a joint along a straightedge</figcaption></figure>
@@ -106,6 +122,7 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
    <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
    <p class="lede">We will report carbon in three states you can check: the cement, the mixed concrete and the placed pavement. The earlier calculated reduction has been withdrawn while the inventory is reconciled.</p>
    <div id="carbonHead"></div>
+   <p class="tlink"><a href="/carbonlab/#ledger">See how a two-route carbon record is built, on CarbonLab →</a></p>
   </div>
   <div data-explain="14R"><div data-vis="14R"></div></div>
  </div>
@@ -128,4 +145,10 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
   </div>
  </div>
 </section>
-
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "VideoObject",
+  "name": {{ site.fieldFilm.name | dump | safe }}, "description": {{ site.fieldFilm.description | dump | safe }},
+  "thumbnailUrl": ["{{ site.url }}{{ site.fieldFilm.poster }}"], "uploadDate": "{{ site.fieldFilm.published }}", "duration": "PT1M15S",
+  "contentUrl": "{{ site.url }}{{ site.fieldFilm.video }}", "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "OpenBatch", "url": "{{ site.url }}/" } }
+</script>

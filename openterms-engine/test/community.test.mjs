@@ -72,7 +72,7 @@ test('COMMUNITY-01 contributions stay private until a moderator shows them, agre
   await refused(t.as(mod, 'ot_resolve', { p_contribution: c.id, p_state: 'visible', p_reason: '', p_public: true }), 'PT400');
   await t.as(mod, 'ot_resolve', { p_contribution: c.id, p_state: 'declined', p_reason: 'Regional use, noted.', p_public: true });
   const [seen] = await t.as(null, 'ot_feedback', { p_term: 'CL-0243' });
-  assert.deepEqual([seen.state, seen.reply, seen.name], ['declined', 'Regional use, noted.', 'OpenTerminology member']);
+  assert.deepEqual([seen.state, seen.reply, seen.name], ['declined', 'Regional use, noted.', 'OpenTerms member']);
   assert.ok(!JSON.stringify(seen).includes('@') && !JSON.stringify(seen).includes(a), 'no email or account ID is shown');
   await t.db.close();
 });
@@ -171,7 +171,7 @@ test('PRIVACY-01 leaving removes the person and keeps only what was published, w
   await t.as(mod, 'ot_resolve', { p_contribution: shown.id, p_state: 'visible', p_reason: 'Useful', p_public: true });
   await t.as(a, 'ot_leave');
   const now = await t.as(null, 'ot_term', { p_term: 'CL-0243' }), list = await t.as(null, 'ot_feedback', { p_term: 'CL-0243' });
-  assert.deepEqual([now.votes.total, list.map(c => c.name + ': ' + c.body)], [0, ['OpenTerminology member: Published note']]);
+  assert.deepEqual([now.votes.total, list.map(c => c.name + ': ' + c.body)], [0, ['OpenTerms member: Published note']]);
   assert.equal((await t.db.query('select count(*)::int n from openterms.contributions where author_id = $1 or body = $2', [a, 'Private note'])).rows[0].n, 0);
   await t.db.close();
 });

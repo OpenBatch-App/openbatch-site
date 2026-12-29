@@ -1,0 +1,202 @@
+---
+permalink: "/why-openbatch/"
+section: "why"
+title: "Why On-Site Concrete Production Matters"
+description: "What changes when concrete is mixed beside the pour? Compare working time, supply on a busy day, the last cubic yard, cost, carbon and records you can trace."
+image: "/img/pe-blendplant.jpg"
+scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
+---
+{# One path: what is documented, what is still open, and one thing to do. t: [label class, label, text, link text, link] #}
+{% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div>{{ c[5] | safe if c[5] }}<span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
+<section class="band whyb" id="clock" aria-labelledby="h-wy">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Why OpenBatch?</div><h1 id="h-wy" tabindex="-1">How old is the concrete when it reaches the forms?</h1></div>
+  <p class="lede">Concrete starts to age when the water goes in. Pick an example or set your own times, and follow both routes to the same forms.</p></div>
+  {% set cc = { full: true } %}{% include "concrete-clock.html" %}
+ </div>
+</section>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/why-openbatch/#clock">Time</a><a href="/why-openbatch/#access">Access</a><a href="/why-openbatch/#capacity">Capacity</a><a href="/why-openbatch/#last-yard">Economics</a><a href="/why-openbatch/#carbon">Carbon</a><a href="/why-openbatch/#trace">Quality</a><a href="/why-openbatch/#slides">Slides</a><a href="/why-openbatch/#next">Take part</a></div></nav>
+<section class="band" id="clock-notes" aria-labelledby="h-wn">
+ <div class="in">
+  <div class="whyb-head"><div><h2 id="h-wn">What the clocks can’t tell you</h2></div><p class="lede">Four things sit outside the two clocks. Open one and try it.</p></div>
+  <div class="lm">
+   <ul class="lm-list">
+    <li class="on" data-k="set"><h3><button type="button" aria-expanded="true" aria-controls="lm-1"><span>Younger isn’t slower to set</span></button></h3><p id="lm-1">Mixing on site moves the start of the clock closer to the forms. It doesn’t change how fast the concrete sets.</p></li>
+    <li data-k="work"><h3><button type="button" aria-expanded="true" aria-controls="lm-2"><span>Site mixing has its own work</span></button></h3><p id="lm-2">Someone has to bring in a plant, store the materials, measure the water, check the quality and move the concrete.</p></li>
+    <li data-k="hold"><h3><button type="button" aria-expanded="true" aria-controls="lm-3"><span>A producer can hold a load</span></button></h3><p id="lm-3">The wait here assumes the truck was already loaded. With enough notice, a ready-mix plant can delay the batch.</p></li>
+    <li data-k="near"><h3><button type="button" aria-expanded="true" aria-controls="lm-4"><span>Many jobs suit either route</span></button></h3><p id="lm-4">With a plant down the road, the difference is small. Some projects may do best with both.</p></li>
+   </ul>
+   <div class="lm-view" hidden>
+    <div class="lm-stage" role="img" aria-label=""><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div></div>
+    <div class="lm-ctl">
+     <div data-for="set"><label class="cc-r"><span>Water goes in later by <output>45 minutes</output></span><input type="range" name="later" min="0" max="60" step="5" value="45"></label></div>
+     <div data-for="work" role="group" aria-label="Jobs that come with mixing on site" hidden>{% for k in [["plant", "Plant"], ["store", "Storage"], ["water", "Water"], ["check", "Testing"], ["move", "Buggy"]] %}<button type="button" name="{{ k[0] }}" aria-pressed="true">{{ k[1] }}</button>{% endfor %}</div>
+     <div data-for="hold" hidden><label class="cc-r"><span>The crew runs late by <output>30 minutes</output></span><input type="range" name="late" min="0" max="60" step="5" value="30"></label><button type="button" name="held" aria-pressed="false">Tell the plant in time</button></div>
+     <div data-for="near" hidden><label class="cc-r"><span>Drive from the ready-mix plant <output>45 minutes</output></span><input type="range" name="drive" min="0" max="60" step="5" value="45"></label></div>
+    </div>
+    <p class="cc-say" aria-live="polite"></p>
+    <p class="lm-n">Illustration, with example times. Drag the picture to turn it.</p>
+   </div>
+  </div>
+  {{ three([
+   ["done", "Demonstrated", "At Point Edwards Place, a mobile plant mixed concrete beside the placement. The crew reported broom finishing about 2½ hours after placement began. That time starts at placement, not when the water went in.", "Working time at Point Edwards", "/field/#worktime", '<svg class="ev-art" viewBox="0 0 320 96" aria-hidden="true"><path class="q" d="M22 56H112"/><circle class="q" cx="22" cy="56" r="6"/><path class="l" d="M112 56H280"/><circle class="d" cx="112" cy="56" r="8"/><circle class="d" cx="280" cy="56" r="8"/><text x="196" y="38" text-anchor="middle" class="b">about 2½ hours</text><text x="22" y="84" text-anchor="middle">Water</text><text x="112" y="84" text-anchor="middle">Placement</text><text x="280" y="84" text-anchor="middle">Broom finish</text></svg>'],
+   ["open", "Under investigation", "How much working time does each route leave a crew? Answering that takes matched pours, with the first water, arrival and placement times recorded for both.", "How a pour becomes a record", "/field-record-guide/", '<svg class="ev-art" viewBox="0 0 320 96" aria-hidden="true"><text x="137" y="16" text-anchor="middle">Water</text><text x="211" y="16" text-anchor="middle">Arrival</text><text x="285" y="16" text-anchor="middle">Placed</text><text x="0" y="47" class="b">Ready-mix</text><rect class="q" x="104" y="29" width="66" height="26" rx="5"/><rect class="q" x="178" y="29" width="66" height="26" rx="5"/><rect class="q" x="252" y="29" width="66" height="26" rx="5"/><text x="0" y="83" class="b">On site</text><rect class="q" x="104" y="65" width="66" height="26" rx="5"/><rect class="q" x="178" y="65" width="66" height="26" rx="5"/><rect class="q" x="252" y="65" width="66" height="26" rx="5"/></svg>'],
+   ["prec", "Documented industry precedent", "Bridge crews already mix beside the work. FHWA’s course notes say latex-modified overlays need mobile mixers, calibrated for the specific mix.", "FHWA course notes, Lesson 10 (PDF)", "https://www.fhwa.dot.gov/pavement/materials/hmec/pubs/module_g/participant_workbook.pdf#page=247", '<svg class="ev-art" viewBox="0 0 320 96" aria-hidden="true"><path class="g" d="M0 62H320v10H0zM52 72h16v24H52zM252 72h16v24h-16z"/><path class="l" d="M150 58H320"/><path class="q" d="M0 58H146"/><g class="f"><path d="M92 26h44l-8 20h-30zM70 30h18v22H70zM66 50h78v5H66z"/><circle cx="78" cy="56" r="6"/><circle cx="118" cy="56" r="6"/><circle cx="134" cy="56" r="6"/><path d="M140 44l18 10-2 4-18-10z"/></g><text x="314" y="46" text-anchor="end" class="b">New overlay</text></svg>']
+  ]) }}
+ </div>
+</section>
+
+<section class="band ac" id="access" aria-labelledby="h-ac">
+ <div class="in">
+  <div class="ac-top">
+   <div><div class="eyebrow">Access</div><h2 id="h-ac">Can you try a binder your local plant doesn’t stock?</h2>
+   <p class="lede">A producer may have a willing customer and a promising cement, and no spare silo to hold it. Sacks and a mobile plant could let a small trial go ahead without one.</p>
+   <ul class="ac-ask"><li>Which constraint is really stopping the trial?</li><li>How long would a changeover and cleanout take?</li><li>Did the materials separate in the sacks, pick up moisture or leave residue?</li></ul></div>
+   <div class="lm-view si">
+    <div class="lm-stage" role="img" aria-label="Illustration of three storage silos at a ready-mix plant, all in use. To try a small amount of a new material, the plant either empties and cleans one silo, or leaves all three alone and mixes the material from sacks in a mobile plant."><img class="cc-still" src="/why-scene/silo.webp" width="584" height="440" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div></div>
+    <div class="lm-ctl si-way" role="group" aria-label="Two ways to try a small amount" hidden><button type="button" name="silo" aria-pressed="false">Give up a silo</button><button type="button" name="sack" aria-pressed="true">Use sacks</button></div>
+    <p class="cc-say" aria-live="polite">All three silos keep working while the trial runs beside them.</p>
+    <p class="lm-n">Illustration of the idea, not a measured comparison.</p>
+   </div>
+  </div>
+  {{ three([
+   ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture", '<figure class="photo ev-ph"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" width="1600" height="1205" loading="lazy" decoding="async"></figure>'],
+   ["open", "Under investigation", "Does a trial like this cost a producer less time and cleanup than giving up a silo? We haven’t measured it yet.", "How OpenSCM works", "/open-scm/"],
+   ["do", "Take the next step", "Have a binder that did well in the laboratory? Tell us what you have, how much of it, and what you’d want a crew to find out.", "Bring a material to the field", "/get-involved/?for=materials#join"]
+  ]) }}
+ </div>
+</section>
+
+<section class="band whyb dy" id="capacity" aria-labelledby="h-dy">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Capacity</div><h2 id="h-dy">How much concrete will you need on your busiest day?</h2></div>
+  <p class="lede">A plant can only pour as fast as its materials arrive, once the reserve on site is gone. Set up a day and watch the reserve.</p></div>
+  <div class="dy-stage" role="img" aria-label="Illustration of a pour. Sacks of materials stand beside a mobile plant, and a lane of concrete grows to the right. The colored edge under the lane is green while the plant runs at full output and turns teal when the pour slows to the pace of deliveries. White dashes show the concrete the plant could have made with enough materials. The table gives the same figures.">
+   <img class="cc-still" src="/why-scene/day.webp" width="1440" height="490" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div>
+  </div>
+  <div class="cc-under"><p>One sack stands for 5 yd³ of concrete. <span>Illustration, not to scale</span></p><button class="cc-play" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5v11l9-5.5z"/></svg><span>Play the day</span></button></div>
+  <label class="cc-r dy-time"><span>Time of day <output data-o="at">Hour 10</output></span><input class="dy-at" type="range" min="0" max="10" step="0.1" value="10"></label>
+  <div class="cc-ctl">
+   <div class="cc-in">
+    <label class="cc-r"><span>What the plant can make <output data-o="output">40 yd³ an hour</output></span><input type="range" data-in="output" min="10" max="60" step="5" value="40"></label>
+    <label class="cc-r"><span>Materials delivered, enough for <output data-o="supply">25 yd³ an hour</output></span><input type="range" data-in="supply" min="0" max="60" step="5" value="25"></label>
+    <label class="cc-r"><span>Reserve on site, enough for <output data-o="stock">60 yd³</output></span><input type="range" data-in="stock" min="0" max="150" step="5" value="60"></label>
+    <label class="cc-r"><span>Length of the pour <output data-o="hours">10 hours</output></span><input type="range" data-in="hours" min="2" max="14" step="1" value="10"></label>
+   </div>
+   <div class="cc-out">
+    <p class="cc-say" aria-live="polite">The reserve runs out after 4 hours. From then on, the pour can only go as fast as the deliveries: 25 yd³ an hour.</p>
+    <table class="cc-tab"><caption>The whole day, with these example figures</caption><tbody>
+     <tr><th scope="row">Reserve runs out</th><td data-o="empty">After 4 hours</td></tr>
+     <tr><th scope="row">Placed</th><td data-o="made">310 yd³</td></tr>
+     <tr><th scope="row">With enough materials</th><td data-o="full">400 yd³</td></tr>
+     <tr class="sum"><th scope="row">Shortfall</th><td data-o="short">90 yd³</td></tr>
+     <tr><th scope="row">Pace the supply can hold</th><td data-o="steady">25 yd³ an hour</td></tr>
+    </tbody></table>
+    <p class="dy-more">Water, power, loading and the crew each set a limit too. The slowest one sets the pace.</p>
+   </div>
+  </div>
+  {{ three([
+   ["done", "Demonstrated", "One mobile plant supplied one pavement placement at Point Edwards, reported at 1,860 square feet.", "See the field record", "/field/"],
+   ["idea", "Future concept", "Several plants held for one large campus, working beside local ready-mix. OpenBatch hasn’t shown this at that scale.", "What’s in development", "/in-development/"],
+   ["do", "Take the next step", "Tell us your largest placement, when it happens, and what usually runs short first.", "Propose a placement", "/get-involved/?for=placement#join"]
+  ]) }}
+ </div>
+</section>
+
+<section class="band yd" id="last-yard" aria-labelledby="h-yd">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Economics</div><h2 id="h-yd">What happens to the concrete you didn’t need?</h2></div>
+  <p class="lede">Order too little and the crew waits for one more load. Order extra and some may go back. Here’s what a small percentage looks like, at one block to the cubic yard.</p></div>
+  <div class="yd-grid">
+   <div class="yd-stage" role="img" aria-label="Illustration of a stack of blocks, each one cubic yard of concrete, beside a cement mason and a ready-mix truck drawn at the same scale. The sentence beside it gives the number.">
+    <img class="cc-still" src="/why-scene/yard.webp" width="690" height="470" alt="" loading="lazy" decoding="async"><div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div>
+   </div>
+   <div class="yd-side">
+    <div class="cc-in">
+     <p class="yd-l" id="ydJob">Size of the job, yd³</p>
+     <div class="cc-sets" role="group" aria-labelledby="ydJob">{% for v in [[100, "100"], [1000, "1,000"], [10000, "10,000"], [100000, "100,000"]] %}<button type="button" data-job="{{ v[0] }}" aria-pressed="{{ 'true' if v[0] == 1000 else 'false' }}">{{ v[1] }}</button>{% endfor %}</div>
+     <label class="cc-r"><span>Extra ordered <output data-o="percent">2%</output></span><input type="range" data-in="percent" min="0" max="10" step="0.5" value="2"></label>
+    </div>
+    <p class="cc-say" aria-live="polite">2% over on a 1,000 yd³ job is 20 yd³.</p>
+    <p class="yd-n"><span data-o="loads">That’s about 2.5 truckloads at 8 yd³ each.</span> Extra isn’t always waste. A producer may recover it, and unmixed materials may suit another pour.</p>
+   </div>
+  </div>
+  <form class="cw" hidden novalidate autocomplete="off" aria-labelledby="h-cw">
+   <div><h3 id="h-cw">What does a waiting crew cost?</h3><p>These are example figures, so put in your own. The answer is what the time costs. It’s a saving only if nobody could do other work.</p></div>
+   <div class="cw-in"><label>People<input name="people" type="number" inputmode="numeric" min="0" step="1" value="20"></label><label>$ an hour each<input name="rate" type="number" inputmode="decimal" min="0" step="any" value="85"></label><label>Minutes waiting<input name="minutes" type="number" inputmode="numeric" min="0" step="1" value="30"></label></div>
+   <div class="cw-out" role="status"><output>$850</output><p class="cw-note">20 people at $85 an hour, waiting 30 minutes</p></div>
+  </form>
+  {{ three([
+   ["prec", "Documented industry precedent", "Concrete comes back from jobs, often because more was ordered than the forms took. Ready-mix producers already recover some of it.", "NRMCA, Technology in Practice 19 (PDF)", "https://www.nrmca.org/wp-content/uploads/2020/04/TIP19w.pdf"],
+   ["open", "Under investigation", "What does an accepted cubic yard cost in place, on each route? Phase I has no complete cost comparison, so we don’t claim one.", "What Phase I left open", "/field/"],
+   ["do", "Take the next step", "Worked a pour where the last load went wrong? Your numbers would help us set up a fair comparison.", "Share what you recorded", "/get-involved/?for=data#join"]
+  ]) }}
+ </div>
+</section>
+
+<section class="band hc" id="carbon" aria-labelledby="h-hc">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Carbon</div><h2 id="h-hc">Where do the two routes cross?</h2></div>
+  <p class="lede">With the same recipe on both routes, the ready-mix haul decides which one is lower. Close to the plant, ready-mix can win.</p></div>
+  <div class="hc-grid">
+   <div class="hc-plot">{% haulChart %}</div>
+   <div class="hc-side">
+    <label class="cc-r"><span>Ready-mix haul, one way <output data-o="miles">15 miles</output></span><input type="range" min="0" max="90" step="1" value="15"></label>
+    <p class="cc-say" aria-live="polite">At 15 miles, ready-mix is lower by 15.7 kg CO₂e per yd³.</p>
+    <table class="cc-tab"><caption>kg CO₂e per yd³, through delivery (A1–A4)</caption><tbody><tr><th scope="row"><i class="hk rm"></i>Ready-mix</th><td data-o="rm">196.4</td></tr><tr><th scope="row"><i class="hk os"></i>Mixed on site</th><td data-o="os">212.1</td></tr></tbody></table>
+    <details><summary>What this assumes</summary><p>An example, not a field result. Both routes use 170 kg CO₂e of ingredients per yd³, for a 100 yd³ placement. Ready-mix trucks carry 8 yd³ at 3.5 miles a gallon and drive back empty. On site, materials travel 60 miles and moving the plant takes 40 gallons of diesel. The routes tie at 36.5 miles. Change any of those and the tie moves.</p></details>
+    <a class="btn dark" href="/carbonlab/#compare">Try your own numbers in CarbonLab</a>
+   </div>
+  </div>
+  {{ three([
+   ["prec", "Where the numbers come from", "The fuel and freight factors are from the US EPA’s 2025 list. The rest are CarbonLab’s example inputs.", "EPA emission factors, 2025 (PDF)", "https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf"],
+   ["open", "Under review", "OpenBatch withdrew its earlier carbon estimate for Point Edwards. There’s no verified reduction to report.", "Status of the carbon accounting", "/field/#carbon"],
+   ["do", "Take the next step", "Know life-cycle numbers well? We’d like someone to check our boundary and inputs.", "Help review the numbers", "/get-involved/?for=carbon#join"]
+  ]) }}
+ </div>
+</section>
+
+<section class="band tq" id="trace" aria-labelledby="h-tq">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Quality</div><h2 id="h-tq">Can you trace a panel back to its batch?</h2></div>
+  <p class="lede">Pick anything below. The lines show what went into it and where it ended up, even when one batch fills parts of two panels.</p></div>
+  {% set cols = [["Material lots", [["L1", "Lot A", "Binder"], ["L2", "Lot B", "Binder"], ["L3", "Lot C", "Sand and stone"]]], ["Batches", [["B1", "Batch 1", "8:10 AM"], ["B2", "Batch 2", "8:35 AM"], ["B3", "Batch 3", "9:05 AM"], ["B4", "Batch 4", "9:30 AM"]]], ["Panels", [["P1", "Panel 1", "Forms A to B"], ["P2", "Panel 2", "Forms B to C"], ["P3", "Panel 3", "Forms C to D"]]], ["Later records", [["C1", "Cylinder set 1", "Strength tests"], ["C2", "Inspection 1", "Joints and surface"]]]] %}
+  <div class="tr2"><svg class="tr2-lines" aria-hidden="true"></svg>
+   {% for c in cols %}<div class="tr2-col"><h3>{{ c[0] }}</h3><div>{% for n in c[1] %}<button type="button" disabled data-n="{{ n[0] }}" data-name="{{ n[1] }}"><b>{{ n[1] }}</b><span>{{ n[2] }}</span></button>{% endfor %}</div></div>{% endfor %}
+   <script type="application/json">[["L1","B1"],["L1","B2"],["L2","B3"],["L2","B4"],["L3","B1"],["L3","B2"],["L3","B3"],["L3","B4"],["B1","P1"],["B2","P1"],["B2","P2"],["B3","P2"],["B4","P3"],["P1","C1"],["P2","C2"],["P3","C2"]]</script>
+   <p class="cc-say" aria-live="polite">Panel 2 took Batch 2 and Batch 3. Behind it: Lot A, Lot B and Lot C.</p>
+   <p class="tr2-n">Sample names, to show the idea. These aren’t Point Edwards records.</p>
+  </div>
+  {{ three([
+   ["done", "Demonstrated", "The Point Edwards record keeps the mixture, fresh tests, cylinders and photos together. The first panel had no fiber, later panels did, and the strength cylinders had none.", "Fiber in the Phase I pavement", "/field/#fiber"],
+   ["open", "Under investigation", "Can one lot be followed through its batch to a panel and its test cylinders, without a gap? That’s the first link to prove.", "How we test", "/constructability/"],
+   ["do", "Take the next step", "Start with your next pour. The guide lists what to write down, and when.", "Open the Field Record guide", "/field-record-guide/"]
+  ]) }}
+ </div>
+</section>
+
+<section class="band whyb sl" id="slides" aria-labelledby="h-sl">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">For a meeting or a class</div><h2 id="h-sl">Explore the field presentation</h2></div>
+  <p class="lede">Seventeen slides on what changes when the crew decides when to add water, with speaker notes and sources. Click through them here or keep the PDF.</p></div>
+  <div class="sl-frame"><a href="/presentations/why-on-site/"><img src="/presentations/why-on-site/cover.jpg" width="1280" height="720" alt="First slide: Why on-site concrete production matters" loading="lazy" decoding="async"></a></div>
+  <div class="cta"><button class="btn lime sl-open" type="button" hidden data-src="/presentations/why-on-site/">Start the slides here</button><a class="btn line" href="/presentations/why-on-site/OpenBatch-Why-On-Site.pdf" download>Download the PDF</a><a class="btn line" href="/presentations/why-on-site/">Open full page</a></div>
+ </div>
+</section>
+
+<section class="band" id="next" aria-labelledby="h-nx">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Take part</div><h2 id="h-nx">Which pour should we study next?</h2></div>
+  <p class="lede">Bring a job where timing, materials or demand makes the choice hard. We’ll publish what we learn, including where on-site mixing falls short.</p></div>
+  <ul class="nx">
+   {% for a in [
+    ["Owner or developer", "Propose a placement", "Rough location, timing, busiest day and what’s hard to get there", "placement"],
+    ["Ready-mix producer", "Explore a joint trial", "Your usual route, what’s holding a trial back, and what you’d compare", "scm-host"],
+    ["Material manufacturer", "Bring a material to the field", "What it is, where you’d use it, how much you have and your data so far", "materials"],
+    ["Contractor or cement mason", "Tell us where the pour gets difficult", "Waiting, access, finishing, and the one thing worth measuring", "finishing-help"],
+    ["Engineer or testing partner", "Help design a fair comparison", "What it has to perform to, the exposure, and the tests you can run", "constructability"],
+    ["Carbon or cost specialist", "Help review the numbers", "The records you can work with and any conflict of interest", "carbon"]] %}
+   <li><a href="/get-involved/?for={{ a[3] }}#join"><span>{{ a[0] }}</span><b>{{ a[1] }}</b><i>{{ a[2] }}</i></a></li>{% endfor %}
+  </ul>
+ </div>
+</section>
