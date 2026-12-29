@@ -4,7 +4,7 @@ section: "why"
 title: "Why On-Site Concrete Production Matters"
 description: "What changes when concrete is mixed beside the pour? Compare working time, supply on a busy day, the last cubic yard, cost, carbon and records you can trace."
 image: "/img/pe-blendplant.jpg"
-scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js"]
+scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
 ---
 {# One path: what is documented, what is still open, and one thing to do. t: [label class, label, text, link text, link] #}
 {% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div>{{ c[5] | safe if c[5] }}<span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
