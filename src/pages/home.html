@@ -4,7 +4,7 @@ section: "home"
 fullTitle: "OpenBatch | Low-carbon concrete, tested in the field"
 description: "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites and publish the results."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "yard/load.js", "why-scene/sums.js", "why-scene/clock.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
@@ -122,6 +122,20 @@ scripts: ["scene-kit/kit.js", "scene-kit/first.js", "home-scene/scene.js", "capa
    <a href="/start/#owners">City or owner</a><a href="/start/#engineers">Engineer or specifier</a><a href="/start/#producers">Producer</a><a href="/start/#finishers">Finisher or contractor</a><a href="/start/#researchers">Researcher or laboratory</a><a href="/start/#developers">Material developer</a><a href="/start/#volunteers">Grant volunteer</a>
   </nav>
  </div></div>
+</section>
+
+{# The two-route feature: why-scene/ and src/_includes/concrete-clock.html. The full version is on /why-openbatch/. #}
+<section class="band whyb" id="why" aria-labelledby="h-why">
+ <div class="in">
+  <div class="whyb-head"><div><div class="eyebrow">Why OpenBatch?</div><h2 id="h-why">What if the materials arrived today and the concrete was mixed when the crew was ready?</h2></div>
+  <p class="lede">Concrete starts to age when the water goes in. Move the sliders to see how old it is at the forms, on each route.</p></div>
+  {% set cc = { full: false } %}{% include "concrete-clock.html" %}
+  <div class="whyb-end">
+   <figure class="photo"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between wooden forms while the crew stands ready with rakes and shovels" width="1600" height="900" loading="lazy" decoding="async"></figure>
+   <div><span class="evi done">Demonstrated</span><p><b>A crew has mixed beside the pour.</b> At Point Edwards Place, a mobile plant filled buggies that carried the concrete to the forms.</p><p>Whether that saves time, money or carbon is still being studied.</p></div>
+   <div class="btnrow"><a class="btn lime" href="/why-openbatch/">Explore why it matters<span aria-hidden="true">→</span></a><a class="btn line" href="/field/">See the Point Edwards record</a></div>
+  </div>
+ </div>
 </section>
 
 <section class="band" id="projects" aria-labelledby="h-proj">
