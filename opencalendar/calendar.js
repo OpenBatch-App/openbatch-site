@@ -2,7 +2,7 @@
    Every event is in the page as plain HTML and can be read without this script, which shows one month at a time. A search or
    filter looks across every month and shows ten matches at a time. The month view is EventCalendar (vendor/),
    fetched only when someone opens it. Nothing typed in the search box is stored or sent. The form is delivered by OBform
-   in src/js/site.js. */
+   in src/js/form.js. */
 (()=>{
 const $=id=>document.getElementById(id),rows=$('ocRows'),form=$('ocForm');if(!rows||!form||!window.OBform||!OBform.general)return;
 const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:700px)');

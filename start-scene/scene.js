@@ -5,7 +5,7 @@
    finished state, so with reduced motion, or if Anime.js does not load, the whole answer is simply shown.
    Every figure and statement here repeats one already published elsewhere on this site. Strengths are read from OB. */
 (()=>{
-const K=window.__obKit,sec=document.getElementById('start'),root=document.getElementById('startScene');if(!K||!sec||!root)return;
+const K=window.__obKit,{grip,clasp}=window.__obArt,sec=document.getElementById('start'),root=document.getElementById('startScene');if(!K||!sec||!root)return;
 const src=document.currentScript.src,{PAL,G,FIG,figure,pose,place}=K;
 const view=root.querySelector('.ws-view'),svg=view.querySelector('svg'),panel=root.querySelector('.ws-panel'),tabs=[...root.querySelectorAll('.ws-tab')],btn=view.querySelector('.pausebtn'),back=view.querySelector('.ws-back');
 const TAU=2*Math.PI,GY=398,f=n=>Math.round(n*10)/10,mix=(a,b,p)=>a+(b-a)*p;
@@ -59,7 +59,7 @@ const WHO=[
   ['What the results show',last?`Strength started slowly, then passed the 4,000 psi study target: a reported ${num(last.v)} psi${last.s?star:''} at ${last.d} days.`:'Strength started slowly, then passed the study target.'],
   ['Still open','No laboratory report is on file yet for the 59-day result.']]},
  {x:602,q:'Does it have to be mixed on site?',card:prodCard,rows:[
-  ['Phase I','Mixed beside the pour from dry materials. Water went in on site, so the clock started there.'],
+  ['Phase I','Mixed beside the pour. Water went in on site, so the clock started there.'],
   ['Phase II, planned','Ready-mix trucks. Water goes in at the batch plant, so the drive uses up working time.'],
   ['Still open','Whether the air content stays stable through delivery. The target is 5.5%.']]},
  {x:846,q:'How long do I have to work it?',card:finCard,rows:[
@@ -97,7 +97,7 @@ const $=id=>svg.querySelector('#'+id),el={};['l0','l1','l2','cl','track','blade'
 for(const id of['p0','p1','p2','p3'])FIG[id].el={root:$('hs-'+id),t:$('hs-'+id+'t'),hd:$('hs-'+id+'hd'),ab:$('hs-'+id+'ab'),af:$('hs-'+id+'af'),lb:$('hs-'+id+'lb'),lf:$('hs-'+id+'lf'),hbe:$('hs-'+id+'hb'),hfe:$('hs-'+id+'hf'),fbe:$('hs-'+id+'fb'),ffe:$('hs-'+id+'ff'),sh:$('hs-'+id+'sh'),tool:$('hs-'+id+'tool')};
 FIG.p0.el.tool.innerHTML='<path d="M-14 -17L12 -14L9 17L-17 14z" fill="#8A6236"/><path d="M-11.6 -13L9.6 -10.6L7.2 13.6L-14 11.2z" fill="#FFFEF6"/><path d="M-8 -7l13 1.5M-8.6 -1l13 1.5M-9.2 5l9 1" stroke="#7C8580" stroke-width="1.6"/>';
 FIG.p1.el.tool.innerHTML='<path d="M-11 -15L11 -12L8 14L-14 11z" fill="#1C2321"/><path d="M-8.6 -11.6L8.4 -9.4L6 10.6L-11 8.4z" fill="#CFE2DF"/><path d="M-7 4l5 -5l4 1l4 -7" fill="none" stroke="#4E8F2E" stroke-width="2"/>';
-FIG.p3.el.tool.innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';
+FIG.p3.el.tool.innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';clasp(FIG.p3.el);
 
 /* questions over each head, and the answer card */
 view.insertAdjacentHTML('beforeend',WHO.map((w,i)=>`<button class="ws-q" type="button" tabindex="-1" aria-hidden="true" data-i="${i}">${w.q}</button>`).join('')+'<div class="ws-card" aria-hidden="true" hidden><svg viewBox="0 0 330 150"></svg></div>');
@@ -120,12 +120,12 @@ function draw(){
  {const v=up[1].v,b=[374,312];pose('p1',{hip:[354,317],lean:4+.6*m,head:mix(8,-9,v)+n,hf:[mix(402,388,v),mix(326,258,v)+.6*m],hb:[b[0],b[1]+.6*m],ff:[366,GY],fb:[342,GY-2]});place(FIG.p1.el.tool,b[0]+4,b[1]-4+.6*m,-6)}
  {const v=up[2].v;pose('p2',{hip:[612,317],lean:1+.6*n,head:mix(2,-8,v)+1.6*m,hf:[mix(590,572,v),mix(328,262,v)+n],hb:[mix(604,598,v),mix(326,316,v)],ff:[602,GY],fb:[624,GY-2]})}
  {/* bull float: out and back, with the body following */
-  const b=wave(4.8),bx=918+26*b,u=.44,p1=along(bx,u-.32),p2=along(bx,u+.32),c=along(bx+5,u);
+  const b=wave(4.8),bx=918+16*b,u=.44,p1=along(bx,u-.32),p2=along(bx,u+.32),c=along(bx+5,u);
   el.blade.setAttribute('d',`M${f(p1[0]-7)} ${f(p1[1])}L${f(p2[0]-5)} ${f(p2[1])}L${f(p2[0]+6)} ${f(p2[1]-2)}L${f(p1[0]+8)} ${f(p1[1]-3)}z`);el.hub.setAttribute('d',`M${f(c[0]-7)} ${f(c[1]-1)}l12 -2l-2 -8l-8 1z`);
   el.track.setAttribute('d',`M${f(p1[0]-80)} ${f(p1[1])}L${f(p2[0]-80)} ${f(p2[1])}L${f(p2[0]-4)} ${f(p2[1])}L${f(p1[0]-4)} ${f(p1[1])}z`);
-  const h=[838+9*b,300-1.5*b],P=[c[0]-2,c[1]-6],dx=h[0]-P[0],dy=h[1]-P[1],l=Math.hypot(dx,dy),at=q=>[P[0]+dx/l*q,P[1]+dy/l*q],e=at(l+44);
-  for(const q of FIG.p3.el.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(e[0])} ${f(e[1])}`);
-  pose('p3',{hip:[810+6*b,319+b*b],lean:9+6*b,head:mix(4,-6,up[3].v),hf:at(l-8),hb:at(l+20),ff:[832,GY],fb:[790,GY-2]})}
+  const P=[c[0]-2,c[1]-6],g=grip(P,[829+16*b,300]);
+  for(const q of FIG.p3.el.tool.children)q.setAttribute('d',`M${f(P[0])} ${f(P[1])}L${f(g.end[0])} ${f(g.end[1])}`);
+  pose('p3',{hip:[810+8*b,320+b*b],lean:9+6*b,head:mix(4,-6,up[3].v),hf:g.near,hb:g.far,ff:[832,GY],fb:[790,GY-2]})}
  /* light on top (scene-fx/fx.js), if it has loaded */
  window.__obFx?.start?.({now:t,left:x0,top:y0,hv:cam.h,sun:[off*.85-40-x0,150,1],still:reduce.matches})}
 const tween=(o,to,ms,ease)=>{if(A&&!reduce.matches)A.animate(o,{...to,duration:ms,ease});else Object.assign(o,to)};

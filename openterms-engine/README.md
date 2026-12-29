@@ -1,4 +1,4 @@
-# OpenTerminology engine
+# OpenTerms engine
 
 Researches concrete terms, keeps every version of a definition, and lets people vote, comment and review. It has three parts:
 

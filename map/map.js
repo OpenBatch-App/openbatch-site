@@ -1,6 +1,7 @@
 /* OpenMap, the OpenBatch map of the concrete industry.
    locations.csv: entries checked by hand. directory.csv: listings from open business data and from OpenBatch's mapping sheet.
    reference.csv: organizations listed without a pin.
+   community.csv: what people have confirmed, corrected or added, once OpenBatch has reviewed it. community.js holds the forms.
    The base map is basemap.pmtiles. */
 (() => {
 'use strict';
@@ -61,10 +62,12 @@ const svg = id => `<svg xmlns="http://www.w3.org/2000/svg" class="key" viewBox="
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* "Cadman, Inc." and "cadman inc" are the same words; so are "Ready-Mix" and "ready mix". */
+const fold = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const isWeb = u => /^https?:\/\//.test(u);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-let places = [], references = [], shown = [], selected = null, map = null, mapReady = false;
+let places = [], references = [], shown = [], waiting = 0, selected = null, map = null, mapReady = false;
 const on = new Set(LAYERS.map(l => l.id));
 const open = new Set();
 const list = cell => (cell || '').split(';').map(s => s.trim()).filter(Boolean);
@@ -131,7 +134,7 @@ function turn(ids, state) {
 const listed = p => !p.listing || $('unconfirmed').checked;
 
 function refresh() {
-  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = fold($('q').value).split(' ').filter(Boolean);
   const state = $('state').value;
   const [kindLayer, kind] = $('kind').value.split('|');
   const region = $('region').value;
@@ -139,6 +142,7 @@ function refresh() {
   const every = places.filter(p => here(p) && (!kind || (kindLayer === 'tag' ? p.tags.includes(kind) : p.layer === kindLayer && p.kind === kind)));
   const found = every.filter(listed);
   $('unconfirmed-count').textContent = count(every.filter(p => p.listing).length);
+  waiting = words.length ? every.length - found.length : 0;
   shown = found.filter(p => p.layers.some(l => on.has(l)));
   const total = Object.fromEntries(LAYERS.map(l => [l.id, 0]));
   for (const p of found) for (const l of p.layers) total[l]++;
@@ -160,12 +164,14 @@ function refresh() {
 const under = p => p.layers.find(l => on.has(l));
 
 function drawList() {
+  $('waiting').hidden = !waiting;
+  $('waiting').innerHTML = waiting ? `${count(waiting)} unconfirmed ${waiting === 1 ? 'listing matches' : 'listings match'} too. <button type="button" class="more">Show ${waiting === 1 ? 'it' : 'them'}</button>` : '';
   $('list').innerHTML = LAYERS.map(l => {
     const items = shown.filter(p => under(p) === l.id), first = open.has(l.id) ? items : items.slice(0, PAGE);
     return items.length ? `<h2>${l.heading || l.name}</h2><ul>${first.map(p =>
       `<li><button type="button" data-id="${esc(p.id)}">${svg(p.layer)}<strong>${esc(p.name)}</strong><span>${esc(p.kind)} · ${esc(p.city)}, ${p.state}${p.listing ? ' · Not confirmed' : ''}</span></button></li>`).join('')}</ul>${
       first.length < items.length ? `<button type="button" class="more" data-more="${l.id}">Show all ${count(items.length)}</button>` : ''}` : '';
-  }).join('') || `<p class="empty">Nothing matches here. Try another word, show all groups${$('unconfirmed').checked ? '' : ', or show unconfirmed listings'}.</p>`;
+  }).join('') || `<p class="empty">${waiting ? 'No checked listing matches' : 'Nothing matches here'}. Try another word or show all groups. <a href="#add">Add what’s missing</a>.</p>`;
 }
 
 /* Associations, universities, dispatch lines and mailing addresses. They have no coordinates and never become pins. */
@@ -177,7 +183,8 @@ function drawReferences(items) {
     return rows.length ? `<h3>${l.name}</h3><ul>${rows.map(p => `<li>
       <strong>${isWeb(p.website) ? `<a href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</strong>
       <span>${esc([p.type, [p.address, p.city, STATES[p.state]?.name].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</span>
-      ${p.about ? `<span>${esc(p.about)}</span>` : ''}${p.phone ? `<span>${esc(p.phone)}</span>` : ''}${p.confirmed ? '' : '<span>Details not confirmed.</span>'}</li>`).join('')}</ul>` : '';
+      ${p.about ? `<span>${esc(p.about)}</span>` : ''}${p.phone ? `<span>${esc(p.phone)}</span>` : ''}${p.confirmed ? '' : '<span>Details not confirmed.</span>'}
+      <button type="button" class="more" data-id="${esc(p.id)}">Confirm or correct<span class="vh"> ${esc(p.name)}</span></button></li>`).join('')}</ul>` : '';
   }).join('');
 }
 
@@ -185,16 +192,22 @@ function drawDetail(p) {
   const row = (label, html) => html ? `<dt>${label}</dt><dd>${html}</dd>` : '';
   const link = (name, url) => isWeb(url) || url === 'NOTICES.txt' ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
   const sources = [[p.source_name, p.source_url], [p.source2_name, p.source2_url]].filter(s => s[0]).map(s => link(...s)).join('<br>');
+  const pinned = !!p.pin, state = STATES[p.state]?.name || '';
   const query = p.address && p.pin === 'exact' ? `${p.address}, ${p.city}, ${p.state}` : `${p.lat},${p.lon}`;
-  const where = [p.address, p.city, p.county && p.state !== 'AK' ? `${p.county} County` : '', [STATES[p.state].name, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  const where = [p.address, p.city, p.county && p.state !== 'AK' ? `${p.county} County` : '', [state, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('detail').innerHTML = `
-    <button type="button" class="close" id="close">Back to the list</button>
+    <button type="button" class="close" id="close">Back to the ${$('tab-help').getAttribute('aria-selected') === 'true' ? 'search' : 'list'}</button>
     <p class="kind">${svg(p.layer)}${esc(p.kind)}</p>
     <h2 tabindex="-1" id="detail-name">${esc(p.name)}</h2>
     <p class="where">${esc(where)}${p.pin === 'approximate' ? '. The pin shows the general area.' : ''}</p>
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
-    <a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>
-    ${p.neighbors.length ? `<div class="beside"><h3>Also at this address</h3>${p.neighbors.map(n => `<button type="button" data-id="${esc(n.id)}">${svg(n.layer)}${esc(n.name)}</button>`).join('')}</div>` : ''}
+    ${pinned ? `<a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
+    <section class="ask" aria-labelledby="ask-h">
+      <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Nobody has confirmed this listing yet' : 'Did we get this right?'}</h3>
+      <p>If you ${p.layer === 'projects' ? 'worked on this project' : 'work here or know this place'}, tell us. You don’t need an account.</p>
+      <button type="button" class="go" data-report="confirm">It’s right</button><button type="button" class="go second" data-report="correct">Fix something</button>
+    </section>
+    ${p.neighbors?.length ? `<div class="beside"><h3>Also at this address</h3>${p.neighbors.map(n => `<button type="button" data-id="${esc(n.id)}">${svg(n.layer)}${esc(n.name)}</button>`).join('')}</div>` : ''}
     <dl>
       ${row('Categories', p.layers.length > 1 ? p.layers.map(id => LAYERS.find(l => l.id === id).name).join(', ') : '')}
       ${row('What they do here', esc(p.about))}
@@ -207,9 +220,8 @@ function drawDetail(p) {
       ${row('Notes', esc(p.note))}
       ${row('Evidence', esc(p.evidence))}
       ${row(p.source2_name ? 'Sources' : 'Source', sources)}
-      ${row('Checked', p.listing ? `Taken from open business data on ${day(p.checked)}. Not confirmed by hand yet.` : day(p.checked))}
-    </dl>
-    <p><a href="https://openbatch.app/get-involved/">Correct this entry</a></p>`;
+      ${row('Checked', p.community ? `${p.community} by the community. Reviewed by OpenBatch on ${day(p.checked)}.` : !pinned ? (p.confirmed ? '' : 'Details not confirmed yet.') : p.listing ? `Taken from open business data on ${day(p.checked)}. Not confirmed by hand yet.` : day(p.checked))}
+    </dl>`;
   $('close').addEventListener('click', () => select(null));
   $('detail').querySelectorAll('.beside button').forEach(b => b.addEventListener('click', () => select(b.dataset.id)));
 }
@@ -218,10 +230,11 @@ const day = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? esc(d)
 
 let listScroll = 0;
 function select(id, { move = true, focus = true } = {}) {
-  const p = places.find(x => x.id === id) || null;
+  const p = places.find(x => x.id === id) || references.find(x => x.id === id) || null;
   const before = selected;
   if (!before) listScroll = $('panel').scrollTop;
   selected = p;
+  api.leave?.();
   $('browse').hidden = !!p;
   $('detail').hidden = !p;
   if (p) {
@@ -230,15 +243,19 @@ function select(id, { move = true, focus = true } = {}) {
     if (focus) $('detail-name').focus({ preventScroll: true });
   } else {
     $('panel').scrollTop = listScroll;
-    if (focus && before) $('list').querySelector(`[data-id="${CSS.escape(before.id)}"]`)?.focus({ preventScroll: true });
+    if (focus && before) [...$('browse').querySelectorAll(`[data-id="${CSS.escape(before.id)}"]`)].find(b => b.offsetParent)?.focus({ preventScroll: true });
   }
   if (location.hash.slice(1) !== (p ? p.id : '')) {
     try { history.replaceState(null, '', p ? '#' + p.id : location.pathname + location.search); } catch { /* some embeds don't allow it */ }
   }
-  if (mapReady) {
-    map.getSource('picked').setData(feature(p ? [p] : []));
-    if (p && move) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 12.5), duration: calm.matches ? 0 : 900 });
-  }
+  if (mapReady) mark(p, move);
+}
+
+/* Rings the open place. The reference list has no pins. */
+function mark(p, move) {
+  const pin = p?.pin ? p : null;
+  map.getSource('picked').setData(feature(pin ? [pin] : []));
+  if (pin && move) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 12.5), duration: calm.matches ? 0 : 900 });
 }
 
 /* ---------- map ---------- */
@@ -391,7 +408,8 @@ async function startMap() {
     paint: { 'circle-radius': 22, 'circle-color': 'rgba(189,235,115,.45)', 'circle-stroke-color': '#123B32', 'circle-stroke-width': 2 } });
   map.addLayer({ id: 'place-selected-icon', type: 'symbol', source: 'picked', layout: { ...icon, 'icon-size': size(1.1) } });
   mapReady = true;
-  if (selected) select(selected.id, { focus: false });
+  dispatchEvent(new Event('openmap:drawn'));
+  if (selected) mark(selected, true);
 
   const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'tip', offset: 16 });
   const near = e => {
@@ -401,12 +419,13 @@ async function startMap() {
     return hits.sort((a, b) => away(a) - away(b))[0];
   };
   map.on('mousemove', e => {
-    const f = near(e);
-    map.getCanvas().style.cursor = f ? 'pointer' : '';
+    const f = !api.placing && near(e);
+    map.getCanvas().style.cursor = api.placing ? 'crosshair' : f ? 'pointer' : '';
     f ? tip.setLngLat(f.geometry.coordinates).setText(f.properties.name || `${count(f.properties.point_count)} locations. Click to zoom in.`).addTo(map) : tip.remove();
   });
   map.on('mouseout', () => tip.remove());
   map.on('click', async e => {
+    if (api.placing) return api.placing(e.lngLat);
     const f = near(e);
     if (!f) return;
     tip.remove();
@@ -427,29 +446,62 @@ $('list').addEventListener('click', e => {
     $('list').querySelector(`[data-id="${CSS.escape(shown.filter(p => under(p) === b.dataset.more)[at].id)}"]`).focus();
   } else if (b) select(b.dataset.id);
 });
+$('waiting').addEventListener('click', e => {
+  if (!e.target.closest('button')) return;
+  $('unconfirmed').checked = true;
+  stack();
+  refresh();
+  $('list').querySelector('[data-id]')?.focus();
+});
+$('reference-list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id); });
 $('q').addEventListener('input', refresh);
-addEventListener('hashchange', () => select(location.hash.slice(1), { focus: false }));
-addEventListener('keydown', e => { if (e.key === 'Escape' && selected) select(null); });
+/* An address can open a listing, or one of the forms in community.js: #help, #add or #project. */
+const route = () => { const at = location.hash.slice(1); if (!api.open?.(at)) select(at, { focus: false }); };
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === 'Escape' && selected && $('report').hidden) select(null); });
 addEventListener('claude:export', e => e.detail.setRows('#list', places.map(p => ({
   Name: p.name, Type: p.kind, Address: p.address, City: p.city, State: p.state, Website: p.website, Mix: p.mix, Results: p.results, Notes: p.note, Source: p.source_url }))));
 
 const read = file => fetch(file + VERSION).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.text(); }).then(parseCSV);
 
-const words = (p, ...more) => [p.name, p.address, p.city, p.county, STATES[p.state]?.name, p.zip, p.about, p.region, ...p.tags, ...more].join(' ').toLowerCase();
+const words = (p, ...more) => fold([p.name, p.address, p.city, p.county, p.state, STATES[p.state]?.name, p.zip, p.about, p.region, ...p.tags, ...more].join(' ')) + ' ' + fold(p.name).replace(/ /g, '');
 /* `layers` holds the main category first, then the others that also apply. */
 const sorted = p => { const main = LAYER_OF[p.category]; return { layer: main, layers: [...new Set([main, ...list(p.also).map(c => LAYER_OF[c])])], tags: list(p.tags) }; };
 
-Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv')]).then(([checked, sheet, unpinned]) => {
-  places = [
+/* Lays the reviewed contributions over the other files. A filled cell replaces what was there, and "-" empties it. */
+const DONE = { add: 'Added', change: 'Corrected', confirm: 'Confirmed' };
+function contribute(rows, items) {
+  for (const { action, ...r } of rows) {
+    const at = items.findIndex(p => p.id === r.id);
+    if (action === 'remove') { if (at >= 0) items.splice(at, 1); continue; }
+    if (action === 'add' ? at >= 0 : at < 0) continue;
+    const p = action === 'add' ? { ...r, also: '', tags: [], county: '', region: '' } : items[at];
+    if (action === 'change') for (const [k, v] of Object.entries(r)) if (v && k !== 'id' && k !== 'category') p[k] = v === '-' ? '' : v;
+    if (r.category) { const was = p.layer; p.layer = LAYER_OF[r.category]; p.layers = [...new Set([p.layer, ...(p.layers || []).filter(l => l !== was)])]; }
+    if (r.type) p.kind = r.type;
+    if (r.source) { p.source_name = isWeb(r.source) ? new URL(r.source).hostname : r.source; p.source_url = isWeb(r.source) ? r.source : ''; }
+    Object.assign(p, { community: DONE[action], checked: r.checked, listing: false, confirmed: 'yes' });
+    if (action === 'add') items.push(p);
+  }
+  return items;
+}
+
+/* What community.js may use. */
+const api = window.OpenMap = { LAYERS, STATES, svg, esc, fold, count, select, refresh, get map() { return mapReady ? map : null; }, get selected() { return selected; }, get places() { return places; }, get references() { return references; }, placing: null };
+
+Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv')]).then(([checked, sheet, unpinned, sent]) => {
+  const known = new Set(unpinned.map(p => p.id));
+  places = contribute(sent.filter(r => !known.has(r.id)), [
     ...checked.map(p => { const layer = CHECKED_LAYERS[p.layer] || p.layer; return { ...p, layer, layers: [layer], tags: [], kind: TYPES[p.type] || p.type, state: 'WA', website: '' }; }),
     ...sheet.map(p => ({ ...p, ...sorted(p), kind: p.type, listing: p.source.startsWith('Overture'), source_name: isWeb(p.source) ? new URL(p.source).hostname : p.source,
       source_url: p.source.startsWith('Overture') ? 'NOTICES.txt' : p.source }))
-  ].map(p => ({ ...p, lat: +p.lat, lon: +p.lon, text: words(p, p.kind, p.mix, p.note, p.lowcarbon) }));
-  references = unpinned.map(p => ({ ...p, ...sorted(p) })).map(p => ({ ...p, text: words(p, p.type) }));
+  ]).map(p => ({ ...p, lat: +p.lat, lon: +p.lon, text: words(p, p.kind, p.mix, p.note, p.lowcarbon) }));
+  references = contribute(sent.filter(r => known.has(r.id)), unpinned.map(p => ({ ...p, ...sorted(p), kind: p.type }))).map(p => ({ ...p, text: words(p, p.kind) }));
   stack();
   drawLayers();
   refresh();
-  if (location.hash.length > 1) select(location.hash.slice(1), { focus: false });
+  dispatchEvent(new Event('openmap:ready'));
+  if (location.hash.length > 1) route();
   return startMap().catch(err => {
     console.error(err);
     $('map').innerHTML = '<p class="nomap">The map can’t be drawn in this browser. The list still has every location, with a link to each one in Google Maps.</p>';
