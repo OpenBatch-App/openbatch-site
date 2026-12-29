@@ -56,7 +56,7 @@ ${STEPS.map(([t,x,w],i)=>`<g id="hs-c${i}"><rect x="${x}" y="14" width="${w}" he
 const psi=OB.phase1.results.filter(r=>/^strength-day-(7|28|59)$/.test(r.id)),DX=d=>66+d*7.15,BY=242,PY=v=>BY-v*.0405,CW=27,num=n=>n.toLocaleString('en-US');
 const flagged=r=>r.status==='under review';
 const tube=(x,y)=>`M${x-CW} ${f(y)}V${BY}A${CW} 7 0 0 0 ${x+CW} ${BY}V${f(y)}`;
-const strength={note:'Reported results. * Under review. No laboratory report is on file yet for 59 days.',name:'strength by age',
+const strength={note:'Reported results. * Under review. No laboratory report is on file yet for 59 days. The 14-day result is in the Phase I record.',name:'strength by age',
  label:`Bar chart of reported compressive strength of fiber-free cylinders against a 4,000 psi study target: ${psi.map(r=>`${num(r.value)} psi${flagged(r)?' (under review)':''} at ${r.age_days} days`).join(', ')}.`,
  start:{day:0,b0:0,b1:0,b2:0},end:{day:59,b0:1,b1:1,b2:1},
  art(){return`<rect width="${W}" height="${H}" fill="#0E2F28"/><path d="M24 ${PY(4000)}H516" stroke="#F7F7F2" stroke-width="2.4" stroke-dasharray="9 7"/>${text(24,PY(4000)-12,'4,000 psi study target',21,'#F7F7F2')}
