@@ -4,9 +4,9 @@
   "revision": "0.1",
   "checked": "2026-12-25",
   "recheckBy": "2027-02-01",
-  "summary": "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites.",
+  "summary": "OpenBatch connects the people who develop concrete materials with the people who make and place concrete.",
   "evidence": [
-   "OpenBatch brings crews, producers, engineers and researchers together to test emerging concrete technologies on working jobsites."
+   "OpenBatch connects the people who develop concrete materials with the people who make and place concrete."
   ],
   "contact": "https://openbatch.app/get-involved/",
   "howChecked": "Every entry is matched by script to wording published on openbatch.app, and every test figure is read from the public dataset. That shows the entry agrees with OpenBatch’s own record. It is not an independent check of the test results."
