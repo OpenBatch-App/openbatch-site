@@ -26,7 +26,7 @@ eleventyComputed:
    <p class="sm">Choices are in the order people saw them. Shares are rounded, so they may not add up to exactly 100%.</p>
    {% if p.themes.length %}<h2 class="ov-h">What people said</h2><p>{% if p.comments != null %}We read {{ p.comments }} comments. {% endif %}These are themes, not extra votes.</p><ul class="ov-th">{% for t in p.themes %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
    <h2 class="ov-h">What we take from it</h2><p>{{ p.takeaway }}</p>
-   <h2 class="ov-h">What happens next</h2><p>{{ p.next }}</p>
+   <h2 class="ov-h">What needs more research</h2><p>{{ p.next }}</p>
    {% if p.corrections.length %}<h2 class="ov-h">Corrections</h2><ul class="ov-th">{% for c in p.corrections %}<li><b>{{ c.date }}:</b> {{ c.what }} {{ c.why }}</li>{% endfor %}</ul>{% endif %}
    {% else %}<h2 id="h-ovp-r">The choices</h2><ul class="ov-th">{% for o in p.options %}<li>{{ o.label }}</li>{% endfor %}</ul><p>If none of them fits, say so in the comments. Four choices can’t cover everything.</p>
    <p>{% if p.status == "open" %}Voting closes {{ p.closesDay }}. {% else %}Voting closed {{ p.closesDay }}. {% endif %}We’ll publish the results here after we’ve checked the totals and read the comments.</p>{% endif %}

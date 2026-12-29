@@ -2,18 +2,18 @@
 permalink: "/openvote/"
 section: "openvote"
 title: "OpenVote: The Voice of the Concrete Industry"
-description: "One question at a time for the people who make, specify, place and test concrete. Help choose what we ask, and see every result and what we do about it."
+description: "One question at a time for the people who make, specify, place and test concrete. Help choose what we ask, then see the findings."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "home-scene/scene.js", "yard/load.js", "openvote/openvote.js"]
+scripts: ["scene-kit/kit.js", "home-scene/scene.js", "openvote/scene.js", "yard/load.js", "openvote/openvote.js"]
 ---
 {% set q = openvote.open %}
 <section class="hero ov-hero" aria-labelledby="h-ov">
  <div class="pad"><div class="in" style="padding-bottom:clamp(36px,4.5vw,60px)">
-  <div class="{% if q %}ov-two{% endif %}">
+  <div class="{% if q %}ov-two{% else %}fhero as-hero{% endif %}">
    <div>
-    <div class="eyebrow">OpenVote</div>
-    <h1 id="h-ov" tabindex="-1" style="margin-top:12px;max-width:16ch">The voice of the concrete industry</h1>
-    <p class="lede">The people who make, specify, place and test concrete know what gets in the way. We ask them one question at a time, publish every result, and say what we’ll do about it.</p>
+    <div class="eyebrow">OpenVote: The voice of the concrete industry</div>
+    <h1 id="h-ov" tabindex="-1" style="margin-top:12px;max-width:11ch">Say it before it sets.</h1>
+    <p class="lede">The people who make concrete, place it, finish it, specify it and test it should have a <span style="white-space:nowrap">say in it.</span> We ask one question at a time, publish the findings and point out what needs more research.</p>
     {% if not q %}<div class="cta"><a class="btn lime" href="#ask">Help choose the first question</a></div>
     <p class="ov-now">No question is open yet. The first will run on LinkedIn.</p>{% endif %}
    </div>
@@ -23,7 +23,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "yard/load.js", "openvote/o
     <ul>{% for o in q.options %}<li>{{ o.label }}</li>{% endfor %}</ul>
     <a class="btn lime" data-vote href="{{ q.poll }}" target="_blank" rel="noopener">{% include "linkedin-icon.html" %}Vote on LinkedIn</a>
     <p class="ov-fine">LinkedIn shows us how each member voted. We publish totals only. <a href="{{ q.url }}">Why we’re asking</a></p>
-   </div>{% endif %}
+   </div>{% else %}<figure class="as-fig" id="voteScene"><div class="as-view"><svg role="img" aria-label="Animated illustration of someone in a safety vest at an office computer, seen from behind, with a ready-mix plant outside the window. They read a question, think it over, click one of four choices and see the words: Your vote is in. Then they take a sip of coffee." preserveAspectRatio="xMidYMid slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><small>Illustration</small></div></figure>{% endif %}
   </div>
  </div></div>
 </section>
@@ -64,7 +64,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "yard/load.js", "openvote/o
     <li><h3>We ask</h3><p>One question with up to four choices, open for about a week on our LinkedIn page.</p></li>
     <li><h3>We listen</h3><p>We count the votes and read the comments, including the ones that disagree with us.</p></li>
     <li><h3>We publish</h3><p>The exact question, the totals and what people said go on this page, even when we don’t like the answer.</p></li>
-    <li><h3>We act on it</h3><p>Each result ends with what we’ll do next, or why we won’t. Some answers become <a href="/research/questions/">research questions</a>.</p></li>
+    <li><h3>We point to what’s missing</h3><p>Each result ends with what still needs research. Some answers may become <a href="/research/questions/">research questions</a>.</p></li>
    </ol>
   </div>
   <div class="ob-boxes">
