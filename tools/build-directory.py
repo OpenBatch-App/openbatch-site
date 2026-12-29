@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "map", "directory.csv")
 CURATED = os.path.join(HERE, "..", "map", "locations.csv")
 ADDITIONS = os.path.join(HERE, "directory-additions.csv")  # written by ingest-mapping.py
+COMMUNITY = os.path.join(HERE, "..", "map", "community.csv")  # sent in by people and reviewed
 RELEASE = "2026-12-16.0"
 CHECKED = "2026-12-27"
 BOX = (-124.95, 41.95, -110.9, 49.1)
@@ -334,12 +335,12 @@ def short_id(r):
 
 
 def already_listed(rows):
-    """Drop anything we already hold, checked by hand, in locations.csv or directory-additions.csv."""
+    """Drop anything we already hold, checked by hand, in locations.csv, directory-additions.csv or community.csv."""
     ours = []
-    for path in (CURATED, ADDITIONS):
+    for path in (CURATED, ADDITIONS, COMMUNITY):
         if os.path.exists(path):
             for r in csv.DictReader(open(path, encoding="utf-8")):
-                if r.get("layer") != "projects":
+                if r.get("layer") != "projects" and r.get("category") != "Projects" and r.get("action", "add") == "add":
                     ours.append(dict(key=key(r["name"]), lat=float(r["lat"]), lon=float(r["lon"]), addr=r["address"],
                                      id=r["id"]))
     street = lambda a: plain(a)[:14]

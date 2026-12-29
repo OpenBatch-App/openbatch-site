@@ -77,6 +77,7 @@ const menu = require('../src/_data/menu.json').flatMap(m => [m.url, ...m.links.m
 const linked = new Set(['/', '/get-involved/', ...menu]);
 for (const [url, doc] of pages) for (const a of doc.querySelectorAll('main a[href^="/"]:not(.obf a)')) { const to = a.getAttribute('href').split(/[?#]/)[0]; if (to !== url) linked.add(to) }
 for (const u of map) if (!linked.has(u)) bad.push(`${u}  is not in the menu and no page links to it`);
+bad.push(...require('./map-community.js')());
 for (const app of ['map', 'platform', 'catalog']) if (!fs.readFileSync(path.join(OUT, app, 'index.html'), 'utf8').includes('aria-label="Main"')) bad.push(`/${app}/  has lost the site menu`);
 /* OpenTerms: only these fields may be public, and nothing goes out as more than a request until entries have a review step */
 const terms = require('../src/_data/openTerms.json'), FIELDS = 'id,term,slug,discipline,aliases,status';

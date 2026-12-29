@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenMap: the concrete industry in eight western states · OpenBatch</title>
-<meta name="claude:search" content="OpenMap, an OpenBatch map and directory of the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska. Shows quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, testing labs, public agencies, unions and associations, plus projects reported as using lower-carbon concrete. Search, filter by group, state or specialty, and open any pin for its address and website.">
-<meta name="description" content="Quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, labs and agencies in Washington, Oregon, Idaho and five more western states.">
+<meta name="claude:search" content="OpenMap, an OpenBatch map and directory of the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska. Shows quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, testing labs, public agencies, unions and associations, plus projects reported as using lower-carbon concrete. Search, filter by group, state or specialty, and open any pin for its address and website. It is a community map: anyone can find their own company, confirm or correct its listing, and send in a missing company or project. OpenBatch reviews what people send before the map changes.">
+<meta name="description" content="A community map of the concrete industry in eight western states. Find your company, fix its listing, or add a plant, lab, contractor or project we’re missing.">
 <link rel="canonical" href="https://openbatch.app/map/">
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +80,46 @@ fieldset{margin:0;padding:0;border:0}
 .about h2{font-size:15px;margin:0 0 6px}.about p{margin:0 0 10px}
 .detail{padding:12px 20px 32px}
 .detail .close{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.detail .ask{margin:22px 0 0;padding:16px 18px 18px;border-radius:12px;background:var(--sage)}
+.ask h3{font-size:17px;line-height:1.3;margin:0 0 4px;text-wrap:balance}.ask p{margin:0}.ask .go{margin-top:14px}.ask .go:not(.second){background:var(--forest);color:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 20px 0;padding:4px;border-radius:10px;background:var(--concrete)}
+.tabs button{min-height:44px;padding:6px 8px;border:0;border-radius:7px;background:none;font-weight:600;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--forest);color:#fff}
+.tabs button:not([aria-selected=true]):hover{background:#fff}
+.part{padding:22px 20px 0}.part h2,.call h2{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.part p{margin:0;color:var(--slate)}
+.part input[type=search]{width:100%;height:50px;margin-top:12px;padding:0 14px;border:2px solid var(--forest);border-radius:8px;background:#fff}
+.part .said{margin-top:10px;font-size:14px}.part .said:empty{display:none}
+.part .go{margin-top:10px}
+#me-list:not(:empty){margin-top:8px;border-bottom:1px solid var(--line)}
+.call{margin:26px 20px 0;padding:20px;border-radius:12px;background:var(--forest);color:#fff}.call p{margin:0}.call b{color:var(--lime)}
+.next{margin:8px 0 0;padding:0 0 32px;list-style:none;counter-reset:n}
+.next li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;padding:10px 0;border-top:1px solid var(--line)}
+.next li::before{content:counter(n);grid-row:1/3;font-weight:800;color:var(--forest)}.next span{color:var(--slate)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.more[data-id],.waiting .more,.spot .more{padding:8px 0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.waiting{margin:10px 0 0;padding:8px 14px;border-radius:8px;font-size:15px;background:var(--sage)}.waiting .more{display:inline;margin:0;padding:6px 0}
+.report{padding:12px 20px 32px}
+.report .close{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.report h2{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 0;text-wrap:balance}.report h2:focus{outline:none}
+.report .lead{margin:0;color:var(--slate)}
+.report form,.fields{display:grid;gap:14px}.report form{margin-top:18px}
+.report label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.report :is(input,select,textarea){width:100%;min-height:46px;padding:9px 12px;border:1px solid #7C8A84;border-radius:8px;background:#fff;font-size:16px;font-weight:400}
+.report textarea{line-height:1.45;resize:vertical}
+.report [aria-invalid=true]{border:2px solid #9A3412}
+.report .trap{display:none}
+.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}.pair:has(>[hidden]){grid-template-columns:1fr}
+.report .hint{margin:0;font-size:14px;color:var(--slate)}
+.ferr{color:#9A3412;font-weight:700;font-size:14px}.ferr:empty{display:none}
+.spot{padding:14px 16px 16px;border:1px solid #A9B3AE;border-radius:10px;background:#fff}.spot p{margin:0}.spot .go{margin-top:10px}.spot .more{margin-top:8px;display:block}
+.placing #map{outline:4px solid var(--lime);outline-offset:-4px}
+.acts .go{margin-top:0}.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .go{margin-right:0}
+#r-after{margin-top:16px}
+.out-msg{margin-top:16px;padding:12px 16px;border-left:4px solid var(--forest);border-radius:0 8px 8px 0;background:var(--sage);font-weight:600}.out-msg.err{border-left-color:#9A3412;background:#F6E7DF}
+.out-msg .sbtn{margin-top:10px;min-height:44px;padding:0 14px;border:1px solid var(--forest);border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
+.copybox{display:block;width:100%;min-height:180px;margin-top:10px}
+button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest)}button.go:disabled{opacity:.65;cursor:progress}
 .detail .kind{display:flex;align-items:center;gap:8px;margin:10px 0 8px;font-size:14px;color:var(--slate)}
 .detail h2{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
 .detail h2:focus{outline:none}
@@ -104,7 +144,11 @@ fieldset{margin:0;padding:0;border:0}
   .panel{border-right:0;border-top:1px solid var(--line)}
   .intro{padding:18px 16px 0}h1{font-size:23px}
   .find{position:static}
-  .reference{margin-left:16px;margin-right:16px}
+  .reference,.tabs,.call{margin-left:16px;margin-right:16px}
+  /* finding and fixing a listing needs more room than the map does, until someone places a pin */
+  body:has(#help:not([hidden])):has(#browse:not([hidden])),body:has(#report:not([hidden])){grid-template-rows:auto 24dvh minmax(0,1fr)}
+  body.placing:has(#report:not([hidden])){grid-template-rows:auto 48dvh minmax(0,1fr)}
+  .part,.report{padding-left:16px;padding-right:16px}
   .find,.groups,.list h2,.list button,.about,.detail,.empty{padding-left:16px;padding-right:16px}
 }
 </style>
@@ -119,10 +163,16 @@ fieldset{margin:0;padding:0;border:0}
   <div id="browse">
     <div class="intro" data-pagefind-body>
       <h1>OpenMap</h1>
-      <p>A map of the concrete industry: who supplies, makes, designs, tests and builds with concrete in eight western states, next to projects reported by their sources as using lower-carbon concrete.</p>
+      <p>A community map of the concrete industry in eight western states. This is the starting point. Find your company, fix what’s wrong and add what’s missing, and it becomes a resource for the whole industry.</p>
     </div>
+    <div class="tabs" role="tablist" aria-label="OpenMap">
+      <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="true">Explore the map</button>
+      <button type="button" role="tab" id="tab-help" aria-controls="help" aria-selected="false" tabindex="-1">Find your listing</button>
+    </div>
+    <div id="explore" role="tabpanel" aria-labelledby="tab-explore">
     <div class="find">
       <input type="search" id="q" placeholder="Search a name, city or trade" aria-label="Search the map" autocomplete="off">
+      <p class="waiting" id="waiting" hidden></p>
       <select id="state" aria-label="State"><option value="">All states</option></select>
       <select id="region" aria-label="Part of California" hidden><option value="">All of California</option></select>
       <select id="kind" aria-label="Specialty"><option value="">All specialties</option></select>
@@ -140,20 +190,84 @@ fieldset{margin:0;padding:0;border:0}
     <div class="list" id="list"></div>
     <section class="about">
       <h2>About OpenMap</h2>
+      <p>OpenMap is a community map. OpenBatch started it, and it becomes a resource for the industry as the people in it correct listings and add what we missed. We review what people send before the map changes. The projects on it are reported by their sources as using lower-carbon concrete.</p>
       <p>The map opens on checked listings. Some are projects, plants and labs in Washington that were checked by hand. The rest come from a list compiled for OpenBatch, and link to the page each one came from.</p>
       <p>Unconfirmed listings come from open business data published by the Overture Maps Foundation, and cover Washington, Oregon and Idaho. They were sorted into groups by name. Some will be out of date, in the wrong group or missing. Coverage is better for quarries, ready-mix and precast than for contractors, architects and engineers, where many firms aren’t listed yet.</p>
       <p>Every entry has one main category. A company that does more than one kind of work also counts in its other categories, so the numbers beside the groups add up to more than the total.</p>
       <p>Montana, Utah, Nevada, California and Alaska have only a few listings each so far.</p>
       <p>A listing isn’t an endorsement. It doesn’t mean a company supplies a low-carbon mix or works with OpenBatch. Project results are as each source reports them, and methods differ, so the figures shouldn’t be compared with each other.</p>
       <p>Small firms without a website are shown by city only.</p>
-      <p><a href="https://openbatch.app/get-involved/">Add or correct a listing</a><br><a href="NOTICES.txt">Data sources and licenses</a></p>
+      <p><a href="#help">Find, correct or add a listing</a><br><a href="NOTICES.txt">Data sources and licenses</a></p>
     </section>
+    </div>
+    <div id="help" role="tabpanel" aria-labelledby="tab-help" hidden>
+      <section class="part">
+        <h2>Are you on the map?</h2>
+        <p>This looks through every listing, including the ones nobody has confirmed.</p>
+        <input type="search" id="me" placeholder="Your company, city or street" aria-label="Your company, city or street" autocomplete="off">
+        <p class="said" id="me-said" role="status"></p>
+      </section>
+      <div class="list"><ul id="me-list"></ul><button type="button" class="more" id="me-more" hidden>Show more</button></div>
+      <section class="part" id="missing">
+        <h2 id="missing-h">Know something we don’t?</h2>
+        <button type="button" class="go" data-report="add">Add a company or location</button>
+        <button type="button" class="go second" data-report="project">Tell us about a project</button>
+      </section>
+      <section class="call">
+        <h2>The map is only as good as the people who fix it</h2>
+        <p><b id="unknown"></b> listings came from open business data, and nobody in the industry has confirmed them yet. If you know one, a yes or a quick fix helps everyone who looks it up after you.</p>
+      </section>
+      <section class="part">
+        <h2>What happens next</h2>
+        <ol class="next"><li><b>We read it</b><span>It comes to OpenBatch. The map doesn’t change yet.</span></li><li><b>We check it</b><span>We look for a public source, such as the company’s own website, and may email you a question.</span></li><li><b>We update the map</b><span>The listing then says the community confirmed, corrected or added it. Your email is never shown.</span></li></ol>
+      </section>
+    </div>
   </div>
   <article class="detail" id="detail" hidden></article>
+  <article class="report" id="report" hidden>
+    <button type="button" class="close" id="r-back">Back</button>
+    <h2 tabindex="-1" id="r-title"></h2>
+    <p class="lead" id="r-lead"></p>
+    <!-- The build adds the form service from src/_data/inquiry.json. community.js shows the fields each kind of contribution needs. -->
+    <form id="r-form" novalidate method="post" data-what="contribution" data-copy="Copy instead" data-inquiry>
+      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label data-for="correct">What’s wrong?<select id="r-wrong"><option>Some details are wrong</option><option>It has closed</option><option>It’s listed twice</option><option>It doesn’t belong on this map</option></select></label>
+      <div class="fields" id="r-fields">
+        <label data-for="add correct project"><span id="r-name-l">Company or location name</span><input id="r-name" maxlength="120" autocomplete="off" required></label>
+        <label data-for="add correct" data-not-project>What they do<select id="r-type"><option value="">Choose the closest</option></select></label>
+        <label data-for="add correct project"><span id="r-address-l">Street address</span><input id="r-address" maxlength="120" autocomplete="off" aria-describedby="r-home"></label>
+        <p class="hint" id="r-home" data-for="add" data-not-project>If the business runs from a home, leave the street out. We’ll show the city only.</p>
+        <label data-for="add correct project">City<input id="r-city" maxlength="60" autocomplete="off" required></label>
+        <div class="pair">
+          <label data-for="add correct project">State<select id="r-state"><option value="">Choose one</option></select></label>
+          <label data-for="add correct" data-not-project>ZIP (optional)<input id="r-zip" maxlength="5" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <label data-for="add correct" data-not-project>Website (optional)<input id="r-website" maxlength="200" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="example.com"></label>
+        <label data-for="add correct" data-not-project>Business phone, shown on the map (optional)<input id="r-phone" type="tel" maxlength="30" autocomplete="off"></label>
+        <label data-for="project correct" data-project>When it was placed (optional)<input id="r-date" maxlength="80" autocomplete="off" placeholder="Spring 2026"></label>
+        <label data-for="project correct" data-project>Concrete or binder used (optional)<textarea id="r-mix" maxlength="400" rows="2"></textarea></label>
+        <label data-for="project correct" data-project>Size and results (optional)<textarea id="r-results" maxlength="500" rows="2"></textarea></label>
+        <label data-for="project correct" data-project>Where it’s written up (optional)<input id="r-source" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="example.com/case-study"></label>
+        <div class="spot" id="r-spot" data-for="add correct project">
+          <p id="r-spot-say"></p>
+          <button type="button" class="go second" id="r-spot-go"></button><button type="button" class="go second" id="r-spot-mid" hidden>Use the middle of the map</button><button type="button" class="more" id="r-spot-no" hidden>Clear the pin</button>
+        </div>
+      </div>
+      <label data-for="confirm add correct project"><span id="r-note-l">Anything else? (optional)</span><textarea id="r-note" maxlength="1200" rows="3"></textarea></label>
+      <label>How do you know?<select id="r-how" required><option value="">Choose one</option><option>I work there</option><option>I worked on the project</option><option>I’m a customer, supplier or neighbor</option><option>I read about it</option><option>Another way</option></select></label>
+      <label>Your email, never published<input id="r-email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></label>
+      <p class="hint">We use your email only to ask you about this. <span data-service>Our form service, <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>, delivers what you send and stores a copy.</span><span data-no-service>This opens your email app. Press Send there to finish.</span> Please leave out confidential mix designs and personal details.</p>
+      <div class="acts"><button type="submit" class="go" id="r-send">Send</button><button type="button" class="go second" id="r-copy">Copy instead</button></div>
+    </form>
+    <div id="r-out" role="status" aria-live="polite"></div>
+    <div class="acts" id="r-after" hidden><button type="button" class="go" id="r-again">Look up another listing</button><button type="button" class="go second" id="r-map">Back to the map</button></div>
+  </article>
 </main>
 <div id="map" role="region" aria-label="Map"></div>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/pmtiles.js"></script>
+<script src="/assets/form.js"></script>
+<script src="community.js"></script>
 <script src="map.js"></script>
 </body>
 </html>
