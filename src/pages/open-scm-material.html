@@ -12,7 +12,8 @@ eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.descriptio
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
   <div class="fhero">
    <div>
-    <div class="eyebrow"><a href="/open-scm/">OpenSCM</a> · Material profile</div>
+    <nav class="rcrumb" aria-label="Breadcrumb"><ol><li><a href="/open-scm/">OpenSCM</a></li><li aria-current="page">{{ m.name }}</li></ol></nav>
+    <div class="eyebrow">Material profile</div>
     <h1 id="h-sm" tabindex="-1" style="margin-top:12px;max-width:18ch">{{ m.name }}</h1>
     <p class="lede">{{ m.card }}</p>
     <div class="cta"><a class="btn lime" href="/get-involved/?for=scm#join">Make or supply this? Contact us</a><a class="btn line" href="/open-scm/#trial">How a trial works</a></div>
@@ -24,7 +25,9 @@ eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.descriptio
 
 <section class="band" id="about" aria-labelledby="h-sm-a">
  <div class="in">
-  <div class="head"><h2 id="h-sm-a">What it is</h2><p class="lede long">{{ m.what }}{{ refs(m.refs.what) }}</p></div>
+  <div class="head"><h2 id="h-sm-a">What it is</h2><p class="lede long">{{ m.what }}{{ refs(m.refs.what) }}</p>
+{%- set twins = [] %}{% for b in binders.items %}{% if (b.scm and b.scm[0] == m.id) or (b.scm2 and b.scm2[0] == m.id) %}{% set twins = (twins.push(b), twins) %}{% endif %}{% endfor %}
+{%- if twins.length %}<p class="sc-twin">Related binder {{ "profiles" if twins.length > 1 else "profile" }} in <a href="/research/binders/">OpenBinder</a>: {% for b in twins %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}</div>
   <h2 class="sc-h">What it does in concrete</h2>
   <dl class="sc-does">
 {%- for d in m.does %}

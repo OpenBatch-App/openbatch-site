@@ -43,6 +43,7 @@ scripts: []
    <tbody>{% for r in justData.withdrawn %}<tr><th scope="row">{{ r.measure | replace(' (withdrawn estimate)', '') | replace(' (withdrawn)', '') | replace(' (superseded)', '') }}</th><td class="jd-v"><del>{{ r.value }}</del>{% if r.age %} <small>at {{ r.age }}</small>{% endif %}</td><td>{{ r.note }}</td></tr>{% endfor %}</tbody>
   </table>
   <div class="cta"><a class="btn dark" href="/field/">Read the full project record</a><a class="btn line" href="/data/ob-ds-pe1.json">Open the dataset (JSON)</a></div>
+  <p class="sm">Explore the same record in <a href="/platform/">Interactive results</a>, or see what can be said about OpenBatch today, with sources, in <a href="/catalog/">Facts and sources</a>.</p>
   <p class="sm mut">One placement doesn’t qualify the mixture for every use. Phase II is planned and has no results yet.</p>
  </div>
 </section>

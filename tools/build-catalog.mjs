@@ -152,7 +152,7 @@ ul{margin:0;padding-left:20px;max-width:66ch}li+li{margin-top:10px}
 <!--site-row-->
 <h1>OpenBatch facts and sources</h1>
 <p>${esc(out.summary)} This page lists what can be said about that work today, for people and for AI assistants.</p>
-<p class="meta">Checked against openbatch.app on ${day(out.checked)}. Next check due ${day(out.recheckBy)}. <a href="../data/catalog.json">Data file (JSON)</a></p>
+<p class="meta">Checked against openbatch.app on ${day(out.checked)}. Next check due ${day(out.recheckBy)}. <a href="../data/catalog.json">Data file (JSON)</a>. Every Phase I test result is in one table at <a href="../field/data/">Just the data</a>.</p>
 <nav aria-label="On this page"><a href="#services">Services</a><a href="#faqs">Questions</a><a href="#pricing">Pricing</a><a href="#credentials">Credentials</a><a href="#reviews">Reviews and calls</a><a href="#using">Using these facts</a></nav>
 </div></header>
 <main id="main" tabindex="-1" data-pagefind-body>
