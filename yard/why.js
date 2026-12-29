@@ -24,7 +24,7 @@ const record=`${board(1040,178,190,100,'The open record')}<path d="M1135 206v66"
 
 const H={hat:1,glove:'glove',belt:1};
 const art=`${land(W,47,[[426,120],[660,92],[884,112],[1010,130],[1262,118],[1300,92]])}
-<path d="M640 344Q900 338 1620 344V354Q900 348 640 354z" fill="#8D8673" opacity=".5"/><g id="hs-rm">${truck(0)}</g>
+<path d="M640 344Q900 338 1620 344V354Q900 348 640 354z" fill="#8D8673" opacity=".5"/><g id="hs-rm">${truck(0,0)}</g>
 <path d="M420 404Q640 394 900 402L896 412Q640 404 424 412z" fill="#8D8673" opacity=".5"/>
 ${lab}${figure('wa',-1,{skin:'s4',top:'coat',coat:1,sleeve:'coat',pants:'navy',cut:'long',glasses:1,hair:'#15100E'})}
 ${tally}<g transform="translate(446 384)">${K.plant(0)}</g>${figure('wb',-1,{...H,skin:'s2',beard:1,pants:'denim',hair:'#17110E'})}

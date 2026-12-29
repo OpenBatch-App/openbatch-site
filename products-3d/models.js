@@ -1,5 +1,5 @@
 /* The three product formats as 3D models, built from simple shapes in code: no downloaded models or textures.
-   Generic equipment: no maker's marks, and proportions are for reading the picture, not for measuring from. */
+   Generic equipment: no maker's marks, only our logo on the buggy, and proportions are for reading the picture, not for measuring from. */
 import * as T from './vendor/three.min.js';
 const TAU=Math.PI*2;
 let seed=17;export const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
@@ -101,17 +101,22 @@ export function plant(){const g=group();
  for(const z of[-.2,.2])g.add(bar([-1.86,.05,z],[-1.72,2.05,z],.022,M.galv));for(let i=0;i<7;i++)g.add(bar([-1.84+i*.02,.25+i*.26,-.2],[-1.84+i*.02,.25+i*.26,.2],.016,M.galv));
  return Object.assign(g,{bed})}
 
+/* our logo as a thin plate, w wide, facing +z */
+export function mark(w){const G=[[50,4,94,29,77,39,50,24,23,39,6,29],[6,37,23,47,23,69,43,81,43,100,6,79],[94,37,94,79,57,100,57,81,77,69,77,47]].map(p=>{const s=new T.Shape();for(let i=0;i<p.length;i+=2)s[i?'lineTo':'moveTo']((p[i]-50)/100*w,(52-p[i+1])/100*w);s.closePath();return s});
+ return mesh(new T.ExtrudeGeometry(G,{depth:.004,bevelEnabled:false}),M.green)}
+
 /* tracked buggy, facing right; tub tips about its front edge */
 export function buggy(){const s=new T.Shape(),r=.15,l=.42;s.absarc(l,r,r,-Math.PI/2,Math.PI/2);s.absarc(-l,r,r,Math.PI/2,Math.PI*1.5);const g=group();
  for(const z of[-.36,.2]){g.add(mesh(new T.ExtrudeGeometry(s,{depth:.16,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2}),M.rubber,0,0.012,z));for(const x of[-.42,-.21,0,.21,.42]){const w=cyl(.085,.085,.03,M.galv,x,.16,z<0?z-.022:z+.182,24);w.rotation.x=Math.PI/2;g.add(w)}}
  g.add(box(1.0,.08,.46,M.dark,0,.33,0,.01),box(.42,.36,.56,M.rust,-.36,.54,0,.05),box(.02,.2,.4,M.dark,-.575,.54,0,.004));for(let i=0;i<4;i++)g.add(box(.26,.018,.01,M.dark,-.36,.46+i*.05,.283,.002));
  for(const z of[-.2,.2])g.add(tube([[-.52,.7,z],[-.62,.92,z],[-.76,.95,z]],.018,M.dark,16));g.add(bar([-.76,.95,-.2],[-.76,.95,.2],.022,M.dark));
  const tub=group(),t=loft([[.5,.42,0],[.84,.74,.44]],M.white),i=loft([[.46,.38,.03],[.8,.7,.44]],M.white);t.position.x=i.position.x=-.26;tub.add(t,i,box(.46,.03,.38,M.white,-.26,.02,0,.005));for(const z of[-.37,.37])tub.add(box(.88,.035,.035,M.white,-.26,.44,z,.01));for(const x of[-.68,.16])tub.add(box(.035,.035,.76,M.white,x,.44,0,.01));
+ const sign=mark(.3);sign.position.set(-.26,.235,.302);sign.rotation.x=.35;tub.add(sign);/* our logo, flat against the tub's sloping side */
  const load=group(mesh(new T.SphereGeometry(1,32,16),M.fresh));load.position.x=-.26;tub.add(load);tub.position.set(.44,.38,0);g.add(tub);return Object.assign(g,{tub,load})}
 
 /* formwork on a stone base; concrete is laid in three widths */
 export function forms(w=2.1,d=1.5){const g=group(box(w,.05,d,M.soil,0,.025,0,.005),grains(240,()=>[rr(-w/2+.05,w/2-.05),.055,rr(-d/2+.05,d/2-.05)],.045));
- for(const z of[-d/2,d/2])g.add(box(w+.1,.2,.05,M.wood,0,.1,z,.006));for(const x of[-w/2,w/2])g.add(box(.05,.2,d,M.wood,x,.1,0,.006));for(const x of[-.8,-.1,.6])g.add(box(.05,.32,.03,M.wood2,x,.14,d/2+.045,.004));
+ for(const z of[-d/2,d/2])g.add(box(w+.1,.2,.05,M.wood,0,.1,z,.006));for(const x of[-w/2,w/2])g.add(box(.05,.2,d,M.wood,x,.1,0,.006));for(const x of[-.8,-.1,.6])g.add(box(.05,.22,.03,M.wood2,x,.09,d/2+.045,.006));/* the stakes stop level with the top of the forms, at .2 */
  const wet=mesh(new T.BoxGeometry(1,.12,d-.06),M.fresh),fin=mesh(new T.BoxGeometry(1,.004,d-.07),M.conc);g.add(wet,fin);
  const lay=(o,a,b,y)=>{o.visible=b-a>.01;o.scale.x=Math.max(.01,b-a);o.position.set((a+b)/2,y,0)};
  return Object.assign(g,{lay(f,q){const x0=-w/2+.03,k=w-.06;lay(wet,x0,x0+k*f,.12);lay(fin,x0,x0+k*q,.183)}})}

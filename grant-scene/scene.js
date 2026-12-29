@@ -64,7 +64,7 @@ const counter=`<path d="M-88 404L110 398L142 405H-80z" fill="url(#hs-cast)"/><pa
 const X0=-196,X1=140,SF=382,SB=336,SD=42,wood=PAL.wood[2];
 const slab=`<path d="M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z" fill="#AEB6B1"/><path d="M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z" fill="url(#gs-wet)"/>${times(24,()=>{const u=rnd(),x=rr(X0+14,X1-50)+SD*u,y=SF-(SF-SB)*u;return`<path d="M${f(x)} ${f(y)}q16 -4 34 0" fill="none" stroke="${rnd()<.6?'#E9EDE8':'#828B86'}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>`})}
 <path d="M${X0+SD} ${SB}H${X1+SD}" stroke="${wood}" stroke-width="4"/><path d="M${X0+SD} ${SB-2}H${X1+SD}" stroke="${PAL.wood[0]}" stroke-width="1.8"/><path d="M${X1} ${SF}L${X1+SD} ${SB}v11L${X1} ${SF+13}z" fill="${wood}"/>
-<path d="M${X0-3} ${SF}H${X1}V${SF+13}H${X0-3}z" fill="${G('wood')}"/><path d="M${X0-3} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/>${times(4,i=>`<path d="M${X0+26+i*88} ${SF+2}h7v22h-7z" fill="${G('wood')}"/>`)}`;
+<path d="M${X0-3} ${SF}H${X1}V${SF+13}H${X0-3}z" fill="${G('wood')}"/><path d="M${X0-3} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/>${times(4,i=>`<path d="M${X0+26+i*88} ${SF}h7v24h-7z" fill="${G('wood')}"/>`)}`;
 
 /* ---------- people: volunteers in everyday clothes, jobsite people in vests ---------- */
 const P={

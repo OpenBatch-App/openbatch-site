@@ -23,7 +23,7 @@ const plant=i=>`<g id="hs-u${i}"><path d="M-4 -4Q92 -14 200 -5Q212 3 180 6H-4z" 
 
 /* ---------- tracked buggy, origin on the ground under its middle ---------- */
 const buggy=`<path d="M-78 -2Q0 -10 112 -3Q122 4 92 6H-78z" fill="url(#hs-cast)"/><path d="M-58 -26V-88q0 -8 8 -8h-14" stroke="#3B4643" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-54 -48H56V-28H-54z" fill="${G('paint')}"/><path d="M-54 -47H56" stroke="#A9D2C8" stroke-width="1.6"/>
-<g id="hs-tub"><path id="hs-ld" d="M-32 -100Q-8 -116 16 -110T66 -100V-86H-32z" fill="#A8AFA9"/><path d="M-34 -98H56L46 -48H-22z" fill="${G('white')}"/><path d="M56 -98l7 -6l-9 47l-8 9z" fill="#98A19A"/><path d="M-34 -98H56" stroke="#fff" stroke-width="3"/><path d="M-24 -80H52" stroke="#B3B8AE" stroke-width="1.6"/></g>
+<g id="hs-tub"><path id="hs-ld" d="M-32 -100Q-8 -116 16 -110T66 -100V-86H-32z" fill="#A8AFA9"/><path d="M-34 -98H56L46 -48H-22z" fill="${G('white')}"/><path d="M56 -98l7 -6l-9 47l-8 9z" fill="#98A19A"/><path d="M-34 -98H56" stroke="#fff" stroke-width="3"/><path d="M-24 -80H-8M28 -80H52" stroke="#B3B8AE" stroke-width="1.6"/>${K.logo(-6,-91,.34,'#2F665C')}</g>
 <rect x="-62" y="-36" width="124" height="36" rx="18" fill="#1C2321"/><path id="hs-tread" d="M-44 -34.5H44A16.5 16.5 0 0 1 44 -1.5H-44A16.5 16.5 0 0 1 -44 -34.5z" fill="none" stroke="#46514D" stroke-width="4.4" stroke-dasharray="6 5"/>${[-43,43].map(x=>`<circle cx="${x}" cy="-18" r="11" fill="${G('steel')}"/><circle cx="${x}" cy="-18" r="4" fill="#59645F"/>`).join('')}${[-18,0,18].map(x=>`<circle cx="${x}" cy="-11" r="5" fill="#59645F"/>`).join('')}`;
 /* status-scene/ draws with the same plant and buggy */
 Object.assign(K,{plant,buggy});
@@ -42,7 +42,7 @@ const swirl=times(38,()=>{const u=rnd(),[x,y]=along(rr(X0,X1),u),w=rr(16,40);ret
 const slab=`<path d="${quad(X0,X1)}" fill="#A59C85"/>${base}<path d="${times(9,i=>`M${X0+16+i*34} ${SF}l${SD} ${SB-SF}`)}M${X0+9} 374H${X1+9}M${X0+19} 357H${X1+19}" stroke="#7E5A42" stroke-width="1.8" opacity=".8"/>
 <path id="hs-wet" fill="#B3BBB4"/><g clip-path="url(#hs-wetc)">${swirl}</g><path id="hs-heap" fill="#8B938D"/><path id="hs-heap2" fill="#B9C0BA"/>
 <path d="M${X0+SD} ${SB}H${X1+SD}" stroke="${PAL.wood[2]}" stroke-width="3.4"/><path d="M${X0+SD} ${SB-1.6}H${X1+SD}" stroke="${PAL.wood[0]}" stroke-width="1.6"/><path d="M${X1} ${SF}L${X1+SD} ${SB}v9L${X1} ${SF+12}z" fill="${PAL.wood[2]}"/>`;
-const forms=`<path d="M${X0} ${SF}H${X1}V${SF+12}H${X0}z" fill="url(#hs-form)"/><path d="M${X0} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="1.8"/>${times(5,i=>`<path d="M${X0+20+i*64} ${SF+2}h6v18h-6z" fill="${G('wood')}"/>`)}`;
+const forms=`<path d="M${X0} ${SF}H${X1}V${SF+12}H${X0}z" fill="url(#hs-form)"/><path d="M${X0} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="1.8"/>${times(5,i=>`<path d="M${X0+20+i*64} ${SF}h6v20h-6z" fill="${G('wood')}"/>`)}`;
 
 const bench=`<path d="M1150 402L1262 393L1282 402L1160 408z" fill="url(#hs-cast)"/><path d="M1152 368h5v33h-5zM1246 368h5v33h-5z" fill="${G('wood')}"/><path d="M1144 362H1259V368H1144z" fill="${G('wood')}"/><path d="M1144 362H1259" stroke="#F0CD9A" stroke-width="1.6"/>${times(4,i=>`<g transform="translate(${1164+i*25} 362) scale(.92)">${K.cylinder()}<g id="hs-lab${i}"><path d="M-6.4 -22h12.8v12h-12.8z" fill="#FFFEF6" stroke="#A7B2AB" stroke-width=".7"/><path d="M-4 -18.4h8M-4 -15h8M-4 -12.4h4" stroke="#2F665C" stroke-width="1.3"/></g></g>`)}`;
 const PINS=[['Cement',472,318],['Mixed concrete',606,186],['Placed pavement',884,300]];
