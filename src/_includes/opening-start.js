@@ -1,5 +1,5 @@
 /* The opening in opening/ no longer plays by itself: the front page opens on the Point Edwards photographs.
-   It plays when someone presses the hero's "Watch the 10-second opening" button (#obPlay). To remove the button, delete it from src/pages/home.html. */
+   It plays when someone presses the "Watch the 10-second opening" button (#obPlay), under the film on the home page. To remove the button, delete it from src/pages/home.html. */
 (function(){
  var d=document.documentElement;
  function off(){d.classList.remove('ob-cover')}
