@@ -22,7 +22,7 @@ await new Promise(r => server.once('listening', r));
 const at = `http://localhost:${server.address().port}`;
 /* every page in the menu, and one of each kind that is made from records */
 const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.links.map(l => l[1].split('#')[0])]),
-  '/calendar/past/', '/site-reach/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
+  '/map/#help', '/map/#add', '/calendar/past/', '/site-reach/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
 const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
 const context = async (width, height) => {
   const c = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
@@ -32,7 +32,7 @@ const context = async (width, height) => {
 const visit = async (c, url, width) => {
   const p = await c.newPage(), say = m => bad.push(`${url} at ${width}px  ${m}`);
   p.on('pageerror', e => say(`script failed: ${e.message}`));
-  await p.goto(at + url); await p.waitForTimeout(url === '/platform/' || url === '/map/' ? 2500 : 400);
+  await p.goto(at + url); await p.waitForTimeout(url === '/platform/' || url.startsWith('/map/') ? 2500 : 400);
   const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 0) say(`is ${wide}px wider than the screen`);
   await p.evaluate(axe);
@@ -105,6 +105,27 @@ await step('The break-even calculator finds the distance and keeps its boxes in 
 await step('The break-even download says what the page says', 1440, '/carbonlab/#break-even', async p => {
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#beSave')]), s = fs.readFileSync(await d.path(), 'utf8');
   return ['Scenario,"Same recipe, both routes"', 'Production,A1-A3,188.716386,212.0582,23.341814', 'Through delivery,A1-A4,196.373886,212.0582,15.684314', '(miles)",36.506405', 'Supporting documentation required', 'Left out', 'Not verified'].every(x => s.includes(x)) && !/4,?505|77\.[56]/.test(s) });
+/* OpenMap's forms, with a stand-in for the form service: `sent` holds what would have gone out */
+const stand = async (p, ok = true) => { const sent = []; await p.route('https://api.web3forms.com/**', r => { sent.push(r.request().postDataJSON()); r.fulfill({ status: ok ? 200 : 500, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ success: ok }) }) }); await p.waitForSelector('#list [data-id]', { state: 'attached', timeout: 15000 }); return sent };
+const sign = async p => { await p.selectOption('#r-how', { index: 1 }); await p.fill('#r-email', 'pat@example.com') };
+await step('OpenMap finds an unconfirmed listing and sends one fix', 390, '/map/', async p => { const sent = await stand(p);
+  await p.click('#tab-help'); await p.fill('#me', 'Ash Grove Cement Co., Boise'); await p.locator('#me-list button').first().click();
+  await p.click('[data-report=correct]'); if (await p.inputValue('#r-address') !== '1329 S Five Mile Rd') return false;
+  await sign(p); await p.click('#r-send'); if (sent.length || !(await p.textContent('#r-note-err')).startsWith('Nothing has changed')) return false;
+  await p.fill('#r-phone', '(208) 555-0100'); await p.click('#r-send'); await p.waitForSelector('#r-after:not([hidden])');
+  const m = sent[0]; return sent.length === 1 && m.subject.startsWith('OpenMap / Correction: Ash Grove') && m['Change the phone'] === '(blank) → (208) 555-0100' && !m['Change the name'] && m.message.includes('\nchange,ov-8f8ea1084e63,,,,,,,,,,,,(208) 555-0100,') });
+await step('OpenMap offers to add a company it does not have', 1440, '/map/#help', async p => { const sent = await stand(p, false);
+  await p.fill('#me', 'Zzyzx Batch Works'); if (await p.locator('#me-list li').count() || !(await p.textContent('#me-said')).includes('isn’t on the map')) return false;
+  await p.click('#missing [data-report=add]'); if (await p.inputValue('#r-name') !== 'Zzyzx Batch Works') return false;
+  await p.selectOption('#r-type', 'producers|Ready-mix concrete'); await p.fill('#r-city', 'Yakima'); await p.selectOption('#r-state', 'WA'); await sign(p); await p.click('#r-send');
+  await p.waitForSelector('#r-out .err'); return sent.length === 1 && sent[0].message.includes('add,co-zzyzx-batch-works-yakima,Producers,Ready-mix concrete,Zzyzx Batch Works,,Yakima,WA') && await p.inputValue('#r-city') === 'Yakima' });
+await step('OpenMap takes a yes, and a project', 390, '/map/#point-edwards', async p => { const sent = await stand(p);
+  await p.click('[data-report=confirm]'); if (await p.isVisible('#r-name')) return false; await sign(p); await p.click('#r-send'); await p.waitForSelector('#r-after:not([hidden])');
+  await p.click('#r-again'); await p.click('#missing [data-report=project]'); if (await p.isVisible('#r-phone') || await p.inputValue('#r-email') !== 'pat@example.com') return false;
+  await p.fill('#r-name', 'Test Pier'); await p.fill('#r-city', 'Astoria'); await p.selectOption('#r-state', 'OR'); await p.fill('#r-source', 'example.com/pier'); await sign(p); await p.click('#r-send'); await p.waitForSelector('#r-after:not([hidden])');
+  return sent[0].message.includes('\nconfirm,point-edwards,') && sent[1].message.includes('https://example.com/pier') });
+{ const { check } = need('./map-community.js'), head = fs.readFileSync(path.join(OUT, 'map/community.csv'), 'utf8').split('\n')[0], row = r => check(`${head}\n${r}\n`, ['a-1']).length;
+  if (part !== 'pages' && (row('confirm,a-1,,,,,,,,,,,,,,,,,,2026-12-28') || !row('confirm,gone,,,,,,,,,,,,,,,,,,2026-12-28') || !row('confirm,a-1,,,,,,,,,,,,,,,,,,') || !row('change,a-1,,,,,,,,,,,,,pat@example.com,,,,,2026-12-28'))) bad.push('tools/map-community.js  lets a bad row through, or stops a good one') }
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();

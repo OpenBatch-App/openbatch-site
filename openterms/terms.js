@@ -2,7 +2,7 @@
    The names are in the page as plain HTML and can be read without this script. Search is MiniSearch (vendor/): partial words
    always match, and a misspelling is tried only when nothing else does. If it can't load, a plain match takes over. AutoAnimate
    (vendor/) moves the results as they change, unless the device asks for reduced motion. Nothing typed in the
-   search box is stored or sent. The form is delivered by OBform in src/js/site.js. */
+   search box is stored or sent. The form is delivered by OBform in src/js/form.js. */
 (()=>{
 const $=id=>document.getElementById(id),az=$('otAz'),form=$('otForm');if(!az||!form||!window.OBform||!OBform.general){document.documentElement.classList.remove('ot-js');return}
 const here=document.currentScript.src.replace(/[^/]*$/,''),reduce=matchMedia('(prefers-reduced-motion: reduce)'),CAP=60,PAGE=120;
