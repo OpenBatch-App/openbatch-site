@@ -92,6 +92,9 @@ function trade(){if(!A||!live())return;const s=deal(spots.filter(s=>s.who&&!s.bu
 function raise(){const s=order.filter(s=>s.r&&s.who&&!s.busy&&s.x>wid[0]+40&&s.x<wid[1]-40);if(!A||!s.length)return;const a=s[Math.floor(Math.random()*s.length)].p.querySelector('.arm');if(!a)return;
  A.createTimeline().add(a,{translateY:[96,0],opacity:[1,1],duration:420,ease:'outBack(1.4)'}).add(a,{translateY:96,duration:340,ease:'in(2)'},1700).add(a,{opacity:0,duration:1})}
 
+/* a picture whose figure moves (talk 07's finisher) takes two strokes in the 4.8 s the other pictures play, then rests */
+const strokes=(a,on)=>{if(!a?.tkMove)return;let t0;const tick=n=>{const t=n-(t0??=n),go=on()&&t<4800;a.tkMove(go?(1-Math.cos(t/2400*2*Math.PI))/2:0);if(go)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+
 /* ---------- the screen ---------- */
 const screen=svg.querySelector('#tk-screen');let list=[1,2,3,4,5,6,7,8],at=0,timer=0,shown=null;
 const wrap=(t,n)=>t.split(' ').reduce((o,w)=>{const l=o.length-1;(o[l]+' '+w).trim().length>n?o.push(w):o[l]=(o[l]+' '+w).trim();return o},['']);
@@ -99,14 +102,14 @@ function show(n,quick){const g=document.createElementNS(NS,'g'),a=art(n);for(con
  const l=wrap(titles[n-1],34),y=SY+SH-20-(l.length-1)*32;g.append(a);
  g.insertAdjacentHTML('beforeend',`<path d="M${SX} ${y-84}H${SX+SW}V${SY+SH}H${SX}z" fill="url(#tk-scrim)"/><g font-family="Noto Sans,Arial,sans-serif"><text x="${SX+24}" y="${y-36}" font-size="15" font-weight="700" letter-spacing="1.4" fill="#BDEB73">TALK ${String(n).padStart(2,'0')}</text>${l.map((s,i)=>`<text x="${SX+24}" y="${y+i*32}" font-size="27" font-weight="800" letter-spacing="-.5" fill="#fff"></text>`).join('')}</g>`);
  [...g.querySelectorAll('text')].slice(-l.length).forEach((t,i)=>t.textContent=l[i]);
- const old=shown;shown=g;screen.append(g);
+ const old=shown;shown=g;screen.append(g);if(live())strokes(a,()=>live()&&a.isConnected);
  if(A&&live()&&!quick){A.animate(g,{opacity:[0,1],duration:650,ease:'out(2)'}).then(()=>old?.remove());A.createTimeline().add(hand,{v:1,duration:700,ease:'inOut(3)',onUpdate:stand}).add(hand,{v:0,duration:900,ease:'inOut(3)',onUpdate:stand},2700)}else old?.remove()}
 function next(){at=(at+1)%list.length;show(list[at]);trade();if(at%2)raise()}
 
 /* ---------- play, pause, size ---------- */
 let seen=false,held=false,wid=[0,1440];
 const live=()=>seen&&!held&&!document.hidden&&!reduce.matches;
-function run(){clearInterval(timer);const on=live();view.classList.toggle('tk-live',on);if(on)timer=setInterval(next,5200);
+function run(){clearInterval(timer);const on=live(),was=view.classList.contains('tk-live'),a=shown?.querySelector('.tk-svg');view.classList.toggle('tk-live',on);if(on&&!was)strokes(a,()=>live()&&a.isConnected);if(on)timer=setInterval(next,5200);
  btn.hidden=reduce.matches;btn.setAttribute('aria-label',held?'Play animation':'Pause animation');btn.querySelector('path').setAttribute('d',held?'M3 1.5v11l9.5-5.5z':'M2 1h3.5v12H2zM8.5 1H12v12H8.5z')}
 function size(){const W=view.clientWidth,h=view.clientHeight;if(!W||!h)return;let y=0,k=H/h,x;if(wide.matches)x=720-W*k/2;else{y=34;k=(H-y)/h;x=950-W*k/2}
  wid=[x,x+W*k];svg.setAttribute('viewBox',`${f(x)} ${y} ${f(W*k)} ${H-y}`)}
@@ -122,7 +125,7 @@ chips.forEach((c,i)=>c.addEventListener('click',()=>{const on=c.getAttribute('ar
  if(on&&A&&!reduce.matches)A.animate(p.querySelectorAll('li'),{opacity:[0,1],translateY:[18,0],duration:520,delay:A.stagger(60),ease:'out(3)'})}));
 
 /* ---------- topic cards ---------- */
-const play=c=>{if(reduce.matches||c.classList.contains('tk-play'))return;c.classList.add('tk-play');setTimeout(()=>c.classList.remove('tk-play'),4800)};
+const play=c=>{if(reduce.matches||c.classList.contains('tk-play'))return;c.classList.add('tk-play');strokes(c.querySelector('.tk-svg'),()=>c.classList.contains('tk-play'));setTimeout(()=>c.classList.remove('tk-play'),4800)};
 cards.forEach((c,i)=>{c.querySelector('.tk-art').append(art(i+1));c.addEventListener('pointerenter',()=>play(c))});
 const enter=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){enter.unobserve(e.target);play(e.target)}}),{threshold:.4});cards.forEach(c=>enter.observe(c));
 /* Atropos needs its own nest of boxes; they are added only where there is a mouse */
