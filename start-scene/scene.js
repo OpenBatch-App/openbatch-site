@@ -59,7 +59,7 @@ const WHO=[
   ['What the results show',last?`Strength started slowly, then passed the 4,000 psi study target: a reported ${num(last.v)} psi${last.s?star:''} at ${last.d} days.`:'Strength started slowly, then passed the study target.'],
   ['Still open','No laboratory report is on file yet for the 59-day result.']]},
  {x:602,q:'Does it have to be mixed on site?',card:prodCard,rows:[
-  ['Phase I','Mixed beside the pour from dry materials. Water went in on site, so the clock started there.'],
+  ['Phase I','Mixed beside the pour. Water went in on site, so the clock started there.'],
   ['Phase II, planned','Ready-mix trucks. Water goes in at the batch plant, so the drive uses up working time.'],
   ['Still open','Whether the air content stays stable through delivery. The target is 5.5%.']]},
  {x:846,q:'How long do I have to work it?',card:finCard,rows:[

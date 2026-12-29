@@ -19,7 +19,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
 {% set road %}<path d="M6 97H343" stroke="#a4bbaf"/><path class="cl-flow" d="M84 65H108M226 65H255" stroke-dasharray="5 5"/><path d="M247 60L254 65L247 70" fill="none"/>{% endset %}
 <div class="ob-carbonlab">
 <section class="hero cl-hero" aria-labelledby="h-cl">
- <figure class="photo"><img src="/img/pe-blendplant.jpg" alt="A bulk bag of dry material hangs over the mobile plant at Point Edwards Place, beside a tracked buggy" width="1600" height="1205" fetchpriority="high"><figcaption>Mixing beside the pour, Point Edwards Place</figcaption></figure>
+ <figure class="photo"><img src="/img/pe-blendplant.jpg" alt="A bulk bag of material hangs over the mobile plant at Point Edwards Place, beside a tracked buggy" width="1600" height="1205" fetchpriority="high"><figcaption>Mixing beside the pour, Point Edwards Place</figcaption></figure>
  <div class="pad"><div class="in"><div class="cl-intro">
   <div class="eyebrow">OpenBatch / Field research</div>
   <h1 id="h-cl" tabindex="-1">Carbon<span>Lab</span></h1>
@@ -33,14 +33,14 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
 
 <section class="band" id="routes" aria-labelledby="h-cl-routes">
  <div class="in">
-  <div class="head"><div class="eyebrow">01 / CarbonCompare</div><h2 id="h-cl-routes">Where does the water go in?</h2><p class="lede">Picture two crews placing the same pavement. One receives fresh concrete. The other receives dry materials and mixes beside the forms.</p></div>
+  <div class="head"><div class="eyebrow">01 / CarbonCompare</div><h2 id="h-cl-routes">Where does the water go in?</h2><p class="lede">Picture two crews placing the same pavement. One receives fresh concrete. The other receives materials and mixes beside the forms.</p></div>
   <div class="cl-two">
    <article class="panel"><p class="cl-tag">Route A · Central mixing</p><h3>Fresh concrete travels</h3>
     <svg class="cl-route" viewBox="0 0 350 130" aria-hidden="true"><g stroke="#1b4f40" stroke-width="1.6" stroke-linejoin="round">{{ road | safe }}{{ plant() }}{{ cab() }}<path fill="#f5f7f0" d="M115 41L135 29L177 44L187 60L177 75L134 69L111 51Z"/><path fill="#89b768" d="M139 31L156 37L144 70L129 65Z"/>{{ wheels() }}<path d="M255 87L288 68H340L318 87Z" fill="#b8cfc0"/><path d="M272 71V51L295 34L318 51V68H287Z" fill="#f7f9ed"/>{{ water(27) }}{{ labels("Plant + water", "Mixer truck", "Placement") }}</g></svg>
     <p>A fixed plant combines the ingredients and water. A mixer truck carries fresh concrete to the crew.</p>
     <details><summary>What would we measure?</summary><p>Ingredient deliveries, plant energy, actual payloads, round-trip fuel, waiting time, returned concrete and washout.</p></details></article>
-   <article class="panel"><p class="cl-tag">Route B · On-site batching</p><h3>Dry materials travel</h3>
-    <svg class="cl-route" viewBox="0 0 350 130" aria-hidden="true"><g stroke="#1b4f40" stroke-width="1.6" stroke-linejoin="round">{{ road | safe }}{{ plant() }}{{ cab() }}<path fill="#d8dfca" d="M112 75V42H187V75Z"/><path d="M130 43V75M149 43V75M168 43V75"/>{{ wheels() }}<path d="M255 87L288 68H340L318 87Z" fill="#b8cfc0"/><path fill="#a5c7ac" d="M266 31H325L311 57H280Z"/><path d="M277 76V54M314 76V54M296 58L333 71" stroke-width="5"/>{{ water(294) }}{{ labels("Dry supply", "Freight", "Site + water") }}</g></svg>
+   <article class="panel"><p class="cl-tag">Route B · On-site batching</p><h3>Materials travel</h3>
+    <svg class="cl-route" viewBox="0 0 350 130" aria-hidden="true"><g stroke="#1b4f40" stroke-width="1.6" stroke-linejoin="round">{{ road | safe }}{{ plant() }}{{ cab() }}<path fill="#d8dfca" d="M112 75V42H187V75Z"/><path d="M130 43V75M149 43V75M168 43V75"/>{{ wheels() }}<path d="M255 87L288 68H340L318 87Z" fill="#b8cfc0"/><path fill="#a5c7ac" d="M266 31H325L311 57H280Z"/><path d="M277 76V54M314 76V54M296 58L333 71" stroke-width="5"/>{{ water(294) }}{{ labels("Materials", "Freight", "Site + water") }}</g></svg>
     <p>Freight arrives ahead of placement. A mobile batch plant adds water at the jobsite and discharges concrete near the crew.</p>
     <details><summary>What would we measure?</summary><p>Drying and bagging, freight, packaging recovery, plant mobilization, lifting, water supply, power, local hauling, unused materials and washout.</p></details></article>
   </div>
@@ -108,7 +108,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
   <div class="head"><div class="eyebrow">05 / LEED v5 route check</div><h2 id="h-cl-cmp">Which route could meet the LEED® v5 pilot credit?</h2><p class="lede">Compare ready-mix with on-site batching for the same pour. LEED scores the concrete, not the delivery method, but freight and fuel can still move the number.</p></div>
   <noscript><p class="formnote">This comparison needs JavaScript. The credit’s requirements are listed in the guide below.</p></noscript>
   <form id="clCmp" novalidate autocomplete="off" hidden>
-   <div class="cl-presets" role="group" aria-labelledby="cmTry"><span id="cmTry">Try an example</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Dry materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button></div>
+   <div class="cl-presets" role="group" aria-labelledby="cmTry"><span id="cmTry">Try an example</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button></div>
    <div class="ob-panel"><h3 class="ob-ph">The pour</h3><div class="form cm-shared">
     <label>Type of concrete<select id="cmUse"><option value="nonstructural">Nonstructural</option><option value="structural">Structural</option></select></label>
     <label>Concrete installed (yd³)<input id="cmVol" type="number" inputmode="decimal" min="0.1" max="1000000" step="any" value="100"></label>

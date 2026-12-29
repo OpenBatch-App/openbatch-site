@@ -308,7 +308,7 @@ OB.research={
   identity:'The supplier’s designation and the laboratory formula name are recorded here as they appear in project records. This profile does not classify the product as EN 15743 supersulfated cement, conventional Portland-slag cement or alkali-activated slag; that needs the supplier’s confirmed composition.',
   sections:[
    ['Chemistry','Generic research term: sulfate-activated slag. Constituent names, mass basis, sulfate source and any clinker content are pending supplier confirmation. Confidential formulations are not published.','pending'],
-   ['Production','Phase I: dry materials in supersacks, mixed in a BlendPlants mobile plant beside the pour. Phase II: planned ready-mix delivery.','project'],
+   ['Production','Phase I: materials in supersacks, mixed in a BlendPlants mobile plant beside the pour. Phase II: planned ready-mix delivery.','project'],
    ['Constituents and ranges','Proposed Phase II formulation 75/25*. Composition and meaning of the proportions pending supplier confirmation.','pending'],
    ['Applications','Phase I: site-mixed roadway pavement, nominal 5 in. No structural application is claimed.','project'],
    ['Workability and curing','Reported in Phase I: longer working time than typical Type IL concrete, familiar finishing, broom finish about 2.5 hours after the start of placement, no chemical admixtures.','project'],
