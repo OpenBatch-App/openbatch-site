@@ -49,6 +49,6 @@
  {"id":"smps-sea","name":"SMPS Seattle","scan":"hand","page":"https://smpsseattle.org/meetinginfo.php","hosts":["smpsseattle.org"],"why":"we haven’t confirmed that its site allows automated visits"},
  {"id":"creda-wa","name":"CREDA Washington","scan":"hand","page":"https://www.credawa.org/events","hosts":["credawa.org"],"why":"we haven’t confirmed that its site allows automated visits"},
  {"id":"uli","name":"Urban Land Institute","scan":"hand","page":"https://spring.uli.org/","hosts":["uli.org"],"why":"the site refuses automated visits"},
- {"id":"informa","name":"World of Concrete and Greenbuild","scan":"hand","hosts":["worldofconcrete.com","informaconnect.com"],"page":"https://www.worldofconcrete.com/","why":"its terms bar storing the site in another service without permission"},
+ {"id":"informa","name":"World of Concrete and Greenbuild","organizer":"Informa","scan":"hand","hosts":["worldofconcrete.com","informaconnect.com"],"page":"https://www.worldofconcrete.com/","why":"its terms bar storing the site in another service without permission"},
  {"id":"trade-list","name":"For Construction Pros list of 2027 concrete events","list":true,"scan":"hand","hosts":["forconstructionpros.com"],"page":"https://www.forconstructionpros.com/business/business-services/training-education/article/22978288/best-concrete-industry-events-2027-calendar","why":"it is another publisher's list, useful for leads only"}
 ]

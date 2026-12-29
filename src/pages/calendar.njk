@@ -38,6 +38,15 @@ scripts: ["opencalendar/calendar.js"]
     <label>Type<select id="ocKind"><option value="">Every type</option>{% for k, n in calendar.kinds %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></label>
     <label class="oc-hide"><input type="checkbox" id="ocHide">Hide certification dates</label>
    </div>
+   <details class="oc-orgs" id="ocOrgs"><summary>Choose organizations<span id="ocOrgN"></span></summary>
+    <div class="oc-olist" role="group" aria-label="Organizations">
+{%- for o in calendar.orgs %}
+     <label><input type="checkbox" value="{{ o.id }}"{% if o.page %} data-more="{{ o.page }}"{% endif %}><span>{{ o.name }}</span><i>{{ o.count or "None yet" }}</i></label>
+{%- endfor %}
+    </div>
+   </details>
+   <ul class="oc-picked" id="ocPicked" aria-label="Organizations you chose"></ul>
+   <p class="oc-quiet" id="ocQuiet" hidden></p>
    <div class="oc-tabs" role="group" aria-label="Which calendar"><button type="button" id="ocAll" aria-pressed="true">All events</button><button type="button" id="ocMine" aria-pressed="false">My OpenCalendar <span id="ocMineN">0</span></button></div>
    <div class="oc-mine" id="ocMinePanel" hidden>
     <p id="ocMineT"></p><ul id="ocFollows" aria-label="Searches you follow"></ul>
@@ -55,7 +64,7 @@ scripts: ["opencalendar/calendar.js"]
 {%- for m in calendar.months %}
    <section class="oc-m" data-month="{{ m.id }}" aria-labelledby="m-{{ m.id }}"><h3 id="m-{{ m.id }}" tabindex="-1">{{ m.name }}</h3><ul>
 {%- for e in m.events %}
-    <li class="oc-e" id="event-{{ e.id }}" data-start="{{ e.start }}" data-last="{{ e.last }}" data-level="{{ e.level }}" data-kind="{{ e.kind }}" data-states="{{ e.states | join(' ') }}" data-topics="{{ e.topics | join(' ') }}"{% if e.online %} data-online{% endif %}>
+    <li class="oc-e" id="event-{{ e.id }}" data-start="{{ e.start }}" data-last="{{ e.last }}" data-level="{{ e.level }}" data-kind="{{ e.kind }}" data-states="{{ e.states | join(' ') }}" data-topics="{{ e.topics | join(' ') }}" data-orgs="{{ e.orgIds | join(' ') }}"{% if e.online %} data-online{% endif %}>
      <p class="oc-d" aria-hidden="true"><b>{{ e.days }}</b><span>{{ e.dow }}</span></p>
      <div class="oc-t"><h4>{{ e.title }}</h4><p class="oc-o">{{ e.organizer }}</p><p class="oc-w"><time datetime="{{ e.start }}">{{ e.when }}</time><span>{% if e.venue %}{{ e.venue }}, {% endif %}{{ e.city }}</span></p><p>{{ e.note }}</p>
       <p class="oc-g"><span class="oc-l">{{ e.levelName }}</span><span>{{ e.kindName }}</span>{% for t in e.topicNames %}<span>{{ t }}</span>{% endfor %}</p></div>
