@@ -2286,3 +2286,9 @@ main:has(.oo-stage){overflow-anchor:none}
 .cc-tab i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:9px;vertical-align:-1px}.k-drive{background:#BDEB73}.k-wait{background:#F2F7E3}.k-move{background:#62C3B2}
 .cc-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin:28px 0 0;padding:0;list-style:none}.cc-notes h3{font-size:19px}.cc-notes p{margin:6px 0 0;color:var(--mut)}@media(max-width:720px){.cc-notes{grid-template-columns:minmax(0,1fr)}}
 .cc-ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}.cc-ev>div{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:22px 24px}.cc-ev p{margin:0}.cc-ev p+p{margin-top:10px}.cc-ev .evi.done{color:#123B32}@media(max-width:720px){.cc-ev{grid-template-columns:minmax(0,1fr)}}
+/* the field presentation on /why-openbatch/ (presentations/why-on-site/) and its link on Speaking */
+.sl-frame{position:relative;aspect-ratio:16/9;margin-top:32px;background:#0C2620;border-radius:12px;overflow:hidden}.sl-frame :is(iframe,img){display:block;width:100%;height:100%;border:0;object-fit:cover}.sl .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}@media(max-width:620px){.sl-frame:has(iframe){aspect-ratio:auto;height:min(78svh,640px);margin-inline:calc(50% - 50vw);border-radius:0}.sl .btn{flex:1 1 100%;justify-content:center}}
+.spk-pdf{margin:22px 0 0;max-width:70ch}.spk-pdf a{font-weight:600}
+/* no JavaScript, or a browser without 3D: the finished picture stands in for the scene, and leaves no gap on a phone */
+.whyb-head .lede{text-wrap:balance}
+.cc-stage.flat :is(.cc-gl,.cc-lay),.cc:not(.js) :is(.cc-gl,.cc-lay){display:none}@media(max-width:620px){.cc-stage.flat .cc-still,.cc:not(.js) .cc-still{display:block;height:auto}}

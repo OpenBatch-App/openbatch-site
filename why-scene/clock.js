@@ -60,7 +60,7 @@ box.classList.add('js'); show(); label();
 /* ---------- 3D, when it comes near ---------- */
 if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
 new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-  import(here + 'world.js').then(m => { world = m.world($('.cc-gl'), { onFrame: place }); world.set({ drive: +v.drive, wait: +v.wait, move: +v.move }, true); world.time(0, false); world.lost(() => { stop(); world = null; stage.classList.remove('live'); play.hidden = true }); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('live'))); play.hidden = false; window.__obClock = { world, go, at: x => { stop(); t = x; label(); dials(); world.time(x, true) } };
-    if (!reduce.matches) new IntersectionObserver((e2, i2) => { if (!e2.some(e => e.intersectionRatio > .55)) return; i2.disconnect(); if (!seen) go(-r.ready) }, { threshold: [.55, .7] }).observe(stage) }).catch(() => {}) }, { rootMargin: '700px' }).observe(stage);
+  import(here + 'world.js').then(m => { world = m.world($('.cc-gl'), { onFrame: place }); world.set({ drive: +v.drive, wait: +v.wait, move: +v.move }, true); world.time(0, false); world.lost(() => { stop(); world = null; stage.classList.remove('live'); stage.classList.add('flat'); play.hidden = true }); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('live'))); play.hidden = false; window.__obClock = { world, go, at: x => { stop(); t = x; label(); dials(); world.time(x, true) } };
+    if (!reduce.matches) new IntersectionObserver((e2, i2) => { if (!e2.some(e => e.intersectionRatio > .55)) return; i2.disconnect(); if (!seen) go(-r.ready) }, { threshold: [.55, .7] }).observe(stage) }).catch(() => stage.classList.add('flat')) }, { rootMargin: '700px' }).observe(stage);
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop() });
 })();
