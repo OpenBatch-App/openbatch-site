@@ -1320,6 +1320,8 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .spk-hero h1{font-size:clamp(44px,5.6vw,76px);line-height:1}
 .spk-hero .lede{margin-top:18px}
 .spk-hero h1 span{display:inline-block}
+/* "Future" in light green: once a page, in the main headline, on dark, where the future is the subject. */
+.spk-hero h1 .hl-future{color:var(--lime)}
 .spk-hero .spk-por{overflow:visible;border:0;padding:0;box-shadow:16px 16px 0 var(--lime)}
 .spk-hero .spk-por img{border-radius:12px}
 @media(max-width:1000px){.spk-hero .spk-por{width:calc(100% - 14px);box-shadow:12px 12px 0 var(--lime)}}
