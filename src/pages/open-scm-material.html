@@ -18,7 +18,7 @@ eleventyComputed: { title: "{{ m.title | safe }}", description: "{{ m.descriptio
     <p class="lede">{{ m.card }}</p>
     <div class="cta"><a class="btn lime" href="/get-involved/?for=scm#join">Make or supply this? Contact us</a><a class="btn line" href="/open-scm/#trial">How a trial works</a></div>
    </div>
-   <figure class="sc-big">{{ m.picture | safe }}<figcaption><span>Illustration, not to scale<span class="sc-hint">. Move over it to look around</span></span><button class="sc-still" type="button" hidden>Pause motion</button></figcaption></figure>
+   <figure class="sc-big"><div class="sc-pic">{{ m.picture | safe }}<i class="ob-mark" aria-hidden="true"></i></div><figcaption><span>Not to scale<span class="sc-hint">. Move over it to look around</span></span><button class="sc-still" type="button" hidden>Pause motion</button></figcaption></figure>
   </div>
  </div></div>
 </section>

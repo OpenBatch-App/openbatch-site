@@ -4,10 +4,10 @@
 <div class="cc{% if cc.full %} cc-full{% endif %}" data-drive="45" data-wait="10" data-move="5">
  <div class="cc-stage" role="img" aria-label="Illustration of two strips of ground that both end at the same forms. The longer strip is ready-mix: water goes in at a plant, a truck drives to the site, waits and hands over to a buggy. The short strip is on-site mixing: the materials and a mobile plant are already beside the forms, and water goes in just before the concrete is placed. The length of each strip is the age of the concrete. The table gives the same times.">
   <img class="cc-still" src="/why-scene/still.webp" width="1440" height="662" alt="" loading="lazy" decoding="async">
-  <div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div>
+  <div class="cc-gl"></div><div class="cc-lay" aria-hidden="true"></div><i class="ob-mark" aria-hidden="true"></i>
   <div class="cc-reads" aria-hidden="true">{{ dial("a", "Ready-mix", 60) }}{{ dial("b", "Mixed on site", 5) }}</div>
  </div>
- <div class="cc-under"><p>The colored edge is as long as the concrete is old. <span>Illustration, with example times</span></p><button class="cc-play" type="button" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5v11l9-5.5z"/></svg><span>Play the run</span></button></div>
+ <div class="cc-under"><p>The colored edge is as long as the concrete is old. <span>Example times</span></p><button class="cc-play" type="button" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1.5v11l9-5.5z"/></svg><span>Play the run</span></button></div>
  <div class="cc-ctl">
   <div class="cc-in">
    {% if cc.full %}<div class="cc-sets" role="group" aria-label="Try an example"><button type="button" data-set="45,10,5" aria-pressed="true">Across town</button><button type="button" data-set="10,5,5" aria-pressed="false">Plant down the road</button><button type="button" data-set="45,60,5" aria-pressed="false">Crew isn’t ready</button><button type="button" data-set="90,15,10" aria-pressed="false">Remote site</button></div>{% endif %}
