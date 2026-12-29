@@ -34,6 +34,13 @@ module.exports = config => {
     /* pages with a layout of their own still get the site's menu */
     for (const app of ['map', 'platform', 'catalog']) siteMenu(`${dir.output}/${app}/index.html`, `/${app}/`);
   });
+  /* The presentation gets the same treatment, so nobody opens a saved old PDF, or new slides with old styles. */
+  config.on('eleventy.after', ({ dir }) => {
+    const deck = 'presentations/why-on-site/', pdf = 'OpenBatch-Why-On-Site.pdf', v = f => createHash('sha256').update(fs.readFileSync(deck + f)).digest('hex').slice(0, 10);
+    const swap = (page, files) => { const file = `${dir.output}/${page}`; if (!fs.existsSync(file)) return; let html = fs.readFileSync(file, 'utf8'); for (const f of files) { if (!html.includes(`${f}"`)) throw new Error(`${page} no longer links to ${f}`); html = html.replaceAll(`${f}"`, `${f}?v=${v(f)}"`) } fs.writeFileSync(file, html) };
+    swap(`${deck}index.html`, ['deck.css', 'deck.js', pdf]);
+    for (const page of ['why-openbatch', 'speaking']) swap(`${page}/index.html`, [pdf]);
+  });
   /* the practice copy of OpenTerms is built apart, so sample definitions never reach _site */
   return { dir: { input: 'src', output: process.env.OPENTERMS_PRACTICE ? 'openterms-engine/.local/site' : '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
 };
