@@ -2,8 +2,8 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.10",
-  "date": "2026-12-26",
+  "revision": "1.11",
+  "date": "2026-12-29",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
  },
@@ -608,7 +608,7 @@
   [
    "OB-DS-PE1",
    "Phase I dataset and carbon accounting",
-   "Rev 1.10 · 2026-12-26",
+   "Rev 1.11 · 2026-12-29",
    "OpenBatch (this site)",
    "pub"
   ],
@@ -1042,6 +1042,12 @@
  },
  "revisions": [
   [
+   "1.11",
+   "2026-12-29",
+   "Wording: seven research questions now open with what is planned or still to be done, in place of “not yet known”. No measured value or status changed.",
+   "Site wording review, December 29, 2026"
+  ],
+  [
    "1.10",
    "2026-12-26",
    "Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed.",
@@ -1404,7 +1410,7 @@
     "verification": "under-review",
     "evidence": "proposed",
     "display": "Proposed 5,000 psi* objective",
-    "answer": "Not yet known. Phase II has not been placed. The 5,000 psi objective is proposed, and its test age and acceptance basis are still to be confirmed.",
+    "answer": "Phase II will put this to the test. The 5,000 psi objective is proposed, and its test age and acceptance basis are still to be confirmed.",
     "why": "Phase II adds ready-mix delivery, colder weather, an accelerator and air entrainment. Each can change strength gain.",
     "published": "Laboratory studies of supersulfated cements report accelerators that raise early strength under controlled curing (see the related source). Those binders and conditions differ from Point Edwards.",
     "observed": "Phase I reported 4,050 psi* at 59 days without admixtures. That is a different mixture and is not a prediction for Phase II.",
@@ -1437,7 +1443,7 @@
     "verification": "not-applicable",
     "evidence": "proposed",
     "display": "Phase II planned",
-    "answer": "Not yet known. Phase II is planned for about 30 yd³ by ready-mix at an anticipated 40–50°F ambient, with curing protection.",
+    "answer": "Phase II will put this to the test. It is planned for about 30 yd³ by ready-mix at an anticipated 40–50°F ambient, with curing protection.",
     "why": "Cold slows hydration and stretches the finishing window. Crews need to know how long they will wait between placement and broom finish.",
     "published": "Laboratory curing trials at 50, 60 and 70°F are planned as part of the Phase II protocol.",
     "observed": "In Phase I, at about 64–65°F* concrete temperature, broom finishing took place at about 2.5 hours after the start of placement, as reported.",
@@ -1505,7 +1511,7 @@
     "verification": "under-review",
     "evidence": "proposed",
     "display": "Trial proposed · target 5.5%",
-    "answer": "Not yet known. Phase I was not air-entrained (1.3% air measured). Phase II proposes a 5.5% air target.",
+    "answer": "Phase II will put this to the test, with a proposed 5.5% air target. Phase I was not air-entrained (1.3% air measured).",
     "why": "Entrained air protects pavement against freeze-thaw, but delivery time, temperature and other admixtures can change it.",
     "published": "No comparable study identified in the sources reviewed (this site’s library, December 2026).",
     "observed": "MTC measured 1.3% air in the Phase I field sample, without air entrainment.",
@@ -1538,7 +1544,7 @@
     "evidence": "proposed",
     "display": "Comparable field evidence sought",
     "opportunity": "OB-RO-001",
-    "answer": "Not yet known. No scaling or freeze-thaw testing has been done on the Point Edwards concrete.",
+    "answer": "This is the question behind proposed study OB-RO-001. Scaling and freeze-thaw tests are still to be done on the Point Edwards concrete.",
     "why": "Road salt and freeze-thaw cycles attack the finished surface. Slag-rich binders need evidence on the pavement itself, not only in a laboratory prism.",
     "published": "No comparable study identified in the sources reviewed for this binder in pavement service (this site’s library, December 2026).",
     "observed": "Not recorded.",
@@ -1605,7 +1611,7 @@
     "measurementRefs": [
      "cracks"
     ],
-    "answer": "Too early to say. The team reported no visible cracks, but the inspection date and the area inspected have not been recorded.",
+    "answer": "The team reported no visible cracks*. Dated inspections over the coming seasons are needed to show how it holds up.",
     "why": "Joints, cracking and surface wear show up over seasons, not days.",
     "published": "Not applicable yet.",
     "observed": "0 visible cracks reported*. Inspection date and coverage not recorded. This is not a verified crack-free service period.",
@@ -1639,7 +1645,7 @@
     "measurementRefs": [
      "shrinkage"
     ],
-    "answer": "Not established yet. Shrinkage was reported for fiber-free prisms, but the original readings, conditioning details and comparison mixture’s data have not been reviewed.",
+    "answer": "Shrinkage has been reported for fiber-free prisms. The original readings, conditioning details and comparison mixture’s data are still to be reviewed before this can be answered.",
     "why": "Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.",
     "published": "Not yet reviewed for this binder.",
     "observed": "0.022%* at 56 days in fiber-free prisms, tested by MTC Inc. and reported by the project lead. The team reported a Type IL cement comparator at 0.065% under reportedly similar temperatures.",
@@ -1672,7 +1678,7 @@
     "verification": "not-applicable",
     "evidence": "proposed",
     "display": "Data collection proposed",
-    "answer": "Not yet known. Installed-cost and productivity data have not been collected.",
+    "answer": "Installed-cost and productivity data are still to be collected.",
     "why": "Owners pay for finished pavement, not cement. Cost has to include production, protection, labor and service.",
     "published": "No comparable study identified in the sources reviewed (this site’s library, December 2026).",
     "observed": "Not recorded. Phase I did not collect installed-cost data.",
@@ -2463,8 +2469,8 @@
    "t": "Phase I dataset (JSON)",
    "ph": 0,
    "au": "OpenBatch (this site)",
-   "d": "2026-12-26",
-   "v": "1.10",
+   "d": "2026-12-29",
+   "v": "1.11",
    "ev": "reported",
    "st": "public",
    "ap": "Public",
@@ -2480,6 +2486,10 @@
     "Download from Research"
    ],
    "hist": [
+    [
+     "2026-12-29",
+     "Revision 1.11: Wording: seven research questions now open with what is planned or still to be done, in place of “not yet known”. No measured value or status changed."
+    ],
     [
      "2026-12-26",
      "Revision 1.10: Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed."
@@ -3962,10 +3972,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.10",
+  "siteRevision": "1.11",
   "platformRevision": "1.1",
-  "revision": "1.10+p1.1",
-  "siteHash": "ecbb3aafdfab319f",
+  "revision": "1.11+p1.1",
+  "siteHash": "c8bf87271266dbcc",
   "platformHash": "701f7491dddf8c49"
  }
 }

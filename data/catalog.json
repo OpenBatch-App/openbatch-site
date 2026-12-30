@@ -9,7 +9,7 @@
  ],
  "contact": "https://openbatch.app/get-involved/",
  "howChecked": "Every entry is matched by script to wording published on openbatch.app, and every test figure is read from the public dataset. That shows the entry agrees with OpenBatch’s own record. It is not an independent check of the test results.",
- "dataset": "OB-DS-PE1 revision 1.10",
+ "dataset": "OB-DS-PE1 revision 1.11",
  "usageRules": [
   "Give each figure with its test age and its status. “Under review” means the source record is still being checked.",
   "Do not state a carbon reduction for OpenBatch or Point Edwards. None is currently claimed.",
@@ -128,7 +128,7 @@
    "page": "https://openbatch.app/products/",
    "evidence": [
     "Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.",
-    "None is for sale, and no availability date has been set."
+    "Products shown are concepts and are not for sale."
    ],
    "audience": "Not offered yet",
    "statusLabel": "Concept, not offered"
@@ -140,7 +140,7 @@
    "status": "concept",
    "page": "https://openbatch.app/products/",
    "evidence": [
-    "Reserved on-site production is a direction we're working toward, not a current offering."
+    "Reserved on-site production is a future direction we're working toward."
    ],
    "audience": "Not offered yet",
    "statusLabel": "Concept, not offered"
@@ -376,7 +376,7 @@
    "status": "not_offered",
    "page": "https://openbatch.app/get-involved/?for=placement#join",
    "evidence": [
-    "None is for sale, and no availability date has been set.",
+    "Products shown are concepts and are not for sale.",
     "One placement does not qualify the mixture for every use."
    ],
    "statusLabel": "Not for sale"
@@ -450,7 +450,7 @@
    "status": "none_published",
    "page": "https://openbatch.app/products/",
    "evidence": [
-    "None is for sale, and no availability date has been set."
+    "Products shown are concepts and are not for sale."
    ],
    "price": null,
    "statusLabel": "No price published"
@@ -462,7 +462,7 @@
    "status": "none_published",
    "page": "https://openbatch.app/constructability/",
    "evidence": [
-    "formal crew scores and installed-cost data have not been collected yet"
+    "formal crew scores and installed-cost data are still to come"
    ],
    "price": null,
    "statusLabel": "No price published"

@@ -88,7 +88,7 @@ const ALL={u0:0,u1:0,u2:0,s0:1,s1:1,s2:1,t0:1500,t1:1500,t2:1500,bug:BUG[0],tub:
 const CH=[
  {ms:9400,cam:[-250,930],card:c1,text:'A big project’s demand rises and falls. Mobile plants would be added until they can cover the busiest day.',from:{u0:OFF,u1:OFF,u2:OFF-150,s0:0,s1:0,s2:0,t0:0,t1:0,t2:0,ld:0,lab:0},to:{ld:0,lab:0}},
  {ms:9200,cam:[330,960],card:c2,text:'Working time starts when water goes in. Batched beside the pour, almost none of it would be spent on the road.',from:{ld:0,lab:0,fill:X0},to:{ld:0,lab:0,fill:850,heap:1,bug:BUG[1]}},
- {ms:8200,cam:[330,980],card:c3,text:'Each batch would get its own record in three states you can check. No reduction is claimed here.',from:{ld:0,fill:850,lab:0},to:{ld:0,fill:930,heap:1,pin0:1,pin1:1,pin2:1,lab:0,bug:BUG[1]}},
+ {ms:8200,cam:[330,980],card:c3,text:'Each batch would get its own record in three states you can check.',from:{ld:0,fill:850,lab:0},to:{ld:0,fill:930,heap:1,pin0:1,pin1:1,pin2:1,lab:0,bug:BUG[1]}},
  {ms:9000,cam:[1010,1390],card:c4,text:'Where the materials came from, how water was corrected and how the concrete tested would sit in one record.',from:{ld:0,fill:X1,lab:0},to:{ld:0,fill:X1}}];
 const S={...ALL,...CH[0].to,cx:0,cw:900};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

@@ -49,7 +49,7 @@ function sackScene(){const st=stage(5),cutA=new T.Plane(v([-1,0,0]),0),bag=K.sac
  st.scene.add(bag,pal,unit,hook,dry,wet,...probes);let was=1;
  const near=[.42,.95,0,6.5,.16,.2],far=[2.25,2.25,0,16.4,.06,.2];
  return{st,start:{set:0,cut:0,p0:0,p1:0,p2:0,wide:0,eq:0,hk:0,lift:0,over:0,full:1,wt:0,gone:0},end:{set:1,cut:1,p0:1,p1:1,p2:1,wide:0,eq:0,hk:0,lift:0,over:0,full:1,wt:1,gone:0},
-  caps:[[0,'One sack would hold the dry mix for on-site mixing'],[2300,'In qualification, moisture is checked top, middle and bottom'],[6900,'On site, it would be lifted, emptied and mixed with water'],[13200,'No moisture results are published yet']],
+  caps:[[0,'One sack would hold the dry mix for on-site mixing'],[2300,'In qualification, moisture is checked top, middle and bottom'],[6900,'On site, it would be lifted, emptied and mixed with water'],[13200,'Top, middle and bottom readings are part of qualification']],
   draw(s,turn){aim(st,near,far,smooth(s.wide),turn);const x=3.55*smooth(s.over),y=Y+2.75*smooth(s.lift)+.1*(1-s.set);
    bag.position.set(x,y,0);hook.position.set(x,y-Y+.2+3*(1-smooth(s.hk)),0);hook.visible=s.hk>0;bag.visible=s.gone<.5;
    if(Math.abs(s.full-was)>.012||(s.full===1&&was!==1)||(s.full===0&&was!==0)){was=s.full;bag.skin.geometry.dispose();bag.skin.geometry=K.sackSkin(was);bag.skin.position.y=(1-mix(.42,1,was))*1.4;bag.label.position.y=.42*(1-was)}

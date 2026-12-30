@@ -38,7 +38,7 @@ const card=t=>{if(cards.has(t.id))return cards.get(t.id);const li=t.li.cloneNode
 function shut(li){li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false')}
 function toggle(li,t){const go=!li.classList.contains('open');li.classList.toggle('open',go);li.firstElementChild.setAttribute('aria-expanded',String(go));if(!go||li.querySelector('.ot-more'))return;
  const d=document.createElement('div'),p=document.createElement('p'),a=document.createElement('button'),b=document.createElement('button');d.className='ot-more';
- p.textContent=!t.s?'Nobody has defined this one yet. Do you use this word?':t.pub?'Did we get this right?':'Not confirmed yet. Is this how you use the word?';
+ p.textContent=!t.s?'Be the first to define this one. Do you use this word?':t.pub?'Did we get this right?':'Not confirmed yet. Is this how you use the word?';
  a.type=b.type='button';a.className='sbtn';a.textContent=act(t);a.addEventListener('click',()=>contribute(t));b.className='sbtn';b.textContent='More';b.setAttribute('aria-label','More about '+t.term);b.addEventListener('click',()=>open(t,b));d.append(p,a,b);li.append(d)}
 const act=t=>t.s&&!t.pub?'Confirm or correct it':t.s?'Suggest a change':'Help define it';
 const contribute=t=>start(t.term,t.s&&!t.pub?'Confirm or correct an AI definition':t.s?'Correction':'Definition',t);

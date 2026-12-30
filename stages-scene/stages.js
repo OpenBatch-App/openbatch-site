@@ -88,7 +88,7 @@ function possible(){const st=stage([.2,.84,9.3,-.16,.2]),S=st.scene,N=[2600,3000
   /* each dot: home, a far place to start from, its own drift, and how loosely it is held; a few never settle */
   const seeds=pts.map(p=>{const a=rnd()*TAU,l=1.4+rnd()*2.4,free=rnd()<.1?.12+rnd()*.35:.012+rnd()*.02;return{p,q:[p.x+Math.cos(a)*l,p.y+rnd()*2.2-.2,p.z+Math.sin(a)*l],w:rnd(),a:[rnd()*TAU,rnd()*TAU,rnd()*TAU],free}});
   return{show(t,i){const u=clamp(t/2.6);o.visible=t>0;o.material.opacity=.3+.7*u;const arr=geo.attributes.position.array;seeds.forEach((s,j)=>{const e=smooth(clamp(u*1.5-s.w*.5)),d=s.free;for(let c=0;c<3;c++)arr[j*3+c]=mix(s.q[c],[s.p.x,s.p.y,s.p.z][c],e)+d*Math.sin(i*1.3+s.a[c])+(c===1&&d>.1?d*.8:0)});geo.attributes.position.needsUpdate=true}}});
- return{st,len:11,caps:[[0,'Pre-proportioned packaged concrete is a concept'],[5.2,'So is dedicated on-site capacity'],[8.6,'None is for sale, and no availability date has been set']],tags:[],
+ return{st,len:11,caps:[[0,'Pre-proportioned packaged concrete is a concept'],[5.2,'So is dedicated on-site capacity'],[8.6,'They come after the proof']],tags:[],
   draw(t){clouds.forEach((c,k)=>c.show(t-[0,2.1,5][k]+.3,t))}}}
 
 /* ---------- cards ---------- */
