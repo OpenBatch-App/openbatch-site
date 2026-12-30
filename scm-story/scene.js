@@ -60,7 +60,7 @@ const pics=all.map(box=>{const d=DEF[box.dataset.stage],phone=matchMedia('(max-w
  const own=box.dataset.stage+'-';svg.innerHTML=S.mine(d.svg).replace(/id="st-/g,`id="${own}`);const frame=()=>{const b=box.getBoundingClientRect(),r=b.width/b.height,w=d.wide?Math.max(d.w,d.h*r):d.w;svg.setAttribute('viewBox',`${d.wide?-(w-d.w)/2:0} ${box.dataset.stage==='road'&&phone.matches?-70:d.y} ${f(w)} ${box.dataset.stage==='road'&&phone.matches?420:d.h}`)};
  /* wide shots of the small cards need their scenery to reach both sides */
  if(d.wide)for(const e of svg.querySelectorAll('rect[width="330"]')){e.setAttribute('x',-120);e.setAttribute('width',470)}
- box.append(svg);frame();const memo={},q=k=>memo[k]||(memo[k]=svg.querySelector('#'+own+k));if(d.ids)people(svg,d.ids);
+ box.append(svg);if(['lab','road','know'].includes(box.dataset.stage))box.insertAdjacentHTML('beforeend','<i class="ob-mark" aria-hidden="true"></i>');frame();const memo={},q=k=>memo[k]||(memo[k]=svg.querySelector('#'+own+k));if(d.ids)people(svg,d.ids);
  const items=d.list?[...document.querySelectorAll(d.list)]:[];let was=-2;return{box,frame,on:false,t:0,paint(t){const k=d.draw(t,q);if(items.length&&k!==was){was=k;items.forEach((e,i)=>e.classList.toggle('on',i===k))}},d}});
 let raf=0,last=0,held=false;/* scm-lens/lens.js answers to the same buttons */
 const tick=n=>{raf=requestAnimationFrame(tick);const dt=clamp((n-last)/1000,0,.1);last=n;for(const p of pics)if(p.on){p.t=(p.t+dt)%p.d.loop;p.paint(p.t)}};
