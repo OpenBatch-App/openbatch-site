@@ -16,7 +16,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "openvote/scene.js", "yard/
     <h1 id="h-ov" tabindex="-1" style="margin-top:12px;max-width:11ch">Say it before it sets.</h1>
     <p class="lede">The people who make concrete, place it, finish it, specify it and test it should have a <span style="white-space:nowrap">say in it.</span> We ask one question at a time, publish the findings and point out what needs more research.</p>
     {% if not q %}<div class="cta"><a class="btn lime" href="#ask">Help choose the first question</a></div>
-    <p class="ov-now">No question is open yet. The first will run on LinkedIn.</p>{% endif %}
+    <p class="ov-now">The first question will run on LinkedIn.</p>{% endif %}
    </div>
    {% if q %}<div class="ov-card" data-closes="{{ q.closes }}">
     <p class="ov-st"><b>{{ q.statusName }}</b> until {{ q.closesDay }}{% if q.sample %} <span class="ov-ex">Made-up example</span>{% endif %}</p>
