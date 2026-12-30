@@ -4,7 +4,7 @@ section: "videos"
 title: "OpenVideo: Concrete Films and Field Projects"
 description: "Watch OpenBatch: the introduction film, 30-second Shorts on concrete, low-carbon roadways, and how we judge a concrete mix on a real jobsite."
 image: "/media/film/openbatch-introduction-refined-3-poster.jpg"
-scripts: []
+scripts: ["shorts-phone/phone.js"]
 ---
 {# The categories and videos are in src/_data/videos.json. A category shows once it has a video. #}
 <section class="hero" aria-labelledby="h-videos">
@@ -23,6 +23,6 @@ scripts: []
   <div><p class="vd-tag">Introduction<span>Narrated, with captions</span></p><h3>{{ site.film.name }}</h3><p>{{ site.film.description }}</p><p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p></div></div>{% endif %}
  {% set wide = 0 %}{% set tall = 0 %}{% for v in c.videos %}{% if v.height > v.width %}{% set tall = tall + 1 %}{% else %}{% set wide = wide + 1 %}{% endif %}{% endfor %}
  {% if wide %}<ul class="vd-grid">{% for v in c.videos %}{% if v.height <= v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% endif %}
- {% if tall %}<ul class="vd-grid vd-tall">{% for v in c.videos %}{% if v.height > v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% endif %}
+ {% if tall %}{% if c.id == "shorts" %}<div class="sp" data-shorts>{% include "shorts-phone.html" %}{% endif %}<ul class="vd-grid vd-tall">{% for v in c.videos %}{% if v.height > v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% if c.id == "shorts" %}</div>{% endif %}{% endif %}
  {% if c.more %}<p class="tlink"><a href="{{ c.more[1] }}">{{ c.more[0] }} →</a></p>{% endif %}
 </div></section>{% endif %}{% endfor %}
