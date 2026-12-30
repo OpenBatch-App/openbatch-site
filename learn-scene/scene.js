@@ -24,7 +24,7 @@ const op=(e,v)=>e.setAttribute('opacity',f(clamp(v)*100)/100);
 const X0=150,X1=560,SF=374,SB=312,SD=34,GY=398;
 const quad=(a,b)=>`M${f(a)} ${SF}H${f(b)}L${f(b+SD)} ${SB}H${f(a+SD)}z`,on=(x,u)=>[x+SD*u,SF-(SF-SB)*u];
 const STEPS=[['Float',16,84],['Edge',108,78],['Broom',194,96]],TREES=[[-6,120],[34,86],[128,104],[204,134],[242,92],[330,112],[372,142],[446,98],[486,128]];
-const crew={note:'Illustration',name:'finishing with familiar tools',
+const crew={note:'',name:'finishing with familiar tools',
  label:'Animated illustration. One mason finishes a fresh slab with three familiar long-handled tools in turn: a float, an edger and a broom.',
  start:{x:0,k:0,fl:0,ed:0,br:0,sky:0},end:{x:0,k:3,fl:1,ed:1,br:1,sky:1},
  art(){return`<g transform="scale(1.08) translate(0 -152)"><path d="M-10 140H520V330H-10z" fill="url(#hs-sky)"/><circle cx="26" cy="214" r="170" fill="url(#hs-sun)"/><g id="hs-cl">${K.cloud(330,186,.6)}${K.cloud(470,206,.45)}</g>
@@ -70,7 +70,7 @@ ${text(lx,f(y-13),`${num(r.value)} psi${flagged(r)?`<tspan fill="${MARK}">*</tsp
 
 /* ---------- 3: free shrinkage in a laboratory prism ---------- */
 const PX=44,PL=282,PT=150,PH=54,shr=OB.phase1.results.find(r=>r.id==='shrinkage');
-const prism={note:'Illustration. * Under review. Movement is enlarged so it can be seen.',name:'free shrinkage',
+const prism={note:'* Under review. Movement is enlarged so it can be seen.',name:'free shrinkage',
  label:`Animated illustration. A fiber-free laboratory prism dries and gets slightly shorter while a gauge follows its end. Reported value: ${shr.value}% (under review) at ${shr.age_days} days. The movement is enlarged. Beside it, a piece of pavement is marked: field cracking, not part of this test.`,
  start:{dry:0,sh:0},end:{dry:0,sh:1},
  art(){return`<rect width="${W}" height="${H}" fill="#E8EBE3"/><path d="M0 222H404V${H}H0z" fill="#C9CEC4"/><path d="M0 222H404" stroke="#fff" stroke-width="2.4"/>
@@ -91,7 +91,7 @@ ${['Field','cracking:','not part of','this test'].map((t,i)=>text(472,152+i*26+(
 /* ---------- 4: records still being checked ---------- */
 const DOC=[['59-day','lab report'],['Production','tickets'],['Carbon','inventory']],CXS=[94,270,446];
 const lines=(x,y,n,w)=>times(n,i=>`<path d="M${x} ${y+i*11}h${i%3===2?w*.6:w}" stroke="#A9B3AC" stroke-width="3.4" stroke-linecap="round"/>`);
-const checks={note:'Illustration',name:'records being checked',
+const checks={note:'',name:'records being checked',
  label:'Animated illustration. A magnifying glass passes over three records: the 59-day laboratory report, the production tickets and the carbon inventory. All three stay marked as still open.',
  start:{m:0,a:0,p0:0,p1:0,p2:0},end:{m:3,a:0,p0:0,p1:0,p2:0},
  art(){const page=(i,a)=>`<g id="hs-d${i}">${a}</g>`;
@@ -113,7 +113,7 @@ ${DOC.map((d,i)=>`${text(CXS[i],186,d[0],21,'#182523',mid)}${text(CXS[i],210,d[1
 const BTN='<button class="pausebtn" type="button" hidden aria-label="Play animation"><svg width="14" height="14" viewBox="0 -1 14 15" aria-hidden="true"><path fill="currentColor"/></svg></button>';
 const group=[];list.classList.add('ln');
 [crew,strength,prism,checks].forEach((sc,i)=>{const li=list.children[i],box=document.createElement('div');box.className='ln-pic';
- box.innerHTML=`<svg role="img" viewBox="0 0 ${W} ${H}"></svg><div class="ln-bar"><small>${sc.note}</small>${BTN}</div>`;
+ box.innerHTML=`<svg role="img" viewBox="0 0 ${W} ${H}"></svg><div class="ln-bar">${sc.note?`<small>${sc.note}</small>`:i?'<span></span>':'<i class="ob-mark" aria-hidden="true"></i>'}${BTN}</div>`;
  const svg=box.firstChild;sc.view=svg;sc.btn=box.querySelector('button');sc.group=group;li.prepend(box);
  svg.setAttribute('aria-label',sc.label);svg.innerHTML=own((i?'':`<defs>${home.innerHTML}</defs>`)+sc.art());
  sc.el={};for(const e of svg.querySelectorAll('[id^="ln-"]'))sc.el[e.id.slice(3)]=e;if(sc.wire)sc.wire(sc.el);sc.note=()=>{};player(sc)});
