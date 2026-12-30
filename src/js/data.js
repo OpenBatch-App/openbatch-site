@@ -3,7 +3,7 @@
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.11',date:'2026-12-29',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.12',date:'2026-12-29',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -44,7 +44,7 @@ const OB={
   observations:[
    ['Longer working time','than typical Type IL concrete, as reported by the project team'],
    ['Extended workable consistency during finishing (crew-reported)','described by the crew as clay-like. A qualitative observation; concrete initial and final setting times were not established'],
-   ['Familiar finishing characteristics','with no chemical admixtures in the field mixture'],
+   ['Familiar finishing characteristics','with no chemical admixtures added during field batching'],
    ['Minimal surface protrusion of fibers','during finishing of the fiber-reinforced panels']],
   record:[
    ['Pavement area','1,860 ft²','rep','Project team, December 2026 presentation.'],
@@ -129,6 +129,7 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['/constructability/','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.12','2026-12-29','Stage: the strength and shrinkage questions are now marked First results reported instead of Field demonstrated, because their results come from cylinders and prisms. Withdrawn values now have their own download, each linked to the record that replaced it. No measured value changed.','Outside platform audit, December 29, 2026'],
   ['1.11','2026-12-29','Wording: seven research questions now open with what is planned or still to be done, in place of “not yet known”. No measured value or status changed.','Site wording review, December 29, 2026'],
   ['1.10','2026-12-26','Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed.','Evidence packet review, December 26, 2026'],
   ['1.9','2026-12-25','Wording: the shrinkage question no longer describes the reported value as low while its original readings and conditioning details are pending. Library labels for this dataset now follow its revision number. No measured value changed.','Website audit, December 25, 2026'],
@@ -165,7 +166,7 @@ const OBCalc={
    Asterisks in display text are literal under-review markers; numeric exports never carry them. */
 OB.research={
  legend:'* Under review. The note beside each figure explains what we’re checking.',
- stages:{literature:'Literature review',proposed:'Proposed',planned:'Planned','in-progress':'In progress','field-demonstrated':'Field demonstrated',monitoring:'Monitoring',complete:'Complete'},
+ stages:{literature:'Literature review',proposed:'Proposed',planned:'Planned','in-progress':'In progress','field-demonstrated':'Field demonstrated','first-results':'First results reported',monitoring:'Monitoring',complete:'Complete'},
  verification:{verified:'Verified',reported:'Reported','under-review':'Under review*',conflicting:'Conflicting*',withdrawn:'Withdrawn',superseded:'Superseded','not-applicable':'No result yet'},
  evidence:{primary:'Primary record','project-reported':'Project reported','published-research':'Published research',guidance:'Guidance',modeled:'Modeled',proposed:'Proposed'},
  projects:{'point-edwards-phase-1':'Point Edwards Phase I','point-edwards-phase-2':'Point Edwards Phase II (planned)','program-wide':'Program-wide'},
@@ -204,7 +205,7 @@ OB.research={
    check:'Check yield and tickets against the nominal geometric estimate of 28.7 yd³.',
    limits:'Reported volume is a range until tickets and actual thickness are reconciled.',
    related:['PE-P1','OB-TN-001','VIS-29R'],field:['/field/#record','Production record']},
-  {id:'OB-RQ-002',title:'When did reported strength exceed 4,000 psi?',program:'alternative-binders',project:'point-edwards-phase-1',topics:['hydration'],binderIds:['sulfated-slag'],stage:'field-demonstrated',verification:'under-review',evidence:'project-reported',
+  {id:'OB-RQ-002',title:'When did reported strength exceed 4,000 psi?',program:'alternative-binders',project:'point-edwards-phase-1',topics:['hydration'],binderIds:['sulfated-slag'],stage:'first-results',verification:'under-review',evidence:'project-reported',
    display:'{strength-day-28} and {strength-day-59}',measurementRefs:['strength-day-7','strength-day-14-b','strength-day-28','strength-day-59'],chart:true,
    answer:'The first reported test above the 4,000 psi study target was at 59 days. The precise day the mix crossed that threshold is unknown.',
    why:'Many specifications judge strength at 28 days. A binder that gains strength slowly can look deficient at that age and adequate later, so the actual test ages matter.',
@@ -284,7 +285,7 @@ OB.research={
    check:'Publish dated observations, surveyed area and exposure history.',
    limits:'The first panel had no fibers and later panels did; this is not a controlled comparison.',
    related:['VIS-30','PE-P1'],field:['/field/#monitoring','The pavement as a research instrument']},
-  {id:'OB-RQ-010',title:'Does the mixture reduce shrinkage?',program:'alternative-binders',project:'point-edwards-phase-1',topics:['dim'],binderIds:['sulfated-slag'],stage:'field-demonstrated',verification:'under-review',evidence:'project-reported',
+  {id:'OB-RQ-010',title:'Does the mixture reduce shrinkage?',program:'alternative-binders',project:'point-edwards-phase-1',topics:['dim'],binderIds:['sulfated-slag'],stage:'first-results',verification:'under-review',evidence:'project-reported',
    display:'{shrinkage} reported at 56 days',measurementRefs:['shrinkage'],
    answer:'Shrinkage has been reported for fiber-free prisms. The original readings, conditioning details and comparison mixture’s data are still to be reviewed before this can be answered.',
    why:'Lower drying shrinkage may reduce restraint stress and cracking, but prisms are not pavements.',

@@ -126,6 +126,34 @@ await step('OpenMap takes a yes, and a project', 390, '/map/#point-edwards', asy
   return sent[0].message.includes('\nconfirm,point-edwards,') && sent[1].message.includes('https://example.com/pier') });
 { const { check } = need('./map-community.js'), head = fs.readFileSync(path.join(OUT, 'map/community.csv'), 'utf8').split('\n')[0], row = r => check(`${head}\n${r}\n`, ['a-1']).length;
   if (part !== 'pages' && (row('confirm,a-1,,,,,,,,,,,,,,,,,,2026-12-28') || !row('confirm,gone,,,,,,,,,,,,,,,,,,2026-12-28') || !row('confirm,a-1,,,,,,,,,,,,,,,,,,') || !row('change,a-1,,,,,,,,,,,,,pat@example.com,,,,,2026-12-28'))) bad.push('tools/map-community.js  lets a bad row through, or stops a good one') }
+/* the platform's evidence rules, in the running page */
+const plat = async (p, to, sel = '#pageh') => { await p.goto(at + '/platform/#' + to); await p.waitForSelector(sel, { timeout: 15000 }) };
+await step('The skip link on the platform moves to its heading', 1440, '/platform/#lab', async p => { await p.waitForSelector('#pageh'); await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'pageh' && location.hash === '#lab') });
+await step('The platform keeps withdrawn values out of the results until asked', 1440, '/platform/#lab', async p => {
+  await p.waitForSelector('#m-area'); const old = p.locator('main tr:has-text("Withdrawn")');
+  if (await old.count()) return false;
+  await p.click('button:has-text("Show withdrawn values")'); if (await old.count() !== 3) return false;
+  await p.click('button:has-text("Hide withdrawn values")'); if (await old.count()) return false;
+  await plat(p, 'lab/results/strength-withdrawn-4505', '#m-strength-withdrawn-4505'); await plat(p, 'lab/strength', 'main table'); return !/2,100|4,505/.test(await p.innerText('main')) });
+await step('The platform draws no carbon comparison by default', 1440, '/platform/#mix', async p => {
+  await p.waitForSelector('.mix-out'); if (await p.locator('.card:has-text("Compare trial calculations") tbody tr').count() !== 1 || !(await p.innerText('.mix-out')).includes('RV-15')) return false;
+  await plat(p, 'carbon/scenario', '.scen'); return !/8,071|8,065/.test(await p.innerText('main')) });
+await step('Mix Design Studio refuses a mix that could not exist', 1440, '/platform/#mix', async p => {
+  for (const [box, bad, good] of [['#m-wcm', '-0.3', '0.3327'], ['#m-air', '100', '0'], ['#m-binder', '0', '800']]) {
+    await p.fill(box, bad); if (!await p.isVisible('.mix-out [role=alert]') || !(await p.innerText('.mo-k')).includes('—')) return false;
+    await p.fill(box, good); if (await p.isVisible('.mix-out [role=alert]')) return false }
+  return (await p.innerText('.mo-k')).includes('42.7') && (await p.innerText('.mo-k')).includes('24.86') });
+await step('The platform changes units and changes them back', 1440, '/platform/#lab/strength', async p => {
+  const read = () => p.innerText('main tbody'); await p.waitForSelector('main tbody'); const us = await read();
+  await p.click('button:has-text("Metric")'); const si = await read(); await p.click('button:text-is("US")'); return si.includes('27.9 MPa') && us.includes('4,050 psi') && await read() === us });
+await step('A phone can download the data, and withdrawn values come in their own file', 390, '/platform/#reports', async p => {
+  await p.waitForSelector('main h1:has-text("Reports")'); const get = async t => { const [d] = await Promise.all([p.waitForEvent('download'), p.click(`.card:has(h3:text-is("${t}")) button:has-text("Download")`)]); return fs.readFileSync(await d.path(), 'utf8') };
+  const now = await get('Phase I measurements (CSV)'), old = await get('Withdrawn and replaced values (CSV)'), rows = t => t.split('\n').filter(l => l && l[0] !== '#');
+  return rows(now).length > 15 && !/^[\w-]+,[^\n]*,withdrawn,/m.test(now) && rows(old).length === 4 && old.includes('strength-day-59') });
+for (const [w, to] of [[390, 'lab'], [390, 'mix'], [390, 'recon'], [390, 'reports'], [1440, 'lab'], [1440, 'carbon/inputs'], [1440, 'recon'], [1440, 'recon/RV-05'], [1440, 'network']])
+  await step(`The platform's ${to} view at ${w}px is readable and fits`, w, '/platform/#' + to, async p => {
+    await p.waitForSelector('#pageh'); await p.waitForTimeout(150); await p.evaluate(axe);
+    return p.evaluate(async () => { const r = await axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], resultTypes: ['violations'] }), s = [...document.querySelectorAll('main .sm')]; return !r.violations.length && document.documentElement.scrollWidth <= innerWidth && s.length > 0 && s.every(e => getComputedStyle(e).display !== 'none') }) });
 await step('A link into the platform opens that view', 1440, '/platform/#lab', async p => { await p.waitForSelector('main h1:has-text("Field Results")', { timeout: 15000 }); return true });
 
 await browser.close(); server.close();
