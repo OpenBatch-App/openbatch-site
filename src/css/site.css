@@ -1537,6 +1537,19 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .vd-grid+.tlink{margin-top:36px}
 @media(max-width:900px){.vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-lead{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:620px){.vd-grid{grid-template-columns:minmax(0,1fr);gap:36px}.vd-tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+/* the Shorts play in a phone held in a work glove (shorts-phone/). Without its script, or in print, the cards stay as they are. */
+.sp.live{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,3.6vw,56px);align-items:start}.sp.live>.vd-tall{grid-column:1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.sp-stage{grid-column:2;grid-row:1;position:sticky;top:calc(var(--navh,73px) + 64px);scroll-margin-top:calc(var(--navh,73px) + 64px);width:min(44vw,540px,max(320px,calc((100dvh - 270px)/1.44)))}.sp-stage[hidden]{display:none}
+.sp-crop{border-radius:14px;overflow:hidden;background:#B9BCB8}.sp-shot{position:relative;aspect-ratio:1200/1728}.sp-shot>img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sp-glass{position:absolute;left:0;top:0;width:412px;height:850px;background:#000;transform-origin:0 0;overflow:hidden}.sp-glass video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.sp-glass i{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 34%,transparent 34.4%)}
+.sp-big{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;color:var(--graph);cursor:pointer;display:grid;place-items:center}.sp-big svg{box-sizing:content-box;padding:32px;border-radius:50%;background:var(--lime);box-shadow:0 8px 30px rgba(0,0,0,.45);transition:opacity .2s}.playing .sp-big svg{opacity:0}.sp-big:focus-visible{outline:8px solid var(--lime);outline-offset:-12px}
+.sp-name{margin:14px 0 4px;font-weight:700;font-size:17px;line-height:1.35}.sp-ctl{display:flex;align-items:center;gap:4px;margin-left:-10px}.sp-ctl button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--em);cursor:pointer}.sp-ctl button:hover{background:var(--line)}.sp-ctl button:focus-visible,.sp-bar:focus-visible{outline:3px solid var(--em);outline-offset:1px}.sp-bar{flex:1;min-width:0;height:24px;accent-color:var(--em);cursor:pointer}
+.sp-ctl .b,.playing .sp-ctl .a,.sp-ctl .x,[data-mute][aria-pressed=true] .w{display:none}.playing .sp-ctl .b,[data-mute][aria-pressed=true] .x{display:block}
+.sp.live .vd.on .film{outline:4px solid var(--em);outline-offset:3px}
+@media(max-width:900px){.sp.live{grid-template-columns:minmax(0,1fr);gap:32px}.sp.live>.vd-tall,.sp-stage{grid-column:1;grid-row:auto}.sp-stage{position:static;width:min(100%,520px);margin-inline:auto}}
+@media(max-width:620px){.sp-shot{width:122%;margin-left:-8%}}
+@media print{.sp-stage{display:none!important}.sp.live{display:block}}
 /* ---------- home: Phase I at a glance — engineering-publication style (DESIGN.md). Values are static: no count-up, no reveal. ---------- */
 .gl-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin:clamp(30px,2.8vw,38px) 0 0;padding-bottom:12px;border-bottom:2px solid var(--em)}.gl-top :is(.glance,.flegend){margin:0}
 .rz{margin-top:16px;background:var(--sf);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink)}
