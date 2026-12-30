@@ -6,7 +6,7 @@ description: "Have a recycled aggregate, fiber, admixture or binder that could i
 image: "/img/pe-mixing.jpg"
 scripts: ["scene-kit/kit.js", "scene-kit/first.js", "scene-kit/break.js", "material-lab/load.js", "home-scene/scene.js", "trial-scene/scene.js", "people-scene/scene.js", "yard/load.js"]
 ---
-{% macro pic(id, action, alt, hint) %}<div class="om-pic" data-mat="{{ id }}"><img src="/material-lab/still-{{ id }}.webp" alt="{{ alt }}" width="720" height="360" loading="lazy">{% if hint %}<span class="om-hint">{{ hint }}</span>{% endif %}<button type="button" hidden>{{ action }}</button></div>{% endmacro %}
+{% macro pic(id, action, alt, hint) %}<div class="om-pic" data-mat="{{ id }}"><img src="/material-lab/still-{{ id }}.webp" alt="{{ alt }}" width="720" height="360" loading="lazy">{% if id == 'blend' %}<i class="ob-mark" aria-hidden="true"></i>{% endif %}{% if hint %}<span class="om-hint">{{ hint }}</span>{% endif %}<button type="button" hidden>{{ action }}</button></div>{% endmacro %}
 <section class="hero" aria-labelledby="h-om">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
   <div class="fhero">

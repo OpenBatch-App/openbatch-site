@@ -17,7 +17,7 @@ eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe
 
 <section class="oo-stage" data-kind="{{ l.scene.kind }}" aria-labelledby="h-oo-s">
  <div class="in">
-  <figure class="oo-view" role="group" aria-label="{{ l.scene.alt }}"><img src="/onboarding/stills/{{ l.id }}.jpg" width="1200" height="693" alt="{{ l.scene.alt }}"><button class="pausebtn" type="button" hidden></button></figure>
+  <figure class="oo-view" role="group" aria-label="{{ l.scene.alt }}"><img src="/onboarding/stills/{{ l.id }}.jpg" width="1200" height="693" alt="{{ l.scene.alt }}"><i class="ob-mark" aria-hidden="true"></i><button class="pausebtn" type="button" hidden></button></figure>
   <div class="oo-panel">
    <h2 id="h-oo-s">{{ l.scene.title }}</h2>
    <p class="oo-hint">{{ l.scene.hint }}</p>
