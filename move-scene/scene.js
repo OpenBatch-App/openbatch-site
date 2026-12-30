@@ -1,4 +1,4 @@
-/* Home page, "Rethinking concrete production": three small pictures of one idea, left to right. A truck brings the ingredients,
+/* /why-openbatch/, "One way to try it": three small pictures of one idea, left to right. A truck brings the ingredients,
    a mobile plant makes the concrete at the job, and a crew places it. Each picture is its own SVG above its own step, so the
    phone shows them one under another. People come from scene-kit/kit.js, the plant and buggy from capacity-scene/scene.js, and the
    truck is the flatbed from explain-scene/routes.js. Illustration only: no quantities, distances or results are shown.
