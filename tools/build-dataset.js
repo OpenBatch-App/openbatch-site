@@ -40,6 +40,19 @@ function validate(ds) {
       if (k in r && r[k] !== null && typeof r[k] !== 'number') problems.push(`${r.id}.${k} is not a number`);
     }
   }
+  /* every record has a status the platform can label; a withdrawn one says so in its review item, and is replaced only by a current one */
+  const all = new Map([...ds.phase1.results, ...ds.platform.measurements].map(r => [r.id, r]));
+  for (const r of all.values()) {
+    const m = ds.platform.meta[r.id];
+    if (!['reported', 'measured', 'calculated', 'under review', 'withdrawn', 'conflicting'].includes(r.status)) problems.push(`${r.id} has an unknown status, ${r.status}`);
+    if (!m || !m.sourceId) problems.push(`${r.id} has no source record`);
+    if (['under review', 'withdrawn', 'conflicting'].includes(r.status) && !ds.platform.reviews.some(v => v.id === m?.review)) problems.push(`${r.id} is ${r.status} with no review item`);
+    if (m?.supersededBy && (r.status !== 'withdrawn' || !all.has(m.supersededBy) || all.get(m.supersededBy).status === 'withdrawn')) problems.push(`${r.id} has the wrong replacement, ${m.supersededBy}`);
+  }
+  for (const q of ds.research.questions || []) {
+    if (!ds.research.stages[q.stage]) problems.push(`${q.id} has an unknown stage, ${q.stage}`);
+    for (const id of q.measurementRefs || []) if (all.get(id)?.status === 'withdrawn' || !all.has(id)) problems.push(`${q.id} uses ${id}, which is withdrawn or missing`);
+  }
   for (const k of Object.keys(ds.platform.meta)) if (!ids.has(k)) problems.push(`meta for unknown measurement ${k}`);
   for (const rv of ds.platform.reviews) for (const ref of rv.refs) if (!ids.has(ref)) problems.push(`${rv.id} refers to unknown measurement ${ref}`);
   const rqs = new Set((ds.research.questions || []).map(q => q.id));

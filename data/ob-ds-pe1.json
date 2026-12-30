@@ -2,8 +2,8 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.10",
-  "date": "2026-12-26",
+  "revision": "1.12",
+  "date": "2026-12-29",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
  },
@@ -344,7 +344,7 @@
    ],
    [
     "Familiar finishing characteristics",
-    "with no chemical admixtures in the field mixture"
+    "with no chemical admixtures added during field batching"
    ],
    [
     "Minimal surface protrusion of fibers",
@@ -608,7 +608,7 @@
   [
    "OB-DS-PE1",
    "Phase I dataset and carbon accounting",
-   "Rev 1.10 · 2026-12-26",
+   "Rev 1.12 · 2026-12-29",
    "OpenBatch (this site)",
    "pub"
   ],
@@ -1042,6 +1042,12 @@
  },
  "revisions": [
   [
+   "1.12",
+   "2026-12-29",
+   "Stage: the strength and shrinkage questions are now marked First results reported instead of Field demonstrated, because their results come from cylinders and prisms. Withdrawn values now have their own download, each linked to the record that replaced it. No measured value changed.",
+   "Outside platform audit, December 29, 2026"
+  ],
+  [
    "1.10",
    "2026-12-26",
    "Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed.",
@@ -1158,6 +1164,7 @@
    "planned": "Planned",
    "in-progress": "In progress",
    "field-demonstrated": "Field demonstrated",
+   "first-results": "First results reported",
    "monitoring": "Monitoring",
    "complete": "Complete"
   },
@@ -1358,7 +1365,7 @@
     "binderIds": [
      "sulfated-slag"
     ],
-    "stage": "field-demonstrated",
+    "stage": "first-results",
     "verification": "under-review",
     "evidence": "project-reported",
     "display": "{strength-day-28} and {strength-day-59}",
@@ -1632,7 +1639,7 @@
     "binderIds": [
      "sulfated-slag"
     ],
-    "stage": "field-demonstrated",
+    "stage": "first-results",
     "verification": "under-review",
     "evidence": "project-reported",
     "display": "{shrinkage} reported at 56 days",
@@ -2463,8 +2470,8 @@
    "t": "Phase I dataset (JSON)",
    "ph": 0,
    "au": "OpenBatch (this site)",
-   "d": "2026-12-26",
-   "v": "1.10",
+   "d": "2026-12-29",
+   "v": "1.12",
    "ev": "reported",
    "st": "public",
    "ap": "Public",
@@ -2480,6 +2487,10 @@
     "Download from Research"
    ],
    "hist": [
+    [
+     "2026-12-29",
+     "Revision 1.12: Stage: the strength and shrinkage questions are now marked First results reported instead of Field demonstrated, because their results come from cylinders and prisms. Withdrawn values now have their own download, each linked to the record that replaced it. No measured value changed."
+    ],
     [
      "2026-12-26",
      "Revision 1.10: Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed."
@@ -3177,8 +3188,8 @@
   }
  ],
  "platform": {
-  "revision": "1.1",
-  "date": "2026-12-23",
+  "revision": "1.2",
+  "date": "2026-12-29",
   "note": "Platform records that extend the site dataset. Measurements that the website already publishes are not repeated here: the platform reads them from phase1.results by id. Numbers stay numeric; status, note, source and revision are separate fields.",
   "measurements": [
    {
@@ -3292,6 +3303,7 @@
    },
    "strength-day-14-a": {
     "evidence": "withdrawn",
+    "supersededBy": "strength-day-14-b",
     "sourceId": "MTC-CC-000001-04",
     "date": "2026-10-16",
     "review": "RV-03",
@@ -3328,6 +3340,7 @@
    },
    "strength-withdrawn-4505": {
     "evidence": "withdrawn",
+    "supersededBy": "strength-day-59",
     "sourceId": "OB-DS-PE1",
     "date": "2026-12-03",
     "review": "RV-05"
@@ -3879,6 +3892,12 @@
   ],
   "history": [
    {
+    "v": "P1.2",
+    "date": "2026-12-29",
+    "change": "Withdrawn values are out of the default results table and the measurements download, with their own switch and file. The illustrative Portland cement reference no longer sits beside the Point Edwards mix in Mix Design Studio, and the scenario explorer no longer shows a reference total. Modeled carbon and trial quantities labeled as such. Impossible mix inputs are refused. Data dictionary added.",
+    "retained": "Every withdrawn value stays in the correction history and the complete dataset"
+   },
+   {
     "v": "P1.1",
     "date": "2026-12-23",
     "change": "Scenario explorer corrected: cement content and volume now change the total. Model inventory shown at 26 and 28 yd³, with fiber at 126 lb (176 kg CO₂e). Laboratory paste set separated from the crew timeline. Cement factor renamed cement GWP factor; clinker comparison and free-water labels corrected. 14-day strength, broom finishing and Phase II and III targets updated from the project lead.",
@@ -3962,10 +3981,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.10",
-  "platformRevision": "1.1",
-  "revision": "1.10+p1.1",
-  "siteHash": "ecbb3aafdfab319f",
-  "platformHash": "701f7491dddf8c49"
+  "siteRevision": "1.12",
+  "platformRevision": "1.2",
+  "revision": "1.12+p1.2",
+  "siteHash": "54aa2331f9bec972",
+  "platformHash": "ec3613eae444c899"
  }
 }

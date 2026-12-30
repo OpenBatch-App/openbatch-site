@@ -1,6 +1,6 @@
 {
- "revision": "1.1",
- "date": "2026-12-23",
+ "revision": "1.2",
+ "date": "2026-12-29",
  "note": "Platform records that extend the site dataset. Measurements that the website already publishes are not repeated here: the platform reads them from phase1.results by id. Numbers stay numeric; status, note, source and revision are separate fields.",
  "measurements": [
   {"id":"temp-summary","measure":"Concrete temperature","value":64,"unit":"°F","age_days":0,"status":"under review","note":"Differs from the MTC field sample (65°F) by 1°F; same batch and sampling point being checked","source":"Project summary"},
@@ -17,11 +17,11 @@
   "volume":{"evidence":"reported","sourceId":"PE-PRES-2612","date":"2026-12","review":"RV-06"},
   "volume-geometry":{"evidence":"calculated","sourceId":"OB-DS-PE1","date":"2026-12-20","review":"RV-06"},
   "strength-day-7":{"evidence":"third-party, reported","sourceId":"MTC-CC-000001-04","date":"2026-10-09","review":"RV-04","specimen":"Fiber-free cylinders, series 8843","curing":"To be confirmed from the original report","access":"Private until MTC approves publication"},
-  "strength-day-14-a":{"evidence":"withdrawn","sourceId":"MTC-CC-000001-04","date":"2026-10-16","review":"RV-03","specimen":"Fiber-free cylinders","curing":"To be confirmed","access":"Private until MTC approves publication"},
+  "strength-day-14-a":{"evidence":"withdrawn","supersededBy":"strength-day-14-b","sourceId":"MTC-CC-000001-04","date":"2026-10-16","review":"RV-03","specimen":"Fiber-free cylinders","curing":"To be confirmed","access":"Private until MTC approves publication"},
   "strength-day-14-b":{"evidence":"third-party, reported","sourceId":"MTC-CC-000001-04","date":"2026-10-16","review":"RV-03","specimen":"Fiber-free cylinders, series 8843","curing":"To be confirmed","access":"Private until MTC approves publication"},
   "strength-day-28":{"evidence":"third-party, reported","sourceId":"MTC-CC-000001-04","date":"2026-10-30","review":"RV-04","specimen":"Fiber-free cylinders, series 8843","curing":"To be confirmed from the original report","access":"Private until MTC approves publication"},
   "strength-day-59":{"evidence":"third-party, reported","sourceId":"MTC-CC-000001-04","date":"2026-11-30","review":"RV-04","specimen":"Fiber-free cylinders, series 8843","curing":"To be confirmed from the original report","access":"No laboratory report on file yet"},
-  "strength-withdrawn-4505":{"evidence":"withdrawn","sourceId":"OB-DS-PE1","date":"2026-12-03","review":"RV-05"},
+  "strength-withdrawn-4505":{"evidence":"withdrawn","supersededBy":"strength-day-59","sourceId":"OB-DS-PE1","date":"2026-12-03","review":"RV-05"},
   "flexural-day-14":{"evidence":"primary report","sourceId":"MTC-26B168-MOR","date":"2026-10-16","review":"RV-08","specimen":"Beam 8846, 6.05 × 6.15 in, 18 in span; fiber status unconfirmed","curing":"Per MTC report","access":"Report private until MTC approves publication"},
   "shrinkage":{"evidence":"reported","sourceId":"PE-PRES-2612","date":"2026-11-27","review":"RV-10","specimen":"Fiber-free prisms","curing":"Conditioning details pending","access":"Signed record to be linked"},
   "shrinkage-comparator":{"evidence":"reported","sourceId":"PE-PRES-2612","date":"2026-12","review":"RV-10"},
@@ -90,6 +90,7 @@
   {"id":"RV-16","sev":"med","status":"Under review","area":"carbon","t":"Benchmark and study-target citations","d":"The reference system's production benchmark and the 4,000 psi study target need citations attached before any comparison is published. The site lists the NRMCA Pacific Northwest 2022 regional benchmark as the intended source.","a":"Benchmark: citation pending","b":"4,000 psi study target: citation pending","refs":[],"formerly":["REC-16"],"date":"2026-12-06","rq":"OB-RQ-008"}
  ],
  "history": [
+  {"v":"P1.2","date":"2026-12-29","change":"Withdrawn values are out of the default results table and the measurements download, with their own switch and file. The illustrative Portland cement reference no longer sits beside the Point Edwards mix in Mix Design Studio, and the scenario explorer no longer shows a reference total. Modeled carbon and trial quantities labeled as such. Impossible mix inputs are refused. Data dictionary added.","retained":"Every withdrawn value stays in the correction history and the complete dataset"},
   {"v":"P1.1","date":"2026-12-23","change":"Scenario explorer corrected: cement content and volume now change the total. Model inventory shown at 26 and 28 yd³, with fiber at 126 lb (176 kg CO₂e). Laboratory paste set separated from the crew timeline. Cement factor renamed cement GWP factor; clinker comparison and free-water labels corrected. 14-day strength, broom finishing and Phase II and III targets updated from the project lead.","retained":"185 kg CO₂e fiber worksheet value, 2,100 psi note and the 30 yd³ inventory kept on record"},
   {"v":"P1.0","date":"2026-12-20","change":"Public platform build. Opening screen replaced with Project Overview; carbon headline retired; 28- and 59-day strength shown with equal weight; both 14-day results shown; figures needing verification carry an asterisk and a note. Figures now read from the shared OB-DS-PE1 dataset. Internal strategy, economics, fleet, advisor and risk content removed from the public build.","retained":"Withdrawn carbon figures kept in the carbon withdrawal history; 4,505 psi kept only as a correction"},
   {"v":"1.3","date":"2026-12-03","change":"Claude prototype: 4,505 psi withdrawn; carbon headline changed from 77.59% to ≈77% (77.1–77.4% conditional on 26–28 yd³). Both headlines are now withdrawn.","retained":"Kept in the withdrawal history"},
