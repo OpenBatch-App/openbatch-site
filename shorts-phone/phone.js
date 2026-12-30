@@ -5,8 +5,9 @@
   const stage = box.querySelector('.sp-stage'), shot = box.querySelector('.sp-shot'), glass = box.querySelector('.sp-glass'), v = glass.querySelector('video');
   const big = box.querySelector('.sp-big'), name = box.querySelector('.sp-name'), go = box.querySelector('[data-go]'), mute = box.querySelector('[data-mute]'), full = box.querySelector('[data-full]'), bar = box.querySelector('.sp-bar');
   const corners = shot.dataset.corners.split(' ').map(Number); /* x y of the screen's corners as shares of the picture: top left, top right, bottom right, bottom left */
-  const cards = [...box.querySelectorAll('.vd')].map(li => { const film = li.querySelector('video'), b = li.querySelector('.film-play'); return { li, b, src: film.querySelector('source').src, poster: film.poster, title: li.querySelector("h3").textContent, word: [...b.childNodes].find(n => n.nodeType === 3 && n.data.trim()), say: b.getAttribute('aria-label') } });
+  const cards = [...box.querySelectorAll('.vd')].map(li => { const film = li.querySelector('video'), b = li.querySelector('.film-play'); return { li, b, src: film.querySelector('source').src, poster: film.poster, words: film.querySelector('track')?.getAttribute('src'), title: li.querySelector("h3").textContent, word: [...b.childNodes].find(n => n.nodeType === 3 && n.data.trim()), say: b.getAttribute('aria-label') } });
   if (!cards.length) return;
+  const track = v.querySelector('track'), words = box.querySelector('.sp-words'), read = words.querySelector('p');
   let now = null;
 
   /* the matrix that carries a w by h rectangle onto four points */
@@ -21,7 +22,17 @@
   const put = c => {
     if (now === c) return;
     now = c; v.poster = c.poster; v.src = c.src; v.setAttribute('aria-label', c.title); name.textContent = c.title; bar.value = 0;
+    words.hidden = !c.words; if (c.words) track.src = c.words; else track.removeAttribute('src'); /* captions stay off until someone turns them on: these videos already show their words */
+    write();
   };
+  /* the whole narration as text, for reading at any speed */
+  const write = async () => {
+    const c = now; if (!words.open || !c.words) return;
+    read.textContent = '';
+    const file = await fetch(c.words).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (now === c) read.textContent = file.split(/\n\n/).slice(1).map(b => b.trim().split('\n').slice(1).join(' ')).join(' ') || 'The words didn’t load. Try again.';
+  };
+  words.addEventListener('toggle', write);
   const show = () => {
     const on = !v.paused && !v.ended;
     stage.classList.toggle('playing', on); go.setAttribute('aria-label', on ? 'Pause' : 'Play'); big.setAttribute('aria-label', `${on ? 'Pause' : 'Play'}: ${now.title}`);
