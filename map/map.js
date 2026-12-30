@@ -203,7 +203,7 @@ function drawDetail(p) {
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
     ${pinned ? `<a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
     <section class="ask" aria-labelledby="ask-h">
-      <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Nobody has confirmed this listing yet' : 'Did we get this right?'}</h3>
+      <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Is this listing right?' : 'Did we get this right?'}</h3>
       <p>If you ${p.layer === 'projects' ? 'worked on this project' : 'work here or know this place'}, tell us. You don’t need an account.</p>
       <button type="button" class="go" data-report="confirm">It’s right</button><button type="button" class="go second" data-report="correct">Fix something</button>
     </section>

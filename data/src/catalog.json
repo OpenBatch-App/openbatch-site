@@ -121,7 +121,7 @@
    "page": "https://openbatch.app/products/",
    "evidence": [
     "Pre-proportioned concrete in 65 lb pails and 3,000 lb supersacks. Concept.",
-    "None is for sale, and no availability date has been set."
+    "Products shown are concepts and are not for sale."
    ],
    "audience": "Not offered yet"
   },
@@ -132,7 +132,7 @@
    "status": "concept",
    "page": "https://openbatch.app/products/",
    "evidence": [
-    "Reserved on-site production is a direction we're working toward, not a current offering."
+    "Reserved on-site production is a future direction we're working toward."
    ],
    "audience": "Not offered yet"
   }
@@ -265,7 +265,7 @@
    "status": "not_offered",
    "page": "https://openbatch.app/get-involved/?for=placement#join",
    "evidence": [
-    "None is for sale, and no availability date has been set.",
+    "Products shown are concepts and are not for sale.",
     "One placement does not qualify the mixture for every use."
    ]
   },
@@ -333,7 +333,7 @@
    "status": "none_published",
    "page": "https://openbatch.app/products/",
    "evidence": [
-    "None is for sale, and no availability date has been set."
+    "Products shown are concepts and are not for sale."
    ],
    "price": null
   },
@@ -344,7 +344,7 @@
    "status": "none_published",
    "page": "https://openbatch.app/constructability/",
    "evidence": [
-    "formal crew scores and installed-cost data have not been collected yet"
+    "formal crew scores and installed-cost data are still to come"
    ],
    "price": null
   },

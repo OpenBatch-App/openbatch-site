@@ -48,10 +48,10 @@ ${tick(212,22,'Familiar finish','s1')}${open(212,46,'Colder pours','o1')}`;
 
 /* ---------- what each person asks, and the answer so far ---------- */
 const WHO=[
- {x:120,q:'What was built, and what is still unproven?',card:cityCard,rows:[
+ {x:120,q:'What was built, and what are we still studying?',card:cityCard,rows:[
   ['What was built','1,860 ft² of roadway pavement in Woodway, Washington, placed October 2, 2026.'],
   ['What we learned','Crews placed and finished it with familiar methods.'],
-  ['Still open','The carbon figures are being reconciled, so no reduction is claimed yet. Durability still needs evidence.']]},
+  ['Still open','The carbon figures are being reconciled, and durability is an open research question.']]},
  {x:362,q:'How strong did it get, and who tested it?',card:engCard,note:1,rows:[
   ['Who tested it','MTC Inc., an outside laboratory, broke cylinders cast without fibers.'],
   ['What the results show',last?`Strength started slowly, then passed the 4,000 psi study target: a reported ${num(last.v)} psi${last.s?star:''} at ${last.d} days.`:'Strength started slowly, then passed the study target.'],
