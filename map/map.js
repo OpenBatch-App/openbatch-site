@@ -434,7 +434,7 @@ async function startMap() {
   map.addControl(new ViewSwitch(), 'top-left');
   /* If the photo service is down, say so; the drawn map is still underneath. */
   let arrived = false;
-  map.on('sourcedata', e => { if (e.sourceId === 'aerial-far' && e.tile) arrived = true; });
+  map.on('sourcedata', e => { if (PHOTOS.includes(e.sourceId) && !arrived && e.tile?.hasData()) { arrived = true; $('no-photos').hidden = true; } });
   map.on('error', e => { if (PHOTOS.includes(e.sourceId)) { if (e.sourceId === 'aerial-far' && aerial && !arrived) $('no-photos').hidden = false; } else console.error(e.error); });
   mapReady = true;
   dispatchEvent(new Event('openmap:drawn'));
