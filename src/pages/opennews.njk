@@ -53,7 +53,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
   {% if opennews.globe.length %}<section class="on-world" aria-labelledby="h-on-w" data-pagefind-ignore>
    <div class="on-globe" id="onGlobe">
     <canvas aria-hidden="true"></canvas>
-    <h3 id="h-on-w">Map the stories</h3>
+    <h3 id="h-on-w">Map OpenNews</h3>
     <ol id="onPlaces">
 {%- for a in opennews.globe %}
      <li data-lat="{{ a.place.lat }}" data-lon="{{ a.place.lon }}"><b>{{ a.place.name }}</b><a href="{{ a.url }}">{{ a.headline | safe }}</a><time datetime="{{ a.date }}">{{ a.day }}</time></li>

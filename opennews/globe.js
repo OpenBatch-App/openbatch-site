@@ -1,4 +1,4 @@
-/* Map the stories: turns the list of placed stories into a globe that visits each one.
+/* Map OpenNews: turns the list of placed stories into a globe that visits each one.
    The map code (d3-geo) and the shapes (world-atlas) load only when the globe is near the screen. */
 (() => {
   const box = document.getElementById('onGlobe'); if (!box || !window.IntersectionObserver) return;
