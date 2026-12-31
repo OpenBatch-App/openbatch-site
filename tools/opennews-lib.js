@@ -4,7 +4,7 @@ const DESKS = { cement: 'Cement and manufacturing', readymix: 'Ready-mix and pre
 const REGIONS = { northwest: 'Pacific Northwest', us: 'United States', world: 'International' };
 /* what a source is, in the words a reader sees */
 const KINDS = { official: 'Official record', research: 'Research report', company: 'Company announcement', association: 'Association announcement', university: 'University announcement', reporting: 'Independent reporting', openbatch: 'From OpenBatch' };
-const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
 const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
 const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
 const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
@@ -18,7 +18,8 @@ const numbers = s => String(s).match(/\d+(?:[.,]\d+)*/g) || [];
 const web = u => { try { return new URL(u).protocol === 'https:' } catch { return false } };
 
 /* drafts: true reads a private file of drafts for a preview; publishing never does */
-function problems(list, { drafts = false, now = new Date() } = {}) {
+/* places: the names on OpenMap by ID, so a brief can't point at a project that isn't mapped */
+function problems(list, { drafts = false, now = new Date(), places = {} } = {}) {
   const bad = [], ids = new Set(), slugs = new Set();
   for (const a of list) {
     const say = m => bad.push(`opennewsBriefs.json  ${a.id || 'a brief'} ${m}`);
@@ -63,6 +64,8 @@ function problems(list, { drafts = false, now = new Date() } = {}) {
     /* our own news is never dressed as outside coverage */
     if ((a.desk === 'openbatch') !== src.some(s => s.kind === 'openbatch')) say('is about OpenBatch: use the subject and a source kind of "openbatch", together');
     for (const r of a.related || []) if (!r.name || !/^\/([a-z0-9-]+\/)*(#[\w-]+)?$/.test(r.url || '')) say('has a related link that is not one of our pages');
+    if (a.map !== undefined && !(Array.isArray(a.map) && a.map.length)) say('has an empty "map" list. Leave it out instead');
+    for (const id of [].concat(a.map || [])) if (!Object.hasOwn(places, id)) say(`names a project that isn't on OpenMap: ${id}`);
     for (const c of a.corrections || []) if (!isDay(c.date) || !c.what) say('has a correction without a date or what changed');
     if (drafts) continue;
     if (!a.approved?.by || !isTime(a.approved?.at)) say('has not been approved by a named person');
@@ -73,9 +76,9 @@ function problems(list, { drafts = false, now = new Date() } = {}) {
   return bad;
 }
 
-function view(list, { drafts = false, now = new Date() } = {}) {
+function view(list, { drafts = false, now = new Date(), places = {} } = {}) {
   const all = list.map(a => ({
-    ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, deskName: DESKS[a.desk], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
+    ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, places: (a.map || []).map(id => ({ name: places[id], url: `/map/#${id}` })), deskName: DESKS[a.desk], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
     publishedDay: a.published ? day(a.published) : '', updatedDay: a.updated ? day(a.updated) : '', rssDate: a.published ? new Date(a.published).toUTCString() : '',
     sources: a.sources.map(s => ({ ...s, kindName: KINDS[s.kind], day: s.published ? day(s.published) : 'No date given', checkedDay: day(s.checked) }))
   })).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
@@ -85,4 +88,10 @@ function view(list, { drafts = false, now = new Date() } = {}) {
   const tape = all.flatMap(a => (a.tape || []).map(t => ({ ...t, url: a.url }))).slice(0, 12);
   return { all, breaking, tape, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
 }
-module.exports = { problems, view, BREAKING, DESKS, REGIONS, KINDS };
+/* what the map shows under a project: { project ID: [{ title, url }] } */
+function onMap(all) {
+  const out = {};
+  for (const a of all) for (const id of a.map || []) (out[id] ||= []).push({ title: a.title, url: a.url });
+  return out;
+}
+module.exports = { problems, view, onMap, BREAKING, DESKS, REGIONS, KINDS };

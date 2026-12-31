@@ -7,7 +7,7 @@
    Change VERSION with any change to a rule, a check or a source. */
 ((root, make) => { if (typeof module === 'object' && module.exports) module.exports = make(); else root.OBSpecRules = make(); })(typeof self === 'object' ? self : this, () => {
   'use strict';
-  const VERSION = '0.2.0', READ = '2026-12-31';
+  const VERSION = '0.3.0', READ = '2026-12-31';
   /* role: what the source is to a project. read: how much of it these rules were written from */
   const SOURCES = {
     nrmca: { title: 'Guide to Improving Specifications for Ready Mixed Concrete, 2PE004-26', by: 'National Ready Mixed Concrete Association (NRMCA)', edition: '2026', role: 'Voluntary guidance', read: 'Read in full', url: 'https://www.nrmca.org/wp-content/uploads/Guide-to-Spec-2026-final.pdf' },
@@ -22,10 +22,11 @@
     leed: { title: 'LEED v5 BD+C rating system', by: 'U.S. Green Building Council (USGBC)', edition: 'July 2026', role: 'Program target, when the project selects it', read: 'Public summaries', url: 'https://www.usgbc.org/sites/default/files/2026-07/LEED%20v5%20BD+C%20Rating%20System_July%202026.pdf' },
     envision: { title: 'Envision credit CR1.1, Reduce Net Embodied Carbon', by: 'Institute for Sustainable Infrastructure (ISI)', edition: 'Envision v3', role: 'Program target, when the project selects it', read: 'Public summary', url: 'https://sustainableinfrastructure.org/wp-content/uploads/2026/06/Envision-Credit-Highlight-CR1.1-Reduce-Net-Embodied-Carbon.pdf' },
     se2050: { title: 'SE 2050 program overview', by: 'Structural Engineering Institute of ASCE', edition: 'Web page', role: 'Commitment made by a firm', read: 'Read in full', url: 'https://se2050.org/program_overview/' },
+    arch2030: { title: '2030 Challenge for Embodied Carbon', by: 'Architecture 2030', edition: 'Web page', role: 'Voluntary goal, when the project adopts it', read: 'Challenge targets read', url: 'https://www.architecture2030.org/2030_challenges/embodied/' },
     gcca: { title: 'Global Ratings for Concrete', by: 'Global Cement and Concrete Association (GCCA)', edition: 'Web page', role: 'Voluntary rating', read: 'Read in full', url: 'https://gccassociation.org/lcr-concrete/' }
   };
   /* the statement that goes on the page and on everything OpenSpecs saves */
-  const INDEPENDENT = 'OpenSpecs is an independent resource from OpenBatch, aligned with the published guidance it names. It is not affiliated with, sponsored by or endorsed by NRMCA, NCSEA, ACI, ASTM, USGBC, ISI, ASCE, GCCA or any other organization named. Their names and publications belong to them.';
+  const INDEPENDENT = 'OpenSpecs is an independent resource from OpenBatch, aligned with the published guidance it names. It is not affiliated with, sponsored by or endorsed by NRMCA, NCSEA, ACI, ASTM, USGBC, ISI, ASCE, GCCA, Architecture 2030 or any other organization named. Their names and publications belong to them.';
   const LIMIT = 'OpenSpecs looks for known wording and gaps in the text it could read. A clause it doesn’t flag has not been checked for correctness. The adopted code, the contract and the owner’s or agency’s standards govern, and the responsible design professional makes every decision.';
   const LENSES = {
     p2p: { name: 'Prescription to performance', from: 'NRMCA’s Prescription to Performance (P2P) initiative', does: 'Finds limits on the recipe, and asks whether a measurable result would do the job.', state: 'In the review', src: ['p2p', 'nrmca'] },
@@ -38,6 +39,7 @@
     leed4: { name: 'LEED v4 or v4.1', find: /\bLEED\b/i, note: 'Work from the version the project registered under, and its addenda.', src: [] },
     envision: { name: 'Envision', find: /\bEnvision\b/, note: 'For infrastructure. Credit CR1.1 covers net embodied carbon.', src: ['envision'] },
     se2050: { name: 'SE 2050', find: /\bSE\s?2050\b/i, note: 'A commitment made by structural engineering firms. It doesn’t certify a project.', src: ['se2050'] },
+    arch2030: { name: 'Architecture 2030 embodied carbon challenge', find: /\barchitecture\s?2030\b|\b2030 challenge\b/i, note: 'A voluntary goal that a project adopts for itself. It asks for embodied carbon 45% or more below the industry average from 2025, 65% or more from 2030, and zero by 2040.', src: ['arch2030'] },
     buyclean: { name: 'Buy Clean or another procurement rule', find: /buy clean|procurement (?:law|rule|requirement|policy)/i, note: 'Each state and agency sets its own products, limits, dates and exemptions.', src: [] },
     gcca: { name: 'GCCA concrete ratings', find: /\bGCCA\b/, note: 'Rates concrete by carbon footprint and strength. It doesn’t rate a building.', src: ['gcca'] }
   };

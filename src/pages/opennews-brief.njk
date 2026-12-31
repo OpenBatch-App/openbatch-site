@@ -27,6 +27,7 @@ eleventyComputed:
   </div>
   <aside aria-label="Sources and related pages">
    <h2>Read the original</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a><small>{{ s.publisher }}<br>{{ s.kindName }}, {{ s.day if s.published else "no date given" }}<br>We read it {{ s.checkedDay }}</small></li>{% endfor %}</ul>
+   {% if a.places.length %}<h2>See it on OpenMap</h2><ul>{% for p in a.places %}<li><a href="{{ p.url }}">{{ p.name }}</a></li>{% endfor %}</ul>{% endif %}
    {% if a.related.length %}<h2>On OpenBatch</h2><ul>{% for r in a.related %}<li><a href="{{ r.url }}">{{ r.name }}</a></li>{% endfor %}</ul>{% endif %}
   </aside>
  </div>
