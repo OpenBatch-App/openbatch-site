@@ -2,9 +2,9 @@
 permalink: "/open-specs/"
 section: "open-specs"
 title: "OpenSpecs: Concrete Specifications for Owners, Architects and Engineers"
-description: "Check a master concrete specification for wording worth updating, or build a draft section for a new project and download it in Word. Free, with no account."
+description: "Review a concrete specification clause by clause, with the reason and source behind each finding. Aligned with NRMCA, NCSEA, ACI and LEED guidance, and independent."
 image: "/img/pe-screeding.jpg"
-scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/app.js"]
+scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js"]
 ---
 <section class="hero uh" aria-labelledby="h-os">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -12,46 +12,86 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
    <div>
     <div class="eyebrow">For owners, architects and engineers</div>
     <h1 id="h-os" tabindex="-1" style="margin-top:12px">OpenSpecs</h1><p class="by-ob">by OpenBatch</p>
-    <p class="ea-sub">Specify the concrete you need, and leave room for better ways to make it</p>
-    <p class="lede">Bring your firm’s master specification up to date, or start a concrete section for your next project.</p>
-    <div class="cta"><a class="btn lime" href="#master">Check a master spec</a><a class="btn line" href="#project">Start a project spec</a></div>
+    <p class="ea-sub">Better specifications. Better concrete.</p>
+    <p class="lede">Bring your firm’s master specification up to date, or start a concrete section for your next project. Aligned with published NRMCA, NCSEA, ACI and LEED guidance, and independent of all of them.</p>
+    <div class="cta"><a class="btn lime" href="#master">Review a specification</a><a class="btn line" href="#project">Start a project spec</a></div>
    </div>
    <figure class="os-doc" aria-labelledby="os-cap">
     <div class="ea-sheet">
-     <div class="ea-top"><b>Section 03 30 00</b><span>Marked up</span></div>
-     <ol>
-      <li><del>Minimum cementitious content: 564 lb per cubic yard.</del><ins>Meet the strength, test age and exposure class in the schedule.</ins></li>
-      <li><del>All concrete: 4,000 psi at 28 days.</del><ins>Footings: 4,000 psi at 56 days.</ins></li>
-      <li><del>Discharge within 90 minutes.</del><ins>Discharge within the time limit accepted with the mix.</ins></li>
-     </ol>
+     <div class="ea-top"><b>Section 03 30 00, 2.2 B</b><span>Worth a review</span></div>
+     <p class="os-clause"><q>Minimum cementitious content: 564 lb per cubic yard.</q></p>
+     <dl class="os-eg">
+      <div><dt>Why it’s flagged</dt><dd>It fixes part of the recipe, not the result.</dd></div>
+      <div><dt>Check first</dt><dd>Code, exposure, floor finish, early strength</dd></div>
+      <div><dt>Decision</dt><dd>Ask the engineer</dd></div>
+     </dl>
     </div>
-    <figcaption id="os-cap">An example of three common updates</figcaption>
+    <figcaption id="os-cap">An example finding. The clause stays until the engineer decides.</figcaption>
    </figure>
   </div>
  </div></div>
 </section>
 
+<section class="band" id="aligned" style="background:var(--sf2)" aria-labelledby="h-os-a">
+ <div class="in">
+  <div class="head"><h2 id="h-os-a">Aligned with industry guidance, independent by design</h2><p class="lede">Good guidance already exists. OpenSpecs puts it to work on the clauses in front of you, and shows its source every time.</p></div>
+  <ul class="os-lens">
+   {% for l in specs.lenses %}<li><h3>{{ l.name }}</h3><p>{{ l.does }}</p><p class="os-from"><b>Aligned with:</b> {{ l.from }}</p><p class="os-state">{{ l.state }}</p></li>
+   {% endfor %}
+  </ul>
+  <div class="os-open">
+   <h3>That’s the Open in OpenSpecs</h3>
+   <ul><li><b>Open sources.</b> Every finding names the publication behind it and its edition.</li><li><b>Open rules.</b> You can see what we look for, why, and what to check first.</li><li><b>Open to correction.</b> If a rule can be better, <a href="/get-involved/?for=spec-help#join">tell us</a>. Engineers, specifiers and producers are all welcome.</li></ul>
+   <p class="os-ind">{{ specs.independent }}</p>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="master" aria-labelledby="h-os-m">
  <div class="in">
-  <div class="head"><h2 id="h-os-m">Check your master specification</h2><p class="lede">Open your concrete section, or paste it in. We’ll point to wording worth a second look and suggest what could replace it.</p></div>
-  <form id="osCheck" class="ob-panel" novalidate autocomplete="off">
-   <div class="form">
-    <label class="full">Word or text file (.docx or .txt)<input id="os-file" type="file" accept=".docx,.txt,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
-    <label class="full">Or paste the text<textarea id="os-text" rows="9" spellcheck="false"></textarea></label>
-   </div>
-   <div class="btnrow ea-go"><button class="btn dark" type="submit">Check the wording</button><button class="btn line" type="button" id="osSample">Try an example</button><button class="btn line" type="reset">Clear</button></div>
-   <p class="sm formnote">Your specification stays in your browser. Nothing is sent to us.</p>
-   <div id="osFound" tabindex="-1" role="region" aria-label="What the check found" hidden></div>
-   <noscript><p>The checker needs JavaScript. The list below covers the main points.</p></noscript>
+  <div class="head"><h2 id="h-os-m">Review your specification</h2><p class="lede">Choose a file and the review starts by itself. You get the reason and source for each finding, and you decide what happens to each clause.</p></div>
+  <form id="osCheck" class="ob-panel os-check" novalidate autocomplete="off" action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.specs.key }}">
+   <fieldset class="form" id="os-about">
+    <legend>1. About it (optional)</legend>
+    <label>What is it?<select id="os-type"><option value="">Choose one</option><option value="master">A firm’s master specification</option><option value="project">A project specification</option></select></label>
+    <label>Structural code<select id="os-edition"><option value="">Not sure yet</option><option value="19">ACI 318-19, as in the 2021 and 2024 IBC</option><option value="25">ACI 318-25</option><option value="other">Another code or edition</option></select></label>
+    <label class="full">Location, owner or agency<input id="os-place" maxlength="120"></label>
+    <div class="full os-prog" role="group" aria-labelledby="os-prog-h"><b id="os-prog-h">Is the project using any of these?</b><div>{% for g in specs.programs %}<label class="ot-ok"><input type="checkbox" name="program" value="{{ g.id }}"><span>{{ g.name }}</span></label>{% endfor %}</div></div>
+   </fieldset>
+   <fieldset>
+    <legend>2. Who sees the review?</legend>
+    <div class="os-see form"><label class="ot-ok"><input type="radio" name="see" value="me" checked><span><b>Just me.</b> The review runs in your browser. Nothing is sent to us.</span></label>
+    <label class="ot-ok"><input type="radio" name="see" value="team"><span><b>Me and OpenBatch’s technical team.</b> {% if inquiry.specs.key %}We get the report by email, and you’re copied.{% else %}When the review is ready, your email app opens with a message to our team.{% endif %}</span></label></div>
+    {% if inquiry.specs.key %}<div id="os-contact" class="form" hidden>
+     <label>Your name<input id="os-name" autocomplete="name" maxlength="100"></label><label>Your email<input id="os-mail" type="email" autocomplete="email" maxlength="160"></label>
+     <label>Firm (optional)<input id="os-firm" autocomplete="organization" maxlength="120"></label><label>What would you like help with? (optional)<input id="os-say" maxlength="400"></label>
+     <label class="full ot-ok"><input type="checkbox" id="os-agree"><span>I may share this, and I agree that OpenSpecs emails the report to OpenBatch’s technical team as soon as the review is done. The report quotes the clauses it flags.</span></label>
+    </div>{% endif %}
+    <input type="checkbox" name="botcheck" tabindex="-1" aria-label="Leave this empty" hidden>
+   </fieldset>
+   <fieldset class="form">
+    <legend>3. Your specification</legend>
+    <label class="full">Choose a Word (.docx), PDF or text file<input id="os-file" type="file" accept=".docx,.pdf,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+    <label class="full">Or paste the text<textarea id="os-text" rows="6" spellcheck="false"></textarea></label>
+    <div class="btnrow full"><button class="btn dark" type="submit">Review the text</button><button class="btn line" type="button" id="osSample">Try an example</button><button class="btn line" type="reset">Clear</button></div>
+   </fieldset>
+   <div class="os-private" id="private"><h3>What you share stays private</h3>
+    <ul><li>Your original file is read in your browser and never sent.</li>
+    <li>A report you send us is used to answer you. We don’t publish it, pass it on or use it in our research unless you agree in writing.</li>
+    <li>{% if inquiry.specs.key %}Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers the report and stores a copy for a limited time. The report also stays in the email inboxes it’s sent to.{% else %}You send it from your own email, so it passes only through your email service and ours.{% endif %}</li>
+    <li>Need a nondisclosure agreement? We can sign one before you send anything.</li></ul>
+    <button class="btn line" type="button" data-mail="t" data-subj="NDA before a specification review">Ask for an NDA first</button></div>
+   <noscript><p>The review needs JavaScript. The list below covers the main points.</p></noscript>
   </form>
+  <div id="osFound" class="ob-panel os-results" tabindex="-1" role="region" aria-label="Your review" hidden></div>
  </div>
 </section>
 
 <section class="band" id="wording" style="background:var(--sf2)" aria-labelledby="h-os-w">
  <div class="in">
-  <div class="head"><h2 id="h-os-w">{{ specs.rules.length | specWord }} lines worth updating</h2><p class="lede">Many master specifications still carry these. Each one can shut out a good mix without making the concrete any better.</p></div>
+  <div class="head"><h2 id="h-os-w">{{ specs.rules.length | specWord }} lines worth a second look</h2><p class="lede">Many master specifications carry these. Some protect the concrete and stay. Others only narrow the choice of mix.</p></div>
   <ul class="os-rules">
-   {% for r in specs.rules %}<li><h3>{{ r.title }}</h3><p class="os-old"><span class="os-k">Often says</span><q>{{ r.old }}</q></p><p>{{ r.why }}</p><p class="os-now"><span class="os-k">Consider</span>{{ r.now }}</p></li>
+   {% for r in specs.rules %}<li><h3>{{ r.title }}</h3><p class="os-old"><span class="os-k">Often says</span><q>{{ r.old }}</q></p><p>{{ r.why }}</p><p><span class="os-k">Check first</span>{{ r.first }}</p><p class="os-now"><span class="os-k">Next step</span>{{ r.next }}</p></li>
    {% endfor %}
   </ul>
  </div>
@@ -90,7 +130,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
    <p class="sm formnote">What you enter stays in your browser, so download your draft before you leave the page.</p>
    <noscript><p>The draft builder needs JavaScript.</p></noscript>
   </form>
-  <div class="ob-summary os-duty"><div><h3>Your design team has the final say</h3><p>The draft covers the concrete itself: materials, mixes, submittals and testing. The engineer and architect responsible for the project check it against the local code, complete it and approve it. We used ACI 318 exposure limits as published by NRMCA, and the clauses are our own.</p></div></div>
+  <div class="ob-summary os-duty"><div><h3>Your design team has the final say</h3><p>The draft covers the concrete itself: materials, mixes, submittals and testing. The engineer and architect responsible for the project check it against the local code, complete it and approve it. Exposure limits follow ACI 318 as published by NRMCA, and the clauses are our own wording.</p></div></div>
  </div>
 </section>
 
@@ -117,10 +157,19 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
-<section class="band" id="help" style="background:var(--sf2)" aria-labelledby="h-os-h">
+<section class="band" id="method" style="background:var(--sf2)" aria-labelledby="h-os-s">
  <div class="in">
-  <div class="head"><h2 id="h-os-h">Want a second pair of eyes?</h2><p class="lede">Tell us about the project or the master you’re updating, and where you’re stuck.</p></div>
+  <div class="head"><h2 id="h-os-s">How we review</h2><p class="lede">The review follows a published list of rules, version {{ specs.version }}. It doesn’t use AI, so the same text always gives the same findings.</p></div>
+  <ul class="os-how"><li><b>It never approves a clause.</b> {{ specs.limit }}</li><li><b>It keeps the limits that protect concrete.</b> Exposure, air, water and early strength stay as written until the responsible engineer changes them.</li><li><b>It’s written for buildings.</b> For roads and bridges, start with the agency’s own specification.</li></ul>
+  <details class="os-srcs"><summary>Every rule in the review</summary><ul>{% for t in specs.topics %}<li><b>{{ t.id }}, {{ t.name }}.</b> {% if t.checks.length %}{{ t.checks | join("; ") }}{% elif t.id == "OS-R-020" %}More than one water ratio or slump in the same document{% endif %}</li>{% endfor %}</ul></details>
+  <details class="os-srcs"><summary>Sustainability programs</summary><ul>{% for g in specs.programs %}<li><b>{{ g.name }}.</b> {{ g.note }}{% for s in g.src %} <a href="{{ s.url }}">{{ s.by }}, {{ s.edition }}</a>{% endfor %}</li>{% endfor %}</ul><p class="sm">If you select one, the review checks that your section names it. The program’s own team or reviewer decides on credits.</p></details>
+  <details class="os-srcs"><summary>Our sources, last checked December 31, 2026</summary><ul>{% for s in specs.sources %}<li><a href="{{ s.url }}">{{ s.title }}</a><br>{{ s.by }}. {{ s.edition }}. {{ s.role }}. {{ s.read }}.</li>{% endfor %}</ul></details>
+ </div>
+</section>
+
+<section class="band" id="help" aria-labelledby="h-os-h">
+ <div class="in">
+  <div class="head"><h2 id="h-os-h">Want a second pair of eyes?</h2><p class="lede">Tell us about the project or the master you’re updating, and where you’re stuck. We can sign an NDA first.</p></div>
   <div class="cta"><a class="btn dark" href="/get-involved/?for=spec-help#join">Ask about a specification</a><a class="btn line" href="/get-involved/?for=placement#join">Offer a project for a field trial</a></div>
-  <p class="gi-note">Sources, read December 31, 2026: {% for s in specs.sources %}<a href="{{ s[2] }}">{{ s[0] }}</a> ({{ s[1] }}){% if not loop.last %}; {% endif %}{% endfor %}. OpenSpecs is independent. These organizations haven’t reviewed or endorsed it.</p>
  </div>
 </section>

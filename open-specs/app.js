@@ -1,16 +1,17 @@
-/* OpenSpecs (/open-specs/): the wording checker and the draft builder. Everything runs in the visitor's browser; nothing is sent or stored. */
+/* OpenSpecs (/open-specs/): the specification review and the draft builder. Reading and reviewing happen in the visitor's browser and nothing
+   is stored. The review leaves the browser only when the visitor chooses "Me and OpenBatch's technical team": see send() below. */
 (() => {
   'use strict';
-  const { check, SOURCES } = window.OBSpecRules, { OPTIONS, WHO, draft, flat, text } = window.OBSpecDraft, docx = window.OBSpecDocx;
+  const R = window.OBSpecRules, P = window.OBSpecReport, { OPTIONS, WHO, draft, flat, text } = window.OBSpecDraft, docx = window.OBSpecDocx, pdf = window.OBSpecPdf;
   const $ = id => document.getElementById(id);
   const el = (tag, cls, t) => { const e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; };
-  const save = (blocks, name) => {
-    const a = el('a'); a.href = URL.createObjectURL(new Blob([docx.write(blocks)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
-    a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  };
+  const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  const keep = (data, name, type) => { const a = el('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const save = (blocks, name) => keep(docx.write(blocks), name, DOCX);
 
-  /* ---------- the checker ---------- */
-  const SAMPLE = `2.1 CONCRETE MATERIALS
+  /* ---------- the review ---------- */
+  const SAMPLE = `SECTION 03 30 00 CAST-IN-PLACE CONCRETE (invented example)
+2.1 CONCRETE MATERIALS
 A. Portland Cement: ASTM C150, Type I or II, low-alkali.
 B. Fly Ash: ASTM C618, Class F only. Fly ash shall not exceed 20 percent of cementitious material.
 2.2 CONCRETE MIXES
@@ -18,53 +19,119 @@ A. Compressive strength: 4,000 psi at 28 days for all concrete.
 B. Minimum cementitious content: 564 lb per cubic yard.
 C. Maximum water-cement ratio: 0.45.
 D. Slump: 4 inches maximum.
+E. Exterior slabs: water-cement ratio of 0.50 or less.
+2.3 SUSTAINABILITY
+A. Reduce embodied carbon of concrete by 20 percent. Coordinate with LEED requirements.
 3.1 PLACEMENT
 A. Comply with ACI 318 and ACI 304R.
 B. Discharge concrete within 90 minutes of batching.`;
   const form = $('osCheck'), box = $('os-text'), file = $('os-file'), out = $('osFound');
-  let turn = 0;
-  const wipe = () => { turn++; out.hidden = true; out.replaceChildren(); };
-  const say = (title, more) => { out.replaceChildren(); const m = el('div', 'ea-out'); m.append(el('h3', '', title), el('p', '', more)); out.append(m); out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'nearest' }); };
-  const src = r => { const p = el('p', 'os-src', 'Source: '); r.src.forEach((k, i) => { const a = el('a', '', SOURCES[k][0]); a.href = SOURCES[k][2]; if (i) p.append('; '); p.append(a); }); return p; };
-  const line = (cls, k, t) => { const p = el('p', cls); p.append(el('span', 'os-k', k), t); return p; };
-  const report = r => {
-    const n = r.found.length, m = r.missing.length, blocks = [{ type: 'title', text: 'Concrete specification: wording to review' }, { type: 'note', text: 'Made with OpenSpecs by OpenBatch. It looks for known phrases and doesn’t replace a review by the design professional responsible for the specification.' }];
-    out.replaceChildren(el('h3', 'os-sum', n || m ? [n && `${n} ${n === 1 ? 'thing' : 'things'} to look at`, m && `${m} ${n ? 'to consider adding' : m === 1 ? 'thing to consider adding' : 'things to consider adding'}`].filter(Boolean).join(', and ') : 'None of the phrases we look for turned up'));
-    if (!n && !m) out.append(el('p', '', 'The check knows a set list of phrases, so it’s still worth reading the section against the list below.'));
-    if (n) {
-      const ul = el('ul', 'os-hits'); blocks.push({ type: 'h', text: 'Wording to look at' });
-      for (const { rule, quotes } of r.found) {
-        const li = el('li'), q = el('div', 'os-q'); li.append(el('h4', '', rule.title));
-        quotes.slice(0, 3).forEach(t => q.append(el('q', '', t.length > 220 ? t.slice(0, 217) + '…' : t)));
-        if (quotes.length > 3) q.append(el('span', 'sm', `and ${quotes.length - 3} more like it`));
-        li.append(q, el('p', '', rule.why), line('os-now', 'Consider', rule.now), src(rule)); ul.append(li);
-        blocks.push({ type: 'a', text: rule.title }, ...quotes.map(t => ({ type: 'sub', text: `“${t}”` })), { type: 'p0', text: `Why: ${rule.why}` }, { type: 'p0', text: `Consider: ${rule.now} (For the ${rule.who}.)` });
-      }
-      out.append(ul);
+  let turn = 0, now1 = null; /* now1: { paras, notes, file, hash, r, d, when, saved, sent } */
+  const wipe = () => { turn++; now1 = null; out.hidden = true; out.replaceChildren(); };
+  const land = () => { out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'start' }); };
+  const say = (title, more) => { out.replaceChildren(); const m = el('div', 'ea-out'); m.append(el('h3', '', title), el('p', '', more)); out.append(m); land(); };
+  const scope = () => ({ kind: $('os-type').value, code: $('os-edition').value, place: $('os-place').value.trim(), programs: [...form.querySelectorAll('[name=program]:checked')].map(i => i.value) });
+  const meta = () => ({ ...scope(), file: now1.file, hash: now1.hash, notes: now1.notes, when: now1.when, reviewer: ($('os-reviewer') || {}).value || '' });
+  const sha = async bytes => { try { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch (e) { return ''; } };
+  const team = () => form.elements.see.value === 'team';
+
+  const start = (paras, notes, name, hash) => { now1 = { paras, notes, file: name, hash, d: {}, when: new Date().toISOString(), saved: true, sent: false }; now1.r = R.review(paras, scope()); paint(); land(); if (team() && $('os-name')) send(); };
+  const line = (k, t) => { const p = el('p'); p.append(el('b', '', k + ' '), t); return p; };
+  const paint = () => {
+    const { r, d } = now1, n = r.found.length; out.replaceChildren(el('h3', 'os-sum', n ? P.plural(n, 'thing', 'things') + ' to review' : 'None of the wording we look for turned up'), el('p', '', now1.file ? `From ${now1.file}. Your document hasn’t been changed.` : 'Your text hasn’t been changed.'));
+    const notes = [...now1.notes, ...r.notes]; if (r.short) notes.push('This is a short extract. Review the whole section to see what it leaves out.');
+    if (notes.length) { const u = el('ul', 'os-notes'); notes.forEach(t => u.append(el('li', '', t))); out.append(u); }
+    const bar = el('div', 'os-bar form'), kind = pick('Show', 'kind', [['', 'Everything'], ...Object.entries(R.KINDS).filter(([k]) => r.found.some(f => f.kind === k))], ''), dec = pick('Decision', 'dec', [['', 'Any'], ...Object.entries(P.DECISIONS)], '');
+    const count = el('p', 'os-count sm'); count.setAttribute('role', 'status'); bar.append(kind, dec);
+    const grid = el('div', 'os-desk'), left = el('div', 'os-docpane'), right = el('div', 'os-list'), paper = el('div', 'os-read'); paper.id = 'osRead'; paper.tabIndex = 0; paper.setAttribute('role', 'region'); paper.setAttribute('aria-label', 'Your document, as it was read');
+    const marks = new Map(); for (const f of r.found) for (const h of f.hits) (marks.get(h.i) || marks.set(h.i, []).get(h.i)).push([h.text, f]);
+    let page = 0;
+    for (const c of r.clauses) {
+      if (c.page && c.page !== page) paper.append(el('p', 'os-pg', `Page ${page = c.page}`));
+      const p = el('p', c.head ? 'os-h' : ''); p.id = `os-p${c.i}`; 
+      const hits = [...new Map((marks.get(c.i) || []).map(([t, f]) => [t, f]))].map(([t, f]) => [c.text.indexOf(t), t, f]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]);
+      let at = 0; for (const [i, t, f] of hits) { if (i < at) continue; p.append(c.text.slice(at, i)); const m = el('mark', '', t); m.addEventListener('click', () => { const x = $(`os-f-${f.id}`); x.open = true; x.scrollIntoView({ block: 'nearest' }); }); p.append(m); at = i + t.length; }
+      p.append(c.text.slice(at)); paper.append(p);
     }
-    if (m) {
-      const ul = el('ul', 'os-miss'); blocks.push({ type: 'h', text: 'Not mentioned in the text' }); out.append(el('h4', 'os-mh', 'Not mentioned in your text'));
-      for (const x of r.missing) { const li = el('li'); li.append(el('b', '', x.title), ' ' + x.now); ul.append(li); blocks.push({ type: 'p0', text: `${x.title}: ${x.now} (For the ${x.who}.)` }); }
-      out.append(ul);
-    }
-    if (r.short) out.append(el('p', 'sm', 'This is a short extract. Paste the whole section to see what it leaves out.'));
-    if (n || m) { const row = el('div', 'btnrow'), b = el('button', 'btn dark', 'Download this list for Word'); b.type = 'button'; b.addEventListener('click', () => save(blocks, 'OpenSpecs-review.docx')); row.append(b); out.append(row); }
-    out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'start' });
+    left.append(el('h4', '', 'Your document'), paper); right.append(el('h4', '', 'What we found'), count);
+    const cards = r.found.map(f => card(f, d, () => { now1.saved = false; filter(); })); right.append(...cards.map(c => c.box)); if (cards[0]) cards[0].box.open = true;
+    const filter = () => { let v = 0; for (const c of cards) { const x = P.of(d, c.f.id).choice, ok = (!kind.lastChild.value || c.f.kind === kind.lastChild.value) && (!dec.lastChild.value || x === dec.lastChild.value); c.box.hidden = !ok; v += ok; } const left1 = P.tally(r, d)[0][1]; count.textContent = `${v === n ? '' : `Showing ${v} of ${n}. `}${left1 ? `${left1} still to decide.` : n ? 'Every finding has a decision.' : ''}`; };
+    bar.addEventListener('change', filter); grid.append(right, left);
+    if (n) out.append(bar); out.append(grid); filter();
+    if (r.standards.length) { const s = el('details', 'os-std'), u = el('ul'); s.append(el('summary', '', `Standards named in your document (${r.standards.length})`), el('p', 'sm', 'Editions as you wrote them. Compare them with the ones your building code adopts.'), u); r.standards.forEach(x => u.append(el('li', '', `${x.name}: ${x.editions.join(', ') || 'no edition given'}`))); out.append(s); }
+    out.append(done(), sendBox());
   };
+  const card = (f, d, changed) => {
+    const was = P.of(d, f.id), b = el('details', 'os-f'), s = el('summary'), top = el('span', 'os-ft', `${f.n}. ${f.title}`), chip = el('span', 'os-chip2'), more = el('span', 'os-fm', `${R.RESULTS[f.result]} · ${P.places(f)}`); b.id = `os-f-${f.id}`;
+    const set = v => { d[f.id] = { ...P.of(d, f.id), ...v }; };
+    s.append(top, more, chip); b.append(s); const body = el('div', 'os-fb'); b.append(body);
+    f.hits.slice(0, 6).forEach(h => { const q = el('div', 'os-q'), go = el('button', 'os-x', `Show it in the document`); go.type = 'button'; go.setAttribute('aria-label', `Show it in the document: ${h.where}`); go.addEventListener('click', () => { const p = $(`os-p${h.i}`), box1 = $('osRead'); box1.querySelectorAll('.on').forEach(x => x.classList.remove('on')); p.classList.add('on'); box1.scrollTop = p.offsetTop - box1.clientHeight / 3; box1.scrollIntoView({ block: 'nearest' }); box1.focus({ preventScroll: true }); }); q.append(el('q', '', h.text), go); body.append(q); });
+    if (f.hits.length > 6) body.append(el('p', 'sm', `And ${f.hits.length - 6} more. The report lists them all.`));
+    body.append(line('Why it’s flagged:', f.why), line('Check first:', f.first), line('Next step:', f.next));
+    if (f.src.length) { const p = el('p', 'os-src', 'Source: '); f.src.forEach((k, i) => { const x = R.SOURCES[k], a = el('a', '', x.title); a.href = x.url; if (i) p.append('; '); p.append(a, ` (${x.role[0].toLowerCase()}${x.role.slice(1)})`); }); body.append(p); }
+    const choice = pick('Your decision', 'choice', Object.entries(P.DECISIONS), was.choice), note = type('Reason (optional)', 'note', was.note, { maxLength: 400 }), edit = el('div', 'os-edit form'), area = el('label', '', 'Draft revision. Your wording to edit, and not yet approved'), ta = el('textarea'), by = type('Confirmed by', 'by', was.by, { maxLength: 120, placeholder: 'Engineer or architect responsible' });
+    ta.rows = 4; ta.value = was.draft || f.draft; area.append(ta); edit.append(area, by); edit.hidden = was.choice !== 'change';
+    const row = el('div', 'os-dec form'); row.append(choice, note); body.append(row, edit);
+    const tag = () => { const c = P.of(d, f.id).choice; chip.textContent = P.DECISIONS[c]; chip.dataset.c = c; };
+    choice.lastChild.addEventListener('change', () => { const c = choice.lastChild.value; set({ choice: c, draft: c === 'change' ? ta.value : '' }); edit.hidden = c !== 'change'; tag(); changed(); });
+    note.lastChild.addEventListener('input', () => { set({ note: note.lastChild.value }); now1.saved = false; }); ta.addEventListener('input', () => set({ draft: ta.value })); by.lastChild.addEventListener('input', () => set({ by: by.lastChild.value }));
+    tag(); return { box: b, f };
+  };
+  const base = () => (now1.file || 'OpenSpecs').replace(/\.\w+$/, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'OpenSpecs';
+  const done = () => {
+    const w = el('div', 'os-done'), who = el('div', 'form'), row = el('div', 'btnrow'); who.append(type('Reviewer’s name for the report (optional)', 'reviewer', '', { id: 'os-reviewer', maxLength: 120, autocomplete: 'name' }));
+    const b = (cls, t, f) => { const x = el('button', 'btn ' + cls, t); x.type = 'button'; x.addEventListener('click', f); row.append(x); return x; };
+    b('dark', 'Download the report for Word', () => { save(P.word(now1.r, meta(), now1.d), `${base()}-review.docx`); now1.saved = true; });
+    b('line', 'Download the data (JSON)', () => { keep(JSON.stringify(P.data(now1.r, meta(), now1.d), null, 2), `${base()}-review.json`, 'application/json'); now1.saved = true; });
+    b('line', 'Clear everything', () => { form.reset(); form.scrollIntoView({ block: 'start' }); });
+    w.append(el('h4', '', 'Keep your review'), el('p', 'sm', 'Your decisions stay on this page only, so download the report before you leave.'), who, row); return w;
+  };
+  /* sending: through the form service when src/_data/inquiry.json has a "specs" key, or else as a draft in the visitor's own email app */
+  const mailLines = () => P.mail(now1.r, meta(), now1.d, { name: ($('os-name') || {}).value || $('os-reviewer').value || '', firm: ($('os-firm') || {}).value || '', email: ($('os-mail') || {}).value || '', message: ($('os-say') || {}).value || '' });
+  const sendBox = () => {
+    const w = el('div', 'os-done os-send'), b = el('button', 'btn dark', $('os-name') ? 'Send to the technical team' : 'Email the technical team'), o = el('div'), row = el('div', 'btnrow'); w.id = 'osSend'; b.type = 'button'; b.id = 'osSendGo'; o.id = 'osSent'; o.setAttribute('role', 'status');
+    w.append(el('h4', '', 'Talk it over with our technical team'), el('p', 'sm', $('os-name') ? 'We’ll get the report, and you’ll be copied so we can carry on by email. Your original file isn’t sent.' : 'This downloads your report and opens an email to our technical team. Attach the report, and we’ll carry on from there.'), row, o); row.append(b);
+    const letter = () => [OBaddr('t'), 'Specification review', ['My OpenSpecs report is attached.', '', ...mailLines().filter(l => !/: —?$/.test(l))], o];
+    if (!$('os-name')) { const c = el('button', 'btn line', 'Copy email'); c.type = 'button'; c.addEventListener('click', () => OBform.copyDraft(...letter(), 'email')); row.append(c); }
+    b.addEventListener('click', () => { if (!$('os-name')) { save(P.word(now1.r, meta(), now1.d), `${base()}-review.docx`); now1.saved = true; OBform.open(...letter(), 'Copy email'); return; }
+      if (!team()) { form.elements.see.value = 'team'; see(); } send(); }); return w;
+  };
+  const see = () => { const c = $('os-contact'); if (c) c.hidden = !team(); };
+  const send = async () => {
+    const o = $('osSent'), b = $('osSendGo'), agree = $('os-agree'), mine = now1;
+    const ok = OBform.check([['os-name', v => v ? '' : 'Please add your name.'], ['os-mail', OBform.emailErr]], o);
+    if (!ok) return; if (!agree.checked) { o.replaceChildren(el('div', 'out-msg err', 'Please tick the box that says you agree to send us the report.')); agree.focus(); return; }
+    if (b.disabled) return; b.disabled = true; o.replaceChildren(el('div', 'out-msg', 'Sending your review…'));
+    const email = $('os-mail').value.trim(), f = new FormData(), stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
+    for (const [k, v] of Object.entries({ access_key: form.dataset.key, subject: `Specification review: ${$('os-firm').value.trim() || $('os-name').value.trim()}`, from_name: 'OpenSpecs by OpenBatch', name: $('os-name').value.trim(), email, ccemail: email, message: mailLines().join('\n') })) f.append(k, v);
+    if (form.elements.botcheck.checked) f.append('botcheck', 'true');
+    f.append('attachment', new File([docx.write(P.word(mine.r, meta(), mine.d))], `${base()}-review.docx`, { type: DOCX }));
+    let sent = false; try { const x = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: f, signal: stop.signal }); sent = x.ok && (await x.json()).success === true; } catch (e) { /* said below */ }
+    clearTimeout(timer); b.disabled = false; if (now1 !== mine) return;
+    if (sent) { now1.sent = true; b.textContent = 'Send the updated review'; }
+    o.replaceChildren(el('div', sent ? 'out-msg' : 'out-msg err', sent ? `Sent to our technical team, with a copy to ${email}. We’ll reply on that email.` : 'We couldn’t confirm that your review was sent. Try again, or download the report and email it to us.'));
+  };
+  const WRONG = { 'old or locked': 'It’s either password protected or in the older .doc format. Save an unprotected copy as .docx or PDF.', locked: 'It’s password protected. Save an unprotected copy, or paste the text.', macros: 'It contains macros, so we don’t open it. Save a copy as a plain .docx.', 'too large': 'It’s too large. Try the concrete section by itself.', 'too long': `It has more than ${pdf.MAX_PAGES} pages. Try the concrete section by itself.`, 'no text': 'It has no text we can read, so it may be a scan. Run text recognition on it first, or paste the text.' };
   file.addEventListener('change', async () => {
-    const f = file.files[0]; wipe(); if (!f) return; const mine = turn;
+    const f = file.files[0]; wipe(); if (!f) return; const mine = turn; box.value = '';
+    out.replaceChildren(el('p', 'os-wait', `Reading ${f.name}…`)); out.hidden = false;
     try {
-      if (f.size > 20e6) throw new Error('too large');
-      const bytes = new Uint8Array(await f.arrayBuffer()), t = bytes[0] === 80 && bytes[1] === 75 ? await docx.read(bytes) : /\.txt$/i.test(f.name) ? new TextDecoder().decode(bytes) : null;
-      if (mine !== turn) return;
-      if (!t || !t.trim()) throw new Error('no text');
-      box.value = t; report(check(t));
-    } catch (e) { if (mine === turn) say('We couldn’t read that file', 'Use a .docx or .txt file, or copy the text from Word or a PDF and paste it in the box.'); }
+      if (f.size > 25e6) throw new Error('too large');
+      const bytes = new Uint8Array(await f.arrayBuffer()), head = String.fromCharCode(...bytes.subarray(0, 5)), hash = await sha(bytes);
+      const got = head === '%PDF-' ? await pdf.read(bytes) : head.startsWith('PK') || bytes[0] === 0xD0 ? await docx.read(bytes) : /\.txt$/i.test(f.name) ? { paras: new TextDecoder().decode(bytes).split(/\r?\n/).map(t => ({ text: t })), notes: [] } : null;
+      if (mine !== turn) return; if (!got) throw new Error('kind'); if (got.paras.map(p => p.text).join('').trim().length < 20) throw new Error('no text');
+      start(got.paras, got.notes, f.name, hash);
+    } catch (e) { if (mine === turn) say('We couldn’t read that file', WRONG[e.message] || 'Use a Word (.docx), PDF or text file, or paste the text in the box.'); }
   });
-  box.addEventListener('input', wipe);
-  form.addEventListener('reset', wipe);
-  form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()) { say('There’s nothing to check yet', 'Open a file, paste your concrete section, or try the example.'); return; } report(check(box.value)); });
-  $('osSample').addEventListener('click', () => { file.value = ''; box.value = SAMPLE; report(check(SAMPLE)); });
+  const paste = async t => { const mine = ++turn; const hash = await sha(new TextEncoder().encode(t)); if (mine === turn) start(t.split(/\r?\n/).map(x => ({ text: x })), [], '', hash); };
+  box.addEventListener('input', () => { file.value = ''; wipe(); });
+  form.addEventListener('reset', () => { wipe(); setTimeout(see, 0); });
+  form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()) { say('There’s nothing to review yet', 'Choose a file, paste your concrete section, or try the example.'); return; } paste(box.value); });
+  $('osSample').addEventListener('click', () => { file.value = ''; box.value = SAMPLE; form.elements.see.value = 'me'; see(); paste(SAMPLE); });
+  form.querySelectorAll('[name=see]').forEach(i => i.addEventListener('change', see)); see();
+  /* a new answer about the project changes what is looked for, and keeps every decision already made */
+  $('os-about').addEventListener('change', () => { if (now1) { now1.r = R.review(now1.paras, scope()); paint(); } });
+  addEventListener('beforeunload', e => { if (now1 && !now1.saved) e.preventDefault(); });
 
   /* ---------- the builder ---------- */
   const build = $('osBuild'), list = $('osClasses');
@@ -78,7 +145,7 @@ B. Discharge concrete within 90 minutes of batching.`;
     x.addEventListener('click', () => { const next = c.nextElementSibling || c.previousElementSibling; c.remove(); number(); show(); next.querySelector('input').focus(); });
     top.append(el('h3'), x);
     g.append(type('Where it’s used', 'name', name === 'Something else' ? '' : name, { maxLength: 60 }), type('Strength, psi', 'psi', '', { type: 'number', min: 1000, step: 100, inputMode: 'numeric' }),
-      pick('Strength needed by', 'age', [['3', '3 days'], ['7', '7 days'], ['28', '28 days'], ['56', '56 days'], ['90', '90 days']], '28'), pick('Largest aggregate', 'agg', ['3/8', '1/2', '3/4', '1', '1-1/2'].map(v => [v, `${v} in.`]), '3/4'),
+      pick('Strength needed by', 'age', open([['3', '3 days'], ['7', '7 days'], ['28', '28 days'], ['56', '56 days'], ['90', '90 days']]), ''), pick('Largest aggregate', 'agg', open(['3/8', '1/2', '3/4', '1', '1-1/2'].map(v => [v, `${v} in.`])), ''),
       pick('Freezing', 'f', open(OPTIONS.f), ''), pick('Sulfate in soil or water', 's', open(OPTIONS.s), ''), pick('Contact with water', 'w', open(OPTIONS.w), ''), pick('Corrosion of steel', 'c', open(OPTIONS.c), ''),
       pick('Steel in the concrete', 'steel', open([['rebar', 'Reinforcing steel'], ['pre', 'Prestressed or post-tensioned'], ['none', 'None']]), ''));
     c.append(top, g); list.append(c); number(); return c;

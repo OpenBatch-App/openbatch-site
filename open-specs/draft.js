@@ -22,7 +22,7 @@
     const f = k.f === 'FD' ? (code === '19' ? 'F3' : 'F2') : k.f, classes = [f, k.s, k.w, k.c], plain = k.steel === 'none';
     const each = classes.filter(Boolean).map(x => x === 'F3' && plain ? [.45, 4500] : x === 'C2' && plain ? [0, 2500] : LIMITS[x]);
     const caps = each.map(l => l[0]).filter(Boolean), open = classes.some(x => !x) || !k.steel;
-    const air = !k.f ? null : k.f === 'F0' ? 0 : (AIR[k.agg] || AIR['3/4'])[k.f === 'F1' ? 0 : 1];
+    const air = !k.f || (k.f !== 'F0' && !k.agg) ? null : k.f === 'F0' ? 0 : (AIR[k.agg] || AIR['3/4'])[k.f === 'F1' ? 0 : 1];
     return { f, classes, open, wcm: caps.length ? Math.min(...caps) : 0, psi: Math.max(2500, ...each.map(l => l[1])), air, chloride: plain ? 0 : k.steel === 'pre' ? .06 : k.c ? CHLORIDE[k.c] : null };
   };
 
@@ -46,6 +46,8 @@
       const undecided = [['f', 'freezing'], ['s', 'sulfate'], ['w', 'water'], ['c', 'corrosion']].filter(([x]) => !r.k[x]).map(x => x[1]);
       if (undecided.length) need('engineer', `${at}: choose the ${undecided.join(', ').replace(/, ([^,]*)$/, ' and $1')} exposure.`);
       if (!r.k.steel) need('engineer', `${at}: say what steel is in it. The chloride limit depends on it.`);
+      if (!r.k.age) need('engineer', `${at}: say when the strength is needed. That sets the test age.`);
+      if (!r.k.agg) need('engineer', `${at}: choose the largest aggregate size, with the producer.`);
       if (!(+r.k.psi > 0)) need('engineer', `${at}: set the specified strength.`);
       else if (+r.k.psi < r.l.psi) need('engineer', `${at}: ${num(r.k.psi)} psi is below the ${num(r.l.psi)} psi its exposure calls for. Raise the strength, or check the exposure.`);
       if (r.k.f === 'FD' && r.k.c && r.k.c !== 'C2' && r.k.steel !== 'none') need('engineer', `${at}: deicing salt also reaches the steel. Check whether its corrosion class should be C2.`);
@@ -73,7 +75,8 @@
     PART('PRODUCTS');
     ART('PERFORMANCE REQUIREMENTS');
     P('Provide concrete that meets the class schedule in 2.5. Proportions are the producer’s responsibility unless a limit is stated here.');
-    P('This Section sets no minimum cement content, and no limit on the percentage of supplementary cementitious materials' + (f3 ? ' except where stated for exposure class F3.' : '.'));
+    P(`[Engineer to confirm: this Section sets no minimum cement content, and no limit on the percentage of supplementary cementitious materials${f3 ? ' except where stated for exposure class F3' : ''}.]`);
+    need('engineer', 'Confirm the bracketed statement in 2.1 about limits on the mixture. If a class needs one, state it there with its reason.');
     ART('CONCRETE CARBON FOOTPRINT');
     if (d.carbon === 'budget') {
       P('The total GWP of all concrete supplied under this Section, stages A1 to A3, shall not exceed [____] kg CO₂e.');
@@ -113,13 +116,13 @@
     ART('CONCRETE CLASS SCHEDULE');
     P(`Exposure classes are those of ${C}. The strength and w/cm requirements for each class are given here in full.`);
     const head = ['Class', 'Where used', 'Strength, psi', 'Test age, days', 'Exposure classes', 'Max w/cm', 'Air, % (±1.5)', 'Largest aggregate, in.', 'Max chloride, %', ...(d.carbon === 'class' ? ['Max GWP, kg CO₂e/yd³'] : [])];
-    out.push({ type: 'table', head, wide: [.7, 1.9, 1, .75, 1.25, .95, .95, 1.3, 1.1, 1.1].slice(0, head.length), rows: rows.map(r => [r.id, r.name, +r.k.psi > 0 ? num(r.k.psi) : '[____]', String(r.k.age || 28), r.l.classes.map((x, i) => x || `[${'FSWC'[i]}?]`).join(', '),
-      r.l.open ? (r.l.wcm ? `${r.l.wcm.toFixed(2)} [confirm]` : '[pending]') : r.l.wcm ? r.l.wcm.toFixed(2) : 'None', r.l.air === null ? '[pending]' : r.l.air ? String(r.l.air) : 'Not required', r.k.agg, r.l.chloride === null || !r.k.steel ? '[pending]' : r.l.chloride ? r.l.chloride.toFixed(2) : 'No limit', ...(d.carbon === 'class' ? ['[____]'] : [])]) });
+    out.push({ type: 'table', head, wide: [.7, 1.9, 1, .75, 1.25, .95, .95, 1.3, 1.1, 1.1].slice(0, head.length), rows: rows.map(r => [r.id, r.name, +r.k.psi > 0 ? num(r.k.psi) : '[____]', r.k.age ? String(r.k.age) : '[____]', r.l.classes.map((x, i) => x || `[${'FSWC'[i]}?]`).join(', '),
+      r.l.open ? (r.l.wcm ? `${r.l.wcm.toFixed(2)} [confirm]` : '[pending]') : r.l.wcm ? r.l.wcm.toFixed(2) : 'None', r.l.air === null ? '[pending]' : r.l.air ? String(r.l.air) : 'Not required', r.k.agg || '[____]', r.l.chloride === null || !r.k.steel ? '[pending]' : r.l.chloride ? r.l.chloride.toFixed(2) : 'No limit', ...(d.carbon === 'class' ? ['[____]'] : [])]) });
     P('Chloride is water-soluble chloride, as a percentage of cementitious material by mass, by calculation or ASTM C1218.');
     if (freezes) P('Air may be 1 percentage point lower where the specified strength is 5,000 psi or more. Do not entrain air in floors that get a hard-troweled finish.');
     if (later) P('Where the test age is later than 28 days, submit the strength expected at form removal, post-tensioning, loading and opening to traffic.');
     if (later) need('engineer', 'Check the later test ages against form removal, loading and the schedule.');
-    if (d.shrink) { P('For [classes], submit ASTM C157 results showing length change of [0.045] percent or less after 7 days of moist curing and 21 days of drying. This qualifies the mixture and is not a site acceptance test.'); need('engineer', 'Choose which classes need the shrinkage limit, and the limit.'); }
+    if (d.shrink) { P('For [classes], submit ASTM C157 results showing length change of [____] percent or less after 7 days of moist curing and 21 days of drying. This qualifies the mixture and is not a site acceptance test.'); need('engineer', 'Choose which classes need the shrinkage limit, and the limit.'); }
     ART('PRODUCTION');
     if (d.onsite) { P('Concrete may be made at a ready-mix plant or at the project site.'); S(['Ready-mixed, and batched by mass at the site: ASTM C94.', 'Volumetric batching and continuous mixing: ASTM C685.', 'Before first use of a site plant, submit its calibration record, how aggregate moisture is measured and corrected, and three consecutive batches that meet the class requirements.']); }
     else P('Ready-mixed concrete: ASTM C94, from a plant certified by NRMCA, a state transportation department or an equivalent program.');
@@ -148,7 +151,7 @@
     return { number: paving ? '32 13 13' : '03 30 00', title: paving ? 'CONCRETE PAVING' : 'CAST-IN-PLACE CONCRETE', project: (d.project || '').trim(), code: C, blocks: out, todo };
   };
 
-  const NOTE = 'Draft for review, made with OpenSpecs by OpenBatch. The design professionals responsible for the project check, complete and approve it. Delete this note and the list below before issue.';
+  const NOTE = 'Draft for review, made with OpenSpecs by OpenBatch. The design professionals responsible for the project check, complete and approve it. Exposure limits follow ACI 318 as published by NRMCA. OpenSpecs is independent, and is not affiliated with or endorsed by ACI, NRMCA or any other organization named. Delete this note and the list below before issue.';
   /* the same draft as plain paragraphs, for the Word file and the clipboard */
   const flat = r => [{ type: 'title', text: `SECTION ${r.number} – ${r.title}` }, ...(r.project ? [{ type: 'p0', text: `Project: ${r.project}` }] : []), { type: 'note', text: NOTE }, ...(r.todo.length ? [{ type: 'note', text: 'Still to decide:' }, ...r.todo.map(t => ({ type: 'todo', text: `${WHO[t.who]}: ${t.what}` }))] : []), ...r.blocks];
   const WHO = { owner: 'Owner', architect: 'Architect', engineer: 'Engineer' };
