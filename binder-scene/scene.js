@@ -77,7 +77,7 @@ const lap=(p,n,art)=>times(n,i=>`<g transform="translate(${i*p} 0)">${art}</g>`)
 const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="bk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#bk-');
 const lg=(id,a,b,v)=>`<linearGradient id="bn-${id}" ${v}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 svg.innerHTML=mine(`<defs>${lg('warm','#F6EFDD','#DDD9C6','x1="0" y1="0" x2="1" y2=".6"')}${lg('floor','#B9B5A2','#8F8C7C','x1="0" y1="0" x2="0" y2="1"')}<linearGradient id="bn-wet" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#55605B" stop-opacity=".35"/></linearGradient><clipPath id="bn-mouth"><ellipse cx="-42" cy="306" rx="34" ry="10"/></clipPath><clipPath id="bn-lens"><circle r="62"/></clipPath><clipPath id="bn-slabc"><path d="M${X0} ${SF}H${X1}L${X1+SD} ${SB}H${X0+SD}z"/></clipPath>${kit}</defs>
-<path d="M-20 100H${W+20}V340H-20z" fill="url(#hs-sky)"/><circle cx="70" cy="196" r="130" fill="url(#hs-sun)"/><g id="bn-sky">${K.cloud(120,186,.7)}${K.cloud(350,172,.9)}</g><g transform="translate(-30 26)">${K.peaks}</g>
+<path d="M-20 100H${W+20}V340H-20z" fill="url(#hs-sky)"/><circle cx="70" cy="196" r="130" fill="url(#hs-sun)"/><g id="bn-sky">${K.cloud(120,186,.7)}${K.cloud(350,172,.9)}</g><g id="bn-pk"><g transform="translate(-30 26)">${K.peaks}</g></g>
 <g id="bn-hills">${lap(K.hillP,3,K.hills)}</g><g id="bn-mids">${lap(K.midP,3,K.midBase+K.mids.map(m=>`<g transform="translate(${f(m[0])} 0)">${m[1].replace(/^<g transform="translate\([-\d.]+ /,'<g transform="translate(0 ')}</g>`).join(''))}</g>
 <g id="bn-world"><path d="M-400 322H${LEN+800}V450H-400z" fill="url(#hs-gnd)"/>${pebbles}${[-1,0,1,2,3].map(i=>`<g transform="translate(${i<0?-STEP:0} 0)">${gap(Math.max(0,i))}</g>`).join('')}
 ${at('s3',CX[3],`${fir(-232,324,118,1)}${fir(226,322,130,1)}${far}${P.h}${P.i}${table}${mug(-78,350,'#437778')}<g transform="translate(72 352) scale(.8)">${K.cylinder()}</g>${book}`)}
@@ -85,7 +85,7 @@ ${at('s2',CX[2],`${fir(-226,322,120,1)}${fir(214,322,126,1)}${bag(-206,366,.8)}$
 ${at('s1',CX[1],`${fir(-222,322,130,1)}${fir(-196,320,86,0)}${bag(-196,392)}<path id="bn-cone" fill="#fff"/>${P.d}${mixer}<path id="bn-dust" stroke="#C6BFAE" stroke-linecap="round" fill="none"/><path id="bn-water" stroke="#7FC0DD" stroke-linecap="round" fill="none"/><g id="bn-pail"><path d="M-12 -12H12L9 10Q0 13 -9 10z" fill="${G('steel')}"/><ellipse cy="-12" rx="12" ry="3.2" fill="#7FC0DD" stroke="#6C7976" stroke-width="1.4"/></g><g id="bn-tip">${sack(0,1)}</g>${P.c}${glass}`)}
 ${at('s0',CX[0],room(`${board}${pane(142,72)}${P.b}${P.a}${P.j}${turned}<g id="bn-bench">${bench}</g><g transform="translate(${BAG} 336)">${sack(1,0)}</g><path id="bn-fall" stroke-linecap="round" fill="none"/>`))}</g>`);
 const $=id=>svg.querySelector('#bn-'+id),el={};
-for(const k of['bench','front','look','far','fist','arm','crease','hand','sky','hills','mids','world','s0','s1','s2','s3','fall','dust','water','pail','tip','cone','glass','ties','spk','mixt','swirl','float','rake','lumps','book','cl2','cover',...[0,1,2,3].flatMap(i=>['y'+i,'c'+i]),...GR.map((_,i)=>'g'+i),...[0,1,2].flatMap(i=>['k'+i,'q'+i])])el[k]=$(k);
+for(const k of['pk','bench','front','look','far','fist','arm','crease','hand','sky','hills','mids','world','s0','s1','s2','s3','fall','dust','water','pail','tip','cone','glass','ties','spk','mixt','swirl','float','rake','lumps','book','cl2','cover',...[0,1,2,3].flatMap(i=>['y'+i,'c'+i]),...GR.map((_,i)=>'g'+i),...[0,1,2].flatMap(i=>['k'+i,'q'+i])])el[k]=$(k);
 for(const n in P){const id='bn'+n,q=k=>svg.querySelector('#hs-'+id+k);FIG[id].el={root:q(''),t:q('t'),hd:q('hd'),ab:q('ab'),af:q('af'),lb:q('lb'),lf:q('lf'),hbe:q('hb'),hfe:q('hf'),fbe:q('fb'),ffe:q('ff'),sh:q('sh'),tool:q('tool')};
  q('hd').insertAdjacentHTML('beforeend',`<ellipse cx="${FIG[id].d*7}" cy="-6.7" rx="2" ry="0" fill="#5A211B"/>`);FIG[id].m=q('hd').lastElementChild}
 for(const k of['bna','bnb','bnj']){const d=FIG[k].d;FIG[k].el.t.insertAdjacentHTML('beforeend',`<path d="M${d} -49L${d*7} -36L${d*10} -46z" fill="#F7F7F2"/>`)}
@@ -167,12 +167,17 @@ function bookScene(u){const w=wave(u);
  still('bni',156-2*p2+.4*w(3.9),{lean:-2-2*p2,head:nod(u,2,3)+3*p2,hf:[mix(140,118,p2),mix(330,290,p2)+2*p2*w(.8)],hb:[150,334]})}
 const SCENE=[sackScene,waterScene,slabScene,bookScene];
 
+/* shot list for each place, from its own middle: [seconds in, x, y, zoom] */
+const SHOTS=[[[0,0,288,1],[.5,0,288,1],[1.5,-62,274,1.42],[3.4,-56,274,1.45,'lin'],[4.2,56,280,1.45],[5.9,50,282,1.45,'lin'],[6.5,8,284,1.75],[7.15,8,283,1.8,'lin'],[8.5,0,288,1]],
+ [[0,0,288,1],[.2,0,288,1],[1,-70,296,1.6],[1.7,-66,296,1.62,'lin'],[2.4,-8,292,1.5],[3.1,-4,290,1.5,'lin'],[3.9,132,230,1.85],[4.9,134,228,1.92,'lin'],[6.2,0,288,1]],
+ [[0,0,288,1],[.2,0,288,1],[1.2,-64,300,1.5],[2.4,-60,299,1.54,'lin'],[3.2,88,300,1.5],[4.4,84,299,1.54,'lin'],[5.4,0,288,1]],
+ [[0,0,288,1],[1,0,288,1],[2,0,234,1.62],[4.6,0,233,1.72,'lin'],[5.5,0,288,1]]];
 let cap=-1;
 function draw(t){
  const k=START.findLastIndex(s=>t>=s),SHOT=(START[k+1]||LOOP)-START[k],u=t-START[k],p=ease((u-(SHOT-MOVE))/MOVE),next=k<N-1?CX[k+1]:CX[0]+LEN;
  /* a slow drift while people work, then the move to the next place */
- const a=CX[k]+10*(Math.min(u,SHOT-MOVE)/(SHOT-MOVE)-.5),cx=mix(a,next-5,p),x=cx-W/2;
- el.world.setAttribute('transform',`translate(${f(-x)} 0)`);el.hills.setAttribute('transform',`translate(${f(-(x+100)*HILL)} 18)`);el.mids.setAttribute('transform',`translate(${f(-(x+100)*MID)} 14)`);el.sky.setAttribute('transform',`translate(${f(8*Math.sin(TAU*t/LOOP))} 0)`);
+ const a=CX[k]+10*(Math.min(u,SHOT-MOVE)/(SHOT-MOVE)-.5),cx=mix(a,next-5,p),x=cx-W/2,Z=window.__obCam,C=reduce.matches?[0,288,1]:Z.at(SHOTS[k],u),wx=cx+C[0],set=(e,v,m,dy)=>Z.put(e,C,v,m,dy);
+ set(el.world,1,wx,0);set(el.hills,.4,(x+100+C[0])*HILL+W/2,18);set(el.mids,.55,(x+100+C[0])*MID+W/2,14);set(el.pk,.16,W/2,0);set(el.sky,.1,W/2-8*Math.sin(TAU*t/LOOP),0);
  for(let i=0;i<N;i++){const wrap=i===0&&cx>CX[N-1],c=CX[i]+(wrap?LEN:0),on=Math.abs(cx-c)<W/2+270;show(el['s'+i],on);if(!on)continue;
   /* each scene's clock runs a little past its shot, so nobody freezes as the camera leaves */
   let v=t-START[i];if(v>LOOP/2)v-=LOOP;else if(v<-LOOP/2)v+=LOOP;el['s'+i].setAttribute('transform',`translate(${c} 0)`);SCENE[i](v)}
