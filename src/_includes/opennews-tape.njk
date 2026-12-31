@@ -1,0 +1,9 @@
+{# The ticker: figures from the "tape" lines of approved OpenNews briefs. Needs opennews/ticker/scrolling-content.min.js and opennews/ticker.js in the page's scripts. #}
+{% if opennews.tape.length %}
+<div class="on-tape" role="region" aria-label="OpenNews figures" data-pagefind-ignore>
+ <a class="on-tape-n" href="/opennews/">OpenNews</a>
+ <scrolling-content speed="42" fade="28px"><scrolling-track><scrolling-item>
+{%- for t in opennews.tape %}<a href="{{ t.url }}"{% if t.until %} data-until="{{ t.until }}"{% endif %}>{{ t.label }} <b>{{ t.value }}</b>{% if t.change %} <i{% if t.way %} class="{{ t.way }}"{% endif %}>{% if t.way %}<svg viewBox="0 0 10 9" aria-hidden="true"><path d="M5 0l5 9H0z"/></svg>{{ t.way }} {% endif %}{{ t.change }}</i>{% endif %}</a>{% endfor %}</scrolling-item></scrolling-track></scrolling-content>
+ <button type="button" class="on-tape-b" hidden>Pause</button>
+</div>
+{% endif %}

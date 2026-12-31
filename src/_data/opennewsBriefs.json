@@ -55,10 +55,17 @@
    ]
   },
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "Brimstone’s federal cement award",
+    "value": "$189 million",
+    "change": "reinstated"
+   }
+  ]
  },
  {
   "id": "ON-2026-002",
@@ -103,10 +110,16 @@
    }
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "UK recycled-cement trial mix, as reported",
+    "value": "155 kg CO₂ per m³"
+   }
+  ]
  },
  {
   "id": "ON-2026-003",
@@ -139,10 +152,17 @@
    }
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "Metaline Falls permit comments",
+    "value": "close January 15",
+    "until": "2027-01-15"
+   }
+  ]
  },
  {
   "id": "ON-2026-004",
@@ -200,10 +220,18 @@
    ]
   },
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "Coal ash in U.S. concrete, 2025",
+    "value": "16.3M short tons",
+    "change": "from 15M in 2024",
+    "way": "up"
+   }
+  ]
  },
  {
   "id": "ON-2026-005",
@@ -253,10 +281,17 @@
    }
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "Lower-carbon building code study",
+    "value": "$280,000",
+    "change": "second phase"
+   }
+  ]
  },
  {
   "id": "ON-2026-006",
@@ -293,10 +328,16 @@
    }
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "Oregon pozzolan rights, agreed price",
+    "value": "$4.3 million"
+   }
+  ]
  },
  {
   "id": "ON-2026-007",
@@ -352,10 +393,18 @@
    ]
   },
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "South Dakota State concrete students",
+    "value": "more than 60",
+    "change": "from two in 2021",
+    "way": "up"
+   }
+  ]
  },
  {
   "id": "ON-2026-008",
@@ -396,10 +445,22 @@
    }
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T13:27:24-08:00"
   },
-  "published": "2026-12-31T13:35:00-08:00"
+  "published": "2026-12-31T13:35:00-08:00",
+  "tape": [
+   {
+    "label": "U.S. cement shipped, January to August",
+    "value": "69.6M metric tons",
+    "change": "4.3%",
+    "way": "up"
+   },
+   {
+    "label": "Type IL share of blended cement",
+    "value": "94%"
+   }
+  ]
  },
  {
   "id": "ON-2026-009",
@@ -437,7 +498,7 @@
    "annenberg-crossing"
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T14:45:23-08:00"
   },
   "published": "2026-12-31T14:50:00-08:00"
@@ -486,7 +547,7 @@
    "buchanan-street-mall"
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T14:45:23-08:00"
   },
   "published": "2026-12-31T14:50:00-08:00"
@@ -529,7 +590,7 @@
    "sweetcrete-pocatello"
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T14:45:23-08:00"
   },
   "published": "2026-12-31T14:50:00-08:00"
@@ -571,7 +632,7 @@
    "sweetwater-shoreline"
   ],
   "approved": {
-   "by": "Kevin Vaughn",
+   "by": "Kevin",
    "at": "2026-12-31T14:45:23-08:00"
   },
   "published": "2026-12-31T14:50:00-08:00"
