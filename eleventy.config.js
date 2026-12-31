@@ -18,6 +18,8 @@ module.exports = config => {
   config.addWatchTarget('src/js');
   /* the haul-distance chart as it stands before anyone moves the slider, so the page has it without JavaScript */
   config.addShortcode('haulChart', () => require('./why-scene/haul.js').chart({ w: 800, h: 448, miles: 15 }).svg);
+  /* the steps of Architecture 2030's embodied carbon challenge on /open-specs/, drawn to scale */
+  config.addAsyncShortcode('goalChart', () => require('./tools/goal-chart.js')());
   config.addFilter('specWord', n => ({ 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen' })[n] || String(n));
   config.addFilter('sectionRow', url => sectionRow(url));
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
