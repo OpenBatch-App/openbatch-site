@@ -18,10 +18,10 @@ export const stand=(id,x,o={})=>{const d=FIG[id].d;pose(id,{hip:[x,311],lean:2*d
 export const feet=(x,go=1,step=46)=>{const foot=o=>{const p=((x/(2*step)+o)%1+1)%1,q=(p-.5)*2;return p<.5?[step*(.5-2*p),0]:[step*(ease(q)-.5),-9*Math.sin(Math.PI*q)]};
  const a=foot(0),b=foot(.5);return{ff:[mix(12,a[0],go),a[1]*go],fb:[mix(-11,b[0],go),b[1]*go-2]}};
 
-/* ---------- land ---------- */
+/* ---------- land. The sky's clouds, the peaks, the hills and the distant trees are groups of their own (ld-cl, ld-pk, ld-hl, ld-md), so a camera can hold them back ---------- */
 export function land(W,seed,trees=[],y0=-120){const{rnd,rr}=random(seed),n=Math.ceil((W+600)/600);
- return`<path d="M-300 ${y0}H${W+300}V340H-300z" fill="url(#hs-sky)"/><circle cx="${f(W*.2)}" cy="150" r="200" fill="url(#hs-sun)"/>${times(n+1,i=>K.cloud(-120+i*430,[66,108,52,92][i%4],[1.1,.8,1.2,.9][i%4]))}${times(n,i=>`<g transform="translate(${i*600-300} 26)">${K.peaks}</g>`)}
-${times(Math.ceil((W+400)/K.hillP),i=>`<g transform="translate(${f(i*K.hillP-160)} 18)">${K.hills}</g>`)}${times(Math.ceil((W+400)/K.midP),i=>`<g transform="translate(${f(i*K.midP-200)} 14)">${K.midBase}${K.mids.map(m=>m[1]).join('')}</g>`)}
+ return`<path d="M-300 ${y0}H${W+300}V340H-300z" fill="url(#hs-sky)"/><circle cx="${f(W*.2)}" cy="150" r="200" fill="url(#hs-sun)"/><g class="ld-cl">${times(n+1,i=>K.cloud(-120+i*430,[66,108,52,92][i%4],[1.1,.8,1.2,.9][i%4]))}</g><g class="ld-pk">${times(n,i=>`<g transform="translate(${i*600-300} 26)">${K.peaks}</g>`)}</g>
+<g class="ld-hl">${times(Math.ceil((W+400)/K.hillP),i=>`<g transform="translate(${f(i*K.hillP-160)} 18)">${K.hills}</g>`)}</g><g class="ld-md">${times(Math.ceil((W+400)/K.midP),i=>`<g transform="translate(${f(i*K.midP-200)} 14)">${K.midBase}${K.mids.map(m=>m[1]).join('')}</g>`)}</g>
 <path d="M-300 322H${W+300}V760H-300z" fill="url(#hs-gnd)"/>${times(Math.round(W/5),()=>{const y=rr(338,424),r=rr(.7,1.9)*(y-300)/90;return`<ellipse cx="${f(rr(-100,W+100))}" cy="${f(y)}" rx="${f(r*1.3)}" ry="${f(r*.7)}" fill="${['#6F6A5B','#D9D0B8','#8D8673','#EDE5CF'][Math.floor(rnd()*4)]}" opacity=".75"/>`})}
 ${trees.map(([x,h],i)=>fir(x,325,h,i)).join('')}`}
 export const fir=(x,y,h,i)=>`<g transform="translate(${x} ${y})">${K.firArt(h,i%2?['#5F8A6B','#35594A']:['#527E63','#2D4F42'])}</g>`;
