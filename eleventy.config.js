@@ -31,6 +31,7 @@ module.exports = config => {
   config.on('eleventy.after', async ({ dir }) => {
     const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
     for (const f of ['map.js', 'community.js', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
+    for (const f of fs.readdirSync('map/aerial').sort()) hash.update(fs.readFileSync(`map/aerial/${f}`));
     hash.update(fs.readFileSync('src/js/form.js'));
     /* the OpenNews briefs about each project, so the map can link to them */
     const news = JSON.stringify(onMap((await require('./src/_data/opennews.js')()).all));
