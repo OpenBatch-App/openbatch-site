@@ -151,19 +151,20 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
  </div></div>
 </section>
 
-{# What a visitor can use today and what is still planned. When something is released, move its line from the second list to the first. #}
+{# What a visitor can use today and what is still planned. When something is released, move its line from the second list to the first,
+   and its drawing in yard/ready.js, which draws the road across both lists. The lists read on their own without it. #}
 <section class="band av" id="available" aria-labelledby="h-av">
  <div class="in">
   <div class="head"><h2 id="h-av">What’s available now, and what’s planned</h2><p class="lede">Here’s what you can use today, and what we’re building next.</p></div>
-  <div class="av-two">
-   <div class="av-now"><h3>Available now</h3><ul>
+  <div class="av-two yn" data-yard="ready">
+   <div class="av-now"><h3>Available now</h3><div class="yn-view" aria-hidden="true"><svg preserveAspectRatio="xMidYMax slice" focusable="false"></svg></div><ul>
     <li><a href="/field/"><b>Results from our first project</b><span>What was placed at Point Edwards, what was tested and what we’re still checking.</span></a></li>
     <li><a href="/get-involved/#offer"><b>Field trial proposals</b><span>Put forward a project, a roadway or a material. We’ll talk through whether it fits a trial.</span></a></li>
     <li><a href="/research/"><b>Open research</b><span>Open questions, binder profiles, project records and their sources.</span></a></li>
     <li><a href="/tools/"><b>Free tools and lessons</b><span>Find a company, an event, a term or a carbon declaration, or learn the basics.</span></a></li>
     <li><a href="/speaking/#invite"><b>Talks for your team</b><span>Invite David Landrey to share what the crew learned.</span></a></li>
    </ul></div>
-   <div class="av-plan"><h3>Planned</h3><ul>
+   <div class="av-plan"><h3>Planned</h3><div class="yn-view" aria-hidden="true"><svg preserveAspectRatio="xMidYMax slice" focusable="false"></svg></div><ul>
     <li><a href="/field/#phase2"><b>Phase II, a cold-weather trial</b><i>Planned</i><span>Ready-mix delivery and protected curing, to learn how the concrete handles in the cold.</span></a></li>
     <li><a href="/roadways/#next"><b>The next low-carbon roadway</b><i>Seeking partners</i><span>We’re looking for owners and road builders to help place it.</span></a></li>
     <li><a href="/in-development/#field-record"><b>Field Record app</b><i>Demo open</i><span>A demo with sample data is open to try. The app is still being built.</span></a></li>

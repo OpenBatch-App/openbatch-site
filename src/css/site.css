@@ -2434,6 +2434,19 @@ main:has(.oo-stage){overflow-anchor:none}
 @media(min-width:861px){.av li a{min-height:78px;align-content:start}}
 @media(max-width:860px){.av-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.av li a{grid-template-columns:minmax(0,1fr)}.av li i{justify-self:start;order:3;margin-top:4px}}
+/* The road across both lists (yard/ready.js): finished concrete on the left, the same road as a drawing on the right */
+.yn>div{position:relative;overflow:hidden;padding-top:0}.yn>div>ul{margin-top:10px}.yn li:first-child{border-top:0}
+.yn-view{position:relative;aspect-ratio:2;margin-inline:calc(-1*clamp(20px,2.4vw,32px));--pp:#F1F4EC;--pl:#2F665C;background:var(--pp) linear-gradient(color-mix(in srgb,var(--pl) 12%,transparent) 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(color-mix(in srgb,var(--pl) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pl) 12%,transparent) 1px,transparent 1px)}.yn-view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.av-plan .yn-view{--pp:light-dark(#F1F4EC,#1F302C);--pl:light-dark(#2F665C,#A9D2C8)}
+.av .yn h3{position:absolute;z-index:1;top:clamp(16px,1.8vw,24px);margin:0;font-size:clamp(24px,2.2vw,30px);line-height:1.2;pointer-events:none}.av-now h3{color:#123B32}
+.yn-bp *{fill:var(--pp)!important;stroke:var(--pl)!important;stroke-width:1.3px!important;vector-effect:non-scaling-stroke}.yn-bp [fill=none]{fill:none!important}.yn-bp [opacity]{display:none}.yn-bp text{fill:var(--pl)!important;stroke:none!important}
+.yn-bp .yn-real *{fill:revert-layer!important}
+.yn-tag{font:700 21px "Noto Sans","Noto Sans Fallback",Arial,sans-serif;fill:#123B32}.yn-tag.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+.av .yn li a.on b{text-decoration:underline;text-underline-offset:3px}
+.yd-off .yn-view,.yn.yd-off .yn-view{display:none}.yn.yd-off h3{position:static;padding-top:24px}@media(scripting:none){.yn-view{display:none}.av .yn h3{position:static;padding-top:24px}}
+@media(min-width:861px){.yn{gap:0}.yn .av-now{border-radius:12px 0 0 12px;border-right:0}.yn .av-plan{border-radius:0 12px 12px 0;border-left:0}}
+@media(max-width:560px){.yn-tag{font-size:28px}}
+@media print{.yn-view{display:none}.av .yn h3{position:static;padding-top:24px}}
 .hero .hp h1{font-size:clamp(28px,8.5vw,48px)}@media(min-width:1001px){.hero .hp h1{font-size:clamp(40px,4.1vw,62px)}}
 /* The point of an animation, written above it so nobody has to watch to get it */
 .tk{display:flex;gap:6px 14px;align-items:baseline;margin:24px 0 18px;padding:0;max-width:none;font-size:18px;line-height:1.5;color:inherit}.tk>b{flex:none;font-size:14px;line-height:1.2;padding:5px 9px;border-radius:5px;background:var(--lime);color:#123B32}.tk>span{max-width:112ch;font-weight:600;text-wrap:balance}.tk a{color:inherit;font-weight:600}
