@@ -12,9 +12,9 @@
     "links": [
     ["OpenBinder", "/research/binders/", "What holds concrete together"], ["OpenSCM", "/open-scm/", "Take a cement replacement to the field"], ["OpenMaterials", "/open-materials/", "Propose any other material"], ["Production technology", "/products/", "On-site mixing and ready-mix"], ["In development", "/in-development/", "What we’re working on next"] ] },
   { "name": "OpenTools", "url": "/tools/",
-    "row": [["All tools", "/tools/"], ["OpenMap", "/map/"], ["OpenCalendar", "/calendar/"], ["OpenTerms", "/terms/"], ["EPD Assist", "/epd-assist/"], ["OpenWidgets", "/widgets/"]],
+    "row": [["All tools", "/tools/"], ["OpenMap", "/map/"], ["OpenCalendar", "/calendar/"], ["OpenTerms", "/terms/"], ["EPD Assist", "/epd-assist/"], ["OpenSpecs", "/open-specs/"], ["OpenWidgets", "/widgets/"]],
     "links": [
-    ["OpenMap", "/map/", "Find, fix or add a company"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerms", "/terms/", "Look up or add a term"], ["OpenBatch EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"], ["OpenWidgets", "/widgets/", "Small tools for your phone"], ["CarbonLab calculators", "/carbonlab/#water", "Water, LEED route and carbon break-even"] ] },
+    ["OpenMap", "/map/", "Find, fix or add a company"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerms", "/terms/", "Look up or add a term"], ["OpenBatch EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"], ["OpenSpecs", "/open-specs/", "Update or start a concrete specification"], ["OpenWidgets", "/widgets/", "Small tools for your phone"], ["CarbonLab calculators", "/carbonlab/#water", "Water, LEED route and carbon break-even"] ] },
   { "name": "Learn", "url": "/onboarding/",
     "row": [["Onboarding", "/onboarding/"], ["Employer Resources", "/onboarding/employers/"], ["Talks with David", "/speaking/"], ["OpenVideo", "/videos/"], ["The film", "/film/"]],
     "links": [
