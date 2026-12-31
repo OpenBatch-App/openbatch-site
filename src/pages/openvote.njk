@@ -58,20 +58,21 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "openvote/scene.js", "yard/
 </section>
 
 <section class="band" id="how" aria-labelledby="h-ov-how">
- <div class="in two">
-  <div>
-   <h2 id="h-ov-how">What happens to your answer</h2>
-   <ol class="ob-process">
-    <li><h3>We ask</h3><p>One question with up to four choices, open for about a week on our LinkedIn page.</p></li>
-    <li><h3>We listen</h3><p>We count the votes and read the comments, including the ones that disagree with us.</p></li>
-    <li><h3>We publish</h3><p>The exact question, the totals and what people said go on this page, even when we don’t like the answer.</p></li>
-    <li><h3>We point to what’s missing</h3><p>Each result ends with what still needs research. Some answers may become <a href="/research/questions/">research questions</a>.</p></li>
-   </ol>
-  </div>
-  <div class="ob-boxes">
-   <div class="ob-summary"><div><h3>What a result means</h3><p>It speaks for the people who answered, not for everyone in concrete. It shows what is worth looking into. It never proves that a material works or approves one.</p></div></div>
-   <div class="ob-summary"><div><h3>Not on LinkedIn?</h3><p>Many crews aren’t, and we want to hear from them. <a href="/get-involved/?for=openvote#join">Write to us</a> instead. We read written answers with the comments and don’t add them to the vote count.</p></div></div>
-   <div class="ob-summary"><div><h3>Who can see your vote</h3><p>LinkedIn votes aren’t anonymous. The people who run our page can see how each member voted. We publish totals only, and ask before we quote anyone.</p></div></div>
+ <!-- The pictures are yard/answer.js, loaded by yard/load.js when this section comes near. The words stand on their own. -->
+ <div class="in an" data-yard="answer">
+  <div class="an-h"><h2 id="h-ov-how">What happens to your answer</h2><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+  <ol class="an-steps">
+   {% for s in [
+    ["We ask", "One question with up to four choices, open for about a week on our LinkedIn page."],
+    ["We listen", "We count the votes and read the comments, including the ones that disagree with us."],
+    ["We publish", "The exact question, the totals and what people said go on this page, even when we don’t like the answer."],
+    ["We point to what’s missing", "Each result ends with what still needs research. Some answers may become <a href=\"/research/questions/\">research questions</a>."]
+   ] %}<li><div class="an-pic" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice"></svg><svg preserveAspectRatio="xMidYMid slice"></svg>{% if loop.first %}<i class="ob-mark"></i>{% endif %}</div><h3><span>{{ s[0] }}</span></h3><p>{{ s[1] | safe }}</p></li>
+   {% endfor %}</ol>
+  <div class="ob-boxes an-notes">
+   <div class="ob-summary"><svg data-note="means" viewBox="0 0 132 96" aria-hidden="true"></svg><div><h3>What a result means</h3><p>It speaks for the people who answered, not for everyone in concrete. It shows what is worth looking into. It never proves that a material works or approves one.</p></div></div>
+   <div class="ob-summary"><svg data-note="write" viewBox="0 0 132 96" aria-hidden="true"></svg><div><h3>Not on LinkedIn?</h3><p>Many crews aren’t, and we want to hear from them. <a href="/get-involved/?for=openvote#join">Write to us</a> instead. We read written answers with the comments and don’t add them to the vote count.</p></div></div>
+   <div class="ob-summary"><svg data-note="total" viewBox="0 0 132 96" aria-hidden="true"></svg><div><h3>Who can see your vote</h3><p>LinkedIn votes aren’t anonymous. The people who run our page can see how each member voted. We publish totals only, and ask before we quote anyone.</p></div></div>
   </div>
  </div>
 </section>
