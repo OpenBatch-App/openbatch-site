@@ -25,9 +25,9 @@ const tag = (x, y, s, r, cord = '') => `${cord ? L(cord, '#8A5A2E', 2.6) : ''}${
 const LEATHER = ['#DDB873', '#B58E4B', '#8E6C36'], NITRILE = ['#5FA3A8', '#3F7F86', '#2B626A'], SKINS = { deep: ['#8A5A3C', '#6A4229', '#A9744F', '#C99B77'], mid: ['#C08B65', '#A06C49', '#D6A680', '#EBC7A6'] };
 /* a hand closed over a handle that lies across it; the arm leaves at the bottom */
 const fist = (c, cuff, arm) => {
-  const fin = (x, w, top, len) => { const d = `M${x} ${top + w * .5}Q${x} ${top} ${x + w / 2} ${top}T${x + w} ${top + w * .5}V${top + len}H${x}z`; return P(d, c[0]) + P(`M${x + w * .66} ${top + 3}Q${x + w} ${top + 3} ${x + w} ${top + w * .5}V${top + len}H${x + w * .72}z`, c[1]) + L(`M${x + 6} ${top + len * .47}q${w / 2 - 6} 6 ${w - 12} 0`, c[2], 1.8, 'opacity=".7"') + L(d.replace(/H\S+z$/, ''), c[2], 1.8, 'opacity=".6"') };
+  const fin = (x, w, top, len) => { const d = `M${x} ${top + w * .5}Q${x} ${top} ${x + w / 2} ${top}T${x + w} ${top + w * .5}V${top + len}H${x}z`; return P(d, c[0]) + P(`M${x + w * .68} ${top + 3}Q${x + w} ${top + 3} ${x + w} ${top + w * .5}V${top + len + 12}Q${x + w * .8} ${top + len * .7} ${x + w * .68} ${top + 3}z`, c[1]) + L(`M${x + 6} ${top + len * .47}q${w / 2 - 6} 6 ${w - 12} 0`, c[2], 1.8, 'opacity=".7"') + L(`M${x} ${top + len - 8}V${top + w * .5}Q${x} ${top} ${x + w / 2} ${top}T${x + w} ${top + w * .5}V${top + len - 8}`, c[2], 1.8, 'opacity=".6"') };
   return `${shade('M-74 20C-78 120 -70 200 -96 520H132C104 200 92 120 78 20z', 16, 14, .26)}${P('M-62 170C-66 260 -84 330 -104 560H136C108 330 88 260 82 170z', arm[0])}${P('M42 170C52 260 62 340 78 560H136C108 330 88 260 82 170z', arm[1])}
-  ${P('M-86 14C-92 58 -76 104 -58 146Q12 160 78 146C88 104 92 60 86 14z', c[0])}${P('M50 14C56 62 48 110 40 154Q62 150 78 146C88 104 92 60 86 14z', c[1])}${L('M-34 58Q-30 92 -20 118M4 60Q6 92 10 120M42 56Q40 90 36 116', c[1], 3, 'opacity=".8"')}
+  ${P('M-82 10C-84 58 -74 104 -58 146Q12 160 78 146C84 104 84 60 82 10z', c[0])}${P('M82 34C82 74 68 118 50 153Q66 150 78 146C84 108 84 70 82 34z', c[1])}${L('M-34 58Q-30 92 -20 118M4 60Q6 92 10 120M42 56Q40 90 36 116', c[1], 3, 'opacity=".8"')}
   ${P('M-62 140Q10 156 82 140L90 192Q12 210 -72 192z', cuff[0])}${P('M46 151Q68 148 82 140L90 192Q70 200 50 202z', cuff[1])}
   ${fin(-82, 40, -42, 82)}${fin(-42, 42, -50, 90)}${fin(0, 42, -48, 88)}${fin(42, 40, -38, 78)}${P('M-80 78C-104 74 -122 50 -128 26Q-130 8 -114 8Q-102 8 -96 22C-90 38 -76 44 -66 50z', c[0])}${P('M-80 78C-104 74 -122 50 -128 26C-114 46 -92 60 -68 64z', c[1])}`;
 };
@@ -37,12 +37,28 @@ const writing = (c, sleeve, pen) => `<g transform="translate(-8 -66.500)">${P('M
  <g transform="rotate(-38 28 66)">${R(26, 57, 124, 19, pen[0], 4)}${R(26, 69, 124, 7, pen[1], 3)}${P('M28 58L14 62V71L28 75z', INK)}${P('M14 62.500L7 65V69L14 70.500z', pen[0])}${R(120, 57, 30, 19, INK, 4)}</g>
  ${P('M156 48C130 40 104 44 92 56C78 70 84 84 74 100C70 112 82 118 92 110L104 98C108 120 122 142 154 150z', c[0])}${P('M154 150C122 142 108 120 104 98C120 118 140 124 156 124z', c[1])}
  ${P('M156 50C128 32 92 26 66 46Q54 56 62 64Q70 70 82 62C94 56 104 62 112 72z', c[2])}${P('M66 46Q54 56 62 64Q66 66 70 60Q66 54 74 47z', c[3])}${L('M82 62C94 56 104 62 112 72M92 110Q98 104 104 98', c[1], 2.2)}${P('M112 116C96 122 82 126 76 138Q74 150 88 148C108 146 126 148 142 146z', c[1])}</g>`;
-/* a hand holding something round by its rim; the middle of the thing is at 0 0 with radius 52, and the arm leaves to the lower right */
-const holding = (c, cuff, arm) => { const cap = (x0, y0, x1, y1, w) => L(`M${x0} ${y0}L${x1} ${y1}`, c[2], w + 3) + L(`M${x0} ${y0}L${x1} ${y1}`, c[0], w) + L(`M${mix(x0, x1, .12) - w * .2} ${mix(y0, y1, .12) - w * .22}L${mix(x0, x1, .7) - w * .2} ${mix(y0, y1, .7) - w * .22}`, '#fff', w * .16, 'opacity=".35"');
-  return `${shade('M34 -22L118 10L420 250L330 400L60 116L10 62z', 9, 13, .26)}${P('M150 74L520 340L400 500L92 150z', arm[0])}${P('M120 116L460 420L400 500L92 150z', arm[1])}
-  ${P('M66 -16C110 -12 150 30 168 74L104 156C66 134 30 96 28 62z', c[0])}${P('M42 84C70 106 100 118 130 122L104 156C66 134 36 104 28 66z', c[1])}
-  ${cap(24, -40, 96, 6, 23)}${cap(42, -17, 108, 30, 24)}${cap(46, 7, 104, 50, 23)}${cap(40, 28, 92, 68, 20)}${cap(-12, 50, 66, 96, 25)}
-  ${P('M176 58L200 78L112 178L86 156z', cuff[0])}${P('M150 122L166 124L112 178L86 156L100 142z', cuff[1])}` };
+/* a right hand from above, resting its fingertips on something round; the middle of the thing is at 0 0 with radius 52.
+   Drawn with the arm leaving to the right, then turned toward the lower right. Each finger is a curve that narrows to its tip */
+const holding = (c, cuff, arm) => {
+  const finger = (pts, w0, w1, joints) => {
+    const [a, m, b] = pts, at2 = t => [0, 1].map(k => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * m[k] + t * t * b[k]), n = 14, up = [], dn = [];
+    const edge = (t, s) => { const p = at2(t), q = at2(Math.min(1, t + .01)), o = at2(Math.max(0, t - .01)), l = Math.hypot(q[0] - o[0], q[1] - o[1]), w = mix(w0, w1, t) / 2 * (1 + .05 * joints.reduce((v, j) => v + Math.exp(-(((t - j) / .07) ** 2)), 0)); return [p[0] - (q[1] - o[1]) / l * w * s, p[1] + (q[0] - o[0]) / l * w * s] };
+    for (let i = 0; i <= n; i++) { up.push(edge(i / n, 1)); dn.push(edge(i / n, -1)) }
+    const xy = p => p.map(f).join(' '), r = f(w1 / 2), line = l => l.map(xy).join('L'), d = `M${line(up)}A${r} ${r} 0 0 0 ${xy(dn[n])}L${line([...dn].reverse().slice(1))}`;
+    const mid = i => [mix(up[i][0], dn[i][0], .34), mix(up[i][1], dn[i][1], .34)];
+    return `${P(d + 'z', c[0])}${P(`M${line(up)}L${line(up.map((_, i) => mid(i)).reverse())}z`, c[1], 'opacity=".55"')}${L(d, c[2], 1.7, 'opacity=".75"')}
+     ${L(`M${line(dn.slice(3, n).map((p, i) => [mix(p[0], up[i + 3][0], .26), mix(p[1], up[i + 3][1], .26)]))}`, '#fff', 2.2, 'opacity=".24"')}${joints.map(j => { const u = edge(j, .5), v = edge(j, -.42), p = at2(j + .05); return L(`M${xy(u)}Q${xy(p)} ${xy(v)}`, c[2], 1.6, 'opacity=".5"') }).join('')}`;
+  };
+  const back = 'M122 -44C112 -40 108 -30 108 -20C104 -8 103 6 106 18C106 32 110 42 118 42C128 50 134 58 146 64C164 70 184 58 198 44C206 37 214 33 224 32V-30C206 -31 192 -36 176 -42C158 -49 138 -50 122 -44z';
+  const thumb = finger([[166, 44], [130, 76], [84, 62]], 34, 24, [.66]);
+  const four = finger([[134, -30], [96, -45], [64, -41]], 25, 18.5, [.62]) + finger([[128, -12], [78, -25], [36, -20]], 27, 20.5, [.56]) + finger([[130, 28], [82, 36], [38, 28]], 28, 21.5, [.56]) + finger([[128, 8], [72, 5], [26, 4]], 28, 21.5, [.56]);
+  return `<g transform="rotate(17) scale(.88)">${shade('M36 -34Q120 -62 224 -34L460 -50V60L224 36Q190 76 140 74Q104 78 84 66Q30 30 36 -34z', 13, 6, .26)}
+   ${P('M236 -44L470 -60V66L236 46z', arm[0])}${P('M236 14L470 20V66L236 46z', arm[1])}${P('M236 -46Q246 0 236 48L250 49Q260 0 250 -47z', arm[1], 'opacity=".7"')}
+   ${thumb}${four}${P(back, c[0])}${P('M140 60C162 58 180 40 196 26C206 17 214 14 224 14V32C214 33 206 37 198 44C184 58 164 70 146 64z', c[1], 'opacity=".7"')}
+   ${L('M122 -44C138 -50 158 -49 176 -42C192 -36 206 -31 224 -30M224 32C214 33 206 37 198 44C190 52 180 59 170 63M118 42C124 47 129 53 135 58', c[2], 1.7, 'opacity=".75"')}${L('M122 -34Q146 -30 172 -20M118 -13Q146 -11 174 -7M118 9Q146 9 174 6', c[1], 2.4, 'opacity=".6"')}
+   ${[[124, -32], [117, -12], [115, 9], [119, 30]].map(([x, y]) => L(`M${x + 2} ${y + 6}q6 4 13 1`, c[1], 1.8, 'opacity=".7"')).join('')}
+   ${P('M218 -36Q226 0 218 38L240 41Q249 0 240 -39z', cuff[0])}${P('M223 14Q222 28 218 38L240 41Q244 28 245 14z', cuff[1])}${L('M240 -39Q249 0 240 41', c[2], 3)}${L('M225 -36Q232 0 225 38', c[2], 1.4, 'opacity=".6"')}</g>`;
+};
 
 /* ---------- 1. Material makers: a scoop of something new goes on the balance ---------- */
 function makers() {
