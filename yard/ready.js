@@ -2,10 +2,10 @@
    what is planned is the same road carried on as a drawing. When the section comes on screen a mason floats the road from left to right and
    the drawing turns real behind the blade, up to the join. It plays once and stops there, because the planned half stays a drawing.
    Pointing at a line in either list, or tabbing to it, moves the thing it names; the things are links to the same places.
-   When something is released, move its line in src/pages/home.html, and its drawing from PLAN to NOW here, in the same order.
+   When something is released, move its line in src/pages/home.html, and its drawing from PLAN to NOW here, in the same order; MIDS holds where each one stands.
    Illustration only: no real people and no results. The phone alone is in colour among the plans, because its demo is open. */
 import{K,G,FIG,figure,pose,TAU,GY,INK,LIME,f,mix,clamp,ease,span,times,at,words,own,defs,find,people,land,turf,fir,truck,roll,floatArt,reduce,clock,tween}from'./kit.js';
-const W=800,TOP=82,H=400,A=window.__obArt,MID=[84,242,400,558,716],SHOWS=8.2;
+const W=800,TOP=82,H=400,A=window.__obArt,MIDS=[[84,242,400,558,716],[100,300,500,700]],SHOWS=8.2;
 const box=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`,line=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
 
 /* ---------- available now: each thing stands on 0 0 and is at most 150 wide ---------- */
@@ -26,15 +26,14 @@ const cold=`<g transform="translate(9 -34) scale(.33)">${mixer}</g><path d="M-70
 const road=`<path d="M-74 0L-6 -108H8L70 0z" fill="#C6CDC7"/>${line('M0 -6V-24M0 -40V-54M1 -68V-78M1 -90V-97','#fff',4)}${[[-58,0,1],[54,0,1],[-36,-44,.62],[35,-44,.62]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 -34H4L12 -3H-12z" fill="#D8694A"/><path d="M-7 -22H7L9 -13H-9z" fill="#fff"/><path d="M-16 -4H16V1H-16z" fill="#B24E33"/></g>`).join('')}
 ${box(-3,-134,6,30,'#6C4A33')}<path d="M-56 -178H56V-134H-56z" fill="#fff"/>${words(0,-150,18,'Your road',INK,1)}`;
 const phone=`${box(-46,-178,92,180,'#1B2825','rx="15"')}<g class="yn-real">${box(-39,-168,78,158,'#FDFCF6','rx="8"')}<path d="M-39 -160Q-39 -168 -31 -168H31Q39 -168 39 -160V-142H-39z" fill="${INK}"/>${words(0,-150,11.5,'Field Record','#fff',1)}${times(4,i=>`${box(-31,-133+i*23,62,17,'#E8EEE6','rx="3"')}<g id="hs-ck${i}"><circle cx="-21" cy="${-124.500+i*23}" r="5.4" fill="#2F665C"/>${line(`M-23.600 ${-124.500+i*23}l2 2.200l3.600 -4.400`,'#fff',1.5)}</g>${line(`M-10 ${-124.500+i*23}h${[30,22,34,18][i]}`,'#8FA097',3)}`)}${box(-31,-36,62,18,LIME,'rx="9"')}</g>`;
-const plant=`<g transform="translate(-33 0) scale(.52)">${K.plant(0)}</g>`;
 const pail=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${line('M-19 -40Q0 -76 19 -40','#59645F',2)}<path d="M-20 -42H20L16 0H-16z" fill="#fff"/><path d="M-22 -47H22V-40H-22z" fill="#2F665C"/><path d="M-18.500 -29H18.500L17 -11H-17z" fill="#2F665C"/></g>`;
 const premix=`<g transform="translate(-26 0) scale(1.08)">${K.sack(-50,0)}</g>${pail(38,2,.92)}${pail(64,8,.74)}`;
-const PLAN=[cold,road,phone,plant,premix],TAGS=[['Results','Trials','Research','Tools','Talks'],['Phase II','Next road','App','Plant','Premix']];
+const PLAN=[cold,road,phone,premix],TAGS=[['Results','Trials','Research','Tools','Talks'],['Phase II','Next road','App','Premix']];
 
 /* ---------- the road: its top, its near face with each name set into it, and the ground around it ---------- */
-const strip=(i,plan)=>`<path d="M-10 432L-10 410H${W+10}V432z" fill="#CDD3CC"/><path d="M-10 432H${W+10}V490H-10z" fill="#AEB6AF"/><path d="M-10 432H${W+10}" stroke="#F1F3EE" stroke-width="2.500"/>${MID.slice(1).map((x,j)=>`<path d="M${(x+MID[j])/2} 410V490" stroke="#8F9A93" stroke-width="2"/>`).join('')}${TAGS[i].map((t,j)=>`<text class="yn-tag" data-j="${j}" x="${MID[j]}" y="460" text-anchor="middle">${t}</text>`).join('')}`;
-const stand=(list,j0='')=>list.map((a,j)=>`<g transform="translate(${MID[j]} 408)"><g id="hs-ob${j0}${j}" class="yn-ob">${a}</g></g>`).join('');
-const hits=(list)=>list.map((href,j)=>`<a href="${href}" tabindex="-1" data-j="${j}"><rect x="${MID[j]-78}" y="190" width="156" height="286" fill="transparent"/></a>`).join('');
+const strip=i=>`<path d="M-10 432L-10 410H${W+10}V432z" fill="#CDD3CC"/><path d="M-10 432H${W+10}V490H-10z" fill="#AEB6AF"/><path d="M-10 432H${W+10}" stroke="#F1F3EE" stroke-width="2.500"/>${MIDS[i].slice(1).map((x,j)=>`<path d="M${(x+MIDS[i][j])/2} 410V490" stroke="#8F9A93" stroke-width="2"/>`).join('')}${TAGS[i].map((t,j)=>`<text class="yn-tag" data-j="${j}" x="${MIDS[i][j]}" y="460" text-anchor="middle">${t}</text>`).join('')}`;
+const stand=(list,i)=>list.map((a,j)=>`<g transform="translate(${MIDS[i][j]} 408)"><g id="hs-ob${j}" class="yn-ob">${a}</g></g>`).join('');
+const hits=(list,i)=>list.map((href,j)=>`<a href="${href}" tabindex="-1" data-j="${j}"><rect x="${MIDS[i][j]-78}" y="190" width="156" height="286" fill="transparent"/></a>`).join('');
 const TREE=[[24,104],[160,78],[322,96],[478,84],[636,108],[790,90]];
 
 export function start(root){
@@ -42,9 +41,9 @@ export function start(root){
  const crewed=`${figure('ya',-1,{skin:'s4',top:'lime',sleeve:'navy',pants:'denim',hat:1,cut:'long',hair:'#15100E'})}${figure('yb',-1,{skin:'s1',top:'navy',sleeve:'navy',pants:'khaki',hat:1,beard:1,hair:'#5A3B26'})}`;
  const drawn=(p,a)=>`<g class="yn-bp">${own(p,a)}</g>`,firs=t=>t.map(([x,h],i)=>fir(x,372,h,i)).join(''),ground='<path d="M-10 372H810" fill="none" stroke="#000"/>';
  /* the left half is there twice: the drawing underneath, and the finished one that the blade uncovers */
- svgs[0].innerHTML=`<defs>${defs('yn')}<clipPath id="yn-clip"><rect id="yn-cut" x="-10" y="0" width="0" height="500"/></clipPath></defs>${drawn('yo',firs(TREE)+ground+stand(NOW)+strip(0))}
-<g clip-path="url(#yn-clip)">${own('yn',`<g transform="translate(70 46)">${land(W,71,TREE.map(([x,h])=>[x-70,h]),10).replace(K.cloud(-120,66,1.1),'').replace(K.cloud(310,108,.8),'')}</g>${stand(NOW)}<g id="hs-ob4">${crewed}</g>${strip(0)}`)}</g><path id="yn-wet" d="M0 410V432" stroke="#8F9A93" stroke-width="3"/>${own('yn',`<g id="hs-fl"></g>${figure('yc',1,{skin:'s3',top:'lime',sleeve:'navy',pants:'pants',boots:'rubber',hat:1,glove:'glove',belt:1,hair:'#2A1C14'})}`)}${hits(rows[0].map(a=>a.getAttribute('href')))}`;
- svgs[1].innerHTML=`<defs>${defs('yp')}</defs>${drawn('yp',firs(TREE.slice(1,-1))+ground+stand(PLAN)+strip(1))}${hits(rows[1].map(a=>a.getAttribute('href')))}`;
+ svgs[0].innerHTML=`<defs>${defs('yn')}<clipPath id="yn-clip"><rect id="yn-cut" x="-10" y="0" width="0" height="500"/></clipPath></defs>${drawn('yo',firs(TREE)+ground+stand(NOW,0)+strip(0))}
+<g clip-path="url(#yn-clip)">${own('yn',`<g transform="translate(70 46)">${land(W,71,TREE.map(([x,h])=>[x-70,h]),10).replace(K.cloud(-120,66,1.1),'').replace(K.cloud(310,108,.8),'')}</g>${stand(NOW,0)}<g id="hs-ob4">${crewed}</g>${strip(0)}`)}</g><path id="yn-wet" d="M0 410V432" stroke="#8F9A93" stroke-width="3"/>${own('yn',`<g id="hs-fl"></g>${figure('yc',1,{skin:'s3',top:'lime',sleeve:'navy',pants:'pants',boots:'rubber',hat:1,glove:'glove',belt:1,hair:'#2A1C14'})}`)}${hits(rows[0].map(a=>a.getAttribute('href')),0)}`;
+ svgs[1].innerHTML=`<defs>${defs('yp')}</defs>${drawn('yp',firs(TREE.slice(1,-1))+ground+stand(PLAN,1)+strip(1))}${hits(rows[1].map(a=>a.getAttribute('href')),1)}`;
  const el=find(svgs[0],'yn'),pl=find(svgs[1],'yp');people(el,['ya','yb','yc']);roll('yp','p',0,0);
  for(const e of svgs)e.setAttribute('viewBox',`0 ${TOP} ${W} ${H}`);
 
