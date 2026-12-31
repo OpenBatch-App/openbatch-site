@@ -23,7 +23,7 @@ eleventyComputed:
    <h2>What to watch</h2><p>{{ a.watch }}</p>
    {% if a.disclosure %}<p class="on-dis"><b>Our connection.</b> {{ a.disclosure }}</p>{% endif %}
    {% if a.corrections.length %}<h2>Corrections</h2><ul>{% for c in a.corrections %}<li>{{ c.date }}: {{ c.what }}</li>{% endfor %}</ul>{% endif %}
-   <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Written by OpenBatch with AI tools. Approved by {{ a.approved.by }}. Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% endif %} <a href="/get-involved/?for=general#join">Send a correction</a></p>
+   <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% endif %} <a href="/get-involved/?for=general#join">Send a correction</a></p>
   </div>
   <aside aria-label="Sources and related pages">
    <h2>Read the original</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a><small>{{ s.publisher }}<br>{{ s.kindName }}, {{ s.day if s.published else "no date given" }}<br>We read it {{ s.checkedDay }}</small></li>{% endfor %}</ul>

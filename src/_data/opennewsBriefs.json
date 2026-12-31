@@ -1,1 +1,404 @@
-[]
+[
+ {
+  "id": "ON-2026-001",
+  "slug": "brimstone-doe-award-restored",
+  "title": "Brimstone says its $189 million federal cement award is back",
+  "summary": "The Energy Department award now supports a first plant near Reno making about 2,000 metric tons a year, far smaller than the 2024 plan.",
+  "desk": "cement",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-21",
+  "happened": "Brimstone announced that the U.S. Department of Energy has reinstated a $189 million award first made in 2024. The company makes cement and alumina from the same rock. It now plans a small first plant near Reno, Nevada, producing about 2,000 metric tons a year of cement, alumina and supplementary cementitious materials combined, nearly complete in late 2028. The plan in 2024 was for a plant of more than 100,000 metric tons.",
+  "matters": "A new cement has to be made in quantity before producers and engineers can test it properly. This plant would supply customers with material to qualify, but not enough to change regional supply.",
+  "unknown": "The announcement comes from the company. It says the larger second plant depends on the first one working, and it doesn’t name a site.",
+  "watch": "Construction dates near Reno, and which cement standard the first product is tested against.",
+  "sources": [
+   {
+    "publisher": "Brimstone, via Business Wire",
+    "title": "DOE restored $189M award",
+    "url": "https://www.businesswire.com/news/home/20261220860017/en/Brimstone-Announces-That-DOE-Restored-%24189M-Award-Backing-a-Faster-Cost-Effective-Path-to-U.S.-Made-Cement-and-Alumina",
+    "kind": "company",
+    "published": "2026-12-21",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Canary Media",
+    "title": "Trump DOE reinstates $189M award for clean cement startup",
+    "url": "https://www.canarymedia.com/articles/clean-industry/trump-doe-reinstates-brimstone-climate-award",
+    "kind": "reporting",
+    "published": "2026-12-21",
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "OpenBinder: what holds concrete together",
+    "url": "/research/binders/"
+   }
+  ],
+  "chart": {
+   "title": "The first plant is a fraction of the 2024 plan",
+   "unit": "Metric tons a year. The 2024 figure is cement only. The new one is cement, alumina and supplementary materials together.",
+   "source": "Canary Media, Brimstone",
+   "bars": [
+    {
+     "label": "2024 plan",
+     "value": 140000,
+     "text": "up to 140,000 tons"
+    },
+    {
+     "label": "First plant, late 2028",
+     "value": 2000,
+     "text": "about 2,000 tons"
+    }
+   ]
+  },
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-002",
+  "slug": "recycled-cement-site-trial",
+  "title": "Recycled cement goes through an ordinary ready-mix plant in a UK trial",
+  "summary": "Four companies pumped and finished structural concrete made partly with cement recovered from demolition waste and reheated in a steel furnace.",
+  "desk": "research",
+  "regions": [
+   "world"
+  ],
+  "date": "2026-12-18",
+  "happened": "Reclinker, CemBlend, Capital Concrete and Kilnbridge placed a demonstration structure using concrete that contains recycled cement. The old cement is recovered from demolition waste and reactivated in an electric arc furnace while steel is being recycled. It was blended with ordinary cement and slag. The partners say the concrete was batched, trucked, pumped and finished with normal equipment, and they report 155 kg of CO₂ per cubic meter for the C32/40 mix.",
+  "matters": "If a recycled binder runs through an existing silo and plant, a producer can try it without buying equipment. That removes one of the usual obstacles between a lab result and a pour.",
+  "unknown": "The partners say seven-day strength closely matched lab predictions, but they gave no strength values, no 28-day results and no share of recycled cement in the mix. “World first” is their description.",
+  "watch": "28-day and durability results, and the recycled share. The low carbon figure also reflects the slag in the mix.",
+  "sources": [
+   {
+    "publisher": "Reclinker",
+    "title": "World-first trial of recycled cement technology",
+    "url": "https://reclinker.com/2026/12/18/world-first-trial-of-recycled-cement-technology-demonstrated-in-full-scale-concrete-production",
+    "kind": "company",
+    "published": "2026-12-18",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Project Scotland",
+    "title": "“World-first” trial marks breakthrough in recycled cement ambitions",
+    "url": "https://projectscot.com/2026/12/world-first-trial-marks-breakthrough-in-recycled-cement-ambitions",
+    "kind": "reporting",
+    "published": "2026-12-21",
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "How we test a mix on the job",
+    "url": "/constructability/"
+   },
+   {
+    "name": "OpenSCM: slag cement and other replacements",
+    "url": "/open-scm/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-003",
+  "slug": "metaline-falls-cement-permit-comments",
+  "title": "Washington seeks comments on a permit at a closed cement kiln dust site",
+  "summary": "Ecology is taking comments through January 15, 2027 on a water discharge permit for Heidelberg Materials’ site in Metaline Falls.",
+  "desk": "cement",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-12-16",
+  "happened": "The Washington State Department of Ecology opened public comment on a draft permit for Heidelberg Materials US Cement’s closed cement kiln dust pile in Metaline Falls, in Pend Oreille County. Draft permit WA0045586 would renew permission to discharge treated groundwater to Sullivan Creek. Comments are open from December 16, 2026 through January 15, 2027.",
+  "matters": "Cement kiln dust is a by-product of making cement. A site can need water treatment and a permit long after a plant closes, which is part of the full cost of cement making.",
+  "unknown": "We read the public notice, not the full draft permit and fact sheet. The notice doesn’t say how the draft differs from the current permit.",
+  "watch": "The comment deadline, January 15, 2027 at 11:59 p.m. Pacific, and Ecology’s final decision.",
+  "sources": [
+   {
+    "publisher": "Washington State Department of Ecology",
+    "title": "Heidelberg Materials US Cement LLC draft permit",
+    "url": "https://ecology.wa.gov/events/wq/npdes-discharge-permit/heidelberg-materials-us-cement-llc-public-notice",
+    "kind": "official",
+    "published": "2026-12-16",
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "Find cement plants and producers on OpenMap",
+    "url": "/map/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-004",
+  "slug": "coal-ash-concrete-use-2025",
+  "title": "Concrete used nearly 9 percent more coal ash in 2025",
+  "summary": "The American Coal Ash Association counts 16.3 million tons in concrete, while the overall recycling rate slipped to 69 percent.",
+  "desk": "materials",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-15",
+  "happened": "Concrete, concrete products and grout used 16.3 million short tons of coal ash in 2025, up from 15 million in 2024, according to the American Coal Ash Association’s annual survey. Overall, 69 percent of the coal ash produced was put to use, down from 72 percent. The association also counted 31 projects that dig up and process previously disposed ash, with an estimated capacity near 7 million tons a year.",
+  "matters": "Fly ash replaces part of the cement in many mixes. Reclaimed ash could keep it available where power plants close, so producers may want to ask suppliers where their ash comes from.",
+  "unknown": "These are national totals estimated from survey answers. They don’t show price, quality or what is available near a particular plant.",
+  "watch": "How much reclaimed ash reaches the Northwest, and whether suppliers show it meets ASTM C618.",
+  "sources": [
+   {
+    "publisher": "American Coal Ash Association",
+    "title": "Coal ash used in concrete increased significantly in 2025 (PDF)",
+    "url": "https://acaa-usa.org/wp-content/uploads/2026/12/News-Release-Coal-Ash-Production-and-Use-2025.pdf",
+    "kind": "association",
+    "published": "2026-12-15",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "American Coal Ash Association",
+    "title": "2025 production and use survey (PDF)",
+    "url": "https://acaa-usa.org/wp-content/uploads/2026/12/ACAA-2025-CCP-Survey-Results.pdf",
+    "kind": "association",
+    "published": "2026-12",
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "OpenSCM: coal ash and other cement replacements",
+    "url": "/open-scm/"
+   }
+  ],
+  "chart": {
+   "title": "Coal ash used in concrete",
+   "unit": "Million short tons a year, in concrete, concrete products and grout.",
+   "source": "American Coal Ash Association",
+   "bars": [
+    {
+     "label": "2024",
+     "value": 15,
+     "text": "15 million tons"
+    },
+    {
+     "label": "2025",
+     "value": 16.3,
+     "text": "16.3 million tons"
+    }
+   ]
+  },
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-005",
+  "slug": "code-changes-embodied-carbon-phase-two",
+  "title": "Study of lower-carbon building codes moves to a second phase",
+  "summary": "A $280,000 grant follows a report naming 11 changes to concrete, steel and loading standards. Live loads come first.",
+  "desk": "standards",
+  "regions": [
+   "us",
+   "northwest"
+  ],
+  "date": "2026-12-12",
+  "happened": "The Charles Pankow Foundation announced a second phase of its CURE project, led by the University of Colorado Boulder and Magnusson Klemencic Associates of Seattle. The first phase named 11 possible changes to ASCE 7, ACI 318 and AISC 360 that could cut the carbon in building structures. The foundation lists a $280,000 award running to January 2029, and its announcement points to the two changes that deal with live loads.",
+  "matters": "Some of the 11 ideas reach the mix itself. One would revise how concrete mixes are proportioned, to reduce extra strength and the cement it takes. The authors estimate that some changes could cut a structure’s carbon by up to 12 percent.",
+  "unknown": "These are research recommendations. No standard has changed, and the savings are the authors’ estimates.",
+  "watch": "Whether ACI, ASCE or AISC committees take up a proposal. Until they do, current codes apply.",
+  "sources": [
+   {
+    "publisher": "Charles Pankow Foundation",
+    "title": "Announcing CURE Phase 2",
+    "url": "https://www.pankowfoundation.org/news/cure-phase-2",
+    "kind": "association",
+    "published": "2026-12-12",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "University of Colorado Boulder and partners",
+    "title": "CURE Phase 1 final report (PDF)",
+    "url": "https://www.pankowfoundation.org/site/assets/files/2483/cure_phase_1_final_report.pdf",
+    "kind": "research",
+    "published": "2026-07-08",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Charles Pankow Foundation",
+    "title": "Grant 26-3 details",
+    "url": "https://www.pankowfoundation.org/our-work/research-grants/sustainability/carbon-reduction/26-3-code-updates-for-reduction-of-embodied-carbon-phase-2",
+    "kind": "association",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "CarbonLab: where concrete’s carbon comes from",
+    "url": "/carbonlab/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-006",
+  "slug": "oregon-pozzolan-ash-grove-sale",
+  "title": "Ash Grove agrees to sell its rights to an Oregon pozzolan deposit",
+  "summary": "Progressive Planet would pay $4.3 million for DE-Source, and Ash Grove would keep first refusal on material for cement and concrete.",
+  "desk": "materials",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-12-07",
+  "happened": "Progressive Planet, of Kamloops, British Columbia, signed an agreement to buy DE-Source from Ash Grove Cement for US$4.3 million, paid over three years. DE-Source holds the mining rights to one Oregon site with diatomaceous earth, a natural pozzolan. For three years, Ash Grove would have the right of first refusal on material developed from it for cement or concrete.",
+  "matters": "Natural pozzolans can replace part of the cement in a mix. A deposit in Oregon could shorten the trip for Northwest producers, if a concrete-grade product is developed.",
+  "unknown": "The buyer uses this material in other products today. Its announcement doesn’t give a concrete product, test results or a production date.",
+  "watch": "Regulatory approval and closing, which the company expects in the first half of 2027.",
+  "sources": [
+   {
+    "publisher": "Progressive Planet",
+    "title": "Acquisition of pozzolanic reserves in Oregon",
+    "url": "https://www.progressiveplanet.com/news-releases/progressive-planet-expands-us-presence-with-acquisition-of-pozzolanic-reserves-in-oregon",
+    "kind": "company",
+    "published": "2026-12-07",
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "OpenSCM: volcanic pozzolans and other replacements",
+    "url": "/open-scm/"
+   },
+   {
+    "name": "OpenMap",
+    "url": "/map/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-007",
+  "slug": "sdsu-concrete-degree-lab-gifts",
+  "title": "Producers put money behind a concrete degree in South Dakota",
+  "summary": "Cemstone gave $250,000 toward lab space for a South Dakota State program that has grown from two students to more than 60.",
+  "desk": "people",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-01",
+  "happened": "South Dakota State University reported gifts for its concrete industry management program, led by $250,000 from Cemstone, a ready-mix producer in Minnesota. The money supports more lab space and a materials yard. Industry groups are separately providing $1.5 million over five years to build the degree and help employ a director, a recruiter and a lab manager.",
+  "matters": "The program started with two students in 2021 and now has more than 60. It trains people for the management, technical and sales jobs that producers and contractors need to fill.",
+  "unknown": "The university’s story doesn’t give a finish date for the lab, or say how many graduates took jobs in concrete.",
+  "watch": "Whether the program reaches its goal of 100 students by 2030.",
+  "sources": [
+   {
+    "publisher": "South Dakota State University",
+    "title": "Cemstone, industry partner commit funds to support concrete lab",
+    "url": "https://sdstate.edu/news/2026/12/cemstone-industry-partner-commit-funds-support-concrete-lab",
+    "kind": "university",
+    "published": "2026-12-01",
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "Free lessons for people new to concrete",
+    "url": "/onboarding/"
+   }
+  ],
+  "chart": {
+   "title": "Students in the program",
+   "unit": "Students enrolled. The university says “over 60” for fall 2026. The 2030 figure is its goal.",
+   "source": "South Dakota State University",
+   "bars": [
+    {
+     "label": "Fall 2021",
+     "value": 2,
+     "text": "2"
+    },
+    {
+     "label": "Fall 2026",
+     "value": 60,
+     "text": "more than 60",
+     "now": true
+    },
+    {
+     "label": "2030 goal",
+     "value": 100,
+     "text": "100"
+    }
+   ]
+  },
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-008",
+  "slug": "us-cement-shipments-august-2026",
+  "title": "U.S. cement shipments are up 4.3 percent for the year through August",
+  "summary": "USGS estimates 69.6 million metric tons shipped in eight months. Nearly all blended cement was portland-limestone.",
+  "desk": "markets",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11",
+  "happened": "The U.S. Geological Survey estimates that 9.9 million metric tons of portland and blended cement were shipped in the United States and Puerto Rico in August 2026, including imports. That is 2.9 percent more than in August 2025. The total for January through August was 69.6 million tons, up 4.3 percent from the same months in 2025.",
+  "matters": "About 94 percent of the blended cement shipped this year was portland-limestone cement, known as Type IL. If your specifications or finishing habits still assume Type I/II, check what your supplier delivers.",
+  "unknown": "These are estimates that USGS may revise. They count cement, not finished concrete, and they lag by about three months.",
+  "watch": "The September figures. August was the latest month on the USGS page when we checked on December 31.",
+  "sources": [
+   {
+    "publisher": "U.S. Geological Survey",
+    "title": "Cement in August 2026 (PDF)",
+    "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202608-cemen_0.pdf",
+    "kind": "official",
+    "published": "2026-11",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Geological Survey",
+    "title": "Cement statistics and information",
+    "url": "https://www.usgs.gov/centers/national-minerals-information-center/cement-statistics-and-information",
+    "kind": "official",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "OpenBinder: cement types compared",
+    "url": "/research/binders/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T13:27:24-08:00"
+  },
+  "published": "2026-12-31T13:35:00-08:00"
+ }
+]
