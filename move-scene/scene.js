@@ -1,4 +1,4 @@
-/* Home page, "Rethinking concrete production": three small pictures of one idea, left to right. A truck brings the ingredients,
+/* /why-openbatch/, "One way to try it": three small pictures of one idea, left to right. A truck brings the ingredients,
    a mobile plant makes the concrete at the job, and a crew places it. Each picture is its own SVG above its own step, so the
    phone shows them one under another. People come from scene-kit/kit.js, the plant and buggy from capacity-scene/scene.js, and the
    truck is the flatbed from explain-scene/routes.js. Illustration only: no quantities, distances or results are shown.
@@ -14,7 +14,7 @@ function at(k,t){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k
 /* ---------- land and sky, shared by the three ---------- */
 const PER=720;
 const firs=times(9,i=>`<g transform="translate(${f(i*80+rr(0,46))} ${f(rr(307,313))})">${K.firArt(rr(56,118),['#5F8A6B','#35594A'])}</g>`);
-const land=(x,trees)=>`<path d="M-40 60H520V330H-40z" fill="url(#hs-sky)"/><g transform="translate(${x} 0)">${K.peaks}</g><g transform="translate(${x*.6} 0)">${K.hills}</g><g transform="translate(${x*.6+K.hillP} 0)">${K.hills}</g>${trees}<path d="M-40 306H520V450H-40z" fill="url(#hs-gnd)"/>`;
+const land=(x,trees)=>`<path d="M-40 60H520V330H-40z" fill="url(#hs-sky)"/><g class="ms-pk"><g transform="translate(${x} 0)">${K.peaks}</g></g><g class="ms-hl"><g transform="translate(${x*.6} 0)">${K.hills}</g><g transform="translate(${x*.6+K.hillP} 0)">${K.hills}</g></g><g class="ms-fr">${trees}</g><path d="M-40 306H520V450H-40z" fill="url(#hs-gnd)"/>`;
 const pebbles=times(60,()=>{const r=rr(.8,2);return`<ellipse cx="${f(rr(0,W))}" cy="${f(rr(340,428))}" rx="${f(r*1.4)}" ry="${f(r*.8)}" fill="${['#6F6A5B','#D9D0B8','#8D8673','#EDE5CF'][Math.floor(rnd()*4)]}" opacity=".8"/>`});
 /* a bulk sack standing on the ground at 0, 0, with its contents on the label */
 const sack=(name,sw)=>`<path d="M-24 -76q-1 -18 8 -19q8 0 10 18M7 -77q2 -18 10 -18q8 0 8 19" fill="none" stroke="#C9A24E" stroke-width="3"/><path d="M-32 -77Q-38 -38 -33 -5Q-32 0 -26 0H26Q32 0 33 -5Q38 -38 32 -77Q0 -84 -32 -77z" fill="${G('white')}"/><path d="M-32 -77Q-14 -69 0 -76T32 -77M-27 -72Q-31 -38 -27 -8M27 -72Q31 -40 27 -8" fill="none" stroke="#A9AEA3" stroke-width="1.4"/><rect x="-31" y="-55" width="62" height="26" rx="3" fill="${sw}"/><text y="-37" text-anchor="middle" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="14" fill="#fff">${name}</text>`;
@@ -54,8 +54,17 @@ for(const id of['mo','ma','mb','mf']){const q=k=>el[id+k];FIG[id].el={root:q('')
 FIG.mf.el.tool.innerHTML='<path fill="none" stroke="#6C7976" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#EAF0EE" stroke-width="2" stroke-linecap="round"/>';clasp(FIG.mf.el);
 
 /* ---------- motion ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const LOOP=11,BUG=[[0,BX],[5.4,BX],[7.6,600],[8.2,600],[10.4,BX]],STILL=4.6;
-function draw(now){
+/* one picture moves in at a time, so the eye goes from the truck to the plant to the pour. Shot lists: [seconds, x, y, zoom] */
+const Z=window.__obCam,WIDE=[240,264,1],SHOTS=[
+ [[0,240,264,1],[6.9,240,264,1],[8,330,346,2.3],[8.9,322,342,2.2,'lin'],[9.8,170,300,1.75],[10.3,176,298,1.75,'lin'],[LOOP,240,264,1]],
+ [[0,322,296,1.9],[.5,325,300,2.3],[2.4,325,304,2.35,'lin'],[3.9,240,264,1],[5.2,244,264,1,'lin'],[6.6,280,272,1.16],[7.6,240,264,1],[10.2,240,264,1],[LOOP,322,296,1.9]],
+ [[0,240,264,1],[3.6,240,264,1],[4.7,196,310,1.6],[5.7,200,309,1.65,'lin'],[6.7,418,346,2.6],[7.7,422,346,2.6,'lin'],[8.9,240,264,1],[LOOP,240,264,1]]];
+const FAR=views.map(v=>[['pk',.16],['hl',.4],['fr',.72]].map(([k,p])=>[v.querySelector('.ms-'+k),p]));
+function film(t,still){views.forEach((v,i)=>{const[X,Y,z]=still?WIDE:Z.at(SHOTS[i],t);v.setAttribute('viewBox',`${f(X-240/z)} ${f(Y-160/z)} ${f(480/z)} ${f(320/z)}`);
+ for(const[e,p]of FAR[i]){const s=Math.pow(z,p-1);e.setAttribute('transform',`translate(${f(X-(240+(X-240)*p)*s)} ${f(306-306*s)}) scale(${s.toFixed(4)})`)}})}
+function draw(now){film(now%LOOP,reduce.matches);
  const t=now%LOOP,wave=(p,o=0)=>Math.sin(TAU*now/p+o),go=now*70;
  /* the truck keeps its place and the road goes by */
  el.trees.setAttribute('transform',`translate(${f(-(go*.45)%PER)} 0)`);el.dash.setAttribute('stroke-dashoffset',f(go%80));for(const i of[0,1,2])el['w'+i].setAttribute('transform',`rotate(${f(go/26*57.3%360)})`);
@@ -82,11 +91,11 @@ function draw(now){
   FIG.mf.el.root.setAttribute('transform',`translate(${ox} ${GY})`);pose('mf',{hip:[8*s,-78+s*s],lean:10+6*s,head:4,hf:h.near,hb:h.far,ff:[22,0],fb:[-20,-2]})}
 }
 
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');let clock=STILL,seen=false,held=false,raf=0,last=0;
+let clock=STILL,seen=false,held=false,raf=0,last=0;
 function tick(n){clock+=Math.min(.1,(n-last)/1000);last=n;draw(clock);raf=requestAnimationFrame(tick)}
 function run(){cancelAnimationFrame(raf);if(seen&&!held&&!document.hidden&&!reduce.matches){last=performance.now();raf=requestAnimationFrame(tick)}else draw(reduce.matches?STILL:clock);
  btn.hidden=reduce.matches;btn.setAttribute('aria-label',held?'Play animation':'Pause animation');btn.querySelector('path').setAttribute('d',held?'M3 1.5v11l9.5-5.5z':'M2 1h3.5v12H2zM8.5 1H12v12H8.5z')}
 btn.addEventListener('click',()=>{held=!held;run()});reduce.addEventListener('change',run);document.addEventListener('visibilitychange',run);
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()}).observe(root);
-draw(STILL);root.classList.add('ready');run();
+draw(STILL);root.classList.add('ready');run();window.__obMove={seek(t){held=true;clock=t;run()}};
 })();

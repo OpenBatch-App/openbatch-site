@@ -1,18 +1,36 @@
 ---
 permalink: "/why-openbatch/"
 section: "why"
-title: "Why On-Site Concrete Production Matters"
-description: "Could a crew try a binder the local plant doesn’t stock? See what changes when concrete is mixed beside the pour: access, time, supply, cost and carbon."
-image: "/img/pe-blendplant.jpg"
-scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
+title: "Why New Concrete Mixes Need a Proving Ground"
+description: "How OpenBatch takes sustainable concrete mixes from the lab to a mock-up to a full pour, and what a crew, a plant and the records show at each step."
+image: "/img/pe-screeding.jpg"
+scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "move-scene/scene.js", "yard/load.js", "field-photos/job.js", "why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
 ---
 {# One path: what is documented, what is still open, and one thing to do. t: [label class, label, text, link text, link] #}
 {% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div>{{ c[5] | safe if c[5] }}<span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
+<section class="band ac mv" id="scale" aria-labelledby="h-sc">
+ <div class="in">
+  <div class="eyebrow">Why OpenBatch?</div><h1 id="h-sc" tabindex="-1">A good lab result still has to survive a real pour</h1>
+  <p class="lede">OpenBatch is a proving ground for sustainable concrete mixes. We help take them from the lab to a mock-up to a full pour, so owners, engineers and producers can see how they behave before relying on them.</p>
+  <div class="mvs mvs-ph">
+   <ol>
+    <li><div class="mvs-view photo"><img src="/img/pe-bench.jpg" alt="A bench mixer with a paddle and a steel bowl, used for the first small batches" width="499" height="612" decoding="async"><i class="ob-mark" aria-hidden="true"></i></div><h2>Small batch</h2><p>Does it flow, set and gain strength the way it should?</p></li>
+    <li><div class="mvs-view photo"><img src="/img/pe-drum.jpg" alt="Concrete with coarse stone in an orange drum mixer" width="499" height="612" decoding="async"></div><h2>Mock-up</h2><p>Can masons place it and finish it with the tools they know?</p></li>
+    <li><div class="mvs-view photo"><img src="/img/pe-screeding.jpg" alt="Masons strike off fresh concrete between wooden forms at Point Edwards Place" width="1600" height="1205" decoding="async"></div><h2>Full pour</h2><p>Does it stay consistent, batch after batch, on a working jobsite?</p></li>
+   </ol>
+  </div>
+  <div class="why-ph sc-plant"><figure class="photo"><img src="/img/pe-controls.jpg" alt="The control panel of the BlendPlants mobile plant at Point Edwards Place" width="1200" height="900" loading="lazy" decoding="async"><figcaption>The mobile plant’s control panel, Point Edwards Place</figcaption></figure>
+  <div><h2 class="ac-h">Why we scaled up with a mobile plant</h2><p>OpenBatch isn’t about one kind of plant. We used this one at Point Edwards because it helps catch trouble early, when a mix is new and the batches are getting bigger.</p>
+   <ul class="ac-ask sc-why"><li><b>See it.</b> The crew watches the concrete as it comes out, so a change in the mix shows right away.</li><li><b>Measure it.</b> This kind of plant can be fitted with a moisture probe that adjusts the water in the mix automatically.</li><li><b>Risk less.</b> If something drifts, the crew can stop and correct it without losing a whole truckload.</li></ul>
+   <p>Phase II is planned with ready-mix trucks. <a href="/field/#phase2">Read the plan</a></p></div></div>
+ </div>
+</section>
+
 <section class="band ac" id="access" aria-labelledby="h-ac">
  <div class="in">
   <div class="ac-top">
-   <div><div class="eyebrow">Why OpenBatch?</div><h1 id="h-ac" tabindex="-1">Can you try a binder your local plant doesn’t stock?</h1>
-   <p class="lede">A producer may have a willing customer and a promising cement, and no spare silo to hold it. Sacks and a mobile plant could let a small trial go ahead without one.</p>
+   <div><div class="eyebrow">Access</div><h2 id="h-ac">Can you try a binder your local plant doesn’t stock?</h2>
+   <p class="lede">A producer may have a willing customer and a promising cement, and no spare silo to hold it. A small trial from sacks could answer the first questions before anyone gives up storage.</p>
    <ul class="ac-ask"><li>Which constraint is really stopping the trial?</li><li>How long would a changeover and cleanout take?</li><li>Did the materials separate in the sacks, pick up moisture or leave residue?</li></ul></div>
    <div><p class="tk"><b>Takeaway</b> <span>A small trial may not have to take over a silo.</span></p>
    <div class="lm-view si">
@@ -22,17 +40,24 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
     <p class="lm-n">This shows the idea. It isn’t a measured comparison.</p>
    </div></div>
   </div>
-  <div class="why-ph"><figure class="photo"><img src="/img/pe-mixing.jpg" alt="A white supersack of material hangs from a lift over a mobile concrete plant, with a tracked buggy waiting below, at Point Edwards Place" width="900" height="678"><figcaption>A bulk sack over the mobile plant, Point Edwards Place</figcaption></figure>
-  <div><h2 class="ac-h">Move the ingredients. Make the concrete where it’s needed.</h2><p>Ready-mix producers are partners in this. A producer could try a material before giving it a silo, or add capacity for a big job. <a href="/products/#producers">For ready-mix producers</a>.</p></div></div>
+  <h3 class="sc-h">One way to try it: bring the ingredients to the job</h3>
+  <div class="mvs" id="moveScene">
+   <ol>
+    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a flatbed truck carries bulk sacks of cement, sand and stone along a road"></svg></div><h3>Move the ingredients</h3><p>Cement, sand and stone travel to the job unmixed.</p></li>
+    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a mobile plant at the jobsite fills a tracked buggy with fresh concrete"></svg></div><h3>Make the concrete there</h3><p>A mobile plant adds the water and mixes it beside the pour.</p></li>
+    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: masons strike off and float a new concrete roadway"></svg></div><h3>Place it</h3><p>The crew places and finishes it a short distance away.</p></li>
+   </ol>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button>
+  </div>
   {{ three([
-   ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture", '<figure class="photo ev-ph"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" width="1600" height="1205" loading="lazy" decoding="async"></figure>'],
-   ["open", "Under investigation", "Does a trial like this cost a producer less time and cleanup than giving up a silo?", "How OpenSCM works", "/open-scm/"],
-   ["do", "Take the next step", "Have a binder that did well in the laboratory? Tell us what you have, how much of it, and what you’d want a crew to find out.", "Bring a material to the field", "/get-involved/?for=materials#join"]
+   ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture", '<div class="ev-ph" data-job><figure class="photo" data-loop="/media/loops/pe-sacks-to-forms.mp4"><img src="/img/pe-sacks-to-forms.jpg" alt="A bulk sack hangs from a lift over the hopper of the mobile plant at Point Edwards Place" width="1280" height="720" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure></div>'],
+   ["open", "Under investigation", "Does a trial like this cost a producer less time and cleanup than giving up a silo?", "How OpenSCM works", "/open-scm/", '<div class="yd-view ev-ph" data-yard="trial" data-pic="silo"><svg viewBox="0 0 760 428" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: one worker sweeps out an empty silo while another sweeps up beside sacks and a mobile plant. A stopwatch runs for each."></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>'],
+   ["do", "Take the next step", "Have a binder that did well in the laboratory? Tell us what you have, how much of it, and what you’d want a crew to find out.", "Bring a material to the field", "/get-involved/?for=materials#join", '<div class="yd-view ev-ph" data-yard="trial" data-pic="bring"><svg viewBox="0 0 760 428" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: someone carries a sack of new binder out of a laboratory and hands it to a mason beside the forms."></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>']
   ]) }}
  </div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/why-openbatch/#access">Access</a><a href="/why-openbatch/#clock">Time</a><a href="/why-openbatch/#capacity">Capacity</a><a href="/why-openbatch/#last-yard">Economics</a><a href="/why-openbatch/#carbon">Carbon</a><a href="/why-openbatch/#trace">Quality</a><a href="/why-openbatch/#slides">Slides</a><a href="/why-openbatch/#next">Take part</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/why-openbatch/#scale">Scale-up</a><a href="/why-openbatch/#access">Access</a><a href="/why-openbatch/#clock">Time</a><a href="/why-openbatch/#capacity">Capacity</a><a href="/why-openbatch/#last-yard">Economics</a><a href="/why-openbatch/#carbon">Carbon</a><a href="/why-openbatch/#trace">Quality</a><a href="/why-openbatch/#slides">Slides</a><a href="/why-openbatch/#next">Take part</a></div></nav>
 <section class="band whyb" id="clock" aria-labelledby="h-wy">
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Time</div><h2 id="h-wy">How old is the concrete when it reaches the forms?</h2></div>
@@ -196,7 +221,7 @@ scripts: ["why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-s
 <section class="band" id="next" aria-labelledby="h-nx">
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Take part</div><h2 id="h-nx">Which pour should we study next?</h2></div>
-  <p class="lede">Bring a job where timing, materials or demand makes the choice hard. We’ll publish what we learn, including where on-site mixing falls short.</p></div>
+  <p class="lede">Bring a mix that did well in the lab, or a job that could try one. We’ll publish what we learn, including what didn’t work.</p></div>
   <ul class="nx">
    {% for a in [
     ["Owner or developer", "Propose a placement", "Rough location, timing, busiest day and what’s hard to get there", "placement"],

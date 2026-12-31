@@ -4,12 +4,13 @@ const fs = require('node:fs');
 const prerender = require('./tools/prerender.js');
 const siteMenu = require('./tools/site-menu.js');
 const sectionRow = require('./tools/section-row.js');
+const { shareAll } = require('./tools/opennews-art.js');
 const inquiry = require('./src/_data/inquiry.json');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'epd-scene', 'scene-kit', 'move-scene', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'presentations', 'field-app', 'packets', 'people-scene',
-  'assist-scene', 'binder-lab', 'binder-scene', 'capacity-scene', 'carbonlab', 'cold-scene', 'cornerstone-scene', 'epd-assist', 'explain-scene', 'field-guide', 'field-voice', 'glasses-scene', 'grant-scene', 'home-scene', 'journey-scene', 'learn-scene', 'merch-zoom', 'onboarding', 'opening', 'products-3d',
-  'questions-scene', 'openterms', 'openvote', 'opencalendar', 'film-theater', 'research-scene', 'results-scene', 'review-scene', 'road-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'why-scene', 'yard', 'field-photos', 'footer-menu', 'shorts-phone'];
+  'assist-scene', 'binder-lab', 'binder-scene', 'capacity-scene', 'carbonlab', 'cold-scene', 'cornerstone-scene', 'epd-assist', 'explain-scene', 'field-guide', 'field-voice', 'glasses-scene', 'grant-scene', 'home-scene', 'journey-scene', 'learn-scene', 'merch-zoom', 'mission-art', 'onboarding', 'open-specs', 'opening', 'products-3d',
+  'questions-scene', 'openterms', 'openvote', 'opennews', 'opencalendar', 'film-theater', 'research-scene', 'results-scene', 'review-scene', 'road-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'why-scene', 'yard', 'field-photos', 'footer-menu', 'shorts-phone'];
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
@@ -17,6 +18,7 @@ module.exports = config => {
   config.addWatchTarget('src/js');
   /* the haul-distance chart as it stands before anyone moves the slider, so the page has it without JavaScript */
   config.addShortcode('haulChart', () => require('./why-scene/haul.js').chart({ w: 800, h: 448, miles: 15 }).svg);
+  config.addFilter('specWord', n => ({ 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen' })[n] || String(n));
   config.addFilter('sectionRow', url => sectionRow(url));
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
@@ -43,6 +45,8 @@ module.exports = config => {
     swap(`${deck}index.html`, ['deck.css', 'deck.js', pdf]);
     for (const page of ['why-openbatch', 'speaking']) swap(`${page}/index.html`, [pdf]);
   });
+  /* the picture shown when a news brief is shared */
+  config.on('eleventy.after', async ({ dir }) => { if (dir.output === '_site' || dir.output === './_site') await shareAll((await require('./src/_data/opennews.js')()).all, `${dir.output}/opennews/share`) });
   /* the practice copy of OpenTerms is built apart, so sample definitions never reach _site */
   return { dir: { input: 'src', output: process.env.OPENTERMS_PRACTICE ? 'openterms-engine/.local/site' : '_site' }, templateFormats: ['html', 'njk', '11ty.js'] };
 };

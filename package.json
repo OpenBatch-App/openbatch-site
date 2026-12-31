@@ -7,7 +7,7 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "build": "eleventy && pagefind --site _site && node tools/check-site.js && node --test tools/carbonlab.test.mjs tools/openvote.test.mjs",
+    "build": "eleventy && pagefind --site _site && node tools/check-site.js && node --test tools/carbonlab.test.mjs tools/openvote.test.mjs tools/opennews.test.mjs tools/openspecs.test.mjs",
     "start": "eleventy --serve --port=8000",
     "check": "node tools/check-pages.mjs",
     "check:glance": "node tools/check-glance.mjs",
@@ -15,11 +15,15 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
+    "@fontsource/newsreader": "6.0.3",
+    "@observablehq/plot": "0.6.19",
+    "@resvg/resvg-js": "2.6.2",
     "axe-core": "4.14.1",
     "ical-generator": "11.1.5",
     "jsdom": "31.3.0",
     "node-ical": "0.28.0",
     "pagefind": "1.6.0",
-    "playwright-core": "1.66.1"
+    "playwright-core": "1.66.1",
+    "satori": "0.67.2"
   }
 }

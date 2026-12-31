@@ -7,20 +7,20 @@
   "film": {
     "name": "What if the plant could go to the project?",
     "description": "A 90-second introduction to OpenBatch: why time matters for fresh concrete, how concrete can be mixed beside the pour, and what the first field project did.",
-    "video": "/media/film/openbatch-introduction-6-1080p.mp4",
-    "poster": "/media/film/openbatch-introduction-6-poster.jpg",
+    "video": "/media/film/openbatch-introduction-7-1080p.mp4",
+    "poster": "/media/film/openbatch-introduction-7-poster.jpg",
     "captions": "/media/film/openbatch-introduction-5-en.vtt",
     "seconds": 90,
-    "published": "2026-12-28T12:45:00-08:00"
+    "published": "2026-12-31T11:45:00-08:00"
   },
   "roadFilm": {
     "name": "Low-carbon concrete roadways",
     "description": "A one-minute film on why OpenBatch is working on roads, what the first crew reported, what a road still has to prove and where the next ones could go.",
-    "video": "/media/film/openbatch-roadways-4-1080p.mp4",
-    "poster": "/media/film/openbatch-roadways-2-poster.jpg",
+    "video": "/media/film/openbatch-roadways-5-1080p.mp4",
+    "poster": "/media/film/openbatch-roadways-5-poster.jpg",
     "captions": "/media/film/openbatch-roadways-3-en.vtt",
     "seconds": 62,
-    "published": "2026-12-29T12:45:00-08:00"
+    "published": "2026-12-31T12:45:00-08:00"
   },
   "fieldFilm": {
     "name": "Point Edwards Place, Phase I",

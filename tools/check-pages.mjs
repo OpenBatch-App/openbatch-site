@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core';
 const need = createRequire(import.meta.url), axe = fs.readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8'), menu = need('../src/_data/menu.json');
 const part = process.argv[2];
 const OUT = path.join(import.meta.dirname, '..', '_site');
-const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4' };
+const TYPE = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4' };
 const server = http.createServer((q, r) => {
   let f = path.join(OUT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
   if (f.startsWith(OUT) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
@@ -23,6 +23,8 @@ const at = `http://localhost:${server.address().port}`;
 /* every page in the menu, and one of each kind that is made from records */
 const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.links.map(l => l[1].split('#')[0])]),
   '/presentations/why-on-site/', '/map/#help', '/map/#add', '/calendar/past/', '/site-reach/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
+/* and one news brief, once there is one */
+for (const d of fs.readdirSync(path.join(OUT, 'opennews'), { withFileTypes: true })) if (fs.existsSync(path.join(OUT, 'opennews', d.name, 'index.html'))) { pages.push(`/opennews/${d.name}/`); break }
 const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
 const context = async (width, height) => {
   const c = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
@@ -54,6 +56,10 @@ for (const [url, pill] of [...menu.flatMap(m => m.row.filter(r => !r[1].includes
   await step(`The row under the menu marks "${pill}" on ${url}`, 390, url, p => p.evaluate(t => { const rows = document.querySelectorAll('.rsub,.smr'), on = [...document.querySelectorAll(':is(.rsub,.smr) [aria-current]')], b = on[0].getBoundingClientRect(); return rows.length === 1 && on.length === 1 && on[0].textContent === t && b.top < 160 && b.left >= 0 && b.right <= innerWidth }, pill));
 for (const w of [1241, 1280, 1366, 1440])
   await step(`The logo and search keep clear of the menu at ${w}px`, w, '/field/', p => p.evaluate(() => { const box = s => document.querySelector('.nav ' + s).getBoundingClientRect(), m = box('.links'); return m.width > 0 && m.left - box('.logo svg').right >= 12 && box('.nsearch').left - m.right >= 12 }));
+for (const url of ['/', '/roadways/', '/field/', '/products/'])
+  await step(`Every jobsite clip plays exactly over its photograph on ${url}`, 1440, url, async p => { await p.emulateMedia({ reducedMotion: 'no-preference' }); const clips = await p.$$('[data-loop]');
+    for (const f of clips) { await f.scrollIntoViewIfNeeded(); await p.waitForFunction(f => { const v = f.querySelector('video'), a = v?.getBoundingClientRect(), b = f.getBoundingClientRect(); return v && !v.paused && v.currentTime > .2 && ['left', 'top', 'width', 'height'].every(k => Math.abs(a[k] - b[k]) < 3) }, f, { timeout: 8000 }) }
+    return clips.length > 0 });
 await step('The skip link moves to the page', 1440, '/research/', async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'main') });
 for (const cat of await (async () => { const p = await browser.newPage(); await p.goto(at + '/get-involved/'); const v = await p.$$eval('#f-cat option', o => o.map(x => x.value).filter(Boolean)); await p.close(); return v })())
   await step(`The form opens on "${cat}" from a link`, 1440, `/get-involved/?for=${cat}#join`, p => p.evaluate(c => document.getElementById('f-cat').value === c, cat));
@@ -64,6 +70,17 @@ await step('A talk fills in the topic on the form', 1440, '/speaking/', async p 
 await step('Search results say what kind of page each is', 1440, '/search/?q=strength', async p => { await p.waitForSelector('.sr-k', { timeout: 8000 }); return true });
 await step('The flashlight finds a real question', 1440, '/research/', async p => { await p.locator('#stepsScene').scrollIntoViewIfNeeded(); const say = p.locator('a.rs-say'), was = await say.getAttribute('href'); await p.locator('.rs-act').first().click(); const now = await say.getAttribute('href'); return now !== was && fs.existsSync(path.join(OUT, now, 'index.html')) });
 await step('The weather slider brings the snow', 390, '/research/', async p => { await p.locator('#rsCold').scrollIntoViewIfNeeded(); await p.locator('#rsCold').fill('100'); await p.waitForFunction(() => +document.getElementById('de-white').getAttribute('opacity') > .9, null, { timeout: 5000 }); return true });
+await step('The sample specification shows its pen marks and the note for the clause chosen', 390, '/open-specs/', async p => { await p.locator('.os-sheet').scrollIntoViewIfNeeded(); await p.focus('#osl-min-cement'); await p.keyboard.press('ArrowUp'); await p.waitForFunction(() => document.querySelectorAll('.os-sheet .os-ink path[d^=M]').length >= 7, null, { timeout: 8000 }); return await p.isVisible('#osn-carbon-claim') && !await p.isVisible('#osn-min-cement') });
+await step('OpenSpecs reviews the example, keeps a decision and drops both when the text changes', 390, '/open-specs/#master', async p => { await p.click('#osSample'); await p.waitForSelector('.os-f'); const n = await p.locator('.os-f').count(); await p.locator('.os-f').first().locator('[data-k=choice]').selectOption('change'); const w = await p.isVisible('.os-edit textarea'); await p.locator('#os-about input[value=envision]').check(); const kept = await p.locator('.os-chip2').first().textContent(); await p.fill('#os-text', 'Comply with ACI SPEC-301.'); return n > 12 && w && kept === 'Propose a change' && !await p.isVisible('#osFound') });
+for (const [f, where] of [['sample.docx', '2.2 B'], ['sample.pdf', 'page 1, 2.2 A.2']])
+  await step(`OpenSpecs reviews ${f} as soon as it is chosen, and sends nothing`, 1440, '/open-specs/', async p => { const out = []; p.on('request', r => { if (r.method() !== 'GET' || !r.url().startsWith(at) && !/^(?:blob|data):/.test(r.url())) out.push(r.url()); }); await p.waitForTimeout(300); out.length = 0;
+    await p.setInputFiles('#os-file', `tools/fixtures/openspecs/${f}`); await p.waitForSelector('.os-f', { timeout: 20000 }); const t = await p.locator('.os-list').textContent(); const [d] = await Promise.all([p.waitForEvent('download'), p.click('button:has-text("Download the report")')]);
+    const stored = await p.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }])); await p.click('button:has-text("Clear everything")'); return t.includes(where) && d.suggestedFilename() === 'sample-review.docx' && !out.length && !/564|cementitious/.test(stored) && !await p.isVisible('#osFound') });
+await step('OpenSpecs says so when a PDF is only a scan', 390, '/open-specs/', async p => { await p.setInputFiles('#os-file', 'tools/fixtures/openspecs/scan.pdf'); await p.waitForSelector('#osFound .ea-out', { timeout: 20000 }); return (await p.textContent('#osFound')).includes('may be a scan') });
+await step('OpenSpecs drafts a section and saves it for Word', 1440, '/open-specs/#project', async p => { await p.click('[data-add=Roadway]'); const c = p.locator('.os-class').nth(1);
+  await p.selectOption('#os-code', '25'); for (const [k, v] of [['f', 'FD'], ['s', 'S0'], ['w', 'W1'], ['c', 'C2'], ['steel', 'rebar']]) await c.locator(`[data-k=${k}]`).selectOption(v); await c.locator('[data-k=psi]').fill('4000');
+  if (!(await p.textContent('#osTodo')).includes('4,000 psi is below the 5,000 psi') || !(await p.textContent('#osDraft')).includes('F2, S0, W1, C2')) return false;
+  const [d] = await Promise.all([p.waitForEvent('download'), p.click('#osWord')]); return d.suggestedFilename() === 'OpenSpecs-03-30-00-draft.docx' && fs.readFileSync(await d.path()).subarray(0, 2).toString() === 'PK' });
 await step('The water calculator adds up and refuses bad numbers', 390, '/carbonlab/#water', async p => { const t = () => p.textContent('#clTons'), set = (id, v) => p.fill(id, v);
   if (await t() !== '125.1' || !(await p.textContent('#clGal')).startsWith('30,000 ')) return false;
   await set('#clShare', '50'); if (await t() !== '62.55') return false;

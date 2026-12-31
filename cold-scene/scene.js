@@ -45,8 +45,8 @@ svg.innerHTML=`<defs>
 <radialGradient id="cw-puff"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <radialGradient id="cw-sun"><stop offset="0" stop-color="#FFFCF2"/><stop offset=".12" stop-color="#FFF3DC" stop-opacity=".85"/><stop offset="1" stop-color="#FFEBD0" stop-opacity="0"/></radialGradient></defs>
 <path d="M-120 20H580V330H-120z" fill="url(#cw-sky)"/><circle cx="30" cy="176" r="150" fill="url(#cw-sun)"/>
-<g transform="translate(-60 0)">${K.peaks.replace(/hs-far/g,'cw-far').replace('#5F8285','#6C8BA2')}</g><g transform="translate(-90 0)">${K.hills.replace(/hs-hill/g,'cw-hill')}</g>
-${far.join('')}${bank(300,7,'url(#cw-bank)')}${firs}${bank(311,6,'url(#cw-bank)')}<path id="cw-dim" d="M-120 20H580V330H-120z" fill="#7F97AC"/>
+<g id="cw-pk"><g transform="translate(-60 0)">${K.peaks.replace(/hs-far/g,'cw-far').replace('#5F8285','#6C8BA2')}</g><g transform="translate(-90 0)">${K.hills.replace(/hs-hill/g,'cw-hill')}</g>
+</g><g id="cw-fa">${far.join('')}${bank(300,7,'url(#cw-bank)')}</g>${firs}${bank(311,6,'url(#cw-bank)')}<path id="cw-dim" d="M-120 20H580V330H-120z" fill="#7F97AC"/>
 ${figure('cwb',1,{skin:'s5',hat:1,sleeve:'rust',pants:'navy',glove:'glove',boots:'rubber',hair:'#7A4A2A'})}
 <path d="M-120 326H580V450H-120z" fill="url(#cw-gnd)"/>
 <path d="M${XA} ${SF}H${XB}L${XB+SD} ${SB}H${XA+SD}z" fill="url(#cw-slab)"/>${wet}<g id="cw-done"><path d="M${XA} ${SF}H${XB}L${XB+SD} ${SB}H${XA+SD}z" fill="url(#cw-dry)"/>${broom}</g><path id="cw-track" fill="#F1F5F3" opacity=".34"/>
@@ -58,7 +58,7 @@ ${pebbles}${drift(-30,404,86,9)}${drift(300,410,120,10)}${drift(186,424,90,7)}
 ${figure('cwa',1,{skin:'s4',hat:1,sleeve:'teal',pants:'pants',boots:'rubber',glove:'glove',belt:1,hair:'#15100E'})}
 <g id="cw-breath">${puffs('b')}${puffs('a')}</g><g fill="none" stroke="#fff" stroke-linecap="round"><path id="cw-s0" stroke-width="1.6" opacity=".7"/><path id="cw-s1" stroke-width="2.6" opacity=".9"/><path id="cw-s2" stroke-width="4" opacity=".85"/></g>
 <path id="cw-cut" d="M-120 20H580V450H-120z" fill="#EEF4F7" opacity="0"/>`;
-const $=id=>svg.querySelector('#'+id),el={};for(const k of['dim','done','track','cover','hem','top','q1','q2','snowed','blade','hub','rollb','rolle','re','rs','s0','s1','s2','cut'])el[k]=$('cw-'+k);
+const $=id=>svg.querySelector('#'+id),el={};for(const k of['pk','fa','dim','done','track','cover','hem','top','q1','q2','snowed','blade','hub','rollb','rolle','re','rs','s0','s1','s2','cut'])el[k]=$('cw-'+k);
 const fl=[...svg.querySelectorAll('.cw-fl')],show=(e,on)=>{e.style.display=on?'':'none'};
 for(const id of['cwa','cwb']){const q=k=>$('hs-'+id+k);FIG[id].el={root:q(''),t:q('t'),hd:q('hd'),ab:q('ab'),af:q('af'),lb:q('lb'),lf:q('lf'),hbe:q('hb'),hfe:q('hf'),fbe:q('fb'),ffe:q('ff'),sh:q('sh'),tool:q('tool')}}
 const A=FIG.cwa.el,B=FIG.cwb.el;A.hd.insertAdjacentHTML('beforeend',warm('#D9643A','#A5421F'));B.hd.insertAdjacentHTML('beforeend',warm('#E0B23C','#A77C1B'));
@@ -83,10 +83,17 @@ function cover(x,r){/* laid from the left end up to x; r is what is left on the 
  el.rollb.setAttribute('d',`M${f(x-ux*r)} ${f(y0-uy*r)}L${f(x1-ux*R)} ${f(y1-uy*R)}A${f(R)} ${f(R)} 0 0 1 ${f(x1+ux*R)} ${f(y1+uy*R)}L${f(x+ux*r)} ${f(y0+uy*r)}A${f(r)} ${f(r)} 0 0 1 ${f(x-ux*r)} ${f(y0-uy*r)}z`);
  el.re.setAttribute('rx',f(r*.92));el.re.setAttribute('ry',f(r));let s='';for(let i=0;i<=46;i++){const t=i/46,w=t*TAU*2.4;s+=`${i?'L':'M'}${f(Math.cos(w)*r*.85*t)} ${f(Math.sin(w)*r*.9*t)}`}el.rs.setAttribute('d',s);
  el.rolle.setAttribute('transform',`translate(${f(x)} ${f(y0)}) rotate(${f(x/r*32)})`)}
+/* shot list, in the drawing's units. 1 the float, then the mason, then in on the breath, which whites out the picture; 2 beside the roll, then back; 3 the first snow on the blanket, then the whole place */
+const Z=window.__obCam,CAMS=[[[0,296,340,2.7],[.7,300,340,2.6,'lin'],[2.5,206,293,1],[3.2,204,293,1.02,'lin'],[5,146,264,2.7,'soft']],
+ [[0,120,297,1.16],[2.3,190,296,1.14,'lin'],[3.6,246,293,.98],[3.9,240,293,.98,'lin'],[4.8,212,352,2.9]],
+ [[0,212,352,2.9],[1,212,350,2.75,'lin'],[3.4,214,288,.95],[5.2,218,284,.92,'lin']]];
 function draw(t){
  const k=t<SHOT[1][0]?0:t<SHOT[2][0]?1:2,u=t-SHOT[k][0],D=(SHOT[k+1]?SHOT[k+1][0]:LOOP)-SHOT[k][0],e=ease(u/D),wave=(p,o=0)=>Math.sin(TAU*t/p+o);
  /* camera: a slow move in each shot */
- const[c0,c1]=[[[196,0,246],[212,0,266]],[[150,0,270],[262,0,270]],[[196,0,268],[220,0,284]]][k],h=mix(c0[2],c1[2],e),cx=mix(c0[0],c1[0],e);svg.setAttribute('viewBox',`${f(cx-h*.75)} ${f(428-h)} ${f(h*1.5)} ${f(h)}`);
+ const C=Z.at(CAMS[k],u),h=270/C[2];if(k===1&&u<3.5){const q=Z.clamp((3.5-u)/1.1),r=96+250*u/D;C[0]=mix(C[0],r-4,q*q*(3-2*q))}
+ svg.setAttribute('viewBox',`${f(C[0]-h*.75)} ${f(C[1]-h/2)} ${f(h*1.5)} ${f(h)}`);
+ /* mountains and distant trees keep back as the camera comes in */
+ for(const[e,v]of[[el.pk,.14],[el.fa,.5]]){const s=Math.pow(C[2],v-1);e.setAttribute('transform',`translate(${f(C[0]-(206+(C[0]-206)*v)*s)} ${f(311-311*s)}) scale(${s.toFixed(4)})`)}
  show(el.done,k>0);show(el.track,k===0);show(el.blade,k===0);show(el.hub,k===0);show(A.tool,k===0);show(B.root,k>0);show(el.cover,k>0);show(el.rollb,k===1);show(el.rolle,k===1);show(el.snowed,k===2);
  el.dim.setAttribute('opacity',k===2?f(mix(.12,.34,e)*100)/100:0);let ma,mb=[0,0],dir=1;
  if(k===0){/* bull float: out, back, out, back, with the body following */
@@ -108,12 +115,12 @@ function draw(t){
  const S=['','',''];if(k===2)for(const q of FL)if(u>q.late){const y=(q.y+q.v*u)%330;S[q.k]+=`M${f(q.x+9*u+5*Math.sin(u*1.7+q.p))} ${f(y+110)}h0`}
  S.forEach((d,i)=>el['s'+i].setAttribute('d',d));
  /* shots change through a short white-out */
- const near=Math.min(...[0,...SHOT.slice(1).map(s=>s[0]),LOOP].map(s=>Math.abs(t-s)));el.cut.setAttribute('opacity',f(clamp(1-near/.16)*100)/100);
+ const wh=t>4&&t<5?Math.pow(clamp((t-4.35)/.6),2):t>=5&&t<6?1-clamp((t-5)/.35):1-clamp(Math.min(t,LOOP-t)/.18);el.cut.setAttribute('opacity',f(clamp(wh)*100)/100);
  if(line.textContent!==SHOT[k][1])line.textContent=SHOT[k][1]}
 
 /* ---------- play, pause, reduced motion ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');let clock=.3,prev=0,raf=0,seen=false,held=false;
-const loop=n=>{clock=(clock+Math.min(.1,(n-prev)/1000))%LOOP;prev=n;draw(clock);raf=requestAnimationFrame(loop)};
+const loop=n=>{clock=(clock+clamp((n-prev)/1000,0,.1))%LOOP;prev=n;draw(clock);raf=requestAnimationFrame(loop)};
 function run(){cancelAnimationFrame(raf);raf=0;if(reduce.matches)draw(STILL);else if(seen&&!held&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(loop)}else draw(clock);
  btn.hidden=reduce.matches;btn.setAttribute('aria-label',held?'Play animation':'Pause animation');btn.querySelector('path').setAttribute('d',held?'M3 1.5v11l9.5-5.5z':'M2 1h3.5v12H2zM8.5 1H12v12H8.5z')}
 btn.addEventListener('click',()=>{held=!held;run()});document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);

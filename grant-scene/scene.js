@@ -91,7 +91,7 @@ const at=(id,x,art)=>`<g id="gs-${id}" transform="translate(${x} 0)">${art}</g>`
 const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join('').replace(/id="hs-/g,'id="gk-'),mine=s=>s.replace(/url\(#hs-/g,'url(#gk-');
 const lg=(id,a,b,v)=>`<linearGradient id="gs-${id}" ${v}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 svg.innerHTML=mine(`<defs>${lg('warm','#F6EFDD','#DDD9C6','x1="0" y1="0" x2="1" y2=".6"')}${lg('cool','#EEF3EC','#CBD9D2','x1="0" y1="0" x2="1" y2=".6"')}${lg('floor','#B9B5A2','#8F8C7C','x1="0" y1="0" x2="0" y2="1"')}<linearGradient id="gs-wet" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#55605B" stop-opacity=".35"/></linearGradient>${kit}</defs>
-<path d="M-20 100H${W+20}V340H-20z" fill="url(#hs-sky)"/><circle cx="70" cy="196" r="130" fill="url(#hs-sun)"/><g id="gs-cl">${K.cloud(120,186,.7)}${K.cloud(350,172,.9)}</g><g transform="translate(-30 26)">${K.peaks}</g>
+<path d="M-20 100H${W+20}V340H-20z" fill="url(#hs-sky)"/><circle cx="70" cy="196" r="130" fill="url(#hs-sun)"/><g id="gs-cl">${K.cloud(120,186,.7)}${K.cloud(350,172,.9)}</g><g id="gs-pk"><g transform="translate(-30 26)">${K.peaks}</g></g>
 <g id="gs-hills">${lap(K.hillP,3,K.hills)}</g><g id="gs-mids">${lap(K.midP,3,K.midBase+K.mids.map(m=>`<g transform="translate(${f(m[0])} 0)">${m[1].replace(/^<g transform="translate\([-\d.]+ /,'<g transform="translate(0 ')}</g>`).join(''))}</g>
 <g id="gs-world"><path d="M-400 322H${LEN+800}V450H-400z" fill="url(#hs-gnd)"/>${pebbles}${[-1,0,1,2,3].map(i=>gap(i<0?0:i).replace(/^/,i<0?`<g transform="translate(${-STEP} 0)">`:'<g>')+'</g>').join('')}
 ${at('s3',CX[3],`${fir(-150,322,120,1)}${fir(-112,320,86,0)}${fir(70,320,96,0)}${fir(112,322,130,1)}<g transform="translate(-246 0) scale(.9 1)">${K.sack(0,352)}</g>${P.k}${slab}<g id="gs-float"></g>${P.l}${P.m}${bubble('q3',-1,SLAB)}${bubble('r3',-1,SHARE)}`)}
@@ -99,7 +99,7 @@ ${at('s2',CX[2],`${check}${P.i}${P.j}${counter}${bubble('q2',1,ASK)}${bubble('r2
 ${at('s1',CX[1],`${write}${P.d}${P.e}${chair(-134,1)}${chair(136,-1)}${P.g}${P.h}${table}${laptop(-72,344,1)}${paper(38,350)}${paper(-20,352,.9)}${mug(8,346,'#437778')}${bubble('q1',1,SLAB)}${bubble('r1',-1,PEN)}`)}
 ${at('s0',CX[0],`${find}${P.a}${chair(-134,1)}${chair(136,-1)}${P.b}${P.c}${table}${laptop(-72,344,1)}${paper(-14,350)}${paper(26,346,.9)}${mug(66,347,'#B56C3B')}${bubble('q0',1,ASK)}${bubble('r0',-1,DUE)}`)}</g>`);
 const $=id=>svg.querySelector('#'+id),el={};
-for(const k of['cl','hills','mids','world','s0','s1','s2','s3','q0','r0','q1','r1','q2','r2','q3','r3','c0','c1','c2','c3','c4','c5','fit','tick','lens','pic','cur','k0','k1','k2','bad','mark','b0','b1','b2','b3','float',...LINES.map((_,i)=>'l'+i)])el[k]=$('gs-'+k);
+for(const k of['cl','pk','hills','mids','world','s0','s1','s2','s3','q0','r0','q1','r1','q2','r2','q3','r3','c0','c1','c2','c3','c4','c5','fit','tick','lens','pic','cur','k0','k1','k2','bad','mark','b0','b1','b2','b3','float',...LINES.map((_,i)=>'l'+i)])el[k]=$('gs-'+k);
 for(const n in P){const id='gs'+n,q=k=>$('hs-'+id+k);FIG[id].el={root:q(''),t:q('t'),hd:q('hd'),ab:q('ab'),af:q('af'),lb:q('lb'),lf:q('lf'),hbe:q('hb'),hfe:q('hf'),fbe:q('fb'),ffe:q('ff'),sh:q('sh'),tool:q('tool')};
  q('hd').insertAdjacentHTML('beforeend',`<ellipse cx="${FIG[id].d*7}" cy="-6.7" rx="2" ry="0" fill="#5A211B"/>`);FIG[id].m=q('hd').lastElementChild}
 /* open collars on the volunteers, and the things people hold */
@@ -164,12 +164,17 @@ function placeScene(u){const w=wave(u);
  pop(el.q3,98,224,u,.6,2.5);pop(el.r3,166,224,u,2.8,5.4)}
 const SCENE=[findScene,writeScene,checkScene,placeScene];
 
+/* shot list for each place, from its own middle: [seconds in, x, y, zoom]. Each starts and ends on the whole place */
+const SHOTS=[[[0,0,288,1],[.3,0,288,1],[1.2,4,236,1.7],[3.6,6,238,1.8,'lin'],[4.6,52,270,1.35],[5.8,0,288,1]],
+ [[0,0,288,1],[.3,0,288,1],[1.2,-40,256,1.55],[2.4,-32,254,1.6,'lin'],[3.4,16,246,1.55],[4.4,18,246,1.6,'lin'],[5.6,0,288,1]],
+ [[0,0,288,1],[.1,0,288,1],[1,4,244,1.8],[3.5,4,245,1.88,'lin'],[4.7,0,288,1]],
+ [[0,0,288,1],[.3,0,288,1],[1.2,-6,350,2.5],[2.3,-2,350,2.55,'lin'],[3.2,112,262,1.48],[4.4,114,262,1.52,'lin'],[5.6,0,288,1]]];
 let cap=-1;
 function draw(t){
  const k=Math.floor(t/SHOT)%N,u=t-k*SHOT,p=ease((u-(SHOT-MOVE))/MOVE),next=k<N-1?CX[k+1]:CX[0]+LEN;
  /* a slow drift while people work, then the move to the next place */
  const a=CX[k]+10*(Math.min(u,SHOT-MOVE)/(SHOT-MOVE)-.5),cx=mix(a,next-5,p),x=cx-W/2;
- el.world.setAttribute('transform',`translate(${f(-x)} 0)`);el.hills.setAttribute('transform',`translate(${f(-(x+100)*HILL)} 18)`);el.mids.setAttribute('transform',`translate(${f(-(x+100)*MID)} 14)`);el.cl.setAttribute('transform',`translate(${f(8*Math.sin(TAU*t/LOOP))} 0)`);
+ const Z=window.__obCam,C=reduce.matches?[0,288,1]:Z.at(SHOTS[k],u);Z.put(el.world,C,1,cx+C[0]);Z.put(el.hills,C,.4,(x+100+C[0])*HILL+W/2,18);Z.put(el.mids,C,.55,(x+100+C[0])*MID+W/2,14);Z.put(el.pk,C,.16,W/2);Z.put(el.cl,C,.1,W/2-8*Math.sin(TAU*t/LOOP));
  for(let i=0;i<N;i++){const wrap=i===0&&cx>CX[N-1],c=CX[i]+(wrap?LEN:0),on=Math.abs(cx-c)<W/2+270;show(el['s'+i],on);if(!on)continue;
   /* each scene's clock runs a little past its shot, so nobody freezes as the camera leaves */
   let v=t-i*SHOT;if(v>LOOP/2)v-=LOOP;else if(v<-LOOP/2)v+=LOOP;el['s'+i].setAttribute('transform',`translate(${c} 0)`);SCENE[i](v)}
