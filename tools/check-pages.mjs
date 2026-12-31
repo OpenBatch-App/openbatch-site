@@ -54,6 +54,10 @@ for (const [url, pill] of [...menu.flatMap(m => m.row.filter(r => !r[1].includes
   await step(`The row under the menu marks "${pill}" on ${url}`, 390, url, p => p.evaluate(t => { const rows = document.querySelectorAll('.rsub,.smr'), on = [...document.querySelectorAll(':is(.rsub,.smr) [aria-current]')], b = on[0].getBoundingClientRect(); return rows.length === 1 && on.length === 1 && on[0].textContent === t && b.top < 160 && b.left >= 0 && b.right <= innerWidth }, pill));
 for (const w of [1241, 1280, 1366, 1440])
   await step(`The logo and search keep clear of the menu at ${w}px`, w, '/field/', p => p.evaluate(() => { const box = s => document.querySelector('.nav ' + s).getBoundingClientRect(), m = box('.links'); return m.width > 0 && m.left - box('.logo svg').right >= 12 && box('.nsearch').left - m.right >= 12 }));
+for (const url of ['/', '/roadways/', '/field/', '/products/'])
+  await step(`Every jobsite clip plays exactly over its photograph on ${url}`, 1440, url, async p => { await p.emulateMedia({ reducedMotion: 'no-preference' }); const clips = await p.$$('[data-loop]');
+    for (const f of clips) { await f.scrollIntoViewIfNeeded(); await p.waitForFunction(f => { const v = f.querySelector('video'), a = v?.getBoundingClientRect(), b = f.getBoundingClientRect(); return v && !v.paused && v.currentTime > .2 && ['left', 'top', 'width', 'height'].every(k => Math.abs(a[k] - b[k]) < 3) }, f, { timeout: 8000 }) }
+    return clips.length > 0 });
 await step('The skip link moves to the page', 1440, '/research/', async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'main') });
 for (const cat of await (async () => { const p = await browser.newPage(); await p.goto(at + '/get-involved/'); const v = await p.$$eval('#f-cat option', o => o.map(x => x.value).filter(Boolean)); await p.close(); return v })())
   await step(`The form opens on "${cat}" from a link`, 1440, `/get-involved/?for=${cat}#join`, p => p.evaluate(c => document.getElementById('f-cat').value === c, cat));

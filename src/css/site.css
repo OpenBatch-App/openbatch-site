@@ -2257,8 +2257,9 @@ main:has(.oo-stage){overflow-anchor:none}
 .c101-fig figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--mut);text-wrap:pretty}
 @media(min-width:761px){.c101-steps{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media(max-width:760px){.c101-art .lb,.c101-art #c-labels path,.c101-art #c-labels circle{display:none}.c101-art .mk{transform-box:fill-box;transform-origin:center;transform:scale(3)}.c101-art #c-out text{display:none}.c101-steps{margin-top:14px}}
-/* jobsite photographs that move a little (field-photos/job.js). The canvas and the clip lie exactly over the photograph */
-[data-job] :is([data-loop],[data-depth])>:is(canvas,video){position:absolute;inset:0;width:100%;height:100%;display:block}
+/* jobsite photographs that move a little (field-photos/job.js). The canvas and the clip lie exactly over the photograph,
+   also where tools/photo-credit.js has put the photograph in a .pcw box */
+[data-job] :is([data-loop],[data-depth]) :is(canvas,video){position:absolute;inset:0;width:100%;height:100%;display:block}
 [data-job] video{object-fit:cover;opacity:0;transition:opacity .5s}[data-job] video.on{opacity:1}[data-job] :is(video,canvas)[hidden]{display:none}
 [data-job] .pausebtn{right:12px;top:12px;width:44px;padding:0;justify-content:center}[data-job] .pausebtn[hidden]{display:none}
 .jobg{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
