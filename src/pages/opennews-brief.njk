@@ -1,0 +1,34 @@
+---
+pagination: { data: opennews.all, size: 1, alias: a, addAllPagesToCollections: true }
+permalink: "{{ a.url }}"
+section: "opennews-brief"
+eleventyComputed:
+  title: "{{ a.title | safe }}"
+  description: "{{ a.summary | safe }}"
+  image: "{{ a.share }}"
+---
+<article class="on-brief">
+ <header class="in">
+  <p class="on-crumb"><a href="/opennews/">OpenNews</a><span>{{ a.deskName }}</span></p>
+  <h1 tabindex="-1">{{ a.headline | safe }}</h1>
+  <p class="on-dek">{{ a.summary }}</p>
+  <p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time><span>{{ a.regionNames | join(", ") }}</span></p>
+ </header>
+ <div class="in on-body">
+  <div class="on-text">
+   <h2>What happened</h2><p>{{ a.happened }}</p>
+   {% if a.chart %}<figure class="on-chart"><figcaption>{{ a.chart.title }}</figcaption>{{ a.chart.svg | safe }}<p>{{ a.chart.unit }} Source: {{ a.chart.source }}.</p></figure>{% endif %}
+   <h2>Why it matters</h2><p>{{ a.matters }}</p>
+   <h2>What isn’t known yet</h2><p>{{ a.unknown }}</p>
+   <h2>What to watch</h2><p>{{ a.watch }}</p>
+   {% if a.disclosure %}<p class="on-dis"><b>Our connection.</b> {{ a.disclosure }}</p>{% endif %}
+   {% if a.corrections.length %}<h2>Corrections</h2><ul>{% for c in a.corrections %}<li>{{ c.date }}: {{ c.what }}</li>{% endfor %}</ul>{% endif %}
+   <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Written by OpenBatch with AI tools. Approved by {{ a.approved.by }}. Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% endif %} <a href="/get-involved/?for=general#join">Send a correction</a></p>
+  </div>
+  <aside aria-label="Sources and related pages">
+   <h2>Read the original</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a><small>{{ s.publisher }}<br>{{ s.kindName }}, {{ s.day if s.published else "no date given" }}<br>We read it {{ s.checkedDay }}</small></li>{% endfor %}</ul>
+   {% if a.related.length %}<h2>On OpenBatch</h2><ul>{% for r in a.related %}<li><a href="{{ r.url }}">{{ r.name }}</a></li>{% endfor %}</ul>{% endif %}
+  </aside>
+ </div>
+</article>
+{% if not a.draft %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":{{ a.title | dump | safe }},"description":{{ a.summary | dump | safe }},"datePublished":"{{ a.published }}","dateModified":"{{ a.updated or a.published }}","image":"{{ site.url }}{{ a.share }}","mainEntityOfPage":"{{ site.url }}{{ a.url }}","author":{"@type":"Organization","name":"OpenBatch","url":"{{ site.url }}"},"publisher":{"@type":"Organization","name":"OpenBatch","url":"{{ site.url }}"}}</script>{% endif %}

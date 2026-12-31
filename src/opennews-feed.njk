@@ -1,0 +1,11 @@
+---
+permalink: /opennews/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>OpenNews by OpenBatch</title><link>{{ site.url }}/opennews/</link><description>Cement and concrete news, explained, with a link to every source.</description><language>en-us</language>
+<atom:link href="{{ site.url }}/opennews/feed.xml" rel="self" type="application/rss+xml"/>
+{%- for a in opennews.all %}{% if not a.draft %}
+<item><title>{{ a.title | escape }}</title><link>{{ site.url }}{{ a.url }}</link><guid isPermaLink="true">{{ site.url }}{{ a.url }}</guid><pubDate>{{ a.rssDate }}</pubDate><category>{{ a.deskName | escape }}</category><description>{{ a.summary | escape }}</description></item>{% endif %}{% endfor %}
+</channel></rss>
