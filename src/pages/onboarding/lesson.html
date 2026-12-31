@@ -4,7 +4,9 @@ permalink: "/onboarding/{{ l.id }}/"
 section: "open-onboarding"
 eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe }} | OpenBatch Onboarding", description: "{{ l.description | safe }}", image: "/onboarding/stills/{{ l.id }}.jpg" }
 ---
-{% set n = onboarding.count %}{% set next = onboarding.lessons[l.n] %}{% set prev = onboarding.lessons[l.n - 2] if l.n > 1 else null %}
+{% macro answers(q) %}{% set a = q.a %}{% for o in q.o %}
+    <details class="oo-o{% if loop.index0 == a %} right{% endif %}"><summary>{{ o[0] }}</summary><p>{{ o[1] }}</p></details>
+{%- endfor %}{% endmacro %}{% set n = onboarding.count %}{% set next = onboarding.lessons[l.n] %}{% set prev = onboarding.lessons[l.n - 2] if l.n > 1 else null %}
 <section class="hero oo-hero" aria-labelledby="h-oo">
  <div class="pad"><div class="in">
   <p class="oo-crumb"><a href="/onboarding/">Onboarding</a><span>Lesson {{ l.n }} of {{ n }}</span></p>
@@ -15,7 +17,15 @@ eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe
  </div></div>
 </section>
 
-<section class="oo-stage" data-kind="{{ l.scene.kind }}" aria-labelledby="h-oo-s">
+{% if l.back %}{% set from = onboarding.lessons[l.back.from - 1] %}<section class="oo-back" aria-labelledby="h-oo-b">
+ <div class="in">
+  <div><h2 id="h-oo-b">First, do you remember?</h2><p>From lesson {{ from.n }}, <a href="{{ from.url }}">{{ from.title }}</a></p></div>
+  <div class="oo-qn" role="group" aria-labelledby="q0"><h3 id="q0">{{ l.back.q }}</h3>{{ answers(l.back) }}
+  </div>
+ </div>
+</section>
+
+{% endif %}<section class="oo-stage" data-kind="{{ l.scene.kind }}" aria-labelledby="h-oo-s">
  <div class="in">
   <figure class="oo-view" role="group" aria-label="{{ l.scene.alt }}"><img src="/onboarding/stills/{{ l.id }}.jpg" width="1200" height="693" alt="{{ l.scene.alt }}"><i class="ob-mark" aria-hidden="true"></i><button class="pausebtn" type="button" hidden></button></figure>
   <div class="oo-panel">
@@ -61,9 +71,7 @@ eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe
   <div class="oo-qs">
 {%- for q in l.ask %}
    <section class="oo-qn" aria-labelledby="q{{ loop.index }}"><h3 id="q{{ loop.index }}">{{ q.q }}</h3>
-{%- set a = q.a %}{% for o in q.o %}
-    <details class="oo-o{% if loop.index0 == a %} right{% endif %}"><summary>{{ o[0] }}</summary><p>{{ o[1] }}</p></details>
-{%- endfor %}
+{{ answers(q) }}
    </section>
 {%- endfor %}
   </div>
