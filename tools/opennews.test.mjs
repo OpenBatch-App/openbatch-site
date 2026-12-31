@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const { problems, view } = createRequire(import.meta.url)('./opennews-lib.js');
+const { problems, view, onMap } = createRequire(import.meta.url)('./opennews-lib.js');
+const { checkProjects } = createRequire(import.meta.url)('./map-community.js');
 const now = new Date('2027-01-10T12:00:00Z');
 const brief = (over = {}) => ({ id: 'ON-2027-001', slug: 'a-test', title: 'A test', summary: 'A made-up record for this test.', desk: 'cement', regions: ['us'], date: '2027-01-05', happened: 'x', matters: 'x', unknown: 'x', watch: 'x',
   sources: [{ publisher: 'P', title: 'T', url: 'https://example.com/a', kind: 'official', published: null, checked: '2027-01-06' }], approved: { by: 'A Person', at: '2027-01-07T09:00:00-08:00' }, published: '2027-01-07T10:00:00-08:00', ...over });
@@ -15,3 +16,16 @@ test('private notes can’t slip into the public file', () => says({ lead_notes:
 test('newest news comes first, whatever day we published it', () => { const v = view([brief({ date: '2026-12-01' }), brief({ id: 'ON-2027-002', slug: 'b', date: '2027-01-05', published: '2027-01-06T10:00:00-08:00' })]); assert.deepEqual(v.all.map(a => a.slug), ['b', 'a-test']) });
 test('a chart needs a source and figures above zero', () => { const bars = [{ label: 'a', text: '1', value: 1 }, { label: 'b', text: '2', value: 2 }], c = { title: 't', unit: 'u', source: 's', bars }; assert.deepEqual(problems([brief({ chart: c })], { now }), []); says({ chart: { ...c, source: '' } }, /chart without/); says({ chart: { ...c, bars: [bars[0], { ...bars[1], value: 0 }] } }, /chart without/) });
 test('bars are drawn to scale', async () => { const { chart } = createRequire(import.meta.url)('./opennews-art.js'); const w = [...(await chart({ title: 't', unit: 'u', bars: [{ label: 'a', text: '1', value: 100 }, { label: 'b', text: '2', value: 25 }] })).matchAll(/<rect[^>]* width="([\d.]+)"/g)].map(m => +m[1]); assert.equal(w.length, 4); assert.ok(Math.abs(w[0] / w[1] - 4) < .01) });
+test('a brief and its project on OpenMap link to each other', () => {
+  const places = { bridge: 'A bridge' }, a = brief({ map: ['bridge'] });
+  assert.deepEqual(problems([a], { now, places }), []);
+  assert.match(problems([brief({ map: ['nowhere'] })], { now, places }).join(), /isn't on OpenMap: nowhere/);
+  const v = view([a], { places });
+  assert.deepEqual(v.all[0].places, [{ name: 'A bridge', url: '/map/#bridge' }]);
+  assert.deepEqual(onMap(v.all), { bridge: [{ title: 'A test', url: '/opennews/a-test/' }] });
+});
+test('a project needs a state, a pin and a source before it is mapped', () => {
+  const row = { id: 'bridge', layer: 'projects', type: 'Bridge', name: 'A bridge', city: 'Boise', state: 'ID', lat: '43.6', lon: '-116.2', pin: 'exact', mix: 'x', evidence: 'x', source_name: 'x', source_url: 'https://example.com', checked: '2026-12-31' };
+  assert.deepEqual(checkProjects([row]), []);
+  for (const [over, re] of [[{ state: 'TX' }, /state the map covers/], [{ lat: '0' }, /outside the map/], [{ source_url: '' }, /https address/], [{ mix: '' }, /needs a mix/]]) assert.match(checkProjects([{ ...row, ...over }]).join(), re);
+});

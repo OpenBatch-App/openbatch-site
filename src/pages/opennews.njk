@@ -55,7 +55,7 @@ scripts: ["opennews/opennews.js"]
  <div class="in">
   <h2 id="h-on-how">How we report</h2>
   <div class="on-cols">
-   <div><h3>We start with the original</h3><p>We follow associations, agencies, researchers, producers and the trade press, the companies on <a href="/map/">OpenMap</a> and the events on <a href="/calendar/">OpenCalendar</a>. Before writing, we open the report, record or announcement itself and check its date and numbers.</p></div>
+   <div><h3>We start with the original</h3><p>We follow associations, agencies, researchers, producers and the trade press, the companies on <a href="/map/">OpenMap</a> and the events on <a href="/calendar/">OpenCalendar</a>. Before writing, we open the report, record or announcement itself and check its date and numbers. Sustainable projects we report on are mapped on OpenMap too.</p></div>
    <div id="news-corrections"><h3>We correct in the open</h3>{% if opennews.corrected.length %}<ul>{% for a in opennews.corrected %}{% for c in a.corrections %}<li><a href="{{ a.url }}">{{ a.title }}</a>, {{ c.date }}: {{ c.what }}</li>{% endfor %}{% endfor %}</ul>{% else %}<p>When a fact changes, the brief says what changed and when, and it’s listed here. <a href="/get-involved/?for=general#join">Send a correction or a story</a></p>{% endif %}</div>
   </div>
   <h3>What the source labels mean</h3>

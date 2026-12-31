@@ -2653,6 +2653,73 @@
    ]
   },
   {
+   "id": "EXT-A2030-EC",
+   "c": "ref",
+   "also": "env",
+   "kind": "Reference",
+   "kd": "External voluntary goal",
+   "t": "Architecture 2030 — 2030 Challenge for Embodied Carbon",
+   "ph": 3,
+   "au": "Architecture 2030",
+   "d": "Web page, no date given",
+   "v": "Reviewed December 31, 2026",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "External web page",
+   "ab": "A voluntary challenge to the architecture and building community. It asks for the embodied carbon of buildings, infrastructure and their materials to be 45% or more below the industry average from 2025, 65% or more from 2030, and zero by 2040. OpenBatch application: a goal an owner and design team can choose early, and write into a project specification with a named baseline. The targets are Architecture 2030’s, not OpenBatch results. Cited as external reading; no affiliation or endorsement implied.",
+   "src": [
+    "Architecture 2030 website (reviewed December 31, 2026: the challenge and its targets)"
+   ],
+   "rel": [
+    "EXT-A2030-CSMP",
+    "EXT-NCSEA",
+    "EXT-LCCTF"
+   ],
+   "go": [
+    "https://www.architecture2030.org/2030_challenges/embodied/",
+    "Open source"
+   ],
+   "hist": [
+    [
+     "2026-12-31",
+     "Added for owners, architects and engineers."
+    ]
+   ]
+  },
+  {
+   "id": "EXT-A2030-CSMP",
+   "c": "ref",
+   "also": "env",
+   "kind": "Reference",
+   "kd": "External design guidance",
+   "t": "Carbon Smart Materials Palette — Concrete",
+   "ph": 3,
+   "au": "Architecture 2030, with members of the Embodied Carbon Network",
+   "d": "Living web resource, no date given",
+   "v": "Reviewed December 31, 2026",
+   "ev": "illustrative",
+   "st": "external",
+   "ap": "External web page",
+   "ab": "Design and specification guidance for lowering embodied carbon, material by material. The concrete page covers using concrete more efficiently and cutting the clinker in cement. The Palette is meant to complement life cycle assessments and EPDs. OpenBatch application: background for early design choices, before a mix is specified. Architecture 2030 describes it as a guide only and does not certify any product, so structural performance and local codes still have to be checked. Cited as external reading; no affiliation or endorsement implied.",
+   "src": [
+    "Carbon Smart Materials Palette website (reviewed December 31, 2026: overview, about and concrete pages)"
+   ],
+   "rel": [
+    "EXT-A2030-EC",
+    "EXT-NCSEA"
+   ],
+   "go": [
+    "https://www.materialspalette.org/concrete/",
+    "Open source"
+   ],
+   "hist": [
+    [
+     "2026-12-31",
+     "Added for owners, architects and engineers."
+    ]
+   ]
+  },
+  {
    "id": "PE-PRES-2612",
    "c": "edu",
    "kind": "Presentation",
@@ -3994,7 +4061,7 @@
   "siteRevision": "1.12",
   "platformRevision": "1.2",
   "revision": "1.12+p1.2",
-  "siteHash": "bc415c75e6ebe79b",
+  "siteHash": "9bcf6f68d0aa9591",
   "platformHash": "ec3613eae444c899"
  }
 }

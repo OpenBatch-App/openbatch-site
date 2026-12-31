@@ -11,7 +11,7 @@ const VERSION = new URL(document.currentScript.src).search;
 
 /* Projects, then the nine categories, with the names used in directory.csv. */
 const LAYERS = [
-  { id: 'projects', name: 'Projects', heading: 'Reported lower-carbon concrete projects' },
+  { id: 'projects', name: 'Sustainable projects' },
   { id: 'materials', name: 'Materials' },
   { id: 'producers', name: 'Producers' },
   { id: 'distributors', name: 'Distributors and equipment' },
@@ -22,7 +22,7 @@ const LAYERS = [
   { id: 'owners', name: 'Owners and agencies' },
   { id: 'knowledge', name: 'Knowledge and labor' }
 ];
-const LAYER_OF = Object.fromEntries(LAYERS.map(l => [l.name, l.id]));
+const LAYER_OF = { Projects: 'projects', ...Object.fromEntries(LAYERS.map(l => [l.name, l.id])) };  /* community.csv says "Projects" */
 const CHECKED_LAYERS = { cement: 'materials', readymix: 'producers', onsite: 'producers', labs: 'testing' };  /* the groups in locations.csv */
 const REGIONS = ['Northern CA', 'Central CA', 'Southern CA'];
 const STATES = {
@@ -67,7 +67,7 @@ const fold = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f'’]
 const isWeb = u => /^https?:\/\//.test(u);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-let places = [], references = [], shown = [], waiting = 0, selected = null, map = null, mapReady = false;
+let places = [], references = [], news = {}, shown = [], waiting = 0, selected = null, map = null, mapReady = false;
 const on = new Set(LAYERS.map(l => l.id));
 const open = new Set();
 const list = cell => (cell || '').split(';').map(s => s.trim()).filter(Boolean);
@@ -168,7 +168,7 @@ function drawList() {
   $('waiting').innerHTML = waiting ? `${count(waiting)} unconfirmed ${waiting === 1 ? 'listing matches' : 'listings match'} too. <button type="button" class="more">Show ${waiting === 1 ? 'it' : 'them'}</button>` : '';
   $('list').innerHTML = LAYERS.map(l => {
     const items = shown.filter(p => under(p) === l.id), first = open.has(l.id) ? items : items.slice(0, PAGE);
-    return items.length ? `<h2>${l.heading || l.name}</h2><ul>${first.map(p =>
+    return items.length ? `<h2>${l.name}</h2><ul>${first.map(p =>
       `<li><button type="button" data-id="${esc(p.id)}">${svg(p.layer)}<strong>${esc(p.name)}</strong><span>${esc(p.kind)} · ${esc(p.city)}, ${p.state}${p.listing ? ' · Not confirmed' : ''}</span></button></li>`).join('')}</ul>${
       first.length < items.length ? `<button type="button" class="more" data-more="${l.id}">Show all ${count(items.length)}</button>` : ''}` : '';
   }).join('') || `<p class="empty">${waiting ? 'No checked listing matches' : 'Nothing matches here'}. Try another word or show all groups. <a href="#add">Add what’s missing</a>.</p>`;
@@ -197,7 +197,7 @@ function drawDetail(p) {
   const where = [p.address, p.city, p.county && p.state !== 'AK' ? `${p.county} County` : '', [state, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('detail').innerHTML = `
     <button type="button" class="close" id="close">Back to the ${$('tab-help').getAttribute('aria-selected') === 'true' ? 'search' : 'list'}</button>
-    <p class="kind">${svg(p.layer)}${esc(p.kind)}</p>
+    <p class="kind">${svg(p.layer)}${p.layer === 'projects' ? 'Sustainable project · ' : ''}${esc(p.kind)}</p>
     <h2 tabindex="-1" id="detail-name">${esc(p.name)}</h2>
     <p class="where">${esc(where)}${p.pin === 'approximate' ? '. The pin shows the general area.' : ''}</p>
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
@@ -218,6 +218,7 @@ function drawDetail(p) {
       ${row('Mix', esc(p.mix))}
       ${row('Size and results', esc(p.results))}
       ${row('Notes', esc(p.note))}
+      ${row('On OpenNews', (news[p.id] || []).map(n => `<a href="${esc(n.url)}">${esc(n.title)}</a>`).join('<br>'))}
       ${row('Evidence', esc(p.evidence))}
       ${row(p.source2_name ? 'Sources' : 'Source', sources)}
       ${row('Checked', p.community ? `${p.community} by the community. Reviewed by OpenBatch on ${day(p.checked)}.` : !pinned ? (p.confirmed ? '' : 'Details not confirmed yet.') : p.listing ? `Taken from open business data on ${day(p.checked)}. Not confirmed by hand yet.` : day(p.checked))}
@@ -489,10 +490,13 @@ function contribute(rows, items) {
 /* What community.js may use. */
 const api = window.OpenMap = { LAYERS, STATES, svg, esc, fold, count, select, refresh, get map() { return mapReady ? map : null; }, get selected() { return selected; }, get places() { return places; }, get references() { return references; }, placing: null };
 
-Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv')]).then(([checked, sheet, unpinned, sent]) => {
+/* news.json is written by the build: the OpenNews briefs about each place. The map works without it. */
+const briefs = fetch('news.json' + VERSION).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv'), briefs]).then(([checked, sheet, unpinned, sent, told]) => {
+  news = told;
   const known = new Set(unpinned.map(p => p.id));
   places = contribute(sent.filter(r => !known.has(r.id)), [
-    ...checked.map(p => { const layer = CHECKED_LAYERS[p.layer] || p.layer; return { ...p, layer, layers: [layer], tags: [], kind: TYPES[p.type] || p.type, state: 'WA', website: '' }; }),
+    ...checked.map(p => { const layer = CHECKED_LAYERS[p.layer] || p.layer; return { ...p, layer, layers: [layer], tags: [], kind: TYPES[p.type] || p.type, state: p.state || 'WA', website: '' }; }),
     ...sheet.map(p => ({ ...p, ...sorted(p), kind: p.type, listing: p.source.startsWith('Overture'), source_name: isWeb(p.source) ? new URL(p.source).hostname : p.source,
       source_url: p.source.startsWith('Overture') ? 'NOTICES.txt' : p.source }))
   ]).map(p => ({ ...p, lat: +p.lat, lon: +p.lon, text: words(p, p.kind, p.mix, p.note, p.lowcarbon) }));

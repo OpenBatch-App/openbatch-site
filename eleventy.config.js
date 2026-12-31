@@ -5,6 +5,7 @@ const prerender = require('./tools/prerender.js');
 const siteMenu = require('./tools/site-menu.js');
 const sectionRow = require('./tools/section-row.js');
 const { shareAll } = require('./tools/opennews-art.js');
+const { onMap } = require('./tools/opennews-lib.js');
 const inquiry = require('./src/_data/inquiry.json');
 
 /* folders and files served exactly as they are in the repository */
@@ -18,6 +19,8 @@ module.exports = config => {
   config.addWatchTarget('src/js');
   /* the haul-distance chart as it stands before anyone moves the slider, so the page has it without JavaScript */
   config.addShortcode('haulChart', () => require('./why-scene/haul.js').chart({ w: 800, h: 448, miles: 15 }).svg);
+  /* the steps of Architecture 2030's embodied carbon challenge on /open-specs/, drawn to scale */
+  config.addAsyncShortcode('goalChart', () => require('./tools/goal-chart.js')());
   config.addFilter('specWord', n => ({ 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen' })[n] || String(n));
   config.addFilter('sectionRow', url => sectionRow(url));
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
@@ -25,10 +28,14 @@ module.exports = config => {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;
   });
   /* The map's script and data get an address that changes with their contents, so a browser never runs a saved old one with the new page. */
-  config.on('eleventy.after', ({ dir }) => {
+  config.on('eleventy.after', async ({ dir }) => {
     const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
     for (const f of ['map.js', 'community.js', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
     hash.update(fs.readFileSync('src/js/form.js'));
+    /* the OpenNews briefs about each project, so the map can link to them */
+    const news = JSON.stringify(onMap((await require('./src/_data/opennews.js')()).all));
+    fs.writeFileSync(`${dir.output}/map/news.json`, news);
+    hash.update(news);
     let html = fs.readFileSync('map/index.html', 'utf8');
     const v = hash.digest('hex').slice(0, 10), swap = (tag, to) => { if (!html.includes(tag)) throw new Error(`map/index.html no longer has ${tag}, which the build fills in`); html = html.replace(tag, to) };
     for (const f of ['/assets/form.js', 'community.js', 'map.js']) swap(`<script src="${f}">`, `<script src="${f}?v=${v}">`);
