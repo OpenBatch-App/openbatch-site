@@ -34,7 +34,7 @@ const X0=1110,X1=1430,SF=392,SB=342,SD=38,LAB=212,MEET=716;
 const PICS={
  silo:{P:'yta',W:800,ids:['ta','tb'],LOOP:16,STILL:1,
   /* the whole yard, the silo being swept out, the sacks and plant, then the two watches side by side */
-  SHOTS:[[0,388,226,.9],[1.3,392,227,.92,'lin'],[3.1,232,300,1.95],[5.9,244,298,2.05,'lin'],[7.9,630,306,1.72],[10.5,652,304,1.8,'lin'],[12.1,422,240,2.8],[14.2,422,239,2.95,'lin'],[16,388,226,.9]],
+  SHOTS:[[0,375,226,.9],[1.3,380,227,.92,'lin'],[3.1,232,300,1.95],[5.9,244,298,2.05,'lin'],[7.9,630,306,1.72],[10.5,652,304,1.8,'lin'],[12.1,422,240,2.8],[14.2,422,239,2.95,'lin'],[16,375,226,.9]],
   art:()=>`${land(800,41,[[-60,120],[30,92],[338,104],[420,74],[500,110],[812,126],[880,96]])}${tank(-6,374,'Cement')}${tank(94,374,'Slag')}${tank(194,380,'Empty',1)}
 <path id="hs-dust" fill="#CFC6B2"/><path id="hs-heap" fill="#CFC6B2"/><g id="hs-ba"></g>${figure('ta',-1,{...HAT,skin:'s3',top:'lime',sleeve:'navy',pants:'denim',hair:'#2A1C14'})}
 <g transform="translate(${PX} 384) scale(${PS})"><g id="hs-shake">${K.plant(0)}<path id="hs-belt" d="M121 -71L173 -129" stroke="#66736E" stroke-width="5" stroke-dasharray="5 7"/></g></g>${sack(566,396,.98,'New')}${sack(634,404,1.04,'New')}
