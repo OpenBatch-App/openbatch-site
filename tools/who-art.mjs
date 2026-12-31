@@ -7,7 +7,7 @@
      node tools/who-art.mjs [name ...] */
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
-import { f, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, mottle, stones, saver } from './art-kit.mjs';
+import { f, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, mottle, stones, digit, writingHand, saver } from './art-kit.mjs';
 
 const W = 600, H = 400, ALL = [0, 0, W, H], INK = '#123B32', LIME = '#BDEB73', SH = '#1C2A24';
 const C = (x, y, r, c, o = '') => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}" ${o}/>`, ring = (x, y, r, c, w, o = '') => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`;
@@ -31,24 +31,12 @@ const fist = (c, cuff, arm) => {
   ${P('M-62 140Q10 156 82 140L90 192Q12 210 -72 192z', cuff[0])}${P('M46 151Q68 148 82 140L90 192Q70 200 50 202z', cuff[1])}
   ${fin(-82, 40, -42, 82)}${fin(-42, 42, -50, 90)}${fin(0, 42, -48, 88)}${fin(42, 40, -38, 78)}${P('M-80 78C-104 74 -122 50 -128 26Q-130 8 -114 8Q-102 8 -96 22C-90 38 -76 44 -66 50z', c[0])}${P('M-80 78C-104 74 -122 50 -128 26C-114 46 -92 60 -68 64z', c[1])}`;
 };
-/* a hand writing; the tip of the pen is at 0 0 and the arm leaves to the right */
-const writing = (c, sleeve, pen) => `<g transform="translate(-8 -66.500)">${P('M62 70C110 40 170 40 330 80L640 120V330C200 200 130 190 84 156z', SH, 'opacity=".24" transform="translate(8 16)"')}
- ${P('M168 38C240 30 330 40 700 110V330C320 214 240 186 160 160z', sleeve[0])}${P('M160 160C240 186 320 214 700 330V262C320 172 240 150 164 124z', sleeve[1])}${P('M160 36L184 34L176 166L152 158z', sleeve[2])}
- <g transform="rotate(-38 28 66)">${R(26, 57, 124, 19, pen[0], 4)}${R(26, 69, 124, 7, pen[1], 3)}${P('M28 58L14 62V71L28 75z', INK)}${P('M14 62.500L7 65V69L14 70.500z', pen[0])}${R(120, 57, 30, 19, INK, 4)}</g>
- ${P('M156 48C130 40 104 44 92 56C78 70 84 84 74 100C70 112 82 118 92 110L104 98C108 120 122 142 154 150z', c[0])}${P('M154 150C122 142 108 120 104 98C120 118 140 124 156 124z', c[1])}
- ${P('M156 50C128 32 92 26 66 46Q54 56 62 64Q70 70 82 62C94 56 104 62 112 72z', c[2])}${P('M66 46Q54 56 62 64Q66 66 70 60Q66 54 74 47z', c[3])}${L('M82 62C94 56 104 62 112 72M92 110Q98 104 104 98', c[1], 2.2)}${P('M112 116C96 122 82 126 76 138Q74 150 88 148C108 146 126 148 142 146z', c[1])}</g>`;
+/* a hand writing with a pen; the tip of the pen is at 0 0 and the arm leaves to the right */
+const writing = (c, sleeve, pen) => `<g transform="scale(.78)">${writingHand(c, sleeve, `${P('M20 -9L6 -4V4L20 9z', INK)}${P('M6 -4L0 -1.600V1.600L6 4z', pen[0])}${R(18, -9, 150, 18, pen[0], 4)}${R(18, 2, 150, 7, pen[1], 3)}${R(138, -9, 30, 18, INK, 4)}`)}</g>`;
 /* a right hand from above, resting its fingertips on something round; the middle of the thing is at 0 0 with radius 52.
    Drawn with the arm leaving to the right, then turned toward the lower right. Each finger is a curve that narrows to its tip */
 const holding = (c, cuff, arm) => {
-  const finger = (pts, w0, w1, joints) => {
-    const [a, m, b] = pts, at2 = t => [0, 1].map(k => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * m[k] + t * t * b[k]), n = 14, up = [], dn = [];
-    const edge = (t, s) => { const p = at2(t), q = at2(Math.min(1, t + .01)), o = at2(Math.max(0, t - .01)), l = Math.hypot(q[0] - o[0], q[1] - o[1]), w = mix(w0, w1, t) / 2 * (1 + .05 * joints.reduce((v, j) => v + Math.exp(-(((t - j) / .07) ** 2)), 0)); return [p[0] - (q[1] - o[1]) / l * w * s, p[1] + (q[0] - o[0]) / l * w * s] };
-    for (let i = 0; i <= n; i++) { up.push(edge(i / n, 1)); dn.push(edge(i / n, -1)) }
-    const xy = p => p.map(f).join(' '), r = f(w1 / 2), line = l => l.map(xy).join('L'), d = `M${line(up)}A${r} ${r} 0 0 0 ${xy(dn[n])}L${line([...dn].reverse().slice(1))}`;
-    const mid = i => [mix(up[i][0], dn[i][0], .34), mix(up[i][1], dn[i][1], .34)];
-    return `${P(d + 'z', c[0])}${P(`M${line(up)}L${line(up.map((_, i) => mid(i)).reverse())}z`, c[1], 'opacity=".55"')}${L(d, c[2], 1.7, 'opacity=".75"')}
-     ${L(`M${line(dn.slice(3, n).map((p, i) => [mix(p[0], up[i + 3][0], .26), mix(p[1], up[i + 3][1], .26)]))}`, '#fff', 2.2, 'opacity=".24"')}${joints.map(j => { const u = edge(j, .5), v = edge(j, -.42), p = at2(j + .05); return L(`M${xy(u)}Q${xy(p)} ${xy(v)}`, c[2], 1.6, 'opacity=".5"') }).join('')}`;
-  };
+  const finger = digit(c);
   const back = 'M122 -44C112 -40 108 -30 108 -20C104 -8 103 6 106 18C106 32 110 42 118 42C128 50 134 58 146 64C164 70 184 58 198 44C206 37 214 33 224 32V-30C206 -31 192 -36 176 -42C158 -49 138 -50 122 -44z';
   const thumb = finger([[166, 44], [130, 76], [84, 62]], 34, 24, [.66]);
   const four = finger([[134, -30], [96, -45], [64, -41]], 25, 18.5, [.62]) + finger([[128, -12], [78, -25], [36, -20]], 27, 20.5, [.56]) + finger([[130, 28], [82, 36], [38, 28]], 28, 21.5, [.56]) + finger([[128, 8], [72, 5], [26, 4]], 28, 21.5, [.56]);
@@ -95,7 +83,7 @@ function owners() {
   const base = `${clip}${planks}${ruler}${mug}${at(...TILT, paper)}${tag(50, 92, 1.1, 12, 'M58 34Q64 48 57 60')}${at(62, 32, 1, -4, shade(box(-14, -12, 28, 26, 4), 3, 4) + R(-14, -12, 28, 26, 'url(#steel)', 4) + L('M-10 -8H10', '#fff', 2, 'opacity=".7"'))}`;
   const lane = L(LANE, '#6F9A3A', 24) + L(LANE, LIME, 20) + L(LANE, '#fff', 2, 'stroke-dasharray="9 8"');
   const hand = writing(SKINS.deep, ['#C96B3C', '#A04F28', '#DE8A5C'], [LIME, '#8FBF4B']);
-  return { still: base + at(...TILT, lane) + at(402, 203, .92, 6, hand) + GLOW, layers: { base: [base, ALL, 1040], hand: [hand, [-10, -80, 440, 360], 680] } };
+  return { still: base + at(...TILT, lane) + at(413.9, 202.3, .92, 6, hand) + GLOW, layers: { base: [base, ALL, 1040], hand: [hand, [-10, -80, 640, 440], 960] } };
 }
 
 /* ---------- 3. Ready-mix producers: their own truck, with a pallet of the new material beside the silos ---------- */
