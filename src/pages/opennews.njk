@@ -4,17 +4,40 @@ section: "opennews"
 title: "OpenNews: Cement and Concrete News, Explained"
 description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
 image: "/img/pe-screeding.jpg"
-scripts: ["opennews/opennews.js"]
+scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/masthead.js", "opennews/opennews.js"]
 ---
 {# The briefs are in src/_data/opennewsBriefs.json, approved ones only. tools/opennews-lib.js holds the subjects, regions and rules. #}
 {% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
 {% set lead = opennews.lead %}
 <section class="on-mast" aria-labelledby="h-on">
- <div class="in">
-  <div><h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p></div>
-  <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
+ <div class="on-art">
+{%- for p in opennewsPhotos %}
+  <img{% if loop.first %} class="on" src="/opennews/masthead/{{ p.id }}-1000.webp" srcset="/opennews/masthead/{{ p.id }}-1000.webp 1000w, /opennews/masthead/{{ p.id }}-2000.webp 2000w" fetchpriority="high"{% else %} aria-hidden="true" data-src="/opennews/masthead/{{ p.id }}-1000.webp" data-srcset="/opennews/masthead/{{ p.id }}-1000.webp 1000w, /opennews/masthead/{{ p.id }}-2000.webp 2000w"{% endif %} sizes="(max-width:900px) 100vw, 78vw" width="2000" height="960" alt="{{ p.alt }}">
+{%- endfor %}
  </div>
+ <div class="in">
+  <h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p>
+  <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
+  <a class="on-btn" href="/get-involved/?for=news#join">Report your news</a>
+ </div>
+ <div class="on-credit" data-pagefind-ignore><div>
+{%- for p in opennewsPhotos %}
+  <p{% if loop.first %} class="on"{% endif %}>{{ p.place }}. <a href="{{ p.page }}">Photo: {{ p.by }}</a>, recolored, <a href="{{ p.terms }}">{{ p.license }}</a></p>
+{%- endfor %}
+ </div><button type="button" data-pause hidden>Pause</button><button type="button" data-next hidden>Next photo</button></div>
 </section>
+{% include "opennews-tape.njk" %}
+{# Shown by opennews/opennews.js for four hours from the time each story was announced. #}
+{% if opennews.breaking.length %}
+<script src="/opennews/flap/split-flap.js" defer></script>
+<section class="on-break" id="onBreak" aria-labelledby="h-on-b" data-pagefind-ignore hidden>
+ <div class="in"><h2 id="h-on-b" aria-label="Breaking news"><span class="on-flap" data-word="BREAKING"></span><span class="on-flap" data-word="NEWS"></span></h2><div>
+{%- for a in opennews.breaking %}
+  <article data-announced="{{ a.announced }}" hidden><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p><div class="on-ago"><div class="on-hours" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p><span></span> by {{ a.from }}</p></div></article>
+{%- endfor %}
+ </div></div>
+</section>
+{% endif %}
 {% if lead %}
 <section class="on-front" aria-label="Top stories">
  <div class="in">
@@ -51,12 +74,18 @@ scripts: ["opennews/opennews.js"]
  </div>
 </section>
 {% endif %}
+<section class="on-send" id="report" aria-labelledby="h-on-send">
+ <div class="in">
+  <div><h2 id="h-on-send">Report your news</h2><p>A new plant, a trial result, a hire, a pour worth talking about. Tell us what happened and where to read more. OpenBatch reviews every story before anything is published.</p></div>
+  <a class="on-btn" href="/get-involved/?for=news#join">Send us your story</a>
+ </div>
+</section>
 <section class="on-how" id="how" aria-labelledby="h-on-how">
  <div class="in">
   <h2 id="h-on-how">How we report</h2>
   <div class="on-cols">
    <div><h3>We start with the original</h3><p>We follow associations, agencies, researchers, producers and the trade press, the companies on <a href="/map/">OpenMap</a> and the events on <a href="/calendar/">OpenCalendar</a>. Before writing, we open the report, record or announcement itself and check its date and numbers. Sustainable projects we report on are mapped on OpenMap too.</p></div>
-   <div id="news-corrections"><h3>We correct in the open</h3>{% if opennews.corrected.length %}<ul>{% for a in opennews.corrected %}{% for c in a.corrections %}<li><a href="{{ a.url }}">{{ a.title }}</a>, {{ c.date }}: {{ c.what }}</li>{% endfor %}{% endfor %}</ul>{% else %}<p>When a fact changes, the brief says what changed and when, and it’s listed here. <a href="/get-involved/?for=general#join">Send a correction or a story</a></p>{% endif %}</div>
+   <div id="news-corrections"><h3>We correct in the open</h3>{% if opennews.corrected.length %}<ul>{% for a in opennews.corrected %}{% for c in a.corrections %}<li><a href="{{ a.url }}">{{ a.title }}</a>, {{ c.date }}: {{ c.what }}</li>{% endfor %}{% endfor %}</ul>{% else %}<p>When a fact changes, the brief says what changed and when, and it’s listed here. <a href="/get-involved/?for=general#join">Send a correction</a></p>{% endif %}</div>
   </div>
   <h3>What the source labels mean</h3>
   <dl class="on-labels"><div><dt>Official record</dt><dd>Published by an agency or a standards body</dd></div><div><dt>Research report</dt><dd>A study, with its authors named</dd></div><div><dt>Announcement</dt><dd>What a company, association or university says about its own work</dd></div><div><dt>Independent reporting</dt><dd>A newsroom’s own story</dd></div></dl>
