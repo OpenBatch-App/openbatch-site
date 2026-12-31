@@ -1,4 +1,4 @@
-/* The first drawing set, from before the redraw of December 28, 2026, with the earlier plant and buggy. move-scene/ and yard/kit-first.js use it;
+/* The first drawing set, from before the redraw of December 28, 2026, with the earlier plant and buggy. yard/kit-first.js use it;
    everything else uses scene-kit/kit.js. It draws nothing on the page: window.__obKitFirst holds the figures, and .defs their gradients. */
 (()=>{
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
