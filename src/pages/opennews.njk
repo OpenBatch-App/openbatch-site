@@ -4,19 +4,27 @@ section: "opennews"
 title: "OpenNews: Cement and Concrete News, Explained"
 description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
 image: "/img/pe-screeding.jpg"
-scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/opennews.js"]
+scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/masthead.js", "opennews/opennews.js"]
 ---
 {# The briefs are in src/_data/opennewsBriefs.json, approved ones only. tools/opennews-lib.js holds the subjects, regions and rules. #}
 {% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
 {% set lead = opennews.lead %}
 <section class="on-mast" aria-labelledby="h-on">
- <img class="on-art" src="/opennews/masthead-1000.webp" srcset="/opennews/masthead-1000.webp 1000w, /opennews/masthead-2000.webp 2000w" sizes="(max-width:900px) 100vw, 78vw" width="2000" height="930" alt="Three preheater towers and stacks at a cement plant under a wide sky" fetchpriority="high">
+ <div class="on-art">
+{%- for p in opennewsPhotos %}
+  <img{% if loop.first %} class="on" src="/opennews/masthead/{{ p.id }}-1000.webp" srcset="/opennews/masthead/{{ p.id }}-1000.webp 1000w, /opennews/masthead/{{ p.id }}-2000.webp 2000w" fetchpriority="high"{% else %} aria-hidden="true" data-src="/opennews/masthead/{{ p.id }}-1000.webp" data-srcset="/opennews/masthead/{{ p.id }}-1000.webp 1000w, /opennews/masthead/{{ p.id }}-2000.webp 2000w"{% endif %} sizes="(max-width:900px) 100vw, 78vw" width="2000" height="960" alt="{{ p.alt }}">
+{%- endfor %}
+ </div>
  <div class="in">
   <h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p>
   <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
   <a class="on-btn" href="/get-involved/?for=news#join">Report your news</a>
  </div>
- <p class="on-credit" data-pagefind-ignore>Cement plant, Thailand. <a href="https://commons.wikimedia.org/wiki/File:TPI_Polene_Saraburi_cement_plant,_2023.jpg">Photo: Paul_012</a>, recolored, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+ <div class="on-credit" data-pagefind-ignore><div>
+{%- for p in opennewsPhotos %}
+  <p{% if loop.first %} class="on"{% endif %}>{{ p.place }}. <a href="{{ p.page }}">Photo: {{ p.by }}</a>, recolored, <a href="{{ p.terms }}">{{ p.license }}</a></p>
+{%- endfor %}
+ </div><button type="button" data-pause hidden>Pause</button><button type="button" data-next hidden>Next photo</button></div>
 </section>
 {% include "opennews-tape.njk" %}
 {# Shown by opennews/opennews.js for four hours from the time each story was announced. #}
