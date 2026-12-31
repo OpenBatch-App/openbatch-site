@@ -10,21 +10,22 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
 {% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
 {% set lead = opennews.lead %}
 <section class="on-mast" aria-labelledby="h-on">
- <img class="on-art" src="/opennews/masthead-1000.webp" srcset="/opennews/masthead-1000.webp 1000w, /opennews/masthead-2000.webp 2000w" sizes="(max-width:900px) 100vw, 78vw" width="2000" height="930" alt="Cement masons finishing a fresh concrete roadway" fetchpriority="high">
+ <img class="on-art" src="/opennews/masthead-1000.webp" srcset="/opennews/masthead-1000.webp 1000w, /opennews/masthead-2000.webp 2000w" sizes="(max-width:900px) 100vw, 78vw" width="2000" height="930" alt="Three preheater towers and stacks at a cement plant under a wide sky" fetchpriority="high">
  <div class="in">
   <h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p>
   <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
   <a class="on-btn" href="/get-involved/?for=news#join">Report your news</a>
  </div>
- <p class="on-credit" data-pagefind-ignore>Photo: David Landrey / OpenBatch</p>
+ <p class="on-credit" data-pagefind-ignore>Cement plant, Thailand. <a href="https://commons.wikimedia.org/wiki/File:TPI_Polene_Saraburi_cement_plant,_2023.jpg">Photo: Paul_012</a>, recolored, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
 </section>
 {% include "opennews-tape.njk" %}
 {# Shown by opennews/opennews.js for four hours from the time each story was announced. #}
 {% if opennews.breaking.length %}
+<script src="/opennews/flap/split-flap.js" defer></script>
 <section class="on-break" id="onBreak" aria-labelledby="h-on-b" data-pagefind-ignore hidden>
- <div class="in"><h2 id="h-on-b">Breaking news</h2><div>
+ <div class="in"><h2 id="h-on-b" aria-label="Breaking news"><span class="on-flap" data-word="BREAKING"></span><span class="on-flap" data-word="NEWS"></span></h2><div>
 {%- for a in opennews.breaking %}
-  <article data-announced="{{ a.announced }}" hidden><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p><p class="on-ago"><span></span> by {{ a.from }}</p></article>
+  <article data-announced="{{ a.announced }}" hidden><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p><div class="on-ago"><div class="on-hours" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p><span></span> by {{ a.from }}</p></div></article>
 {%- endfor %}
  </div></div>
 </section>
