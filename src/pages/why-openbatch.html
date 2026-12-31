@@ -235,15 +235,16 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "home-scene/scene.js", "capac
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Take part</div><h2 id="h-nx">Which pour should we study next?</h2></div>
   <p class="lede">Bring a mix that did well in the lab, or a job that could try one. We’ll publish what we learn, including what didn’t work.</p></div>
+  <!-- Still pictures, drawn by tools/next-art.mjs. The dashed lime place in each one is the pour, or the part of it, that group would bring. -->
   <ul class="nx">
    {% for a in [
-    ["Owner or developer", "Propose a placement", "Rough location, timing, busiest day and what’s hard to get there", "placement"],
-    ["Ready-mix producer", "Explore a joint trial", "Your usual route, what’s holding a trial back, and what you’d compare", "scm-host"],
-    ["Material manufacturer", "Bring a material to the field", "What it is, where you’d use it, how much you have and your data so far", "materials"],
-    ["Contractor or cement mason", "Tell us where the pour gets difficult", "Waiting, access, finishing, and the one thing worth measuring", "finishing-help"],
-    ["Engineer or testing partner", "Help design a fair comparison", "What it has to perform to, the exposure, and the tests you can run", "constructability"],
-    ["Carbon or cost specialist", "Help review the numbers", "The records you can work with and any conflict of interest", "carbon"]] %}
-   <li><a href="/get-involved/?for={{ a[3] }}#join"><span>{{ a[0] }}</span><b>{{ a[1] }}</b><i>{{ a[2] }}</i></a></li>{% endfor %}
+    ["Owner or developer", "Propose a placement", "Rough location, timing, busiest day and what’s hard to get there", "placement", "A lane that stops short of a house, a narrow bridge to reach it, and the next stretch marked out"],
+    ["Ready-mix producer", "Explore a joint trial", "Your usual route, what’s holding a trial back, and what you’d compare", "scm-host", "A ready-mix truck at a producer’s plant, with one finished test panel and an empty one beside it"],
+    ["Material manufacturer", "Bring a material to the field", "What it is, where you’d use it, how much you have and your data so far", "materials", "Sacks and a bulk bag of a new material beside a mixer and an empty form"],
+    ["Contractor or cement mason", "Tell us where the pour gets difficult", "Waiting, access, finishing, and the one thing worth measuring", "finishing-help", "Concrete steps half built against a stone wall, with a wheelbarrow waiting above"],
+    ["Engineer or testing partner", "Help design a fair comparison", "What it has to perform to, the exposure, and the tests you can run", "constructability", "Two matching rows of concrete test cylinders in front of a test press, with one place left open"],
+    ["Carbon or cost specialist", "Help review the numbers", "The records you can work with and any conflict of interest", "carbon", "A record sheet with stacked blocks, coins and a calculator, and one stack still to be filled in"]] %}
+   <li><img src="/next-art/{{ a[3] }}-600.webp" srcset="/next-art/{{ a[3] }}-600.webp 600w, /next-art/{{ a[3] }}-1040.webp 1040w" sizes="(min-width:1400px) 410px, (min-width:1001px) 30vw, (min-width:621px) 45vw, 92vw" width="600" height="456" alt="{{ a[4] }}" loading="lazy" decoding="async"><a href="/get-involved/?for={{ a[3] }}#join"><span>{{ a[0] }}</span><b>{{ a[1] }}</b><i>{{ a[2] }}</i></a></li>{% endfor %}
   </ul>
  </div>
 </section>
