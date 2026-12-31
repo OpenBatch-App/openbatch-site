@@ -90,10 +90,15 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
 <section class="band" id="wording" style="background:var(--sf2)" aria-labelledby="h-os-w">
  <div class="in">
   <div class="head"><h2 id="h-os-w">{{ specs.rules.length | specWord }} lines worth a second look</h2><p class="lede">Many master specifications carry these. Some protect the concrete and stay. Others only narrow the choice of mix.</p></div>
-  <ul class="os-rules">
-   {% for r in specs.rules %}<li><h3>{{ r.title }}</h3><p class="os-old"><span class="os-k">Often says</span><q>{{ r.old }}</q></p><p>{{ r.why }}</p><p><span class="os-k">Check first</span>{{ r.first }}</p><p class="os-now"><span class="os-k">Next step</span>{{ r.next }}</p></li>
-   {% endfor %}
-  </ul>
+  <ol class="os-tw12" id="osLines">{% for r in specs.rules %}
+   <li{% if loop.first %} class="on"{% endif %}><h3><button type="button" class="os-l" id="ol-{{ r.id }}" aria-expanded="{{ "true" if loop.first else "false" }}" aria-controls="op-{{ r.id }}"><i aria-hidden="true">{{ loop.index }}</i><b>{{ r.title }}</b><q>{{ r.old }}</q></button></h3>
+    <div class="os-lp" id="op-{{ r.id }}" role="region" aria-labelledby="ol-{{ r.id }}">
+     <figure class="os-pic"><svg viewBox="0 0 480 290" aria-hidden="true">{{ r.pic.art | safe }}</svg>
+      <div class="os-sw" role="group" aria-label="Picture"><button type="button" data-s="now" aria-pressed="true">As often written</button><button type="button" data-s="ask" aria-pressed="false">What to ask</button></div>
+      <figcaption><span class="s-now">{{ r.pic.now }}</span><span class="s-ask">{{ r.pic.ask }}</span></figcaption></figure>
+     <div class="os-lt"><p>{{ r.why }}</p><dl><div><dt>Check first</dt><dd>{{ r.first }}</dd></div><div><dt>Next step</dt><dd>{{ r.next }}</dd></div></dl></div>
+    </div></li>{% endfor %}
+  </ol>
  </div>
 </section>
 
