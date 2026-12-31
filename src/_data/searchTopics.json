@@ -46,6 +46,7 @@
    {"q": "Environmental product declaration", "url": "/epd-assist/", "page": "How to read a concrete EPD"},
    {"q": "Carbon accounting", "url": "/research/library/OB-CARB-FW/", "page": "Three-state carbon accounting framework"},
    {"q": "LEED v5", "url": "/carbonlab/#leed", "page": "How concrete fits into LEED v5"},
+   {"q": "Master specification", "url": "/open-specs/", "page": "OpenSpecs: update or start a concrete specification"},
    {"q": "Performance specification", "url": "/research/library/EXT-NCSEA/", "page": "NCSEA concrete class table"},
    {"q": "ASTM", "url": "/field/#record", "page": "The tests on the Phase I record"}
   ]
