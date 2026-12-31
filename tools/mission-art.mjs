@@ -8,7 +8,7 @@
      node tools/mission-art.mjs */
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
-import { f, clamp, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, n2, mottle, stones, saver } from './art-kit.mjs';
+import { f, clamp, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, n2, mottle, stones, writingHand, saver } from './art-kit.mjs';
 
 const W = 960, H = 540, OUT = 'mission-art';
 /* ---------- Mission: overhead, one hand finishing, one hand writing it down ---------- */
@@ -52,20 +52,16 @@ function mission(K) {
    ${marks ? P('M-88 122L-60 84H72L44 122z', '#D8DED3') + L('M-88 122L-60 84H72L44 122zM-44 122L-16 84M0 122L28 84', '#2F665C', 2.4) : ''}
    ${R(-46, -166, 92, 30, 'url(#steel)', 6)}${R(-22, -176, 44, 18, '#8A9791', 7)}${L('M-42 -164H42', '#fff', 2)}</g>`;
   const SK = ['#A06C49', '#7F5134', '#C08B65'];
-  const pen = `<g>
-   ${P('M62 70C110 40 170 40 330 80V250C200 200 130 190 84 156z', '#2E3A36', 'opacity=".24" transform="translate(8 16)"')}
-   ${P('M168 38C240 30 330 40 420 60V240C320 214 240 186 160 160z', '#4E8683')}${P('M160 160C240 186 320 214 420 240V190C320 172 240 150 164 124z', '#366663')}${P('M160 36L184 34L176 166L152 158z', '#6BA19C')}${P('M155 122L179 128L176 166L152 158z', '#4A7F7B')}
-   <g transform="rotate(-38 28 66)">${R(28, 61, 118, 11, '#E6B344', 2)}${R(28, 68, 118, 4, '#B98629')}${P('M28 61L8 66.500L28 72z', '#EBD3A8')}${P('M14 64.700L8 66.500L14 68.400z', '#26322E')}</g>
-   ${P('M156 48C130 40 104 44 92 56C78 70 84 84 74 100C70 112 82 118 92 110L104 98C108 120 122 142 154 150z', SK[0])}${P('M154 150C122 142 108 120 104 98C120 118 140 124 156 124z', SK[1])}
-   ${P('M156 50C128 32 92 26 66 46Q54 56 62 64Q70 70 82 62C94 56 104 62 112 72z', SK[2])}${P('M66 46Q54 56 62 64Q66 66 70 60Q66 54 74 47z', '#E3BD9C')}${L('M82 62C94 56 104 62 112 72M92 110Q98 104 104 98', SK[1], 2.2)}
-   ${P('M112 116C96 122 82 126 76 138Q74 150 88 148C108 146 126 148 142 146z', SK[1])}</g>`;
+  /* a sharpened wooden pencil, held by the shared writing hand; its tip is at 8 66 */
+  const pencil = `${P('M22 -6L0 0L22 6z', '#EBD3A8')}${P('M7 -1.900L0 0L7 1.900z', '#26322E')}${R(22, -6, 128, 12, '#E6B344')}${R(22, 1.500, 128, 4.500, '#B98629')}${R(150, -6, 9, 12, '#C9D0C9')}${R(159, -6, 11, 12, '#D98C7A', 3)}`;
+  const pen = `<g transform="translate(8 66) scale(.84)">${writingHand([SK[0], SK[1], '#5E3A24', '#DDB493', SK[2]], ['#4E8683', '#366663', '#6BA19C'], pencil)}</g>`;
   const defs = `<defs>${G('sheen', ACROSS, [0, '#B4BBB2'], [.45, '#DCE0D6'], [.8, '#F1F3EB'], [1, '#D5DAD0'])}${G('wood', DOWN, [0, '#E3B87C'], [.55, '#CB9A5B'], [1, '#A87440'])}${G('steel', 'x1="0" y1="0" x2="1" y2=".5"', [0, '#DEE4DE'], [.35, '#AEB9B3'], [.6, '#D3DAD4'], [1, '#8E9B95'])}
   <radialGradient id="glow" cx=".18" cy=".05" r="1.1"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".5"/><stop offset=".55" stop-color="#FFE9B0" stop-opacity="0"/><stop offset="1" stop-color="#12302A" stop-opacity=".3"/></radialGradient></defs>`, glow = R(0, 0, W, H, 'url(#glow)');
   const tilt = a => `<g transform="translate(0 150) rotate(-7)">${a}</g>`, things = `${form}${sack}${mould(404, -26, 34)}${mould(488, -32, 34)}${mould(572, -24, 34)}`;
   /* the finished picture, and the pieces yard/cards.js moves: [art, view box, width in pixels] */
   return { still: `${defs}${tilt(`${ground}${fresh(1)}${swath(0)}${things}${trowel}${board(1)}<g transform="${AT}">${pen}</g>`)}${glow}`, layers: {
     base: [`${defs}${tilt(`${ground}${fresh(0)}`)}`, [0, 0, W, H], 1440], swath: [`${defs}${tilt(swath(.001))}`, [0, 0, W, H], 1440], things: [`${defs}${tilt(things)}`, [0, 0, W, H], 1440],
-    trowel: [`${defs}${trowelArt}`, [-230, -80, 460, 550], 690], board: [`${defs}${board(0).replace(AT, '')}`, [-130, -190, 280, 370], 420], pen: [`${defs}${pen}`, [0, 20, 430, 250], 640] } };
+    trowel: [`${defs}${trowelArt}`, [-230, -80, 460, 550], 690], board: [`${defs}${board(0).replace(AT, '')}`, [-130, -190, 280, 370], 420], pen: [`${defs}${pen}`, [0, 0, 430, 430], 640] } };
 }
 
 /* ---------- Vision: the finished road, out to where people live ---------- */
