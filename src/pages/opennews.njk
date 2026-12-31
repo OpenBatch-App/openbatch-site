@@ -1,0 +1,65 @@
+---
+permalink: "/opennews/"
+section: "opennews"
+title: "OpenNews: Cement and Concrete News, Explained"
+description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
+image: "/img/pe-screeding.jpg"
+scripts: ["opennews/opennews.js"]
+---
+{# The briefs are in src/_data/opennewsBriefs.json, approved ones only. tools/opennews-lib.js holds the subjects, regions and rules. #}
+{% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
+{% set lead = opennews.lead %}
+<section class="on-mast" aria-labelledby="h-on">
+ <div class="in">
+  <div><h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p></div>
+  <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
+ </div>
+</section>
+{% if lead %}
+<section class="on-front" aria-label="Top stories">
+ <div class="in">
+  <article class="on-lead">
+   <p class="on-k">{{ lead.deskName }}</p>
+   <h2><a href="{{ lead.url }}">{{ lead.headline | safe }}</a></h2>
+   <p class="on-dek">{{ lead.summary }}</p>
+   {% if lead.chart %}<figure class="on-chart"><figcaption>{{ lead.chart.title }}</figcaption>{{ lead.chart.svg | safe }}<p>{{ lead.chart.unit }} Source: {{ lead.chart.source }}.</p></figure>{% endif %}
+   <p class="on-w"><b>Why it matters.</b> {{ lead.matters }}</p>
+   {{ src(lead) }}
+  </article>
+  {% if opennews.front.length %}<div class="on-side">
+{%- for a in opennews.front %}
+   <article><p class="on-k">{{ a.deskName }}</p><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p>{{ src(a) }}</article>
+{%- endfor %}
+  </div>{% endif %}
+ </div>
+</section>
+<section class="on-all" id="briefs" aria-labelledby="h-on-l">
+ <div class="in">
+  <h2 id="h-on-l">Every brief</h2>
+  <div class="on-tools" id="onTools" hidden>
+   <label for="onFind">Search<input id="onFind" type="search" placeholder="Fly ash, Ash Grove, permits" autocomplete="off"></label>
+   <label for="onDesk">Subject<select id="onDesk"><option value="">Every subject</option>{% for k, n in opennews.desks %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></label>
+   <label for="onRegion">Region<select id="onRegion"><option value="">Every region</option>{% for k, n in opennews.regions %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></label>
+  </div>
+  <p class="on-count" id="onCount" role="status"></p>
+  <ol class="on-list" id="onList">
+{%- for a in opennews.all %}
+   <li data-desk="{{ a.desk }}" data-regions="{{ a.regions | join(' ') }}"><time datetime="{{ a.date }}">{{ a.day }}</time><div><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p></div><p class="on-meta">{{ a.deskName }}<span>{{ a.regionNames | join(", ") }}</span></p></li>
+{%- endfor %}
+  </ol>
+  <p class="on-none" id="onNone" hidden>No briefs match yet. <button class="sbtn" type="button" id="onClear">Show every brief</button></p>
+ </div>
+</section>
+{% endif %}
+<section class="on-how" id="how" aria-labelledby="h-on-how">
+ <div class="in">
+  <h2 id="h-on-how">How we report</h2>
+  <div class="on-cols">
+   <div><h3>We start with the original</h3><p>We follow associations, agencies, researchers, producers and the trade press, the companies on <a href="/map/">OpenMap</a> and the events on <a href="/calendar/">OpenCalendar</a>. Before writing, we open the report, record or announcement itself and check its date and numbers.</p></div>
+   <div id="news-corrections"><h3>We correct in the open</h3>{% if opennews.corrected.length %}<ul>{% for a in opennews.corrected %}{% for c in a.corrections %}<li><a href="{{ a.url }}">{{ a.title }}</a>, {{ c.date }}: {{ c.what }}</li>{% endfor %}{% endfor %}</ul>{% else %}<p>When a fact changes, the brief says what changed and when, and it’s listed here. <a href="/get-involved/?for=general#join">Send a correction or a story</a></p>{% endif %}</div>
+  </div>
+  <h3>What the source labels mean</h3>
+  <dl class="on-labels"><div><dt>Official record</dt><dd>Published by an agency or a standards body</dd></div><div><dt>Research report</dt><dd>A study, with its authors named</dd></div><div><dt>Announcement</dt><dd>What a company, association or university says about its own work</dd></div><div><dt>Independent reporting</dt><dd>A newsroom’s own story</dd></div></dl>
+  <p class="on-rss">Prefer a news reader? Add the <a href="/opennews/feed.xml">OpenNews feed</a>.</p>
+ </div>
+</section>

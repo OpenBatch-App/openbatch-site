@@ -1,0 +1,71 @@
+/* OpenNews: the rules every published brief must meet, and what the pages show. The build stops on a problem.
+   src/_data/opennewsBriefs.json is public, so it holds approved briefs only. Leads and drafts stay out of this repository. */
+const DESKS = { cement: 'Cement and manufacturing', readymix: 'Ready-mix and precast', materials: 'Materials and technology', research: 'Research and field trials', carbon: 'Carbon and sustainability', standards: 'Standards and specifications', markets: 'Markets and infrastructure', people: 'People and workforce', openbatch: 'From OpenBatch' };
+const REGIONS = { northwest: 'Pacific Northwest', us: 'United States', world: 'International' };
+/* what a source is, in the words a reader sees */
+const KINDS = { official: 'Official record', research: 'Research report', company: 'Company announcement', association: 'Association announcement', university: 'University announcement', reporting: 'Independent reporting', openbatch: 'From OpenBatch' };
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'sources', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
+const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
+const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
+const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
+const isTime = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(s) && !isNaN(new Date(s));
+const day = s => s.length === 7 ? new Date(s + '-15T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' }) : new Date(s.length === 10 ? s + 'T12:00Z' : s).toLocaleDateString('en-US', { timeZone: s.length === 10 ? 'UTC' : 'America/Los_Angeles', month: 'long', day: 'numeric', year: 'numeric' });
+/* a headline as HTML, with "ready-mix" kept on one line */
+const headline = s => s.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`).replace(/ready-mix/gi, '<span class="keep">$&</span>');
+const web = u => { try { return new URL(u).protocol === 'https:' } catch { return false } };
+
+/* drafts: true reads a private file of drafts for a preview; publishing never does */
+function problems(list, { drafts = false, now = new Date() } = {}) {
+  const bad = [], ids = new Set(), slugs = new Set();
+  for (const a of list) {
+    const say = m => bad.push(`opennewsBriefs.json  ${a.id || 'a brief'} ${m}`);
+    for (const k of Object.keys(a)) if (!FIELDS.includes(k)) say(`has a field that isn't allowed: ${k}`);
+    if (!/^ON-\d{4}-\d{3}$/.test(a.id || '')) say('needs an ID like ON-2027-001');
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug || '')) say('needs a slug of lowercase words and hyphens');
+    if (ids.has(a.id)) say('repeats an ID'); ids.add(a.id);
+    if (slugs.has(a.slug)) say('repeats a slug'); slugs.add(a.slug);
+    for (const k of REQUIRED) if (typeof a[k] !== 'string' || !a[k].trim()) say(`needs "${k}"`);
+    if ((a.title || '').length > 95) say('has a headline over 95 characters');
+    if ((a.summary || '').length > 165) say('has a summary over 165 characters');
+    const words = [a.happened, a.matters, a.unknown, a.watch].join(' ').split(/\s+/).length;
+    if (words > 260) say(`runs to ${words} words; keep a brief under 260`);
+    if (!DESKS[a.desk]) say('needs a subject from the list');
+    if (!Array.isArray(a.regions) || !a.regions.length || a.regions.some(r => !REGIONS[r])) say('needs a region from the list');
+    if (!isDate(a.date)) say('needs the date the news came out, as given by its source');
+    else if (new Date(a.date.length === 7 ? a.date + '-01' : a.date) > now) say('is dated in the future');
+    const src = Array.isArray(a.sources) ? a.sources : [];
+    if (!src.length) say('needs at least one source');
+    for (const s of src) {
+      if (!s.publisher || !s.title || !web(s.url)) say('has a source without a publisher, title or https address');
+      if (!KINDS[s.kind]) say(`has a source of an unknown kind: ${s.kind}`);
+      if (s.published !== null && !isDate(s.published)) say('has a source date that is wrong. Use null when the source gives none');
+      if (!isDay(s.checked)) say('has a source without the day it was opened');
+    }
+    if (a.chart) { /* only figures a listed source states */
+      const c = a.chart, bars = Array.isArray(c.bars) ? c.bars : [];
+      if (!c.title || !c.unit || !c.source || bars.length < 2 || bars.some(b => !b.label || !b.text || !(b.value > 0))) say('has a chart without a title, unit, source or two bars above zero');
+      if (new Set(bars.map(b => b.label)).size !== bars.length) say('has two chart bars with one label');
+    }
+    /* our own news is never dressed as outside coverage */
+    if ((a.desk === 'openbatch') !== src.some(s => s.kind === 'openbatch')) say('is about OpenBatch: use the subject and a source kind of "openbatch", together');
+    for (const r of a.related || []) if (!r.name || !/^\/([a-z0-9-]+\/)*(#[\w-]+)?$/.test(r.url || '')) say('has a related link that is not one of our pages');
+    for (const c of a.corrections || []) if (!isDay(c.date) || !c.what) say('has a correction without a date or what changed');
+    if (drafts) continue;
+    if (!a.approved?.by || !isTime(a.approved?.at)) say('has not been approved by a named person');
+    if (!isTime(a.published)) say('needs the time OpenNews published it');
+    else if (isTime(a.approved?.at) && new Date(a.published) < new Date(a.approved.at)) say('was published before it was approved');
+    if (a.updated && (!isTime(a.updated) || new Date(a.updated) < new Date(a.published))) say('was updated before it was published');
+  }
+  return bad;
+}
+
+function view(list, { drafts = false } = {}) {
+  const all = list.map(a => ({
+    ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, deskName: DESKS[a.desk], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
+    publishedDay: a.published ? day(a.published) : '', updatedDay: a.updated ? day(a.updated) : '', rssDate: a.published ? new Date(a.published).toUTCString() : '',
+    sources: a.sources.map(s => ({ ...s, kindName: KINDS[s.kind], day: s.published ? day(s.published) : 'No date given', checkedDay: day(s.checked) }))
+  })).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  const used = (names, has) => Object.entries(names).filter(([k]) => all.some(a => has(a, k)));
+  return { all, lead: all[0] || null, front: all.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
+}
+module.exports = { problems, view, DESKS, REGIONS, KINDS };
