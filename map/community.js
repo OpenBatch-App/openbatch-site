@@ -163,7 +163,7 @@ const TITLES = {
   confirm: p => [`Confirm ${p.name}`, `${[p.kind, p.address, where(p)].filter(Boolean).join(' · ')}${p.phone ? ' · ' + p.phone : ''}. If all of that is right, send us a yes.`, 'Send my yes', 'Thanks for the yes. We’ll check it, then mark the listing as confirmed by the community.'],
   correct: p => [`Fix ${p.name}`, 'Change only what’s wrong. We’ll see what was there before.', 'Send the fix', 'Thanks. Your fix is with us. We’ll check it before the map changes.'],
   add: () => ['Add a company or location', 'The name, the city and what they do are enough to start.', 'Send it in', 'Thanks for adding to the map. We’ll check it before it appears.'],
-  project: () => ['Tell us about a project', 'The map shows projects reported as using lower-carbon concrete. Tell us what you know, and where it’s written up if you can.', 'Send it in', 'Thanks for the project. We’ll look for a source before it goes on the map.']
+  project: () => ['Tell us about a project', 'The map shows sustainable projects: concrete with less carbon, recycled or by-product materials, or a shape that helps nature. Tell us what you know, and where it’s written up if you can.', 'Send it in', 'Thanks for the project. We’ll look for a source before it goes on the map.']
 };
 
 function open(next, p, from) {
