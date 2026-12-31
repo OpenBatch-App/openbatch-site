@@ -4,7 +4,7 @@ section: "why"
 title: "Why New Concrete Mixes Need a Proving Ground"
 description: "How OpenBatch takes sustainable concrete mixes from the lab to a mock-up to a full pour, and what a crew, a plant and the records show at each step."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "home-scene/scene.js", "capacity-scene/scene.js", "yard/load.js", "field-photos/job.js", "why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "home-scene/scene.js", "capacity-scene/scene.js", "yard/load.js", "field-photos/job.js", "why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
 ---
 {# One path: what is documented, what is still open, and one thing to do. t: [label class, label, text, link text, link] #}
 {% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div>{{ c[5] | safe if c[5] }}<span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
