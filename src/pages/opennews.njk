@@ -4,19 +4,19 @@ section: "opennews"
 title: "OpenNews: Cement and Concrete News, Explained"
 description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
 image: "/img/pe-screeding.jpg"
-scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/masthead/stipple.js", "opennews/masthead.js", "opennews/opennews.js"]
+scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/opennews.js"]
 ---
 {# The briefs are in src/_data/opennewsBriefs.json, approved ones only. tools/opennews-lib.js holds the subjects, regions and rules. #}
 {% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
 {% set lead = opennews.lead %}
 <section class="on-mast" aria-labelledby="h-on">
- <canvas class="on-art" id="onArt" aria-hidden="true"></canvas>
+ <img class="on-art" src="/opennews/masthead-1000.webp" srcset="/opennews/masthead-1000.webp 1000w, /opennews/masthead-2000.webp 2000w" sizes="(max-width:900px) 100vw, 78vw" width="2000" height="930" alt="Cement masons finishing a fresh concrete roadway" fetchpriority="high">
  <div class="in">
   <h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p>
   <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
   <a class="on-btn" href="/get-involved/?for=news#join">Report your news</a>
  </div>
- <p class="on-credit" data-pagefind-ignore>Drawn from a photo by David Landrey / OpenBatch</p>
+ <p class="on-credit" data-pagefind-ignore>Photo: David Landrey / OpenBatch</p>
 </section>
 {% include "opennews-tape.njk" %}
 {# Shown by opennews/opennews.js for four hours from the time each story was announced. #}
