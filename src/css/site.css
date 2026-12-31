@@ -1835,7 +1835,7 @@ footer .fgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,3fr)}
 @media(min-width:1241px) and (max-width:1420px){.links>a,.links>.dd>a{padding:0 7px}}
 
 /* About: mission, vision, areas of work, four questions */
-.msn-mv{margin:8px 0 28px;gap:20px;align-items:stretch}@media(min-width:861px){.msn-mv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}.msn-mv>div{padding:24px 28px 26px;border-radius:12px;background:var(--sf);border:1px solid var(--line)}.msn-st{font-size:clamp(20px,1.95vw,25px);font-weight:600;line-height:1.4;margin:8px 0 0;text-wrap:balance}.msn-st .keep{white-space:normal}
+.msn-mv{margin:8px 0 28px;gap:20px;align-items:stretch}/* pictures: tools/mission-art.mjs */.msn-c{overflow:hidden;border-radius:12px;background:var(--sf);border:1px solid var(--line)}.msn-c>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.msn-c>div{padding:22px 28px 26px}@media(max-width:620px){.msn-c>div{padding:18px 20px 22px}}.msn-st{font-size:clamp(20px,1.95vw,25px);font-weight:600;line-height:1.4;margin:8px 0 0;text-wrap:balance}.msn-st .keep{white-space:normal}
 .msn-yh{margin:0;padding:20px 26px 14px;font-size:18px;color:var(--lime)}.msn-y .pp-who>li:is(:first-child,:last-child){border-radius:0}
 .msn-y h4{margin:0;font-size:20px}.msn-y h4 button{min-height:44px;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}.msn-y h4 button:disabled{cursor:auto}.msn-y h4 button:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:3px}
 .msn-y .pp-who>li{padding:12px 26px 10px}.msn-y p{margin:0 0 12px;color:#D3DED9;font-size:17px;line-height:1.55;text-wrap:balance}.msn-y p .keep{white-space:normal}
