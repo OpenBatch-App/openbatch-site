@@ -25,6 +25,13 @@ test('a story is breaking for four hours from its announcement, then joins the r
   says({ announced: 'today' }, /full time/); says({ announced: '2027-01-11T09:00:00Z' }, /in the future/); says({ announced: '2027-01-01T09:00:00Z' }, /match its date/);
 });
 test('the ticker only repeats figures the brief states', () => { assert.deepEqual(problems([brief({ happened: 'It rose 4.3 percent.', tape: [{ label: 'x', value: '4.3%' }] })], { now }), []); says({ tape: [{ label: 'x', value: '9%' }] }, /isn't in the brief: 9/); says({ tape: [{ label: 'x', value: '' }] }, /without a label/) });
+test('the globe gets real places, and stories without one are listed under it', () => {
+  const place = { name: 'Reno', lat: 39.5, lon: -119.8 };
+  assert.deepEqual(problems([brief({ place }), brief({ id: 'ON-2027-002', slug: 'b', short: 'A short name' })], { now }), []);
+  says({ place: { name: 'Reno', lat: 139, lon: 0 } }, /needs a place/); says({ place: { lat: 1, lon: 1 } }, /needs a place/); says({ place, short: 'x' }, /both/); says({ short: '' }, /empty or over/);
+  const v = view([brief({ place }), brief({ id: 'ON-2027-002', slug: 'b' })], { now });
+  assert.deepEqual([v.globe.map(a => a.slug), v.placeless.map(a => a.slug)], [['a-test'], ['b']]);
+});
 test('a brief and its project on OpenMap link to each other', () => {
   const places = { bridge: 'A bridge' }, a = brief({ map: ['bridge'] });
   assert.deepEqual(problems([a], { now, places }), []);
