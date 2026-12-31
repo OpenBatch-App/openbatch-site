@@ -153,7 +153,7 @@ B. Discharge concrete within 90 minutes of batching.`;
     c.append(top, g); list.append(c); number(); return c;
   };
   const state = () => ({ project: $('os-project').value, kind: $('os-kind').value, code: $('os-code').value || '19', codeSure: !!$('os-code').value, carbon: $('os-carbon').value,
-    newer: $('os-newer').checked, trial: $('os-trial').checked, onsite: $('os-onsite').checked, shrink: $('os-shrink').checked,
+    goal2030: $('os-goal2030').checked, newer: $('os-newer').checked, trial: $('os-trial').checked, onsite: $('os-onsite').checked, shrink: $('os-shrink').checked,
     classes: [...list.children].map(c => Object.fromEntries([...c.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value]))) });
   /* anything still in [brackets] is marked, so it can't be missed */
   const marked = (e, t) => { t.split(/(\[[^\]]*\])/).forEach(x => e.append(x[0] === '[' ? el('mark', '', x) : x)); return e; };

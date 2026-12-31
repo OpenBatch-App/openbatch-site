@@ -26,7 +26,7 @@
     return { f, classes, open, wcm: caps.length ? Math.min(...caps) : 0, psi: Math.max(2500, ...each.map(l => l[1])), air, chloride: plain ? 0 : k.steel === 'pre' ? .06 : k.c ? CHLORIDE[k.c] : null };
   };
 
-  /* d: { code, codeSure, kind: 'building' | 'paving', project, carbon: 'epd' | 'budget' | 'class', newer, trial, onsite, shrink, classes: [{ name, psi, age, agg, f, s, w, c, steel }] } */
+  /* d: { code, codeSure, kind: 'building' | 'paving', project, carbon: 'epd' | 'budget' | 'class', goal2030, newer, trial, onsite, shrink, classes: [{ name, psi, age, agg, f, s, w, c, steel }] } */
   const draft = d => {
     const code = d.code === '19' ? '19' : '25', C = CODES[code], paving = d.kind === 'paving', out = [], todo = [];
     const need = (who, what) => { if (!todo.some(t => t.what === what)) todo.push({ who, what }); };
@@ -88,6 +88,12 @@
       P('Base the limits and the EPDs on the same version of the concrete product category rules.');
       need('engineer', 'Set a GWP limit for each class from a current regional benchmark at the same strength, and ask local producers whether they can meet it.');
     } else P('Report the GWP of each mixture from its EPD. This Section sets no limit.');
+    if (d.goal2030) {
+      P('Project goal, adopted by the Owner from Architecture 2030’s voluntary embodied carbon challenge: a total GWP for [all the concrete, or the whole project] at least [45] percent below [baseline and its date], stages A1 to A3.');
+      P('The goal guides the choice of mixtures. It does not change any strength, exposure or durability requirement, and is not a condition of acceptance unless this Section says so.');
+      need('owner', 'Adopt the Architecture 2030 goal, and choose its scope. The challenge covers whole buildings and infrastructure, and concrete is one part.');
+      need('engineer', 'Name the baseline for the Architecture 2030 goal and its date. The challenge says “industry average today” and doesn’t name a dataset.');
+    }
     ART('CEMENTITIOUS MATERIALS');
     P('Provide any of the following, alone or together:');
     S([`Hydraulic cement: ASTM C150, ASTM C595 or ASTM C1157.${paving ? '' : ' Types IS (>70) and IT (S>70) are not permitted in structural concrete without the Engineer’s and the building official’s approval.'}`, 'Coal ash: ASTM C618.', 'Slag cement: ASTM C989.', 'Natural pozzolan, including calcined clay: ASTM C1945.', 'Ground-glass pozzolan: ASTM C1866.', 'Silica fume: ASTM C1240.', 'Blended supplementary cementitious materials: ASTM C1697.', 'Other supplementary cementitious materials: ASTM C1912.']);
