@@ -4,7 +4,7 @@ section: "why"
 title: "Why New Concrete Mixes Need a Proving Ground"
 description: "How OpenBatch takes sustainable concrete mixes from the lab to a mock-up to a full pour, and what a crew, a plant and the records show at each step."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "move-scene/scene.js", "yard/load.js", "field-photos/job.js", "why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "home-scene/scene.js", "capacity-scene/scene.js", "yard/load.js", "field-photos/job.js", "why-scene/sums.js", "why-scene/clock.js", "why-scene/haul.js", "why-scene/paths.js", "why-scene/slides.js"]
 ---
 {# One path: what is documented, what is still open, and one thing to do. t: [label class, label, text, link text, link] #}
 {% macro three(t) %}<div class="cc-ev three">{% for c in t %}<div>{{ c[5] | safe if c[5] }}<span class="evi {{ c[0] }}">{{ c[1] }}</span><p>{{ c[2] | safe }}</p><p><a href="{{ c[4] }}">{{ c[3] }}</a></p></div>{% endfor %}</div>{% endmacro %}
@@ -30,6 +30,24 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
  </div>
 </section>
 
+{# Problem, what it costs, what a trial does. The pictures are drawn by yard/problems.js; the words read on their own without them. #}
+<section class="band" id="problems" aria-labelledby="h-pb">
+ <div class="in">
+  <div class="head"><h2 id="h-pb">What’s standing between a good mix and a real pour?</h2></div>
+  <div class="mvs pbs" data-yard="problems">
+   <ol>
+    {% for c in [
+     ["steps", "Your mix works in the lab. Will it work in a pour?", "Finding out on a big job is expensive.", "goes up in steps: small batch, <span class=\"pb-k\">mock-up</span>, full pour.", "Propose a trial", "/get-involved/#offer"],
+     ["silo", "No local plant has a silo to spare?", "A promising cement never reaches a crew.", "starts from bulk sacks.", "Try it without a silo", "/why-openbatch/#access"],
+     ["record", "Being asked to approve a mix you haven’t seen placed?", "The safe answer is no.", "gives you test results and the crew’s notes to review.", "See the Point Edwards record", "/field/#record"],
+     ["finish", "Not sure how it will finish?", "The crew learns with the concrete already in the forms.", "lets masons try it on a <span class=\"pb-k\">mock-up</span> first.", "What our crew learned", "/field/#learned"]] %}
+    <li><div class="mvs-view"><svg data-pic="{{ c[0] }}" viewBox="0 120 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div><h3>{{ c[1] }}</h3><p>{{ c[2] }}</p><p class="pb-a"><b>A trial</b> {{ c[3] | safe }}</p><a href="{{ c[5] }}">{{ c[4] }}</a></li>{% endfor %}
+   </ol>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button>
+  </div>
+ </div>
+</section>
+
 <section class="band ac" id="access" aria-labelledby="h-ac">
  <div class="in">
   <div class="ac-top">
@@ -44,15 +62,6 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
     <p class="lm-n">This shows the idea. It isn’t a measured comparison.</p>
    </div></div>
   </div>
-  <h3 class="sc-h">One way to try it: bring the ingredients to the job</h3>
-  <div class="mvs" id="moveScene">
-   <ol>
-    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a flatbed truck carries bulk sacks of cement, sand and stone along a road"></svg></div><h3>Move the ingredients</h3><p>Cement, sand and stone travel to the job unmixed.</p></li>
-    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a mobile plant at the jobsite fills a tracked buggy with fresh concrete"></svg></div><h3>Make the concrete there</h3><p>A mobile plant adds the water and mixes it beside the pour.</p></li>
-    <li><div class="mvs-view"><svg viewBox="0 104 480 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: masons strike off and float a new concrete roadway"></svg></div><h3>Place it</h3><p>The crew places and finishes it a short distance away.</p></li>
-   </ol>
-   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button>
-  </div>
   {{ three([
    ["done", "Demonstrated", "Concrete made with a sulfated slag cement went from bulk sacks, through a mobile plant, into the forms at Point Edwards.", "What was in the mixture", "/field/#mixture", '<div class="ev-ph" data-job><figure class="photo" data-loop="/media/loops/pe-sacks-to-forms.mp4"><img src="/img/pe-sacks-to-forms.jpg" alt="A bulk sack hangs from a lift over the hopper of the mobile plant at Point Edwards Place" width="1280" height="720" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure></div>'],
    ["open", "Under investigation", "Does a trial like this cost a producer less time and cleanup than giving up a silo?", "How OpenSCM works", "/open-scm/", '<div class="yd-view ev-ph" data-yard="trial" data-pic="silo"><svg viewBox="0 0 760 428" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: one worker sweeps out an empty silo while another sweeps up beside sacks and a mobile plant. A stopwatch runs for each."></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>'],
@@ -61,7 +70,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
  </div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/why-openbatch/#scale">Scale-up</a><a href="/why-openbatch/#access">Access</a><a href="/why-openbatch/#clock">Time</a><a href="/why-openbatch/#capacity">Capacity</a><a href="/why-openbatch/#last-yard">Economics</a><a href="/why-openbatch/#carbon">Carbon</a><a href="/why-openbatch/#trace">Quality</a><a href="/why-openbatch/#slides">Slides</a><a href="/why-openbatch/#next">Take part</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/why-openbatch/#scale">Scale-up</a><a href="/why-openbatch/#problems">Problems</a><a href="/why-openbatch/#access">Access</a><a href="/why-openbatch/#clock">Time</a><a href="/why-openbatch/#capacity">Capacity</a><a href="/why-openbatch/#last-yard">Economics</a><a href="/why-openbatch/#carbon">Carbon</a><a href="/why-openbatch/#trace">Quality</a><a href="/why-openbatch/#slides">Slides</a><a href="/why-openbatch/#next">Take part</a></div></nav>
 <section class="band whyb" id="clock" aria-labelledby="h-wy">
  <div class="in">
   <div class="whyb-head"><div><div class="eyebrow">Time</div><h2 id="h-wy">How old is the concrete when it reaches the forms?</h2></div>

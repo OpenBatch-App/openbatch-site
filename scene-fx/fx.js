@@ -40,16 +40,14 @@ const pour=(put,x,y,drop,size,spread,push=16,back=.45)=>(p,g,o,q,h1,h2)=>{const 
 const trail=(put,at,y,back)=>(p,g,o,q,h1,h2,b)=>{const v=Math.sign(at(b+.03)-at(b-.03));put(p,at(b)-v*(back+h1*20)-v*g*14+g*8,y-h2*8-(8+h1*20)*Math.sqrt(o),12+(22+30*h2)*Math.sqrt(o),.7*q*Math.min(1,o*8)*(1-o),h1*6)};
 const speed=(at,b)=>Math.abs(at(b+.03)-at(b-.03))/.06;
 const SCENES={
-site:{dust:{bag:150,fall:90,track:70,tip:26},wet:{dump:120},draw(P,s,{emit,put,near}){const{t,w,ox,bx,tip}=s,on=w===t;
+site:{dust:{bag:150,fall:90,track:70},draw(P,s,{emit,put,near}){const{t,w,ox,bx,tip}=s,on=w===t;
   /* dry material: the falling stream, and the cloud it raises over the hopper, which drifts off to the right */
   const yard=near(ox+700,ox+1100),bagOn=b=>yard&&on?ramp(b,.45,2.9):0,u=clamp((t-.4)/2.4),mouth=tip[1]+116-54*u*u*(3-2*u);
   emit(P.fall,t,.42,bagOn,(p,g,o,q,h1,h2)=>put(p,ox+868+(h1-.5)*mix(9,26,o),mix(mouth+4,212,o*o*.7+o*.3),mix(12,18,h2)+o*10,.7*q*Math.min(1,o*6),h1*6));
   emit(P.bag,t,2.4,bagOn,(p,g,o,q,h1,h2)=>{const d=h1-.5,out=1-Math.exp(-g*2.6);put(p,ox+868+d*100*out+20*g*g*.6+18*g,208-(10+h2*46)*out-5*g,18+(30+46*h2)*Math.sqrt(o),.62*q*Math.min(1,o*9)*Math.pow(1-o,1.4),h1*6+g*(h2-.5))});
   const at=b=>ox+s.at(b)+1170,bug=near(ox+1000,ox+1500)&&on;
   emit(P.track,t,1.3,b=>bug?clamp(speed(at,b)/170):0,trail(put,at,394,46));
-  const slab=near(1380,1640);
-  emit(P.dump,t,.8,b=>slab?ramp(b,9.4,10.3,.16):0,pour(put,1491,314,26,1,1));
-  emit(P.tip,t,1,b=>slab?ramp(b,9.7,10.5):0,(p,g,o,q,h1,h2)=>put(p,1515+(h1-.5)*80,350-20*o,16+30*o,.2*q*(1-o)*Math.min(1,o*6),h1*6));}},
+}},
 home:{dust:{track:70,burst:60},draw(P,s,{emit,put,near}){const{t}=s;
   /* the pickup's rear wheels, then the puff as the cylinder breaks */
   const road=near(600,1560),at=b=>s.at(b)+60;
