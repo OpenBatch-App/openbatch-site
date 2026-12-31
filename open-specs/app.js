@@ -90,12 +90,14 @@ B. Discharge concrete within 90 minutes of batching.`;
   const mailLines = () => P.mail(now1.r, meta(), now1.d, { name: ($('os-name') || {}).value || $('os-reviewer').value || '', firm: ($('os-firm') || {}).value || '', email: ($('os-mail') || {}).value || '', message: ($('os-say') || {}).value || '' });
   const sendBox = () => {
     const w = el('div', 'os-done os-send'), b = el('button', 'btn dark', $('os-name') ? 'Send to the technical team' : 'Email the technical team'), o = el('div'), row = el('div', 'btnrow'); w.id = 'osSend'; b.type = 'button'; b.id = 'osSendGo'; o.id = 'osSent'; o.setAttribute('role', 'status');
-    w.append(el('h4', '', 'Talk it over with our technical team'), el('p', 'sm', $('os-name') ? 'We’ll get the report, and you’ll be copied so we can carry on by email. Your original file isn’t sent.' : 'This downloads your report and opens an email to our technical team. Attach the report, and we’ll carry on from there.'), row, o); row.append(b);
-    const letter = () => [OBaddr('t'), 'Specification review', ['My OpenSpecs report is attached.', '', ...mailLines().filter(l => !/: —?$/.test(l))], o];
+    w.append(el('h4', '', 'Talk it over with our technical team'), el('p', 'sm', $('os-name') ? `The report goes to ${OBaddr('t')}, with copies to ${OBaddr('g')} and to you, so we can carry on by email. Your original file isn’t sent.` : `This downloads your report and opens an email to ${OBaddr('t')} and ${OBaddr('g')}. Attach the report, and we’ll carry on from there.`), row, o); row.append(b);
+    const letter = () => [`${OBaddr('t')},${OBaddr('g')}`, 'Specification review', ['My OpenSpecs report is attached.', '', ...mailLines().filter(l => !/: —?$/.test(l))], o];
     if (!$('os-name')) { const c = el('button', 'btn line', 'Copy email'); c.type = 'button'; c.addEventListener('click', () => OBform.copyDraft(...letter(), 'email')); row.append(c); }
     b.addEventListener('click', () => { if (!$('os-name')) { save(P.word(now1.r, meta(), now1.d), `${base()}-review.docx`); now1.saved = true; OBform.open(...letter(), 'Copy email'); return; }
       if (!team()) { form.elements.see.value = 'team'; see(); } send(); }); return w;
   };
+  /* the addresses the page names, filled in here so they aren't in its source for address collectors */
+  document.querySelectorAll('[data-osaddr]').forEach(n => { n.textContent = OBaddr(n.dataset.osaddr); });
   const see = () => { const c = $('os-contact'); if (c) c.hidden = !team(); };
   const send = async () => {
     const o = $('osSent'), b = $('osSendGo'), agree = $('os-agree'), mine = now1;
@@ -103,13 +105,13 @@ B. Discharge concrete within 90 minutes of batching.`;
     if (!ok) return; if (!agree.checked) { o.replaceChildren(el('div', 'out-msg err', 'Please tick the box that says you agree to send us the report.')); agree.focus(); return; }
     if (b.disabled) return; b.disabled = true; o.replaceChildren(el('div', 'out-msg', 'Sending your review…'));
     const email = $('os-mail').value.trim(), f = new FormData(), stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
-    for (const [k, v] of Object.entries({ access_key: form.dataset.key, subject: `Specification review: ${$('os-firm').value.trim() || $('os-name').value.trim()}`, from_name: 'OpenSpecs by OpenBatch', name: $('os-name').value.trim(), email, ccemail: email, message: mailLines().join('\n') })) f.append(k, v);
+    for (const [k, v] of Object.entries({ access_key: form.dataset.key, subject: `Specification review: ${$('os-firm').value.trim() || $('os-name').value.trim()}`, from_name: 'OpenSpecs by OpenBatch', name: $('os-name').value.trim(), email, ccemail: `${OBaddr('g')}; ${email}`, message: mailLines().join('\n') })) f.append(k, v);
     if (form.elements.botcheck.checked) f.append('botcheck', 'true');
     f.append('attachment', new File([docx.write(P.word(mine.r, meta(), mine.d))], `${base()}-review.docx`, { type: DOCX }));
     let sent = false; try { const x = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: f, signal: stop.signal }); sent = x.ok && (await x.json()).success === true; } catch (e) { /* said below */ }
     clearTimeout(timer); b.disabled = false; if (now1 !== mine) return;
     if (sent) { now1.sent = true; b.textContent = 'Send the updated review'; }
-    o.replaceChildren(el('div', sent ? 'out-msg' : 'out-msg err', sent ? `Sent to our technical team, with a copy to ${email}. We’ll reply on that email.` : 'We couldn’t confirm that your review was sent. Try again, or download the report and email it to us.'));
+    o.replaceChildren(el('div', sent ? 'out-msg' : 'out-msg err', sent ? `Sent to our technical team at ${OBaddr('t')}, with copies to ${OBaddr('g')} and ${email}. We’ll reply on that email.` : 'We couldn’t confirm that your review was sent. Try again, or download the report and email it to us.'));
   };
   const WRONG = { 'old or locked': 'It’s either password protected or in the older .doc format. Save an unprotected copy as .docx or PDF.', locked: 'It’s password protected. Save an unprotected copy, or paste the text.', macros: 'It contains macros, so we don’t open it. Save a copy as a plain .docx.', 'too large': 'It’s too large. Try the concrete section by itself.', 'too long': `It has more than ${pdf.MAX_PAGES} pages. Try the concrete section by itself.`, 'no text': 'It has no text we can read, so it may be a scan. Run text recognition on it first, or paste the text.' };
   file.addEventListener('change', async () => {

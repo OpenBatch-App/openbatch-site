@@ -92,3 +92,9 @@ test('a Word file can be written and read back', async () => {
   const r = D.draft({ ...base, project: 'Pier 5 <A & B>' }), back = (await W.read(W.write(D.flat(r)))).paras.map(p => p.text).join('\n');
   assert.match(back, /SECTION 03 30 00/); assert.match(back, /Pier 5 <A & B>/); assert.match(back, /END OF SECTION/);
 });
+
+test('the sample sheet on the page shows what the review really says', async () => {
+  const { default: specs } = await import('../src/_data/specs.js');
+  const found = R.review('2.2 CONCRETE MIXTURES\n' + specs.sample.map(c => `${c.letter}. ${c.text.join('')}`).join('\n')).found;
+  assert.deepEqual(found.map(f => [f.id, f.result]).sort(), specs.sample.map(c => [c.id, c.result]).sort());
+});

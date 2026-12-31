@@ -4,7 +4,7 @@ section: "open-specs"
 title: "OpenSpecs: Concrete Specifications for Owners, Architects and Engineers"
 description: "Review a concrete specification clause by clause, with the reason and source behind each finding. Aligned with NRMCA, NCSEA, ACI and LEED guidance, and independent."
 image: "/img/pe-screeding.jpg"
-scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js"]
+scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js"]
 ---
 <section class="hero uh" aria-labelledby="h-os">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -17,16 +17,16 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
     <div class="cta"><a class="btn lime" href="#master">Review a specification</a><a class="btn line" href="#project">Start a project spec</a></div>
    </div>
    <figure class="os-doc" aria-labelledby="os-cap">
-    <div class="ea-sheet">
-     <div class="ea-top"><b>Section 03 30 00, 2.2 B</b><span>Worth a review</span></div>
-     <p class="os-clause"><q>Minimum cementitious content: 564 lb per cubic yard.</q></p>
-     <dl class="os-eg">
-      <div><dt>Why it’s flagged</dt><dd>It fixes part of the recipe, not the result.</dd></div>
-      <div><dt>Check first</dt><dd>Code, exposure, floor finish, early strength</dd></div>
-      <div><dt>Decision</dt><dd>Ask the engineer</dd></div>
-     </dl>
+    <div class="ea-sheet os-sheet">
+     <div class="ea-top"><b>Section 03 30 00, 2.2 Concrete mixtures</b></div>
+     <div class="os-lines" role="tablist" aria-label="Sample clauses" aria-orientation="vertical">{% for c in specs.sample %}
+      <button type="button" class="os-line os-inked" role="tab" id="osl-{{ c.id }}" aria-controls="osn-{{ c.id }}" aria-selected="{{ "true" if loop.first else "false" }}"{% if not loop.first %} tabindex="-1"{% endif %} data-r="{{ c.result }}"><span>{{ c.letter }}. {{ c.text[0] }}<span class="os-w" data-ink="{{ c.ink }}">{{ c.text[1] }}</span>{{ c.text[2] }}</span></button>{% endfor %}
+     </div>
+     <div class="os-stack">{% for c in specs.sample %}
+      <div class="os-note{% if loop.first %} on{% endif %}" role="tabpanel" id="osn-{{ c.id }}" aria-labelledby="osl-{{ c.id }}" data-r="{{ c.result }}"><b>{{ c.label }}</b><dl class="os-eg"><div><dt>Why</dt><dd>{{ c.why }}</dd></div><div><dt>Check first</dt><dd>{{ c.check }}</dd></div><div><dt>Next step</dt><dd>{{ c.next }}</dd></div></dl></div>{% endfor %}
+     </div>
     </div>
-    <figcaption id="os-cap">An example finding. The clause stays until the engineer decides.</figcaption>
+    <figcaption id="os-cap">Choose a clause to see its note. The engineer decides what changes.</figcaption>
    </figure>
   </div>
  </div></div>
@@ -36,7 +36,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  <div class="in">
   <div class="head"><h2 id="h-os-a">Aligned with industry guidance, independent by design</h2><p class="lede">Good guidance already exists. OpenSpecs puts it to work on the clauses in front of you, and shows its source every time.</p></div>
   <ul class="os-lens">
-   {% for l in specs.lenses %}<li><h3>{{ l.name }}</h3><p>{{ l.does }}</p><p class="os-from"><b>Aligned with:</b> {{ l.from }}</p><p class="os-state">{{ l.state }}</p></li>
+   {% for l in specs.lenses %}<li><p class="os-slip os-inked" data-r="{{ l.sample.result }}"><span>{{ l.sample.text[0] }}<span class="os-w" data-ink="{{ l.sample.ink }}">{{ l.sample.text[1] }}</span>{{ l.sample.text[2] }}</span></p><h3>{{ l.name }}</h3><p>{{ l.does }}</p><p class="os-from"><b>Aligned with:</b> {{ l.from }}</p><p class="os-state">{{ l.state }}</p></li>
    {% endfor %}
   </ul>
   <div class="os-open">
@@ -61,11 +61,11 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
    <fieldset>
     <legend>2. Who sees the review?</legend>
     <div class="os-see form"><label class="ot-ok"><input type="radio" name="see" value="me" checked><span><b>Just me.</b> The review runs in your browser. Nothing is sent to us.</span></label>
-    <label class="ot-ok"><input type="radio" name="see" value="team"><span><b>Me and OpenBatch’s technical team.</b> {% if inquiry.specs.key %}We get the report by email, and you’re copied.{% else %}When the review is ready, your email app opens with a message to our team.{% endif %}</span></label></div>
+    <label class="ot-ok"><input type="radio" name="see" value="team"><span><b>Me and OpenBatch’s technical team.</b> {% if inquiry.specs.key %}The report goes to our technical inbox, with copies to our main inbox and to you.{% else %}When the review is ready, your email app opens with a message to our team.{% endif %}</span></label></div>
     {% if inquiry.specs.key %}<div id="os-contact" class="form" hidden>
      <label>Your name<input id="os-name" autocomplete="name" maxlength="100"></label><label>Your email<input id="os-mail" type="email" autocomplete="email" maxlength="160"></label>
      <label>Firm (optional)<input id="os-firm" autocomplete="organization" maxlength="120"></label><label>What would you like help with? (optional)<input id="os-say" maxlength="400"></label>
-     <label class="full ot-ok"><input type="checkbox" id="os-agree"><span>I may share this, and I agree that OpenSpecs emails the report to OpenBatch’s technical team as soon as the review is done. The report quotes the clauses it flags.</span></label>
+     <label class="full ot-ok"><input type="checkbox" id="os-agree"><span>I may share this, and I agree that OpenSpecs emails the report to <span data-osaddr="t">OpenBatch’s technical inbox</span> and <span data-osaddr="g">OpenBatch’s main inbox</span> as soon as the review is done. The report quotes the clauses it flags.</span></label>
     </div>{% endif %}
     <input type="checkbox" name="botcheck" tabindex="-1" aria-label="Leave this empty" hidden>
    </fieldset>
@@ -77,7 +77,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
    </fieldset>
    <div class="os-private" id="private"><h3>What you share stays private</h3>
     <ul><li>Your original file is read in your browser and never sent.</li>
-    <li>A report you send us is used to answer you. We don’t publish it, pass it on or use it in our research unless you agree in writing.</li>
+    <li>A report you send goes to <span data-osaddr="t">our technical inbox</span> and <span data-osaddr="g">our main inbox</span>, and is used to answer you. We don’t publish it, pass it on or use it in our research unless you agree in writing.</li>
     <li>{% if inquiry.specs.key %}Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers the report and stores a copy for a limited time. The report also stays in the email inboxes it’s sent to.{% else %}You send it from your own email, so it passes only through your email service and ours.{% endif %}</li>
     <li>Need a nondisclosure agreement? We can sign one before you send anything.</li></ul>
     <button class="btn line" type="button" data-mail="t" data-subj="NDA before a specification review">Ask for an NDA first</button></div>
