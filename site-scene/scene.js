@@ -1,8 +1,10 @@
 /* Technology page: one placement at the jobsite, in a 24 s loop. The slab is the timeline: each section is older than the one before it.
    Finishing times: GLY Phase I record, "approximate elapsed time" from placement (OB-TI-001 Rev B; Dec 05 report). Joints on ~11 ft intervals.
    Equipment follows the Phase I photos: material handler, BlendPlant on legs and cribbing, tracked buggy.
+   The concrete at the leading edge is a recorded simulation, played back from flow.js (see README).
    The figures, colours and trees match home-scene/scene.js and are copied here so that the two can change separately. */
 (()=>{
+const POUR=window.__obPour;if(!POUR)return;const{TM,FLOW,STONES}=POUR;
 const svg=document.getElementById('sceneSvg');if(!svg)return;
 const box=svg.parentElement,L=3360,LOOP=24,TAU=2*Math.PI,GY=398,TOP=68,HV=346;
 let seed=31;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
@@ -109,11 +111,56 @@ const stakes=[];for(let x=X0+30;x<X1;x+=96)stakes.push(x);
 const slab=`<path d="${quad(X0,X1)}" fill="url(#js-slab)"/><g clip-path="url(#js-slabc)"><g id="js-q0"><path d="${quad(X0-60,1760)}" fill="#8F9792"/>${lumps}<path id="js-rough" fill="url(#js-slab)"/></g><g id="js-q1">${swirl(1770,1960,9,1)}<path d="${quad(1700,1980)}" fill="url(#js-bleed)"/></g><g id="js-q2">${swirl(1990,2210,22,1.2)}</g><g id="js-q3">${swirl(2230,2460,10,.6)}</g>
 <g id="js-q4"><path d="${times(62,i=>`M${2474+i*4} ${SF}l${SD} ${SB-SF}`)}" stroke="#848C86" stroke-width="1.1" opacity=".75"/><path d="${times(62,i=>`M${2475.6+i*4} ${SF}l${SD} ${SB-SF}`)}" stroke="#F4F4EC" stroke-width=".9" opacity=".7"/></g>
 <path d="M2220 ${SF-3}H2760M${2220+SD} ${SB+2.4}H${2760+SD}" stroke="#E6E8E0" stroke-width="5" opacity=".8"/>${joint(2300)}${joint(2560)}<path id="js-track" fill="#EEF3EE" opacity=".25"/><path d="${quad(X0-60,X1)}" fill="url(#js-sheen)" opacity=".55"/></g>
-<path id="js-heap" fill="#7C8580"/><path id="js-heap2" fill="#A8AFA9"/><path id="js-heap3" fill="none" stroke="#D3D8D1" stroke-width="3" stroke-linecap="round"/>
+@@LEAD@@
 <path d="M${X0+SD} ${SB}H${X1+SD}" stroke="${PAL.wood[2]}" stroke-width="4"/><path d="M${X0+SD} ${SB-2}H${X1+SD}" stroke="${PAL.wood[0]}" stroke-width="1.8"/><path d="M${X1} ${SF}L${X1+SD} ${SB}L${X1+SD} ${SB+11}L${X1} ${SF+15}z" fill="${PAL.wood[2]}"/><path d="M${X1} ${SF+15}L${X1+SD} ${SB+11}L${X1+90} ${SB+16}L${X1+44} ${SF+20}z" fill="url(#js-cast)"/>
 <path d="M${X0-4} ${SF}H${X1}V${SF+15}H${X0-4}z" fill="url(#js-form)"/><path d="M${X0-4} ${SF}H${X1}" stroke="#F0CD9A" stroke-width="2"/>${times(6,i=>`<path d="M${X0+20+i*262} ${SF+6}q60 3 120 0t110 1M${X0+50+i*262} ${SF+11}q80 -2 190 0" fill="none" stroke="${PAL.wood[2]}" stroke-opacity=".5"/>`)}${stakes.map(x=>`<path d="M${x+6} ${SF+24}l26 -1l4 3l-28 2z" fill="#25302C" opacity=".3"/><path d="M${x} ${SF}h7v26h-7z" fill="${G('wood')}"/><path d="M${x} ${SF}h7" stroke="#F0CD9A" stroke-width="1.6"/>`).join('')}${Z.map((z,i)=>`<path id="js-u${i}" d="M${z[0]+4} ${SF+1}H${z[1]-4}" stroke="#BDEB73" stroke-width="4" opacity="0"/>`).join('')}`;
 const tags=Z.map((z,i)=>{const cx=(z[0]+z[1])/2+22,w=TAGS[i].length*9.6+26;return`<g id="js-g${i}"><path d="M${cx} 178V${SB-4}" stroke="#0E2F28" stroke-width="1.6" stroke-dasharray="2 4"/><circle cx="${cx}" cy="${SB-2}" r="3" fill="#0E2F28"/><rect x="${f(cx-w/2)}" y="148" width="${f(w)}" height="30" rx="6" fill="#0E2F28"/><rect id="js-a${i}" x="${f(cx-w/2)}" y="148" width="${f(w)}" height="30" rx="6" fill="#BDEB73" opacity="0"/><text id="js-x${i}" x="${cx}" y="168.6" text-anchor="middle" font-family="Noto Sans,Arial,sans-serif" font-weight="700" font-size="16.5" fill="#F7F7F2">${TAGS[i]}</text></g>`}).join('');
 
+/* ---------- the leading edge: gravel base, wet concrete with real slump, stones ---------- */
+const flowB=k=>Uint8Array.from(atob(FLOW[k]),c=>c.charCodeAt(0)),FH=flowB('h'),FS=flowB('s');
+const hash=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b),q=(p,r)=>hash(p*1.7+r*57.3);return mix(mix(q(i,j),q(i+1,j),u),mix(q(i,j+1),q(i+1,j+1),u),v)-.5};
+const ROWS=14,CX=5,NC=64,TONES=['#66706B','#707974','#79827D','#828B86','#8B948F','#969F9A','#AAB2AD'];
+const NOISE=Array.from({length:(ROWS+1)*(NC+1)},(_,k)=>{const c=k%(NC+1),r=Math.floor(k/(NC+1));return vn(c*.34,r*.42)*3.3+vn(c*.8+9,r*.8+4)*1.1});
+const WOB=Array.from({length:ROWS+1},(_,r)=>vn(3.3,r*.36)*30+vn(8.1,r*.9)*8);
+const flowAt=t=>{const q=clamp((t-FLOW.t0)*FLOW.fps,0,FLOW.n-1.001),i=Math.floor(q);return[i,q-i]};
+const HF=new Float64Array((ROWS+1)*(NC+1)),SHD=HF.slice();
+const leadSvg=()=>{let g='';for(let i=0;i<330;i++){const u=rnd(),x=rr(X0-6,1640),r=rr(1.6,4)*(1.05-.4*u);g+=`<path d="${STONES[i%25]}" transform="translate(${f(x+SD*u)} ${f(SF+6-(SF-SB)*u)}) scale(${f(r)})" fill="${['#8C8168','#A79B80','#BDB197','#75694F','#CFC5AC'][Math.floor(rnd()*5)]}"/>`}
+ return`<g clip-path="url(#js-slabc)"><path d="${quad(X0-60,1660)}" fill="#7F7459"/>${g}<path d="M${X0+SD-20} ${SB}H1700V${SB+12}H${X0+SD-20}z" fill="#7B5733"/><path d="M${X0+SD-20} ${SB+12}H1700V${SB+18}H${X0+SD-20}z" fill="#3E3522" opacity=".35"/></g><g id="js-mesh">${TONES.map(c=>`<path fill="${c}" stroke="${c}" stroke-width=".8" stroke-linejoin="round"/>`).join('')}</g><g id="js-ston">${times(FLOW.stones,i=>`<path d="${STONES[i%25]}" fill="${['#A3AAA5','#79827D','#969E99','#6D7671'][i%4]}" stroke="#58615C" stroke-opacity=".35" stroke-width=".25"/>`)}</g><path id="js-slug" fill="#828B86"/>`};
+let mesh,ston;
+function lead(t,sx){
+ mesh||=[...svg.querySelector('#js-mesh').children];ston||=[...svg.querySelector('#js-ston').children];
+ const[i,q]=flowAt(t),hAt=x=>{const c=clamp((x-1402.5)/FLOW.dx,0,FLOW.cols-1.001),a=Math.floor(c),b=c-a,r=k=>mix(FH[k*FLOW.cols+a],FH[k*FLOW.cols+a+1],b)/4;return mix(r(i),r(i+1),q)};
+ const SIG=mix(.17,.42,smooth(clamp((t-9.7)/1.5))),S=mix(1,.12,smooth(clamp((t-10.3)/2.6)));
+ /* how much of the load has reached this distance across the slab: it lands near the middle, then runs out to both forms */
+ const win=(x,u)=>1-(1-Math.exp(-(((u-.42)/SIG)**2)))*S*(1-smooth(clamp((x-1548)/30)));
+ const wk=x=>x>1535?1:smooth(clamp((t-9.85)/.9)); const height=(x,r,n)=>{const h=hAt(x+WOB[r]*wk(x)*(1-smooth(clamp((x-1600)/60))));let z=h*win(x,r/ROWS)*(x<1535?smooth(clamp((t-9.88)/.1)):1);if(z<.4)return 0;z+=n*clamp(z/9)*.9;const d=(sx-x)/10,u=r/ROWS;z+=3.4*Math.exp(-d*d);return clamp(z,0,13.4+72*u*(1-u))};
+ const W=NC+1;let last=0;for(let c=0;c<=NC;c++){const x=Math.min(X0+c*CX,sx);if(X0+c*CX<sx+CX)last=c;for(let r=0;r<=ROWS;r++)HF[r*W+c]=height(x,r,NOISE[r*W+c])}
+ const X=c=>Math.min(X0+c*CX,sx);
+ /* light from the upper left, a little towards us */
+ for(let r=0;r<=ROWS;r++)for(let c=0;c<=last;c++){const l=Math.max(0,c-1),e=Math.min(last,c+1),d=Math.max(0,r-1),u=Math.min(ROWS,r+1),gx=(HF[r*W+e]-HF[r*W+l])/Math.max(1,X(e)-X(l)),gu=(HF[u*W+c]-HF[d*W+c])/((u-d)*9);SHD[r*W+c]=clamp(((gx*.75+gu*.4+.7)/Math.hypot(gx,gu,1)-.22)/.72)}
+ /* each tone is the part of the surface at least that bright, cut cleanly along its edge, so the shading stays in smooth flat shapes */
+ const out=TONES.map(()=>''),P2=(c,r,z)=>[X(c)+SD*r/ROWS,SF+14-(SF-SB)*r/ROWS-z];
+ for(let r=ROWS-1;r>=0;r--)for(let c=0;c<last;c++){const q=[[c,r],[c+1,r],[c+1,r+1],[c,r+1]].map(([a,b])=>({p:P2(a,b,HF[b*W+a]),h:HF[b*W+a],s:SHD[b*W+a]}));
+  const cut=(poly,key,v)=>{const o=[];poly.forEach((A,i)=>{const B=poly[(i+1)%poly.length],a=A[key]>=v,b=B[key]>=v;if(a)o.push(A);if(a!==b){const m=(v-A[key])/(B[key]-A[key]);o.push({p:[mix(A.p[0],B.p[0],m),mix(A.p[1],B.p[1],m)],h:mix(A.h,B.h,m),s:mix(A.s,B.s,m)})}});return o};
+  let poly=q.every(v=>v.h>=1)?q:cut(q,'h',1);const mn=Math.min(...q.map(v=>v.s));let from=0;TONES.forEach((_,k)=>{if(k&&mn>=k/TONES.length)from=k});
+  for(let k=from;k<TONES.length&&poly.length>2;k++){if(k>from||!k)poly=k?cut(poly,'s',k/TONES.length):poly;if(poly.length>2)out[k]+='M'+poly.map(v=>f(v.p[0])+' '+f(v.p[1])).join('L')+'z'}}
+ out.forEach((d,k)=>{if(mesh[k]._d!==d){mesh[k]._d=d;mesh[k].setAttribute('d',d)}});
+ const j=Math.min(FLOW.n-1,i+1);
+ ston.forEach((e,k)=>{const o=2*(i*FLOW.stones+k),p=2*(j*FLOW.stones+k),x0=FS[o],x=1400+mix(x0,FS[p],q)*320/255,z=mix(FS[o+1],FS[p+1],q)/4,u=.08+.84*hash(k+.4),w=win(x,u),h=hAt(x+WOB[Math.round(u*ROWS)]*wk(x)*(1-smooth(clamp((x-1600)/60))))*w,on=x0>0&&FS[p]>0&&z*w>h-4.2&&h>2.5&&x<sx-6;if(!shown(e,on))return;
+  const s=(1.7+2.3*hash(k+.9))*(1.05-.35*u);e.setAttribute('transform',`translate(${f(x+SD*u)} ${f(SF+14-(SF-SB)*u-h-.6)}) rotate(${f((x*7+k*40)%360)}) scale(${f(s)})`)});
+ /* the first of the load, in the air between the tub and the base */
+ const sl=FLOW.slug,on=t>9.44&&t<10;shown(el.slug,on);
+ if(on){let a=sl[0];for(const v of sl)if(v[0]<=t)a=v;const rs=a[1].filter(v=>v[0]>2),u=.42,p=(x,z)=>f(x+SD*u)+' '+f(SF+14-(SF-SB)*u-z);
+  if(rs.length>1){const L=rs.map(v=>p(v[1]-SD*u,v[0])),R=rs.map(v=>p(v[2]-SD*u,v[0]));el.slug.setAttribute('d','M'+L.join('L')+'L'+R.reverse().join('L')+'z');}else el.slug.setAttribute('d','')}}
+/* the raker: reaches out with a step, sets the head down, and leans back into the pull. Hands stay on the handle, boots stay where they land */
+function raker(t,now){
+ const R=TM.rake(t),{ss}=TM,idle=t<10.6,b=Math.sin(TAU*now/3.1),r=ss(R.r),p=R.p,out=idle?0:r*(1-ss(p)),mid=Math.sin(Math.PI*clamp(p));
+ const step=(a,b,q)=>{const e=ss(clamp(q));return[mix(a,b,e),GY-7*Math.sin(Math.PI*clamp(q))*(clamp(q)>0&&clamp(q)<1?1:0)]};
+ const lf=R.pull?step(1552,1580,(p-.5)/.42):step(1580,1552,(R.r-.08)/.55),bf=R.pull?step(1598,1619,(p-.08)/.4):step(1619,1598,(R.r-.5)/.5);
+ const T=[R.x+SD*.36,SF+14-(SF-SB)*.36-R.z],hy=mix(311,316,out)+2*mid+.8*b,D=66,h=[T[0]+Math.sqrt(D*D-(hy-T[1])**2),hy],g=grip(T,h);
+ const tl=FIG.rk.el.tool.children;for(let i=0;i<2;i++)tl[i].setAttribute('d',`M${f(T[0])} ${f(T[1])}L${f(g.end[0])} ${f(g.end[1])}`);if(tl[2])place(tl[2],T[0],T[1],0);
+ pose('rk',{hip:[h[0]+mix(20,30,out)+5*mid,319+5*out+5*mid+.5*b],lean:-(mix(6,24,out)-10*mid),head:-(mix(9,2,out)+(idle?-7+2*b:0)),hf:g.near,hb:g.far,ff:lf,fb:[bf[0],bf[1]-2]})}
 /* ---------- assembly ---------- */
 const H={hat:1,glove:'glove'};
 svg.innerHTML=`<defs>${Object.entries(PAL).map(([k,c])=>grad(k,c)).join('')}${grad('paintv',PAL.paint,'x1="0" y1="0" x2="0" y2="1"')}${grad('steelv',PAL.steel,'x1="0" y1="0" x2="0" y2="1"')}
@@ -141,18 +188,18 @@ ${A.GRADS.gnd.replaceAll('hs-','js-')}
 <g id="js-yard">${standing(76,352,31)}${standing(170,350,32)}${standing(262,352,33)}${standing(120,374,34)}${standing(216,376,35)}<g id="js-drop"><path d="M676 392Q700 372 724 378Q748 370 768 390Q776 398 760 400H684Q670 400 676 392z" fill="${G('white')}"/><path d="M690 392q16 -10 30 -6M728 384q18 0 28 10" stroke="#A9AEA3" stroke-width="1.6" fill="none"/></g><g id="js-stage">${standing(650,396,37)}</g>${handler}</g>
 <g id="js-plant">${plant}${hose}<path id="js-powder" fill="#EFEDE2" opacity="0"/>${times(12,i=>`<circle id="js-d${i}" fill="#F3F1E6" opacity="0"/>`)}${figure('vo',1,{...H,skin:'s5',hair:'#7A4A2A',cut:'short',pants:'denim'})}</g>
 <g id="js-sling"><path d="M-8 -20h16v14h-16z" fill="#1C2321"/><path d="M0 -7q-6 0 -6 6t6 6" stroke="#1C2321" stroke-width="3.4" fill="none"/><path id="js-ropes" d="M0 3L-22 12M0 3L22 12" stroke="#1C2321" stroke-width="2"/><g id="js-hs">${loops}<path id="js-hsb" fill="${G('white')}"/><path id="js-hsf" fill="none" stroke="#A9AEA3" stroke-width="1.4" stroke-linecap="round"/><g id="js-hsl">${sackLabel(38)}</g></g></g>
-<g id="js-slb">${slab}<g id="js-pour"><path id="js-tongue" fill="#8F9792"/><path id="js-tongue2" fill="none" stroke="#C4CAC4" stroke-width="4" stroke-linecap="round"/></g>
-${figure('m2',1,{...H,skin:'s3',boots:'rubber',glasses:1})}<path id="js-edge" fill="#E9EFEC" stroke="#55625D"/>
+<g id="js-slb">${slab.replace('@@LEAD@@',leadSvg())}
+${tags}${figure('m2',1,{...H,skin:'s3',boots:'rubber',glasses:1})}<path id="js-edge" fill="#E9EFEC" stroke="#55625D"/>
 ${['b1','b2','b3','b4'].map(k=>`<path id="js-${k}" /><path id="js-${k}h" fill="#3B4643"/>`).join('')}
 ${figure('rk',-1,{...H,skin:'s4',boots:'rubber',pants:'denim',hair:'#15100E'})}${figure('m1',1,{...H,skin:'s1',boots:'rubber',belt:1,beard:1,hair:'#6B4526'})}${figure('bf',1,{...H,skin:'s2',boots:'rubber',glasses:1,pants:'denim',hair:'#1D1512'})}${figure('f2',-1,{...H,skin:'s1',boots:'rubber',pants:'khaki',hair:'#8A5B33'})}
 <g id="js-etool"><path d="M-13 -2h27v5h-27z" fill="${G('steel')}"/><path d="M-6 -2q1 -10 9 -10q7 0 7 10" stroke="#26302D" stroke-width="3.6" fill="none"/></g>${figure('ed',1,{...H,skin:'s3',boots:'rubber',belt:1,beard:1,hair:'#2A1C14'})}${figure('fr',-1,{...H,skin:'s4',boots:'rubber',glasses:1,hair:'#15100E'})}${figure('br',1,{...H,skin:'s5',boots:'rubber',pants:'denim',hair:'#A56A35'})}
-<path id="js-blk1" fill="url(#js-blk)"/><path id="js-blk2" fill="none" stroke="#A9B2AB" stroke-width="1.6"/>${figure('cu',1,{...H,skin:'s2',pants:'khaki',hair:'#17110E'})}${tags}</g>
+<path id="js-blk1" fill="url(#js-blk)"/><path id="js-blk2" fill="none" stroke="#A9B2AB" stroke-width="1.6"/>${figure('cu',1,{...H,skin:'s2',pants:'khaki',hair:'#17110E'})}</g>
 <path id="js-stream" fill="#8F9792" opacity="0"/><g id="js-bug">${buggyBack}${figure('op',1,{...H,skin:'s1',beard:1,hair:'#4A2F1C',pants:'denim'})}<g id="js-bugf">${buggyFront}</g><g id="js-oph"></g></g></g>
 <g id="js-L5">${TILE(front,frontP)}</g><rect id="js-shade" y="${TOP}" width="1200" height="${HV}" fill="url(#js-vig)"/>`;
 
 /* ---------- motion ---------- */
 const $=id=>svg.querySelector('#js-'+id),el={};
-['L1','L2','L3','L4','L5','sk','shade','yard','plant','hb','boom','tele','ram','rod','drop','stage','powder','flow','valve','meter','lamp','pb','sling','ropes','hs','hsb','hsf','hsl','slb','rough','q0','q1','q2','q3','q4','heap','heap2','heap3','pour','tongue','tongue2','edge','track','b1','b2','b3','b4','b1h','b2h','b3h','b4h','etool','blk1','blk2','stream','bug','bugf','tub','tfill','tread','w0','w1','oph'].forEach(k=>el[k]=$(k));
+['L1','L2','L3','L4','L5','sk','shade','yard','plant','hb','boom','tele','ram','rod','drop','stage','powder','flow','valve','meter','lamp','pb','sling','ropes','hs','hsb','hsf','hsl','slb','rough','q0','q1','q2','q3','q4','slug','edge','track','b1','b2','b3','b4','b1h','b2h','b3h','b4h','etool','blk1','blk2','stream','bug','bugf','tub','tfill','tread','w0','w1','oph'].forEach(k=>el[k]=$(k));
 for(const id in FIG)FIG[id].el={root:$(id),t:$(id+'t'),hd:$(id+'hd'),ab:$(id+'ab'),af:$(id+'af'),lb:$(id+'lb'),lf:$(id+'lf'),hbe:$(id+'hb'),hfe:$(id+'hf'),fbe:$(id+'fb'),ffe:$(id+'ff'),sh:$(id+'sh'),tool:$(id+'tool')};
 for(const k of['b1','b2','b3'])el[k].setAttribute('fill',G('steel'));el.b4.setAttribute('fill',PAL.wood[2]);
 for(const[id,a,b]of[['rk',PAL.wood[2],PAL.wood[0]],['bf','#6C7976','#EAF0EE'],['f2','#6C7976','#EAF0EE'],['fr','#6C7976','#EAF0EE'],['br',PAL.wood[2],PAL.wood[0]]])FIG[id].el.tool.innerHTML=`<path fill="none" stroke="${a}" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="${b}" stroke-width="2" stroke-linecap="round"/>`+(id==='rk'?`<g><path d="M-3 -9L5 9" stroke="#26302D" stroke-width="5" stroke-linecap="round"/><path d="M-6 -8l-3 7M-3 -2l-3 7M0 4l-3 7" stroke="#26302D" stroke-width="2.4" stroke-linecap="round"/></g>`:'');
@@ -169,7 +216,7 @@ const CAM=[[0,840],[3,880,'lin'],[4.7,1080],[6.9,1130,'lin'],[8.7,1420],[10.6,16
 /* boom tip: at the hopper, up and back, empty set down, over the next sack, and back */
 const TIPX=[[0,868],[3,868],[4.4,700],[5.8,722],[6.4,722],[7.6,650],[8.4,650],[10,660],[12.2,868],[LOOP,868]],TIPY=[[0,94],[3,94],[4.4,110],[5.8,326],[6.4,326],[7.6,276],[8.4,276],[10,110],[12.2,94],[LOOP,94]];
 const swing=t=>{let a=0;for(const[t0,A]of[[3,-3],[4.4,3],[10,2.5],[12.2,-3.5]])if(t>t0){const u=t-t0;a+=A*Math.exp(-u/.6)*Math.sin(TAU*u/1.3)}return a};
-const TRIP=228,BX=[[0,0],[6.9,0],[9,TRIP,'cam'],[10.5,TRIP],[13.2,0,'cam']],TILT=[[0,0],[9,0],[9.7,50],[10.2,50],[10.8,0]],FILL=[[0,0],[4.8,0],[6.6,1,'lin'],[9.4,1],[10.1,0]];
+const TRIP=228,BX=[[0,0],[6.9,0],[9,TRIP,'cam'],[11.9,TRIP],[14.4,0,'cam']],TILT=[[0,0],[9,0],[9.7,50],[10.2,50],[10.8,0]],FILL=[[0,0],[4.8,0],[6.6,1,'lin'],[9.6,1],[10.9,0]];
 let V=1200,lastCap=-1,lastSt=-1,reduceMotion=false;
 const shown=(e,on)=>{const v=on?'':'none';if(e.style.display!==v)e.style.display=v;return on};
 /* a finisher with a long-handled tool: its head rests on the slab at T */
@@ -206,20 +253,17 @@ function render(t,o={}){
   pose('vo',{hip:[768,317],lean:1+7*on,head:3+5*on,hf:[mix(782,g[0],on),mix(332,g[1],on)],hb:[mix(777,802,on),mix(334,322,on)],ff:[781,GY],fb:[755,GY-2]})}
  const st=clamp((w-4.6)*5)*clamp((6.6-w)*5);if(shown(el.stream,st>0&&near(ox+1100,ox+1260))){const q=2*wave(.21);el.stream.setAttribute('opacity',f(st));el.stream.setAttribute('d',`M1173 298H1187Q${f(1186+q)} 306 ${f(1190+q)} 314H${f(1170+q)}Q${f(1174+q)} 306 1173 298z`)}
  /* buggy: loads under the spout, drives over, tips at the leading edge */
- const bx=K(BX,w),fill=K(FILL,w),tilt=K(TILT,w),h=.03,acc=(K(BX,w+h)-2*bx+K(BX,Math.max(0,w-h)))/(h*h),pitch=clamp(-acc*.008,-1.8,1.8);
+ const bx=K(BX,w),fill=K(FILL,w),tilt=TM.tilt(w),h=.03,acc=(K(BX,w+h)-2*bx+K(BX,Math.max(0,w-h)))/(h*h),pitch=clamp(-acc*.008,-1.8,1.8);
  if(shown(el.bug,near(bx+ox+1060,bx+ox+1310))){
   el.bug.setAttribute('transform',`translate(${f(bx+ox)} 0) rotate(${f(pitch)} 1170 398)`);el.tub.setAttribute('transform',`rotate(${f(tilt)} 1222 348)`);place(el.tfill,0,18*(1-fill));
   el.tread.setAttribute('stroke-dashoffset',f(-bx));for(const k of['w0','w1'])el[k].setAttribute('transform',`rotate(${f(bx/16.5*57.3)})`);
-  const r=clamp(tilt/50);pose('op',{hip:[1090-3*r,295+.8*wave(2.6)],lean:4+5*r-pitch,head:2,hf:[1128,302],hb:[1125,304],ff:[1098,376],fb:[1080,375]})}
+  const r=clamp(tilt/64);pose('op',{hip:[1090-3*r,295+.8*wave(2.6)],lean:4+5*r-pitch,head:2,hf:[1128,302],hb:[1125,304],ff:[1098,376],fb:[1080,375]})}
  const sox=left>X1+120?L:0;
  if(shown(el.slb,near(X0+sox-20,X1+sox+120))){
   const see=(a,b)=>near(a+sox,b+sox);place(el.slb,sox,0);
   [[1330,1800],[1690,2030],[1950,2280],[2190,2530],[2460,2780]].forEach((z,i)=>shown(el['q'+i],see(...z)));zt.forEach((z,i)=>shown(z.g,see(Z[i][0]-60,Z[i][1]+100)));
-  /* discharge, and the heap raked down into the slab */
-  const pr=K([[0,0],[9.3,0],[9.6,1],[10,1],[10.4,0]],t);if(shown(el.pour,pr>.02)){const x=1482;el.tongue.setAttribute('opacity',f(clamp(pr*2)));el.tongue.setAttribute('d',`M${x-18} 318Q${x+6} 314 ${x+16} 330Q${x+24} ${f(338)} ${x+24} ${f(338+16*pr)}H${x-14}Q${x-10} 334 ${x-18} 318z`);el.tongue2.setAttribute('d',`M${x-8} 319Q${x+8} 322 ${x+12} ${f(334+12*pr)}`)}
-  const hh=K([[0,0],[9.4,0],[10.1,30],[10.9,16],[11.6,14,'lin'],[13.4,0]],t),hw=K([[0,50],[9.4,50],[10.1,84],[11,128],[13.4,150]],t),on=hh>.4;for(const k of['heap','heap2','heap3'])shown(el[k],on);
-  if(on){const[x,y0]=along(1482,.4),y=y0+9,m=(k,u,v)=>`M${f(x-hw*k)} ${f(y+v)}Q${f(x-hw*k*.7)} ${f(y-hh*u*.5)} ${f(x-hw*k*.34)} ${f(y-hh*u*.86)}Q${f(x-hw*.02)} ${f(y-hh*u*1.16)} ${f(x+hw*k*.36)} ${f(y-hh*u*.8)}Q${f(x+hw*k*.76)} ${f(y-hh*u*.44)} ${f(x+hw*k)} ${f(y+v)}Q${f(x)} ${f(y+v+7)} ${f(x-hw*k)} ${f(y+v)}z`;el.heap.setAttribute('d',m(.5,1,0));el.heap2.setAttribute('d',m(.43,.96,-3));el.heap3.setAttribute('d',`M${f(x-hw*.24)} ${f(y-hh*.66-3)}Q${f(x-hw*.1)} ${f(y-hh*.98)} ${f(x+hw*.08)} ${f(y-hh*.92)}`)}
-  if(shown(FIG.rk.el.root,see(1480,1680))){const r=wave(2.3),q=along(1516+16*r,.36);reach('rk',1588,-r,[q[0],q[1]-3])}
+  if(see(1380,1780))lead(t,1712+10*wave(6));
+  if(shown(FIG.rk.el.root,see(1420,1680)))raker(t,now);
   const m=see(1540,1800);for(const e of[FIG.m1.el.root,FIG.m2.el.root,el.edge])shown(e,m);
   const s=wave(6),sx=1712+10*s;el.rough.setAttribute('d',quad(1702,1790));
   if(m){const saw=.02*wave(.9),A=along(sx,saw-.08),B=along(sx,saw+1.07);
