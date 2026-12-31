@@ -104,7 +104,7 @@ const lap=(p,n,art)=>times(n,i=>`<g transform="translate(${i*p} 0)">${art}</g>`)
 const kit=[...document.querySelectorAll('#homeScene defs>[id^="hs-"]')].map(g=>g.outerHTML).join(''),own=s=>s.replace(/id="hs-/g,'id="ag-');
 const markup=`<defs><linearGradient id="as-wall" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#F3F0E4"/><stop offset="1" stop-color="#D5DDD4"/></linearGradient><linearGradient id="as-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9B5A2"/><stop offset="1" stop-color="#8F8C7C"/></linearGradient>
 <linearGradient id="as-wet" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#55605B" stop-opacity=".35"/></linearGradient><clipPath id="as-pane"><path d="M1300 196h112v86h-112z"/></clipPath><clipPath id="as-pane2"><path d="M322 190h130v72h-130z"/></clipPath><clipPath id="as-scr"><path d="M82 182h142v86h-142z"/></clipPath>${own(kit)}</defs>
-<g id="as-sky"><path d="M-20 100H${W+20}V340H-20z" fill="url(#hs-sky)"/><circle cx="70" cy="196" r="130" fill="url(#hs-sun)"/><g id="as-cl">${K.cloud(120,186,.7)}${K.cloud(350,172,.9)}</g><g transform="translate(-30 26)">${K.peaks}</g></g>
+<g id="as-sky"><path d="M-20 100H${W+20}V340H-20z" fill="url(#hs-sky)"/><circle cx="70" cy="196" r="130" fill="url(#hs-sun)"/><g id="as-cl">${K.cloud(120,186,.7)}${K.cloud(350,172,.9)}</g><g id="as-pk"><g transform="translate(-30 26)">${K.peaks}</g></g></g>
 <g id="as-hills" transform="translate(0 0)">${lap(K.hillP,3,K.hills)}</g><g id="as-mids">${lap(K.midP,3,K.midBase+K.mids.map(m=>`<g transform="translate(${f(m[0])} 0)">${m[1].replace(/^<g transform="translate\([-\d.]+ /,'<g transform="translate(0 ')}</g>`).join(''))}</g>
 <g id="as-world">${ground}<g transform="translate(${LEN} 0)"><path d="M-60 322H520V450H-60Q-100 380 -60 322z" fill="#8FA56E" opacity=".75"/></g>
 ${fir(560,324,128,1)}${fir(600,322,92,0)}${fir(806,322,118,1)}${fir(842,320,84,0)}${fir(1040,320,96,0)}${fir(1078,322,136,1)}${fir(1120,320,102,0)}${fir(1200,324,140,1)}${fir(1236,322,100,0)}${fir(1800,324,130,1)}
@@ -114,7 +114,7 @@ ${pebbles(590,1830)}
 <g id="as-lunch">${fir(-44,326,140,1)}${fir(506,325,132,1)}${fir(536,322,96,0)}${verge}${room}${ppl.c}${Object.keys(FAR).map(k=>`<g transform="translate(${FAR[k]} ${FY}) scale(${FS})"><path d="M22 372V318Q22 306 12 306" fill="none" stroke="#2B3B37" stroke-width="7" stroke-linecap="round"/>${ppl[k[2]]}</g>`).join('')}${desk}${NEAR.map(q=>back(...q)).join('')}${bubble('q1',-1,ASK)}${bubble('r1',-1,LAYERS)}</g></g>`;
 const mine=s=>s.replace(/url\(#hs-/g,'url(#ag-');
 svg.innerHTML=mine(markup);
-const $=id=>svg.querySelector('#'+id),el={};for(const k of['cl','hills','mids','world','field','office','lunch','hi','trace','q1','r1','q2','r2','q3','r3','s1','s2','n0h','n1h','n2h','n3h'])el[k]=$('as-'+k);
+const $=id=>svg.querySelector('#'+id),el={};for(const k of['cl','pk','hills','mids','world','field','office','lunch','hi','trace','q1','r1','q2','r2','q3','r3','s1','s2','n0h','n1h','n2h','n3h'])el[k]=$('as-'+k);
 for(const n of'abcdeghijklmn'){const id='as'+n,q=k=>$('hs-'+id+k);FIG[id].el={root:q(''),t:q('t'),hd:q('hd'),ab:q('ab'),af:q('af'),lb:q('lb'),lf:q('lf'),hbe:q('hb'),hfe:q('hf'),fbe:q('fb'),ffe:q('ff'),sh:q('sh'),tool:q('tool')};
  q('hd').insertAdjacentHTML('beforeend',`<ellipse class="as-m" cx="${FIG[id].d*7}" cy="-6.7" rx="2" ry="0" fill="#5A211B"/>`);FIG[id].m=q('hd').lastElementChild}
 /* things held: they follow a hand, and sit in front of the figure's body */
@@ -178,12 +178,16 @@ function officeScene(u){const w=(p,o=0)=>Math.sin(TAU*u/p+o);
  pose('ask',{hip:[1642,352],lean:-6+.5*w(3.4),head:-2+nod(u,1,2)+nod(u,3.9,5.4),hf:g,hb:m,ff:[1606,GY],fb:[1622,GY-2]});
  pop(el.q3,1368,260,u,.6,2.3);pop(el.r3,1612,222,u,2.7,5.7)}
 
+/* shot list for each place, from its own middle: [seconds in, x, y, zoom]. Each starts and ends on the whole place */
+const SHOTS=[[[0,0,288,1],[.1,0,288,1],[1,-82,244,1.5],[2,-80,244,1.54,'lin'],[2.9,64,284,1.6],[3.7,66,284,1.63,'lin'],[4.6,-82,244,1.5],[5.3,-80,244,1.53,'lin'],[6.5,0,288,1]],
+ [[0,0,288,1],[.2,0,288,1],[1.1,84,258,1.65],[2.5,82,258,1.7,'lin'],[3.4,-28,262,1.55],[4.9,-24,262,1.6,'lin'],[6.1,0,288,1]],
+ [[0,0,288,1],[.2,0,288,1],[1.1,-92,284,1.65],[2.1,-90,284,1.68,'lin'],[3.1,30,246,1.55],[4.9,28,246,1.65,'lin'],[6.2,0,288,1]]];
 let cap=-1;
 function draw(t){
  const k=Math.floor(t/SHOT)%3,u=t-k*SHOT,p=ease((u-(SHOT-MOVE))/MOVE),next=CX[k+1]||CX[0]+LEN;
  /* a slow drift while people talk, then the move to the next place */
  const drift=(q,s)=>s*14*(q/(SHOT-MOVE)-.5),a=CX[k]+drift(Math.min(u,SHOT-MOVE),1),cx=mix(a,next-7,p),x=cx-W/2;
- el.world.setAttribute('transform',`translate(${f(-x)} 0)`);el.hills.setAttribute('transform',`translate(${f(-(x+200)*.375)} 18)`);el.mids.setAttribute('transform',`translate(${f(-(x+200)*.625)} 14)`);el.cl.setAttribute('transform',`translate(${f(8*Math.sin(TAU*t/LOOP))} 0)`);
+ const Z=window.__obCam,C=reduce.matches?[0,288,1]:Z.at(SHOTS[k],u);Z.put(el.world,C,1,cx+C[0]);Z.put(el.hills,C,.4,(x+200+C[0])*.375+W/2,18);Z.put(el.mids,C,.55,(x+200+C[0])*.625+W/2,14);Z.put(el.pk,C,.16,W/2);Z.put(el.cl,C,.1,W/2-8*Math.sin(TAU*t/LOOP));
  const vis=c=>Math.abs(cx-c)<W/2+320,wrap=cx>1300;
  /* each scene's clock keeps running a little past its shot, so nobody freezes as the camera leaves */
  const local=i=>{let v=t-i*SHOT;if(v<-SHOT*1.5)v+=LOOP;else if(v>SHOT*1.5)v-=LOOP;return v};
@@ -195,7 +199,7 @@ function draw(t){
 /* ---------- play, pause, reduced motion ---------- */
 svg.setAttribute('viewBox',`0 ${428-H} ${W} ${H}`);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');let clock=0,prev=0,raf=0,seen=false,held=false,still=STILL[0];
-const loop=n=>{clock=(clock+Math.min(.1,(n-prev)/1000))%LOOP;prev=n;draw(clock);raf=requestAnimationFrame(loop)};
+const loop=n=>{clock=(clock+clamp((n-prev)/1000,0,.1))%LOOP;prev=n;draw(clock);raf=requestAnimationFrame(loop)};
 function run(){cancelAnimationFrame(raf);raf=0;if(reduce.matches)draw(still);else if(seen&&!held&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(loop)}else draw(clock);
  btn.hidden=reduce.matches;btn.setAttribute('aria-label',held?'Play animation':'Pause animation');btn.querySelector('path').setAttribute('d',held?'M3 1.5v11l9.5-5.5z':'M2 1h3.5v12H2zM8.5 1H12v12H8.5z')}
 btn.addEventListener('click',()=>{held=!held;run()});tabs.forEach((b,i)=>b.addEventListener('click',()=>{still=STILL[i];clock=held?still:i*SHOT;run()}));document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);
