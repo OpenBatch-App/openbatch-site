@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenMap: the concrete industry in eight western states · OpenBatch</title>
-<meta name="claude:search" content="OpenMap, an OpenBatch map and directory of the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska. Shows quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, testing labs, public agencies, unions and associations, plus projects reported as using lower-carbon concrete. Search, filter by group, state or specialty, and open any pin for its address and website. It is a community map: anyone can find their own company, confirm or correct its listing, and send in a missing company or project. OpenBatch reviews what people send before the map changes.">
+<meta name="claude:search" content="OpenMap, an OpenBatch map and directory of the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska. Shows quarries, cement, ready-mix, precast, suppliers, contractors, architects, engineers, testing labs, public agencies, unions and associations, plus sustainable projects: buildings, streets, bridges and shorelines reported as using lower-carbon concrete, recycled or by-product materials, or concrete shaped to help nature. Search, filter by group, state or specialty, and open any pin for its address and website. It is a community map: anyone can find their own company, confirm or correct its listing, and send in a missing company or project. OpenBatch reviews what people send before the map changes.">
 <meta name="description" content="A community map of the concrete industry in eight western states. Find your company, fix its listing, or add a plant, lab, contractor or project we’re missing.">
 <link rel="canonical" href="https://openbatch.app/map/">
 <link rel="icon" href="../favicon.svg">
@@ -129,6 +129,18 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
 .detail dd{margin:2px 0 14px}
 .detail dd a{overflow-wrap:anywhere}
 .go{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;margin:16px 8px 0 0;border-radius:8px;background:var(--lime);color:var(--graphite);font-weight:700;text-decoration:none}
+/* the site from above, and the map's own switch */
+.above{margin:16px 0 0}
+.above button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sage);cursor:pointer}
+.above img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.above i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid var(--lime);border-radius:50%;box-shadow:0 0 0 2px var(--forest),inset 0 0 0 2px var(--forest)}
+.above span{position:absolute;left:10px;bottom:10px;padding:7px 12px;border-radius:7px;background:var(--forest);color:#fff;font-size:14px;font-weight:600}
+.above button:hover span{background:var(--lime);color:var(--graphite)}
+.above figcaption{margin-top:6px;font-size:14px;color:var(--slate)}
+.view{padding:4px;border:1px solid #A9B3AE;border-radius:10px;background:#fff}
+.view button{min-width:72px;min-height:40px;padding:0 14px;border:0;border-radius:7px;background:none;font-size:15px;font-weight:600;cursor:pointer}
+.view button[aria-pressed=true]{background:var(--forest);color:#fff}
+.view p{margin:0;padding:6px 10px;font-size:14px}
 [hidden]{display:none!important}
 .maplibregl-map{font-family:inherit}
 .maplibregl-ctrl-attrib{font-size:12px}
@@ -191,11 +203,13 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
     <div class="list" id="list"></div>
     <section class="about">
       <h2>About OpenMap</h2>
-      <p>OpenMap is a community map. OpenBatch started it, and it becomes a resource for the industry as the people in it correct listings and add what we missed. We review what people send before the map changes. The projects on it are reported by their sources as using lower-carbon concrete.</p>
-      <p>The map opens on checked listings. Some are projects, plants and labs in Washington that were checked by hand. The rest come from a list compiled for OpenBatch, and link to the page each one came from.</p>
+      <p>OpenMap is a community map. OpenBatch started it, and it becomes a resource for the industry as the people in it correct listings and add what we missed. We review what people send before the map changes. </p>
+      <p>A sustainable project is one whose source reports concrete made with less carbon, with recycled or by-product materials, or shaped to help nature. Each one links to its source, and to our <a href="/opennews/">OpenNews</a> brief when there is one.</p>
+      <p>The map opens on checked listings. The projects, and some plants and labs in Washington, were checked by hand. The rest come from a list compiled for OpenBatch, and link to the page each one came from.</p>
       <p>Unconfirmed listings come from open business data published by the Overture Maps Foundation, and cover Washington, Oregon and Idaho. They were sorted into groups by name. Quarries, ready-mix and precast have the fullest coverage so far. Contractors, architects and engineers are next to build out. If you see one that needs an update, <a href="#help">send us the fix</a>.</p>
       <p>Every entry has one main category. A company that does more than one kind of work also counts in its other categories, so the numbers beside the groups add up to more than the total.</p>
       <p>Montana, Utah, Nevada, California and Alaska have their first listings, and you can add more.</p>
+      <p>The aerial photos are public domain pictures from the U.S. Geological Survey and the U.S. Department of Agriculture. Each project’s picture says when it was taken. Turning on Aerial loads the photos from two government websites, nationalmap.gov and geoplatform.gov.</p>
       <p>A listing isn’t an endorsement. It doesn’t mean a company supplies a low-carbon mix or works with OpenBatch. Project results are as each source reports them, and methods differ, so the figures shouldn’t be compared with each other.</p>
       <p>Small firms without a website are shown by city only.</p>
       <p><a href="#help">Find, correct or add a listing</a><br><a href="NOTICES.txt">Data sources and licenses</a></p>

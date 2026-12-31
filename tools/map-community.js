@@ -52,6 +52,28 @@ function check(text, known) {
   return bad;
 }
 
+const table = file => { const [head, ...rows] = parse(fs.readFileSync(file, 'utf8')); return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || '']))); };
+
+/* The hand-checked projects in map/locations.csv. Each needs a place on the map, a source someone can open and the day it was read. */
+function checkProjects(rows) {
+  const bad = [], seen = new Set();
+  for (const r of rows) {
+    const say = m => bad.push(`map/locations.csv  ${r.name || r.id || 'a row with no name'}  ${m}`);
+    if (!/^[a-z0-9-]+$/.test(r.id)) say('needs an id of small letters, numbers and hyphens');
+    if (seen.has(r.id)) say(`repeats the id ${r.id}`); seen.add(r.id);
+    if (!STATES.includes(r.state)) say(`needs a state the map covers, not "${r.state}"`);
+    if (!(+r.lat >= 28 && +r.lat <= 72 && +r.lon >= -172 && +r.lon <= -100)) say('has a pin outside the map');
+    if (!['exact', 'approximate'].includes(r.pin)) say('pin must be exact or approximate');
+    if (r.layer !== 'projects') continue;
+    for (const c of ['type', 'name', 'city', 'mix', 'evidence', 'source_name']) if (!r[c]) say(`needs a ${c}`);
+    if (!/^https:\/\//.test(r.source_url)) say('needs a source with an https address');
+    if (!/^20\d\d-\d\d-\d\d$/.test(r.checked)) say('needs the day it was checked');
+  }
+  return bad;
+}
+/* every project on the map, { id: name }, for OpenNews to link to */
+const projects = () => Object.fromEntries([...table('map/locations.csv').filter(r => r.layer === 'projects'), ...table('map/community.csv').filter(r => r.action === 'add' && r.category === 'Projects')].map(r => [r.id, r.name]));
+
 const ids = file => parse(fs.readFileSync(file, 'utf8')).slice(1).map(r => r[0]);
-module.exports = () => check(fs.readFileSync('map/community.csv', 'utf8'), ['locations', 'directory', 'reference'].flatMap(f => ids(`map/${f}.csv`)));
-module.exports.check = check;
+module.exports = () => [...checkProjects(table('map/locations.csv')), ...check(fs.readFileSync('map/community.csv', 'utf8'), ['locations', 'directory', 'reference'].flatMap(f => ids(`map/${f}.csv`)))];
+Object.assign(module.exports, { check, checkProjects, projects });

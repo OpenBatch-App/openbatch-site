@@ -2,7 +2,8 @@
    locations.csv: entries checked by hand. directory.csv: listings from open business data and from OpenBatch's mapping sheet.
    reference.csv: organizations listed without a pin.
    community.csv: what people have confirmed, corrected or added, once OpenBatch has reviewed it. community.js holds the forms.
-   The base map is basemap.pmtiles. */
+   aerial/: a picture of each project's site from above, made by tools/map-aerials.py, with its date and width in aerial.json.
+   The base map is basemap.pmtiles. The Aerial switch lays public domain photos from two U.S. government services over it. */
 (() => {
 'use strict';
 
@@ -11,7 +12,7 @@ const VERSION = new URL(document.currentScript.src).search;
 
 /* Projects, then the nine categories, with the names used in directory.csv. */
 const LAYERS = [
-  { id: 'projects', name: 'Projects', heading: 'Reported lower-carbon concrete projects' },
+  { id: 'projects', name: 'Sustainable projects' },
   { id: 'materials', name: 'Materials' },
   { id: 'producers', name: 'Producers' },
   { id: 'distributors', name: 'Distributors and equipment' },
@@ -22,7 +23,7 @@ const LAYERS = [
   { id: 'owners', name: 'Owners and agencies' },
   { id: 'knowledge', name: 'Knowledge and labor' }
 ];
-const LAYER_OF = Object.fromEntries(LAYERS.map(l => [l.name, l.id]));
+const LAYER_OF = { Projects: 'projects', ...Object.fromEntries(LAYERS.map(l => [l.name, l.id])) };  /* community.csv says "Projects" */
 const CHECKED_LAYERS = { cement: 'materials', readymix: 'producers', onsite: 'producers', labs: 'testing' };  /* the groups in locations.csv */
 const REGIONS = ['Northern CA', 'Central CA', 'Southern CA'];
 const STATES = {
@@ -67,7 +68,7 @@ const fold = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f'’]
 const isWeb = u => /^https?:\/\//.test(u);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-let places = [], references = [], shown = [], waiting = 0, selected = null, map = null, mapReady = false;
+let places = [], references = [], news = {}, sites = {}, aerial = false, shown = [], waiting = 0, selected = null, map = null, mapReady = false;
 const on = new Set(LAYERS.map(l => l.id));
 const open = new Set();
 const list = cell => (cell || '').split(';').map(s => s.trim()).filter(Boolean);
@@ -90,6 +91,25 @@ function parseCSV(text) {
   if (cell || rows.at(-1).length) rows.at(-1).push(cell);
   const head = rows.shift().map(h => h.replace(/^\uFEFF/, '').trim());
   return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+}
+
+/* ---------- the site from above ---------- */
+
+const MADE = /^(Placed|Completed|Built|Opened)\b\D*(\d{4})/;
+const month = ym => new Date(ym + '-15T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+/* Google Earth looks down on the spot from about as high as our picture does. An exact address also gets its pin. */
+function earth(p) {
+  const at = `${p.lat},${p.lon}`, site = sites[p.id];
+  return 'https://earth.google.com/web/' + (p.pin === 'exact' || !site ? `search/${at}/` : '') + (site ? `@${at},${site.ground}a,${Math.round(site.wide * 1.6)}d,35y,0h,0t,0r` : '');
+}
+function fromAbove(p) {
+  const site = sites[p.id];
+  if (!site) return '';
+  const made = p.date?.match(MADE), before = made && site.taken.slice(0, 4) < made[2];
+  return `<figure class="above">
+      <button type="button" id="above"><img src="aerial/${esc(p.id)}.webp${VERSION}" width="720" height="480" alt="The ${p.pin === 'exact' ? 'site' : 'area'} from above">${p.pin === 'exact' ? '<i></i>' : ''}<span>Explore from above</span></button>
+      <figcaption>${p.pin === 'exact' ? 'The site' : 'The general area'} in ${month(site.taken)}${before ? ', before this project' : ''}. Photo: USDA.</figcaption>
+    </figure>`;
 }
 
 /* ---------- panel ---------- */
@@ -168,7 +188,7 @@ function drawList() {
   $('waiting').innerHTML = waiting ? `${count(waiting)} unconfirmed ${waiting === 1 ? 'listing matches' : 'listings match'} too. <button type="button" class="more">Show ${waiting === 1 ? 'it' : 'them'}</button>` : '';
   $('list').innerHTML = LAYERS.map(l => {
     const items = shown.filter(p => under(p) === l.id), first = open.has(l.id) ? items : items.slice(0, PAGE);
-    return items.length ? `<h2>${l.heading || l.name}</h2><ul>${first.map(p =>
+    return items.length ? `<h2>${l.name}</h2><ul>${first.map(p =>
       `<li><button type="button" data-id="${esc(p.id)}">${svg(p.layer)}<strong>${esc(p.name)}</strong><span>${esc(p.kind)} · ${esc(p.city)}, ${p.state}${p.listing ? ' · Not confirmed' : ''}</span></button></li>`).join('')}</ul>${
       first.length < items.length ? `<button type="button" class="more" data-more="${l.id}">Show all ${count(items.length)}</button>` : ''}` : '';
   }).join('') || `<p class="empty">${waiting ? 'No checked listing matches' : 'Nothing matches here'}. Try another word or show all groups. <a href="#add">Add what’s missing</a>.</p>`;
@@ -197,11 +217,13 @@ function drawDetail(p) {
   const where = [p.address, p.city, p.county && p.state !== 'AK' ? `${p.county} County` : '', [state, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('detail').innerHTML = `
     <button type="button" class="close" id="close">Back to the ${$('tab-help').getAttribute('aria-selected') === 'true' ? 'search' : 'list'}</button>
-    <p class="kind">${svg(p.layer)}${esc(p.kind)}</p>
+    <p class="kind">${svg(p.layer)}${p.layer === 'projects' ? 'Sustainable project · ' : ''}${esc(p.kind)}</p>
     <h2 tabindex="-1" id="detail-name">${esc(p.name)}</h2>
     <p class="where">${esc(where)}${p.pin === 'approximate' ? '. The pin shows the general area.' : ''}</p>
+    ${fromAbove(p)}
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
     ${pinned ? `<a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
+    ${pinned && p.layer === 'projects' ? `<a class="go second" href="${esc(earth(p))}" target="_blank" rel="noopener">Open in Google Earth</a>` : ''}
     <section class="ask" aria-labelledby="ask-h">
       <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Is this listing right?' : 'Did we get this right?'}</h3>
       <p>If you ${p.layer === 'projects' ? 'worked on this project' : 'work here or know this place'}, tell us. You don’t need an account.</p>
@@ -218,11 +240,13 @@ function drawDetail(p) {
       ${row('Mix', esc(p.mix))}
       ${row('Size and results', esc(p.results))}
       ${row('Notes', esc(p.note))}
+      ${row('On OpenNews', (news[p.id] || []).map(n => `<a href="${esc(n.url)}">${esc(n.title)}</a>`).join('<br>'))}
       ${row('Evidence', esc(p.evidence))}
       ${row(p.source2_name ? 'Sources' : 'Source', sources)}
       ${row('Checked', p.community ? `${p.community} by the community. Reviewed by OpenBatch on ${day(p.checked)}.` : !pinned ? (p.confirmed ? '' : 'Details not confirmed yet.') : p.listing ? `Taken from open business data on ${day(p.checked)}. Not confirmed by hand yet.` : day(p.checked))}
     </dl>`;
   $('close').addEventListener('click', () => select(null));
+  $('above')?.addEventListener('click', () => { if (mapReady) { setAerial(true); mark(p, true); } });
   $('detail').querySelectorAll('.beside button').forEach(b => b.addEventListener('click', () => select(b.dataset.id)));
 }
 
@@ -255,7 +279,7 @@ function select(id, { move = true, focus = true } = {}) {
 function mark(p, move) {
   const pin = p?.pin ? p : null;
   map.getSource('picked').setData(feature(pin ? [pin] : []));
-  if (pin && move) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 12.5), duration: calm.matches ? 0 : 900 });
+  if (pin && move) map.easeTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), !aerial ? 12.5 : p.pin === 'exact' ? 16.5 : p.layer === 'projects' ? 15 : 12.5), duration: calm.matches ? 0 : 900 });
 }
 
 /* ---------- map ---------- */
@@ -407,6 +431,11 @@ async function startMap() {
   map.addLayer({ id: 'place-selected', type: 'circle', source: 'picked',
     paint: { 'circle-radius': 22, 'circle-color': 'rgba(189,235,115,.45)', 'circle-stroke-color': '#123B32', 'circle-stroke-width': 2 } });
   map.addLayer({ id: 'place-selected-icon', type: 'symbol', source: 'picked', layout: { ...icon, 'icon-size': size(1.1) } });
+  map.addControl(new ViewSwitch(), 'top-left');
+  /* If the photo service is down, say so; the drawn map is still underneath. */
+  let arrived = false;
+  map.on('sourcedata', e => { if (PHOTOS.includes(e.sourceId) && !arrived && e.tile?.hasData()) { arrived = true; $('no-photos').hidden = true; } });
+  map.on('error', e => { if (PHOTOS.includes(e.sourceId)) { if (e.sourceId === 'aerial-far' && aerial && !arrived) $('no-photos').hidden = false; } else console.error(e.error); });
   mapReady = true;
   dispatchEvent(new Event('openmap:drawn'));
   if (selected) mark(selected, true);
@@ -433,6 +462,45 @@ async function startMap() {
     const zoom = await map.getSource('places').getClusterExpansionZoom(f.properties.cluster_id);
     map.easeTo({ center: f.geometry.coordinates, zoom: Math.max(zoom, map.getZoom() + 1.5), duration: calm.matches ? 0 : 600 });
   });
+}
+
+/* The aerial photos go under the names and the pins. `far` is a finished set of tiles that stops at zoom 16;
+   `near` is drawn on request from sharper and newer originals. That service turns away automated browsers, so test with a stand-in. They are fetched only once someone turns them on. */
+const USGS = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}';
+const NAIP = 'https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&bandIds=0,1,2&f=image';
+const PHOTOS = ['aerial-far', 'aerial-near', 'aerial-state'];
+const plain = {};
+function setAerial(to) {
+  aerial = to;
+  if (to && !map.getSource('aerial-far')) {
+    const under = 'street-name';
+    map.addSource('aerial-far', { type: 'raster', tiles: [USGS], tileSize: 256, maxzoom: 16, attribution: 'Aerial photos: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS</a>, USDA' });
+    map.addSource('aerial-near', { type: 'raster', tiles: [NAIP], tileSize: 512, minzoom: 13, maxzoom: 18 });
+    map.addLayer({ id: 'aerial-far', type: 'raster', source: 'aerial-far' }, under);
+    map.addLayer({ id: 'aerial-near', type: 'raster', source: 'aerial-near', minzoom: 13 }, under);
+    map.addLayer({ id: 'aerial-state', type: 'line', source: 'base', 'source-layer': 'boundary', filter: ['!=', ['get', 'kind'], 'county'], paint: { 'line-color': '#F7F7F2', 'line-width': 1.4 } }, under);
+  }
+  if (map.getLayer('aerial-far')) for (const id of PHOTOS) map.setLayoutProperty(id, 'visibility', to ? 'visible' : 'none');
+  /* names in white, so they stand out from the photos */
+  for (const id of ['street-name', 'water-name', 'city-name', 'place-name']) {
+    plain[id] ??= ['text-color', 'text-halo-color'].map(k => map.getPaintProperty(id, k));
+    map.setPaintProperty(id, 'text-color', to ? '#fff' : plain[id][0]);
+    map.setPaintProperty(id, 'text-halo-color', to ? '#182523' : plain[id][1]);
+  }
+  for (const b of document.querySelectorAll('.view button')) b.setAttribute('aria-pressed', (b.value === 'aerial') === to);
+  $('no-photos').hidden = true;
+}
+class ViewSwitch {
+  onAdd() {
+    const box = this.box = document.createElement('div');
+    box.className = 'maplibregl-ctrl view';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Map view');
+    box.innerHTML = '<button type="button" value="map" aria-pressed="true">Map</button><button type="button" value="aerial" aria-pressed="false">Aerial</button><p id="no-photos" role="status" hidden>The photos aren’t loading right now.</p>';
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAerial(b.value === 'aerial'); });
+    return box;
+  }
+  onRemove() { this.box.remove(); }
 }
 
 /* ---------- start ---------- */
@@ -489,10 +557,14 @@ function contribute(rows, items) {
 /* What community.js may use. */
 const api = window.OpenMap = { LAYERS, STATES, svg, esc, fold, count, select, refresh, get map() { return mapReady ? map : null; }, get selected() { return selected; }, get places() { return places; }, get references() { return references; }, placing: null };
 
-Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv')]).then(([checked, sheet, unpinned, sent]) => {
+/* news.json is written by the build: the OpenNews briefs about each place. The map works without it, and without the pictures. */
+const extra = file => fetch(file + VERSION).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv'), extra('news.json'), extra('aerial/aerial.json')]).then(([checked, sheet, unpinned, sent, told, pictures]) => {
+  news = told;
+  sites = pictures;
   const known = new Set(unpinned.map(p => p.id));
   places = contribute(sent.filter(r => !known.has(r.id)), [
-    ...checked.map(p => { const layer = CHECKED_LAYERS[p.layer] || p.layer; return { ...p, layer, layers: [layer], tags: [], kind: TYPES[p.type] || p.type, state: 'WA', website: '' }; }),
+    ...checked.map(p => { const layer = CHECKED_LAYERS[p.layer] || p.layer; return { ...p, layer, layers: [layer], tags: [], kind: TYPES[p.type] || p.type, state: p.state || 'WA', website: '' }; }),
     ...sheet.map(p => ({ ...p, ...sorted(p), kind: p.type, listing: p.source.startsWith('Overture'), source_name: isWeb(p.source) ? new URL(p.source).hostname : p.source,
       source_url: p.source.startsWith('Overture') ? 'NOTICES.txt' : p.source }))
   ]).map(p => ({ ...p, lat: +p.lat, lon: +p.lon, text: words(p, p.kind, p.mix, p.note, p.lowcarbon) }));

@@ -20,5 +20,13 @@ Base map (basemap.pmtiles)
   Overture Maps Foundation, and OpenStreetMap contributors
   under the Open Database License: https://www.openstreetmap.org/copyright
 
+Aerial photos (aerial/, and the map's Aerial view)
+  U.S. Geological Survey, The National Map, and the U.S. Department of Agriculture,
+  National Agriculture Imagery Program. Public domain.
+  The pictures in aerial/ were cut from the copy kept by Microsoft Planetary Computer.
+  Map services courtesy of the U.S. Geological Survey, and of the USDA and the U.S. Forest Service
+  through GeoPlatform.gov.
+  https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map
+
 Software (vendor/)
   MapLibre GL JS and PMTiles, both BSD-3-Clause.

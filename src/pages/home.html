@@ -4,7 +4,7 @@ section: "home"
 fullTitle: "OpenBatch | Bringing new concrete materials to the jobsite"
 description: "OpenBatch is a proving ground for sustainable concrete mixes. We help take them from the lab to a mock-up to a full pour, and publish what happens."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "field-photos/job.js", "yard/load.js", "journey-scene/scene.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "field-photos/job.js", "yard/load.js", "journey-scene/scene.js", "opennews/ticker/scrolling-content.min.js", "opennews/ticker.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
@@ -37,6 +37,8 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
   </nav>
  </div>
 </section>
+
+{% include "opennews-tape.njk" %}
 
 {# The idea OpenBatch is built on: a mix goes up in steps. The bench and drum photographs are from the Point Edwards film. #}
 <section class="band mv" id="on-site" aria-labelledby="h-mv">
@@ -121,7 +123,8 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
      </div>
      <div role="group" class="typed" aria-labelledby="obfG3" hidden><b id="obfG3">Your work</b>
       <a role="option" tabindex="-1" id="obf-city-or-owner" href="/start/#owners" data-k="city cities owner owners agency agencies developer public works municipal">City or owner</a>
-      <a role="option" tabindex="-1" id="obf-engineer-or-specifier" href="/start/#engineers" data-k="engineer engineers specifier specifiers architect designer">Engineer or specifier</a>
+      <a role="option" tabindex="-1" id="obf-architect" href="/start/#architects" data-k="architect architects architecture designer design firm">Architect</a>
+      <a role="option" tabindex="-1" id="obf-engineer-or-specifier" href="/start/#engineers" data-k="engineer engineers specifier specifiers designer">Engineer or specifier</a>
       <a role="option" tabindex="-1" id="obf-producer" href="/start/#producers" data-k="producer producers ready mix supplier plant operator">Producer</a>
       <a role="option" tabindex="-1" id="obf-finisher-or-contractor" href="/start/#finishers" data-k="finisher finishers cement mason masons contractor contractors crew foreman">Finisher or contractor</a>
       <a role="option" tabindex="-1" id="obf-researcher" href="/start/#researchers" data-k="researcher researchers university laboratory lab student professor">Researcher or laboratory</a>

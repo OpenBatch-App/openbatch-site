@@ -37,6 +37,11 @@ test('editions are listed as written, never updated', () => {
 test('a program is looked for only when it’s selected', () => {
   assert.ok(ids('Concrete.', { programs: ['envision'] }).includes('f-envision')); assert.ok(!ids('Concrete.').some(i => /^f-/.test(i))); assert.ok(!ids('Envision v3 credit CR1.1', { programs: ['envision'] }).includes('f-envision'));
 });
+test('Architecture 2030 is a voluntary goal the project adopts, with its baseline left open', () => {
+  assert.ok(ids('Concrete.', { programs: ['arch2030'] }).includes('f-arch2030')); assert.ok(!ids('Goal: Architecture 2030 challenge.', { programs: ['arch2030'] }).includes('f-arch2030'));
+  const t = all({ goal2030: true }); assert.match(t, /voluntary embodied carbon challenge/); assert.match(t, /\[baseline and its date\]/); assert.doesNotMatch(all({}), /2030/);
+  assert.equal(D.draft({ ...base, goal2030: true }).todo.filter(x => /Architecture 2030 goal/.test(x.what)).length, 2);
+});
 test('missing items are listed only for a long enough text', () => {
   assert.equal(R.review('Concrete.').found.length, 0); assert.equal(R.review('Concrete work here. '.repeat(100)).found.length, R.MISSING.length);
 });
@@ -84,7 +89,7 @@ test('F3 limits appear only for ACI 318-19 with deicing salt', () => {
 });
 test('the draft passes its own checker, whatever is chosen', () => {
   for (const kind of ['building', 'paving']) for (const carbon of ['epd', 'budget', 'class']) {
-    const t = all({ kind, carbon, newer: true, trial: true, onsite: true, shrink: true, classes: [K({ f: 'F2', s: 'S3', w: 'W2', c: 'C2', age: 56 })] }), c = R.review(t).found.filter(f => !['age', 'early'].includes(f.id));
+    const t = all({ kind, carbon, goal2030: true, newer: true, trial: true, onsite: true, shrink: true, classes: [K({ f: 'F2', s: 'S3', w: 'W2', c: 'C2', age: 56 })] }), c = R.review(t).found.filter(f => !['age', 'early'].includes(f.id));
     assert.deepEqual(c.map(f => [f.id, f.hits]), []); assert.doesNotMatch(t, /undefined|NaN|null/);
   }
 });

@@ -121,6 +121,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
    <fieldset class="form">
     <legend>3. The goals</legend>
     <label class="full">Carbon footprint<select id="os-carbon"><option value="epd">Ask for an EPD for each mix, with no limit</option><option value="budget">Set one carbon budget for all the concrete</option><option value="class">Set a carbon limit for each class</option></select></label>
+    <label class="full ot-ok"><input type="checkbox" id="os-goal2030"><span>Add <a href="#carbon-goal">Architecture 2030’s embodied carbon challenge</a> as a voluntary project goal.</span></label>
     <label class="full ot-ok"><input type="checkbox" id="os-newer"><span>Let suppliers propose newer cements and SCMs, and say what they must show.</span></label>
     <label class="full ot-ok"><input type="checkbox" id="os-trial"><span>Ask for a trial placement before the first pour.</span></label>
     <label class="full ot-ok"><input type="checkbox" id="os-onsite"><span>Allow concrete made at the project site as well as at a plant.</span></label>
@@ -147,6 +148,9 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
    <li class="gi-card"><h3>Architect</h3><p>Keeps the documents together.</p><ul><li>The finish, color and mockups</li><li>Sections that agree with each other</li><li>Submittals, and who reviews them</li><li>Up-to-date standards and dates</li></ul></li>
    <li class="gi-card"><h3>Engineer</h3><p>Sets what the concrete must do.</p><ul><li>Strength, and the age it’s needed by</li><li>Exposure classes for each use</li><li>Carbon limits a local mix can meet</li><li>What proof a new material needs</li></ul></li>
   </ul>
+  <div class="os-goal" id="carbon-goal"><div><h3>Looking for a carbon goal?</h3><p>Architecture 2030 publishes a voluntary challenge that a project can choose. It sets steps for embodied carbon, measured against the industry average.</p><p class="os-goal-l"><a href="#project">Add it to a draft specification</a><a href="https://www.architecture2030.org/2030_challenges/embodied/">Read the challenge</a></p></div>
+   <div class="os-goal-c"><p class="os-goal-k">Embodied carbon allowed at each step</p>{% goalChart %}<dl><div><dt>Industry average</dt><dd>Your baseline</dd></div><div><dt>From 2025</dt><dd><span>45% lower,</span> <span>or better</span></dd></div><div><dt>From 2030</dt><dd><span>65% lower,</span> <span>or better</span></dd></div><div><dt>By 2040</dt><dd>Zero</dd></div></dl></div>
+   <p class="os-goal-n">These are Architecture 2030’s targets for whole buildings and infrastructure, not OpenBatch results. Choose the baseline and its date with your engineer, and ask local producers what they can supply.</p></div>
   <p class="tlink">Call two or three local producers before you issue it. They know which cements are in their silos. <a href="/map/">Find one on OpenMap →</a></p>
  </div>
 </section>
