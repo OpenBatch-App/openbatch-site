@@ -14,3 +14,18 @@
   $('onClear').addEventListener('click', () => { find.value = desk.value = region.value = ''; draw(); find.focus() });
   $('onTools').hidden = false; draw();
 })();
+/* Breaking news: each story shows for four hours from the time its source announced it, then leaves by itself. */
+(() => {
+  const box = document.getElementById('onBreak');
+  if (!box) return;
+  const tick = () => {
+    let any = false;
+    for (const a of box.querySelectorAll('[data-announced]')) {
+      const min = Math.floor((Date.now() - new Date(a.dataset.announced)) / 60000), h = Math.floor(min / 60), m = min % 60, on = min >= 0 && min < 240;
+      a.hidden = !on; any ||= on;
+      if (on) a.querySelector('.on-ago span').textContent = min < 1 ? 'Announced just now' : `Announced ${[h && `${h} hour${h > 1 ? 's' : ''}`, m && `${m} minute${m > 1 ? 's' : ''}`].filter(Boolean).join(' ')} ago`;
+    }
+    box.hidden = !any;
+  };
+  tick(); setInterval(tick, 30000);
+})();

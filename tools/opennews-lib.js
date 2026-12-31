@@ -4,7 +4,7 @@ const DESKS = { cement: 'Cement and manufacturing', readymix: 'Ready-mix and pre
 const REGIONS = { northwest: 'Pacific Northwest', us: 'United States', world: 'International' };
 /* what a source is, in the words a reader sees */
 const KINDS = { official: 'Official record', research: 'Research report', company: 'Company announcement', association: 'Association announcement', university: 'University announcement', reporting: 'Independent reporting', openbatch: 'From OpenBatch' };
-const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'sources', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
 const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
 const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
 const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
@@ -12,6 +12,9 @@ const isTime = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|
 const day = s => s.length === 7 ? new Date(s + '-15T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' }) : new Date(s.length === 10 ? s + 'T12:00Z' : s).toLocaleDateString('en-US', { timeZone: s.length === 10 ? 'UTC' : 'America/Los_Angeles', month: 'long', day: 'numeric', year: 'numeric' });
 /* a headline as HTML, with "ready-mix" kept on one line */
 const headline = s => s.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`).replace(/ready-mix/gi, '<span class="keep">$&</span>');
+/* a story counts as breaking for four hours from the time its source announced it */
+const BREAKING = 4 * 3600e3;
+const numbers = s => String(s).match(/\d+(?:[.,]\d+)*/g) || [];
 const web = u => { try { return new URL(u).protocol === 'https:' } catch { return false } };
 
 /* drafts: true reads a private file of drafts for a preview; publishing never does */
@@ -46,6 +49,17 @@ function problems(list, { drafts = false, now = new Date() } = {}) {
       if (!c.title || !c.unit || !c.source || bars.length < 2 || bars.some(b => !b.label || !b.text || !(b.value > 0))) say('has a chart without a title, unit, source or two bars above zero');
       if (new Set(bars.map(b => b.label)).size !== bars.length) say('has two chart bars with one label');
     }
+    if (a.announced !== undefined) {
+      if (!isTime(a.announced)) say('needs "announced" as a full time with its zone, like 2027-01-05T09:30:00-08:00');
+      else if (new Date(a.announced) > now) say('was announced in the future');
+      else if (!drafts && Math.abs(new Date(a.announced) - new Date(a.date + 'T12:00Z')) > 36 * 3600e3) say('has an announced time that doesn’t match its date');
+    }
+    const said = new Set(numbers([a.title, a.summary, a.happened, a.matters].join(' ')));
+    for (const t of a.tape || []) { /* the ticker repeats figures from the brief and never adds one */
+      if (!t.label || !t.value || Object.keys(t).some(k => !['label', 'value', 'change', 'way', 'until'].includes(k)) || (t.way && !['up', 'down'].includes(t.way))) say('has a ticker line without a label and value, or with a field that isn’t allowed');
+      for (const n of numbers(`${t.label} ${t.value} ${t.change || ''}`)) if (!said.has(n)) say(`has a ticker figure that isn't in the brief: ${n}`);
+      if (t.until && !isDay(t.until)) say('has a ticker line with a wrong end date');
+    }
     /* our own news is never dressed as outside coverage */
     if ((a.desk === 'openbatch') !== src.some(s => s.kind === 'openbatch')) say('is about OpenBatch: use the subject and a source kind of "openbatch", together');
     for (const r of a.related || []) if (!r.name || !/^\/([a-z0-9-]+\/)*(#[\w-]+)?$/.test(r.url || '')) say('has a related link that is not one of our pages');
@@ -59,13 +73,16 @@ function problems(list, { drafts = false, now = new Date() } = {}) {
   return bad;
 }
 
-function view(list, { drafts = false } = {}) {
+function view(list, { drafts = false, now = new Date() } = {}) {
   const all = list.map(a => ({
     ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, deskName: DESKS[a.desk], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
     publishedDay: a.published ? day(a.published) : '', updatedDay: a.updated ? day(a.updated) : '', rssDate: a.published ? new Date(a.published).toUTCString() : '',
     sources: a.sources.map(s => ({ ...s, kindName: KINDS[s.kind], day: s.published ? day(s.published) : 'No date given', checkedDay: day(s.checked) }))
   })).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   const used = (names, has) => Object.entries(names).filter(([k]) => all.some(a => has(a, k)));
-  return { all, lead: all[0] || null, front: all.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
+  /* breaking stories get their own place at the top, so they aren't repeated as the lead */
+  const breaking = all.filter(a => a.announced && now - new Date(a.announced) < BREAKING), top = all.filter(a => !breaking.includes(a));
+  const tape = all.flatMap(a => (a.tape || []).map(t => ({ ...t, url: a.url }))).slice(0, 12);
+  return { all, breaking, tape, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
 }
-module.exports = { problems, view, DESKS, REGIONS, KINDS };
+module.exports = { problems, view, BREAKING, DESKS, REGIONS, KINDS };
