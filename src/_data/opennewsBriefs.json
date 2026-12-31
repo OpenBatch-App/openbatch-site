@@ -400,5 +400,180 @@
    "at": "2026-12-31T13:27:24-08:00"
   },
   "published": "2026-12-31T13:35:00-08:00"
+ },
+ {
+  "id": "ON-2026-009",
+  "slug": "wildlife-crossing-lower-carbon-concrete",
+  "title": "The world’s largest wildlife crossing opens, built with lower-carbon concrete",
+  "summary": "First-phase concrete for the bridge over US 101 used limestone cement and came in 23% below regional carbon benchmarks, its industry association says.",
+  "desk": "carbon",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-03",
+  "happened": "California opened the Wallis Annenberg Wildlife Crossing in Agoura Hills, a planted bridge that carries animals over US 101. The first phase used more than 5,700 cubic yards of concrete and 82 girders. National Ready Mixed Concrete supplied mixes made with portland limestone cement, known as Type IL. CalCIMA, the state’s concrete and materials association, reports 23% less embodied carbon than regional benchmarks.",
+  "matters": "This is a state highway structure, not a test slab. Type IL is already sold by many cement plants, so a similar mix is within reach of other bridge jobs. The saving came from an ordinary product and a mix designed around it.",
+  "unknown": "The 23% figure comes from the supplier’s association. The article doesn’t give the mix designs or strengths, or say whether the figure covers the second phase.",
+  "watch": "Whether Caltrans publishes product declarations for the concrete, and how the planted deck performs over the years.",
+  "sources": [
+   {
+    "publisher": "Office of the Governor of California",
+    "title": "California opens world’s largest wildlife crossing",
+    "url": "https://www.gov.ca.gov/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster",
+    "kind": "official",
+    "published": "2026-12-03",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "CalCIMA",
+    "title": "Low-carbon concrete, wildlife habitat come together in the Wallis Annenberg Wildlife Crossing",
+    "url": "https://calcima.org/news/739961/Low-carbon-concrete-wildlife-habitat-come-together-in-the-Wallis-Annenberg-Wildlife-Crossing.htm",
+    "kind": "association",
+    "published": "2026-12-03",
+    "checked": "2026-12-31"
+   }
+  ],
+  "map": [
+   "annenberg-crossing"
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T14:45:23-08:00"
+  },
+  "published": "2026-12-31T14:50:00-08:00"
+ },
+ {
+  "id": "ON-2026-010",
+  "slug": "san-francisco-low-carbon-concrete-park",
+  "title": "San Francisco starts reopening its first low-carbon concrete park",
+  "summary": "The city estimates 20 to 30% less carbon at the five-block Buchanan Street Mall, and says it will measure the result.",
+  "desk": "carbon",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-23",
+  "happened": "Fences are coming down at the Buchanan Street Mall, a five-block park in San Francisco’s Western Addition. The city used concrete with part of the cement replaced by materials such as fly ash or slag in retaining walls, ramps and stairs, and pervious concrete in the paths. Public Works estimates 20 to 30% less carbon than a conventional build. Crews are now replacing a few sections of the pervious paths and surfacing so stormwater can drain. A ribbon cutting is planned for January.",
+  "matters": "Walls, ramps, stairs and paths are everyday city work. If the measured numbers hold up, the same approach can move to other parks. The pervious repairs are a reminder that drainage depends on placement as much as on the mix.",
+  "unknown": "The city hasn’t published the measured carbon results, the mix designs or strengths. Its update doesn’t say why the pervious sections need replacing.",
+  "watch": "The city’s measured carbon numbers, and how the replaced sections drain this winter.",
+  "sources": [
+   {
+    "publisher": "San Francisco Recreation and Parks",
+    "title": "Buchanan Street Mall construction update",
+    "url": "https://recpark.sf.gov/m/newsflash/Home/Detail/3222",
+    "kind": "official",
+    "published": "2026-12-23",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "San Francisco Public Works",
+    "title": "Post on the Buchanan Street Mall concrete pours",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7472760155688882176",
+    "kind": "official",
+    "published": "2026-06-16",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "CBS News Bay Area",
+    "title": "San Francisco artist’s work explores city’s relationship with concrete",
+    "url": "https://www.cbsnews.com/sanfrancisco/news/san-francisco-artist-alicia-escott-concrete-project-earth",
+    "kind": "reporting",
+    "published": "2026-11-12",
+    "checked": "2026-12-31"
+   }
+  ],
+  "map": [
+   "buchanan-street-mall"
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T14:45:23-08:00"
+  },
+  "published": "2026-12-31T14:50:00-08:00"
+ },
+ {
+  "id": "ON-2026-011",
+  "slug": "sweetcrete-sugar-beet-concrete-idaho",
+  "title": "Idaho tests concrete made with sugar beet leftovers under real trucks",
+  "summary": "Idaho State University’s Sweetcrete is now in a truck pad in Burley and in pavers and a table in Pocatello.",
+  "desk": "research",
+  "regions": [
+   "northwest",
+   "us"
+  ],
+  "date": "2026-10-19",
+  "happened": "Idaho State University students built a picnic table and about 350 pavers from Sweetcrete, a mix that replaces 25% of the cement with calcium carbonate left over from refining sugar beets. Earlier this year a crew placed 21.5 cubic yards of Sweetcrete at a Kloepfer Inc. facility in Burley. That pad is 9 by 71 feet and 8 inches thick, and semi-trucks drive over it.",
+  "matters": "The byproduct comes from a sugar plant in Paul, Idaho, near the Burley site. A local material that takes the place of cement can cut carbon and hauling together, and a working truck pad tests it harder than a lab can.",
+  "unknown": "The university says Sweetcrete is cheaper and as strong as conventional concrete, but these reports give no strength results, cost figures or measured carbon savings.",
+  "watch": "How the pavers come through Pocatello’s winters, and the data from the Burley pad.",
+  "sources": [
+   {
+    "publisher": "Idaho State University",
+    "title": "ISU students build picnic table, install pavers made of Sweetcrete",
+    "url": "https://www.isu.edu/news/2026-fall/concrete-learning-isu-students-build-picnic-table-install-pavers-made-of-sweetcrete.html",
+    "kind": "university",
+    "published": "2026-10-19",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Idaho State University",
+    "title": "From byproduct to breakthrough: ISU’s Sweetcrete hits the field",
+    "url": "https://www.isu.edu/news/2026-spring/from-byproduct-to-breakthrough-isus-sweetcrete-hits-the-field.html",
+    "kind": "university",
+    "published": "2026-04-27",
+    "checked": "2026-12-31"
+   }
+  ],
+  "map": [
+   "sweetcrete-burley",
+   "sweetcrete-pocatello"
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T14:45:23-08:00"
+  },
+  "published": "2026-12-31T14:50:00-08:00"
+ },
+ {
+  "id": "ON-2026-012",
+  "slug": "san-diego-living-shoreline-concrete",
+  "title": "San Diego swaps shoreline rock for concrete tide pools at two sites",
+  "summary": "After a 2021 pilot drew more than 60 marine species, the Port of San Diego awarded $2.9 million to install more.",
+  "desk": "materials",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-09-09",
+  "happened": "The Port of San Diego is replacing rock with interlocking concrete tide pool units along Harbor Island and the Sweetwater Channel in Chula Vista. A Coast Guard notice listed in-water work from July 15 to September 30 at Harbor Island and from August 24 to November 25 at Sweetwater. The Port awarded a $2.9 million installation contract in March. It says a 160-foot pilot from 2021 stayed sound and now supports more than 60 marine species.",
+  "matters": "Here sustainability means habitat. The units protect the shore as rock does, and their shape, surface and mix are designed for sea life. It’s a use for precast concrete that ports and waterfront cities can study.",
+  "unknown": "We found no notice yet that either site is finished. The Port’s announcement gives no carbon figure for the units.",
+  "watch": "A completion notice from the Port, and its first species counts at the new sites.",
+  "sources": [
+   {
+    "publisher": "US Coast Guard Navigation Center",
+    "title": "Local notice to mariners, District 11, week 36",
+    "url": "https://navcen.uscg.gov/sites/default/files/pdf/lnms/lnm11362026.pdf",
+    "kind": "official",
+    "published": "2026-09-09",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Port of San Diego",
+    "title": "Port of San Diego expands habitat-friendly shoreline projects",
+    "url": "https://www.portofsandiego.org/press-releases/general-press-releases/port-san-diego-expands-habitat-friendly-shoreline-projects",
+    "kind": "official",
+    "published": "2026-03-23",
+    "checked": "2026-12-31"
+   }
+  ],
+  "map": [
+   "harbor-island-shoreline",
+   "sweetwater-shoreline"
+  ],
+  "approved": {
+   "by": "Kevin Vaughn",
+   "at": "2026-12-31T14:45:23-08:00"
+  },
+  "published": "2026-12-31T14:50:00-08:00"
  }
 ]

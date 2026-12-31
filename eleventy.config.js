@@ -5,6 +5,7 @@ const prerender = require('./tools/prerender.js');
 const siteMenu = require('./tools/site-menu.js');
 const sectionRow = require('./tools/section-row.js');
 const { shareAll } = require('./tools/opennews-art.js');
+const { onMap } = require('./tools/opennews-lib.js');
 const inquiry = require('./src/_data/inquiry.json');
 
 /* folders and files served exactly as they are in the repository */
@@ -27,10 +28,14 @@ module.exports = config => {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;
   });
   /* The map's script and data get an address that changes with their contents, so a browser never runs a saved old one with the new page. */
-  config.on('eleventy.after', ({ dir }) => {
+  config.on('eleventy.after', async ({ dir }) => {
     const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
     for (const f of ['map.js', 'community.js', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
     hash.update(fs.readFileSync('src/js/form.js'));
+    /* the OpenNews briefs about each project, so the map can link to them */
+    const news = JSON.stringify(onMap((await require('./src/_data/opennews.js')()).all));
+    fs.writeFileSync(`${dir.output}/map/news.json`, news);
+    hash.update(news);
     let html = fs.readFileSync('map/index.html', 'utf8');
     const v = hash.digest('hex').slice(0, 10), swap = (tag, to) => { if (!html.includes(tag)) throw new Error(`map/index.html no longer has ${tag}, which the build fills in`); html = html.replace(tag, to) };
     for (const f of ['/assets/form.js', 'community.js', 'map.js']) swap(`<script src="${f}">`, `<script src="${f}?v=${v}">`);
