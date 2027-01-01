@@ -163,30 +163,46 @@ B. Discharge concrete within 90 minutes of batching.`;
   addEventListener('beforeunload', e => { if (now1 && !now1.saved) e.preventDefault(); });
 
   /* ---------- the builder ---------- */
-  const build = $('osBuild'), list = $('osClasses');
+  const build = $('osBuild'), list = $('osClasses'), parts = $('osParts');
   const pick = (label, key, options, value) => { const l = el('label', '', label), s = el('select'); s.dataset.k = key; for (const [v, t] of options) { const o = el('option', '', t); o.value = v; s.append(o); } s.value = value; l.append(s); return l; };
   const type = (label, key, value, more = {}) => { const l = el('label', '', label), i = el('input'); i.dataset.k = key; Object.assign(i, more); i.value = value; l.append(i); return l; };
   const open = o => [['', 'Not decided yet'], ...o];
-  const number = () => [...list.children].forEach((c, i) => { c.querySelector('h3').textContent = `Class ${String.fromCharCode(65 + i)}`; const b = c.querySelector('.os-x'); b.hidden = list.children.length === 1; b.setAttribute('aria-label', `Remove Class ${String.fromCharCode(65 + i)}`); });
-  const add = name => {
-    if (list.children.length > 15) return null;
-    const c = el('div', 'os-class'), top = el('div', 'os-ct'), x = el('button', 'os-x', 'Remove'), g = el('div', 'form'); x.type = 'button';
-    x.addEventListener('click', () => { const next = c.nextElementSibling || c.previousElementSibling; c.remove(); number(); show(); next.querySelector('input').focus(); });
-    top.append(el('h3'), x);
-    g.append(type('Where it’s used', 'name', name === 'Something else' ? '' : name, { maxLength: 60 }), type('Strength, psi', 'psi', '', { type: 'number', min: 1000, step: 100, inputMode: 'numeric' }),
+  const PARTS = { building: ['Footings', 'Walls', 'Columns', 'Interior slab', 'Elevated slab', 'Exterior slab'], paving: ['Roadway', 'Parking area', 'Walks', 'Curbs'] };
+  const kind = () => build.elements.kind.value, cards = () => [...list.children], letter = i => String.fromCharCode(65 + i);
+  /* a part that's taken out is kept aside, so choosing it again brings its answers back */
+  const aside = new Map();
+  const card1 = name => {
+    const other = !name, c = el('div', 'os-class'), top = el('div', 'os-ct'), x = el('button', 'os-x', 'Remove'), h = el('h4'), fold = el('details', 'os-eng'), sum = el('summary'), left = el('span', 'os-chip2'), g = el('div', 'form'); x.type = 'button'; c.dataset.part = name || '';
+    const use = type('Where it’s used', 'name', name || '', { maxLength: 60 });
+    x.addEventListener('click', () => { const next = c.nextElementSibling || c.previousElementSibling; take(c); show(); (next ? next.querySelector('.os-x') : parts.querySelector('button')).focus(); });
+    top.append(h, x); sum.append(el('b', '', 'Strength and exposure'), el('span', 'os-hint', 'For your engineer. Leave blank what isn’t decided.'), left);
+    if (!other) g.append(use);
+    g.append(type('Strength, psi', 'psi', '', { type: 'number', min: 1000, step: 100, inputMode: 'numeric' }),
       pick('Strength needed by', 'age', open([['3', '3 days'], ['7', '7 days'], ['28', '28 days'], ['56', '56 days'], ['90', '90 days']]), ''), pick('Largest aggregate', 'agg', open(['3/8', '1/2', '3/4', '1', '1-1/2'].map(v => [v, `${v} in.`])), ''),
       pick('Freezing', 'f', open(OPTIONS.f), ''), pick('Sulfate in soil or water', 's', open(OPTIONS.s), ''), pick('Contact with water', 'w', open(OPTIONS.w), ''), pick('Corrosion of steel', 'c', open(OPTIONS.c), ''),
       pick('Steel in the concrete', 'steel', open([['rebar', 'Reinforcing steel'], ['pre', 'Prestressed or post-tensioned'], ['none', 'None']]), ''));
-    c.append(top, g); list.append(c); number(); return c;
+    fold.append(sum, g); c.append(top); if (other) { const f = el('div', 'form os-use'); f.append(use); c.append(f); } c.append(fold);
+    c.label = i => { const t = use.lastChild.value.trim() || 'Another use', n = [...g.querySelectorAll('[data-k]:not([data-k=name])')].filter(f => f.value).length; h.textContent = `Class ${letter(i)}. ${t}`; x.setAttribute('aria-label', `Remove ${t}`); left.textContent = n ? `${n} of 8 answered` : 'Not answered yet'; left.dataset.c = n ? 'some' : 'pending'; };
+    return c;
   };
-  const state = () => ({ project: $('os-project').value, kind: $('os-kind').value, code: $('os-code').value || '19', codeSure: !!$('os-code').value, carbon: $('os-carbon').value,
+  const take = c => { if (c.dataset.part) aside.set(c.dataset.part, c); c.remove(); };
+  const add = name => { if (list.children.length > 15) { $('osSaid').textContent = 'A draft holds up to 16 classes.'; return null; } const c = aside.get(name) || card1(name); aside.delete(name); list.append(c); return c; };
+  const chips = () => {
+    parts.replaceChildren(...(PARTS[kind()] || []).map(n => { const b = el('button', 'os-chip', n); b.type = 'button'; b.dataset.add = n; b.addEventListener('click', () => { const c = cards().find(y => y.dataset.part === n); if (c) take(c); else add(n); show(); }); return b; }));
+    const o = el('button', 'os-chip', 'Something else'); o.type = 'button'; o.dataset.add = ''; o.addEventListener('click', () => { const c = add(''); show(); if (c) c.querySelector('input').focus(); }); parts.append(o);
+  };
+  const state = () => ({ project: $('os-project').value, kind: kind(), code: $('os-code').value || '19', codeSure: !!$('os-code').value, carbon: build.elements.carbon.value,
     goal2030: $('os-goal2030').checked, newer: $('os-newer').checked, trial: $('os-trial').checked, onsite: $('os-onsite').checked, shrink: $('os-shrink').checked,
-    classes: [...list.children].map(c => Object.fromEntries([...c.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value]))) });
+    classes: cards().map(c => Object.fromEntries([...c.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value]))) });
   /* anything still in [brackets] is marked, so it can't be missed */
   const marked = (e, t) => { t.split(/(\[[^\]]*\])/).forEach(x => e.append(x[0] === '[' ? el('mark', '', x) : x)); return e; };
-  let now;
+  let now, whose = '';
   const show = () => {
-    now = draft(state()); $('osName').textContent = `Section ${now.number}`; $('osSaid').textContent = '';
+    const begun = !!kind(), ready = begun && list.children.length > 0;
+    $('osWhere').hidden = !begun; $('osExtra').hidden = $('osOut').hidden = !ready; $('osEgRow').hidden = begun;
+    cards().forEach((c, i) => c.label(i)); parts.querySelectorAll('[data-add]').forEach(b => { if (b.dataset.add) b.setAttribute('aria-pressed', String(cards().some(c => c.dataset.part === b.dataset.add))); });
+    if (!ready) return;
+    now = draft(state()); $('osName').textContent = `Section ${now.number}, ${now.title.toLowerCase().replace(/(^|[ -])(?!in\b)[a-z]/g, x => x.toUpperCase())}`; $('osFor').textContent = now.project || 'Your draft'; $('osSaid').textContent = '';
     const paper = $('osDraft'); paper.replaceChildren(el('p', 'os-t', `SECTION ${now.number} – ${now.title}`));
     if (now.project) paper.append(el('p', '', `Project: ${now.project}`));
     for (const b of now.blocks) {
@@ -196,13 +212,34 @@ B. Discharge concrete within 90 minutes of batching.`;
         b.rows.forEach(cells => { const tr = el('tr'); cells.forEach(x => tr.append(marked(el('td'), x))); body.append(tr); }); t.append(h, body); w.append(t); paper.append(w);
       } else paper.append(marked(el('p', 'os-' + b.type), b.text));
     }
-    const n = now.todo.length; $('osCount').textContent = `${n} ${n === 1 ? 'item' : 'items'}. The list goes at the top of your Word file.`;
-    $('osTodo').replaceChildren(...Object.keys(WHO).flatMap(w => { const mine = now.todo.filter(t => t.who === w); if (!mine.length) return []; const ul = el('ul'); mine.forEach(t => ul.append(el('li', '', t.what))); return [el('h4', '', WHO[w]), ul]; }));
+    const n = now.todo.length; $('osCount').textContent = `${P.plural(n, 'item', 'items')} still to decide. The list goes at the top of your Word file.`;
+    if (whose && !now.todo.some(t => t.who === whose)) whose = '';
+    $('osWho').replaceChildren(...Object.keys(WHO).flatMap(w => { const m = now.todo.filter(t => t.who === w).length; if (!m) return []; const x = el('button', 'os-tile'); x.type = 'button'; x.dataset.w = w; x.append(el('b', '', m), el('span', '', `for the ${WHO[w].toLowerCase()}`)); x.addEventListener('click', () => { whose = whose === w ? '' : w; who(); }); return [x]; })); who();
   };
-  build.addEventListener('input', show); build.addEventListener('submit', e => e.preventDefault());
-  build.addEventListener('reset', () => setTimeout(() => { list.replaceChildren(); add('Footings'); show(); }, 0));
-  build.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { const c = add(b.dataset.add); if (!c) { $('osSaid').textContent = 'A draft holds up to 16 classes.'; return; } show(); c.querySelector('input').focus(); }));
+  const who = () => {
+    for (const x of $('osWho').children) x.setAttribute('aria-pressed', String(x.dataset.w === whose));
+    $('osTodo').replaceChildren(...Object.keys(WHO).filter(w => !whose || w === whose).flatMap(w => { const mine = now.todo.filter(t => t.who === w); if (!mine.length) return []; const ul = el('ul'); mine.forEach(t => ul.append(el('li', '', t.what))); return [el('h5', '', WHO[w]), ul]; }));
+  };
+  build.addEventListener('input', e => { if (e.target.name === 'kind') { const mine = PARTS[kind()]; cards().filter(c => c.dataset.part && !mine.includes(c.dataset.part)).forEach(take); chips(); } show(); }); build.addEventListener('submit', e => e.preventDefault());
+  const clear = () => { build.reset(); list.replaceChildren(); aside.clear(); whose = ''; chips(); show(); };
+  $('osAgain').addEventListener('click', () => { clear(); $('osBuild').scrollIntoView({ block: 'center' }); build.elements.kind[0].focus({ preventScroll: true }); });
+  /* an invented project, filled in the way an engineer might */
+  $('osEg').addEventListener('click', () => {
+    clear(); build.elements.kind.value = 'building'; chips(); $('os-project').value = 'Example project (invented)'; $('os-code').value = '19'; $('os-newer').checked = true;
+    for (const [n, v] of [['Footings', { psi: 4000, age: '56', agg: '1', f: 'F0', s: 'S0', w: 'W1', c: 'C1', steel: 'rebar' }], ['Interior slab', { psi: 4000, age: '28', agg: '3/4', f: 'F0', s: 'S0', w: 'W0', c: 'C0', steel: 'rebar' }], ['Exterior slab', {}]]) { const c = add(n); for (const [k, x] of Object.entries(v)) c.querySelector(`[data-k=${k}]`).value = x; }
+    show(); $('osOut').scrollIntoView({ block: 'start' });
+  });
   $('osWord').addEventListener('click', () => { save(flat(now), `${(now.project || 'OpenSpecs').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'OpenSpecs'}-${now.number.replace(/ /g, '-')}-draft.docx`); $('osSaid').textContent = 'Your draft was downloaded.'; });
   $('osCopy').addEventListener('click', async () => { let ok = false; try { await navigator.clipboard.writeText(text(now)); ok = true; } catch (e) { /* not allowed here */ } $('osSaid').textContent = ok ? 'Copied. Paste it into your document.' : 'Copying isn’t available here. Use the download instead.'; });
-  add('Footings'); show();
+  chips(); show();
+
+  /* ---------- the two ways in: #master and #project, one at a time. Links to either still work from any page ---------- */
+  const tabs = [...document.querySelectorAll('.os-ways [role=tab]')];
+  const mark = (how, h) => { try { history[how](history.state, '', h); } catch (e) { /* a page inside a frame may not change its address */ } };
+  const way = id => { for (const t of tabs) { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).classList.toggle('on', on); } };
+  const go = h => { const id = h.slice(1); if (!tabs.some(t => t.getAttribute('aria-controls') === id)) return false; way(id); $('start').scrollIntoView(); return true; };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => { way(t.getAttribute('aria-controls')); mark('replaceState', '#' + t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', e => { const to = { ArrowRight: 1 - i, ArrowDown: 1 - i, ArrowLeft: 1 - i, ArrowUp: 1 - i, Home: 0, End: 1 }[e.key]; if (to == null) return; e.preventDefault(); tabs[to].focus(); tabs[to].click(); }); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#project"],a[href="#master"],a[href="#private"]'); if (!a) return; if (a.hash === '#private') { way('master'); return; } e.preventDefault(); mark('pushState', a.hash); go(a.hash); });
+  addEventListener('hashchange', () => go(location.hash)); if (location.hash === '#private') way('master'); else go(location.hash);
 })();
