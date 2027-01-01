@@ -1,6 +1,7 @@
 [
  {
   "id": "ON-2026-001",
+  "place": {"name": "Near Reno, Nevada", "lat": 39.53, "lon": -119.81},
   "slug": "brimstone-doe-award-restored",
   "title": "Brimstone says its $189 million federal cement award is back",
   "summary": "The Energy Department award now supports a first plant near Reno making about 2,000 metric tons a year, far smaller than the 2024 plan.",
@@ -69,6 +70,7 @@
  },
  {
   "id": "ON-2026-002",
+  "place": {"name": "London", "lat": 51.51, "lon": -0.12},
   "slug": "recycled-cement-site-trial",
   "title": "Recycled cement goes through an ordinary ready-mix plant in a UK trial",
   "summary": "Four companies pumped and finished structural concrete made partly with cement recovered from demolition waste and reheated in a steel furnace.",
@@ -123,6 +125,7 @@
  },
  {
   "id": "ON-2026-003",
+  "place": {"name": "Metaline Falls, Washington", "lat": 48.86, "lon": -117.37},
   "slug": "metaline-falls-cement-permit-comments",
   "title": "Washington seeks comments on a permit at a closed cement kiln dust site",
   "summary": "Ecology is taking comments through January 15, 2027 on a water discharge permit for Heidelberg Materials’ site in Metaline Falls.",
@@ -166,6 +169,7 @@
  },
  {
   "id": "ON-2026-004",
+  "short": "Coal ash use is up",
   "slug": "coal-ash-concrete-use-2025",
   "title": "Concrete used nearly 9 percent more coal ash in 2025",
   "summary": "The American Coal Ash Association counts 16.3 million tons in concrete, while the overall recycling rate slipped to 69 percent.",
@@ -235,6 +239,7 @@
  },
  {
   "id": "ON-2026-005",
+  "place": {"name": "Boulder, Colorado", "lat": 40.01, "lon": -105.27},
   "slug": "code-changes-embodied-carbon-phase-two",
   "title": "Study of lower-carbon building codes moves to a second phase",
   "summary": "A $280,000 grant follows a report naming 11 changes to concrete, steel and loading standards. Live loads come first.",
@@ -295,6 +300,7 @@
  },
  {
   "id": "ON-2026-006",
+  "short": "Oregon pozzolan sale",
   "slug": "oregon-pozzolan-ash-grove-sale",
   "title": "Ash Grove agrees to sell its rights to an Oregon pozzolan deposit",
   "summary": "Progressive Planet would pay $4.3 million for DE-Source, and Ash Grove would keep first refusal on material for cement and concrete.",
@@ -341,6 +347,7 @@
  },
  {
   "id": "ON-2026-007",
+  "place": {"name": "Brookings, South Dakota", "lat": 44.31, "lon": -96.79},
   "slug": "sdsu-concrete-degree-lab-gifts",
   "title": "Producers put money behind a concrete degree in South Dakota",
   "summary": "Cemstone gave $250,000 toward lab space for a South Dakota State program that has grown from two students to more than 60.",
@@ -408,6 +415,7 @@
  },
  {
   "id": "ON-2026-008",
+  "short": "Cement shipments are up",
   "slug": "us-cement-shipments-august-2026",
   "title": "U.S. cement shipments are up 4.3 percent for the year through August",
   "summary": "USGS estimates 69.6 million metric tons shipped in eight months. Nearly all blended cement was portland-limestone.",
@@ -464,6 +472,7 @@
  },
  {
   "id": "ON-2026-009",
+  "place": {"name": "Agoura Hills, California", "lat": 34.14, "lon": -118.73},
   "slug": "wildlife-crossing-lower-carbon-concrete",
   "title": "The world’s largest wildlife crossing opens, built with lower-carbon concrete",
   "summary": "First-phase concrete for the bridge over US 101 used limestone cement and came in 23% below regional carbon benchmarks, its industry association says.",
@@ -505,6 +514,7 @@
  },
  {
   "id": "ON-2026-010",
+  "place": {"name": "San Francisco", "lat": 37.78, "lon": -122.43},
   "slug": "san-francisco-low-carbon-concrete-park",
   "title": "San Francisco starts reopening its first low-carbon concrete park",
   "summary": "The city estimates 20 to 30% less carbon at the five-block Buchanan Street Mall, and says it will measure the result.",
@@ -554,6 +564,7 @@
  },
  {
   "id": "ON-2026-011",
+  "place": {"name": "Burley, Idaho", "lat": 42.53, "lon": -113.84},
   "slug": "sweetcrete-sugar-beet-concrete-idaho",
   "title": "Idaho tests concrete made with sugar beet leftovers under real trucks",
   "summary": "Idaho State University’s Sweetcrete is now in a truck pad in Burley and in pavers and a table in Pocatello.",
@@ -597,6 +608,7 @@
  },
  {
   "id": "ON-2026-012",
+  "place": {"name": "San Diego", "lat": 32.72, "lon": -117.2},
   "slug": "san-diego-living-shoreline-concrete",
   "title": "San Diego swaps shoreline rock for concrete tide pools at two sites",
   "summary": "After a 2021 pilot drew more than 60 marine species, the Port of San Diego awarded $2.9 million to install more.",
