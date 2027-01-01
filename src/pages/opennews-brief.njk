@@ -20,7 +20,7 @@ eleventyComputed:
   {% for u in a.updates %}<div class="on-note on-upd"><p><b>{{ u.name }}</b> <time datetime="{{ u.at }}">{{ u.when }}</time></p><p>{{ u.what }}</p></div>{% endfor %}
   {% if not a.draft %}{% include "share-bar.njk" %}{% endif %}
   </div>
-  <figure class="on-map">{% if a.places.length %}<a href="{{ a.places[0].url }}">{% endif %}{{ a.mapArt | safe }}<figcaption><b>{{ a.spot }}</b>{% if a.place.hq %}<span>{{ a.place.hq }}</span>{% endif %}{% if a.places.length %}<span class="go">Open on OpenMap</span>{% endif %}</figcaption>{% if a.places.length %}</a>{% endif %}</figure>
+  <figure class="on-map">{{ a.mapArt | safe }}<figcaption><b>{{ a.spot }}</b>{% if a.place.hq %}<span>{{ a.place.hq }}</span>{% endif %}{% if a.places.length %}<a class="go" href="{{ a.places[0].url }}">Open on OpenMap</a>{% endif %}{% if a.mapArt %}<small>Map: <a href="https://overturemaps.org/">Overture Maps</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>{% endif %}</figcaption></figure>
  </header>
  <div class="in on-body">
   <div class="on-text">
