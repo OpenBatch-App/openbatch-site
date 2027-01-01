@@ -74,6 +74,9 @@ function checkProjects(rows) {
 /* every project on the map, { id: name }, for OpenNews to link to */
 const projects = () => Object.fromEntries([...table('map/locations.csv').filter(r => r.layer === 'projects'), ...table('map/community.csv').filter(r => r.action === 'add' && r.category === 'Projects')].map(r => [r.id, r.name]));
 
+/* every listing on the map, projects and organizations, { id: name } */
+const listings = () => ({ ...Object.fromEntries([...table('map/directory.csv'), ...table('map/community.csv').filter(r => r.action === 'add')].map(r => [r.id, r.name])), ...projects() });
+
 const ids = file => parse(fs.readFileSync(file, 'utf8')).slice(1).map(r => r[0]);
 module.exports = () => [...checkProjects(table('map/locations.csv')), ...check(fs.readFileSync('map/community.csv', 'utf8'), ['locations', 'directory', 'reference'].flatMap(f => ids(`map/${f}.csv`)))];
-Object.assign(module.exports, { check, checkProjects, projects });
+Object.assign(module.exports, { check, checkProjects, projects, listings });
