@@ -2,6 +2,7 @@
 pagination: { data: opennews.all, size: 1, alias: a, addAllPagesToCollections: true }
 permalink: "{{ a.url }}"
 section: "opennews-brief"
+scripts: ["opennews/tell.js"]
 eleventyComputed:
   title: "{{ a.title | safe }}"
   description: "{{ a.summary | safe }}"
@@ -9,10 +10,15 @@ eleventyComputed:
 ---
 <article class="on-brief">
  <header class="in">
-  <p class="on-crumb"><a href="/opennews/">OpenNews</a><span>{{ a.deskName }}</span></p>
+  <div>
+  <p class="on-crumb"><a href="/opennews/">OpenNews</a><span>{{ a.deskName }}</span>{% if a.early %}<span class="on-early">Early news</span>{% endif %}</p>
   <h1 tabindex="-1">{{ a.headline | safe }}</h1>
   <p class="on-dek">{{ a.summary }}</p>
   <p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time><span>{{ a.regionNames | join(", ") }}</span></p>
+  {% if a.early %}<p class="on-note"><b>This is an early report from {{ a.early.from }}.</b> We’re working to confirm {{ a.early.confirming }}. <a href="#tell">Know more? Tell us.</a></p>{% endif %}
+  {% if not a.draft %}{% include "share-bar.njk" %}{% endif %}
+  </div>
+  <figure class="on-map">{% if a.places.length %}<a href="{{ a.places[0].url }}">{% endif %}{{ a.mapArt | safe }}<figcaption><b>{{ a.spot }}</b>{% if a.place.hq %}<span>{{ a.place.hq }}</span>{% endif %}{% if a.places.length %}<span class="go">Open on OpenMap</span>{% endif %}</figcaption>{% if a.places.length %}</a>{% endif %}</figure>
  </header>
  <div class="in on-body">
   <div class="on-text">
@@ -23,7 +29,24 @@ eleventyComputed:
    <h2>What to watch</h2><p>{{ a.watch }}</p>
    {% if a.disclosure %}<p class="on-dis"><b>Our connection.</b> {{ a.disclosure }}</p>{% endif %}
    {% if a.corrections.length %}<h2>Corrections</h2><ul>{% for c in a.corrections %}<li>{{ c.date }}: {{ c.what }}</li>{% endfor %}</ul>{% endif %}
-   <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% endif %} <a href="/get-involved/?for=general#join">Send a correction</a></p>
+   <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% if a.confirmedDay %} First published as early news, confirmed {{ a.confirmedDay }}.{% endif %}{% endif %} <a href="#tell">Comment or correct this story</a></p>
+   {% if a.desk != "openbatch" %}<p class="on-from"><b>Where this comes from.</b> This story is based on information provided by the sources listed on this page. Figures and claims are theirs, and details can change after we publish.</p>{% endif %}
+   {% if not a.draft %}<div class="shl-end"><h2>Know someone who should read this?</h2>{% include "share-bar.njk" %}</div>{% endif %}
+   <section class="on-tell" id="tell" aria-labelledby="h-tell">
+    <h2 id="h-tell">Know more about this story?</h2>
+    <p>We’re constantly researching stories for the industry, and we always appreciate a heads-up from our readers. Send an update, add a comment or tell us what needs correcting.</p>
+    <form class="form" id="tellForm" novalidate data-what="note" data-copy="Copy note" data-sent="Thank you. Your note is with OpenBatch." data-story="{{ a.id }}: {{ a.title }}" data-address="{{ site.url }}{{ a.url }}"{% if inquiry.key %} action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.key }}"{% endif %}>
+     {% if inquiry.key %}<input type="hidden" name="access_key" value="{{ inquiry.key }}"><input type="hidden" name="subject" value="OpenNews / {{ a.id }}"><input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">{% endif %}
+     <label class="full">What would you like to send?<select id="t-kind" name="kind"><option>A correction</option><option>More information</option><option>A comment</option></select></label>
+     <label class="full">Your note<textarea id="t-msg" name="message" required rows="5"></textarea></label>
+     <label class="full">Link that supports it (optional)<input id="t-link" name="link" inputmode="url" placeholder="https://"></label>
+     <label>Name (optional)<input id="t-name" name="name" autocomplete="name"></label>
+     <label>Email<input id="t-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
+     <p class="full sm formnote">{% if inquiry.key %}Your note goes to OpenBatch for review and isn’t posted on this page. Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers it and stores a copy.{% else %}This opens your email app. Review the draft and press Send there.{% endif %}</p>
+     <div class="full btnrow"><button class="btn dark" type="submit">Send note</button><button class="btn line" type="button" id="tellCopy">Copy note</button></div>
+     <div class="full" id="tellOut" role="status" aria-live="polite"></div>
+    </form>
+   </section>
   </div>
   <aside aria-label="Sources and related pages">
    <h2>Read the original</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a><small>{{ s.publisher }}<br>{{ s.kindName }}, {{ s.day if s.published else "no date given" }}<br>We read it {{ s.checkedDay }}</small></li>{% endfor %}</ul>

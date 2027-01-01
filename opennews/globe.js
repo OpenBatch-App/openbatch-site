@@ -23,6 +23,7 @@
     paint({ type: 'Sphere' }, glow(.1, ['#1d5244', '#0f332a'])); paint(grid, 0, 'rgba(255,255,255,.07)'); paint(land, '#8FB3A2'); paint(borders, 0, '#17453a');
     paint({ type: 'Sphere' }, glow(.35, ['rgba(6,22,17,0)', 'rgba(6,22,17,.62)']), 'rgba(189,235,115,.35)');
     if (phone) { const g = cx.createLinearGradient(0, H * .42, 0, H * .62); g.addColorStop(0, 'rgba(11,38,32,0)'); g.addColorStop(1, 'rgba(11,38,32,.92)'); cx.fillStyle = g; cx.fillRect(0, H * .42, W, H) }
+    else { const g = cx.createLinearGradient(W * .24, 0, W * .6, 0); g.addColorStop(0, '#0B2620'); g.addColorStop(.45, 'rgba(11,38,32,.86)'); g.addColorStop(1, 'rgba(11,38,32,0)'); cx.fillStyle = g; cx.fillRect(W * .2, 0, W * .8, H) } /* keeps a long headline clear of the globe's edge */
     const dot = (p, r, c) => { cx.beginPath(); cx.arc(p[0], p[1], r, 0, 7); cx.fillStyle = c; cx.fill(); cx.strokeStyle = '#0B2620'; cx.lineWidth = 1.5; cx.stroke() };
     at.forEach((p, n) => { if (n !== i && front(p)) dot(proj(p), 5, '#fff') });
     if (front(at[i])) { const p = proj(at[i]); cx.beginPath(); cx.arc(p[0], p[1], 13, 0, 7); cx.strokeStyle = '#BDEB73'; cx.lineWidth = 2; cx.stroke(); dot(p, 7, '#BDEB73') }

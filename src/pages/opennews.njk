@@ -33,7 +33,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
 <section class="on-break" id="onBreak" aria-labelledby="h-on-b" data-pagefind-ignore hidden>
  <div class="in"><h2 id="h-on-b" aria-label="Breaking news"><span class="on-flap" data-word="BREAKING"></span><span class="on-flap" data-word="NEWS"></span></h2><div>
 {%- for a in opennews.breaking %}
-  <article data-announced="{{ a.announced }}" hidden><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p><div class="on-ago"><div class="on-hours" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p><span></span> by {{ a.from }}</p></div></article>
+  <article data-announced="{{ a.announced }}" hidden>{% if a.early %}<span class="on-early">Early news</span>{% endif %}<h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p><div class="on-ago"><div class="on-hours" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p><span></span> by {{ a.from }}</p></div></article>
 {%- endfor %}
  </div></div>
 </section>
@@ -43,12 +43,13 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
  <div class="in">
   <div class="on-col">
   <article class="on-lead">
-   <p class="on-k">{{ lead.deskName }}</p>
+   <p class="on-k">{{ lead.deskName }}{% if lead.early %}<span class="on-early">Early news</span>{% endif %}</p>
    <h2><a href="{{ lead.url }}">{{ lead.headline | safe }}</a></h2>
    <p class="on-dek">{{ lead.summary }}</p>
    {% if lead.chart %}<figure class="on-chart"><figcaption>{{ lead.chart.title }}</figcaption>{{ lead.chart.svg | safe }}<p>{{ lead.chart.unit }} Source: {{ lead.chart.source }}.</p></figure>{% endif %}
    <p class="on-w"><b>Why it matters.</b> {{ lead.matters }}</p>
    {{ src(lead) }}
+   {% if not lead.draft %}<button class="on-sh" type="button" data-share aria-haspopup="dialog" data-url="{{ site.url }}{{ lead.url }}" data-title="{{ lead.title }}" data-text="{{ lead.summary }}" data-image="{{ lead.share }}">{{ "share" | shareIcon | safe }}Share<span class="vh">: {{ lead.title }}</span></button>{% endif %}
   </article>
   {% if opennews.globe.length %}<section class="on-world" aria-labelledby="h-on-w" data-pagefind-ignore>
    <div class="on-globe" id="onGlobe">
@@ -56,17 +57,16 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
     <h3 id="h-on-w">Map OpenNews</h3>
     <ol id="onPlaces">
 {%- for a in opennews.globe %}
-     <li data-lat="{{ a.place.lat }}" data-lon="{{ a.place.lon }}"><b>{{ a.place.name }}</b><a href="{{ a.url }}">{{ a.headline | safe }}</a><time datetime="{{ a.date }}">{{ a.day }}</time></li>
+     <li data-lat="{{ a.place.lat }}" data-lon="{{ a.place.lon }}"><b>{{ a.spot }}</b><a href="{{ a.url }}">{{ a.headline | safe }}</a><time datetime="{{ a.date }}">{{ a.day }}</time>{% if a.early %}<small>Early news</small>{% endif %}</li>
 {%- endfor %}
     </ol>
     <p class="on-turn" hidden><button type="button" data-turn="-1" aria-label="Previous story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button type="button" data-hold aria-label="Pause the globe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg></button><button type="button" data-turn="1" aria-label="Next story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><span></span></p>
    </div>
-   {% if opennews.placeless.length %}<p class="on-nowhere"><b>No single place</b>{% for a in opennews.placeless %}<a href="{{ a.url }}">{{ a.short or a.title }}</a>{% endfor %}</p>{% endif %}
   </section>{% endif %}
   </div>
   {% if opennews.front.length %}<div class="on-side">
 {%- for a in opennews.front %}
-   <article><p class="on-k">{{ a.deskName }}</p><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p>{{ src(a) }}</article>
+   <article><p class="on-k">{{ a.deskName }}{% if a.early %}<span class="on-early">Early news</span>{% endif %}</p><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p>{{ src(a) }}</article>
 {%- endfor %}
   </div>{% endif %}
  </div>
@@ -82,7 +82,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
   <p class="on-count" id="onCount" role="status"></p>
   <ol class="on-list" id="onList">
 {%- for a in opennews.all %}
-   <li data-desk="{{ a.desk }}" data-regions="{{ a.regions | join(' ') }}"><time datetime="{{ a.date }}">{{ a.day }}</time><div><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p></div><p class="on-meta">{{ a.deskName }}<span>{{ a.regionNames | join(", ") }}</span></p></li>
+   <li data-desk="{{ a.desk }}" data-regions="{{ a.regions | join(' ') }}"><time datetime="{{ a.date }}">{{ a.day }}</time><div>{% if a.early %}<span class="on-early">Early news</span>{% endif %}<h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p></div><p class="on-meta">{{ a.deskName }}<span>{{ a.regionNames | join(", ") }}</span>{% if not a.draft %}<button class="on-sh" type="button" data-share aria-haspopup="dialog" data-url="{{ site.url }}{{ a.url }}" data-title="{{ a.title }}" data-text="{{ a.summary }}" data-image="{{ a.share }}">{{ "share" | shareIcon | safe }}Share<span class="vh">: {{ a.title }}</span></button>{% endif %}</p></li>
 {%- endfor %}
   </ol>
   <p class="on-none" id="onNone" hidden>No briefs match yet. <button class="sbtn" type="button" id="onClear">Show every brief</button></p>
@@ -99,11 +99,11 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
  <div class="in">
   <h2 id="h-on-how">How we report</h2>
   <div class="on-cols">
-   <div><h3>We start with the original</h3><p>We follow associations, agencies, researchers, producers and the trade press, the companies on <a href="/map/">OpenMap</a> and the events on <a href="/calendar/">OpenCalendar</a>. Before writing, we open the report, record or announcement itself and check its date and numbers. Sustainable projects we report on are mapped on OpenMap too.</p></div>
-   <div id="news-corrections"><h3>We correct in the open</h3>{% if opennews.corrected.length %}<ul>{% for a in opennews.corrected %}{% for c in a.corrections %}<li><a href="{{ a.url }}">{{ a.title }}</a>, {{ c.date }}: {{ c.what }}</li>{% endfor %}{% endfor %}</ul>{% else %}<p>When a fact changes, the brief says what changed and when, and it’s listed here. <a href="/get-involved/?for=general#join">Send a correction</a></p>{% endif %}</div>
+   <div><h3>We start with the original</h3><p>We’re constantly researching stories for the industry. We follow associations, agencies, researchers, producers and the trade press, the companies on <a href="/map/">OpenMap</a> and the events on <a href="/calendar/">OpenCalendar</a>. Before writing, we open the report, record or announcement itself and check its date and numbers. Sustainable projects we report on are mapped on OpenMap too.</p></div>
+   <div id="news-corrections"><h3>We correct in the open</h3><p>Our stories are based on information provided by the sources each one lists. If you have more to add or see something to correct, open the story and send us a note. We always appreciate the heads-up. When a fact changes, the story says what changed and when, and it’s listed here.</p>{% if opennews.corrected.length %}<ul>{% for a in opennews.corrected %}{% for c in a.corrections %}<li><a href="{{ a.url }}">{{ a.title }}</a>, {{ c.date }}: {{ c.what }}</li>{% endfor %}{% endfor %}</ul>{% endif %}</div>
   </div>
-  <h3>What the source labels mean</h3>
-  <dl class="on-labels"><div><dt>Official record</dt><dd>Published by an agency or a standards body</dd></div><div><dt>Research report</dt><dd>A study, with its authors named</dd></div><div><dt>Announcement</dt><dd>What a company, association or university says about its own work</dd></div><div><dt>Independent reporting</dt><dd>A newsroom’s own story</dd></div></dl>
+  <h3>What the labels mean</h3>
+  <dl class="on-labels"><div><dt>Early news</dt><dd>A report we’re still confirming. The story says who it came from</dd></div><div><dt>Official record</dt><dd>Published by an agency or a standards body</dd></div><div><dt>Research report</dt><dd>A study, with its authors named</dd></div><div><dt>Announcement</dt><dd>What a company, association or university says about its own work</dd></div><div><dt>Independent reporting</dt><dd>A newsroom’s own story</dd></div></dl>
   <p class="on-rss">Prefer a news reader? Add the <a href="/opennews/feed.xml">OpenNews feed</a>.</p>
  </div>
 </section>

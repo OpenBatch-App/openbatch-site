@@ -4,14 +4,14 @@ const DESKS = { cement: 'Cement and manufacturing', readymix: 'Ready-mix and pre
 const REGIONS = { northwest: 'Pacific Northwest', us: 'United States', world: 'International' };
 /* what a source is, in the words a reader sees */
 const KINDS = { official: 'Official record', research: 'Research report', company: 'Company announcement', association: 'Association announcement', university: 'University announcement', reporting: 'Independent reporting', openbatch: 'From OpenBatch' };
-const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'short', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'early', 'confirmed', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
 const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
 const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
 const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
 const isTime = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(s) && !isNaN(new Date(s));
 const day = s => s.length === 7 ? new Date(s + '-15T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' }) : new Date(s.length === 10 ? s + 'T12:00Z' : s).toLocaleDateString('en-US', { timeZone: s.length === 10 ? 'UTC' : 'America/Los_Angeles', month: 'long', day: 'numeric', year: 'numeric' });
-/* a headline as HTML, with "ready-mix" kept on one line */
-const headline = s => s.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`).replace(/ready-mix/gi, '<span class="keep">$&</span>');
+/* a headline as HTML, with words like "ready-mix" and "222-foot" kept on one line */
+const headline = s => s.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`).replace(/ready-mix|low(?:er)?-carbon|[\d,]+-(?:ton|foot)/gi, '<span class="keep">$&</span>');
 /* a story counts as breaking for four hours from the time its source announced it */
 const BREAKING = 4 * 3600e3;
 const numbers = s => String(s).match(/\d+(?:[.,]\d+)*/g) || [];
@@ -65,13 +65,14 @@ function problems(list, { drafts = false, now = new Date(), places = {} } = {}) 
     if ((a.desk === 'openbatch') !== src.some(s => s.kind === 'openbatch')) say('is about OpenBatch: use the subject and a source kind of "openbatch", together');
     for (const r of a.related || []) if (!r.name || !/^\/([a-z0-9-]+\/)*(#[\w-]+)?$/.test(r.url || '')) say('has a related link that is not one of our pages');
     if (a.map !== undefined && !(Array.isArray(a.map) && a.map.length)) say('has an empty "map" list. Leave it out instead');
-    /* where the globe puts the story. A story with no single place leaves "place" out, and "short" names it under the globe */
-    if (a.place !== undefined) {
-      const p = a.place || {};
-      if (typeof p.name !== 'string' || !p.name.trim() || typeof p.lat !== 'number' || typeof p.lon !== 'number' || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || Object.keys(p).some(k => !['name', 'lat', 'lon'].includes(k))) say('needs a place with a name, "lat" and "lon", and nothing else');
-      if (a.short !== undefined) say('has both "place" and "short". Use "short" only for a story with no single place');
+    /* where the maps put the story. A story with no single place uses the head office of the company, association or agency it features, and "hq" names it */
+    { const p = a.place || {};
+      if (typeof p.name !== 'string' || !p.name.trim() || typeof p.lat !== 'number' || typeof p.lon !== 'number' || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || Object.keys(p).some(k => !['name', 'lat', 'lon', 'hq'].includes(k)) || (p.hq !== undefined && (typeof p.hq !== 'string' || !p.hq.trim()))) say('needs a place with a name, "lat" and "lon". Add "hq" with the organization’s name when it is a head office');
     }
-    if (a.short !== undefined && (typeof a.short !== 'string' || !a.short.trim() || a.short.length > 32)) say('has a "short" name that is empty or over 32 characters');
+    /* early news: who reported it and what we are still confirming. Once it is confirmed, "confirmed" holds the day and "early" goes */
+    if (a.early !== undefined && (!a.early?.from?.trim?.() || !a.early?.confirming?.trim?.() || Object.keys(a.early).some(k => !['from', 'confirming'].includes(k)))) say('is early news, so it needs "from" and "confirming", and nothing else');
+    if (a.early && a.confirmed) say('can’t be early news and confirmed at once');
+    if (a.confirmed !== undefined && (!isDay(a.confirmed) || new Date(a.confirmed) > now)) say('needs the day it was confirmed');
     for (const id of [].concat(a.map || [])) if (!Object.hasOwn(places, id)) say(`names a project that isn't on OpenMap: ${id}`);
     for (const c of a.corrections || []) if (!isDay(c.date) || !c.what) say('has a correction without a date or what changed');
     if (drafts) continue;
@@ -85,17 +86,17 @@ function problems(list, { drafts = false, now = new Date(), places = {} } = {}) 
 
 function view(list, { drafts = false, now = new Date(), places = {} } = {}) {
   const all = list.map(a => ({
-    ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, places: (a.map || []).map(id => ({ name: places[id], url: `/map/#${id}` })), deskName: DESKS[a.desk], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
+    ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, spot: `${a.place?.hq ? 'Headquarters: ' : ''}${a.place?.name}`, confirmedDay: a.confirmed ? day(a.confirmed) : '', places: (a.map || []).map(id => ({ name: places[id], url: `/map/#${id}` })), deskName: DESKS[a.desk], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
     publishedDay: a.published ? day(a.published) : '', updatedDay: a.updated ? day(a.updated) : '', rssDate: a.published ? new Date(a.published).toUTCString() : '',
     sources: a.sources.map(s => ({ ...s, kindName: KINDS[s.kind], day: s.published ? day(s.published) : 'No date given', checkedDay: day(s.checked) }))
   })).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   const used = (names, has) => Object.entries(names).filter(([k]) => all.some(a => has(a, k)));
   /* breaking stories get their own place at the top, so they aren't repeated as the lead */
   const breaking = all.filter(a => a.announced && now - new Date(a.announced) < BREAKING), top = all.filter(a => !breaking.includes(a));
-  const tape = all.flatMap(a => (a.tape || []).map(t => ({ ...t, url: a.url }))).slice(0, 12);
-  /* the newest stories for the globe, and the newest with no single place */
-  const globe = all.filter(a => a.place).slice(0, 12), placeless = all.filter(a => !a.place).slice(0, 3);
-  return { all, breaking, tape, globe, placeless, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
+  /* the ticker leaves out early news: its figures aren't confirmed */
+  const tape = all.filter(a => !a.early).flatMap(a => (a.tape || []).map(t => ({ ...t, url: a.url }))).slice(0, 12);
+  const globe = all.slice(0, 40); /* the newest stories for the globe */
+  return { all, breaking, tape, globe, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
 }
 /* what the map shows under a project: { project ID: [{ title, url }] } */
 function onMap(all) {

@@ -1,0 +1,28 @@
+---
+pagination: { data: shorts, size: 1, alias: v, addAllPagesToCollections: true }
+permalink: "/videos/{{ v.id }}/"
+section: "video"
+tallImage: true
+eleventyComputed:
+  title: "{{ v.title | safe }}"
+  description: "{{ v.text | safe }}"
+  image: "{{ v.poster }}"
+---
+{# One Short. A link to this page shows the Short's own title and picture wherever it is shared. #}
+<section class="hero vp" aria-labelledby="h-vp">
+ <div class="pad"><div class="in">
+  <div class="film vp-film" style="aspect-ratio:{{ v.width }}/{{ v.height }}"><video controls playsinline preload="metadata" width="{{ v.width }}" height="{{ v.height }}" poster="{{ v.poster }}" aria-label="{{ v.title }}, {{ v.seconds | clock }}"><source src="{{ v.video }}" type="video/mp4">{% if v.captions %}<track kind="captions" src="{{ v.captions }}" srclang="en" label="English">{% endif %}<a href="{{ v.video }}">Download the video (MP4)</a></video>
+<button class="film-play" type="button" aria-label="Play {{ v.seconds | clock }}: {{ v.title }}" hidden><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M5 2.5v17L19.5 11z"/></svg>Play <span>{{ v.seconds | clock }}</span></button></div>
+  <div class="vp-t">
+   <p class="prog">{{ v.tag }}</p>
+   <h1 id="h-vp" tabindex="-1">{{ v.title }}</h1>
+   <p class="lede">{{ v.text }}</p>
+   <div class="cta"><button class="btn lime" type="button" data-share aria-haspopup="dialog">{{ "share" | shareIcon | safe }}Share this video</button>{% if v.more %}<a class="btn line" href="{{ v.more[1] }}">{{ v.more[0] }}</a>{% endif %}</div>
+  </div>
+ </div></div>
+</section>
+<section class="band" aria-labelledby="h-vp-n"><div class="in">
+ <div class="head"><h2 id="h-vp-n">Watch next</h2></div>
+ <ul class="vp-next">{% for n in v.next %}<li><a href="/videos/{{ n.id }}/"><img src="{{ n.poster }}" width="{{ n.width }}" height="{{ n.height }}" alt="" loading="lazy" decoding="async"><b>{{ n.title }}</b><span>{{ n.seconds | clock }}</span></a></li>{% endfor %}</ul>
+ <p class="tlink"><a href="/videos/#shorts">See every Short →</a></p>
+</div></section>
