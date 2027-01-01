@@ -73,7 +73,7 @@ function problems(list, { drafts = false, now = new Date(), places = {} } = {}) 
     if (a.map !== undefined && !(Array.isArray(a.map) && a.map.length)) say('has an empty "map" list. Leave it out instead');
     /* where the maps put the story. A story with no single place uses the head office of the company, association or agency it features, and "hq" names it */
     { const p = a.place || {};
-      if (typeof p.name !== 'string' || !p.name.trim() || typeof p.lat !== 'number' || typeof p.lon !== 'number' || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || Object.keys(p).some(k => !['name', 'lat', 'lon', 'hq'].includes(k)) || (p.hq !== undefined && (typeof p.hq !== 'string' || !p.hq.trim()))) say('needs a place with a name, "lat" and "lon". Add "hq" with the organization’s name when it is a head office');
+      if (typeof p.name !== 'string' || !p.name.trim() || typeof p.lat !== 'number' || typeof p.lon !== 'number' || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || Object.keys(p).some(k => !['name', 'lat', 'lon', 'hq', 'wide'].includes(k)) || (p.wide !== undefined && p.wide !== true) || (p.hq !== undefined && (typeof p.hq !== 'string' || !p.hq.trim()))) say('needs a place with a name, "lat" and "lon". Add "hq" with the organization’s name when it is a head office');
     }
     /* early news: who reported it and what we are still confirming. Once it is confirmed, "confirmed" holds the day and "early" goes */
     if (a.early !== undefined && (!a.early?.from?.trim?.() || !a.early?.confirming?.trim?.() || Object.keys(a.early).some(k => !['from', 'confirming'].includes(k)))) say('is early news, so it needs "from" and "confirming", and nothing else');

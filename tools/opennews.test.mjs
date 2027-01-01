@@ -45,7 +45,7 @@ test('a filing says what it is, and our view stays apart from the record', () =>
   const { granted, ...asked } = filing, row = f => view([brief({ ...a, filing: f })], { now }).all[0].filingRows[0][1];
   assert.deepEqual([row(filing), row({ ...asked, kind: 'application' })], ['Patent granted', 'Patent application, not granted']);
 });
-test('the small map puts the pin in the right state and names it', async () => { const { placeMap } = createRequire(import.meta.url)('./opennews-place.js'); const svg = await placeMap({ lat: 40.58, lon: -111.9 }); assert.match(svg, />Utah</); assert.match(svg, />Nevada</); assert.doesNotMatch(svg, /NaN|>Ohio</); assert.ok(svg.length < 40000) });
+test('the small map shows the picture of its own place, and a place without one shows none', () => { const { placeMap, hasMap } = createRequire(import.meta.url)('./opennews-place.js'), here = { name: 'Stafford, Texas', lat: 29.62, lon: -95.56 }; assert.ok(hasMap(here)); assert.match(placeMap(here), /src="\/opennews\/maps\/29\.62_-95\.56\.webp"[^>]+alt="Map showing Stafford, Texas"/); assert.equal(placeMap({ name: 'Nowhere', lat: 0, lon: 0 }), '') });
 test('a brief and its project on OpenMap link to each other', () => {
   const places = { bridge: 'A bridge' }, a = brief({ map: ['bridge'] });
   assert.deepEqual(problems([a], { now, places }), []);

@@ -2561,7 +2561,8 @@
   "place": {
    "name": "Washington State",
    "lat": 47.4,
-   "lon": -120.5
+   "lon": -120.5,
+   "wide": true
   },
   "slug": "washington-blended-cement-report-2026",
   "title": "Nine in ten tons of cement used in Washington are now blended",
