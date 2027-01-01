@@ -4,7 +4,7 @@ const DESKS = { cement: 'Cement and manufacturing', readymix: 'Ready-mix and pre
 const REGIONS = { northwest: 'Pacific Northwest', us: 'United States', world: 'International' };
 /* what a source is, in the words a reader sees */
 const KINDS = { official: 'Official record', research: 'Research report', company: 'Company announcement', association: 'Association announcement', university: 'University announcement', reporting: 'Independent reporting', openbatch: 'From OpenBatch' };
-const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'short', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
 const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
 const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
 const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
@@ -65,6 +65,13 @@ function problems(list, { drafts = false, now = new Date(), places = {} } = {}) 
     if ((a.desk === 'openbatch') !== src.some(s => s.kind === 'openbatch')) say('is about OpenBatch: use the subject and a source kind of "openbatch", together');
     for (const r of a.related || []) if (!r.name || !/^\/([a-z0-9-]+\/)*(#[\w-]+)?$/.test(r.url || '')) say('has a related link that is not one of our pages');
     if (a.map !== undefined && !(Array.isArray(a.map) && a.map.length)) say('has an empty "map" list. Leave it out instead');
+    /* where the globe puts the story. A story with no single place leaves "place" out, and "short" names it under the globe */
+    if (a.place !== undefined) {
+      const p = a.place || {};
+      if (typeof p.name !== 'string' || !p.name.trim() || typeof p.lat !== 'number' || typeof p.lon !== 'number' || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || Object.keys(p).some(k => !['name', 'lat', 'lon'].includes(k))) say('needs a place with a name, "lat" and "lon", and nothing else');
+      if (a.short !== undefined) say('has both "place" and "short". Use "short" only for a story with no single place');
+    }
+    if (a.short !== undefined && (typeof a.short !== 'string' || !a.short.trim() || a.short.length > 32)) say('has a "short" name that is empty or over 32 characters');
     for (const id of [].concat(a.map || [])) if (!Object.hasOwn(places, id)) say(`names a project that isn't on OpenMap: ${id}`);
     for (const c of a.corrections || []) if (!isDay(c.date) || !c.what) say('has a correction without a date or what changed');
     if (drafts) continue;
@@ -86,7 +93,9 @@ function view(list, { drafts = false, now = new Date(), places = {} } = {}) {
   /* breaking stories get their own place at the top, so they aren't repeated as the lead */
   const breaking = all.filter(a => a.announced && now - new Date(a.announced) < BREAKING), top = all.filter(a => !breaking.includes(a));
   const tape = all.flatMap(a => (a.tape || []).map(t => ({ ...t, url: a.url }))).slice(0, 12);
-  return { all, breaking, tape, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
+  /* the newest stories for the globe, and the newest with no single place */
+  const globe = all.filter(a => a.place).slice(0, 12), placeless = all.filter(a => !a.place).slice(0, 3);
+  return { all, breaking, tape, globe, placeless, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
 }
 /* what the map shows under a project: { project ID: [{ title, url }] } */
 function onMap(all) {
