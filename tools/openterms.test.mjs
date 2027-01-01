@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-const need = createRequire(import.meta.url), { linkTerms, termProblems } = need('./term-links.js'), refs = need('../src/_data/termRefs.js'), say = need('../openterms/say.js'), { links } = need('../share-kit/share.js');
+const need = createRequire(import.meta.url), { linkTerms, termProblems, markPage } = need('./term-links.js'), refs = need('../src/_data/termRefs.js'), say = need('../openterms/say.js'), { links } = need('../share-kit/share.js');
 const spec = need('../src/_data/specTerms.json'), briefs = need('../src/_data/opennewsBriefs.json'), rules = fs.readFileSync(new URL('../open-specs/rules.js', import.meta.url), 'utf8');
 const brief = (happened, terms, more = {}) => ({ happened, matters: '', unknown: '', watch: '', terms, ...more }), plain = h => h.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(n));
 
@@ -28,4 +28,12 @@ test('a shared definition carries the meaning and its own address, with marks li
   const t = { term: 'w/cm & “ratio”', def: 'CO₂ 50% less.', from: ['ACI'] }, url = 'https://openbatch.app/terms/#term-w-cm', to = links({ url, title: t.term, text: say.text(t), full: true });
   for (const k of ['email', 'text', 'whatsapp']) for (const w of [t.term, t.def, url]) assert.ok(decodeURIComponent(to[k]).includes(w), `${k} ${w}`);
   assert.equal(new URL(to.linkedin).searchParams.get('url'), url);
+});
+test('on a finished page only running text is marked, once, and the rest stays byte for byte', () => {
+  const page = '<p>fly ash</p><main><h2>fly ash</h2><p><a href="/x/">fly ash</a> <button>fly ash</button><!-- <p>fly ash --><img alt="a > fly ash"> wet fly ashes</p><ul><li>one<li>Dry fly ash, then fly ash.</ul></main>', out = markPage(page, { 'fly-ash': 'fly ash' }, '/x/');
+  assert.ok(out.includes('<li>Dry <a class="otd" href="/terms/fly-ash/" data-term="fly-ash">fly ash</a>, then fly ash.')); assert.equal(out.match(/data-term/g).length, 1);
+  assert.equal(out.replace(/<a class="otd"[^>]*>([^<]*)<\/a>/g, '$1'), page); assert.throws(() => markPage(page, { slump: 'slump' }, '/x/'), /no longer says "slump"/);
+});
+test('every page in pageTerms.json was built with its terms and their definitions', () => {
+  for (const [url, g] of Object.entries(need('../src/_data/pageTerms.json'))) { const h = fs.readFileSync(new URL(`../_site${url}index.html`, import.meta.url), 'utf8'), kept = JSON.parse(/id="otTerms"[^>]*>([^]*?)<\/script>/.exec(h)[1]).terms; for (const s of Object.keys(g.terms)) assert.ok(h.includes(`data-term="${s}"`) && kept[s].def, `${url} ${s}`) }
 });
