@@ -49,7 +49,10 @@
    "by": "Kevin",
    "at": "2026-12-31T16:53:27-08:00"
   },
-  "published": "2026-12-31T17:05:00-08:00"
+  "published": "2026-12-31T17:05:00-08:00",
+  "map": [
+   "ov-060b55ccdbaf"
+  ]
  },
  {
   "id": "ON-2027-002",
@@ -108,7 +111,10 @@
    "by": "Kevin",
    "at": "2026-12-31T16:53:27-08:00"
   },
-  "published": "2026-12-31T17:05:00-08:00"
+  "published": "2026-12-31T17:05:00-08:00",
+  "map": [
+   "ov-5cfb2495fe49"
+  ]
  },
  {
   "id": "ON-2027-003",
@@ -384,7 +390,6 @@
  },
  {
   "id": "ON-2026-004",
-  "short": "Coal ash use is up",
   "slug": "coal-ash-concrete-use-2025",
   "title": "Concrete used nearly 9 percent more coal ash in 2025",
   "summary": "The American Coal Ash Association counts 16.3 million tons in concrete, while the overall recycling rate slipped to 69 percent.",
@@ -450,7 +455,13 @@
     "change": "from 15M in 2024",
     "way": "up"
    }
-  ]
+  ],
+  "place": {
+   "name": "Sandy, Utah",
+   "lat": 40.58,
+   "lon": -111.9,
+   "hq": "American Coal Ash Association"
+  }
  },
  {
   "id": "ON-2026-005",
@@ -519,7 +530,6 @@
  },
  {
   "id": "ON-2026-006",
-  "short": "Oregon pozzolan sale",
   "slug": "oregon-pozzolan-ash-grove-sale",
   "title": "Ash Grove agrees to sell its rights to an Oregon pozzolan deposit",
   "summary": "Progressive Planet would pay $4.3 million for DE-Source, and Ash Grove would keep first refusal on material for cement and concrete.",
@@ -562,7 +572,13 @@
     "label": "Oregon pozzolan rights, agreed price",
     "value": "$4.3 million"
    }
-  ]
+  ],
+  "place": {
+   "name": "Overland Park, Kansas",
+   "lat": 38.93,
+   "lon": -94.72,
+   "hq": "Ash Grove Cement"
+  }
  },
  {
   "id": "ON-2026-007",
@@ -638,7 +654,6 @@
  },
  {
   "id": "ON-2026-008",
-  "short": "Cement shipments are up",
   "slug": "us-cement-shipments-august-2026",
   "title": "U.S. cement shipments are up 4.3 percent for the year through August",
   "summary": "USGS estimates 69.6 million metric tons shipped in eight months. Nearly all blended cement was portland-limestone.",
@@ -691,7 +706,13 @@
     "label": "Type IL share of blended cement",
     "value": "94%"
    }
-  ]
+  ],
+  "place": {
+   "name": "Reston, Virginia",
+   "lat": 38.95,
+   "lon": -77.37,
+   "hq": "U.S. Geological Survey"
+  }
  },
  {
   "id": "ON-2026-009",
