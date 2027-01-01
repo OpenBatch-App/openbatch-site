@@ -2763,3 +2763,8 @@ ul.wh{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;display:grid;gri
 @media(min-width:701px) and (max-width:820px){:root[data-type=shared] .dtab :is(th,td){padding-inline:6px}}
 :root[data-type=shared] .oc-soon li b{display:block;text-wrap:balance}
 @media(max-width:620px){:root[data-type=shared] :is(.cl-line,.cm-say){font-size:clamp(18px,4.9vw,24px)}}
+/* lettering drawn in picture units, to fit its labels */
+:root[data-type=shared] .os-pic svg{font-size:17px}
+/* OpenSpecs: no lone last words in the form, and captions that fit one line */
+:root[data-type=shared] :is(.os-pic figcaption,.os-ft){font-size:17px}
+:root[data-type=shared] #start :is(p,label,summary,button,small,span){text-wrap:pretty}
