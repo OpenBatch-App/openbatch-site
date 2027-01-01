@@ -16,7 +16,8 @@
 {% if widget %}<link rel="manifest" href="/{{ widget }}/widget.webmanifest">
 <link rel="apple-touch-icon" href="/{{ widget }}/icon-180.png">
 {% for w in widgets %}{% if w.id == widget %}<meta name="apple-mobile-web-app-title" content="{{ w.short }}">
-{% endif %}{% endfor %}{% else %}<link rel="apple-touch-icon" href="/apple-touch-icon.png">{% endif %}
+{% endif %}{% endfor %}<script>if(matchMedia('(display-mode:standalone)').matches||/[?&]embed\b/.test(location.search))document.documentElement.classList.add('obw-solo')</script>
+{% else %}<link rel="apple-touch-icon" href="/apple-touch-icon.png">{% endif %}
 <meta name="theme-color" content="#123B32">
 <meta property="og:type" content="{{ "article" if section == "opennews-brief" else "website" }}">
 {% if section == "film" %}<meta property="og:video" content="{{ site.url }}{{ site.film.video }}">
@@ -47,7 +48,7 @@
 {% include "header.html" %}
 <main id="main" tabindex="-1">
 {{ page.url | sectionRow | safe }}
-<div data-page="{{ section }}" class="on"{% if section != "search" %} data-pagefind-body{% if title %} data-pagefind-meta="title:{{ title | replace('"', "&quot;") | safe }}"{% endif %}{% endif %}>
+<div data-page="{{ section }}"{% if widget %} data-widget="{{ widget }}"{% endif %} class="on"{% if section != "search" %} data-pagefind-body{% if title %} data-pagefind-meta="title:{{ title | replace('"', "&quot;") | safe }}"{% endif %}{% endif %}>
 {% if kinds[page.url] %}<meta data-pagefind-meta="kind[content]" content="{{ kinds[page.url] }}">
 {% endif %}{{ content | safe }}
 </div>
@@ -59,5 +60,6 @@
 <script src="/footer-menu/vendor/details-utils.js" defer></script>
 {% if section == "constructability" %}<script src="/assets/scorecard.js?v={{ build.scorecard }}"></script>
 {% endif %}{% for s in scripts %}<script src="/{{ s }}" defer></script>
-{% endfor %}</body>
+{% endfor %}{% if widget %}<script>if('serviceWorker'in navigator&&window.top===window)addEventListener('load',()=>navigator.serviceWorker.register('/{{ widget }}/sw.js').catch(()=>{}))</script>
+{% endif %}</body>
 </html>

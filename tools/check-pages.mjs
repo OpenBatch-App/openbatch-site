@@ -22,7 +22,7 @@ await new Promise(r => server.once('listening', r));
 const at = `http://localhost:${server.address().port}`;
 /* every page in the menu, and one of each kind that is made from records */
 const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.links.map(l => l[1].split('#')[0])]),
-  '/presentations/why-on-site/', '/map/#help', '/map/#hiring', '/map/#add', '/map/#bellevue-600', '/calendar/past/', '/site-reach/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
+  '/presentations/why-on-site/', '/map/#help', '/map/#hiring', '/map/#add', '/map/#bellevue-600', '/calendar/past/', '/site-reach/', '/pour-count/', '/joint-plan/', '/ticket-water/', '/surface-watch/', '/break-check/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
 /* and one news brief, once there is one */
 for (const d of fs.readdirSync(path.join(OUT, 'opennews'), { withFileTypes: true })) if (fs.existsSync(path.join(OUT, 'opennews', d.name, 'index.html'))) { pages.push(`/opennews/${d.name}/`, '/videos/slump/'); break }
 const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
@@ -54,7 +54,7 @@ await step('A menu panel opens with the Tab key and Escape closes it', 1440, '/'
   const open = await panel.isVisible(); await p.keyboard.press('Escape'); return open && !await panel.isVisible() });
 await step('The phone menu reaches OpenBinder', 390, '/', async p => {
   await p.click('#menuBtn'); await p.click('.drawer summary:has-text("Materials")'); await p.click('.drawer a[href="/research/binders/"]'); await p.waitForURL('**/research/binders/'); return true });
-for (const [url, pill] of [...menu.flatMap(m => m.row.filter(r => !r[1].includes('#')).map(r => [r[1], r[0]])), ['/site-reach/', 'OpenWidgets'], ['/calendar/past/', 'OpenCalendar'], ['/research/questions/OB-RQ-004/', 'OpenQuestions']])
+for (const [url, pill] of [...menu.flatMap(m => m.row.filter(r => !r[1].includes('#')).map(r => [r[1], r[0]])), ['/site-reach/', 'OpenWidgets'], ['/pour-count/', 'OpenWidgets'], ['/calendar/past/', 'OpenCalendar'], ['/research/questions/OB-RQ-004/', 'OpenQuestions']])
   await step(`The row under the menu marks "${pill}" on ${url}`, 390, url, p => p.evaluate(t => { const rows = document.querySelectorAll('.rsub,.smr'), on = [...document.querySelectorAll(':is(.rsub,.smr) [aria-current]')], b = on[0].getBoundingClientRect(); return rows.length === 1 && on.length === 1 && on[0].textContent === t && b.top < 160 && b.left >= 0 && b.right <= innerWidth }, pill));
 for (const w of [1241, 1280, 1366, 1440])
   await step(`The logo and search keep clear of the menu at ${w}px`, w, '/field/', p => p.evaluate(() => { const box = s => document.querySelector('.nav ' + s).getBoundingClientRect(), m = box('.links'); return m.width > 0 && m.left - box('.logo svg').right >= 12 && box('.nsearch').left - m.right >= 12 }));

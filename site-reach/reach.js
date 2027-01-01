@@ -69,5 +69,9 @@
   });
   form.addEventListener('input', e => { if (e.target.id !== 'sr-lim') pre.forEach(o => o.setAttribute('aria-pressed', 'false')); show(); });
   form.addEventListener('submit', e => e.preventDefault());
+  /* numbers handed over by another widget, such as /site-reach/#vol=24.5&cap=10 from PourCount */
+  const given = new URLSearchParams(location.hash.slice(1)); let any = false;
+  for (const k of KEYS) { const t = given.get(k); if (t && Number(t) > 0) { $(k).value = Number(t); any = true; } }
+  if (any) pre.forEach(o => o.setAttribute('aria-pressed', 'false'));
   show();
 })();

@@ -1,0 +1,68 @@
+---
+permalink: "/break-check/"
+section: "break-check"
+widget: "break-check"
+title: "OpenBatch BreakCheck: Concrete Strength Test Acceptance"
+description: "Check concrete cylinder strength results against both ACI 318 acceptance rules, with a chart of every test and every average of three in a row."
+image: "/img/pe-onsite.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "break-check/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share %}
+{{ hero("BreakCheck", "Do the cylinder breaks pass? Paste the results to check them against the two rules in ACI 318.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Strength test check">
+ <div class="in">
+  {{ units("The starting results are made up, so you can see how it works.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The specification</legend>
+     {{ field("fc", "Specified strength", "psi", 4000, 100, "data-above") }}
+     {{ field("age", "Age it applies to", "", 28, 1, "data-above", "days") }}
+    </fieldset>
+    <fieldset class="form"><legend>The results</legend>
+     <label for="bc-t" class="full"><span>One strength for each test, in <b id="bcUnit">psi</b>, in the order sampled</span><textarea id="bc-t" data-k="tests" rows="10" inputmode="decimal" spellcheck="false">4380
+4610
+4240
+4520
+4150
+3760
+4330
+4690
+4560</textarea></label>
+     <p class="wk-help">Paste a column from a spreadsheet, or separate them with commas. One test is the average of the cylinders made from the same sample and broken at the same age, so average those first.</p>
+    </fieldset>
+    <p class="wk-help">Use one mix at a time. Your results stay in your browser. We don’t receive them.</p>
+   </form>
+   <div class="sr-out">
+    {{ status("Both rules are met", "Every average of three in a row reaches 4,000 psi, and no test is below 3,500 psi.") }}
+    <div class="wk-pic"><div id="bcPic"></div><ul class="wk-key"><li style="--c:#BDEB73"><i style="border:2px solid #123B32;border-radius:50%"></i>One test</li><li style="--c:#7FB2C9"><i></i>Average of three in a row</li><li style="--c:var(--ink)"><i class="l"></i>Specified strength</li><li style="--c:#B15A26"><i class="l"></i>Lowest a single test can be</li></ul>
+     <details><summary>See every test as a table</summary><div class="wk-tab" tabindex="0" role="region" aria-label="Every test"><table><thead><tr id="bcHead"></tr></thead><tbody id="bcRows"></tbody></table></div></details></div>
+    <dl class="sr-kpi">
+     <div><dt>Tests</dt><dd id="bcN">9</dd></div>
+     <div><dt>Average</dt><dd id="bcMean">4,360 psi</dd></div>
+     <div><dt>Average, against specified</dt><dd id="bcOver">+360 psi</dd></div>
+     <div><dt>Lowest test</dt><dd id="bcLow">3,760 psi</dd></div>
+     <div><dt>Lowest allowed</dt><dd id="bcFloor">3,500 psi</dd></div>
+     <div><dt>Standard deviation</dt><dd id="bcSd"></dd></div>
+    </dl>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>ACI 318 accepts the concrete’s strength when both of these are true:</p>
+    <ul><li>Every average of three tests in a row is at least the specified strength.</li><li>No test is more than 500 psi below it. When the specified strength is over 5,000 psi, no test is more than 10% below it.</li></ul>
+    <h3>Worked example</h3><p>With 4,000 psi specified, tests of 4,150, 3,760 and 4,330 average 4,080. The 3,760 is under the specified strength, but within 500 psi of it. Both rules are met.</p>
+    <h3>If a rule isn’t met</h3><p>A low average means steps are due to raise the strength. A test below the second limit also calls for an investigation. Start with how the cylinders were made, stored and tested.</p></div>
+   <div><h2>Read it with the lab report</h2>
+    <ul><li>These rules are for standard-cured cylinders at the age in the specification. Results from 7 days are an early look, not a pass or fail.</li><li>Low-carbon mixes often gain strength later. If the specification sets 56 days, use 56-day results.</li><li>Your project’s specification may set other rules. The engineer of record decides whether the concrete is accepted.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.concrete.org/frequentlyaskedquestions/faqid/13.aspx">ACI, strength test acceptance under ACI 318-19, section 26.12.3.1</a></li><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/09pr.pdf">NRMCA, Low Concrete Cylinder Strength (CIP 9)</a></li><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/35pr.pdf">NRMCA, Testing Compressive Strength (CIP 35)</a></li></ul></div>
+  </div>
+  {{ share("break-check", "BreakCheck") }}
+ </div>
+</section>

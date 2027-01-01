@@ -1,0 +1,69 @@
+---
+permalink: "/ticket-water/"
+section: "ticket-water"
+widget: "ticket-water"
+title: "OpenBatch TicketWater: Water-Cement Ratio From a Ticket"
+description: "Work out the water-cementitious ratio from a ready-mix ticket, counting water on the sand and stone, and see how much water the load can still take."
+image: "/img/pe-mixing.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "ticket-water/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share %}
+{{ hero("TicketWater", "Can this load take more water? Copy the numbers from the delivery ticket to find out.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Water calculator">
+ <div class="in">
+  {{ units("The starting ticket is an example, with totals for the whole load.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>From the ticket</legend>
+     {{ field("yd", "Concrete in the load", "yd3", 10, 1, "data-above") }}
+     {{ field("cem", "All cement, slag, fly ash and other SCMs", "lb", 5640, 50, "data-above") }}
+     {{ field("bat", "Water batched, with any ice", "gal", 200, 5, "") }}
+     {{ field("tr", "Water added since", "gal", 10, 1, "") }}
+    </fieldset>
+    <fieldset class="form"><legend>Sand</legend>
+     {{ field("sw", "Weight as batched", "lb", 13125, 100, "") }}
+     {{ field("sm", "Total moisture", "", 5, 0.5, 'data-hi="40"', "%") }}
+     {{ field("sa", "Absorption", "", 1, 0.1, 'data-hi="40"', "%") }}
+    </fieldset>
+    <fieldset class="form"><legend>Stone</legend>
+     {{ field("gw", "Weight as batched", "lb", 18000, 100, "") }}
+     {{ field("gm", "Total moisture", "", 1, 0.5, 'data-hi="40"', "%") }}
+     {{ field("ga", "Absorption", "", 0.8, 0.1, 'data-hi="40"', "%") }}
+    </fieldset>
+    <fieldset class="form"><legend>The limits</legend>
+     {{ field("max", "Highest ratio allowed", "", 0.45, 0.01, 'data-above data-hi="2"', "w/cm") }}
+     {{ field("des", "Mix design water, if listed", "galyd", "", 1, "data-above data-opt") }}
+    </fieldset>
+   </form>
+   <div class="sr-out">
+    {{ status("Room for 29.5 gal in this load", "That’s what the ratio limit leaves. The slump limit still applies, and so does any rule on the job against adding water.") }}
+    <div class="wk-pic"><h3>Water in the load, against the limit</h3><div id="twPic"></div><ul class="wk-key"><li style="--c:#7FB2C9"><i></i>Batched <b id="twP"></b></li><li style="--c:light-dark(#2F665C,#5F958B)"><i></i>On the aggregate <b id="twA"></b></li><li style="--c:#E0A64E"><i></i>Added since <b id="twT"></b></li><li style="--c:var(--ink)"><i class="l"></i>Limit</li></ul></div>
+    <dl class="sr-kpi">
+     <div><dt>Ratio now</dt><dd id="twNow">0.406</dd></div>
+     <div><dt>Highest allowed</dt><dd id="twMax">0.45</dd></div>
+     <div><dt>Room left, by volume</dt><dd id="twPer"></dd></div>
+     <div><dt>Water on the aggregate</dt><dd id="twAgg"></dd></div>
+     <div><dt>All the water in the load</dt><dd id="twTotal"></dd></div>
+     <div><dt>Most the load can hold</dt><dd id="twLimit"></dd></div>
+    </dl>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Wet sand and stone carry water the ticket’s gallons don’t show. Only the water above what the aggregate absorbs counts toward the ratio. Aggregate that arrives dry takes some back.</p>
+    <p class="wk-f">aggregate water: dry weight × (moisture − absorption)<br>ratio: (batched + aggregate + added) ÷ all cementitious<br>room: limit × cementitious − water so far</p>
+    <h3>Worked example</h3><p>Sand batched at 13,125 lb with 5% moisture is 12,500 lb dry. With 1% absorption, it brings 4% of that, or 500 lb of water. That’s about 60 gallons.</p></div>
+   <div><h2>Before you open the valve</h2>
+    <ul><li>Check that the project allows water on site, who can approve it, and the highest slump allowed.</li><li>Add it before the load is discharged, past the first quarter yard used to check slump. Then mix at least 30 more turns at mixing speed.</li><li>Write the amount on the ticket and get it signed.</li><li>As a rule of thumb, a gallon a yard raises slump about an inch. A water reducer can raise it without changing the ratio.</li><li>Count admixture water too if the dose is large enough to move the ratio by more than 0.01.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/26pr.pdf">NRMCA, Jobsite Addition of Water (CIP 26)</a></li><li><a href="https://www.nrmca.org/wp-content/uploads/2020/04/Tip6w.pdf">NRMCA, Aggregate Moisture (TIP 6)</a></li><li><a href="https://www.nrmca.org/wp-content/uploads/Guide-to-Spec-2026-final.pdf">NRMCA, Guide to Improving Specifications, 2026</a>: what counts as mixing water</li></ul></div>
+  </div>
+  {{ share("ticket-water", "TicketWater") }}
+ </div>
+</section>
