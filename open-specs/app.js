@@ -75,6 +75,7 @@ B. Discharge concrete within 90 minutes of batching.`;
     if (f.hits.length > 6) body.append(el('p', 'sm', `And ${f.hits.length - 6} more. The report lists them all.`));
     body.append(line('Why it’s flagged:', f.why), line('Check first:', f.first), line('Next step:', f.next));
     if (f.src.length) { const p = el('p', 'os-src', 'Source: '); f.src.forEach((k, i) => { const x = R.SOURCES[k], a = el('a', '', x.title); a.href = x.url; if (i) p.append('; '); p.append(a, ` (${x.role[0].toLowerCase()}${x.role.slice(1)})`); }); body.append(p); }
+    const words = window.OTterms && OTterms.row(f.id); if (words) body.append(words);
     const choice = el('div', 'os-pick'), lead = el('p', 'os-pickh', 'Your decision'), note = type('Reason (optional)', 'note', was.note, { maxLength: 400 }), edit = el('div', 'os-edit form'), area = el('label', '', 'Draft revision. Your wording to edit, and not yet approved'), ta = el('textarea'), by = type('Confirmed by', 'by', was.by, { maxLength: 120, placeholder: 'Engineer or architect responsible' });
     ta.rows = 4; ta.value = was.draft || f.draft; area.append(ta); edit.append(area, by); edit.hidden = was.choice !== 'change';
     lead.id = `os-d-${f.id}`; choice.setAttribute('role', 'group'); choice.setAttribute('aria-labelledby', lead.id);
