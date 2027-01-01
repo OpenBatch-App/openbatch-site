@@ -6,7 +6,7 @@ title: "OpenTerms: The Language of Concrete"
 description: "Help OpenBatch document the language of concrete. Find a term, propose a definition or share how your crew uses it."
 image: "/img/pe-screeding.jpg"
 noindex: "yes"
-scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.min.js", "openterms/community.js", "openterms/terms.js"]
+scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.min.js", "openterms/community.js", "openterms/say.js", "openterms/terms.js"]
 ---
 {# The names are in src/_data/openTerms.json and the published definitions in src/_data/openTermsPublished.json. src/_data/termIndex.js sorts them by letter. #}
 {% include "openterms-service.html" %}
@@ -52,7 +52,7 @@ scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.
 {%- for g in termIndex.letters %}
    <section class="az-s" id="{{ g.id }}" aria-labelledby="h-{{ g.id }}"><h3 id="h-{{ g.id }}">{{ g.l }}</h3><ul>
 {%- for t in g.terms %}
-<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}{% if t.p.basis.length %} data-b="{% for b in t.p.basis %}{{ b.key }} {% endfor %}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}{% if t.p %}{% for b in t.p.basis %} <i class="ot-m src">{{ b.name }}</i>{% endfor %} <i class="ot-m {{ t.p.mark }}">{{ t.p.markName }}</i>{% endif %}</a>{% if t.p %}<div class="ot-pre"{% if t.p.published %} data-p{% endif %}><p>{{ t.p.definition }}</p>{% if not t.p.published and (t.p.sources.length or t.p.basis.length) %}<small>{% for b in t.p.basis %}<a href="{{ b.url }}" rel="nofollow noopener" target="_blank">{{ b.title }}</a>{% endfor %}{% for s in t.p.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a>{% endfor %}</small>{% endif %}</div>{% endif %}</li>
+<li id="term-{{ t.slug }}" data-i="{{ t.id }}" data-a="{{ t.a }}"{% if termRefs.picked[t.slug] or t.p.published %} data-u{% endif %}{% if termRefs.picked[t.slug] %} data-r="{% for r in termRefs.bySlug[t.slug].related %}{{ r.slug }} {% endfor %}"{% endif %}{% if t.aliases %} data-w="{{ t.aliases }}"{% endif %}{% if t.p.basis.length %} data-b="{% for b in t.p.basis %}{{ b.key }} {% endfor %}"{% endif %}><a href="#term-{{ t.slug }}">{{ t.term }}{% if t.p %}{% for b in t.p.basis %} <i class="ot-m src">{{ b.name }}</i>{% endfor %} <i class="ot-m {{ t.p.mark }}">{{ t.p.markName }}</i>{% endif %}</a>{% if t.p %}<div class="ot-pre"{% if t.p.published %} data-p{% endif %}><p>{{ t.p.definition }}</p>{% if not t.p.published and (t.p.sources.length or t.p.basis.length) %}<small>{% for b in t.p.basis %}<a href="{{ b.url }}" rel="nofollow noopener" target="_blank">{{ b.title }}</a>{% endfor %}{% for s in t.p.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a>{% endfor %}</small>{% endif %}</div>{% endif %}</li>
 {%- endfor %}
    </ul></section>
 {%- endfor %}
@@ -65,7 +65,8 @@ scripts: ["openterms/vendor/basecoat.min.js", "openterms/vendor/basecoat-select.
  <button class="ot-x" id="otCardX" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
  <p class="ot-card-a" id="otCardA"></p><h2 id="otCardT"></h2><p class="ot-card-w" id="otCardW"></p>
  <div class="ot-card-d" id="otCardD"></div>
- <div class="ot-wbtns"><button class="btn dark" id="otCardGo" type="button">Help define it</button><button class="btn line" id="otCardCopy" type="button">Copy link</button></div>
+ <div class="ot-wbtns"><button class="btn dark" id="otCardGo" type="button">Help define it</button><button class="btn line" id="otCardShare" type="button" data-share data-full aria-haspopup="dialog">Share</button></div>
+ <div class="ot-copies"><button id="otCardCopy" type="button" data-copy-link=""><span role="status">Copy link</span></button><button id="otCardDef" type="button" data-copy-link=""><span role="status">Copy definition</span></button><button id="otCardCite" type="button" data-copy-link=""><span role="status">Copy citation</span></button><a id="otCardPage" href="/terms/" hidden>Full page</a></div>
  <div id="otCom"></div>
  <div class="ot-near" id="otNear"></div>
  <div class="ot-pn"><button type="button" id="otPrev1">← Previous</button><button type="button" id="otNext1">Next →</button></div>

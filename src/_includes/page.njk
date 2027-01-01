@@ -6,7 +6,7 @@
 <script>{% include "old-links.js" %}</script>
 {%- set t = fullTitle or (title + " | OpenBatch") %}
 {%- set shareTitle = title or fullTitle %}
-{%- set img = page.url | shareCard(cardTitle or shareTitle, image, tallImage) %}
+{%- set img = page.url | shareCard(cardTitle or shareTitle, image, tallImage, termPage) %}
 <title>{{ t }}</title>
 <meta name="description" content="{{ description }}">
 {% if noindex %}<meta name="robots" content="noindex">
@@ -48,7 +48,7 @@
 {% include "header.html" %}
 <main id="main" tabindex="-1">
 {{ page.url | sectionRow | safe }}
-<div data-page="{{ section }}"{% if widget %} data-widget="{{ widget }}"{% endif %} class="on"{% if section != "search" %} data-pagefind-body{% if title %} data-pagefind-meta="title:{{ title | replace('"', "&quot;") | safe }}"{% endif %}{% endif %}>
+<div data-page="{{ section }}"{% if widget %} data-widget="{{ widget }}"{% endif %} class="on"{% if section != "search" and not termPage %} data-pagefind-body{% if title %} data-pagefind-meta="title:{{ title | replace('"', "&quot;") | safe }}"{% endif %}{% endif %}>
 {% if kinds[page.url] %}<meta data-pagefind-meta="kind[content]" content="{{ kinds[page.url] }}">
 {% endif %}{{ content | safe }}
 </div>
@@ -59,6 +59,11 @@
 <script src="/share-kit/share.js?v={{ build.share }}" defer></script>
 <script src="/footer-menu/vendor/details-utils.js" defer></script>
 {% if section == "constructability" %}<script src="/assets/scorecard.js?v={{ build.scorecard }}"></script>
+{% endif %}{# the definitions this page can show beside its words (openterms/define.js) #}
+{% if section == "open-specs" %}<script type="application/json" id="otTerms" data-new-tab>{{ termRefs.forSpecs | safe }}</script>
+<script src="/openterms/define.js?v={{ build.define }}" defer></script>
+{% elif a.terms.length %}<script type="application/json" id="otTerms">{{ a.terms | termPack | safe }}</script>
+<script src="/openterms/define.js?v={{ build.define }}" defer></script>
 {% endif %}{% for s in scripts %}<script src="/{{ s }}" defer></script>
 {% endfor %}{% if widget %}<script>if('serviceWorker'in navigator&&window.top===window)addEventListener('load',()=>navigator.serviceWorker.register('/{{ widget }}/sw.js').catch(()=>{}))</script>
 {% endif %}</body>
