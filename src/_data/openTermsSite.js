@@ -8,8 +8,8 @@ const published = practice ? JSON.parse(require('fs').readFileSync(process.env.O
 const drafts = practice ? { entries: [] } : process.env.OPENTERMS_AI ? JSON.parse(require('fs').readFileSync(process.env.OPENTERMS_AI, 'utf8')) : require('./openTermsAi.json');
 const service = practice ? { url: '/practice', key: 'practice' } : require('./openTermsService.json');
 const names = new Map(require('./openTerms.json').map(t => [t.id, t]));
-/* the four small marks beside a term, in the order they are explained on /terms/. "ai" covers every definition AI wrote, credited or not. */
-const MARKS = [['community', 'Community', 'Written by a person'], ['discussed', 'Discussed', 'People have weighed in'], ['confirmed', 'Confirmed', 'Checked by a reviewer'], ['ai', 'AI', 'First draft']];
+/* the four small marks beside a term, in the order they are explained on /terms/. "ai" (shown as "First draft") covers every definition AI wrote, credited or not. */
+const MARKS = [['community', 'Community', 'Written by a person'], ['discussed', 'Discussed', 'People have weighed in'], ['confirmed', 'Confirmed', 'Checked by a reviewer'], ['ai', 'First draft', '']];
 /* industry lists our definitions follow, best source first. "basis" on an entry in openTermsAi.json names them; the wording is always our own. */
 const LISTS = {
   aci: { name: 'ACI', title: 'ACI Concrete Terminology (ACI CT-25), reworded', url: 'https://www.concrete.org' },
