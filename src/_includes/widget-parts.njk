@@ -11,8 +11,12 @@
 {# k: short name. q: what it measures, from the list at the top of widget-kit/kit.js. more: data-above (must be over zero), data-opt (may be blank), data-hi, data-lo. The value is in US units. #}
 {% macro field(k, label, q, value, step, more, unit) %}<label for="wk-{{ k }}"><span>{{ label }}</span><span class="sr-in"><input id="wk-{{ k }}" type="number" inputmode="decimal" step="any" data-k="{{ k }}"{% if q %} data-q="{{ q }}"{% endif %} data-step="{{ step }}" value="{{ value }}" {{ more | safe }}>{% if q or unit %}<i{% if q %} data-u{% endif %}>{{ unit }}</i>{% endif %}</span></label>{% endmacro %}
 {% macro status(head, say) %}<div role="status" aria-live="polite"><div class="sr-status none" id="wkStatus"><h2>{{ head }}</h2><p>{{ say }}</p></div></div>{% endmacro %}
-{% macro actions() %}<div class="wk-do"><button type="button" data-do="copy">Copy the answer</button><button type="button" data-do="link">Copy a link to these numbers</button><button type="button" data-do="print">Print</button></div>
-    <p class="wk-said" id="wkSaid" role="status"></p><textarea class="wk-box" id="wkCopy" aria-label="Text to copy" readonly hidden></textarea>{% endmacro %}
+{% macro actions(private, copy) %}{% if private %}<div class="wk-do"><button type="button" data-do="copy">{{ copy or "Copy the answer" }}</button><button type="button" data-do="print">Print</button><button type="button" data-do="clear">Clear and start over</button></div>
+    <p class="wk-priv">What you enter stays in this browser and never goes in a link. To share it, copy or print it.</p>
+    {% else %}<div class="wk-do"><button type="button" data-do="copy">Copy the answer</button><button type="button" data-do="link">Copy a link to these numbers</button><button type="button" data-do="print">Print</button></div>
+    {% endif %}<p class="wk-said" id="wkSaid" role="status"></p><textarea class="wk-box" id="wkCopy" aria-label="Text to copy" readonly hidden></textarea>{% endmacro %}
 {% macro share(id, name) %}<div class="wk-share wk-more"><h2>Put {{ name }} on your website</h2><p>Producers, associations and schools can show this widget on their own pages for free. Paste this code where you want it.</p>
    <textarea class="wk-box" id="wkEmbed" aria-label="Code for your website" readonly rows="3">&lt;iframe src="https://openbatch.app/{{ id }}/?embed" title="{{ name }} by OpenBatch" width="100%" height="900" style="border:0" loading="lazy" allow="geolocation; clipboard-write"&gt;&lt;/iframe&gt;</textarea>
    <div class="wk-do"><button type="button" data-do="embed">Copy the code</button><a href="/widgets/">See all the widgets</a></div></div>{% endmacro %}
+{# Up to three questions worth asking next: [[address, question, what the page does], ...] #}
+{% macro next(list) %}<div class="wk-share wk-next"><h2>What comes next?</h2><ul class="wl-big">{% for n in list %}<li><a href="{{ n[0] }}">{{ n[1] }}</a><p>{{ n[2] }}</p></li>{% endfor %}</ul></div>{% endmacro %}

@@ -2,7 +2,7 @@
 permalink: "/widgets/"
 section: "widgets"
 title: "OpenWidgets: Concrete Calculators for the Jobsite"
-description: "Free concrete calculators for yards, haul time, joints, surface drying, ticket water and strength tests. Use them on a phone, even without a signal."
+description: "Free concrete calculators for yards, haul time, joints, drying, ticket water, yield, admixtures, mix changes and strength tests. They work without a signal."
 image: "/img/pe-screeding.jpg"
 scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "widget-kit/list.js"]
 ---
@@ -10,7 +10,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "w
  <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
   <div class="eyebrow">OpenTools</div>
   <h1 id="h-wg" tabindex="-1" style="margin-top:12px">OpenWidgets</h1><p class="by-ob">by OpenBatch</p>
-  <p class="lede">Working answers for the questions that come up on a concrete job, from the first takeoff to the last cylinder break. Free, with no account.</p>
+  <p class="lede">Working answers for the questions that come up on a concrete job, from the first takeoff to the first try of a new mix. Free, with no account.</p>
   <div class="cta"><a class="btn lime" href="#widgets">Pick a question</a><a class="btn line" href="#install">Put one on your phone</a></div>
  </div></div>
 </section>
@@ -26,7 +26,6 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "w
      <div class="wl-pic" aria-hidden="true">{% widgetPicture w.id %}</div>
      <div><p class="wl-n"><img src="/{{ w.id }}/icon-192.png" width="32" height="32" alt=""><span>{{ w.name | replace("OpenBatch ", "") }} <small class="by-ob">by OpenBatch</small></span></p>
       <h3><a href="/{{ w.id }}/">{{ w.q }}</a></h3><p class="wl-t">{{ w.does }}</p><p class="wl-h">Have ready: {{ w.have }}.</p></div>
-     <span class="btn dark wl-go" aria-hidden="true">Open</span>
     </li>{% endif %}{% endfor %}
    </ul>
   </div>{% endfor %}
@@ -38,8 +37,8 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "w
  <div class="in">
   <div class="head"><h2 id="h-wg-t">Check our math</h2><p class="lede">Every calculator shows its formula, a worked example and where its limits come from.</p></div>
   <div class="ob-boxes wg-notes" style="margin-top:0">
-   <div class="ob-summary"><div><h3>Send the numbers, not a screenshot</h3><p>The newer calculators give you a link that opens with your numbers filled in. Use it in an email, a daily report or an RFI. Most also switch between US units and metric.</p></div></div>
-   <div class="ob-summary"><div><h3>Put one on your website</h3><p>Producers, associations and schools can show a widget on their own pages. Open PourCount, JointPlan, SurfaceWatch, TicketWater or BreakCheck and copy the code at the bottom.</p></div></div>
+   <div class="ob-summary"><div><h3>Send the numbers, not a screenshot</h3><p>The newer calculators give you a link that opens with your numbers filled in. Use it in an email, a daily report or an RFI. Mixes, admixture rates and trial plans stay private: they never go in a link.</p></div></div>
+   <div class="ob-summary"><div><h3>Put one on your website</h3><p>Producers, associations and schools can show most of the calculators on their own pages. Open one and copy the code at the bottom.</p></div></div>
    <div class="ob-summary"><div><h3>Your judgment comes first</h3><p>These are for planning and quick checks. Your specification, your producer and the engineer of record decide.</p></div></div>
   </div>
  </div>
