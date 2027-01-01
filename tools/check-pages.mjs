@@ -26,8 +26,8 @@ const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.li
 /* and one news brief, once there is one */
 for (const d of fs.readdirSync(path.join(OUT, 'opennews'), { withFileTypes: true })) if (fs.existsSync(path.join(OUT, 'opennews', d.name, 'index.html'))) { pages.push(`/opennews/${d.name}/`, '/videos/slump/'); break }
 const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
-const context = async (width, height) => {
-  const c = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+const context = async (width, height, colorScheme = 'light') => {
+  const c = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', colorScheme });
   await c.route(u => u.origin !== at, r => r.abort());
   return c;
 };
@@ -46,6 +46,9 @@ const visit = async (c, url, width) => {
   await p.close();
 };
 if (part !== 'ways') await Promise.all([[390, 844], [768, 1024], [1440, 900]].map(async ([w, h]) => { const c = await context(w, h), left = [...pages]; await Promise.all([1, 2].map(async () => { while (left.length) await visit(c, left.shift(), w) })); await c.close() }));
+/* and once more as a phone set to dark mode shows them: text must stay readable. A section that is always light needs color-scheme:light beside its background. */
+if (part !== 'ways') { const c = await context(390, 844, 'dark'), left = [...pages]; await Promise.all([1, 2, 3, 4].map(async () => { while (left.length) { const url = left.shift(), p = await c.newPage(); await p.goto(at + url); await p.waitForTimeout(400); await p.evaluate(axe);
+  const f = await p.evaluate(() => axe.run({ exclude: [['.ap-no']] }, { runOnly: ['color-contrast'], resultTypes: ['violations'] })); for (const v of f.violations) bad.push(`${url} in dark mode  ${v.help}, ${v.nodes.length} place${v.nodes.length > 1 ? 's' : ''}, first ${v.nodes[0].target.join(' ')}`); await p.close() } })); await c.close() }
 
 /* the ways through the site */
 const step = async (name, width, url, run) => { if (part === 'pages' || process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return; const c = await context(width, 900), p = await c.newPage(); try { await p.goto(at + url); await p.waitForTimeout(400); if (!await run(p)) bad.push(`${name}  didn't work`) } catch (e) { bad.push(`${name}  ${e.message.split('\n')[0]}`) } await c.close() };
