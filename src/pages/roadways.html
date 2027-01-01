@@ -103,7 +103,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "home-scene/scene.js", "road
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "VideoObject",
   "name": {{ site.roadFilm.name | dump | safe }}, "description": {{ site.roadFilm.description | dump | safe }},
-  "thumbnailUrl": ["{{ site.url }}{{ site.roadFilm.poster }}"], "uploadDate": "{{ site.roadFilm.published }}", "duration": "PT1M2S",
+  "thumbnailUrl": ["{{ site.url }}{{ site.roadFilm.poster }}"], "uploadDate": "{{ site.roadFilm.published }}", "duration": "PT1M3S",
   "contentUrl": "{{ site.url }}{{ site.roadFilm.video }}", "inLanguage": "en",
   "publisher": { "@type": "Organization", "name": "OpenBatch", "url": "{{ site.url }}/" } }
 </script>
