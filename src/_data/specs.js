@@ -1,7 +1,7 @@
 /* The wording list, sources and choices on /open-specs/, from the same files the page's own tools use. */
 const R = require('../../open-specs/rules.js');
 const { OPTIONS } = require('../../open-specs/draft.js');
-const LINES = require('../../open-specs/lines.js');
+const LINES = require('./specPictures.js');
 const src = k => ({ id: k, ...R.SOURCES[k] });
 /* The sample sheet at the top of the page. Invented clauses; tools/openspecs.test.mjs checks that the review gives each one the result shown here. */
 const SAMPLE = [
