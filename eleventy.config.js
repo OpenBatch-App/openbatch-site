@@ -30,7 +30,7 @@ module.exports = config => {
   /* The map's script and data get an address that changes with their contents, so a browser never runs a saved old one with the new page. */
   config.on('eleventy.after', async ({ dir }) => {
     const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
-    for (const f of ['map.js', 'community.js', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
+    for (const f of ['map.js', 'community.js', 'hiring.js', 'careers.csv', 'towns.json', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
     for (const f of fs.readdirSync('map/aerial').sort()) hash.update(fs.readFileSync(`map/aerial/${f}`));
     hash.update(fs.readFileSync('src/js/form.js'));
     /* the OpenNews briefs about each project, so the map can link to them */
@@ -39,7 +39,7 @@ module.exports = config => {
     hash.update(news);
     let html = fs.readFileSync('map/index.html', 'utf8');
     const v = hash.digest('hex').slice(0, 10), swap = (tag, to) => { if (!html.includes(tag)) throw new Error(`map/index.html no longer has ${tag}, which the build fills in`); html = html.replace(tag, to) };
-    for (const f of ['/assets/form.js', 'community.js', 'map.js']) swap(`<script src="${f}">`, `<script src="${f}?v=${v}">`);
+    for (const f of ['/assets/form.js', 'community.js', 'hiring.js', 'map.js']) swap(`<script src="${f}">`, `<script src="${f}?v=${v}">`);
     /* the map's forms use the same delivery service as the site's; with no key there, they build an email draft */
     swap(' data-inquiry>', inquiry.key ? ` data-key="${inquiry.key}" action="${inquiry.endpoint}">` : '>');
     fs.writeFileSync(page, html);

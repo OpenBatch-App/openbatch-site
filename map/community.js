@@ -12,7 +12,7 @@ let api, mode = '', place = null, before = {}, spot = null, marker = null, opene
 const drafts = new Map();
 
 /* ---------- tabs ---------- */
-const tabs = ['explore', 'help'];
+const tabs = ['explore', 'hiring', 'help'], current = () => tabs.find(t => !$(t).hidden);
 function tab(id, focus) {
   for (const t of tabs) {
     const on = t === id;
@@ -21,12 +21,14 @@ function tab(id, focus) {
     $(t).hidden = !on;
   }
   if (focus) $('tab-' + id).focus({ preventScroll: true });
+  dispatchEvent(new CustomEvent('openmap:tab', { detail: id }));
   /* on a phone the tabs move to the top, so the search and its results fit under them */
-  if (id === 'help' && innerWidth <= 800) $('panel').scrollTop += document.querySelector('.tabs').getBoundingClientRect().top - $('panel').getBoundingClientRect().top - 10;
+  if (id !== 'explore' && innerWidth <= 800) $('panel').scrollTop += document.querySelector('.tabs').getBoundingClientRect().top - $('panel').getBoundingClientRect().top - 10;
 }
 for (const t of tabs) $('tab-' + t).addEventListener('click', () => tab(t));
 document.querySelector('.tabs').addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); tab($('help').hidden ? 'help' : 'explore', true); }
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (step) { e.preventDefault(); tab(tabs[(tabs.indexOf(current()) + step + tabs.length) % tabs.length], true); }
 });
 
 /* ---------- find your own listing ---------- */
@@ -202,7 +204,7 @@ function back() {
   $('browse').hidden = !!p;
   try { history.replaceState(null, '', p ? '#' + p.id : location.pathname + location.search); } catch { /* some embeds don't allow it */ }
   if (p) $('detail').querySelector(`[data-report=${had}]`)?.focus();
-  else from?.isConnected && from.offsetParent ? from.focus() : $(`tab-${$('help').hidden ? 'explore' : 'help'}`).focus();
+  else from?.isConnected && from.offsetParent ? from.focus() : $('tab-' + current()).focus();
 }
 $('r-back').addEventListener('click', back);
 f('wrong').addEventListener('change', fit);
@@ -287,10 +289,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-repo
 addEventListener('openmap:ready', () => {
   api = window.OpenMap;
   api.leave = leave;
-  /* #help, #add and #project open this side of the map from any link */
+  /* #hiring, #help, #add and #project open this side of the map from any link */
   api.open = id => {
-    if (!['help', 'add', 'project'].includes(id)) return false;
+    if (!['hiring', 'help', 'add', 'project'].includes(id)) return false;
     api.select(null, { focus: false });
+    if (id === 'hiring') { $('panel').scrollTop = 0; tab('hiring'); return true; }
     if (id === 'help') { $('panel').scrollTop = 0; tab('help'); $('me').focus({ preventScroll: true }); }
     else open(id, null, null);
     return true;
