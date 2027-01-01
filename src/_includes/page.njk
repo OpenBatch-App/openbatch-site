@@ -62,6 +62,8 @@
 {% endif %}{# the definitions this page can show beside its words (openterms/define.js) #}
 {% if section == "open-specs" %}<script type="application/json" id="otTerms" data-new-tab>{{ termRefs.forSpecs | safe }}</script>
 <script src="/openterms/define.js?v={{ build.define }}" defer></script>
+{% elif l.marked.length %}<script type="application/json" id="otTerms">{{ termRefs.forLesson(l) | safe }}</script>
+<script src="/openterms/define.js?v={{ build.define }}" defer></script>
 {% elif a.terms.length %}<script type="application/json" id="otTerms">{{ a.terms | termPack | safe }}</script>
 <script src="/openterms/define.js?v={{ build.define }}" defer></script>
 {% endif %}{% for s in scripts %}<script src="/{{ s }}" defer></script>
