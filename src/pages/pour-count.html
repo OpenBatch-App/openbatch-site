@@ -1,0 +1,59 @@
+---
+permalink: "/pour-count/"
+section: "pour-count"
+widget: "pour-count"
+title: "OpenBatch PourCount: Concrete Yards, Truckloads and Bags"
+description: "Add up slabs, footings, walls and round columns to get cubic yards to order, truckloads and bags of mix. US and metric. Free, no account."
+image: "/img/pe-discharge.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "pour-count/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share %}
+{{ hero("PourCount", "How much concrete do you need to order? Add each part of the pour and get one total.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Concrete order calculator">
+ <div class="in">
+  {{ units("The starting sizes are an example. Change them to match your plan.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <ul class="pc-list" id="pcParts" aria-label="Parts of the pour"></ul>
+    <div class="pc-add" role="group" aria-label="Add a part"><button type="button" data-add="slab">Add a slab</button><button type="button" data-add="footing">Add a footing</button><button type="button" data-add="wall">Add a wall</button><button type="button" data-add="round">Add a round column or hole</button></div>
+    <fieldset class="form"><legend>The order</legend>
+     {{ field("extra", "Extra for waste and uneven ground", "", 8, 1, 'data-hi="100"', "%") }}
+     {{ field("truck", "Concrete per truck", "yd3", 10, 1, "data-above") }}
+     {{ field("bag", "One bag makes", "ft3", 0.6, 0.05, "data-above") }}
+    </fieldset>
+    <p class="wk-help">Producers suggest 4% to 10% extra. An 80 lb bag makes about 0.6 ft³ (17 L), and a 60 lb bag about 0.45 ft³ (12.7 L). Your bag lists its own.</p>
+   </form>
+   <div class="sr-out">
+    {{ status("Order 8 yd³", "7.41 yd³ from the plan plus 8% extra, rounded up to the next quarter yard.") }}
+    <dl class="sr-kpi">
+     <div><dt>From the plan</dt><dd id="pcPlan">7.41 yd³</dd></div>
+     <div><dt>Extra and rounding</dt><dd id="pcExtra">0.59 yd³</dd></div>
+     <div><dt>Truckloads</dt><dd id="pcLoads">1</dd></div>
+     <div><dt>On the last truck</dt><dd id="pcLast">8 yd³</dd></div>
+     <div><dt>Or bags of mix</dt><dd id="pcBags">360</dd></div>
+     <div><dt>Weight, about</dt><dd id="pcLb">32,400 lb</dd></div>
+    </dl>
+    <div class="wk-pic"><h3>What makes up the order</h3><div class="pc-pic" id="pcPic"></div>
+     <div class="wk-tab"><table><thead><tr><th scope="col">Part</th><th scope="col" id="pcUnit">yd³</th></tr></thead><tbody id="pcRows"><tr><th scope="row">Slab</th><td>7.41</td></tr></tbody></table></div></div>
+    <div class="wk-do wk-more"><a id="pcReach" href="/site-reach/">Check the haul for this order in SiteReach</a></div>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Each part’s volume comes from its sizes. The parts are added together, the extra goes on top, and the total rounds up to the next quarter yard. The weight is for normal-weight concrete at 150 pounds a cubic foot.</p>
+    <p class="wk-f">slab: length × width × thickness<br>round: π × (diameter ÷ 2)² × height<br>order: total × (1 + extra), rounded up</p>
+    <h3>Worked example</h3><p>A slab 30 by 20 feet and 4 inches thick is 200 cubic feet, or 7.41 cubic yards. With 8% extra, that’s an order of 8 yards.</p></div>
+   <div><h2>Before you order</h2>
+    <ul><li>Measure the forms and check the depth of the base in several spots. A base that’s half an inch low adds 12% to a 4 inch slab.</li><li>Leave out the space taken by large openings. Reinforcing steel takes up very little.</li><li>Ask the producer how they round, and whether small loads cost more.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/31pr.pdf">NRMCA, Ordering Ready Mixed Concrete (CIP 31)</a>: 4% to 10% extra, and 8 to 12 yards in a truck</li><li><a href="https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf">Quikrete Concrete Mix data sheet</a>: what each bag makes</li></ul></div>
+  </div>
+  {{ share("pour-count", "PourCount") }}
+ </div>
+</section>

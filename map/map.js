@@ -2,6 +2,7 @@
    locations.csv: entries checked by hand. directory.csv: listings from open business data and from OpenBatch's mapping sheet.
    reference.csv: organizations listed without a pin.
    community.csv: what people have confirmed, corrected or added, once OpenBatch has reviewed it. community.js holds the forms.
+   careers.csv: each company's own jobs page, and where it showed open jobs on the day we read it. hiring.js runs "Who's hiring".
    aerial/: a picture of each project's site from above, made by tools/map-aerials.py, with its date and width in aerial.json.
    The base map is basemap.pmtiles. The Aerial switch lays public domain photos from two U.S. government services over it. */
 (() => {
@@ -68,7 +69,7 @@ const fold = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f'’]
 const isWeb = u => /^https?:\/\//.test(u);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-let places = [], references = [], news = {}, sites = {}, aerial = false, shown = [], waiting = 0, selected = null, map = null, mapReady = false;
+let places = [], references = [], news = {}, sites = {}, careers = [], hiringOnly = false, aerial = false, shown = [], waiting = 0, selected = null, map = null, mapReady = false;
 const on = new Set(LAYERS.map(l => l.id));
 const open = new Set();
 const list = cell => (cell || '').split(';').map(s => s.trim()).filter(Boolean);
@@ -111,6 +112,27 @@ function fromAbove(p) {
       <figcaption>${p.pin === 'exact' ? 'The site' : 'The general area'} in ${month(site.taken)}${before ? ', before this project' : ''}. Photo: USDA.</figcaption>
     </figure>`;
 }
+
+/* ---------- careers ---------- */
+
+/* Open jobs count for 30 days after we read the page. After that the button stays and the claim goes, until someone reads it again. */
+const FRESH = 30;
+const fresh = seen => { const age = (Date.now() - Date.parse(seen + 'T12:00:00')) / 864e5; return age < FRESH; };
+const jobsPage = (c, state) => c.careers.replace('{state}', state);
+const and = items => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+/* "Seattle WA" is a town with a job; "UT" alone means the page named no town */
+const spot = job => ({ city: job.slice(0, -3), state: job.slice(-2) });
+function employ(rows) {
+  careers = rows.map(c => ({ ...c, starts: list(c.listings), jobs: fresh(c.seen) ? list(c.jobs).map(spot) : [], places: [] }));
+  for (const p of places) {
+    const c = p.layer !== 'projects' && !p.listing && careers.find(c => c.starts.some(s => p.name.startsWith(s)));
+    if (!c) continue;
+    c.places.push(p);
+    p.work = c;
+    p.hiring = c.jobs.filter(j => j.state === p.state);
+  }
+}
+const jobsIn = (jobs, state) => { const towns = jobs.filter(j => j.city).map(j => j.city); return towns.length ? and(towns) : STATES[state].name; };
 
 /* ---------- panel ---------- */
 
@@ -163,7 +185,7 @@ function refresh() {
   const found = every.filter(listed);
   $('unconfirmed-count').textContent = count(every.filter(p => p.listing).length);
   waiting = words.length ? every.length - found.length : 0;
-  shown = found.filter(p => p.layers.some(l => on.has(l)));
+  shown = hiringOnly ? places.filter(p => p.hiring?.length) : found.filter(p => p.layers.some(l => on.has(l)));
   const total = Object.fromEntries(LAYERS.map(l => [l.id, 0]));
   for (const p of found) for (const l of p.layers) total[l]++;
   const narrowed = words.length || kind;
@@ -213,6 +235,7 @@ function drawDetail(p) {
   const link = (name, url) => isWeb(url) || url === 'NOTICES.txt' ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
   const sources = [[p.source_name, p.source_url], [p.source2_name, p.source2_url]].filter(s => s[0]).map(s => link(...s)).join('<br>');
   const pinned = !!p.pin, state = STATES[p.state]?.name || '';
+  const first = isWeb(p.website);
   const query = p.address && p.pin === 'exact' ? `${p.address}, ${p.city}, ${p.state}` : `${p.lat},${p.lon}`;
   const where = [p.address, p.city, p.county && p.state !== 'AK' ? `${p.county} County` : '', [state, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('detail').innerHTML = `
@@ -222,9 +245,11 @@ function drawDetail(p) {
     <p class="where">${esc(where)}${p.pin === 'approximate' ? '. The pin shows the general area.' : ''}</p>
     ${fromAbove(p)}
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
-    ${pinned ? `<a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
+    ${p.work ? `<a class="go${first ? ' second' : ''}" href="${esc(jobsPage(p.work, p.state))}" target="_blank" rel="noopener">Careers<span class="vh"> at ${esc(p.work.company)}</span></a>` : ''}
+    ${pinned ? `<a class="go${first || p.work ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
     ${pinned && p.layer === 'projects' ? `<a class="go second" href="${esc(earth(p))}" target="_blank" rel="noopener">Open in Google Earth</a>` : ''}
     <button type="button" class="go second" data-share aria-haspopup="dialog" data-url="https://openbatch.app/map/#${esc(p.id)}" data-title="${esc(p.name)} on OpenMap" data-text="${esc(where)}">Share this listing</button>
+    ${p.hiring?.length ? `<p class="jobs"><b>Open jobs in ${esc(jobsIn(p.hiring, p.state))}</b>Seen on ${esc(p.work.company)}’s jobs page on ${day(p.work.seen)}.</p>` : ''}
     <section class="ask" aria-labelledby="ask-h">
       <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Is this listing right?' : 'Did we get this right?'}</h3>
       <p>If you ${p.layer === 'projects' ? 'worked on this project' : 'work here or know this place'}, tell us. You don’t need an account.</p>
@@ -556,11 +581,13 @@ function contribute(rows, items) {
 }
 
 /* What community.js may use. */
-const api = window.OpenMap = { LAYERS, STATES, svg, esc, fold, count, select, refresh, get map() { return mapReady ? map : null; }, get selected() { return selected; }, get places() { return places; }, get references() { return references; }, placing: null };
+const api = window.OpenMap = { LAYERS, STATES, svg, esc, fold, count, select, refresh, day, jobsIn, jobsPage, VERSION, get careers() { return careers; },
+  /* "Who's hiring" shows only the companies with open jobs; the other tabs show everything again */
+  hiringPins(to) { if (to === hiringOnly) return; hiringOnly = to; refresh(); }, calm, get map() { return mapReady ? map : null; }, get selected() { return selected; }, get places() { return places; }, get references() { return references; }, placing: null };
 
 /* news.json is written by the build: the OpenNews briefs about each place. The map works without it, and without the pictures. */
 const extra = file => fetch(file + VERSION).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv'), extra('news.json'), extra('aerial/aerial.json')]).then(([checked, sheet, unpinned, sent, told, pictures]) => {
+Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv'), read('community.csv'), extra('news.json'), extra('aerial/aerial.json'), read('careers.csv').catch(() => [])]).then(([checked, sheet, unpinned, sent, told, pictures, work]) => {
   news = told;
   sites = pictures;
   const known = new Set(unpinned.map(p => p.id));
@@ -570,6 +597,7 @@ Promise.all([read('locations.csv'), read('directory.csv'), read('reference.csv')
       source_url: p.source.startsWith('Overture') ? 'NOTICES.txt' : p.source }))
   ]).map(p => ({ ...p, lat: +p.lat, lon: +p.lon, text: words(p, p.kind, p.mix, p.note, p.lowcarbon) }));
   references = contribute(sent.filter(r => known.has(r.id)), unpinned.map(p => ({ ...p, ...sorted(p), kind: p.type }))).map(p => ({ ...p, text: words(p, p.kind) }));
+  employ(work);
   stack();
   drawLayers();
   refresh();

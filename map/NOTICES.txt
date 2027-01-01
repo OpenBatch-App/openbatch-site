@@ -20,6 +20,11 @@ Base map (basemap.pmtiles)
   Overture Maps Foundation, and OpenStreetMap contributors
   under the Open Database License: https://www.openstreetmap.org/copyright
 
+Towns and ZIP codes (towns.json), used to measure distance in "Who's hiring"
+  Towns: GeoNames, https://www.geonames.org/, Creative Commons Attribution 4.0,
+  https://creativecommons.org/licenses/by/4.0/. OpenBatch kept the eight states on the map and rounded the positions.
+  ZIP codes: U.S. Census Bureau, 2022 Gazetteer. Public domain.
+
 Aerial photos (aerial/, and the map's Aerial view)
   U.S. Geological Survey, The National Map, and the U.S. Department of Agriculture,
   National Agriculture Imagery Program. Public domain.
