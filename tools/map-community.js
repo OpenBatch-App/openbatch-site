@@ -79,4 +79,4 @@ const listings = () => ({ ...Object.fromEntries([...table('map/directory.csv'), 
 
 const ids = file => parse(fs.readFileSync(file, 'utf8')).slice(1).map(r => r[0]);
 module.exports = () => [...checkProjects(table('map/locations.csv')), ...check(fs.readFileSync('map/community.csv', 'utf8'), ['locations', 'directory', 'reference'].flatMap(f => ids(`map/${f}.csv`)))];
-Object.assign(module.exports, { check, checkProjects, projects, listings });
+Object.assign(module.exports, { check, checkProjects, projects, listings, STATES, table });
