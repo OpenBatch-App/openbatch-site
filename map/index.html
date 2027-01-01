@@ -82,7 +82,7 @@ fieldset{margin:0;padding:0;border:0}
 .detail .close{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .detail .ask{margin:22px 0 0;padding:16px 18px 18px;border-radius:12px;background:var(--sage)}
 .ask h3{font-size:17px;line-height:1.3;margin:0 0 4px;text-wrap:balance}.ask p{margin:0}.ask .go{margin-top:14px}.ask .go:not(.second){background:var(--forest);color:#fff}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 20px 0;padding:4px;border-radius:10px;background:var(--concrete)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px 20px 0;padding:4px;border-radius:10px;background:var(--concrete)}
 .tabs button{min-height:44px;padding:6px 8px;border:0;border-radius:7px;background:none;font-weight:600;font-size:15px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--forest);color:#fff}
 .tabs button:not([aria-selected=true]):hover{background:#fff}
@@ -129,6 +129,15 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
 .detail dd{margin:2px 0 14px}
 .detail dd a{overflow-wrap:anywhere}
 .go{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;margin:16px 8px 0 0;border-radius:8px;background:var(--lime);color:var(--graphite);font-weight:700;text-decoration:none}
+.detail .jobs{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--forest);border-radius:0 8px 8px 0;background:var(--sage)}.jobs b{display:block}
+.near{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.near input{height:50px;padding:0 14px;border:2px solid var(--forest);border-radius:8px;background:#fff}.near .go{min-height:50px;margin:0}
+#near-me{min-height:44px;padding:8px 0;border:0;background:none;color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.part #near-said{margin-top:2px;font-size:15px}
+.hiring{list-style:none;margin:10px 0 0;padding:0 20px;border-bottom:1px solid var(--line)}
+.hiring li{padding:14px 0;border-top:1px solid var(--line)}
+.hiring h3{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.3;margin:0}
+.hiring p{margin:3px 0 0}.hiring .when{font-size:14px;color:var(--slate)}
+.hiring .go{min-height:44px;margin-top:10px}
 /* the site from above, and the map's own switch */
 .above{margin:16px 0 0}
 .above button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sage);cursor:pointer}
@@ -156,9 +165,10 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
   .panel{border-right:0;border-top:1px solid var(--line)}
   .intro{padding:18px 16px 0}h1{font-size:23px}.intro h1{margin-bottom:0}.intro .by-ob{font-size:12px;line-height:1.2}
   .find{position:static}
+  .hiring{padding-left:16px;padding-right:16px}
   .reference,.tabs,.call{margin-left:16px;margin-right:16px}
   /* finding and fixing a listing needs more room than the map does, until someone places a pin */
-  body:has(#help:not([hidden])):has(#browse:not([hidden])),body:has(#report:not([hidden])){grid-template-rows:auto 24dvh minmax(0,1fr)}
+  body:has(:is(#help,#hiring):not([hidden])):has(#browse:not([hidden])),body:has(#report:not([hidden])){grid-template-rows:auto 24dvh minmax(0,1fr)}
   body.placing:has(#report:not([hidden])){grid-template-rows:auto 48dvh minmax(0,1fr)}
   .part,.report{padding-left:16px;padding-right:16px}
   .find,.groups,.list h2,.list button,.about,.detail,.empty{padding-left:16px;padding-right:16px}
@@ -179,8 +189,9 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
       <p>A community map of the concrete industry in eight western states. This is the starting point. Find your company, fix what’s wrong and add what’s missing, and it becomes a resource for the whole industry.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="OpenMap">
-      <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="true">Explore the map</button>
-      <button type="button" role="tab" id="tab-help" aria-controls="help" aria-selected="false" tabindex="-1">Find your listing</button>
+      <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="true">Explore</button>
+      <button type="button" role="tab" id="tab-hiring" aria-controls="hiring" aria-selected="false" tabindex="-1">Who’s hiring</button>
+      <button type="button" role="tab" id="tab-help" aria-controls="help" aria-selected="false" tabindex="-1">Your listing</button>
     </div>
     <div id="explore" role="tabpanel" aria-labelledby="tab-explore">
     <div class="find">
@@ -211,9 +222,35 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
       <p>Montana, Utah, Nevada, California and Alaska have their first listings, and you can add more.</p>
       <p>The aerial photos are public domain pictures from the U.S. Geological Survey and the U.S. Department of Agriculture. Each project’s picture says when it was taken. Turning on Aerial loads the photos from two government websites, nationalmap.gov and geoplatform.gov.</p>
       <p>A listing isn’t an endorsement. It doesn’t mean a company supplies a low-carbon mix or works with OpenBatch. Project results are as each source reports them, and methods differ, so the figures shouldn’t be compared with each other.</p>
+      <p>A Careers button opens that company’s own jobs page. <a href="#hiring">Who’s hiring</a> lists the ones whose page showed open jobs, with the day we read it.</p>
       <p>Small firms without a website are shown by city only.</p>
       <p><a href="#help">Find, correct or add a listing</a><br><a href="NOTICES.txt">Data sources and licenses</a></p>
     </section>
+    </div>
+    <div id="hiring" role="tabpanel" aria-labelledby="tab-hiring" hidden>
+      <section class="part">
+        <h2>Who’s hiring near you</h2>
+        <p>Find a company on the map with open jobs, then apply on its own jobs page.</p>
+        <form class="near" id="near" novalidate>
+          <input type="text" id="near-q" placeholder="Your city or ZIP" aria-label="Your city or ZIP" autocomplete="off" list="near-towns" maxlength="60">
+          <datalist id="near-towns"></datalist>
+          <button type="submit" class="go">Find</button>
+        </form>
+        <button type="button" class="more" id="near-me">Use my location</button>
+        <p class="said" id="near-said" role="status"></p>
+      </section>
+      <ol class="hiring" id="hiring-list"></ol>
+      <details class="reference" id="hiring-more">
+        <summary>More careers pages <b id="hiring-more-count"></b></summary>
+        <p>Look here too. We’ll list these companies above when we see an opening where they have a listing on the map.</p>
+        <ul id="hiring-more-list"></ul>
+      </details>
+      <section class="part">
+        <h2>Is your company hiring?</h2>
+        <p>Send us your jobs page. We’ll read it, then add the button to your listing.</p>
+        <button type="button" class="go" id="hiring-add">Find your listing</button>
+        <p class="said">An opening stays on this list for 30 days after we read the company’s page. Your city and location stay in your browser.</p>
+      </section>
     </div>
     <div id="help" role="tabpanel" aria-labelledby="tab-help" hidden>
       <section class="part">
@@ -283,6 +320,7 @@ button.go{border:0;cursor:pointer}button.go.second{border:1px solid var(--forest
 <script src="vendor/pmtiles.js"></script>
 <script src="/assets/form.js"></script>
 <script src="community.js"></script>
+<script src="hiring.js"></script>
 <script src="map.js"></script>
 </body>
 </html>
