@@ -672,7 +672,7 @@ function Market(){
   <div className="grid g3">${PROFILES.map(x=>html`<button key=${x.id} className=${'item'+(x.id===sel?' on':'')} aria-pressed=${x.id===sel} onClick=${()=>setSel(x.id)}><div className="big" style=${{fontSize:28}}>${x.size}</div><b>${x.name}</b><p className="sm mut">${x.id==='BULK'?'Method used in Phase I':'Proposed method, not tested'}</p></button>`)}</div>
   <div className="grid g21">
    <${Card} title=${p.name} sub="Technology profile">
-    <${Scroll}><table><tbody>${rows.map(([k,v,pv])=>html`<tr key=${k}><td className="mut" style=${{width:'28%'}}>${k}</td><td>${v}</td><td>${pv==='x'?(p.id==='BULK'?html`<${Badge} p="reported">Used in Phase I</${Badge}>`:html`<${Badge} p="proposed"/>`):html`<${Badge} p=${pv}/>`}</td></tr>`)}</tbody></table></${Scroll}>
+    <${Scroll}><table className="prof"><tbody>${rows.map(([k,v,pv])=>html`<tr key=${k}><td className="mut" style=${{width:'28%'}}>${k}</td><td>${v}</td><td>${pv==='x'?(p.id==='BULK'?html`<${Badge} p="reported">Used in Phase I</${Badge}>`:html`<${Badge} p="proposed"/>`):html`<${Badge} p=${pv}/>`}</td></tr>`)}</tbody></table></${Scroll}>
    </${Card}>
    <${Card} title="Batch traceability (simulated)" sub="A demonstration code. It opens this platform, not a live batch record." right=${html`<${Badge} p="simulated">Simulated</${Badge}>`}>
     <div className="row" style=${{alignItems:'flex-start'}}><${QR} text=${url}/><div style=${{flex:'1 1 160px'}}><div className="mono" style=${{overflowWrap:'anywhere'}}>${batch}</div><p className="sm">A live code would resolve to production date, plant, binder lot, aggregate source, moisture corrections, QC cylinders, carbon record and return status. None of that is connected here.</p></div></div>

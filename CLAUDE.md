@@ -8,7 +8,7 @@ The site is built with Eleventy. Edit `src/`; never edit `_site/`, which is gene
 - Links are real addresses with a trailing slash, such as `/field/` or `/field/#carbon`. Never write `#/` links. Old ones are redirected by `src/_includes/old-links.js`.
 - Paths to pictures and scripts start with `/`, because pages sit at different depths.
 - A script shared by every page (`src/js/site.js`) must not assume a section exists: use `put()` or check first.
-- Text sizes: pages are moving to one shared scale. Put `type: shared` at the top of a page's file to use it. After adding styles to `src/css/site.css`, run `node tools/type-sizes.js`, which puts new sizes on the scale.
+- Text sizes: every page uses one shared scale, except pages with `type: ""` at the top of their file (OpenSpecs for now). OpenMap and the Platform set the same small steps at the top of their own `index.html`; use those steps there, not pixel sizes. After adding styles to `src/css/site.css`, run `node tools/type-sizes.js`, which puts new sizes on the scale.
 - A new page needs its own title and a description of up to 165 characters, written for someone reading a search result.
 - A new top-level folder that should be public must be added to `AS_IS` in `eleventy.config.js`.
 

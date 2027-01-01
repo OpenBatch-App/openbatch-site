@@ -1,6 +1,5 @@
 ---
 permalink: "/opennews/"
-type: shared
 section: "opennews"
 title: "OpenNews: Cement and Concrete News, Explained"
 description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
@@ -23,7 +22,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
  </div>
  <div class="on-credit" data-pagefind-ignore><div>
 {%- for p in opennewsPhotos %}
-  <p{% if loop.first %} class="on"{% endif %}>{{ p.place }}. <a href="{{ p.page }}">Photo: {{ p.by }}</a>, recolored, <a href="{{ p.terms }}">{{ p.license }}</a></p>
+  <p{% if loop.first %} class="on"{% endif %}>{{ p.place }}. <a href="{{ p.page }}">Photo: {{ p.by }}</a>, shown in black and white, <a href="{{ p.terms }}">{{ p.license }}</a></p>
 {%- endfor %}
  </div><button type="button" data-pause hidden>Pause</button><button type="button" data-next hidden>Next photo</button></div>
 </section>
