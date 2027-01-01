@@ -1,0 +1,64 @@
+---
+permalink: "/maturity-track/"
+section: "maturity-track"
+widget: "maturity-track"
+title: "OpenBatch MaturityTrack: Chart a Concrete Temperature Log"
+description: "Paste the readings from a concrete temperature sensor and see the high, the low, the hours covered and any gaps. Your log stays in your browser. Free."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "maturity-track/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("MaturityTrack", "What did the concrete’s temperature do? Paste a sensor’s readings and see the whole curve.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Concrete temperature log">
+ <div class="in">
+  <p class="wk-note wk-lead">The starting log is made up, with a gap left in it.</p>
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The log</legend>
+     <label class="full" for="wk-name"><span>Sensor or location</span><input id="wk-name" type="text" maxlength="60" data-k="name" value="Example slab, mid-depth"></label>
+     <label class="full" for="wk-deg"><span>Temperatures are in</span><select id="wk-deg" data-k="deg"><option value="F">Fahrenheit</option><option value="C">Celsius</option></select></label>
+     <label class="full" for="mt-text"><span>Readings: time, concrete, air if you have it</span><textarea id="mt-text" class="mt-log" data-k="text" data-max="300000" rows="14" spellcheck="false">Time, Concrete, Air
+1/5/2027 8:00 AM, 62, 41
+1/5/2027 10:00 AM, 66, 44
+1/5/2027 12:00 PM, 73, 46
+1/5/2027 2:00 PM, 81, 47
+1/5/2027 4:00 PM, 87, 45
+1/5/2027 6:00 PM, 90, 42
+1/5/2027 8:00 PM, 91, 39
+1/5/2027 10:00 PM, 89, 37
+1/6/2027 12:00 AM, 86, 36
+1/6/2027 8:00 AM, 73, 37
+1/6/2027 10:00 AM, 70, 41
+1/6/2027 12:00 PM, 68, 44</textarea></label>
+     <label class="full" for="mtFile"><span>Or open a CSV or text file</span><input id="mtFile" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+    </fieldset>
+    <div class="pc-add"><button type="button" id="mtBlank">Start with my own</button></div>
+   </form>
+   <div class="sr-out">
+    {{ status("62°F to 91°F over 28 hours", "The peak came 12 hours in.") }}
+    <div class="wk-pic"><h3>Hours since the first reading</h3><div id="mtPic"></div><ul class="wk-key" id="mtKey"></ul></div>
+    <dl class="sr-kpi">
+     <div><dt>Highest</dt><dd id="mtHigh"></dd></div>
+     <div><dt>Lowest</dt><dd id="mtLow"></dd></div>
+     <div><dt>Time covered</dt><dd id="mtSpan"></dd></div>
+     <div><dt>Readings</dt><dd id="mtN"></dd></div>
+     <div><dt>Usual time between them</dt><dd id="mtStep"></dd></div>
+     <div><dt>Most difference from the air</dt><dd id="mtDiff"></dd></div>
+    </dl>
+    <ul class="wk-notes" id="mtNotes" hidden></ul>
+    {{ actions(true, "Copy the record") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How to read it</h2><p>The line joins readings that follow each other at the usual spacing. Where the sensor skipped, the line stops and the gap is shaded, so a missed peak can’t pass for a low one.</p><p class="wk-f">gap: more than twice the usual time between readings</p><h3>Worked example</h3><p>The starting log reads every two hours and then misses the night. The concrete peaks at 91°F and the log shows an 8-hour gap after midnight.</p></div>
+   <div><h2>From temperature to strength</h2><ul><li>The maturity method can estimate strength in place, using temperature and time.</li><li>It needs a curve made in advance from cylinders of the same mixture. A curve from another mix doesn’t carry over.</li><li>A new cement, SCM or admixture needs a new curve.</li><li>MaturityTrack keeps the temperature record. It doesn’t work out maturity or strength, so don’t strip forms or load a slab on it.</li></ul><h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/39pr.pdf">NRMCA, Maturity Methods (CIP 39)</a></li><li><a href="https://store.astm.org/c1074-19e01.html">ASTM C1074</a>: estimating strength by the maturity method</li></ul></div>
+  </div>
+  {{ next([["/cold-watch/", "Is a cold night coming?", "ColdWatch shows the hours that run colder than your plan."], ["/test-clock/", "When do we break the cylinders?", "TestClock gives each test its window."], ["/break-check/", "Did the cylinders pass?", "BreakCheck looks at the strengths."]]) }}
+ </div>
+</section>

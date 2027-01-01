@@ -1,0 +1,46 @@
+---
+permalink: "/binder-balance/"
+section: "binder-balance"
+widget: "binder-balance"
+title: "OpenBatch BinderBalance: What the Binder in a Mix Is Made Of"
+description: "Separate portland cement, blended cement, SCMs and fillers in a concrete mix, and see the SCM share with and without what’s inside the blended cement. Free."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "binder-balance/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("BinderBalance", "How much of this binder is really cement? Sort each material into what it is.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Binder make-up">
+ <div class="in">
+  {{ units("The starting mix is an example.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <ul class="pc-list" id="bbRows" aria-label="Binder materials"></ul>
+    <div class="pc-add"><button type="button" id="bbAdd">Add a material</button><button type="button" id="bbBlank">Start with my own</button></div>
+    <p class="wk-help">For a blended cement, enter what the maker states is inside it. Leave it blank if you don’t know.</p>
+   </form>
+   <div class="sr-out">
+    {{ status("SCMs are 33.3% of the binder", "200 lb/yd³ was added at the plant, out of 600 lb/yd³.") }}
+    <dl class="sr-kpi">
+     <div><dt>Cement and SCMs</dt><dd id="bbCm"></dd></div>
+     <div><dt>SCMs added at the plant</dt><dd id="bbAdd1"></dd></div>
+     <div><dt>With those in the blended cement</dt><dd id="bbAll"></dd></div>
+     <div><dt>Limestone in the binder</dt><dd id="bbLime"></dd></div>
+    </dl>
+    <div class="wk-pic"><h3>Inside the binder</h3><div id="bbPic"></div><div class="wk-tab ww-tab" tabindex="0" role="region" aria-label="Materials"><table><thead><tr id="bbHead"></tr></thead><tbody id="bbTab"></tbody></table></div></div>
+    <ul class="wk-notes" id="bbNotes" hidden></ul>
+    {{ actions(true, "Copy the breakdown") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>The binder is the cement, the blended cement and the SCMs. A filler is shown beside it, because specifications count fillers in different ways. What’s inside a blended cement is added only when its maker states it.</p><p class="wk-f">binder: cement + blended cement + SCMs<br>added at the plant: SCMs ÷ binder<br>with blends: (SCMs + SCMs inside blends) ÷ binder</p><h3>Worked example</h3><p>400 lb of Type IL cement and 200 lb of slag cement make 600 lb of binder. Slag is 33.3%. The Type IL holds 10% limestone, which is 40 lb, or 6.7% of the binder. Limestone isn’t an SCM, so it has its own number.</p></div>
+   <div><h2>What the names tell you</h2><ul><li>Type IL holds more than 5% and up to 15% limestone.</li><li>Type IP can hold up to 40% pozzolan, and Type IS up to 95% slag cement. Number endings such as IS(35) give the target amount.</li><li>Ask the supplier for the real amount. The limit for a type isn’t what’s in the bag.</li><li>A limit on SCMs may count the ones inside blended cement. Ask which way your specification means it.</li></ul><h3>Sources</h3><ul><li><a href="https://www.cement.org/cement-concrete/blended-cements/">American Cement Association, Blended cements</a></li><li><a href="https://www.cement.org/wp-content/uploads/2026/08/IS793_03.31.26.pdf">American Cement Association, IS793</a>: limits for each type</li><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/30pr.pdf">NRMCA, Supplementary Cementitious Materials (CIP 30)</a></li></ul></div>
+  </div>
+  {{ next([["/mix-compare/", "What changed from the last mix?", "MixCompare sets two mixes side by side."], ["/open-scm/", "What does each SCM do?", "OpenSCM covers each material, from coal ash to calcined clay."], ["/carbon-budget/", "What does it do to the carbon?", "CarbonBudget adds up the mixes on a project."]]) }}
+ </div>
+</section>

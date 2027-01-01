@@ -1,0 +1,43 @@
+---
+permalink: "/spec-lens/"
+section: "spec-lens"
+widget: "spec-lens"
+title: "OpenBatch SpecLens: What a Concrete Spec Clause Asks For"
+description: "Paste one concrete specification clause and see why it’s often questioned, what to confirm first and who to ask. Your text stays in your browser. Free."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "open-specs/rules.js", "spec-lens/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("SpecLens", "Why does this clause raise questions? Paste one, and get the questions to take to the design team.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Specification clause">
+ <div class="in">
+  <p class="wk-note wk-lead">What you paste stays in this browser. We don’t receive it.</p>
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The clause</legend>
+     <label class="full" for="slPick"><span>Start from a common one</span><select id="slPick"><option value="">Choose a clause</option></select></label>
+     <label class="full" for="sl-text"><span>Or paste your own</span><textarea id="sl-text" data-k="text" maxlength="4000" rows="7">Minimum cementitious content: 564 lb per cubic yard.</textarea></label>
+    </fieldset>
+    <div class="pc-add"><button type="button" id="slClear">Clear the clause</button></div>
+    <p class="wk-help" id="slSay" role="status"></p>
+   </form>
+   <div class="sr-out">
+    {{ status("One thing to ask about", "Being listed here doesn’t make the clause wrong. The responsible engineer or architect decides whether it changes.") }}
+    <ul class="sl-found" id="slFound"></ul>
+    <div class="wk-pic" hidden><h3>Standards it names</h3><ul class="sl-std" id="slStd"></ul></div>
+    {{ actions(true, "Copy the questions") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it reads a clause</h2><p>SpecLens looks for wording that often limits a mix without saying what the concrete has to do: a minimum cement content, a fixed slump, a ban on a material. It shows why each one gets questioned and leaves your clause exactly as it was.</p><h3>Worked example</h3><p>“Minimum cementitious content: 564 lb per cubic yard” sets a recipe. The question for the engineer is which property it protects, such as strength, durability or finish, and whether that can be stated instead.</p></div>
+   <div><h2>Using the answers</h2><ul><li>Send a question, with the clause quoted in full. Don’t change a specification yourself.</li><li>Ask before bidding when you can. A change after award takes longer.</li><li>A prescriptive limit can be there for a good reason. Ask what it is.</li><li>SpecLens reads words, so it can miss a clause written in an unusual way. An empty result isn’t an approval.</li></ul><h3>Sources</h3><p>Each result links to the guide it came from. The rules are the ones <a href="/open-specs/">OpenSpecs</a> uses.</p></div>
+  </div>
+  {{ next([["/open-specs/", "Is it a whole section?", "OpenSpecs reviews a full specification, with draft wording."], ["/trial-ready/", "Will a trial answer the question?", "TrialReady lists what to write down first."], ["/terms/", "What does that word mean?", "OpenTerms explains concrete terms in plain language."]]) }}
+ </div>
+</section>

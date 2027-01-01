@@ -1,0 +1,24 @@
+/* OpenBatch MixCost (/mix-cost/): the material cost of two mixes from the visitor's own prices. It never fills in a price, and a missing one
+   keeps the total open. Sums: widget-kit/math.js. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id), M = window.OBMath, form = $('wkForm'), GREEN = 'light-dark(#2F665C,#5F958B)'; if (!form) return; const { esc } = window.OBW;
+  const fit = li => { const u = li.querySelector('select').value, q = M.PRICES[u][0] === 'lb' ? 'lbyd' : 'flozyd'; li.querySelectorAll('[data-amt]').forEach(el => { if (el.dataset.q === q) return; el.dataset.q = q; if ('_us' in el) { el.dispatchEvent(new Event('input', { bubbles: true })); el.parentElement.querySelector('[data-u]').textContent = R.tool.ctx.name(q); } }); };
+  const R = window.OBW.rows({ list: $('cmRows'), add: $('cmAdd'), one: 'Material', max: 20,
+    fields: [{ k: 'name', label: 'Material', full: 1 }, { k: 'price', label: 'Price', type: 'number', unit: '$', step: 1 }, { k: 'unit', label: 'For each', type: 'select', options: [['ton', 'Ton (2,000 lb)'], ['tonne', 'Metric ton (1,000 kg)'], ['lb', 'Pound'], ['kg', 'Kilogram'], ['gal', 'Gallon'], ['l', 'Liter']] }, { k: 'a', label: 'In the first mix', type: 'number', q: 'lbyd', step: 10, more: 'data-amt' }, { k: 'b', label: 'In the second mix', type: 'number', q: 'lbyd', step: 10, more: 'data-amt' }],
+    on: li => { fit(li); li.querySelector('select').addEventListener('change', () => fit(li)); },
+    sum: (r, c, i) => [r.name || `Material ${i + 1}`, r.price === null ? 'no price' : `$${c.num(r.price, 2)} a ${{ ton: 'ton', tonne: 'metric ton', lb: 'pound', kg: 'kilogram', gal: 'gallon', l: 'liter' }[r.unit]}`].join(', ') });
+  const render = (v, c) => {
+    R.say(v, c); const A = v.na.trim() || 'First mix', B = v.nb.trim() || 'Second mix', r = M.cost(R.read(v).map((x, i) => ({ ...x, name: x.name || `Material ${i + 1}` }))), k = c.metric ? 1.307950619 : 1, per = c.metric ? 'm³' : 'yd³', $$ = n => `$${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(n * k))}`, cell = n => n === null ? 'Missing' : $$(n), sign = n => Math.abs(n * k) < .005 ? 'Same' : `${n > 0 ? '+' : '−'}${$$(n)}`;
+    $('cmPic').parentElement.hidden = $('cmTab').closest('.wk-tab').hidden = !r.rows.length;
+    if (!r.rows.length) return { kind: 'none', stale: true, head: 'Enter your materials', say: 'Each one needs your price and its amount in both mixes. Prices start blank because yours are the only ones that count.', lines: [] };
+    $('cmA').textContent = A; $('cmB').textContent = B; const top = Math.max(1e-9, ...r.rows.flatMap(x => [x.ca ?? 0, x.cb ?? 0])), bar = (n, col) => n === null ? '<i class="q"></i><b>Missing</b>' : `<i style="--w:${(n / top * 100).toFixed(2)}%;--c:${col}"></i><b>${$$(n)}</b>`;
+    $('cmKey').innerHTML = `<li style="--c:${GREEN}"><i></i>${esc(A)}</li><li style="--c:#BDEB73"><i></i>${esc(B)}</li>`; $('cmPic').innerHTML = `<ul class="mc-bars">${r.rows.map(x => `<li><span>${esc(x.name)}</span><div>${bar(x.ca, GREEN)}</div><div>${bar(x.cb, '#BDEB73')}</div></li>`).join('')}</ul>`;
+    $('cmTab').innerHTML = r.rows.map(x => `<tr><th scope="row">${esc(x.name)}</th><td>${cell(x.ca)}</td><td>${cell(x.cb)}</td><td>${x.diff === null ? 'Unknown' : sign(x.diff)}</td></tr>`).join('') + `<tr><th scope="row">All materials</th><td>${r.a === null ? 'Not complete' : $$(r.a)}</td><td>${r.b === null ? 'Not complete' : $$(r.b)}</td><td>${r.diff === null ? 'Unknown' : sign(r.diff)}</td></tr>`;
+    const lines = [`Material cost a ${c.metric ? 'cubic meter' : 'cubic yard'}, ${A} and ${B}`, ...r.rows.map(x => `${x.name}: ${cell(x.ca)} and ${cell(x.cb)}`), `All materials: ${r.a === null ? 'not complete' : $$(r.a)} and ${r.b === null ? 'not complete' : $$(r.b)}`, 'Materials only. Delivery, labor, testing and waste are extra.'];
+    if (r.diff === null) return { kind: 'none', head: 'Not complete yet', say: `${r.open[0].name} needs ${r.open[0].price === null ? 'a price' : 'an amount in both mixes'}. Enter 0 when a mix has none.`, lines };
+    return { kind: 'none', head: Math.abs(r.diff * k) < .005 ? 'The materials cost the same' : `${B} costs ${$$(r.diff)} ${r.diff > 0 ? 'more' : 'less'} a ${c.metric ? 'cubic meter' : 'cubic yard'}`, say: `${A} comes to ${$$(r.a)}/${per} in materials and ${B} to ${$$(r.b)}/${per}.`, lines };
+  };
+  R.put(); R.put(); R.tool = window.OBW.start({ form, render, extra: R.extra, priv: true, resume: true });
+  $('cmTry').addEventListener('click', () => { R.clear(); [['Cement', 160, 'ton', 600, 400], ['Slag cement', 130, 'ton', 0, 200], ['Sand', 22, 'ton', 1300, 1290], ['Stone', 24, 'ton', 1800, 1800], ['Water reducer', 16, 'gal', 18, 24]].forEach(([name, price, unit, a, b]) => R.put({ name, price, unit, a, b })); R.tool.draw(); $('wkStatus').scrollIntoView({ block: 'nearest' }); });
+})();

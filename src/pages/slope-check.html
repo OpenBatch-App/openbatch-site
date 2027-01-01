@@ -1,0 +1,56 @@
+---
+permalink: "/slope-check/"
+section: "slope-check"
+widget: "slope-check"
+title: "OpenBatch SlopeCheck: Slab Fall, Percent and Ratio"
+description: "Turn a slab’s slope into inches of fall, percent, ratio or inches per foot, over any length. US and metric. A free concrete slope calculator, no account."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "slope-check/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("SlopeCheck", "How much does this slab need to fall? Enter a length and the slope you know.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Slab slope">
+ <div class="in">
+  {{ units("The starting slope is an example.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The run</legend>
+     {{ field('len', "Length", 'ft', 10, 1, 'data-above') }}
+     <label for="wk-along"><span>Measured</span><select id="wk-along" data-k="along"><option value="no">Level</option><option value="yes">Along the slope</option></select></label>
+    </fieldset>
+    <fieldset class="form"><legend>The slope</legend>
+     <label class="full" for="wk-know"><span>What you know</span><select id="wk-know" data-k="know"><option value="pct">Percent</option><option value="inft">Inches in each foot</option><option value="ratio">Ratio, such as 1 to 50</option><option value="drop">The fall</option></select></label>
+     {{ field('pct', "Slope", '', 2, 0.5, 'data-opt', "%") }}
+     {{ field('inft', "Slope", '', 0.25, 0.125, 'data-opt', "in./ft") }}
+     {{ field('ratio', "Level distance for 1 of fall", '', 50, 1, 'data-opt', "to 1") }}
+     {{ field('drop', "Fall", 'in', 2.5, 0.25, 'data-opt') }}
+    </fieldset>
+   </form>
+   <div class="sr-out">
+    {{ status("2.4 in of fall", "Over 10 ft level, that’s 2%, or 0.24 in. in each foot.") }}
+    <dl class="sr-kpi">
+     <div><dt>Fall</dt><dd id="scFall"></dd></div>
+     <div><dt>Percent</dt><dd id="scPct"></dd></div>
+     <div><dt>Ratio</dt><dd id="scRatio"></dd></div>
+     <div><dt><span id="scPer">In each foot</span></dt><dd id="scEach"></dd></div>
+     <div><dt>Level distance</dt><dd id="scRun"></dd></div>
+     <div><dt>Along the slope</dt><dd id="scLong"></dd></div>
+    </dl>
+    <div class="wk-pic"><h3>From the side</h3><div id="scPic"></div></div>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>Slope is the fall divided by the level distance. On a gentle slab, the distance along the surface is almost the same, so either way of measuring works.</p><p class="wk-f">fall: level distance × percent ÷ 100<br>percent: fall ÷ level distance × 100<br>ratio: level distance ÷ fall</p><h3>Worked example</h3><p>10 ft at 2% falls 0.2 ft, or 2.4 in. That’s 0.24 in. in each foot, or 1 to 50.</p></div>
+   <div><h2>At the forms</h2><ul><li>Set the high and low points first, then pull a string line and check the middle.</li><li>A quarter inch in each foot is 2.08%, a little over 2%.</li><li>Check the direction of the fall as well as the amount.</li><li>SlopeCheck does the arithmetic. The drawings, the local code and the accessibility rules set what the slope has to be.</li></ul></div>
+  </div>
+  {{ next([["/pour-count/", "How much concrete does it take?", "PourCount works out the order."], ["/joint-plan/", "Where do the joints go?", "JointPlan lays them out for a slab on ground."]]) }}
+  {{ share("slope-check", "SlopeCheck") }}
+ </div>
+</section>

@@ -82,5 +82,24 @@
     if (labels) { const step = [5, 10, 15, 30, 60, 120, 240, 480].find(n => end / n * 46 < w - 60) || 480; for (let n = 0; n <= end; n += step) s += text(x(n), h - 12, n === 0 ? '0' : n, { at: 'middle' }); s += text(w, h - 12, 'min', { at: 'end' }); }
     return svg(w, h, s);
   };
-  return { plan, bars, chart, gauge, stack, split, lanes };
+  /* readings against time. pts are [x, y], null breaks the line; a series with line: false shows dots only. lines are levels drawn across, [y, label, color].
+     ticks are [x, label]. bands are stretches of time shaded behind, [from, to, color]. */
+  const graph = ({ series, lines = [], ticks = [], bands = [], lo, hi, end }, { w, h, labels, unit = v => Math.round(v) }) => {
+    const m = labels ? [14, 14, 34, 58] : [14, 14, 14, 14], ys = [...series.flatMap(s => s.pts.filter(Boolean).map(p => p[1])), ...lines.map(l => l[0])], a = lo ?? Math.min(...ys), b = hi ?? Math.max(...ys), pad = lo === undefined ? (b - a) * .1 || 5 : 0, top = b + ((b - a) * .1 || 5), low = a - pad, far = end ?? Math.max(1e-6, ...series.flatMap(s => s.pts.filter(Boolean).map(p => p[0])));
+    const x = v => m[3] + v / far * (w - m[3] - m[1]), y = v => h - m[2] - (v - low) / (top - low) * (h - m[0] - m[2]);
+    let s = bands.map(([p, q, c]) => rect(x(p), m[0], x(q) - x(p), h - m[0] - m[2], c)).join('') + line(m[3], h - m[2], w - m[1], h - m[2], LINE);
+    if (labels) { const n = 4, raw = (top - low) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map(k => k * mag).find(k => k >= raw) || raw; for (let v = Math.ceil(low / step) * step; v <= top; v += step) { if (lines.some(l => Math.abs(y(l[0]) - y(v)) < 15)) continue; s += line(m[3], y(v), w - m[1], y(v), LINE) + text(m[3] - 8, y(v) + 5, unit(v), { at: 'end' }); } }
+    for (const [v, name, c] of lines) s += line(m[3], y(v), w - m[1], y(v), c || INK, 2, '6 4') + (labels ? text(m[3] - 8, y(v) + 5, name, { at: 'end', c: INK, bold: 700 }) : '');
+    for (const { pts, c, line: draw = true, dots, size = 4 } of series) { if (draw) { let d = '', up = true; for (const p of pts) { if (!p) { up = true; continue; } d += `${up ? 'M' : 'L'}${f(x(p[0]))} ${f(y(p[1]))}`; up = false; } s += `<path d="${d}" fill="none" style="stroke:${c}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`; } if (dots) s += pts.filter(Boolean).map(p => `<circle cx="${f(x(p[0]))}" cy="${f(y(p[1]))}" r="${size}" style="fill:${c}" stroke="var(--ink)" stroke-width="1.2"/>`).join(''); }
+    if (labels) { let was = -99; for (const [v, name] of ticks) { const px = x(v); if (px - was < 52 || px > w - 10) continue; s += text(px, h - 10, name, { at: px < m[3] + 20 ? 'start' : px > w - 34 ? 'end' : 'middle' }); was = px; } }
+    return svg(w, h, s);
+  };
+  /* a slope from the side. Steepened to be seen, so the numbers carry the answer */
+  const ramp = (r, { w, h, labels }) => {
+    const x0 = labels ? 20 : 30, x1 = w - (labels ? 92 : 30), rise = r.fall > 0 ? Math.min(h * .5, h * .12 + r.pct * h * .02) : 0, base = labels ? rise + 34 : h - 34, y0 = base - rise; if (labels) h = base + 46;
+    let s = `<path d="M${x0} ${f(y0)}L${x1} ${f(base)}V${f(base + 16)}H${x0}z" fill="#CFCDC2" stroke="#123B32" stroke-width="2" stroke-linejoin="round"/><path d="M${x0} ${f(y0)}L${x1} ${f(base)}" stroke="#7FA947" stroke-width="5" stroke-linecap="round"/>` + line(x0, y0, x1, y0, INK, 1.5, '6 4') + line(x1 + 10, y0, x1 + 10, base, INK, 2);
+    if (labels) s += text((x0 + x1) / 2, y0 - 12, labels[0], { at: 'middle', c: INK, bold: 700 }) + text(x1 + 18, (y0 + base) / 2 + 5, labels[1], { c: INK, bold: 700 }) + text((x0 + x1) / 2, h - 8, labels[2], { at: 'middle' });
+    return svg(w, h, s);
+  };
+  return { graph, ramp, plan, bars, chart, gauge, stack, split, lanes };
 });

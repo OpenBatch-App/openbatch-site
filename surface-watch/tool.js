@@ -1,6 +1,5 @@
 /* OpenBatch SurfaceWatch (/surface-watch/): how fast a fresh surface can dry, now and hour by hour. Sums: widget-kit/math.js.
-   The forecast comes straight from the National Weather Service (api.weather.gov), only when the visitor asks for it. The place is rounded
-   to two decimals, a bit under a mile, before it is sent. It is never saved or put in a link. */
+   The forecast comes through widget-kit/forecast.js, only when the visitor asks for it. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), M = window.OBMath, D = window.OBDraw, form = $('wkForm'); if (!form) return;
@@ -32,23 +31,9 @@
   const extra = { save() {}, load() {}, units: c => [...pick.options].forEach(o => { o.textContent = c.metric ? `${SI[o.value]} kg/m² an hour${o.dataset.note}` : `${o.value} lb/ft² an hour${o.dataset.note}`; }) };
   tool = window.OBW.start({ form, render, extra });
 
-  const say = t => { $('swSay').textContent = t; }, go = $('swGo'), OUT = 'The National Weather Service didn’t answer. Try again, or enter the weather by hand.';
-  const get = async url => { const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000); try { const r = await fetch(url, { signal: stop.signal, headers: { Accept: 'application/geo+json' }, referrerPolicy: 'no-referrer' }); if (!r.ok) throw Object.assign(new Error(), { code: r.status }); return await r.json(); } finally { clearTimeout(t); } };
-  const load = async (lat, lon) => {
-    go.disabled = true; say('Getting the forecast…');
-    try {
-      const at = (await get(`https://api.weather.gov/points/${+lat.toFixed(2)},${+lon.toFixed(2)}`)).properties, next = new URL(at.forecastHourly);
-      if (next.origin !== 'https://api.weather.gov') throw new Error();
-      const near = at.relativeLocation?.properties, all = (await get(next.href)).properties.periods, now = Date.now();
-      periods = all.filter(p => Date.parse(p.endTime || p.startTime) > now); where = near?.city ? `Forecast near ${near.city}, ${near.state}` : 'Forecast for your place'; tool.draw();
-      const first = M.hourly(periods, 80)[0]; if (first) { for (const [k, x] of [['ta', first.ta], ['rh', first.rh], ['wind', first.wind]]) { const el = form.querySelector(`[data-k=${k}]`); el._us = x; tool.put(el); } say('Forecast loaded. The weather boxes now show this hour.'); tool.draw(); }
-    } catch (e) { say(e.code === 404 ? 'The National Weather Service covers the United States only. Enter the weather by hand.' : OUT); }
-    go.disabled = false;
-  };
-  go.addEventListener('click', () => {
-    if (!navigator.geolocation) { say('This browser can’t share a location. Enter the coordinates instead.'); return; }
-    go.disabled = true; say('Waiting for your location…');
-    navigator.geolocation.getCurrentPosition(p => load(p.coords.latitude, p.coords.longitude), () => { go.disabled = false; say('No location was shared. Enter the coordinates instead, or the weather by hand.'); }, { maximumAge: 6e5, timeout: 15000 });
-  });
-  $('swAt').addEventListener('submit', e => { e.preventDefault(); const m = $('swCo').value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/); m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180 ? load(+m[1], +m[2]) : say('Enter latitude, then longitude, such as 47.79, -122.37.'); });
+  window.OBForecast({ go: $('swGo'), at: $('swAt'), box: $('swCo'), say: $('swSay'), byHand: 'enter the weather by hand', done: (list, place) => {
+    periods = list; where = place; tool.draw();
+    const first = M.hourly(periods, 80)[0]; if (!first) return '';
+    for (const [k, x] of [['ta', first.ta], ['rh', first.rh], ['wind', first.wind]]) { const el = form.querySelector(`[data-k=${k}]`); el._us = x; tool.put(el); } tool.draw(); return 'Forecast loaded. The weather boxes now show this hour.';
+  } });
 })();
