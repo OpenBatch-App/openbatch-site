@@ -30,5 +30,11 @@
   "sweetcrete-pocatello": {"taken": "2025-06", "wide": 900, "ground": 1362},
   "missoula-credit-union": {"taken": "2025-09", "wide": 360, "ground": 971},
   "graymont-indian-creek": {"taken": "2025-09", "wide": 900, "ground": 1166},
-  "i80-silver-creek": {"taken": "2024-07", "wide": 1500, "ground": 1916}
+  "i80-silver-creek": {"taken": "2024-07", "wide": 1500, "ground": 1916},
+  "sacramento-1021-o-street": {"taken": "2024-06", "wide": 360, "ground": 6},
+  "sacramento-allenby": {"taken": "2024-06", "wide": 360, "ground": 6},
+  "elevate-salt-lake": {"taken": "2024-07", "wide": 700, "ground": 1288},
+  "natural-history-museum-utah": {"taken": "2024-07", "wide": 360, "ground": 1549},
+  "sea-c-concourse": {"taken": "2023-10", "wide": 900, "ground": 118},
+  "maritime-innovation-center": {"taken": "2023-10", "wide": 900, "ground": 7}
 }
