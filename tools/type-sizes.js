@@ -1,6 +1,6 @@
 /* Puts the site's text sizes on one shared scale. Run "node tools/type-sizes.js" after adding styles to src/css/site.css.
-   It rewrites each size as var(--t-step, old size). The steps are set at the end of site.css, only for pages with "type: shared" at the top of their file;
-   every other page falls back to the old size and looks as it did. Sizes already on the scale are left alone, so it is safe to run again.
+   It rewrites each size as var(--t-step, old size). The steps are set at the end of site.css, and every page uses them;
+   a page with type: "" at the top of its file falls back to the old sizes and looks as it did. Sizes already on the scale are left alone, so it is safe to run again.
    Sizes under 12px (lettering inside drawings) and over 62px (the largest titles) keep their own value. */
 const fs = require('node:fs'), path = require('node:path');
 

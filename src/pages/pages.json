@@ -1,1 +1,1 @@
-{ "layout": "page.njk", "templateEngineOverride": "njk" }
+{ "layout": "page.njk", "templateEngineOverride": "njk", "type": "shared" }
