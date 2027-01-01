@@ -22,7 +22,7 @@
       draw($.tie, at(t, 2.4, 2.95)); see($.tip, t > 2.88 ? 1 : 0); see($.src, at(t, 3, 3.5)); } },
     /* the cover sheet turns up over the clip, and the glass goes down what was under it */
     rules: { len: 4.7, frame($, t) {
-      const p = at(t, .35, 1.25), sy = mix(1, -.45, p); see($.sheet, 1 - clamp((p - .78) / .22)); $.sheet.setAttribute('transform', `translate(0 ${f(62 * (1 - sy))}) scale(1 ${f(sy)})`);
+      const p = at(t, .35, 1.25), sy = mix(1, -.45, p); see($.front, sy > 0 ? 1 : 0); see($.sheet, 1 - clamp((p - .78) / .22)); $.sheet.setAttribute('transform', `translate(0 ${f(62 * (1 - sy))}) scale(1 ${f(sy)})`);
       const [x, y] = path([[0, 82, 124], [1.05, 82, 124], [1.65, 300, 96], [2.3, 300, 134], [2.95, 300, 172], [3.15, 300, 172], [4.2, 82, 124]], t); put($.lens, x, y);
       see($.seen, 1 - at(t, 1.05, 1.25) + at(t, 3.95, 4.3)); [1.35, 2.05, 2.7].forEach((a, i) => { see($['row' + i], at(t, a, a + .35)); put($['row' + i], mix(-8, 0, at(t, a, a + .4)), 0); }); } },
     /* three people send notes, and the rule is put right in pen */
