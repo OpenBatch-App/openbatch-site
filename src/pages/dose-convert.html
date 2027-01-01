@@ -1,0 +1,64 @@
+---
+permalink: "/dose-convert/"
+section: "dose-convert"
+widget: "dose-convert"
+title: "OpenBatch DoseConvert: Admixture Rate to Batch Amount"
+description: "Turn an admixture rate you already have into ounces, gallons, liters or pounds for the batch, counted on cement only or on all cementitious materials."
+image: "/img/pe-mixing.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "dose-convert/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("DoseConvert", "How much admixture does this batch get? Bring the rate from the mix design or the data sheet, and get the amount.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Admixture amount calculator">
+ <div class="in">
+  {{ units("The batch weights are an example. The rate is blank because it has to come from you.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The established rate</legend>
+     {{ field("rate", "Rate", "", "", 0.1, "data-above data-opt") }}
+     <label for="wk-unit"><span>Written as</span><select id="wk-unit" data-k="unit"><optgroup label="By cement weight"><option value="floz">fl oz per 100 lb</option><option value="ozw">oz by weight per 100 lb</option><option value="pct">% by weight</option><option value="ml">mL per 100 kg</option><option value="g">g per 100 kg</option></optgroup><optgroup label="By concrete volume"><option value="flozyd">fl oz per yd³</option><option value="galyd">gal per yd³</option><option value="lbyd">lb per yd³</option><option value="lm3">L per m³</option><option value="kgm3">kg per m³</option></optgroup></select></label>
+     <label class="full" for="wk-on" id="dcBasis"><span>Counted on</span><select id="wk-on" data-k="on"><option value="">Choose one</option><option value="cem">Cement only</option><option value="all">All cementitious materials</option></select></label>
+    </fieldset>
+    <fieldset class="form"><legend>The batch</legend>
+     {{ field("yd", "Concrete in the batch", "yd3", 10, 1, "") }}
+     {{ field("cem", "Cement", "lb", 3950, 50, "") }}
+     {{ field("scm", "Slag, fly ash and other SCMs", "lb", 1690, 50, "") }}
+    </fieldset>
+    <fieldset class="form"><legend>From the product data sheet</legend>
+     {{ field("dens", "Density, if you need it", "pgal", "", 0.1, "data-above data-opt") }}
+     {{ field("w", "Water in it, by weight", "", "", 5, 'data-opt data-hi="100"', "%") }}
+     <p class="wk-help">A fluid ounce measures volume. An ounce by weight doesn’t. Going from one to the other needs the product’s density.</p>
+    </fieldset>
+   </form>
+   <div class="sr-out">
+    {{ status("Enter the established rate", "Use the rate from the approved mix design or the manufacturer. DoseConvert does the arithmetic and leaves the rate to them.") }}
+    <dl class="sr-kpi dc-kpi">
+     <div><dt>By volume</dt><dd id="dcVol">–</dd></div>
+     <div><dt>By weight</dt><dd id="dcWt">–</dd></div>
+     <div><dt id="dcYdT">In each yd³</dt><dd id="dcYd">–</dd></div>
+     <div><dt>If counted on cement only</dt><dd id="dcCem">–</dd></div>
+     <div><dt>If counted on all cementitious</dt><dd id="dcAll">–</dd></div>
+     <div><dt>Water it brings</dt><dd id="dcWater">–</dd></div>
+    </dl>
+    {{ actions(true) }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Most rates are written for every 100 pounds of cement, often shortened to “per hundredweight” or “cwt”. Some count the cement alone. Others count slag, fly ash and the rest too. In a mix with a lot of SCM, those are very different amounts.</p>
+    <p class="wk-f">by weight: rate × cementitious lb ÷ 100<br>by volume: rate × cubic yards<br>weight: gallons × density</p>
+    <h3>Worked example</h3><p>A made-up rate of 2 fl oz per 100 lb, counted on 600 lb of cementitious materials, comes to 12 fl oz.</p></div>
+   <div><h2>Before it goes in</h2>
+    <ul><li>DoseConvert changes the units of a rate. It does not choose a dosage, and it can’t tell whether one suits your materials.</li><li>Use the current data sheet for the exact product. Products in the same family differ.</li><li>Ask the producer or the manufacturer how the admixture works with the cement, the SCMs and the other admixtures in the mix.</li><li>Large doses bring enough water to matter. Count it if it moves the water-cementitious ratio by more than 0.01.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/15pr.pdf">NRMCA, Chemical Admixtures for Concrete (CIP 15)</a></li><li><a href="https://www.nrmca.org/wp-content/uploads/Guide-to-Spec-2026-final.pdf">NRMCA, Guide to Improving Specifications, 2026</a>: when admixture water counts</li></ul></div>
+  </div>
+  {{ next([["/ticket-water/", "Is there room for the water it brings?", "TicketWater compares all the water in a load with its limit."], ["/mix-compare/", "What else changed in the mix?", "MixCompare sets two mixes side by side."], ["/workability-track/", "How did the slump hold?", "WorkabilityTrack logs readings before and after an addition."]]) }}
+  {{ share("dose-convert", "DoseConvert") }}
+ </div>
+</section>

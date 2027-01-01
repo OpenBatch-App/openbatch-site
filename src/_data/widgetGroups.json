@@ -34,8 +34,13 @@
   },
   {
    "id": "test",
-   "name": "After it hardens",
-   "say": "Read the lab results the way the code does."
+   "name": "After the pour",
+   "say": "Read the lab results the way the code does, and see where the concrete went."
+  },
+  {
+   "id": "mix",
+   "name": "When the mix is new",
+   "say": "Plan the trial, compare the mixes and keep the readings together."
   }
  ]
 }

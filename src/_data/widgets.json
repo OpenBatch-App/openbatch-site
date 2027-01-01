@@ -10,7 +10,7 @@
    "plant",
    "crew"
   ],
-  "does": "Add up slabs, footings, walls and round columns in one order. You get yards, truckloads, the size of the last load and bags.",
+  "does": "Add up slabs, footings, walls and columns to get yards, truckloads and bags.",
   "have": "the sizes from your plan",
   "description": "Add up slabs, footings, walls and columns to get yards, truckloads and bags."
  },
@@ -25,7 +25,7 @@
    "plant",
    "design"
   ],
-  "does": "See the haul time against your project’s limit, and the fewest trucks that would keep the pour going.",
+  "does": "See the haul time against your project’s limit, and the fewest trucks that keep the pour going.",
   "have": "the distance to the plant, and how fast you’ll place",
   "description": "Work out ready-mix travel time, truckloads and trucks needed for a project."
  },
@@ -40,7 +40,7 @@
    "crew",
    "design"
   ],
-  "does": "Get a to-scale joint layout for a slab, with panel sizes, feet of sawing, cut depth and the hours to cut.",
+  "does": "Get a to-scale joint layout, with panel sizes, cut depth and the hours to cut.",
   "have": "the slab’s length, width and thickness",
   "description": "Lay out contraction joints for a slab, with cut depth and timing."
  },
@@ -56,7 +56,7 @@
    "test",
    "plant"
   ],
-  "does": "See the drying rate now and for the next two days, from the National Weather Service forecast, and find the calmer hours to place.",
+  "does": "See the drying rate for the next two days from the forecast, and find calmer hours to place.",
   "have": "your location, or the weather on site",
   "description": "Check how fast a fresh concrete surface could dry, hour by hour."
  },
@@ -71,9 +71,24 @@
    "plant",
    "build"
   ],
-  "does": "Turn a delivery ticket into a water-cementitious ratio, counting the water on the sand and stone, and see how many gallons are left.",
+  "does": "Get the water-cementitious ratio from a ticket, and the gallons left before its limit.",
   "have": "the delivery ticket and the ratio limit",
   "description": "Work out a load’s water-cementitious ratio and the water it has room for."
+ },
+ {
+  "id": "yield-check",
+  "name": "YieldCheck",
+  "short": "YieldCheck",
+  "stage": "place",
+  "q": "Did this load make its full volume?",
+  "roles": [
+   "test",
+   "plant",
+   "build"
+  ],
+  "does": "Divide the batch weight by the fresh density, and compare the yards made with the yards ordered.",
+  "have": "the batch weights and a density test",
+  "description": "Work out the volume a batch made from its weight and density."
  },
  {
   "id": "field-voice",
@@ -86,7 +101,7 @@
    "plant",
    "test"
   ],
-  "does": "Tap to record how a load handled and finished, log pour times, and add a photo or a voice note.",
+  "does": "Tap to record how a load handled, log pour times, and add a photo or voice note.",
   "have": "your phone, and ten seconds between loads",
   "description": "Note how the concrete handled. Your notes stay on your phone.",
   "own": true
@@ -103,8 +118,82 @@
    "plant",
    "build"
   ],
-  "does": "Paste the strength results and check them against both ACI 318 rules, with a chart of every test and every average of three.",
+  "does": "Paste the strength results and check them against both ACI 318 rules.",
   "have": "the strength results, in order",
   "description": "Check concrete strength tests against the two ACI 318 acceptance rules."
+ },
+ {
+  "id": "waste-watch",
+  "name": "WasteWatch",
+  "short": "WasteWatch",
+  "stage": "test",
+  "q": "Where did the concrete go?",
+  "roles": [
+   "build",
+   "plant"
+  ],
+  "does": "Set what was placed and returned against what was delivered, and see what isn’t accounted for.",
+  "have": "the tickets, and what was placed and sent back",
+  "description": "Compare the concrete delivered with what was placed and returned."
+ },
+ {
+  "id": "trial-ready",
+  "name": "TrialReady",
+  "short": "TrialReady",
+  "stage": "mix",
+  "q": "Are we ready to try this material?",
+  "roles": [
+   "design",
+   "plant",
+   "test",
+   "build"
+  ],
+  "does": "Work through nine things to write down before a field trial, and print the plan.",
+  "have": "what you know about the material so far",
+  "description": "Plan a field trial of a new material, and see what’s still missing."
+ },
+ {
+  "id": "mix-compare",
+  "name": "MixCompare",
+  "short": "MixCompare",
+  "stage": "mix",
+  "q": "What changed between these two mixes?",
+  "roles": [
+   "plant",
+   "design",
+   "test"
+  ],
+  "does": "See each change in cement, SCMs, water and aggregate, with the water-cementitious ratio of both.",
+  "have": "the weights for both mixes",
+  "description": "See what changed between two concrete mixes, by weight."
+ },
+ {
+  "id": "dose-convert",
+  "name": "DoseConvert",
+  "short": "DoseConvert",
+  "stage": "mix",
+  "q": "How much admixture does this batch get?",
+  "roles": [
+   "plant",
+   "test"
+  ],
+  "does": "Turn a rate you already have into ounces, gallons, liters or pounds for the batch.",
+  "have": "the approved rate and the cement weight",
+  "description": "Turn an established admixture rate into an amount for the batch."
+ },
+ {
+  "id": "workability-track",
+  "name": "WorkabilityTrack",
+  "short": "WorkabilityTrack",
+  "stage": "mix",
+  "q": "How did the slump hold up?",
+  "roles": [
+   "test",
+   "plant",
+   "crew"
+  ],
+  "does": "Log slump, air and temperature as the load ages, with what was added and what the crew said.",
+  "have": "the batch time, and a reading or two",
+  "description": "Log slump, air and temperature over time, with crew notes."
  }
 ]

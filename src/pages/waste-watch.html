@@ -1,0 +1,56 @@
+---
+permalink: "/waste-watch/"
+section: "waste-watch"
+widget: "waste-watch"
+title: "OpenBatch WasteWatch: Delivered, Placed and Returned Concrete"
+description: "Set the concrete delivered against what was placed, returned and used elsewhere, and see how much isn’t accounted for. US and metric. Free, no account."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "waste-watch/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("WasteWatch", "Where did the concrete go? Compare what came with what was placed, what went back and what was used elsewhere.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Concrete reconciliation">
+ <div class="in">
+  {{ units("The starting amounts are an example for one pour.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>What came</legend>
+     {{ field("del", "Delivered, from the tickets", "yd3", 100, 1, "data-above") }}
+     {{ field("ord", "Ordered", "yd3", 100, 1, "data-above data-opt") }}
+    </fieldset>
+    <fieldset class="form"><legend>What was placed</legend>
+     {{ field("put", "Placed in the work", "yd3", 92, 1, "") }}
+     <label for="wk-how"><span>How you know</span><select id="wk-how" data-k="how"><option value="est">Estimated</option><option value="plan">Plan sizes</option><option value="meas">Measured in place</option></select></label>
+    </fieldset>
+    <fieldset class="form"><legend>What wasn’t</legend>
+     {{ field("ret", "Returned to the plant", "yd3", 5, 0.5, "") }}
+     {{ field("oth", "Used elsewhere on site", "yd3", "", 0.5, "data-opt") }}
+     <label class="full" for="wk-fate"><span>What happened to the returned concrete</span><select id="wk-fate" data-k="fate"><option>Not recorded</option><option>Went to another job</option><option>Batched into another load</option><option>Made into blocks or other products</option><option>Washed out and reclaimed</option><option>Hardened, then crushed for reuse</option><option>Sent to disposal</option></select></label>
+    </fieldset>
+   </form>
+   <div class="sr-out">
+    {{ status("3 yd³ isn’t accounted for", "That’s 3% of what was delivered. Don’t record it as waste until someone checks.") }}
+    <div class="wk-pic"><h3>Where the delivered concrete went</h3><div id="wwPic"></div>
+     <div class="wk-tab ww-tab"><table><thead><tr><th scope="col">Where</th><th scope="col">Amount</th><th scope="col">Share of delivered</th></tr></thead><tbody id="wwRows"></tbody></table></div></div>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Everything delivered should be somewhere. WasteWatch takes away what you can account for and shows what’s left as its own line, so a gap never gets counted as waste by default.</p>
+    <p class="wk-f">left: delivered − placed − returned − used elsewhere<br>share: amount ÷ delivered</p>
+    <h3>Worked example</h3><p>100 yards came. 92 were placed and 5 went back. That leaves 3 yards, or 3%, to look into.</p></div>
+   <div><h2>Closing the gap</h2>
+    <ul><li>Check depths in a few spots before blaming spills. A slab poured a little thick takes more than the plan shows.</li><li>Hardened concrete can take up about 2% less space than it did fresh, so small gaps are normal.</li><li>Producers report 1% to 5% of what they make coming back, and sometimes 10%. NRMCA’s surveys point to over-ordering as the main cause.</li><li>Before the last two or three trucks, measure what’s left to fill and call the producer with a new number.</li><li>Returned isn’t the same as wasted. It can go into another load, blocks, reclaimed stone and sand, or crushed base.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2020/04/TIP19w.pdf">NRMCA, Reuse of Returned Concrete (TIP 19)</a></li><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/08pr.pdf">NRMCA, Discrepancies in Yield (CIP 8)</a></li></ul></div>
+  </div>
+  {{ next([["/pour-count/", "How much do I order next time?", "PourCount adds up the pour and the extra."], ["/yield-check/", "Did each load make its full volume?", "YieldCheck works it out from weight and density."], ["/carbonlab/", "What does the carbon add up to?", "CarbonLab works from records for the whole job."]]) }}
+  {{ share("waste-watch", "WasteWatch") }}
+ </div>
+</section>
