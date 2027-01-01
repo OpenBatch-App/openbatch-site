@@ -62,7 +62,7 @@ const lessons = [
     ] },
   read: [
     ['It’s under almost everything', ['Look around on your way to work. There’s concrete in the road, the curb, the foundation of the building you walk into and the pipe that carries its water away. People notice it mostly when it’s cracked, or when it isn’t there yet.', 'Each of those jobs asks for something different. A sidewalk has to survive winters. A bridge has to carry trucks. A tank has to hold water. So there isn’t one concrete. There are thousands of [mixtures](concrete-mixture), each worked out for a job.']],
-    ['How big is this industry?', ['Big enough that it’s counted by its powder. The U.S. Geological Survey estimates that the world made about 3.8 billion metric tons of [cement](cement) in 2025. Cement is only one ingredient of concrete, and a small one, so the amount of concrete is far larger.', 'In the United States, about 70 to 75 percent of that year’s cement went to ready-mixed concrete, the kind that arrives in a truck with a turning drum.']],
+    ['How big is this industry?', ['Big enough that it’s counted by its powder. The U.S. Geological Survey estimates that the world made about 3.8 billion metric tons of [cement](cement) in 2025. Cement is only one ingredient of concrete, and a small one, so the amount of concrete is far larger.', 'In the United States, about 70 to 75 percent of that year’s cement went to [ready-mixed concrete](ready-mixed-concrete), the kind that arrives in a truck with a turning drum.']],
     ['Where you come in', ['A slab may last longer than the careers of the people who placed it. Whatever your job is, somebody will drive on, live in or drink from the result.']]
   ],
   job: { plant: 'Every load you batch or drive goes into one of these. Ask where today’s loads are headed.', crew: 'You’ll be able to point at your work for years. Ask to see something your crew placed five winters ago.', precast: 'Pipe, vaults and bridge beams are often made in plants like yours, then trucked to the site.', lab: 'Your numbers help decide whether a load is right for the job it’s going to.', office: 'Every order or drawing you handle ends up as one of these. Ask to visit one while it’s being built.' },
@@ -111,9 +111,9 @@ const lessons = [
       ['Not sure what to do', 'This person has the right idea. They stopped and asked. Nobody good at this job will mind.']
     ] },
   read: [
-    ['Wet concrete burns', ['It looks like mud. It isn’t. Fresh concrete is caustic, and OSHA warns that workers can’t rely on pain to tell them they’re being burned. It gets worse when concrete soaks into clothing or runs down inside a boot or glove and stays there.', 'Wear waterproof boots, well-fitting gloves made for caustic materials, and eye protection. Wash skin promptly with clean water. If it gets in your eyes, flush them with water right away and get medical help. See a health professional about any cement burn, even a small one.']],
+    ['Wet concrete burns', ['It looks like mud. It isn’t. Fresh concrete is [caustic](caustic), and OSHA warns that workers can’t rely on pain to tell them they’re being burned. It gets worse when concrete soaks into clothing or runs down inside a boot or glove and stays there.', 'Wear waterproof boots, well-fitting gloves made for caustic materials, and eye protection. Wash skin promptly with clean water. If it gets in your eyes, flush them with water right away and get medical help. See a health professional about any cement burn, even a small one.']],
     ['The dust you can’t see is the worst', ['Sand, stone and concrete contain [crystalline silica](respirable-crystalline-silica). Cut, grind, drill or sweep them dry, and the finest dust hangs in the air. Breathing it can cause silicosis, a lung disease that can’t be reversed, and it can cause lung cancer.', 'It is preventable. Water on the blade or a vacuum on the tool keeps most of the dust out of the air. On U.S. construction sites, your employer has to have a written plan for this and has to train you before you do the work.']],
-    ['Machines don’t see you', ['Trucks back up. Booms swing. Chutes and mixers have places that can crush a hand. Know where the equipment is going before you walk, and never reach into a machine to clear it unless you’ve been trained and it’s been locked out.']],
+    ['Machines don’t see you', ['Trucks back up. Booms swing. Chutes and mixers have places that can crush a hand. Know where the equipment is going before you walk, and never reach into a machine to clear it unless you’ve been trained and it’s been [locked out](lockout-tagout).']],
     ['You’re allowed to stop', ['In the United States you have the right to safety training in a language you understand, and to raise a safety concern without being punished for it. If you haven’t been shown how to do something, say so. OSHA answers questions at 1-800-321-6742.']]
   ],
   job: { plant: 'Your big ones are cement dust, moving loaders and trucks, and the mixer drum. Nobody goes inside a drum without specific training and permission.', crew: 'You’ll be closest to the wet concrete. Ask where the clean water for washing is before the first truck arrives.', precast: 'Lifting is a daily risk here. Never stand under a load, and learn which signals the crane operator uses.', lab: 'You’ll work near trucks and chutes to take samples. Tell the driver where you’ll be standing.', office: 'On a visit, you’re the least experienced person there. Wear what you’re given and stay with your guide.' },
@@ -126,7 +126,7 @@ const lessons = [
     { q: 'Bare steel bars are sticking up beside the walkway. What do you do?', o: [['Walk past them carefully', 'Careful people trip too. A fall onto those bars can kill.'], ['Keep clear and report them', 'Yes. Where someone could fall onto the bars, they have to be guarded.'], ['Bend them down and out of the way', 'No. Never move steel yourself. Keep clear and report it.']], a: 1 },
     { q: 'Wet concrete splashes into your eye. What do you do?', o: [['Wipe it with a clean glove', 'No. Wiping won’t get it out. Flush it with water.'], ['Flush it later, if it starts to sting', 'Don’t wait for pain. It can come after the damage is done.'], ['Flush it now and get medical help', 'Yes. Use clean water right away, and have someone get help.']], a: 2 }
   ],
-  words: [['Respirable crystalline silica', 'respirable-crystalline-silica', 'Dust from sand, stone and concrete that is fine enough to reach deep into your lungs.'], ['Caustic', '', 'Able to burn or eat into skin by a chemical reaction. Lye is caustic. So is wet cement.'], ['PPE', 'personal-protective-equipment', 'Personal protective equipment: boots, gloves, glasses, hard hat, high-visibility vest and whatever else the task needs.'], ['Lockout', 'lockout-tagout', 'Shutting off a machine’s power and locking it off, so nobody can start it while someone is working on it.']],
+  words: [['Respirable crystalline silica', 'respirable-crystalline-silica', 'Dust from sand, stone and concrete that is fine enough to reach deep into your lungs.'], ['Caustic', 'caustic', 'Able to burn or eat into skin by a chemical reaction. Lye is caustic. So is wet cement.'], ['PPE', 'personal-protective-equipment', 'Personal protective equipment: boots, gloves, glasses, hard hat, high-visibility vest and whatever else the task needs.'], ['Lockout', 'lockout-tagout', 'Shutting off a machine’s power and locking it off, so nobody can start it while someone is working on it.']],
   src: ['skin', 'order', 'silica', 'niosh', 'struck', 'rebar', 'pump', 'rights']
 },
 {
@@ -142,7 +142,7 @@ const lessons = [
       ['Ship', 'The powder travels by truck, train or ship to the people who make concrete.']
     ] },
   read: [
-    ['It’s cooked, not just crushed', ['You can grind limestone as fine as you like and it still won’t set like cement. The change happens in the kiln. Heat drives carbon dioxide out of the limestone, and what’s left joins with the other minerals to make [clinker](clinker).', 'That detail matters later. Making cement releases carbon dioxide twice: once from the fuel, and once from the rock itself.']],
+    ['It’s cooked, not just crushed', ['You can grind limestone as fine as you like and it still won’t set like cement. The change happens in the [kiln](kiln). Heat drives carbon dioxide out of the limestone, and what’s left joins with the other minerals to make [clinker](clinker).', 'That detail matters later. Making cement releases carbon dioxide twice: once from the fuel, and once from the rock itself.']],
     ['Why there’s gypsum in it', ['Clinker on its own can stiffen almost as soon as it gets wet. A little [gypsum](gypsum), ground in at the end, slows the first reaction, so a crew has time to work.']],
     ['Two plants, two jobs', ['A cement plant makes powder. A [batch plant](batch-plant) uses that powder to make concrete. People outside the industry mix them up all the time. There are only a limited number of cement plants, and they’re enormous. There’s probably a batch plant within a short drive of you.']]
   ],
@@ -197,7 +197,7 @@ const lessons = [
     ] },
   read: [
     ['Ready-mix is about delivery', ['[Ready-mixed concrete](ready-mixed-concrete) is measured out at a plant and delivered soft, usually in a truck with a turning drum. A typical truck carries 8 to 12 cubic yards. A full one weighs around 80,000 pounds, which is why drivers care so much about soft ground.']],
-    ['Cast-in-place is about where', ['If fresh concrete goes into forms and hardens where it will stay, it’s [cast-in-place](cast-in-place-concrete). Most ready-mix ends up this way. So a floor can be both ready-mix and cast-in-place, with no contradiction.', 'Not all of it comes by truck. Where a plant is too far away, some jobs mix concrete right on site.']],
+    ['Cast-in-place is about where', ['If fresh concrete goes into [forms](formwork) and hardens where it will stay, it’s [cast-in-place](cast-in-place-concrete). Most ready-mix ends up this way. So a floor can be both ready-mix and cast-in-place, with no contradiction.', 'Not all of it comes by truck. Where a plant is too far away, some jobs mix concrete right on site.']],
     ['Precast arrives hard', ['[Precast](precast-concrete) is made in a plant, in forms that are used again and again, then trucked out and set in place. The plant controls the temperature and works through bad weather. The trade-off is that you’re now moving something very heavy.']],
     ['What the steel is for', ['Concrete is very good at being squeezed and poor at being pulled. Steel [reinforcement](reinforcement) carries the pull. In [prestressed](prestressed-concrete) concrete, the steel is stretched so that it squeezes the concrete from the start. An engineer decides what goes where, so never move or cut steel because it’s in your way.']]
   ],
@@ -225,9 +225,9 @@ const lessons = [
     ] },
   read: [
     ['It starts with a good order', ['Concrete can’t wait on a shelf. The plant needs to know the mixture, the amount, the time, the pace and the address, and whether a loaded truck can get in. A vague order turns into a truck idling at the gate.']],
-    ['The ticket is the load’s ID', ['Every load comes with a [delivery ticket](delivery-ticket). It says which mixture is in the drum, how much, and when it was batched. Somebody has to read it before the concrete goes in the form. Once it’s placed, there’s no swapping it.']],
+    ['The ticket is the load’s ID', ['Every load comes with a [delivery ticket](delivery-ticket). It says which mixture is in the drum, how much, and when it was [batched](batch). Somebody has to read it before the concrete goes in the form. Once it’s placed, there’s no swapping it.']],
     ['Don’t add water because it looks stiff', ['More water makes it easier to push around. It also makes it weaker, more likely to crack and less durable. Water can sometimes be added on site, but only up to the amount the mix design allows, and only by someone with the authority to say so. It gets written down.']],
-    ['Then place, consolidate, finish, cure', ['Fresh concrete holds trapped air. Crews use vibrators to [consolidate](consolidation) it, so it fills every corner and wraps around the steel. Then it’s leveled and finished. Timing matters: finish too early and you can trap water under the surface.', 'After that comes curing, and the test results days or weeks later. The load isn’t done when the truck leaves.']]
+    ['Then place, consolidate, finish, cure', ['Fresh concrete holds trapped air. Crews use vibrators to [consolidate](consolidation) it, so it fills every corner and wraps around the steel. Then it’s leveled and finished. Timing matters: finish too early and you can trap water under the surface.', 'After that comes [curing](curing), and the test results days or weeks later. The load isn’t done when the truck leaves.']]
   ],
   job: { plant: 'You own the first three stops. If something changed, such as a delay or added water, say so and write it on the ticket.', crew: 'Be ready before the truck is. Forms checked, tools out, enough people and somewhere to wash.', precast: 'Your trip is shorter, from the mixer to the form, but the steps are the same. So is the paperwork.', lab: 'You’re stop four. Your sample has to come from the right part of the load, taken the right way, or the numbers mean little.', office: 'You’re stop one. The best thing you can do for everyone after you is to write a complete order.' },
   remember: 'Read the ticket. Don’t add water unless the right person says so.',
@@ -260,7 +260,7 @@ const lessons = [
     ['Start with the job', ['Someone works out a mixture by asking what this concrete has to do. Can it be pumped? How long until it has to carry weight? Will it freeze, or sit in salt water? Does the surface have to look perfect? The answers pull against each other, so every mixture is a compromise.']],
     ['The ratio people argue about', ['The [water-cementitious materials ratio](water-cementitious-materials-ratio), written w/cm, compares the weight of the water with the weight of the cement and the materials that work like it. In general, a lower number means stronger and more watertight concrete. It also means stiffer concrete, unless something else helps it flow.']],
     ['That something is an admixture', ['[Admixtures](chemical-admixture) are measured in ounces, not tons. They can make concrete flow better, set later, set sooner or stand up to freezing. The dose matters, and so does the mixture it goes into. A product that worked last week may act differently with a new cement.']],
-    ['Swapping part of the cement', ['Slag cement, fly ash, silica fume and other [SCMs](supplementary-cementitious-material) can replace some of the cement. They can make concrete more durable, and they often lower its carbon footprint. Many also slow the early strength, so the schedule has to allow for that.']]
+    ['Swapping part of the cement', ['Slag cement, fly ash, silica fume and other [SCMs](supplementary-cementitious-material) can replace some of the cement. They can make concrete more [durable](durability), and they often lower its carbon footprint. Many also slow the early strength, so the schedule has to allow for that.']]
   ],
   job: { plant: 'You’re trusted to hit the numbers, not to invent them. If a scale or a dose looks off, stop and tell someone before the load leaves.', crew: 'You’ll feel the difference in your tools before anyone measures it. Say what you notice, and say it early.', precast: 'Your mixtures are often built around one question: can the form be opened tomorrow morning?', lab: 'When a mixture changes, you find out whether it still does its job. Write down exactly what changed.', office: 'If a customer asks for “a stronger mix,” ask what the concrete is for. The answer may not be strength.' },
   remember: 'Ask what the concrete has to do. The mixture follows from that.',
@@ -315,7 +315,7 @@ const lessons = [
     ] },
   read: [
     ['It’s a chain of people', ['Behind them are more: quarry crews, cement makers, chemists, mechanics, salespeople, inspectors and the owner who is paying for it all. Most problems on a pour aren’t about chemistry. They’re about something one person knew and didn’t pass on.']],
-    ['People move around', ['Drivers become dispatchers. Laborers become masons, and masons become superintendents. Technicians go into quality control, sales or research. Some of those steps need a license, an apprenticeship or a certification. Many begin with someone noticing that you ask good questions.']],
+    ['People move around', ['Drivers become dispatchers. Laborers become [masons](cement-mason), and masons become [superintendents](superintendent). Technicians go into quality control, sales or research. Some of those steps need a license, an apprenticeship or a certification. Many begin with someone noticing that you ask good questions.']],
     ['The groups behind the letters', ['You’ll hear a lot of initials. [ACI](aci) writes many of the standards for concrete and certifies people. [ASTM](astm) publishes the test methods. NRMCA is the ready-mix producers’ association, NPCA is for precast manufacturers and PCI is for precast and prestressed concrete. You don’t have to learn them today.']]
   ],
   job: { plant: 'The driver is often the only person from your company the customer ever meets.', crew: 'Learn the technician’s and the driver’s names. The day goes better.', precast: 'Your customer is often a crew you’ll never see. What they get is the piece, and the label on it.', lab: 'You may have to give people news they don’t want. Be exact, be calm and give it to everyone at the same time.', office: 'You talk to people who can’t see the site. Go and look, so that you can describe it.' },
@@ -338,8 +338,8 @@ const lessons = [
       ['Running the plant and mixer trucks', 'Electricity, heat and diesel: 1.5 to 6.5 percent.', 1.5, 6.5]
     ] },
   read: [
-    ['It’s mostly the cement', ['Remember the kiln in lesson 4. Turning limestone into clinker releases carbon dioxide from the rock itself, on top of the fuel. The American Cement Association puts the rock’s share at more than 60 percent of cement’s emissions. Cleaner fuel helps, but on its own it can’t get rid of that part.']],
-    ['What people are doing about it', ['Use less clinker, by blending in limestone, slag, ash or heated clay. Use less cement, by designing mixtures more carefully. Don’t ask for more strength, or ask for it sooner, than the job needs. Build things that last. And try new kinds of binder, which is where much of OpenBatch’s [field research](/field/) comes in.']],
+    ['It’s mostly the cement', ['Remember the kiln in lesson 4. Turning limestone into [clinker](clinker) releases carbon dioxide from the rock itself, on top of the fuel. The American Cement Association puts the rock’s share at more than 60 percent of cement’s emissions. Cleaner fuel helps, but on its own it can’t get rid of that part.']],
+    ['What people are doing about it', ['Use less clinker, by blending in limestone, slag, ash or heated clay. Use less cement, by designing mixtures more carefully. Don’t ask for more strength, or ask for it sooner, than the job needs. Build things that last. And try new kinds of [binder](binder), which is where much of OpenBatch’s [field research](/field/) comes in.']],
     ['How a claim gets checked', ['An [environmental product declaration](environmental-product-declaration), or EPD, reports a product’s impacts using published rules. It’s a bit like a nutrition label. It doesn’t say the product is good, and two EPDs can only be compared if they follow the same rules and cover the same stages.', 'And low carbon isn’t enough on its own. The concrete still has to be placed, finished and trusted for decades. That’s why a new material needs lab tests first, and then a real crew on a real site.']]
   ],
   job: { plant: 'Accurate batch records are what a producer’s carbon numbers are built on. Yours count.', crew: 'New mixtures can finish differently. What you notice is evidence, so ask how to get it written down.', precast: 'Plants can often use mixtures that would be hard to place on a jobsite. That makes yours a good place to try things.', lab: 'Some lower-carbon mixtures gain strength slowly. A test at 56 days may be fairer than one at 28, if the project allows it.', office: 'If a customer asks for “green concrete,” ask what they need to show: an EPD, a limit or a comparison.' },
@@ -358,7 +358,7 @@ const lessons = [
   scene: { name: 'sign', kind: 'sign', title: 'Put your initials in it', hint: 'Every slab gets signed by somebody. This one is yours. Draw with a finger or a mouse.', alt: 'Illustration of a freshly finished slab with room to write in the wet concrete', items: [] },
   read: [
     ['The first week: learn names', ['Learn the names of the people around you, where the water and the first-aid kit are, and who to call if something goes wrong. Write down every word you don’t know. Three a day is plenty, and [OpenTerms](/terms/) has thousands of them.']],
-    ['The first month: follow something all the way through', ['With permission, follow one thing from start to finish: an order, a load, a test cylinder or a precast piece. You’ll see where your part fits, and the people along the way will remember you.']],
+    ['The first month: follow something all the way through', ['With permission, follow one thing from start to finish: an order, a load, a test [cylinder](cylinder) or a [precast](precast-concrete) piece. You’ll see where your part fits, and the people along the way will remember you.']],
     ['After that: pick a direction', ['Ask your employer what training they support. If testing interests you, look at ACI’s certifications. If you’re on the tools, ask about an apprenticeship. If you like plants or trucks, NRMCA runs courses for operators, dispatchers and drivers. For precast, see NPCA and PCI. Many ACI chapters welcome newcomers at their meetings, and [OpenCalendar](/calendar/) lists what’s coming up.']],
     ['What this course is, and isn’t', ['It’s an introduction. It isn’t a certification or a license, and it doesn’t replace the safety training your employer has to give you. If anything here differs from what you’re told on site, follow your site and ask why.']]
   ],
@@ -426,19 +426,21 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /* the sound file, its length and when each sentence group starts: written by tools/narrate-onboarding.py */
 let voice = {};
 try { voice = require('../../onboarding/voice/voice.json') } catch {}
-const terms = new Set(require('./openTerms.json').map(t => t.slug));
+const terms = new Set(require('./openTerms.json').map(t => t.slug)), paged = new Set(require('./openTermsPilot.json').map(t => t.slug));
 
 module.exports = (() => {
   const strip = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
   const book = new Map(lessons.flatMap(l => l.words).filter(w => w[1]).map(w => [w[1], w]));
   const out = lessons.map((l, i) => {
     /* a word explained in an earlier lesson is listed again wherever it is marked */
-    const n = i + 1, known = new Set(l.words.map(w => w[1]).filter(Boolean)), words = [...l.words];
+    const n = i + 1, known = new Set(l.words.map(w => w[1]).filter(Boolean)), words = [...l.words], marked = new Set();
     const rich = s => esc(s).replace('1-800-321-6742', '<span style="white-space:nowrap">1-800-321-6742</span>').replace(/\[([^\]]+)\]\(([^)]*)\)/g, (_, t, to) => {
       if (/^(\/|https:)/.test(to)) return `<a href="${to}">${t}</a>`;
       if (!book.has(to)) throw new Error(`onboarding.js, lesson ${n}: "${to}" is marked in the text but no lesson explains it`);
       if (!known.has(to)) { known.add(to); words.push(book.get(to)) }
-      return `<a class="oo-w" href="#w-${to}">${t}</a>`;
+      /* opens the card (openterms/define.js) the first time; without scripts it goes to the list beside the lesson */
+      if (marked.has(to)) throw new Error(`onboarding.js, lesson ${n}: "${to}" is marked twice`);
+      marked.add(to); return `<a class="otd" href="#w-${to}" data-term="${to}">${t}</a>`;
     });
     if (l.scene.kind !== 'sign' && !l.scene.items.length) throw new Error(`onboarding.js, lesson ${n}: no items`);
     if (l.back && !(l.back.from < n)) throw new Error(`onboarding.js, lesson ${n}: the opening question has to come from an earlier lesson`);
@@ -447,7 +449,8 @@ module.exports = (() => {
     return { ...l, n, url: `/onboarding/${l.id}/`,
       read: l.read.map(([h, ps]) => ({ h, ps: ps.map(rich) })),
       say: [l.lede, ...l.read.flatMap(([h, ps]) => [h, ...ps.map(strip)]), l.remember],
-      words: words.map(([w, slug, d]) => ({ w, slug, d, link: terms.has(slug) ? `/terms/#term-${slug}` : '' })),
+      words: words.map(([w, slug, d]) => ({ w, slug, d, link: paged.has(slug) ? `/terms/${slug}/` : terms.has(slug) ? `/terms/#term-${slug}` : '' })),
+      marked: [...marked],
       src: l.src.map(k => S[k]), voice: voice[l.id] || null,
       scene: voice[l.id + '-ride'] ? { ...l.scene, ride: { ...voice[l.id + '-ride'], file: `/onboarding/voice/${voice[l.id + '-ride'].file}` } } : l.scene,
       description: DESC[i] };

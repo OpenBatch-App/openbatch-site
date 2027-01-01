@@ -2,7 +2,7 @@
    "related" and "apart" (easily confused with) are chosen by hand. Definitions always come from OpenTerms, never from this list.
    specTerms.json says which terms go with each OpenSpecs finding. A news brief names its own, in "terms". */
 const pilot = require('./openTermsPilot.json'), spec = require('./specTerms.json'), briefs = require('./opennewsBriefs.json');
-const pageTerms = require('./pageTerms.json');
+const pageTerms = require('./pageTerms.json'), { lessons } = require('./onboarding.js');
 const say = require('../../openterms/say.js'), { byId, entries } = require('./openTermsSite.js');
 const names = new Map(require('./openTerms.json').map(t => [t.slug, t])), picked = new Set(pilot.map(p => p.slug)), published = new Set(entries.map(e => e.slug));
 const SITE = require('./site.json').url;
@@ -15,7 +15,8 @@ const one = slug => {
 };
 const list = pilot.map(p => ({ ...one(p.slug), related: (p.related || []).map(one), apart: (p.apart || []).map(one),
   news: briefs.filter(b => b.terms?.some(t => t.slug === p.slug)).map(b => ({ title: b.title, url: `/opennews/${b.slug}/` })),
-  pages: Object.entries(pageTerms).filter(([, g]) => g.terms[p.slug]).slice(0, 4).map(([url, g]) => ({ url, name: g.name, section: g.section })),
+  pages: Object.entries(pageTerms).filter(([, g]) => g.terms[p.slug]).slice(0, 4).map(([url, g]) => ({ url, name: g.name, section: g.section }))
+    .concat(lessons.filter(l => l.marked.includes(p.slug)).slice(0, 2).map(l => ({ url: l.url, name: l.title, section: 'Onboarding' }))),
   spec: Object.values(spec).some(s => s.includes(p.slug)) }));
 const bySlug = Object.fromEntries(list.map(t => [t.slug, t]));
 for (const [k, s] of Object.entries(spec)) for (const x of s) if (!bySlug[x]) throw new Error(`specTerms.json  ${k} names ${x}, which isn't in openTermsPilot.json`);
@@ -23,4 +24,10 @@ for (const [u, g] of Object.entries(pageTerms)) { const n = Object.keys(g.terms)
 /* what a page carries so its cards open without asking a server anything */
 const small = t => ({ term: t.term, also: t.also, def: t.def, from: t.from, mark: t.mark, markName: t.markName, url: t.url, text: t.text, image: `/cards/terms-${t.slug}.jpg` });
 const pack = (slugs, rules) => JSON.stringify({ terms: Object.fromEntries([...new Set(slugs)].map(s => [s, small(bySlug[s])])), ...(rules && { rules }) }).replace(/</g, '\\u003c');
-module.exports = { bySlug, picked: Object.fromEntries(list.map(t => [t.slug, true])), pages: list.filter(t => !published.has(t.slug)), forSpecs: pack(Object.values(spec).flat(), spec), pack };
+/* an onboarding lesson explains its words the way the course does; "Read more" and Share go to OpenTerms. A word OpenTerms doesn't hold has
+   its meaning only */
+const forLesson = l => JSON.stringify({ terms: Object.fromEntries(l.words.filter(w => l.marked.includes(w.slug)).map(w => {
+  const t = bySlug[w.slug]; if (!t && w.link) throw new Error(`onboarding.js  ${l.id} marks ${w.slug}; add it to openTermsPilot.json so it has a page`);
+  return [w.slug, { term: w.w, def: w.d, ...(t && { url: t.url, text: t.text, image: `/cards/terms-${t.slug}.jpg` }) }];
+})) }).replace(/</g, '\\u003c');
+module.exports = { forLesson, bySlug, picked: Object.fromEntries(list.map(t => [t.slug, true])), pages: list.filter(t => !published.has(t.slug)), forSpecs: pack(Object.values(spec).flat(), spec), pack };

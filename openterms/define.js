@@ -30,11 +30,12 @@
     if (from !== b) {
       close(); if (!card) build(); from = b;
       const head = el('p', 'otd-h'), name = el('b', '', t.term), more = el('a', '', 'Read more'), share = el('button', '', 'Share'), x = el('button', 'otd-x', 'Close'), acts = el('p', 'otd-a'); name.id = 'otdT'; head.append(name);
-      for (const s of t.from) head.append(' ', el('i', 'ot-m src', s)); head.append(' ', el('i', `ot-m ${t.mark}`, t.markName));
-      more.href = t.url; if (away) { more.target = '_blank'; more.rel = 'noopener'; more.append(el('span', 'vh', ' (opens in a new tab)')); }
+      for (const s of t.from || []) head.append(' ', el('i', 'ot-m src', s)); if (t.mark) head.append(' ', el('i', `ot-m ${t.mark}`, t.markName));
+      /* a word only an onboarding lesson explains has no page of its own */
+      if (t.url) more.href = t.url; if (away) { more.target = '_blank'; more.rel = 'noopener'; more.append(el('span', 'vh', ' (opens in a new tab)')); }
       more.setAttribute('aria-label', `Read more about ${t.term}${away ? ' (opens in a new tab)' : ''}`);
-      share.type = x.type = 'button'; Object.assign(share.dataset, { share: '', url: new URL(t.url, location.origin).href, title: t.term, text: t.text, image: t.image, full: '' }); share.setAttribute('aria-haspopup', 'dialog');
-      acts.append(more, share, x); card.replaceChildren(head, ...(t.also ? [el('p', 'otd-w', `Also: ${t.also}`)] : []), el('p', 'otd-d', t.def), acts);
+      share.type = x.type = 'button'; if (t.url) Object.assign(share.dataset, { share: '', url: new URL(t.url, location.origin).href, title: t.term, text: t.text, image: t.image, full: '' }); share.setAttribute('aria-haspopup', 'dialog');
+      acts.append(...(t.url ? [more, share] : []), x); card.replaceChildren(head, ...(t.also ? [el('p', 'otd-w', `Also: ${t.also}`)] : []), el('p', 'otd-d', t.def), acts);
       card.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
     }
     if (keep) { kept = true; card.focus({ preventScroll: true }); }

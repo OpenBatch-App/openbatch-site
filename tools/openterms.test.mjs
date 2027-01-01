@@ -37,3 +37,10 @@ test('on a finished page only running text is marked, once, and the rest stays b
 test('every page in pageTerms.json was built with its terms and their definitions', () => {
   for (const [url, g] of Object.entries(need('../src/_data/pageTerms.json'))) { const h = fs.readFileSync(new URL(`../_site${url}index.html`, import.meta.url), 'utf8'), kept = JSON.parse(/id="otTerms"[^>]*>([^]*?)<\/script>/.exec(h)[1]).terms; for (const s of Object.keys(g.terms)) assert.ok(h.includes(`data-term="${s}"`) && kept[s].def, `${url} ${s}`) }
 });
+test('each onboarding lesson carries a card for every word it marks, in the lesson’s own wording', () => {
+  for (const l of need('../src/_data/onboarding.js').lessons) {
+    const h = fs.readFileSync(new URL(`../_site${l.url}index.html`, import.meta.url), 'utf8'), kept = JSON.parse(/id="otTerms"[^>]*>([^]*?)<\/script>/.exec(h)[1]).terms;
+    assert.ok(l.marked.length); assert.deepEqual(Object.keys(kept).sort(), [...l.marked].sort(), l.id);
+    for (const s of l.marked) { const w = l.words.find(x => x.slug === s); assert.equal(kept[s].def, w.d); assert.ok(h.includes(`href="#w-${s}" data-term="${s}"`) && h.includes(`id="w-${s}"`), `${l.id} ${s}`); assert.equal(kept[s].url || '', w.link, `${l.id} ${s}`) }
+  }
+});
