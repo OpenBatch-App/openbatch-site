@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>{% include "old-links.js" %}</script>
 {%- set t = fullTitle or (title + " | OpenBatch") %}
-{%- set img = image or "/img/pe-screeding.jpg" %}
+{%- set shareTitle = title or fullTitle %}
+{%- set img = page.url | shareCard(cardTitle or shareTitle, image, tallImage) %}
 <title>{{ t }}</title>
 <meta name="description" content="{{ description }}">
 {% if noindex %}<meta name="robots" content="noindex">
@@ -17,16 +18,23 @@
 {% for w in widgets %}{% if w.id == widget %}<meta name="apple-mobile-web-app-title" content="{{ w.short }}">
 {% endif %}{% endfor %}{% else %}<link rel="apple-touch-icon" href="/apple-touch-icon.png">{% endif %}
 <meta name="theme-color" content="#123B32">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ "article" if section == "opennews-brief" else "website" }}">
 {% if section == "film" %}<meta property="og:video" content="{{ site.url }}{{ site.film.video }}">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
+{% endif %}{% if section == "video" %}<meta property="og:video" content="{{ site.url }}{{ v.video }}">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="{{ v.width }}">
+<meta property="og:video:height" content="{{ v.height }}">
 {% endif %}<meta property="og:site_name" content="OpenBatch">
-<meta property="og:title" content="{{ t }}">
+<meta property="og:title" content="{{ shareTitle }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:image" content="{{ site.url }}{{ img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ shareTitle }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +55,7 @@
 
 {% include "footer.html" %}
 <script src="/assets/site.js?v={{ build.js }}"></script>
+<script src="/share-kit/share.js?v={{ build.share }}" defer></script>
 <script src="/footer-menu/vendor/details-utils.js" defer></script>
 {% if section == "constructability" %}<script src="/assets/scorecard.js?v={{ build.scorecard }}"></script>
 {% endif %}{% for s in scripts %}<script src="/{{ s }}" defer></script>

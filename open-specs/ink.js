@@ -41,12 +41,13 @@
     path._pts ||= (() => { const g = document.createElementNS(NS, 'path'); g.setAttribute('d', path.dataset.pen); const n = g.getTotalLength(); return Array.from({ length: 70 }, (_, i) => { const q = g.getPointAtLength(n * i / 69); return [q.x, q.y]; }); })();
     if (still.matches) return path.setAttribute('d', shape(path._pts)); path.setAttribute('d', ''); let t0; const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 800); path.setAttribute('d', shape(path._pts.slice(0, Math.max(2, Math.round(70 * k))))); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
   const play = fig => { clearTimeout(timer); say(fig, 'now'); mark(fig); if (!still.matches) timer = setTimeout(() => say(fig, 'ask'), 3600); };
-  const open = li => { [...lines.children].forEach(x => { const on = x === li; x.classList.toggle('on', on); x.querySelector('.os-l').setAttribute('aria-expanded', on); }); clearTimeout(timer); if (li) play(li.querySelector('.os-pic')); };
+  const ready = li => li?.querySelectorAll('img').forEach(i => i.loading = 'eager');
+  const open = li => { [...lines.children].forEach(x => { const on = x === li; x.classList.toggle('on', on); x.querySelector('.os-l').setAttribute('aria-expanded', on); }); clearTimeout(timer); if (li) { ready(li.nextElementSibling); play(li.querySelector('.os-pic')); } };
   lines.addEventListener('click', e => {
     const s = e.target.closest('[data-s]'), l = e.target.closest('.os-l');
     if (s) { clearTimeout(timer); const fig = s.closest('.os-pic'); say(fig, s.dataset.s); if (s.dataset.s === 'now') mark(fig); }
     if (l) { const li = l.closest('li'), was = l.getBoundingClientRect().top; open(!wide.matches && li.classList.contains('on') ? null : li); if (!wide.matches) scrollBy({ top: l.getBoundingClientRect().top - was, behavior: 'instant' }); }
   });
   wide.addEventListener('change', () => { if (wide.matches && !lines.querySelector('.on')) open(lines.children[0]); });
-  const first = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { first.disconnect(); if (lines.children[0].classList.contains('on')) play(lines.querySelector('.os-pic')); } }, { threshold: .4 }); first.observe(lines.querySelector('.os-pic'));
+  const first = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { first.disconnect(); ready(lines.children[1]); if (lines.children[0].classList.contains('on')) play(lines.querySelector('.os-pic')); } }, { threshold: .4 }); first.observe(lines.querySelector('.os-pic'));
 })();

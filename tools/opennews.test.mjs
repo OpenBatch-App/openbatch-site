@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const { problems, view, onMap } = createRequire(import.meta.url)('./opennews-lib.js');
 const { checkProjects } = createRequire(import.meta.url)('./map-community.js');
 const now = new Date('2027-01-10T12:00:00Z');
-const brief = (over = {}) => ({ id: 'ON-2027-001', slug: 'a-test', title: 'A test', summary: 'A made-up record for this test.', desk: 'cement', regions: ['us'], date: '2027-01-05', happened: 'x', matters: 'x', unknown: 'x', watch: 'x',
+const brief = (over = {}) => ({ id: 'ON-2027-001', slug: 'a-test', title: 'A test', summary: 'A made-up record for this test.', desk: 'cement', regions: ['us'], date: '2027-01-05', happened: 'x', matters: 'x', unknown: 'x', watch: 'x', place: { name: 'Reno', lat: 39.5, lon: -119.8 },
   sources: [{ publisher: 'P', title: 'T', url: 'https://example.com/a', kind: 'official', published: null, checked: '2027-01-06' }], approved: { by: 'A Person', at: '2027-01-07T09:00:00-08:00' }, published: '2027-01-07T10:00:00-08:00', ...over });
 const says = (over, re) => assert.match(problems([brief(over)], { now }).join('\n'), re);
 test('a complete brief passes, and so does an empty list', () => { assert.deepEqual(problems([brief()], { now }), []); assert.deepEqual(problems([]), []) });
@@ -25,13 +25,18 @@ test('a story is breaking for four hours from its announcement, then joins the r
   says({ announced: 'today' }, /full time/); says({ announced: '2027-01-11T09:00:00Z' }, /in the future/); says({ announced: '2027-01-01T09:00:00Z' }, /match its date/);
 });
 test('the ticker only repeats figures the brief states', () => { assert.deepEqual(problems([brief({ happened: 'It rose 4.3 percent.', tape: [{ label: 'x', value: '4.3%' }] })], { now }), []); says({ tape: [{ label: 'x', value: '9%' }] }, /isn't in the brief: 9/); says({ tape: [{ label: 'x', value: '' }] }, /without a label/) });
-test('the globe gets real places, and stories without one are listed under it', () => {
-  const place = { name: 'Reno', lat: 39.5, lon: -119.8 };
-  assert.deepEqual(problems([brief({ place }), brief({ id: 'ON-2027-002', slug: 'b', short: 'A short name' })], { now }), []);
-  says({ place: { name: 'Reno', lat: 139, lon: 0 } }, /needs a place/); says({ place: { lat: 1, lon: 1 } }, /needs a place/); says({ place, short: 'x' }, /both/); says({ short: '' }, /empty or over/);
-  const v = view([brief({ place }), brief({ id: 'ON-2027-002', slug: 'b' })], { now });
-  assert.deepEqual([v.globe.map(a => a.slug), v.placeless.map(a => a.slug)], [['a-test'], ['b']]);
+test('every story has a real place, and a head office says so', () => {
+  says({ place: undefined }, /needs a place/); says({ place: { name: 'Reno', lat: 139, lon: 0 } }, /needs a place/); says({ place: { lat: 1, lon: 1 } }, /needs a place/); says({ place: { ...brief().place, hq: '' } }, /needs a place/);
+  const v = view([brief(), brief({ id: 'ON-2027-002', slug: 'b', place: { ...brief().place, hq: 'P' } })], { now });
+  assert.deepEqual(v.globe.map(a => a.spot), ['Reno', 'Headquarters: Reno']);
 });
+test('early news says who reported it, stays out of the ticker, and is confirmed with a date', () => {
+  const early = { from: 'A group', confirming: 'the new rule' }, tape = [{ label: 'x', value: '4%' }], a = brief({ early, tape, happened: 'Up 4%.' });
+  assert.deepEqual(problems([a], { now }), []); assert.equal(view([a], { now }).tape.length, 0);
+  says({ early: { from: 'A group' } }, /early news, so it needs/); says({ early, confirmed: '2027-01-08' }, /at once/); says({ confirmed: '2027-02-08' }, /day it was confirmed/);
+  assert.equal(view([brief({ confirmed: '2027-01-08' })], { now }).all[0].confirmedDay, 'January 8, 2027');
+});
+test('the small map puts the pin in the right state and names it', async () => { const { placeMap } = createRequire(import.meta.url)('./opennews-place.js'); const svg = await placeMap({ lat: 40.58, lon: -111.9 }); assert.match(svg, />Utah</); assert.match(svg, />Nevada</); assert.doesNotMatch(svg, /NaN|>Ohio</); assert.ok(svg.length < 40000) });
 test('a brief and its project on OpenMap link to each other', () => {
   const places = { bridge: 'A bridge' }, a = brief({ map: ['bridge'] });
   assert.deepEqual(problems([a], { now, places }), []);

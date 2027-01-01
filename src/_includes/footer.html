@@ -7,7 +7,7 @@
    {# Open on computers, closed on phones. details-utils sets that and the motion; without it the lists stay open and still fold. #}
    <nav aria-label="Footer"><details-utils class="fmenu" force-open="(min-width:641px)" force-close="(max-width:640px)" animate>{% for m in menu %}<details open><summary>{{ m.name }}<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="flist">{% if m.url == "/tools/" %}<a href="/tools/">All tools</a>{% endif %}{% for l in m.links %}<a href="{{ l[1] }}">{{ l[0] }}{% if l[2] == "Coming soon" %} (coming soon){% endif %}</a>{% endfor %}</div></details>{% endfor %}</details-utils></nav>
   </div>
-  <div class="futil"><a href="/search/">Search</a><a href="/research/#revisions">Revision history</a><button class="flink" type="button" data-print-ovw>Print / Save as PDF</button></div>
+  <div class="futil"><a href="/search/">Search</a><a href="/research/#revisions">Revision history</a>{% if not noindex %}<button class="flink" type="button" data-share aria-haspopup="dialog">Share this page</button>{% endif %}<button class="flink" type="button" data-print-ovw>Print / Save as PDF</button></div>
   <div class="legal" id="legal">© {{ build.year }} OpenBatch. Partner names and logos indicate project participation only; logos are trademarks of their respective owners and do not imply endorsement of OpenBatch. Products shown are concepts and are not for sale. iPhone, iPad and App Store are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC. Neither company endorses OpenBatch.</div>
  </div>
 </footer>
