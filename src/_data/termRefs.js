@@ -9,7 +9,7 @@ const at = slug => picked.has(slug) || published.has(slug) ? `/terms/${slug}/` :
 const one = slug => {
   const n = names.get(slug), d = n && byId[n.id];
   if (!d) throw new Error(`openTermsPilot.json  ${slug} has no definition in OpenTerms`);
-  const basis = d.basis || [], t = { slug, id: n.id, term: n.term, also: d.also || n.aliases || '', area: n.discipline, def: d.definition, mark: d.mark, markName: d.markName, basis, sources: d.sources || [], from: basis.map(b => b.name), open: !d.published, url: at(slug) };
+  const basis = d.basis || [], t = { slug, id: n.id, term: n.term, also: d.also || n.aliases || '', area: n.discipline, def: d.definition, mark: d.mark, markName: d.markName, basis, sources: d.sources || [], from: basis.map(b => b.name), url: at(slug) };
   return { ...t, text: say.text(t), by: say.by(t), copy: say.copy(t, SITE + t.url), cite: say.cite(t, SITE + t.url).replace(/ Accessed .*$/, '') };
 };
 const list = pilot.map(p => ({ ...one(p.slug), related: (p.related || []).map(one), apart: (p.apart || []).map(one),
@@ -18,6 +18,6 @@ const list = pilot.map(p => ({ ...one(p.slug), related: (p.related || []).map(on
 const bySlug = Object.fromEntries(list.map(t => [t.slug, t]));
 for (const [k, s] of Object.entries(spec)) for (const x of s) if (!bySlug[x]) throw new Error(`specTerms.json  ${k} names ${x}, which isn't in openTermsPilot.json`);
 /* what a page carries so its cards open without asking a server anything */
-const small = t => ({ term: t.term, also: t.also, def: t.def, from: t.from, open: t.open, mark: t.mark, markName: t.markName, url: t.url, text: t.text, image: `/cards/terms-${t.slug}.jpg` });
+const small = t => ({ term: t.term, also: t.also, def: t.def, from: t.from, mark: t.mark, markName: t.markName, url: t.url, text: t.text, image: `/cards/terms-${t.slug}.jpg` });
 const pack = (slugs, rules) => JSON.stringify({ terms: Object.fromEntries([...new Set(slugs)].map(s => [s, small(bySlug[s])])), ...(rules && { rules }) }).replace(/</g, '\\u003c');
 module.exports = { bySlug, picked: Object.fromEntries(list.map(t => [t.slug, true])), pages: list.filter(t => !published.has(t.slug)), forSpecs: pack(Object.values(spec).flat(), spec), pack };

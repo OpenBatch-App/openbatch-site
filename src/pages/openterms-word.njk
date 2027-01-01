@@ -24,6 +24,6 @@ eleventyComputed: { title: "{{ termPage.term | safe }}", fullTitle: "{{ termPage
   {% if termPage.basis.length or termPage.sources.length %}<h2>Sources</h2><ul class="ot-src">{% for s in termPage.basis %}<li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a></li>{% endfor %}{% for s in termPage.sources %}<li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.title }}</a></li>{% endfor %}</ul>{% endif %}
   <p class="sm mut">OpenTerms is not a standard and does not replace one. If your contract or code defines this term, use that meaning.</p>
  </div>
- <aside class="ot-side" aria-label="Improve this definition"><h2>Is this how you use the word?</h2><p>Not confirmed yet. Tell us what it means on your job, in your lab or in your specifications.</p><a class="btn dark" href="/terms/#term-{{ termPage.slug }}">Confirm or correct it</a></aside>
+ <aside class="ot-side" aria-label="Improve this definition"><h2>Is this how you use the word?</h2><p>Tell us what it means on your job, in your lab or in your specifications.</p><a class="btn dark" href="/terms/#term-{{ termPage.slug }}">Confirm or correct it</a></aside>
 </div></article>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":{{ termPage.term | dump | safe }},"description":{{ termPage.def | dump | safe }},"termCode":"{{ termPage.id }}","url":"{{ site.url }}{{ termPage.url }}","inDefinedTermSet":{"@type":"DefinedTermSet","name":"OpenTerms","url":"{{ site.url }}/terms/"}}</script>

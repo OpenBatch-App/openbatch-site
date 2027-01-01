@@ -20,12 +20,12 @@ test('a brief can’t explain an unknown, missing or repeated term', () => {
   const says = (terms, re) => assert.match(termProblems(brief('fly ash', terms), ['fly-ash']).join('\n'), re);
   says([{ slug: 'nope', words: 'fly ash' }], /isn't in openTermsPilot/); says([{ slug: 'fly-ash', words: 'slag' }], /isn't in its text/); says([{ slug: 'fly-ash', words: 'fly ash' }, { slug: 'fly-ash', words: 'fly ash' }], /twice/); says([], /empty/);
 });
-test('every picked term has a definition, a page address and its status in what is shared', () => {
-  for (const t of Object.values(refs.bySlug)) { assert.ok(t.def && t.url === `/terms/${t.slug}/`, t.slug); if (t.open) for (const s of [t.text, t.copy, t.cite]) assert.match(s, /Not confirmed yet/); for (const b of t.from) assert.ok(t.text.includes(b) && t.cite.includes(b)) }
+test('every picked term has a definition, a page address and its sources in what is shared', () => {
+  for (const t of Object.values(refs.bySlug)) { assert.ok(t.def && t.url === `/terms/${t.slug}/`, t.slug); for (const s of [t.text, t.copy, t.cite]) assert.doesNotMatch(s, /confirmed/i); for (const b of t.from) assert.ok(t.text.includes(b) && t.cite.includes(b)) }
 });
 test('every OpenSpecs finding that names terms exists', () => { for (const k of Object.keys(spec)) assert.ok(rules.includes(`id: '${k}'`) || (k.startsWith('f-') && rules.includes(`${k.slice(2)}: {`)), k) });
 test('a shared definition carries the meaning and its own address, with marks like w/cm kept', () => {
-  const t = { term: 'w/cm & “ratio”', def: 'CO₂ 50% less.', from: ['ACI'], open: true }, url = 'https://openbatch.app/terms/#term-w-cm', to = links({ url, title: t.term, text: say.text(t), full: true });
-  for (const k of ['email', 'text', 'whatsapp']) for (const w of [t.term, t.def, url, 'Not confirmed yet.']) assert.ok(decodeURIComponent(to[k]).includes(w), `${k} ${w}`);
+  const t = { term: 'w/cm & “ratio”', def: 'CO₂ 50% less.', from: ['ACI'] }, url = 'https://openbatch.app/terms/#term-w-cm', to = links({ url, title: t.term, text: say.text(t), full: true });
+  for (const k of ['email', 'text', 'whatsapp']) for (const w of [t.term, t.def, url]) assert.ok(decodeURIComponent(to[k]).includes(w), `${k} ${w}`);
   assert.equal(new URL(to.linkedin).searchParams.get('url'), url);
 });

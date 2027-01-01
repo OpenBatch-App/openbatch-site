@@ -34,7 +34,7 @@
       more.href = t.url; if (away) { more.target = '_blank'; more.rel = 'noopener'; more.append(el('span', 'vh', ' (opens in a new tab)')); }
       more.setAttribute('aria-label', `Read more about ${t.term}${away ? ' (opens in a new tab)' : ''}`);
       share.type = x.type = 'button'; Object.assign(share.dataset, { share: '', url: new URL(t.url, location.origin).href, title: t.term, text: t.text, image: t.image, full: '' }); share.setAttribute('aria-haspopup', 'dialog');
-      acts.append(more, share, x); card.replaceChildren(head, ...(t.also ? [el('p', 'otd-w', `Also: ${t.also}`)] : []), el('p', 'otd-d', t.def), ...(t.open ? [el('p', 'otd-n', 'Not confirmed yet.')] : []), acts);
+      acts.append(more, share, x); card.replaceChildren(head, ...(t.also ? [el('p', 'otd-w', `Also: ${t.also}`)] : []), el('p', 'otd-d', t.def), acts);
       card.hidden = false; b.setAttribute('aria-expanded', 'true'); place();
     }
     if (keep) { kept = true; card.focus({ preventScroll: true }); }

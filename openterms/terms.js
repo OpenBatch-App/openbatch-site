@@ -74,7 +74,7 @@ function meaning(t){const d=$('otCardD'),s=document.createElement('span');d.repl
  else if(t.s){const a=document.createElement('a');a.href='/terms/'+t.slug+'/';a.textContent='Sources and history';d.append(a)}
  $('otCardGo').textContent=act(t);if(window.OTcommunity)OTcommunity.mount($('otCom'),{id:t.id,term:t.term,def:t.def})}
 /* a definition is shared as itself, with its own address: a page of its own where it has one. share-kit/share.js does the rest */
-const urlOf=t=>location.origin+('u' in t.li.dataset?'/terms/'+t.slug+'/':'/terms/#term-'+t.slug),said=t=>({term:t.term,def:t.def,from:[...t.li.querySelectorAll('.ot-m.src')].map(m=>m.textContent),open:!t.pub});
+const urlOf=t=>location.origin+('u' in t.li.dataset?'/terms/'+t.slug+'/':'/terms/#term-'+t.slug),said=t=>({term:t.term,def:t.def,from:[...t.li.querySelectorAll('.ot-m.src')].map(m=>m.textContent)});
 const shares=(b,t)=>{Object.assign(b.dataset,{share:'',full:'',url:urlOf(t),title:t.term,text:OTsay.text(said(t))});if('u' in t.li.dataset)b.dataset.image='/cards/terms-'+t.slug+'.jpg';else delete b.dataset.image};
 function passOn(t){const set=(id,v)=>{const b=$(id),s=b.querySelector('span');b.dataset.copyLink=v;if(b.dataset.was)s.textContent=b.dataset.was};set('otCardCopy',urlOf(t));const d=!!t.s;['otCardShare','otCardDef','otCardCite'].forEach(i=>{$(i).hidden=!d});$('otCardPage').hidden=!('u' in t.li.dataset);$('otCardPage').href='/terms/'+t.slug+'/';
  if(d){shares($('otCardShare'),t);set('otCardDef',OTsay.copy(said(t),urlOf(t)));set('otCardCite',OTsay.cite(said(t),urlOf(t)))}}
