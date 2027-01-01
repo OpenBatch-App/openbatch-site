@@ -54,5 +54,7 @@
  {"list": "map", "a": "ov-9a2471b065a0", "b": "ov-dde97cae3b1a", "is": "waiting", "why": "Looks like one company: nearly the same name in one town, and one has no street address"},
  {"list": "map", "a": "ov-9b4051ca8488", "b": "ov-3562bb9b1d4d", "is": "different", "why": "Two companies at one address, each with its own website and trade"},
  {"list": "calendar", "a": "icri-kickoff-2027", "b": "world-of-concrete-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"},
- {"list": "calendar", "a": "pci-convention-2027", "b": "precast-show-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"}
+ {"list": "calendar", "a": "pci-convention-2027", "b": "precast-show-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"},
+ {"list": "calendar", "a": "trb-2027", "b": "acpa-trb-reception-2027", "is": "different", "why": "An association’s evening reception held during the TRB meeting"},
+ {"list": "calendar", "a": "pci-convention-2028", "b": "precast-show-2028", "is": "different", "why": "An association event held at the trade show, by another organizer"}
 ]
