@@ -9,13 +9,13 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 process.env.TZ = 'America/Los_Angeles'; /* set before any date is made: feed days are read in local time */
 const require = createRequire(import.meta.url);
-const ical = require('node-ical'), lib = require('./calendar-lib.js');
+const ical = require('node-ical'), lib = require('./calendar-lib.js'), { repeats } = require('./duplicates-lib.js'), { settled } = require('./duplicates.js');
 const FILE = new URL('../src/_data/events.json', import.meta.url), sources = require('../src/_data/eventSources.json');
 const SEEN = new URL('./calendar-seen.json', import.meta.url), seenAll = fs.existsSync(SEEN) ? JSON.parse(fs.readFileSync(SEEN, 'utf8')) : {};
 const args = process.argv.slice(2), dry = args.includes('--dry'), opt = n => args.flatMap((a, i) => a === n ? [args[i + 1]] : []);
 const saved = Object.fromEntries(opt('--feed').map(x => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]));
 const today = lib.today(), events = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-const found = { fresh: [], added: [], moved: [], gone: [], unseen: [], unread: [] };
+const found = { fresh: [], added: [], twice: [], moved: [], gone: [], unseen: [], unread: [] };
 
 /* text from other people's sites: plain words only, and short */
 const ENT = { amp: '&', quot: '"', apos: '\'', lt: '<', gt: '>', nbsp: ' ' };
@@ -81,6 +81,9 @@ for (const s of sources.filter(s => s.scan === 'feed')) {
     const st = city?.[2] || s.states?.[0] || '', learn = /technician|certif|training|course|class/i.test(title);
     const rec = { id: `${s.id}-${title}`.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/-$/, '') + '-' + start, title, organizer: s.name, start, end, ...time, source: s.id, kind: /webinar/i.test(title) ? 'webinar' : /technician|certif/i.test(title) ? 'certification' : learn ? 'course' : /workshop/i.test(title) ? 'workshop' : /meeting|dinner|lunch/i.test(title) ? 'meeting' : 'conference', level: s.level || 'local', states: st ? [st] : [], city: city ? `${city[1].trim()}, ${st}` : 'Place not listed', venue: '', topics: [learn ? 'training' : s.topic || 'concrete'], url: url.replace(/^http:/, 'https:'), note: 'Details are on the organizer’s page.', checked: today };
     if (lib.problems([rec]).length || events.some(e => e.id === rec.id)) { found.unread.push(`${s.name}: could not turn “${title}” into a listing. ${rec.url}`); continue }
+    /* another organizer may already have this event on the calendar, under another name or link */
+    const twin = repeats('calendar', rec, events).find(m => !settled('calendar', rec.id, m.b.id));
+    if (twin) { found.twice.push(`${title}, ${lib.when(rec)}, ${rec.url} looks like \u201c${twin.b.title}\u201d, ${lib.when(twin.b)}, ${twin.b.url} (${twin.why}). Not added. If it is the same event, put its link in this source\u2019s \u201chold\u201d list. If not, add ${rec.id} and ${twin.b.id} to tools/duplicates-settled.json as \u201cdifferent\u201d.`); continue }
     events.push(rec); found.added.push(`${title}: ${lib.when(rec)}. ${rec.url}`);
   }
   for (const e of events) if (e.source === s.id && lib.last(e) >= today && !seen.has(key(e.url))) found.gone.push(`${e.title}, ${lib.when(e)}. ${e.url}`);
@@ -114,12 +117,12 @@ for (const e of events.filter(e => !e.source && lib.last(e) >= today && !byHand.
 const part = (t, l) => l.length ? `### ${t}\n\n${l.map(x => '- ' + x.replace(/@/g, '@\u200b')).join('\n')}\n` : '';
 const hand = sources.filter(s => s.scan === 'hand'), manual = events.filter(e => lib.last(e) >= today && byHand.some(h => onHost(e.url, h)));
 const report = ['## OpenCalendar daily scan, ' + today + '\n',
-  part('New, from organizer feeds (check the level, topic and wording)', found.added), part('New dates on organizers\u2019 pages (add the ones that are events)', found.fresh), part('Dates that moved', found.moved), part('No longer in the organizer’s feed: canceled or renamed?', found.gone),
+  part('New, from organizer feeds (check the level, topic and wording)', found.added), part('Left out: looks like an event already listed', found.twice), part('New dates on organizers\u2019 pages (add the ones that are events)', found.fresh), part('Dates that moved', found.moved), part('No longer in the organizer’s feed: canceled or renamed?', found.gone),
   part('Our date wasn’t found on the organizer’s page', found.unseen), part('Couldn’t be read', found.unread),
   part('Look by hand: these sites aren\u2019t scanned', [...hand.map(s => `[${s.name}](${s.page}): ${s.why}`), ...manual.map(e => `Recheck ${e.title}, ${lib.when(e)}. ${e.url}`)]), part('Held back, with the reason', sources.flatMap(s => (s.hold || []).map(h => `${h.url}: ${h.why}`)))].filter(Boolean).join('\n');
 console.log(report);
 for (const f of opt('--report')) fs.writeFileSync(f, report);
-const act = found.fresh.length + found.added.length + found.moved.length + found.gone.length + found.unseen.length;
+const act = found.fresh.length + found.added.length + found.twice.length + found.moved.length + found.gone.length + found.unseen.length;
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `review=${act > 0}\n`);
 events.sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
 const bad = lib.problems(events);

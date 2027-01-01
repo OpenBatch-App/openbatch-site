@@ -11,6 +11,7 @@ The site is built with Eleventy. Edit `src/`; never edit `_site/`, which is gene
 - Text sizes: every page uses one shared scale. OpenMap and the Platform set the same small steps at the top of their own `index.html`; use those steps there, not pixel sizes. After adding styles to `src/css/site.css`, run `node tools/type-sizes.js`, which puts new sizes on the scale. The build stops on sizes that are off it.
 - A new page needs its own title and a description of up to 165 characters, written for someone reading a search result.
 - A new top-level folder that should be public must be added to `AS_IS` in `eleventy.config.js`.
+- The build stops when OpenCalendar, OpenMap or OpenNews lists something twice. Look at both records, then remove one or settle the pair in `tools/duplicates-settled.json`. Never mark a pair `different` just to get past the build.
 - When a page holds several parts a visitor would choose between, use the row of choices in `page-parts/pick.js` (see `/why-openbatch/`). Keep statuses and limits outside it, or in the label of the choice.
 - One page answers one main question, and each section adds something new. Tell a project in detail once, on its own page; elsewhere name it and link to it. Before adding a section to the home page, try a card that links to the full page. Never fold away a status, a test age or a warning to make a page shorter.
 

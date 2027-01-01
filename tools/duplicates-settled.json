@@ -1,0 +1,23 @@
+[
+ {"list": "map", "a": "ov-acf6b789277e", "b": "ov-7f573e843230", "is": "different", "why": "Two CRH companies that share one yard"},
+ {"list": "map", "a": "ov-be592e2d8c57", "b": "ov-1afdd0042536", "is": "different", "why": "Two Skanska companies, one for buildings and one for civil work"},
+ {"list": "map", "a": "ov-d2677ad7c0b8", "b": "ov-fb6df36bed0b", "is": "waiting", "why": "One address, parent company and contractor"},
+ {"list": "map", "a": "ov-db7f31e92a77", "b": "ov-eb0807387f1a", "is": "waiting", "why": "May be an earlier name of the same firm"},
+ {"list": "map", "a": "ov-df5d32990221", "b": "ov-fd947007b109", "is": "waiting", "why": "May be another name of the same firm"},
+ {"list": "map", "a": "ov-e2b1672e2c68", "b": "ov-cb41448d98ed", "is": "waiting", "why": "May be an earlier name of the same firm"},
+ {"list": "map", "a": "ov-8e52820534d6", "b": "ov-ab9242d0397d", "is": "waiting", "why": "One address, but the names may be two companies"},
+ {"list": "map", "a": "ov-e90935eb8f7b", "b": "ov-e455bdd49961", "is": "different", "why": "Two companies at one address, each with its own website"},
+ {"list": "map", "a": "ov-ed2065d1eb19", "b": "ov-f1c845e0da22", "is": "waiting", "why": "One company listed under two trades"},
+ {"list": "map", "a": "ov-a5d077ce6d54", "b": "ov-90e5174a1699", "is": "waiting", "why": "One company; which address is right is not known"},
+ {"list": "map", "a": "ov-92df915fa8f4", "b": "ov-b81ba778e9cb", "is": "different", "why": "Two companies at one address, each with its own website and trade"},
+ {"list": "map", "a": "ov-74b83813a04b", "b": "ov-ca4ed55a1668", "is": "waiting", "why": "Names nearly match; only one has an address"},
+ {"list": "map", "a": "ov-fbad52cdeeab", "b": "ov-8dd66ff353e6", "is": "waiting", "why": "Names nearly match; only one has an address"},
+ {"list": "map", "a": "ov-bfa5beec206e", "b": "ov-05e1ea7f0448", "is": "different", "why": "Two firms with different names"},
+ {"list": "map", "a": "add-1ccd7d20c4", "b": "add-165eb82b2c", "is": "different", "why": "Two Knife River sites with their own addresses and phone numbers"},
+ {"list": "map", "a": "ov-9b4051ca8488", "b": "ov-3562bb9b1d4d", "is": "different", "why": "Two companies at one address, each with its own website and trade"},
+ {"list": "calendar", "a": "icri-kickoff-2027", "b": "world-of-concrete-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"},
+ {"list": "calendar", "a": "pci-convention-2027", "b": "precast-show-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"},
+ {"list": "calendar", "a": "trb-2027", "b": "acpa-trb-reception-2027", "is": "different", "why": "An association’s evening reception held during the TRB meeting"},
+ {"list": "calendar", "a": "pci-convention-2028", "b": "precast-show-2028", "is": "different", "why": "An association event held at the trade show, by another organizer"},
+ {"list": "map", "a": "add-0d0b3e9b00", "b": "add-68919722b4", "is": "different", "why": "A cement terminal and a ready-mix plant that share one address"}
+]
