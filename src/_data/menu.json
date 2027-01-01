@@ -16,9 +16,9 @@
     "links": [
     ["OpenMap", "/map/", "Find, fix or add a company"], ["OpenCalendar", "/calendar/", "Find an event or class"], ["OpenTerms", "/terms/", "Look up or add a term"], ["OpenBatch EPD Assist", "/epd-assist/", "Read or compare a carbon declaration"], ["OpenSpecs", "/open-specs/", "Update or start a concrete specification"], ["OpenWidgets", "/widgets/", "Small tools for your phone"], ["CarbonLab calculators", "/carbonlab/#water", "Water, LEED route and carbon break-even"] ] },
   { "name": "Learn", "url": "/onboarding/",
-    "row": [["Onboarding", "/onboarding/"], ["First Words", "/onboarding/words/"], ["Employer Resources", "/onboarding/employers/"], ["Talks with David", "/speaking/"], ["OpenVideo", "/videos/"], ["The film", "/film/"]],
+    "row": [["Onboarding", "/onboarding/"], ["First Words", "/onboarding/words/"], ["Employer Resources", "/onboarding/employers/"], ["Talks with David", "/speaking/"], ["Field Conversations", "/field-conversations/"], ["OpenVideo", "/videos/"], ["The film", "/film/"]],
     "links": [
-    ["Onboarding", "/onboarding/", "Free lessons for people new to concrete"], ["First Words", "/onboarding/words/", "Thirty words new hires hear first"], ["Employer Resources", "/onboarding/employers/", "Send the course, plan the first week"], ["Talks with David", "/speaking/", "Topics, speaker profile and invitations"], ["Invite David to speak", "/speaking/#invite"], ["OpenVideo", "/videos/", "Films and field projects"], ["Watch the film", "/film/"] ] },
+    ["Onboarding", "/onboarding/", "Coming soon: free lessons for new hires"], ["First Words", "/onboarding/words/", "Thirty words new hires hear first"], ["Employer Resources", "/onboarding/employers/", "Send the course, plan the first week"], ["Talks with David", "/speaking/", "Topics, speaker profile and invitations"], ["Invite David to speak", "/speaking/#invite"], ["Field Conversations", "/field-conversations/", "Interviews, coming soon"], ["OpenVideo", "/videos/", "Films and field projects"], ["Watch the film", "/film/"] ] },
   { "name": "About", "url": "/partners/",
     "row": [["Why OpenBatch?", "/why-openbatch/"], ["About OpenBatch", "/partners/"], ["How research is reviewed", "/partners/#review"], ["Partners", "/partners/#organizations"], ["Where to start", "/start/"], ["OpenMerch", "/merch/"]],
     "links": [
