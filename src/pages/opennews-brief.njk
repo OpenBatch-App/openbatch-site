@@ -17,6 +17,7 @@ eleventyComputed:
   <p class="on-dek">{{ a.summary }}</p>
   <p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time><span>{{ a.regionNames | join(", ") }}</span></p>
   {% if a.early %}<p class="on-note"><b>This is an early report from {{ a.early.from }}.</b> We’re working to confirm {{ a.early.confirming }}. <a href="#tell">Know more? Tell us.</a></p>{% endif %}
+  {% for u in a.updates %}<div class="on-note on-upd"><p><b>{{ u.name }}</b> <time datetime="{{ u.at }}">{{ u.when }}</time></p><p>{{ u.what }}</p></div>{% endfor %}
   {% if not a.draft %}{% include "share-bar.njk" %}{% endif %}
   </div>
   <figure class="on-map">{% if a.places.length %}<a href="{{ a.places[0].url }}">{% endif %}{{ a.mapArt | safe }}<figcaption><b>{{ a.spot }}</b>{% if a.place.hq %}<span>{{ a.place.hq }}</span>{% endif %}{% if a.places.length %}<span class="go">Open on OpenMap</span>{% endif %}</figcaption>{% if a.places.length %}</a>{% endif %}</figure>
@@ -36,7 +37,6 @@ eleventyComputed:
    <h2>What isn’t known yet</h2><p>{{ marked.unknown | safe }}</p>
    <h2>What to watch</h2><p>{{ marked.watch | safe }}</p>
    {% if a.disclosure %}<p class="on-dis"><b>Our connection.</b> {{ a.disclosure }}</p>{% endif %}
-   {% if a.corrections.length %}<h2>Corrections</h2><ul>{% for c in a.corrections %}<li>{{ c.date }}: {{ c.what }}</li>{% endfor %}</ul>{% endif %}
    <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% if a.confirmedDay %} First published as early news, confirmed {{ a.confirmedDay }}.{% endif %}{% endif %} <a href="#tell">Comment or correct this story</a></p>
    {% if a.desk != "openbatch" %}<p class="on-from"><b>Where this comes from.</b> This story is based on information provided by the sources listed on this page. Figures and claims are theirs, and details can change after we publish.</p>{% endif %}
    {% if not a.draft %}<div class="shl-end"><h2>Know someone who should read this?</h2>{% include "share-bar.njk" %}</div>{% endif %}
