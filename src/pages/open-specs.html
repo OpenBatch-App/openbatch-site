@@ -90,10 +90,11 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
 <section class="band" id="wording" style="background:var(--sf2)" aria-labelledby="h-os-w">
  <div class="in">
   <div class="head"><h2 id="h-os-w">{{ specs.rules.length | specWord }} lines worth a second look</h2><p class="lede">Many master specifications carry these. Some protect the concrete and stay. Others only narrow the choice of mix.</p></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{{ specs.picDefs | safe }}</defs></svg>
   <ol class="os-tw12" id="osLines">{% for r in specs.rules %}
    <li{% if loop.first %} class="on"{% endif %}><h3><button type="button" class="os-l" id="ol-{{ r.id }}" aria-expanded="{{ "true" if loop.first else "false" }}" aria-controls="op-{{ r.id }}"><i aria-hidden="true">{{ loop.index }}</i><b>{{ r.title }}</b><q>{{ r.old }}</q></button></h3>
     <div class="os-lp" id="op-{{ r.id }}" role="region" aria-labelledby="ol-{{ r.id }}">
-     <figure class="os-pic"><svg viewBox="0 0 480 290" aria-hidden="true">{{ r.pic.art | safe }}</svg>
+     <figure class="os-pic"><div class="os-pv"><svg viewBox="0 0 480 290" aria-hidden="true">{{ r.pic.art | safe }}</svg>{% if r.pic.mark %}<i class="ob-mark" aria-hidden="true"></i>{% endif %}</div>
       <div class="os-sw" role="group" aria-label="Picture"><button type="button" data-s="now" aria-pressed="true">As often written</button><button type="button" data-s="ask" aria-pressed="false">What to ask</button></div>
       <figcaption><span class="s-now">{{ r.pic.now }}</span><span class="s-ask">{{ r.pic.ask }}</span></figcaption></figure>
      <div class="os-lt"><p>{{ r.why }}</p><dl><div><dt>Check first</dt><dd>{{ r.first }}</dd></div><div><dt>Next step</dt><dd>{{ r.next }}</dd></div></dl></div>

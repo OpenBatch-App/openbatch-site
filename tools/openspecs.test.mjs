@@ -99,7 +99,7 @@ test('a Word file can be written and read back', async () => {
 });
 
 test('every line worth a second look has a picture with both states', () => {
-  const L = need('../open-specs/lines.js');
+  const L = need('../src/_data/specPictures.json').pics;
   assert.deepEqual(Object.keys(L).sort(), R.CHECKS.filter(c => c.shown).map(c => c.id).sort());
   for (const [id, l] of Object.entries(L)) assert.ok(l.now && l.ask && /class="go"/.test(l.art) && /data-pen="M[^"]*"/.test(l.art) && !/NaN|undefined/.test(l.art), id);
 });
