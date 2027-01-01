@@ -4,7 +4,7 @@ section: "opennews"
 title: "OpenNews: Cement and Concrete News, Explained"
 description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
 image: "/img/pe-screeding.jpg"
-scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/masthead.js", "opennews/globe.js", "opennews/opennews.js"]
+scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/gl/light-wipe.js", "opennews/masthead.js", "opennews/globe.js", "opennews/opennews.js"]
 ---
 {# The briefs are in src/_data/opennewsBriefs.json, approved ones only. tools/opennews-lib.js holds the subjects, regions and rules. #}
 {% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
@@ -12,19 +12,21 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
 <section class="on-mast" aria-labelledby="h-on">
  <div class="on-art">
 {%- for p in opennewsPhotos %}
-  <img{% if loop.first %} class="on" src="/opennews/masthead/{{ p.id }}-1000.webp" srcset="/opennews/masthead/{{ p.id }}-1000.webp 1000w, /opennews/masthead/{{ p.id }}-2000.webp 2000w" fetchpriority="high"{% else %} aria-hidden="true" data-src="/opennews/masthead/{{ p.id }}-1000.webp" data-srcset="/opennews/masthead/{{ p.id }}-1000.webp 1000w, /opennews/masthead/{{ p.id }}-2000.webp 2000w"{% endif %} sizes="(max-width:900px) 100vw, 78vw" width="2000" height="960" alt="{{ p.alt }}">
+  <img aria-hidden="true" data-src="/opennews/masthead/{{ p.id }}-color-1000.webp" data-srcset="/opennews/masthead/{{ p.id }}-color-1000.webp 1000w, /opennews/masthead/{{ p.id }}-color-2000.webp 2000w" sizes="(max-width:900px) 100vw, 78vw" width="2000" height="960" alt="{{ p.alt }}">
 {%- endfor %}
  </div>
  <div class="in">
-  <h1 id="h-on" tabindex="-1">OpenNews</h1><p class="by-ob">by OpenBatch</p>
+  <h1 id="h-on" tabindex="-1">Open<span>News</span></h1><p class="by-ob">by OpenBatch</p>
   <p class="on-tag">The concrete industry, in perspective. What’s changing from the kiln to the trowel, why it matters on the job, and where to read the original.</p>
   <a class="on-btn" href="/get-involved/?for=news#join">Report your news</a>
  </div>
  <div class="on-credit" data-pagefind-ignore><div>
 {%- for p in opennewsPhotos %}
-  <p{% if loop.first %} class="on"{% endif %}>{{ p.place }}. <a href="{{ p.page }}">Photo: {{ p.by }}</a>, shown in black and white, <a href="{{ p.terms }}">{{ p.license }}</a></p>
+  <p><b>{{ p.place }}</b> <a href="{{ p.page }}">Photo: {{ p.by }}</a>, color adjusted, <a href="{{ p.terms }}">{{ p.license }}</a></p>
 {%- endfor %}
- </div><button type="button" data-pause hidden>Pause</button><button type="button" data-next hidden>Next photo</button></div>
+ </div><span data-count hidden></span><button type="button" data-pause hidden>Pause</button><button type="button" data-next hidden>Next project</button></div>
+ {# Keeps this week's six before anything shows. A new six starts every Monday (Pacific time), and the list starts over when it runs out. #}
+ <script>(()=>{const m=document.querySelector('.on-mast'),a=[...m.querySelectorAll('.on-art img')],c=[...m.querySelectorAll('.on-credit p')],n=a.length,w=Math.floor((Date.now()-Date.UTC(2026,11,28,8))/6048e5),s=(w*6%n+n)%n,k=Array.from({length:Math.min(6,n)},(_,i)=>(s+i)%n);a.forEach((e,i)=>{if(!k.includes(i)){e.remove();c[i].remove()}});k.forEach(i=>{a[i].parentNode.append(a[i]);c[i].parentNode.append(c[i])});const f=a[k[0]];f.className=c[k[0]].className='on';f.removeAttribute('aria-hidden');f.fetchPriority='high';if(f.dataset.srcset)f.srcset=f.dataset.srcset;f.src=f.dataset.src;delete f.dataset.src;delete f.dataset.srcset})()</script>
 </section>
 {% include "opennews-tape.njk" %}
 {# Shown by opennews/opennews.js for four hours from the time each story was announced. #}
