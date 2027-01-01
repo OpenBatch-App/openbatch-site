@@ -4,7 +4,7 @@ section: "open-specs"
 title: "OpenSpecs: Concrete Specifications for Owners, Architects and Engineers"
 description: "Review a concrete specification clause by clause, with the reason and source behind each finding. Aligned with NRMCA, NCSEA, ACI and LEED guidance, and independent."
 image: "/img/pe-screeding.jpg"
-scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js", "open-specs/open.js"]
+scripts: ["page-parts/pick.js", "open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js", "open-specs/open.js"]
 ---
 <section class="hero uh" aria-labelledby="h-os">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -134,6 +134,16 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
+<section class="band pk-band" id="before" aria-labelledby="h-before">
+ <div class="in">
+  <div class="head"><h2 id="h-before">Before you write it</h2><p class="lede">Three short reads for the owner, architect and engineer.</p></div>
+  <nav class="pk pk3" data-pick aria-label="Choose what to read">
+ <a href="#wording" data-show="wording"><span>The wording</span><b>Which lines shut out a good mix?</b></a>
+ <a href="#roles" data-show="roles"><span>The team</span><b>Who decides what?</b></a>
+ <a href="#next" data-show="next"><span>The mix</span><b>What else should we check?</b></a>
+</nav>
+ </div>
+</section>
 <section class="band" id="wording" aria-labelledby="h-os-w">
  <div class="in">
   <div class="head"><h2 id="h-os-w">{{ specs.rules.length | specWord }} lines worth a second look</h2><p class="lede">Many master specifications carry these. Some protect the concrete and stay. Others only narrow the choice of mix.</p></div>

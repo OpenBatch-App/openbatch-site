@@ -121,9 +121,11 @@ const chips=[...room.querySelectorAll('.aud-chips .chip')],panels=[...room.query
 chips.forEach((c,i)=>c.addEventListener('click',()=>{const on=c.getAttribute('aria-pressed')==='true',p=panels[i],ids=[...p.querySelectorAll('[data-topic]')].map(a=>+a.dataset.topic);
  list=on?ids:[1,2,3,4,5,6,7,8];at=0;fill(on?i+1:0);show(list[0]);run();
  if(on&&!p.querySelector('.tk-svg'))p.querySelectorAll('ol li').forEach((li,k)=>{const d=document.createElement('div');d.className='aud-th';d.append(art(ids[k]));li.prepend(d)});
+ const some=document.querySelector('.tp-all');if(some){some.hidden=!on;cards.forEach((t,k)=>{t.hidden=on&&!ids.includes(k+1)});some.querySelector('span').textContent=on?`Showing the three that suit ${p.dataset.aud.toLowerCase()}.`:''}
  cards.forEach((t,k)=>{t.querySelector('.fit')?.remove();const y=on&&ids.includes(k+1);t.classList.toggle('is-fit',y);if(y){const b=document.createElement('p');b.className='fit';b.textContent='Suits '+p.dataset.aud.toLowerCase();t.querySelector('.no').after(b)}});
  if(on&&A&&!reduce.matches)A.animate(p.querySelectorAll('li'),{opacity:[0,1],translateY:[18,0],duration:520,delay:A.stagger(60),ease:'out(3)'})}));
 
+document.querySelector('.tp-all button')?.addEventListener('click',()=>{cards.forEach(t=>{t.hidden=false});document.querySelector('.tp-all').hidden=true;cards[0].querySelector('.ask').focus({preventScroll:true})});
 /* ---------- topic cards ---------- */
 const play=c=>{if(reduce.matches||c.classList.contains('tk-play'))return;c.classList.add('tk-play');strokes(c.querySelector('.tk-svg'),()=>c.classList.contains('tk-play'));setTimeout(()=>c.classList.remove('tk-play'),4800)};
 cards.forEach((c,i)=>{c.querySelector('.tk-art').append(art(i+1));c.addEventListener('pointerenter',()=>play(c))});
