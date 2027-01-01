@@ -1,0 +1,69 @@
+---
+permalink: "/yield-check/"
+section: "yield-check"
+widget: "yield-check"
+title: "OpenBatch YieldCheck: Concrete Yield From Weight and Density"
+description: "Work out how many cubic yards a batch really made, from the weights on the ticket and the fresh density. Compare it with the order. Free, no account."
+image: "/img/pe-discharge.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "yield-check/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("YieldCheck", "How much concrete did this batch make? Divide what went in by what a cubic foot of it weighs.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Yield calculator">
+ <div class="in">
+  {{ units("The starting numbers are NRMCA’s published example. Change them to match your ticket.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>Weights in the batch</legend>
+     {{ field("cem", "Cement", "lb", 3620, 50, "data-opt") }}
+     {{ field("scm", "Slag, fly ash and other SCMs", "lb", 920, 50, "data-opt") }}
+     {{ field("st", "Stone", "lb", 14400, 100, "data-opt") }}
+     {{ field("sa", "Sand", "lb", 11200, 100, "data-opt") }}
+     {{ field("wa", "Water, with any added later", "lb", 2080, 10, "data-opt") }}
+     {{ field("ot", "Anything else, or one total", "lb", "", 10, "data-opt") }}
+     <p class="wk-help">Use the weights as batched, for the whole load. A truck scale’s gross weight includes the truck, so it won’t work here.</p>
+    </fieldset>
+    <fieldset class="form"><legend>Fresh density</legend>
+     {{ field("d1", "First load", "den", 151, 0.1, "data-above") }}
+     {{ field("d2", "Second load", "den", "", 0.1, "data-above data-opt") }}
+     {{ field("d3", "Third load", "den", "", 0.1, "data-above data-opt") }}
+     <label class="full" for="wk-how"><span>Where it came from</span><select id="wk-how" data-k="how"><option value="test">Measured, ASTM C138</option><option value="said">Reported to me</option><option value="guess">Assumed</option></select></label>
+    </fieldset>
+    <fieldset class="form"><legend>The order</legend>
+     {{ field("want", "Concrete ordered for this load", "yd3", 8, 1, "data-above data-opt") }}
+    </fieldset>
+   </form>
+   <div class="sr-out">
+    {{ status("7.9 yd³ from this batch", "That’s 0.1 yd³, or 1.2%, less than the 8 yd³ ordered.") }}
+    <div class="wk-pic"><h3>Made and ordered</h3><div id="ycPic"></div></div>
+    <dl class="sr-kpi">
+     <div><dt>Difference</dt><dd id="ycDiff"></dd></div>
+     <div><dt>Share of the order</dt><dd id="ycPct"></dd></div>
+     <div><dt>Cement and SCMs in each yard</dt><dd id="ycCm"></dd></div>
+     <div><dt>Everything batched</dt><dd id="ycTotal">32,220 lb</dd></div>
+     <div><dt>Average density</dt><dd id="ycDen">151 lb/ft³</dd></div>
+     <div><dt>In cubic feet</dt><dd id="ycFt">213.4 ft³</dd></div>
+    </dl>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Concrete is batched by weight and sold by volume. The fresh density ties the two together. ASTM C94 takes the density as the average from three loads, each tested with ASTM C138.</p>
+    <p class="wk-f">volume: everything batched ÷ fresh density<br>cubic yards: cubic feet ÷ 27<br>difference: cubic yards made − ordered</p>
+    <h3>Worked example</h3><p>A batch of 32,220 lb at 151 lb/ft³ makes 213.4 cubic feet, or 7.9 cubic yards. The order was for 8.</p></div>
+   <div><h2>Reading the difference</h2>
+    <ul><li>Industry standards publish no tolerance for yield. NRMCA puts a practical one near 1% either way without entrained air, 2% with it, and up to 3% at higher air contents.</li><li>Low yield packs more cement into each yard. High yield can mean too much air or water.</li><li>If the yield is right and the forms still ran short, check their sizes. An extra 1/8 inch on a 4 inch slab uses 3% more concrete.</li><li>Hardened concrete can take up about 2% less space than it did fresh.</li></ul>
+    <p>YieldCheck does the division. It isn’t an ASTM C138 test, and it doesn’t decide whether a load is accepted.</p>
+    <h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/08pr.pdf">NRMCA, Discrepancies in Yield (CIP 8)</a>: the method and the example</li><li><a href="https://www.nrmca.org/wp-content/uploads/2020/04/Tip8w.pdf">NRMCA, Concrete Yield (TIP 8)</a>: practical tolerances</li><li><a href="https://store.astm.org/c0138_c0138m-24.html">ASTM C138/C138M</a>: the density test</li></ul></div>
+  </div>
+  {{ next([["/pour-count/", "How much do I order?", "PourCount adds up the slabs, footings, walls and columns."], ["/ticket-water/", "How much water is in the load?", "TicketWater counts the water on the sand and stone too."], ["/waste-watch/", "Where did the rest go?", "WasteWatch sets what was placed and returned against what came."]]) }}
+  {{ share("yield-check", "YieldCheck") }}
+ </div>
+</section>

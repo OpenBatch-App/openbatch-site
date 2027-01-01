@@ -64,5 +64,45 @@
   /* results pasted from a report or a spreadsheet; 4,520 is one number, "4520, 4310" is two */
   const numbers = text => { const parts = text.replace(/(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,])/g, n => n.replace(/,/g, '')).split(/[\s,;]+/).filter(Boolean); return { good: parts.map(Number).filter(n => Number.isFinite(n) && n > 0), bad: parts.filter(p => !(Number(p) > 0)) }; };
 
-  return { pour, joints, free, water, drying, relief, hourly, calm, breaks, numbers, LB_PER_GAL, KG_M2, YD3_PER_M3 };
+  /* YieldCheck. ASTM C94 and NRMCA CIP 8: the weight of everything batched, divided by the average density of the fresh concrete (ASTM C138). */
+  const made = ({ mats, dens, want, cm = 0 }) => {
+    const total = mats.reduce((a, b) => a + b, 0), density = dens.reduce((a, b) => a + b, 0) / dens.length, ft3 = total / density, yd3 = ft3 / 27;
+    return { total, density, ft3, yd3, cm: cm / yd3, diff: want ? yd3 - want : null, pct: want ? (yd3 / want - 1) * 100 : null };
+  };
+
+  /* DoseConvert. Each way a rate is written: what it's counted against (cm, pounds of cementitious material, or yd, cubic yards), what it
+     measures (gal or lb), and how many of those one unit is for each pound or yard. */
+  const GAL_L = 3.785411784, LB_KG = .45359237;
+  const RATES = {
+    floz: ['cm', 'gal', 1 / 12800], ml: ['cm', 'gal', LB_KG / 1e5 / GAL_L], ozw: ['cm', 'lb', 1 / 1600], pct: ['cm', 'lb', .01], g: ['cm', 'lb', 1e-5],
+    flozyd: ['yd', 'gal', 1 / 128], galyd: ['yd', 'gal', 1], lm3: ['yd', 'gal', 1 / GAL_L / YD3_PER_M3], lbyd: ['yd', 'lb', 1], kgm3: ['yd', 'lb', 1 / LB_KG / YD3_PER_M3]
+  };
+  /* against: pounds or yards the rate applies to. dens is the product's lb/gal; without it, volume never turns into weight. water is a percent by weight. */
+  const dose = ({ rate, unit, against, dens, water }) => {
+    const [per, kind, k] = RATES[unit], n = rate * k * against, gal = kind === 'gal' ? n : dens ? n / dens : null, lb = kind === 'lb' ? n : dens ? n * dens : null;
+    return { per, kind, gal, lb, water: lb === null || water === null || water === undefined ? null : lb * water / 100 };
+  };
+
+  /* WasteWatch. What was delivered, less everything accounted for. A minus means the parts add up to more than came. */
+  const where = ({ delivered, placed, returned, other }) => {
+    const left = delivered - placed - returned - other, near = .005;
+    return { left: Math.abs(left) < near ? 0 : left, share: v => v / delivered * 100, state: left < -near ? 'over' : left < near ? 'closed' : 'open' };
+  };
+
+  /* MixCompare. Each row: kind (cement, scm, filler, water, agg, other) and its weight in a and b, null when it isn't recorded.
+     A total is null as soon as one of its parts is recorded in one mix and missing from the other. */
+  const mixes = rows => {
+    const used = rows.filter(r => r.a !== null || r.b !== null), sum = (side, kinds) => { const p = used.filter(r => kinds.includes(r.kind)); return !p.length || p.some(r => r[side] === null) ? null : p.reduce((s, r) => s + r[side], 0); };
+    const side = s => { const cm = sum(s, ['cement', 'scm']), water = sum(s, ['water']), hasCement = used.some(r => r.kind === 'cement' && r[s] !== null), scm = used.some(r => r.kind === 'scm') ? sum(s, ['scm']) : 0; return { cm: hasCement ? cm : null, water, ratio: hasCement && cm > 0 && water !== null ? water / cm : null, scm: hasCement && cm > 0 && scm !== null ? scm / cm * 100 : null, total: sum(s, used.map(r => r.kind)) }; };
+    return { rows: used.map(r => ({ ...r, diff: r.a === null || r.b === null ? null : r.b - r.a, pct: r.a === null || r.b === null || r.a === 0 ? null : (r.b / r.a - 1) * 100 })), a: side('a'), b: side('b') };
+  };
+
+  /* WorkabilityTrack. Readings in order of minutes since the water went in; a clock that passes midnight keeps counting. */
+  const clock = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? m[1] * 60 + +m[2] : null; };
+  const track = ({ start, rows, keys }) => {
+    const t0 = clock(start), list = rows.filter(r => clock(r.time) !== null).map(r => ({ ...r, min: (clock(r.time) - t0 + 1440) % 1440 })).sort((a, b) => a.min - b.min);
+    return { list, series: keys.flatMap(k => { const pts = list.filter(r => r[k] !== null && r[k] !== undefined); return pts.length ? [{ k, pts, first: pts[0], last: pts[pts.length - 1], change: pts.length > 1 ? pts[pts.length - 1][k] - pts[0][k] : null }] : []; }), added: list.filter(r => r.added) };
+  };
+
+  return { made, dose, RATES, where, mixes, clock, track, pour, joints, free, water, drying, relief, hourly, calm, breaks, numbers, LB_PER_GAL, KG_M2, YD3_PER_M3 };
 });

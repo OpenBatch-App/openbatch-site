@@ -1,17 +1,19 @@
 /* Shared by the OpenWidgets that have a page in src/pages/: reads the boxes, switches between US and metric, puts the numbers in a link,
    and copies, prints or embeds the answer. Everything stays in the browser. A link keeps its numbers after the #, which browsers don't send.
+   With priv, for mixes, doses and trials, the numbers never go in a link: the last ones stay in this browser, and resume opens them again.
    A widget calls OBW.start({ form, render }) and its render gets every value in US units (widget-kit/math.js does the sums in them). */
 (() => {
   'use strict';
   /* to metric: multiply, after taking off an offset; digits shown in US and in metric */
   const Q = {
     ft: ['ft', 'm', .3048, 2, 2], in: ['in', 'mm', 25.4, 2, 0], lb: ['lb', 'kg', .45359237, 0, 0], gal: ['gal', 'L', 3.785411784, 1, 0], galyd: ['gal/yd³', 'L/m³', 4.951132, 1, 0], yd3: ['yd³', 'm³', .764554857984, 2, 2], ft3: ['ft³', 'L', 28.316846592, 2, 1],
-    f: ['°F', '°C', 5 / 9, 0, 1, 32], mph: ['mph', 'km/h', 1.609344, 0, 0], psi: ['psi', 'MPa', 1 / 145.0377377, 0, 1], rate: ['lb/ft²', 'kg/m²', 4.882427636, 2, 2]
+    f: ['°F', '°C', 5 / 9, 0, 1, 32], mph: ['mph', 'km/h', 1.609344, 0, 0], psi: ['psi', 'MPa', 1 / 145.0377377, 0, 1], rate: ['lb/ft²', 'kg/m²', 4.882427636, 2, 2],
+    den: ['lb/ft³', 'kg/m³', 16.018463374, 1, 0], lbyd: ['lb/yd³', 'kg/m³', .593276421, 0, 0], pgal: ['lb/gal', 'kg/L', .119826427, 2, 3]
   };
   const num = (n, d = 0) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d }).format(Math.abs(n) < 10 ** -d / 2 ? 0 : n);
   const solo = document.documentElement.classList.contains('obw-solo'), id = document.querySelector('[data-widget]')?.dataset.widget;
 
-  const start = ({ form, render, extra }) => {
+  const start = ({ form, render, extra, priv, resume }) => {
     let metric = false, last = null;
     const all = () => [...form.querySelectorAll('[data-k]')], out = document.querySelector('.sr-out'), status = document.getElementById('wkStatus');
     const to = (q, v) => metric ? (v - (Q[q][5] || 0)) * Q[q][2] : v, from = (q, v) => metric ? v / Q[q][2] + (Q[q][5] || 0) : v;
@@ -43,18 +45,20 @@
       for (const b of document.querySelectorAll('[data-do=copy],[data-do=link]')) b.disabled = !r || !!r.stale;
     };
 
-    const link = () => { const p = new URLSearchParams(); if (metric) p.set('u', 'si'); for (const el of all()) { const x = value(el); if (!el.closest('[data-free]') && !(typeof x === 'number' && !Number.isFinite(x))) p.set(el.dataset.k, typeof x === 'number' ? +x.toFixed(4) : x); } extra?.save(p); return `${location.origin}${location.pathname}#${p}`; };
-    const open = () => {
-      const p = new URLSearchParams(location.hash.slice(1)); if (!/[=]/.test(location.hash)) return;
+    const link = () => { const p = new URLSearchParams(); if (metric) p.set('u', 'si'); for (const el of all()) { const x = value(el); const none = typeof x === 'number' && !Number.isFinite(x); if (!el.closest('[data-free]') && !(none && !('opt' in el.dataset))) p.set(el.dataset.k, none ? '' : typeof x === 'number' ? +x.toFixed(4) : x); } extra?.save(p); return `${location.origin}${location.pathname}#${p}`; };
+    const saved = () => { try { return JSON.parse(localStorage.getItem('obWidgets') || '{}')[id]?.data || ''; } catch { return ''; } };
+    const open = first => {
+      const mine = priv && (location.hash === '#last' || (first && resume && !solo)) ? saved() : '', hash = priv ? mine : location.hash; if (location.hash === '#last') history.replaceState(null, '', location.pathname + location.search);
+      const p = new URLSearchParams(hash.slice(1)); if (!/[=]/.test(hash)) return;
       metric = p.get('u') === 'si'; extra?.load(p);
-      for (const el of all()) { const x = p.get(el.dataset.k); fresh(el); if (x === null || el.closest('[data-free]')) continue; if (el.matches('input[type=number]')) el._us = x.trim() === '' || !Number.isFinite(Number(x)) ? el._us : Number(x); else if (!el.matches('select') || [...el.options].some(o => o.value === x)) el.value = x.slice(0, 4000); }
+      for (const el of all()) { const x = p.get(el.dataset.k); fresh(el); if (x === null || el.closest('[data-free]')) continue; if (el.matches('input[type=number]')) el._us = x.trim() === '' ? ('opt' in el.dataset ? NaN : el._us) : Number.isFinite(Number(x)) ? Number(x) : el._us; else if (!el.matches('select') || [...el.options].some(o => o.value === x)) el.value = x.slice(0, 4000); }
       all().forEach(put); press();
     };
     const units = si => { metric = si; all().forEach(el => { fresh(el); put(el); }); extra?.units?.(ctx); press(); draw(); };
     document.querySelectorAll('[data-units]').forEach(b => b.addEventListener('click', () => units(b.dataset.units === 'si')));
 
     /* the last answer, kept in this browser so /widgets/ can offer it again */
-    const keep = () => { if (solo && window.top !== window) return; try { if (last && !last.stale) { const a = JSON.parse(localStorage.getItem('obWidgets') || '{}'); a[id] = { head: last.head, hash: new URL(link()).hash, at: Date.now() }; localStorage.setItem('obWidgets', JSON.stringify(a)); } } catch { /* private browsing */ } };
+    const keep = () => { if (solo && window.top !== window) return; try { if (last && !last.stale) { const a = JSON.parse(localStorage.getItem('obWidgets') || '{}'); const h = new URL(link()).hash; a[id] = priv ? { head: last.head, hash: '#last', data: h, at: Date.now() } : { head: last.head, hash: h, at: Date.now() }; localStorage.setItem('obWidgets', JSON.stringify(a)); } } catch { /* private browsing */ } };
     form.addEventListener('input', e => { if (e.target.matches('input[type=number][data-k]')) take(e.target); draw(); keep(); });
     form.addEventListener('change', e => { if (!e.target.matches('input[type=number]')) { draw(); keep(); } });
     form.addEventListener('submit', e => e.preventDefault());
@@ -67,15 +71,16 @@
     const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); tell(ok); } catch { const b = document.getElementById('wkCopy'); b.hidden = false; b.value = t; b.focus(); b.select(); tell('Your browser blocked copying. Copy it from the box.'); } };
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-do]'); if (!b) return;
-      if (b.dataset.do === 'copy' && last) copy(`${document.querySelector('h1').textContent} by OpenBatch\n${last.head}\n${last.lines.join('\n')}\n${link()}`, 'Answer copied, with a link that opens these numbers.');
+      if (b.dataset.do === 'copy' && last) copy(`${document.querySelector('h1').textContent} by OpenBatch\n${last.head}\n${last.lines.join('\n')}\n${priv ? location.origin + location.pathname : link()}`, priv ? 'Copied.' : 'Answer copied, with a link that opens these numbers.');
       if (b.dataset.do === 'link' && last) copy(link(), 'Link copied. Anyone who opens it sees these numbers.');
       if (b.dataset.do === 'print') print();
+      if (b.dataset.do === 'clear') { try { const a = JSON.parse(localStorage.getItem('obWidgets') || '{}'); delete a[id]; localStorage.setItem('obWidgets', JSON.stringify(a)); } catch { /* nothing saved */ } history.replaceState(null, '', location.pathname + location.search); location.reload(); }
       if (b.dataset.do === 'embed') copy(document.getElementById('wkEmbed').value, 'Code copied. Paste it into your web page.');
     });
-    open(); all().forEach(fresh); draw(); extra?.units?.(ctx);
+    open(true); all().forEach(fresh); draw(); extra?.units?.(ctx);
     addEventListener('hashchange', () => { open(); extra?.units?.(ctx); draw(); });
     let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(draw, 150); });
-    return { draw, ctx, put, fresh, link };
+    return { draw, ctx, put, fresh, link, keep };
   };
 
   /* inside another site's page, say whose it is and open links in a new tab */
@@ -83,5 +88,7 @@
     const b = document.createElement('base'); b.target = '_blank'; document.head.append(b);
     const p = document.createElement('p'); p.className = 'wk-from'; p.innerHTML = `<a href="/${id}/">Open the full page on openbatch.app</a>`; document.getElementById('main').append(p);
   }
-  window.OBW = { start, num };
+  /* anything a visitor typed, before it goes into the page */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  window.OBW = { start, num, esc };
 })();

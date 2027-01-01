@@ -5,7 +5,7 @@
 const menu = require('../src/_data/menu.json'), { ICONS } = require('../share-kit/share.js');
 const esc = s => s.replace(/&/g, '&amp;');
 /* pages that sit under one in the row but have an address of their own */
-const UNDER = Object.fromEntries(['site-reach', 'pour-count', 'joint-plan', 'ticket-water', 'surface-watch', 'break-check'].map(w => [`/${w}/`, '/widgets/']));
+const UNDER = Object.fromEntries(['site-reach', 'pour-count', 'joint-plan', 'ticket-water', 'surface-watch', 'break-check', 'yield-check', 'waste-watch', 'trial-ready', 'mix-compare', 'dose-convert', 'workability-track'].map(w => [`/${w}/`, '/widgets/']));
 const path = u => u.split('#')[0];
 
 const find = url => {
