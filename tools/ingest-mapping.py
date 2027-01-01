@@ -47,8 +47,8 @@ BOUNDS = {"WA": (-124.9, 45.5, -116.9, 49.1), "OR": (-124.7, 41.9, -116.4, 46.3)
 # The sheet's subcategories in the map's own words, where the two mean the same thing.
 TYPES = {"Ready-mix batch plants": "Ready-mix concrete", "Precast and prestressed": "Precast concrete",
          "Volumetric and on-site batching": "On-site and volumetric mixing", "Sand, gravel and quarry sites": "Quarry, sand and gravel",
-         "Cement plants and terminals": "Cement plant or terminal", "Cement import & barge terminals": "Cement plant or terminal",
-         "Slag, fly ash and other cement replacements": "Admixtures, SCMs and fibers",
+         "Cement plants and terminals": "Cement plant", "Cement import & barge terminals": "Cement terminal",
+         "Slag, fly ash and other cement replacements": "Fly ash, slag and natural pozzolans",
          "Chemical admixture & curing-compound bulk distributors": "Admixtures, SCMs and fibers", "Pumps": "Concrete pumping",
          "Formwork and shoring": "Forms, shoring and accessories", "Flatwork and paving": "Concrete and flatwork",
          "Structural concrete": "Structural concrete contractor", "Decorative and polishing": "Decorative, polishing and coatings",

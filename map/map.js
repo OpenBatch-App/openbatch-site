@@ -39,8 +39,8 @@ const STATES = {
 };
 /* The hand-checked entries use shorter type names than the directory does. */
 const TYPES = {
-  'Ready-mix plant': 'Ready-mix concrete', 'Volumetric mixer': 'On-site and volumetric mixing', 'Cement plant': 'Cement plant or terminal',
-  'Cement terminal': 'Cement plant or terminal', 'Slag cement plant': 'Cement plant or terminal',
+  'Ready-mix plant': 'Ready-mix concrete', 'Volumetric mixer': 'On-site and volumetric mixing',
+  'Slag cement plant': 'Fly ash, slag and natural pozzolans',
   'Testing lab': 'Materials testing and inspection', 'Testing office': 'Materials testing and inspection'
 };
 const PAGE = 30;
