@@ -13,7 +13,7 @@ for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   const url = '/' + path.relative(OUT, f).split(path.sep).join('/').replace(/index\.html$/, '');
   if (!APPS.test(url)) pages.set(url, new JSDOM(fs.readFileSync(f, 'utf8')).window.document);
 }
-const bad = [], titles = new Map(), descriptions = new Map();
+const bad = [], cards = new Map(), titles = new Map(), descriptions = new Map();
 for (const [url, doc] of pages) {
   const say = m => bad.push(`${url}  ${m}`), hidden = !!doc.querySelector('meta[name=robots]');
   const title = doc.title, desc = doc.querySelector('meta[name=description]')?.content || '';
@@ -24,6 +24,11 @@ for (const [url, doc] of pages) {
     if (desc.length > 165) say(`description is ${desc.length} characters; keep it under 165`);
     if (doc.querySelector('link[rel=canonical]')?.href !== SITE + url) say('canonical address is wrong');
   }
+  /* what LinkedIn, email and text messages show: every page has its own picture, and it was drawn */
+  if (!hidden) { const og = k => doc.querySelector(`meta[property="og:${k}"]`)?.content, card = og('image')?.replace(SITE, '');
+    if (!og('title') || !card || !fs.existsSync(path.join(OUT, card))) say('has no title or picture for sharing');
+    if (og('url') !== SITE + url) say('shares the wrong address');
+    if (cards.has(card)) say(`shares its picture with ${cards.get(card)}`); cards.set(card, url) }
   const h1 = doc.querySelectorAll('main h1').length;
   if (h1 !== 1) say(`has ${h1} main headings (h1)`);
   let level = 0;
@@ -40,6 +45,7 @@ for (const [url, doc] of pages) {
     if (u.hash && pages.has(u.pathname) && !pages.get(u.pathname).getElementById(decodeURIComponent(u.hash.slice(1)))) say(`no section ${raw}`);
   }
 }
+for (const app of ['map', 'platform', 'catalog']) if (!fs.existsSync(path.join(OUT, `cards/${app}.jpg`)) || !fs.readFileSync(path.join(OUT, app, 'index.html'), 'utf8').includes(`${SITE}/cards/${app}.jpg`)) bad.push(`/${app}/  has no picture for sharing`);
 /* Scene scripts share tools: explain-scene plays the animations (__obPlayer), home-scene draws the figures (__obKit), talk-scene/art.js
    draws the posters (__obTalkArt). A page that loads a scene must load the tools it uses first, or the scene stays a still picture. */
 const TOOLS = { __obArt: '/scene-kit/kit.js', __obKitFirst: '/scene-kit/first.js', __obPlayer: '/explain-scene/scene.js', __obKit: '/home-scene/scene.js', __obTalkArt: '/talk-scene/art.js', __obBreak: '/scene-kit/break.js' };

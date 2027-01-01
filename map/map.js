@@ -224,6 +224,7 @@ function drawDetail(p) {
     ${isWeb(p.website) ? `<a class="go" href="${esc(p.website)}" target="_blank" rel="noopener">Visit website</a>` : ''}
     ${pinned ? `<a class="go${isWeb(p.website) ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
     ${pinned && p.layer === 'projects' ? `<a class="go second" href="${esc(earth(p))}" target="_blank" rel="noopener">Open in Google Earth</a>` : ''}
+    <button type="button" class="go second" data-share aria-haspopup="dialog" data-url="https://openbatch.app/map/#${esc(p.id)}" data-title="${esc(p.name)} on OpenMap" data-text="${esc(where)}">Share this listing</button>
     <section class="ask" aria-labelledby="ask-h">
       <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Is this listing right?' : 'Did we get this right?'}</h3>
       <p>If you ${p.layer === 'projects' ? 'worked on this project' : 'work here or know this place'}, tell us. You don’t need an account.</p>

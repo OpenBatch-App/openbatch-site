@@ -49,6 +49,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
    {% if lead.chart %}<figure class="on-chart"><figcaption>{{ lead.chart.title }}</figcaption>{{ lead.chart.svg | safe }}<p>{{ lead.chart.unit }} Source: {{ lead.chart.source }}.</p></figure>{% endif %}
    <p class="on-w"><b>Why it matters.</b> {{ lead.matters }}</p>
    {{ src(lead) }}
+   {% if not lead.draft %}<button class="on-sh" type="button" data-share aria-haspopup="dialog" data-url="{{ site.url }}{{ lead.url }}" data-title="{{ lead.title }}" data-text="{{ lead.summary }}" data-image="{{ lead.share }}">{{ "share" | shareIcon | safe }}Share<span class="vh">: {{ lead.title }}</span></button>{% endif %}
   </article>
   {% if opennews.globe.length %}<section class="on-world" aria-labelledby="h-on-w" data-pagefind-ignore>
    <div class="on-globe" id="onGlobe">
@@ -82,7 +83,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
   <p class="on-count" id="onCount" role="status"></p>
   <ol class="on-list" id="onList">
 {%- for a in opennews.all %}
-   <li data-desk="{{ a.desk }}" data-regions="{{ a.regions | join(' ') }}"><time datetime="{{ a.date }}">{{ a.day }}</time><div><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p></div><p class="on-meta">{{ a.deskName }}<span>{{ a.regionNames | join(", ") }}</span></p></li>
+   <li data-desk="{{ a.desk }}" data-regions="{{ a.regions | join(' ') }}"><time datetime="{{ a.date }}">{{ a.day }}</time><div><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p></div><p class="on-meta">{{ a.deskName }}<span>{{ a.regionNames | join(", ") }}</span>{% if not a.draft %}<button class="on-sh" type="button" data-share aria-haspopup="dialog" data-url="{{ site.url }}{{ a.url }}" data-title="{{ a.title }}" data-text="{{ a.summary }}" data-image="{{ a.share }}">{{ "share" | shareIcon | safe }}Share<span class="vh">: {{ a.title }}</span></button>{% endif %}</p></li>
 {%- endfor %}
   </ol>
   <p class="on-none" id="onNone" hidden>No briefs match yet. <button class="sbtn" type="button" id="onClear">Show every brief</button></p>

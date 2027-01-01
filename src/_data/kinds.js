@@ -31,6 +31,7 @@ module.exports = async () => {
     const what = r.ev === 'epd' ? 'Supplier EPD' : LIBRARY[r.kind] || r.kind, state = r.ev === 'epd' ? 'one cement product, not a whole mix' : STATUS[r.st];
     kinds[`/research/library/${r.id}/`] = state ? `${what} · ${state}` : what;
   }
+  for (const v of data('./shorts.js')) kinds[`/videos/${v.id}/`] = 'Video';
   for (const p of data('./openvote.js').all) kinds[p.url] = `Industry question · ${p.statusName.toLowerCase()}`;
   for (const a of (await data('./opennews.js')).all) kinds[a.url] = `News brief · ${a.day}`;
   /* the Point Edwards binder rests on this project's own placement */
