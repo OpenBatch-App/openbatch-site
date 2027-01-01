@@ -59,3 +59,12 @@ test('a project needs a state, a pin and a source before it is mapped', () => {
   assert.deepEqual(checkProjects([row]), []);
   for (const [over, re] of [[{ state: 'TX' }, /state the map covers/], [{ lat: '0' }, /outside the map/], [{ source_url: '' }, /https address/], [{ mix: '' }, /needs a mix/]]) assert.match(checkProjects([{ ...row, ...over }]).join(), re);
 });
+
+test('an update or correction to a published story carries a note with its real time', () => {
+  const live = list => problems(list, { now }), base = brief({ published: '2026-12-31T17:25:00-08:00', approved: { by: 'A Person', at: '2026-12-31T17:22:00-08:00' } });
+  const note = { at: '2027-01-05T09:30:00-08:00', kind: 'correction', what: 'The load size was wrong.' }, withNotes = updates => [{ ...base, updates }];
+  assert.deepEqual(live(withNotes([note])), []);
+  assert.equal(view(withNotes([{ ...note, at: '2027-01-02T09:30:00-08:00', kind: 'update' }, note]), { now }).all[0].updates[0].name, 'OpenBatch correction');
+  assert.equal(view(withNotes([note]), { now }).all[0].updates[0].when, 'January 5, 2027, 9:30 AM Pacific time');
+  for (const wrong of [[], [{ ...note, at: '2027-01-05' }], [{ ...note, at: '2026-01-05T09:30:00-08:00' }], [{ ...note, at: '2027-03-05T09:30:00-08:00' }], [{ ...note, kind: 'edit' }], [{ ...note, what: ' ' }]]) assert.ok(live(withNotes(wrong)).length, JSON.stringify(wrong));
+});

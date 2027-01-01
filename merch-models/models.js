@@ -20,7 +20,7 @@ function draw(c){
  c.btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===c.now));
 }
 /* the turning shirt */
-const box=document.getElementById('mcTurn'),tools=shop.querySelector('.mc-spin'),N=18;let lib,near=false,shown='';
+const box=document.getElementById('mcTurn'),tools=shop.querySelector('.mc-spin'),N={m:18,w:12};let lib,near=false,shown='';
 const view=()=>window.CI360.getViews()[0];
 const load=()=>lib||(lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src=here+'vendor/360-view.min.js';s.onload=ok;s.onerror=()=>{lib=null;no()};document.head.append(s)}));
 async function turn(){
@@ -31,10 +31,11 @@ async function turn(){
  if(shown===who)return;
  if(shown)window.CI360.destroyAll();
  shown=who;
- const el=document.createElement('div');el.id='mcTurnView';el.tabIndex=0;el.setAttribute('role','img');el.setAttribute('aria-describedby','mcTurnHelp');
+ const el=document.createElement('div');el.id='mcTurnView';el.tabIndex=0;el.setAttribute('role','group');el.setAttribute('aria-describedby','mcTurnHelp');
  el.setAttribute('aria-label',`T-shirt on ${NAME[who]}, turning all the way around. The front reads The lab said yes. The back reads The finisher has questions.`);
  box.replaceChildren(el);
- window.CI360.init(el,{folder:`/img/merch/models/spin/`,filenameX:`${who}-{index}.webp`,amountX:N,keys:true,keysReverse:true,dragSpeed:32,zoomMax:3,hints:['drag'],initialIconShown:false,bottomCircle:false,aspectRatio:'4/5',lazyload:false,theme:'light'});
+ window.CI360.init(el,{folder:`/img/merch/models/spin/`,filenameX:`${who}-{index}.webp`,amountX:N[who],keys:true,keysReverse:true,dragSpeed:32,zoomMax:3,hints:['drag'],initialIconShown:false,bottomCircle:false,aspectRatio:'4/5',lazyload:false,theme:'light'});
+ const inner=el.querySelector('.cloudimage-360-inner-box');if(inner){inner.removeAttribute('role');inner.removeAttribute('aria-label')}/* the outer element carries the description; this one holds buttons */
  tools.hidden=false;
 }
 tools.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{const v=view();if(v)b.dataset.turn<0?v.moveLeft(false,1):v.moveRight(false,1)});

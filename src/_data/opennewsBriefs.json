@@ -1,5 +1,1049 @@
 [
  {
+  "id": "ON-2027-035",
+  "slug": "microsoft-redmond-slab-fortera-cement",
+  "place": {
+   "name": "Redmond, Washington",
+   "lat": 47.64,
+   "lon": -122.13
+  },
+  "title": "Microsoft pours a campus slab in Redmond with less than half the usual cement",
+  "summary": "The 60-yard slab used slag cement and Fortera’s ReAct. Its maker puts the carbon cut at 37 percent.",
+  "desk": "materials",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-08-31",
+  "happened": "Crews placed 60 cubic yards of lower-carbon concrete for a new Microsoft building in Redmond on August 31, according to Fortera, which makes one of the ingredients. Cement was 44% of the binder. Slag cement was another 44%, and Fortera’s ReAct made up the last 12%. Heidelberg supplied the concrete and Skanska was the general contractor. It was pumped into a slab on grade designed for 4,000 psi. Fortera reports 37% less carbon dioxide.",
+  "matters": "This was a local ready-mix supplier, a pump and a common strength class, not a laboratory pour. It gives Northwest producers and engineers a recipe they can compare with their own.",
+  "unknown": "The case study gives the design strength but no test results. The carbon figure is Fortera’s own, and it doesn’t say what mix it was compared with.",
+  "watch": "Strength results from the slab, and whether Microsoft uses the mix in structural work.",
+  "sources": [
+   {
+    "publisher": "Fortera",
+    "title": "Microsoft new campus building",
+    "url": "https://forteraglobal.com/resource/microsoft-new-campus-building",
+    "kind": "company",
+    "published": "2026-08-31",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Fortera",
+    "title": "New campus building: case study",
+    "url": "https://forteraglobal.com/wp-content/uploads/2026/10/Microsoft-New-Campus-Building-Fortera-Case-Study-August-2026.pdf",
+    "kind": "company",
+    "published": "2026-10",
+    "checked": "2027-01-01"
+   }
+  ],
+  "map": [
+   "microsoft-redmond"
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-036",
+  "slug": "new-meadows-concrete-plant-rezone",
+  "place": {
+   "name": "New Meadows, Idaho",
+   "lat": 44.97,
+   "lon": -116.28
+  },
+  "title": "Idaho planners question a concrete plant and quarry near New Meadows",
+  "summary": "Adams County’s commission called the site a poor fit, then put off its recommendation until February 16.",
+  "desk": "readymix",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-12-22",
+  "happened": "Atlas Sand and Rock of Lewiston wants to run a quarry and a ready-mix plant about three miles west of New Meadows. It needs 15.5 acres rezoned for industry first. All 14 people who testified at a December 21 hearing were against it, Valley Lookout reports. The Adams County planning commission said the plan doesn’t fit the land around it or county code. It delayed its recommendation until February 16, because county law requires a change to the comprehensive plan to be heard at the same time.",
+  "matters": "Atlas says it already trucks concrete from Riggins to jobs around New Meadows and McCall. A closer plant would mean fresher concrete and shorter hauls. Neighbors worry about truck traffic, property values and the Little Salmon River.",
+  "unknown": "The county commissioners make the final decision, and no date for that is given. The company said crushing would take under two weeks a year, while its application allowed for up to 45 days.",
+  "watch": "The February 16 meeting. If the land is rezoned, Atlas would still need a separate permit for the plant.",
+  "sources": [
+   {
+    "publisher": "Valley Lookout",
+    "title": "“Incompatible”: Adams P&Z skeptical of rezone for concrete plant near New Meadows",
+    "url": "https://valleylookout.com/2026/12/22/incompatible-adams-pz-skeptical-of-rezone-for-concrete-plant-near-new-meadows",
+    "kind": "reporting",
+    "published": "2026-12-22",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Valley Lookout",
+    "title": "Concrete plant proposed near New Meadows on Wilks Brothers land",
+    "url": "https://valleylookout.com/2026/12/09/concrete-plant-proposed-near-new-meadows-on-wilks-brothers-land",
+    "kind": "reporting",
+    "published": "2026-12-09",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-037",
+  "slug": "wilsonville-concrete-fairview-plant",
+  "place": {
+   "name": "Fairview, Oregon",
+   "lat": 45.54,
+   "lon": -122.43
+  },
+  "title": "Wilsonville Concrete opens a ready-mix plant in Fairview, Oregon",
+  "summary": "The new plant puts the producer closer to Gresham, Troutdale and the Columbia Gorge.",
+  "desk": "readymix",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-07-22",
+  "happened": "Wilsonville Concrete Products has opened a ready-mix plant in Fairview, east of Portland. The company says it will serve Gresham, Troutdale, Wood Village, the wider Portland area and towns along the Columbia Gorge. It lists homes, commercial buildings, industry and public works among the jobs it expects to supply.",
+  "matters": "Concrete starts to age once the water goes in, so a shorter drive gives the crew more working time. For contractors on the east side, it also adds another supplier to call.",
+  "unknown": "The announcement doesn’t give the plant’s output, its number of trucks or whether it stocks lower-carbon mixes.",
+  "watch": "Which mixes the plant offers, and whether its materials include slag cement or natural pozzolan.",
+  "sources": [
+   {
+    "publisher": "Wilsonville Concrete Products",
+    "title": "Fairview ready-mix plant now open",
+    "url": "https://www.wilsonvilleconcrete.com/post/coming-soon",
+    "kind": "company",
+    "published": "2026-07-22",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-038",
+  "slug": "h2-precast-pasco-plant",
+  "place": {
+   "name": "Pasco, Washington",
+   "lat": 46.24,
+   "lon": -119.1
+  },
+  "title": "H2 Precast builds a 22-acre concrete plant in Pasco, Washington",
+  "summary": "The site gets its own batch plant and a 20-ton crane that runs from the indoor casting area to the yard.",
+  "desk": "readymix",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-10-02",
+  "happened": "H2 Precast is building a factory in Pasco as it moves into the Tri-Cities, according to its contractor, Garco Construction. The project turns about 22 acres of farmland into a precast yard. A 21,000-square-foot building opens onto a 10,000-square-foot outdoor casting floor, and a 20-ton overhead crane travels between the two through a large sliding door. The site includes a concrete batch plant.",
+  "matters": "Precast pieces are heavy, so distance from the plant adds cost. A yard in Pasco could shorten the trip for pipe, vault and wall jobs across the Columbia Basin, and bring plant jobs with it.",
+  "unknown": "Garco listed completion for December 2026. We haven’t confirmed that the plant has opened, and the page doesn’t give a cost or a number of jobs.",
+  "watch": "The opening, and what the plant casts first.",
+  "sources": [
+   {
+    "publisher": "Garco Construction",
+    "title": "H2 Tri-Cities Precast Facility",
+    "url": "https://www.garco.com/portfolio/h2-tri-cities-precast-facility",
+    "kind": "company",
+    "published": "2026-10-02",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-039",
+  "slug": "quikrete-buys-delta-industries",
+  "place": {
+   "name": "Ridgeland, Mississippi",
+   "lat": 32.43,
+   "lon": -90.13
+  },
+  "title": "Quikrete buys Delta Industries and its 40 ready-mix plants",
+  "summary": "The Mississippi producer makes about 1.5 million cubic yards a year for its home state and Memphis.",
+  "desk": "markets",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-08",
+  "happened": "Quikrete has bought Delta Industries, a ready-mix producer based in Ridgeland, Mississippi. Delta makes about 1.5 million cubic yards a year, Pit & Quarry reports. It runs 34 fixed plants and six portable ones, and serves Mississippi and the Memphis area. Concrete Products says the deal follows Quikrete’s purchase of Summit Materials in 2025 and of Martin Marietta’s Texas concrete business in 2026.",
+  "matters": "The company best known for bagged concrete is now a large ready-mix and cement supplier. Contractors in the region may find that one owner stands behind more of their cement and concrete.",
+  "unknown": "The reports don’t give a price, or say whether the Delta name, plants and mixes will stay the same.",
+  "watch": "Any change in mixes or cement sources at Delta’s plants.",
+  "sources": [
+   {
+    "publisher": "Pit & Quarry",
+    "title": "Quikrete acquires Delta Industries",
+    "url": "https://www.pitandquarry.com/quikrete-acquires-delta-industries",
+    "kind": "reporting",
+    "published": "2026-12-08",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Concrete Products",
+    "title": "Quikrete looks beyond Texas ready mixed market in Delta deal",
+    "url": "https://concreteproducts.com/index.php/2026/12/16/quikrete-looks-beyond-texas-ready-mixed-market-in-delta-deal",
+    "kind": "reporting",
+    "published": "2026-12-16",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-040",
+  "slug": "alamo-concrete-buys-big-town",
+  "place": {
+   "name": "Irving, Texas",
+   "lat": 32.81,
+   "lon": -96.95
+  },
+  "title": "Buzzi’s Alamo Concrete moves into Dallas-Fort Worth with six plants",
+  "summary": "The purchase of Big Town Concrete takes Alamo past 60 plants and ties them to Buzzi’s cement terminals.",
+  "desk": "markets",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-02",
+  "happened": "Alamo Concrete Products has bought the assets of Big Town Concrete in Irving, Texas, Concrete Products reports. Big Town delivers more than 400,000 cubic yards a year from six plants around Dallas and Fort Worth. Alamo belongs to the cement maker Buzzi Unicem USA. Buzzi already has a cement terminal in the area and is building another to the north. Big Town’s managers will keep running the business.",
+  "matters": "Cement makers keep buying the ready-mix companies that use their cement. That can steady supply, and it can also leave independent producers with fewer places to buy from.",
+  "unknown": "The report doesn’t give a price or an opening date for the new terminal.",
+  "watch": "When the second terminal opens, and which cements it carries.",
+  "sources": [
+   {
+    "publisher": "Concrete Products",
+    "title": "Alamo Concrete enters DFW market with Big Town asset deal",
+    "url": "https://concreteproducts.com/index.php/2026/11/02/alamo-concrete-enters-dfw-market-with-big-town-asset-deal",
+    "kind": "reporting",
+    "published": "2026-11-02",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-041",
+  "slug": "cemex-la-metro-d-line-concrete",
+  "place": {
+   "name": "Los Angeles, California",
+   "lat": 34.06,
+   "lon": -118.35
+  },
+  "title": "Cemex expects to supply 700,000 yards of concrete for LA’s subway under Wilshire",
+  "summary": "Cemex has supplied the first section of the D Line Extension and expects to send 400,000 yards more.",
+  "desk": "markets",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-10-19",
+  "happened": "Cemex says it supplied more than 300,000 cubic yards of concrete for the first section of Los Angeles Metro’s D Line Extension. It expects to send more than 400,000 more for the next two. The first section adds three stations under Wilshire Boulevard. Crews worked through tar sand, gassy soil and high groundwater, close to earthquake faults. The concrete went into vaulted roofs and into side walls up to four feet thick. A joint venture of Skanska, Traylor and Shea built it.",
+  "matters": "Walls that thick give off a lot of heat as they harden, and groundwater tests every joint. Jobs like this show what ready-mix producers are asked to deliver in the middle of a busy city.",
+  "unknown": "Cemex doesn’t give the mix designs, the strengths or the carbon footprint of the concrete.",
+  "watch": "The opening dates for sections two and three, which LA Metro expects to keep building through 2027.",
+  "sources": [
+   {
+    "publisher": "Cemex",
+    "title": "Cemex supplies concrete for major Los Angeles Metro expansion",
+    "url": "https://www.cemex.com/w/cemex-supplies-concrete-for-major-los-angeles-metro-expansion",
+    "kind": "company",
+    "published": "2026-10-19",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Concrete Products",
+    "title": "Cemex solidifies LA Metro expansion with 700,000-yd. schedule",
+    "url": "https://concreteproducts.com/index.php/2026/12/28/cemex-solidifies-la-metro-expansion-with-700000-yd-schedule",
+    "kind": "reporting",
+    "published": "2026-12-28",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-042",
+  "slug": "knife-river-buys-calportland-construction",
+  "place": {
+   "name": "Bismarck, North Dakota",
+   "lat": 46.81,
+   "lon": -100.78,
+   "hq": "Knife River"
+  },
+  "title": "Knife River buys CalPortland’s construction business on California’s Central Coast",
+  "summary": "The deal covers five ready-mix plants, four aggregate sites, two asphalt plants and 230 people.",
+  "desk": "markets",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-01",
+  "happened": "Knife River has bought CalPortland Construction from the cement maker CalPortland. The business works from Monterey County to Ventura County. It brings five ready-mix plants, four aggregate sites with more than 30 years of reserves, two asphalt plants and 230 employees. It also paves roads, places concrete and does grading work.",
+  "matters": "Knife River is already a major supplier in the Northwest and the Mountain states. For Central Coast contractors, a familiar supplier and paving competitor now has a new owner.",
+  "unknown": "The announcement gives no price. It also doesn’t say whether the plants will keep buying CalPortland cement.",
+  "watch": "Any change to plant names, mixes or cement supply.",
+  "sources": [
+   {
+    "publisher": "Knife River",
+    "title": "Knife River acquires CalPortland Construction in California",
+    "url": "https://investors.kniferiver.com/news/news-details/2026/Knife-River-Acquires-CalPortland-Construction-in-California/default.aspx",
+    "kind": "company",
+    "published": "2026-12-01",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-043",
+  "slug": "calportland-oro-grande-permit-comments",
+  "place": {
+   "name": "Oro Grande, California",
+   "lat": 34.6,
+   "lon": -117.33
+  },
+  "title": "CalPortland’s Oro Grande cement plant seeks a permit for upgrades",
+  "summary": "The public has until mid-January to comment on new loading, storage and alternative fuel equipment.",
+  "desk": "cement",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-18",
+  "happened": "CalPortland has asked to renew and change the air permit for its cement plant in Oro Grande, California. The plans cover truck loading, a mill’s additive system, the equipment that handles alternative fuels, two new dust collectors and a conveyor that would link silos to rail loading. The Mojave Desert Air Quality Management District has issued a preliminary decision and is taking comments.",
+  "matters": "Additive and alternative fuel systems are two of the ways a plant can use less clinker and less coal. Better rail loading could also change how far the cement travels.",
+  "unknown": "The notice doesn’t give the cost or say how much emissions would change. It sets the deadline at 5 p.m. on January 19, but the district’s calendar shows January 18. Send comments by January 18 to be safe.",
+  "watch": "Whether anyone asks for a public hearing, and the final permit.",
+  "sources": [
+   {
+    "publisher": "Mojave Desert Air Quality Management District, via NoticeRegistry",
+    "title": "Notice of Title V permit renewal and significant modification: CalPortland, Oro Grande",
+    "url": "https://www.noticeregistry.com/california/notice/public-hearing-oro-grande-1032710",
+    "kind": "official",
+    "published": "2026-12-18",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Mojave Desert Air Quality Management District",
+    "title": "Public notices: CalPortland, Oro Grande",
+    "url": "https://mdaqmd.ca.gov/Home/Components/Calendar/Event/3047/205?toggle=all",
+    "kind": "official",
+    "published": null,
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-044",
+  "slug": "laramie-mountain-cement-rebuild",
+  "place": {
+   "name": "Laramie, Wyoming",
+   "lat": 41.31,
+   "lon": -105.59
+  },
+  "title": "Laramie’s rebuilt cement plant nears the finish line",
+  "summary": "Eagle Materials is adding half again as much capacity at a plant that supplies the Mountain West.",
+  "desk": "cement",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-04",
+  "happened": "Eagle Materials expected to finish construction at its Mountain Cement plant in Laramie by the end of 2026, then spend about two quarters bringing it into service. That’s according to The Laramie Basin newsletter’s account of a November 4 earnings call. Eagle’s annual report says the project will raise capacity by 50%, to 1.2 million tons a year, and cut operating costs by 25%. The company put the investment at more than $400 million. It also includes a new distribution site in northern Colorado.",
+  "matters": "Mountain states rely on a small number of cement plants. More local supply could help in the busy season, when producers often have to bring cement in from farther away.",
+  "unknown": "We haven’t found a statement that construction is finished or that the new kiln line has started.",
+  "watch": "Eagle’s next quarterly results, and the first cement from the new line.",
+  "sources": [
+   {
+    "publisher": "The Laramie Basin",
+    "title": "A $430m cement plan links Laramie and Northern Colorado",
+    "url": "https://laramiebasin.com/intelligence/brief/a-430m-cement-plan-links-laramie-and-northern-colorado",
+    "kind": "reporting",
+    "published": "2026-10-03",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Eagle Materials, via the SEC",
+    "title": "2026 annual report and Form 10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/918646/000119312526271094/exp_2026_10kar.pdf",
+    "kind": "company",
+    "published": "2026-06-11",
+    "checked": "2027-01-01"
+   }
+  ],
+  "early": {
+   "from": "The Laramie Basin, a regional newsletter",
+   "confirming": "whether construction finished on time and when the new line will start"
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-045",
+  "slug": "roanoke-calcined-clay-plant-builder",
+  "place": {
+   "name": "Troutville, Virginia",
+   "lat": 37.41,
+   "lon": -79.88
+  },
+  "title": "Roanoke Cement gets ready to hire a builder for its calcined clay plant",
+  "summary": "Contractors can expect a request for proposals in June 2027, with construction planned for August 2028.",
+  "desk": "cement",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-04",
+  "happened": "Roanoke Cement has given early notice that it will look for a general contractor to build a calcined clay plant at its cement works in Troutville, Virginia. It expects to ask for proposals in June 2027 and to start building in August 2028. The work covers foundations, steel, process equipment, mechanical systems and electrical work. The Department of Energy is supporting the project with up to $61.7 million. Federal records describe a line making about 300,000 tons of calcined clay a year. Roanoke is part of Titan America.",
+  "matters": "Calcined clay can replace part of the clinker in cement, and the supply of fly ash and slag is limited. This would be one of the first lines of its kind in the United States. It’s also a large job to bid.",
+  "unknown": "The dates are the company’s estimates, and it says the scope and schedule may change.",
+  "watch": "The June 2027 request for proposals.",
+  "sources": [
+   {
+    "publisher": "Roanoke Calcined Clay Project",
+    "title": "Notice of intent to issue a request for proposals: general construction",
+    "url": "https://roanokecalcinedclayproject.com/procurement/notice-of-intent-to-issue-a-request-for-proposals-general-construction-of-a-new-calcined-clay-production-facility",
+    "kind": "company",
+    "published": "2026-12-04",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "U.S. Department of Energy",
+    "title": "Industrial Demonstrations Program: cement and concrete projects",
+    "url": "https://www.energy.gov/cmei/oced/industrial-demonstrations-program-selected-and-awarded-projects-cement-and-concrete",
+    "kind": "official",
+    "published": null,
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "USAspending.gov",
+    "title": "Award to Roanoke Cement Company",
+    "url": "https://www.usaspending.gov/award/ASST_NON_DECD0000088_089",
+    "kind": "official",
+    "published": null,
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-046",
+  "slug": "bowmanville-cement-plant-fuel-plan",
+  "place": {
+   "name": "Bowmanville, Ontario",
+   "lat": 43.91,
+   "lon": -78.69
+  },
+  "title": "Ontario town wants its own review of a cement plant’s fuel plan",
+  "summary": "St. Marys wants to double the alternative fuel it can burn at Bowmanville, to 800 tonnes a day.",
+  "desk": "cement",
+  "regions": [
+   "world"
+  ],
+  "date": "2026-12-09",
+  "happened": "St. Marys Cement wants to raise the limit on alternative fuel at its Bowmanville plant from 400 to 800 tonnes a day, and to burn less coal and petroleum coke. International Cement Review puts the investment at C$50 million. On December 7 a Clarington town committee backed spending up to C$100,000 on an independent air quality review, the Clarington Post reports. Residents raised health concerns, including about rubber as a fuel. Ontario’s environment ministry will decide.",
+  "matters": "Fuel is a large part of a cement plant’s carbon footprint, and waste-based fuel is one of the quicker ways to cut it. How a plant answers its neighbors’ questions can decide whether that happens.",
+  "unknown": "Parts of the technical reports the town received were blacked out. The committee asked for full copies.",
+  "watch": "The review’s findings and the ministry’s decision. If approved in 2027, the company expects to build in 2028.",
+  "sources": [
+   {
+    "publisher": "Clarington Post",
+    "title": "Clarington committee backs up to $100,000 for air-quality review of Bowmanville cement plant fuel proposal",
+    "url": "https://www.claringtonpost.ca/clarington-committee-backs-up-to-100-000-for-air-quality-review-of-bowmanville-cement-plant-fuel-proposal",
+    "kind": "reporting",
+    "published": "2026-12-09",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "International Cement Review",
+    "title": "St Marys Cement plans CAD50m fuel upgrade at Bowmanville",
+    "url": "https://www.cemnet.com/News/story/182549/st-mary-cement-plans-cad50m-fuel-upgrade-at-bowmanville.html",
+    "kind": "reporting",
+    "published": "2026-12-02",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-047",
+  "slug": "mississauga-cement-plant-waste-fuel-comments",
+  "place": {
+   "name": "Mississauga, Ontario",
+   "lat": 43.49,
+   "lon": -79.62
+  },
+  "title": "Ontario asks for comments on waste oil and solvent fuel at a Mississauga cement plant",
+  "summary": "The permit would cover fuels that Ash Grove’s plant already uses. Comments close January 31.",
+  "desk": "cement",
+  "regions": [
+   "world"
+  ],
+  "date": "2026-12-17",
+  "happened": "Ontario is taking comments until January 31 on a permit for Ash Grove’s cement plant in Mississauga. It would cover the use of waste oils and solvents as kiln fuel, which the province describes as an existing activity at the site. The plant could take in up to 56,000 tonnes of waste oils and 152,000 tonnes of waste solvents a year. It could also make certain changes to its operations without applying again. CRH Canada filed the application.",
+  "matters": "Cement kilns run hot enough to burn many wastes, and doing so replaces coal or petroleum coke. Permits like this one set how much a plant may take and how it must be handled.",
+  "unknown": "The notice gives limits on deliveries, not how much the plant burns today or what it emits.",
+  "watch": "The comments, and any conditions the ministry adds.",
+  "sources": [
+   {
+    "publisher": "Environmental Registry of Ontario",
+    "title": "CRH Canada Group Inc.: Environmental Compliance Approval (waste)",
+    "url": "https://ero.ontario.ca/notice/026-1317",
+    "kind": "official",
+    "published": "2026-12-17",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-048",
+  "slug": "meta-fortera-missouri-cement-plant",
+  "place": {
+   "name": "Ste. Genevieve, Missouri",
+   "lat": 37.98,
+   "lon": -90.04
+  },
+  "title": "Meta’s deal backs a lower-carbon cement plant in Missouri",
+  "summary": "Facebook’s owner will buy certificates tied to about 200,000 tons of Fortera cement, not the cement itself.",
+  "desk": "carbon",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-10-29",
+  "happened": "Meta has agreed to buy certificates tied to about 200,000 tons of lower-carbon cement from a plant Fortera plans in Ste. Genevieve, Missouri, Canary Media reports. Meta gets to claim the environmental benefit, while the cement can be sold to local builders. Fortera’s chief executive expects the plant to cost about $150 million and to open in 2028. The company runs a pilot plant in Redding, California, that can make about 15,000 tons a year.",
+  "matters": "Cement is too heavy to ship far, so a buyer in one state can’t easily use cement from another. This kind of deal lets a distant company help pay for a plant, which makes it easier to finance.",
+  "unknown": "The companies didn’t disclose the price or how the carbon savings will be checked.",
+  "watch": "Financing and a start date for construction.",
+  "sources": [
+   {
+    "publisher": "Canary Media",
+    "title": "Meta strikes deal to help bring a low-carbon cement plant to Missouri",
+    "url": "https://www.canarymedia.com/articles/clean-industry/meta-fortera-deal-cement-plant-missouri",
+    "kind": "reporting",
+    "published": "2026-10-30",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Fortera, via Business Wire",
+    "title": "Fortera and Meta sign multi-year environmental attribute certificate purchase agreement",
+    "url": "https://www.businesswire.com/news/home/20261029381188/en/Fortera-Meta-Sign-Multi-Year-Environmental-Attribute-Certificate-EAC-Purchase-Agreement-for-Low-Carbon-Cement",
+    "kind": "company",
+    "published": "2026-10-29",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-049",
+  "slug": "one-rulebook-cement-slag-ash-carbon",
+  "place": {
+   "name": "Washington, D.C.",
+   "lat": 38.9,
+   "lon": -77.01,
+   "hq": "American Cement Association"
+  },
+  "title": "Cement, slag, ash and natural pozzolan now share one carbon rulebook",
+  "summary": "Four trade groups merged three sets of rules for the product declarations that specifiers rely on.",
+  "desk": "standards",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-18",
+  "happened": "Four U.S. associations have combined the rules for measuring the environmental impact of cement, slag cement and other cementitious materials, Cement Optimized reports. The groups are the American Cement Association, the Slag Cement Association, the Natural Pozzolan Association and the American Coal Ash Association. The new rules, published by Smart EPD, replace three separate documents. The cement association’s consultant is now collecting data from U.S. cement makers for new industry-average declarations.",
+  "matters": "An environmental product declaration is like a nutrition label for a material. When cement, slag and ash were counted under different rules, a blended cement was harder to report fairly. One rulebook should make mixes easier to compare.",
+  "unknown": "The report doesn’t say when the new averages will come out, or how much published figures may shift.",
+  "watch": "New national averages for four kinds of cement, with regional ones where possible. Check which rules a declaration used before comparing it with an older one.",
+  "sources": [
+   {
+    "publisher": "Cement Optimized",
+    "title": "Associations will partner on product category rules",
+    "url": "https://cementoptimized.com/2026/12/18/associations-will-partner-on-product-category-rules",
+    "kind": "reporting",
+    "published": "2026-12-18",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-050",
+  "slug": "california-grant-recycled-concrete-aggregate",
+  "place": {
+   "name": "Riverside, California",
+   "lat": 33.97,
+   "lon": -117.33
+  },
+  "title": "California puts $3.2 million into concrete made from old concrete",
+  "summary": "The project aims to replace at least half the new rock and sand, and will be tested at UC Riverside.",
+  "desk": "research",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-18",
+  "happened": "The California Energy Commission approved a $3,218,538 grant on November 18 to Carbon Free Technologies Oy. The company will turn demolished California concrete into aggregate for new structural concrete. The goals are to replace 50% to 100% of the new rock and sand, use at least 10% less cement and cut carbon dioxide by at least 40%. A UC Riverside laboratory will test strength and durability. Biochar, graphene and recycled plastic are among the additives to be tried.",
+  "matters": "Most crushed concrete ends up under roads, not in new structural concrete. If these targets are met, producers near cities could have a local source of aggregate and a use for demolition waste.",
+  "unknown": "These are goals in a grant agreement, not results. The agreement runs to March 2030.",
+  "watch": "The first strength results, and the independent carbon study the grant requires.",
+  "sources": [
+   {
+    "publisher": "California Energy Commission",
+    "title": "Orders and resolutions of the November 18, 2026 business meeting",
+    "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=121542&tn=273723",
+    "kind": "official",
+    "published": "2026-11-19",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "California Energy Commission",
+    "title": "Grant request and scope of work, EPC-26-012",
+    "url": "https://www.energy.ca.gov/filebrowser/download/10052?fid=10052",
+    "kind": "official",
+    "published": "2026-11-04",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-051",
+  "slug": "uc-davis-lab2slab-test-slabs",
+  "place": {
+   "name": "Davis, California",
+   "lat": 38.54,
+   "lon": -121.75
+  },
+  "title": "UC Davis puts new cement blends outside, side by side",
+  "summary": "The Lab2Slab project has built eight test slabs, and three of its blends reached nearly 6,000 psi or more.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-03-25",
+  "happened": "The University of California’s Pavement Research Center is testing lower-carbon cements in full-size pavement slabs at Davis. The project, called Lab2Slab, lists eight test sections. Three went in on September 16, 2025: a CalPortland blended cement, a slag mix with Fortera’s ReAct, and a mix with 20% natural pozzolan from KMI. The team reports that all three were near or above 6,000 psi at 28 days and passed California’s bending strength limit for pavement. An April 2026 open house was planned to show mixes with recycled glass and wood ash.",
+  "matters": "Road agencies want outdoor results before they change a specification. Testing products from several companies at one site, in the same way, makes the results easier to compare.",
+  "unknown": "Shrinkage needs attention: the slides say some mixes need a shrinkage-reducing admixture to meet the state’s limit. They don’t give carbon figures.",
+  "watch": "Longer-term durability results. Companies with a new cement can ask the center about testing.",
+  "sources": [
+   {
+    "publisher": "UC Davis Energy and Efficiency Institute",
+    "title": "UCPRC Lab2Slab field day and open house",
+    "url": "https://energy.ucdavis.edu/ucprc-lab2slab-field-day-and-open-house-april-23/",
+    "kind": "university",
+    "published": "2026-03-25",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "UC Davis Lab2Slab",
+    "title": "Construction recap: cells 5, 7 and 9",
+    "url": "https://lab2slab.ucdavis.edu/wp-content/uploads/2026/01/CEL-579-construction-recap-copy-for-publication.pdf",
+    "kind": "university",
+    "published": "2025-10",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "UC Davis",
+    "title": "Lab2Slab field installations",
+    "url": "https://mdsc.ucdavis.edu/lab2slab/field-installations/",
+    "kind": "university",
+    "published": null,
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00",
+  "map": [
+   "uc-davis-lab2slab"
+  ]
+ },
+ {
+  "id": "ON-2027-052",
+  "slug": "missouri-st-ai-cement-replacement-blends",
+  "place": {
+   "name": "Rolla, Missouri",
+   "lat": 37.95,
+   "lon": -91.77
+  },
+  "title": "Missouri S&T gets $2 million to find mixes that replace most of the cement",
+  "summary": "Software will sort through thousands of blends of ash, slag, glass and mine waste, then a campus plant will try the best.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-05-27",
+  "happened": "The U.S. Department of Energy awarded $2 million to Missouri S&T to look for concrete blends that replace 60% to more than 80% of the cement. Hongyan Ma’s team will build a database of more than 20,000 entries on materials such as coal ash, slag, recycled concrete, mine tailings and ground glass. Artificial intelligence will suggest combinations, and the university’s own batch plant will make larger trial batches. Partners including Ozinga, Ecocem and Cleveland-Cliffs have committed another $720,000.",
+  "matters": "Good replacements differ from one region to the next, and trial batches take time. A tool that narrows the list could help a producer start with materials close to home.",
+  "unknown": "The university doesn’t say when the database or the tool will be ready, or whether producers will be able to use it freely.",
+  "watch": "The first batches from the campus plant.",
+  "sources": [
+   {
+    "publisher": "Missouri S&T",
+    "title": "S&T researcher awarded $2 million to develop AI for concrete supply chain security",
+    "url": "https://news.mst.edu/2026/05/st-researcher-awarded-2-million-to-develop-ai-for-concrete-supply-chain-security/",
+    "kind": "university",
+    "published": "2026-05-27",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-053",
+  "slug": "miami-seaweed-food-waste-cement",
+  "place": {
+   "name": "Coral Gables, Florida",
+   "lat": 25.72,
+   "lon": -80.28
+  },
+  "title": "Miami researchers try beach seaweed and food waste in cement",
+  "summary": "A four-year, $600,000 federal grant will carry the work from the lab toward a field test.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-11",
+  "happened": "A University of Miami team has a four-year, $600,000 grant from the U.S. Department of Agriculture to add plant-based materials to cement. The sources include discarded food and sargassum, the seaweed that piles up on Florida beaches. One student is heating the seaweed to make biochar, a charcoal-like material that holds on to carbon, and then mixing it into concrete. The team plans a field test, perhaps in seawater.",
+  "matters": "Florida towns have to clear away the seaweed, and coastal concrete takes a beating from salt. A use for one that helps the other would be welcome.",
+  "unknown": "The lead researcher says early tests have shown good strength, but the article gives no figures. Salt in seaweed is a question for concrete with steel in it, and the article doesn’t address it.",
+  "watch": "Strength and durability results, and where the field test goes.",
+  "sources": [
+   {
+    "publisher": "University of Miami",
+    "title": "Turning discards into durable infrastructure",
+    "url": "https://news.miami.edu/stories/2026/11/turning-discards-into-durable-infrastructure.html",
+    "kind": "university",
+    "published": "2026-11-11",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-054",
+  "slug": "wpi-massdot-low-carbon-highway-concrete",
+  "place": {
+   "name": "Worcester, Massachusetts",
+   "lat": 42.27,
+   "lon": -71.81
+  },
+  "title": "Massachusetts asks WPI which new cements are ready for its highways",
+  "summary": "A three-year state study will test new binders, admixtures and other materials, with an eye on durability.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-09-08",
+  "happened": "Worcester Polytechnic Institute has begun a three-year study for the Massachusetts Department of Transportation on lower-carbon highway concrete. Researchers will test new binders, admixtures and other alternative materials in the lab, with attention to durability. They aim to give the state practical recommendations.",
+  "matters": "State transportation departments buy a great deal of concrete, and their approved lists shape what producers keep in stock. A study paid for by the department itself has a direct path into its specifications.",
+  "unknown": "WPI doesn’t name the materials or the budget.",
+  "watch": "Which products are chosen for testing. Suppliers may want to contact the researchers early.",
+  "sources": [
+   {
+    "publisher": "Worcester Polytechnic Institute",
+    "title": "Alternative constituent materials for use in low-carbon cement concrete",
+    "url": "https://www.wpi.edu/news/announcements/alternative-constituent-materials-use-low-carbon-cement-concrete",
+    "kind": "university",
+    "published": "2026-09-08",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-055",
+  "slug": "idaho-state-layered-concrete-reactor-walls",
+  "place": {
+   "name": "Pocatello, Idaho",
+   "lat": 42.86,
+   "lon": -112.43
+  },
+  "title": "Idaho State helps design factory-made concrete walls for nuclear reactors",
+  "summary": "Each layer of concrete does its own job, from carrying load to blocking radiation.",
+  "desk": "campus",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-10-26",
+  "happened": "Idaho State University and the Idaho National Laboratory are developing precast walls for nuclear reactor buildings. Each wall has several layers of specialized concrete. The pieces would be cast in a factory, shipped and connected on site, instead of pouring very thick walls in place. Idaho State will design the mixes, test samples and build a small model of a reactor building in Pocatello. Teton Prestress Concrete of Idaho Falls and Tindall are industry partners.",
+  "matters": "Thick walls poured in place are slow to build and hard to keep cool as they harden. If the idea works, precast plants could compete for a kind of work that mostly happens on site today.",
+  "unknown": "The national laboratory’s grant is nearly $1.6 million, with about $325,000 for Idaho State, and the funding needs yearly approval. No test results are out yet.",
+  "watch": "The scale model in Pocatello, and the first shielding tests.",
+  "sources": [
+   {
+    "publisher": "Idaho State University",
+    "title": "Idaho State University, Idaho National Laboratory researchers drive innovation in advanced nuclear reactor deployment",
+    "url": "https://www.isu.edu/news/2026-fall/idaho-state-university-idaho-national-laboratory-researchers-drive-innovation-in-advanced-nuclear-reactor-deployment.html",
+    "kind": "university",
+    "published": "2026-10-26",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-056",
+  "slug": "gcc-new-us-president-bob-cartmel",
+  "place": {
+   "name": "Glendale, Colorado",
+   "lat": 39.7,
+   "lon": -104.94,
+   "hq": "GCC’s U.S. division"
+  },
+  "title": "A ready-mix leader takes over GCC’s U.S. cement business",
+  "summary": "Bob Cartmel became president on January 1. Ron Henley has retired after 14 years with the company.",
+  "desk": "people",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-04",
+  "happened": "GCC has named Bob Cartmel president of its U.S. division, effective January 1, 2027. He joined the company in 2019 and has run its U.S. ready-mix business. Before that he spent two decades at Lafarge in the United States and Canada. He follows Ron Henley, who retired at the end of 2026 after 14 years. Henley also served as chairman of the American Cement Association. Separately, GCC said in October that it had made the first sales from its new production line in Odessa, Texas.",
+  "matters": "GCC supplies cement across the Mountain states and the Plains, including from Trident, Montana. A president who comes from ready-mix knows the customer’s side of the business.",
+  "unknown": "The announcement doesn’t describe any change in plans, or say who will lead the ready-mix group.",
+  "watch": "How quickly the Odessa line reaches full production.",
+  "sources": [
+   {
+    "publisher": "GCC, via GlobeNewswire",
+    "title": "GCC announces U.S. division leadership transition",
+    "url": "https://www.globenewswire.com/news-release/2026/12/04/3415881/0/en/gcc-announces-u-s-division-leadership-transition.html",
+    "kind": "company",
+    "published": "2026-12-04",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "Concrete Products",
+    "title": "GCC names Cartmel successor to U.S. Division chief Henley",
+    "url": "https://concreteproducts.com/index.php/2026/12/07/gcc-names-cartmel-successor-to-u-s-division-chief-henley",
+    "kind": "reporting",
+    "published": "2026-12-07",
+    "checked": "2027-01-01"
+   },
+   {
+    "publisher": "GCC",
+    "title": "Third quarter 2026 results",
+    "url": "https://cdn.investorcloud.net/gcc/InformacionFinanciera/InformacionTrimestral/GCC-3T2026-en.pdf",
+    "kind": "company",
+    "published": "2026-10-27",
+    "checked": "2027-01-01"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-057",
+  "slug": "buzzi-patent-two-part-fast-concrete",
+  "place": {
+   "name": "Casale Monferrato, Italy",
+   "lat": 45.13,
+   "lon": 8.45,
+   "hq": "Buzzi"
+  },
+  "title": "Buzzi patents a two-part concrete that hardens in hours",
+  "summary": "A small dose of fast-setting slurry is stirred into an ordinary one, so the crew keeps its working time.",
+  "desk": "patents",
+  "regions": [
+   "world"
+  ],
+  "date": "2026-12-29",
+  "happened": "The U.S. patent office granted Buzzi and its partner Hinfra a patent on December 29 for making fast-hardening concrete in two parts. The first is a slurry of ordinary cement, sand or other filler, and water. The second is a slurry of fast-setting cement, such as calcium sulfoaluminate. The second is stirred into the first at 10% to 20% of its weight. In the patent’s example, the result reached about 2,700 psi in two hours and 10,800 psi at 28 days.",
+  "matters": "Fast concretes often stiffen before the crew is done with them. Keeping the two parts separate until the last moment is one way around that.",
+  "unknown": "The example comes from the patent, not an independent test. The patent doesn’t say when a product might be sold.",
+  "watch": "Whether Buzzi offers it in the United States, where it owns Buzzi Unicem USA.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 12,844,493 B2: Method for the production of a cementitious material",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12844493",
+    "kind": "official",
+    "published": "2026-12-29",
+    "checked": "2027-01-01"
+   }
+  ],
+  "filing": {
+   "kind": "patent",
+   "number": "US 12,844,493 B2",
+   "owner": "Buzzi S.p.A. and Hinfra S.r.l.",
+   "filed": "2023-02-08",
+   "granted": "2026-12-29"
+  },
+  "outlook": {
+   "means": "Repairs that must reopen in hours, such as bridge decks, airport slabs and tunnel linings, could use less of the costly fast-setting cement if most of the mix stays ordinary. The patent also covers pushing the material through a nozzle, so it could suit 3D printing or machines that form concrete in place. It would ask for equipment that can hold and blend two slurries.",
+   "chances": "Volumetric mixers and pump makers could look at two-tank systems. Repair contractors could ask suppliers about similar products and compare the time they have to finish. Anyone working on a two-slurry process may want a patent attorney to read the claims first."
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-058",
+  "slug": "arizona-state-hydrograph-graphene-printing",
+  "place": {
+   "name": "Tempe, Arizona",
+   "lat": 33.42,
+   "lon": -111.93,
+   "hq": "Arizona State University"
+  },
+  "title": "A pinch of graphene could help 3D-printed concrete stand taller",
+  "summary": "Arizona State and HydroGraph seek a patent on printable mixes with as little as 0.01 percent graphene.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-19",
+  "happened": "Arizona State University and HydroGraph Clean Power have applied for a U.S. patent on 3D-printable cement mixes that contain graphene, an extremely thin form of carbon. The dose is tiny: 0.01% to 0.02% of the binder. The application says printed test pieces could be built almost twice as high before they failed. It also reports mortar that was about 30% to 35% stronger at early ages and 15% to 20% stronger later.",
+  "matters": "Fresh printed concrete has to hold its shape while more layers go on top. That limits how fast a wall can rise.",
+  "unknown": "This is an application, so the patent office hasn’t decided on it. The results are the applicants’ own, and the cost of the graphene isn’t given.",
+  "watch": "The patent office’s first response, and results from printing at full size.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 2026/0365577 A1: 3D printable cement based materials with graphene",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20260365577",
+    "kind": "official",
+    "published": "2026-11-19",
+    "checked": "2027-01-01"
+   }
+  ],
+  "filing": {
+   "kind": "application",
+   "number": "US 2026/0365577 A1",
+   "owner": "HydroGraph Clean Power and Arizona State University",
+   "filed": "2026-05-14",
+   "published": "2026-11-19"
+  },
+  "outlook": {
+   "means": "If the results hold up at full size, printers could lay more layers in a day with less waiting. Stronger early concrete could also mean less cement for the same job. The applicants estimate up to about 15% lower emissions once strength is taken into account. Spreading such a small dose evenly through a batch could be the hard part.",
+   "chances": "Printing companies could ask to run trials. Admixture makers could look at liquid versions that are easy to measure at a batch plant. Precast plants could test whether faster early strength frees up forms sooner."
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-059",
+  "slug": "roman-cement-nano-materials-application",
+  "place": {
+   "name": "Alexandria, Virginia",
+   "lat": 38.8,
+   "lon": -77.06,
+   "hq": "U.S. Patent and Trademark Office"
+  },
+  "title": "Roman Cement seeks a patent on mixes with up to half the cement removed",
+  "summary": "The idea pairs a trace of nano-size particles with coarser ground rock to fill the gaps.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-24",
+  "happened": "Roman Cement LLC has applied for a U.S. patent on concrete that uses nano-size materials and mineral fines, such as limestone powder, to replace cement. The application was published on December 24. It says the combination could allow cuts in cement of up to 50% or more while keeping strength and finishing qualities. Most of the concrete results in it are earlier mixes without the nano materials, included for comparison.",
+  "matters": "Limestone fines are cheap and found in most regions. Used alone in large amounts, they tend to thin out strength, so the question is whether a small additive can make up for it.",
+  "unknown": "This is an application, not a granted patent. The parts of it we read don’t show test results for concrete with the nano materials in it.",
+  "watch": "Test results for the new mixes, and the patent office’s first response.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 2026/0411652 A1: Use of nano materials and mineral fines to reduce clinker content of cementitious compositions",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20260411652",
+    "kind": "official",
+    "published": "2026-12-24",
+    "checked": "2027-01-01"
+   }
+  ],
+  "filing": {
+   "kind": "application",
+   "number": "US 2026/0411652 A1",
+   "owner": "Roman Cement, LLC",
+   "filed": "2026-05-26",
+   "published": "2026-12-24"
+  },
+  "outlook": {
+   "means": "If the approach works as described, a producer could make everyday mixes with much less cement and a product many quarries already have. That could matter most where fly ash and slag are hard to get. The gain would depend on the price of the nano material and on how well it mixes at a normal plant.",
+   "chances": "Quarries with unsold limestone fines could explore a new market. Producers could begin with trial batches of fines alone, which need no new additive. Labs could offer testing for shrinkage and freeze-thaw, which buyers would likely ask about first."
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2027-01-01T10:06:06-08:00"
+  },
+  "published": "2027-01-01T10:20:00-08:00"
+ },
+ {
   "id": "ON-2027-017",
   "slug": "berkeley-plasma-cement-clinker",
   "place": {
@@ -1142,8 +2186,8 @@
   "title": "McCall weighs a pick-up concrete plant for small jobs",
   "summary": "You Haul Concrete would fill mixing trailers that customers tow to the job, in loads of up to 3 yards.",
   "early": {
-   "from": "Valley Lookout, a McCall newsroom",
-   "confirming": "what the city’s planning commission decided after its June meeting"
+   "from": "Valley Lookout, a McCall newsroom, and the city’s own meeting minutes",
+   "confirming": "what the city’s planning commission decides"
   },
   "desk": "readymix",
   "regions": [
@@ -1152,7 +2196,7 @@
   "date": "2026-06-10",
   "happened": "You Haul Concrete asked McCall, Idaho, for permission to open a seasonal plant on Industrial Loop, Valley Lookout reported in June. Customers would tow away 1.75 to 3 cubic yards in a mixing trailer, for patios, sidewalks and fence posts. The company runs a similar site in Ontario, Oregon. The planning commission made no decision at that meeting. It asked for more detail on the water used to rinse trailers, and for landscaping along the street.",
   "matters": "One local contractor told the commission that the county has just two concrete plants. Small loads are hard to get in mountain towns, and a tow-it-yourself plant is one answer.",
-  "unknown": "The commission was due to take the plan up again on July 7. We haven’t found a record of the result.",
+  "unknown": "City minutes show the commission put the plan off twice in the summer at the applicant’s request, from July to August and then to September 1. We haven’t found a record of a decision.",
   "watch": "The applicant hoped to open by spring 2027.",
   "sources": [
    {
@@ -1162,13 +2206,28 @@
     "kind": "reporting",
     "published": "2026-06-10",
     "checked": "2026-12-31"
+   },
+   {
+    "publisher": "City of McCall",
+    "title": "City Council packet with planning commission minutes, June to August 2026",
+    "url": "https://www.mccall.id.us/AgendaCenter/ViewFile/Item/965?fileID=4919",
+    "kind": "official",
+    "published": "2026-09",
+    "checked": "2027-01-01"
    }
   ],
   "approved": {
    "by": "Kevin",
    "at": "2026-12-31T17:22:04-08:00"
   },
-  "published": "2026-12-31T17:25:00-08:00"
+  "published": "2026-12-31T17:25:00-08:00",
+  "updates": [
+   {
+    "at": "2027-01-01T09:39:00-08:00",
+    "kind": "update",
+    "what": "OpenBatch has updated this story with the city’s meeting minutes. The planning commission put the plan off twice at the applicant’s request, first to August and then to September 1, 2026. We haven’t found a record of a decision, so this stays early news."
+   }
+  ]
  },
  {
   "id": "ON-2027-013",
@@ -1213,7 +2272,13 @@
   },
   "published": "2026-12-31T17:25:00-08:00",
   "disclosure": "Amrize developed the cement technology used in OpenBatch’s Phase I pavement at Point Edwards Place.",
-  "updated": "2026-12-31T22:20:00-08:00"
+  "updates": [
+   {
+    "at": "2026-12-31T22:20:00-08:00",
+    "kind": "update",
+    "what": "OpenBatch added a note on its own connection to Amrize. The rest of the story is unchanged."
+   }
+  ]
  },
  {
   "id": "ON-2027-014",
