@@ -1167,7 +1167,7 @@ details.cite summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 .mz-btn span{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:#fff;transition:background .15s,color .15s}
 .mz-btn:hover span{background:var(--lime);color:var(--forest)}.mz-btn:focus-visible{outline:3px solid var(--em);outline-offset:3px}.mc-camp .mz-btn:focus-visible{outline-color:var(--lime)}
 @media(max-width:480px){.mz-btn span{right:6px;bottom:6px;width:36px;height:36px}}
-/* the clothes on two models: one Male or Female choice, views of each piece, a T-shirt that turns (merch-models/models.js) */
+/* the clothes on two models: one Male or Female choice, views of each piece, a T-shirt that turns (merch-models/shop.js) */
 @media(min-width:900px){[data-page=merch] .jump{position:static}}
 .mc-shop .mc-who{position:sticky;top:var(--navh,66px);z-index:20;background:var(--forest);color:#fff;padding-inline:max(5vw,16px)}.mc-who[hidden]+.mc{padding-top:clamp(40px,4.5vw,64px)}
 .mc-who .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:8px}.mc-who span{font-size:var(--t-small,15px);color:#D3DED9}.mc-soon b{color:var(--lime)}@media(min-width:760px){.mc-soon{margin-left:auto}}
