@@ -1,5 +1,494 @@
 [
  {
+  "id": "ON-2027-004",
+  "place": {
+   "name": "San José, California",
+   "lat": 37.34,
+   "lon": -121.89
+  },
+  "slug": "san-jose-sidewalk-rules-low-carbon-concrete",
+  "title": "San José sidewalk repairs can now use low-carbon concrete",
+  "summary": "A volunteer’s class project led to two test sidewalks, then to new wording in the city’s repair rules.",
+  "desk": "standards",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-08",
+  "happened": "San José added wording in August that allows low-carbon concrete in its sidewalk repair specifications, according to Pave the Way San Jose. The volunteer group began in 2024 as one person’s fellowship project. It worked with the city, contractors and suppliers on two test sidewalks. The first, a repair on Janis Way, cut cement from 85% to 50% of the binder. The second, on Glendora Court, cut it from 80% to 30%. The group reports about 14% and 23% less carbon than the usual mix.",
+  "matters": "Property owners there are asked to fix their own sidewalks, so a homeowner can now request the lower-carbon mix. Small, everyday jobs are also an easy way for local contractors to try one.",
+  "unknown": "We have the group’s account and its picture of the new wording, not the city’s own document. It gives no strength results for either sidewalk.",
+  "watch": "How many repairs use the option. The group says it hopes to bring the idea to Santa Cruz next.",
+  "sources": [
+   {
+    "publisher": "Pave the Way San Jose",
+    "title": "What we’ve accomplished together",
+    "url": "https://www.pavethewaysj.org/impact",
+    "kind": "association",
+    "published": null,
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Pave the Way San Jose",
+    "title": "About us",
+    "url": "https://www.pavethewaysj.org/about-us",
+    "kind": "association",
+    "published": null,
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "City of San José",
+    "title": "Sidewalk obstructions and permits",
+    "url": "https://www.sanjoseca.gov/your-government/departments-offices/transportation/streets/sidewalks-curb-ramps/sidewalk-obstructions-permits",
+    "kind": "official",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "map": [
+   "san-jose-janis",
+   "san-jose-glendora"
+  ],
+  "early": {
+   "from": "Pave the Way San Jose, the volunteer group behind the change",
+   "confirming": "the new wording with the city’s own repair specifications"
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-006",
+  "slug": "spokane-absorbent-concrete-sidewalk",
+  "place": {
+   "name": "Spokane, Washington",
+   "lat": 47.7,
+   "lon": -117.42
+  },
+  "title": "Spokane swaps a flooded sidewalk for concrete that soaks up rain",
+  "summary": "The repair off Wellesley Avenue is the first city job for a mix additive developed in Spokane.",
+  "desk": "materials",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-12-08",
+  "happened": "Spokane replaced a heaved, flood-prone sidewalk off Wellesley Avenue with permeable concrete in early December, KXLY reports. The concrete uses an additive from AquiPor, a Spokane startup whose chief executive called it the company’s first municipal project. Roots from a protected heritage tree had lifted the old walk, so rain pooled there. Engineering News-Record reported in November that the additive is a fine powder blended with portland cement and added at the mixing stage, so volumetric or ready-mix trucks can deliver it.",
+  "matters": "Ordinary sidewalks send rain to the street. A permeable one lets it into the soil, which helps where drains are short. If the material goes in with a normal truck and crew, a city can try it one repair at a time.",
+  "unknown": "Neither report gives the strength, the rate at which water passes through, or the cost. How it handles clogging, freezing and deicing salt over several winters is still to be seen.",
+  "watch": "AquiPor plans to return and check how the walk performs. The company also says it is talking with the state transportation department.",
+  "sources": [
+   {
+    "publisher": "KXLY",
+    "title": "Spokane fixes sidewalk with absorbent concrete after decades of flooding",
+    "url": "https://www.kxly.com/news/spokane-fixes-sidewalk-with-absorbent-concrete-after-decades-of-flooding/article_f5e040ce-ea61-4435-8679-a9296503869e.html",
+    "kind": "reporting",
+    "published": "2026-12-08",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Engineering News-Record",
+    "title": "Porous paver AquiPor targets concrete at the molecular level",
+    "url": "https://www.enr.com/articles/64198-porous-paver-aquipor-targets-concrete-at-the-molecular-level",
+    "kind": "reporting",
+    "published": "2026-11-05",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-007",
+  "slug": "ash-grove-seattle-tire-fuel-cap",
+  "place": {
+   "name": "Seattle",
+   "lat": 47.57,
+   "lon": -122.34
+  },
+  "title": "Seattle cement plant must keep tires to 30 percent of its kiln fuel",
+  "summary": "Three days of stack tests raised a cadmium concern, so the clean air agency turned back an increase to 37 percent.",
+  "desk": "carbon",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-09-10",
+  "happened": "The Puget Sound Clean Air Agency is holding Ash Grove’s Seattle plant to tires for no more than 30 percent of its kiln fuel, KUOW reports. The agency had approved 37 percent in December 2025. Ash Grove then tested its exhaust for eight heavy metals over three days in June, and the agency said in August that the higher share would put too much cadmium in the air over the Duwamish Valley. Community groups had appealed the increase, and dropped the appeal after the decision.",
+  "matters": "The plant makes about one-third of Washington’s cement, KUOW says. Cement makers burn tires to replace coal and gas, so the limit shows how local air rules shape which fuels a kiln can switch to.",
+  "unknown": "The agency’s page says its wider operating permit for the plant went back to federal reviewers on November 10. We have not seen a final version.",
+  "watch": "The final operating permit, and which other fuels the plant turns to.",
+  "tape": [
+   {
+    "label": "Tires allowed in Seattle kiln fuel",
+    "value": "30 percent"
+   }
+  ],
+  "sources": [
+   {
+    "publisher": "KUOW",
+    "title": "Seattle cement plant blocked from burning more tires",
+    "url": "https://www.kuow.org/environment/2026-09-10/seattle-cement-plant-blocked-from-burning-more-tires",
+    "kind": "reporting",
+    "published": "2026-09-10",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Puget Sound Clean Air Agency",
+    "title": "Ash Grove Cement permit page",
+    "url": "https://pscleanair.gov/709/Ash-Grove-Cement",
+    "kind": "official",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-008",
+  "slug": "granite-buys-utah-construction-materials-company",
+  "place": {
+   "name": "Provo, Utah",
+   "lat": 40.23,
+   "lon": -111.66
+  },
+  "title": "Granite buys a Utah producer with five ready-mix plants",
+  "summary": "Construction Materials Company of Provo brings three aggregate sites and about 250,000 cubic yards of concrete a year.",
+  "desk": "readymix",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-17",
+  "happened": "Granite Construction bought Construction Materials Company of Provo, Utah, on November 16, Construction Dive reports. The business runs three aggregate sites that produce more than 2 million tons a year, and five ready-mix plants that make about 250,000 cubic yards of concrete a year. Granite expects it to bring in more than $75 million in 2027. Granite already had eight facilities in Utah. The price was not given.",
+  "matters": "The Provo, Orem and Lehi area is growing quickly. With quarries, plants and crews in one company, more of the concrete for local jobs is made by a firm that also bids on them.",
+  "unknown": "The report doesn’t say whether plants, mixes or prices will change for the contractors who buy from them now.",
+  "watch": "Any plant changes in Utah County during the 2027 season.",
+  "sources": [
+   {
+    "publisher": "Construction Dive",
+    "title": "Granite buys materials businesses in Utah and Tennessee",
+    "url": "https://www.constructiondive.com/news/granite-materials-businesses-utah-tennessee/874816/",
+    "kind": "reporting",
+    "published": "2026-11-17",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-009",
+  "slug": "crh-buys-oregon-quarries-and-recycler",
+  "place": {
+   "name": "Woodburn, Oregon",
+   "lat": 45.14,
+   "lon": -122.86
+  },
+  "title": "CRH buys four Oregon quarries and a concrete recycler on the I-5 corridor",
+  "summary": "Western Rock Resources and Columbia Northwest Recycling, both of Woodburn, join the cement and materials group.",
+  "desk": "markets",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-11-09",
+  "happened": "CRH Americas Materials has bought the assets of Western Rock Resources and Columbia Northwest Recycling, both based in Woodburn, Oregon. The two run four active quarries along Interstate 5. CRH says the deal adds rock and recycling for the Portland and Salem areas and the Willamette Valley, and may help it reach southwest Washington. CRH also owns Ash Grove Cement. It did not give a price.",
+  "matters": "Sand and rock make up most of a yard of concrete, and hauling them is costly. Whoever holds the nearby quarries has a say in what local ready-mix costs and how much recycled material goes into it.",
+  "unknown": "The announcement gives no reserve figures, and doesn’t say how the recycling business will be used for new concrete.",
+  "watch": "Whether the recycler’s material begins to appear in local concrete mixes.",
+  "sources": [
+   {
+    "publisher": "CRH, via Business Wire",
+    "title": "CRH Americas Materials expands aggregates footprint in Pacific Northwest with acquisition in Oregon",
+    "url": "https://www.financialcontent.com/article/bizwire-2026-11-9-crh-americas-materials-expands-aggregates-footprint-in-pacific-northwest-with-acquisition-in-oregon",
+    "kind": "company",
+    "published": "2026-11-09",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-010",
+  "slug": "baker-city-mobile-concrete-truck",
+  "place": {
+   "name": "Baker City, Oregon",
+   "lat": 44.78,
+   "lon": -117.83
+  },
+  "title": "A Baker City couple now make concrete in the customer’s driveway",
+  "summary": "Their $500,000 truck carries dry ingredients and water, mixes at the job and sells as little as half a yard.",
+  "desk": "readymix",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-08-27",
+  "happened": "Jason and Kelly Melo opened Melo Mobile Concrete in Baker City, Oregon, this summer, the East Oregonian reports. Their $500,000 truck keeps cement, sand, gravel and water apart and mixes them at the job, starting about nine seconds after the operator presses the controls. A full load makes 10 cubic yards. Customers can buy half a yard with no minimum fee. The cement comes from Ash Grove’s plant near Durkee, and the sand and gravel from near Haines.",
+  "matters": "In towns far from a large plant, small jobs often wait or pay for concrete they don’t use. Mixing on site means the customer pays for what is placed, and the clock on fresh concrete starts at the job.",
+  "unknown": "The story doesn’t cover the mixes offered or how the concrete is tested.",
+  "watch": "Melo hopes to add a second truck in 2027.",
+  "sources": [
+   {
+    "publisher": "East Oregonian",
+    "title": "Mixing it up: New Baker City business makes concrete at the job site",
+    "url": "https://eastoregonian.com/2026/08/27/mixing-it-up-new-baker-city-business-makes-concrete-at-the-job-site",
+    "kind": "reporting",
+    "published": "2026-08-27",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-011",
+  "slug": "utah-state-waste-glass-concrete",
+  "place": {
+   "name": "Logan, Utah",
+   "lat": 41.74,
+   "lon": -111.83
+  },
+  "title": "Utah State tests the state’s waste glass as a stand-in for cement",
+  "summary": "With 10 percent ground glass, student researchers measured stronger concrete than the plain mix at 90 days.",
+  "desk": "research",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-02-26",
+  "happened": "Utah State University researchers ground Utah’s waste glass for 11 hours into a powder and used it to replace 10, 20 and 30 percent of the cement in concrete. At 90 days, the 10 percent mix was stronger than the one with no glass, according to a poster by Rosemary Yahne and Srishti Banerji. They put the gain from glass at up to 7 percent. Electrical tests through 90 days also pointed to better durability. Utah’s transportation department paid for the work.",
+  "matters": "Fly ash is getting harder to find in many places. Glass is collected nearly everywhere, so a local supply that reacts with cement could help producers use less of it.",
+  "unknown": "The poster shows charts without exact values, and it isn’t a full peer-reviewed paper. More durability tests are under way. Eleven hours of grinding also takes energy, which it doesn’t count.",
+  "watch": "The full report to the Utah Department of Transportation.",
+  "sources": [
+   {
+    "publisher": "Utah State University",
+    "title": "Utah’s Waste Glass Makes Concrete Stronger and Improves Durability",
+    "url": "https://digitalcommons.usu.edu/roch/215/",
+    "kind": "university",
+    "published": "2026-02-26",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-012",
+  "slug": "mccall-you-haul-concrete-plan",
+  "place": {
+   "name": "McCall, Idaho",
+   "lat": 44.91,
+   "lon": -116.1
+  },
+  "title": "McCall weighs a pick-up concrete plant for small jobs",
+  "summary": "You Haul Concrete would fill mixing trailers that customers tow to the job, in loads of up to 3 yards.",
+  "early": {
+   "from": "Valley Lookout, a McCall newsroom",
+   "confirming": "what the city’s planning commission decided after its June meeting"
+  },
+  "desk": "readymix",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-06-10",
+  "happened": "You Haul Concrete asked McCall, Idaho, for permission to open a seasonal plant on Industrial Loop, Valley Lookout reported in June. Customers would tow away 1.75 to 3 cubic yards in a mixing trailer, for patios, sidewalks and fence posts. The company runs a similar site in Ontario, Oregon. The planning commission made no decision at that meeting. It asked for more detail on the water used to rinse trailers, and for landscaping along the street.",
+  "matters": "One local contractor told the commission that the county has just two concrete plants. Small loads are hard to get in mountain towns, and a tow-it-yourself plant is one answer.",
+  "unknown": "The commission was due to take the plan up again on July 7. We haven’t found a record of the result.",
+  "watch": "The applicant hoped to open by spring 2027.",
+  "sources": [
+   {
+    "publisher": "Valley Lookout",
+    "title": "McCall hears plan for small-batch concrete business",
+    "url": "https://valleylookout.com/2026/06/10/mccall-hears-plan-for-small-batch-concrete-business",
+    "kind": "reporting",
+    "published": "2026-06-10",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-013",
+  "slug": "amrize-columbus-cement-terminal",
+  "place": {
+   "name": "Columbus, Ohio",
+   "lat": 39.96,
+   "lon": -83.0
+  },
+  "title": "Amrize starts work on a 350,000-ton cement terminal in Columbus, Ohio",
+  "summary": "The terminal is due to start up in 2027, as the maker positions itself for factory, hospital and housing work.",
+  "desk": "cement",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-16",
+  "happened": "Amrize has broken ground on a cement terminal in Columbus, Ohio, International Cement Review reports. It is due to open in 2027 and can handle up to 350,000 tons a year, according to Concrete Products. The company says it will supply cement marketed as made in America. It later plans to add other cementitious materials through a rail-served terminal it already has in the city.",
+  "matters": "A terminal doesn’t make cement. It stores it close to ready-mix plants, which shortens truck trips and steadies supply. Room for other cementitious materials also makes lower-cement mixes easier to order.",
+  "unknown": "The report doesn’t give the cost, the opening month, or which of its plants will supply the terminal.",
+  "watch": "Which materials arrive besides cement, and when.",
+  "sources": [
+   {
+    "publisher": "Concrete Products",
+    "title": "Amrize proceeds with major Ohio capital city terminal",
+    "url": "https://concreteproducts.com/index.php/2026/12/16/amrize-proceeds-with-major-ohio-capital-city-terminal",
+    "kind": "reporting",
+    "published": "2026-12-16",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "International Cement Review",
+    "title": "Amrize breaks ground on Ohio cement terminal",
+    "url": "https://www.cemnet.com/News/story/182642/amrize-breaks-ground-on-ohio-cement-terminal",
+    "kind": "reporting",
+    "published": "2026-12-17",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-014",
+  "slug": "oregon-state-plankton-cement",
+  "place": {
+   "name": "Corvallis, Oregon",
+   "lat": 44.56,
+   "lon": -123.28
+  },
+  "map": [
+   "ov-d3c29bd6bc6e"
+  ],
+  "title": "Oregon State engineer wants ocean plankton to grow cement",
+  "summary": "A $50,000 grant will help move the seawater idea from concept toward the lab. Seawalls are the first target.",
+  "desk": "research",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-03-25",
+  "happened": "Greg Rorrer, a chemical engineering professor at Oregon State University, is working on a cement grown by coccolithophores. These single-celled plankton build shells of calcium carbonate from sunlight, seawater minerals and dissolved carbon dioxide. Boomerang, a software company, gave the project $50,000 in December 2025, which will help pay for a graduate student, the university says.",
+  "matters": "Making ordinary cement releases carbon dioxide from limestone. This idea runs the other way, taking carbon in as the material forms. It could suit large, slow marine work such as seawalls.",
+  "unknown": "This is an early concept. The university reports no strength or durability results, and says the process is slow and would need to be guided into shape to scale up.",
+  "watch": "First lab samples with measured strength.",
+  "sources": [
+   {
+    "publisher": "Oregon State University",
+    "title": "Growing cement from seawater",
+    "url": "https://engineering.oregonstate.edu/all-stories/growing-cement-seawater",
+    "kind": "university",
+    "published": "2026-03-25",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-015",
+  "slug": "homestake-pass-precast-rest-area",
+  "place": {
+   "name": "Homestake Pass, Montana",
+   "lat": 45.92,
+   "lon": -112.41
+  },
+  "title": "Six precast buildings take on winter at a 6,393-foot Montana rest stop",
+  "summary": "Cast indoors in Kalispell through the cold months, then trucked 250 miles to Interstate 90.",
+  "desk": "readymix",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-07-20",
+  "happened": "Glacier Precast Concrete made six buildings for the Montana Department of Transportation’s rest area at Homestake Pass, on Interstate 90 east of Butte. Four hold restrooms and two hold utilities. The company cast and cured them indoors in Kalispell over the winter, then hauled them more than 250 miles on six trucks. It says the job finished on time and under budget.",
+  "matters": "High-country sites have short seasons for placing concrete. Casting indoors lets the concrete cure in steady warmth while the site is under snow, and leaves only the setting for spring.",
+  "unknown": "The company gives no mix design, strength or price, and the on-budget claim is its own.",
+  "watch": "How the concrete holds up to freezing and thawing at 6,393 feet.",
+  "sources": [
+   {
+    "publisher": "Glacier Precast Concrete",
+    "title": "Mountain built for the Continental Divide: six precast concrete buildings for Homestake Pass",
+    "url": "https://glacierprecast.com/precast-concrete-buildings-homestake-pass",
+    "kind": "company",
+    "published": "2026-07-20",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
+  "id": "ON-2027-016",
+  "slug": "oregon-excellence-in-concrete-2026",
+  "place": {
+   "name": "Bend, Oregon",
+   "lat": 44.06,
+   "lon": -121.31
+  },
+  "title": "A Bend flyover and a wildlife underpass win Oregon concrete awards",
+  "summary": "Eight projects took 2026 honors, from a 1920s staircase to a main street rebuilt in concrete.",
+  "desk": "people",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-05-13",
+  "happened": "Oregon’s concrete groups named eight winners in the 2026 Excellence in Concrete awards. The bridge award went to the flyover at US 97 and US 20 in Bend, with concrete by Marcum and Sons and ready-mix from Knife River. Others include a wildlife underpass on Highway 30 in Portland, the rebuilt Inlow Hall staircase at Eastern Oregon University and Cottage Grove’s main street. Jim Lang of LaRusso Concrete received the lifetime achievement award after more than 40 years in the trade.",
+  "matters": "The list credits the concrete contractor, finisher and ready-mix supplier beside the designer. That gives owners a way to find crews who have done this kind of work.",
+  "unknown": "The announcement doesn’t give the mixes, or how entries were scored for sustainability.",
+  "watch": "The next awards are set for May 7, 2027.",
+  "sources": [
+   {
+    "publisher": "Oregon Concrete & Aggregate Producers Association",
+    "title": "2026 Excellence in Concrete award winners",
+    "url": "https://ocapa.net/events/excellence-in-concrete",
+    "kind": "association",
+    "published": null,
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Daily Journal of Commerce",
+    "title": "Oregon organizations recognize excellence in concrete work",
+    "url": "https://djcoregon.com/news/2026/05/13/oregon-concrete-awards-top-projects-lifetime-achievement",
+    "kind": "reporting",
+    "published": "2026-05-13",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T17:22:04-08:00"
+  },
+  "published": "2026-12-31T17:25:00-08:00"
+ },
+ {
   "id": "ON-2027-001",
   "place": {
    "name": "Seattle",
@@ -49,7 +538,10 @@
    "by": "Kevin",
    "at": "2026-12-31T16:53:27-08:00"
   },
-  "published": "2026-12-31T17:05:00-08:00"
+  "published": "2026-12-31T17:05:00-08:00",
+  "map": [
+   "ov-060b55ccdbaf"
+  ]
  },
  {
   "id": "ON-2027-002",
@@ -108,7 +600,10 @@
    "by": "Kevin",
    "at": "2026-12-31T16:53:27-08:00"
   },
-  "published": "2026-12-31T17:05:00-08:00"
+  "published": "2026-12-31T17:05:00-08:00",
+  "map": [
+   "ov-5cfb2495fe49"
+  ]
  },
  {
   "id": "ON-2027-003",
@@ -384,7 +879,6 @@
  },
  {
   "id": "ON-2026-004",
-  "short": "Coal ash use is up",
   "slug": "coal-ash-concrete-use-2025",
   "title": "Concrete used nearly 9 percent more coal ash in 2025",
   "summary": "The American Coal Ash Association counts 16.3 million tons in concrete, while the overall recycling rate slipped to 69 percent.",
@@ -450,7 +944,13 @@
     "change": "from 15M in 2024",
     "way": "up"
    }
-  ]
+  ],
+  "place": {
+   "name": "Sandy, Utah",
+   "lat": 40.58,
+   "lon": -111.9,
+   "hq": "American Coal Ash Association"
+  }
  },
  {
   "id": "ON-2026-005",
@@ -519,7 +1019,6 @@
  },
  {
   "id": "ON-2026-006",
-  "short": "Oregon pozzolan sale",
   "slug": "oregon-pozzolan-ash-grove-sale",
   "title": "Ash Grove agrees to sell its rights to an Oregon pozzolan deposit",
   "summary": "Progressive Planet would pay $4.3 million for DE-Source, and Ash Grove would keep first refusal on material for cement and concrete.",
@@ -562,7 +1061,13 @@
     "label": "Oregon pozzolan rights, agreed price",
     "value": "$4.3 million"
    }
-  ]
+  ],
+  "place": {
+   "name": "Overland Park, Kansas",
+   "lat": 38.93,
+   "lon": -94.72,
+   "hq": "Ash Grove Cement"
+  }
  },
  {
   "id": "ON-2026-007",
@@ -638,7 +1143,6 @@
  },
  {
   "id": "ON-2026-008",
-  "short": "Cement shipments are up",
   "slug": "us-cement-shipments-august-2026",
   "title": "U.S. cement shipments are up 4.3 percent for the year through August",
   "summary": "USGS estimates 69.6 million metric tons shipped in eight months. Nearly all blended cement was portland-limestone.",
@@ -691,7 +1195,13 @@
     "label": "Type IL share of blended cement",
     "value": "94%"
    }
-  ]
+  ],
+  "place": {
+   "name": "Reston, Virginia",
+   "lat": 38.95,
+   "lon": -77.37,
+   "hq": "U.S. Geological Survey"
+  }
  },
  {
   "id": "ON-2026-009",
