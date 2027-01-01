@@ -57,20 +57,25 @@ function run(){cancelAnimationFrame(raf);raf=0;if(!active())return;const m=reduc
  if(m&&capOn!==-2){capOn=-2;capT.textContent='Still image: the site is set up before the first truck arrives'}}
 function layout(){if(!stage)return;const a=tourBox.clientWidth,b=tourBox.clientHeight,c=stageBox.clientWidth,d=stageBox.clientHeight;tour.size(a,b,384);stage.size(c,d,wide.matches?clamp(d*410/(c-dock.offsetWidth-40),440,640):384);
  els.forEach((e,i)=>{const home=wide.matches?dock:steps[i].querySelector('.g-slot');if(e.parentElement!==home)home.append(e);e.classList.toggle('show',!wide.matches||i===act)});cam=null;if(!raf)frame()}
-function choose(i){if(i===act)return;act=i;since=clock;els.forEach((e,k)=>e.classList.toggle('show',!wide.matches||k===act));steps.forEach((s,k)=>s.classList.toggle('on',k===act));sN.textContent=`Step ${act+1} of ${S.N}`;if(!raf)frame()}
-let due=0;function onScroll(){if(due||!stage||!active())return;due=requestAnimationFrame(()=>{due=0;const line=wide.matches?innerHeight*.5:stageBox.getBoundingClientRect().bottom+(innerHeight-stageBox.getBoundingClientRect().bottom)*.45;let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)k=i});choose(k)})}
+function choose(i){if(i===act)return;act=i;since=clock;els.forEach((e,k)=>e.classList.toggle('show',!wide.matches||k===act));steps.forEach((s,k)=>s.classList.toggle('on',k===act));sN.textContent=`Step ${act+1} of ${S.N}`;turn();if(!raf)frame()}
+/* on a narrow screen one step shows at a time, with Back and Next; on a wide one the phone stays beside the steps as they scroll */
+const pager=$('.g-nav'),[back,next]=pager.querySelectorAll('button');
+function turn(){pager.hidden=wide.matches;page.classList.toggle('g-one',!wide.matches);back.disabled=!act;next.disabled=act===S.N-1;pager.querySelector('p').textContent=`Step ${act+1} of ${S.N}`;chips.forEach((b,k)=>{if(!wide.matches&&k===act)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+const go=i=>{choose(i);const h=steps[i].querySelector('h3');(wide.matches?steps[i]:stageBox).scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'});h.focus({preventScroll:true})};
+const named=()=>{const i=steps.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&!wide.matches){choose(i);stageBox.scrollIntoView({block:'start'})}};
+let due=0;function onScroll(){if(due||!stage||!active()||!wide.matches)return;due=requestAnimationFrame(()=>{due=0;const line=wide.matches?innerHeight*.5:stageBox.getBoundingClientRect().bottom+(innerHeight-stageBox.getBoundingClientRect().bottom)*.45;let k=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)k=i});choose(k)})}
 
 /* ---------- start when the page is first opened ---------- */
 function start(){if(stage||!active())return;tour=S.mount($('#gTourSvg'),{tags:true,fx:'tour'});stage=S.mount($('#gStageSvg'));page.classList.add('g-live');steps[0].classList.add('on');
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===tourBox)seenT=e.isIntersecting;else seenS=e.isIntersecting});run()});io.observe(tourBox);io.observe(stageBox);
  const ip=new IntersectionObserver(es=>{es.forEach(e=>{const i=els.indexOf(e.target);if(e.isIntersecting)visible.add(i);else{visible.delete(i);els[i]._t0=null}});if(!wide.matches)run()},{threshold:.35});els.forEach(e=>ip.observe(e));
  new ResizeObserver(layout).observe(stageBox);new ResizeObserver(layout).observe(tourBox);
- addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',run);reduce.addEventListener('change',()=>{capOn=-1;run()});wide.addEventListener('change',()=>{layout();run();onScroll()});
+ addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',run);reduce.addEventListener('change',()=>{capOn=-1;run()});wide.addEventListener('change',()=>{turn();layout();run();onScroll()});
  pbs.forEach(b=>b.addEventListener('click',()=>{held=!held;run()}));
  const nav=document.querySelector('.nav');if(nav)new ResizeObserver(()=>page.style.setProperty('--navh',nav.getBoundingClientRect().height+'px')).observe(nav);
- layout();run();onScroll()}
+ turn();layout();run();onScroll();named()}
 /* the numbered buttons go to the step itself; the address stays on this page */
-chips.forEach((b,i)=>b.addEventListener('click',()=>{const h=steps[i].querySelector('h3');steps[i].scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'});h.focus({preventScroll:true})}));
+chips.forEach((b,i)=>b.addEventListener('click',()=>go(i)));back.addEventListener('click',()=>go(act-1));next.addEventListener('click',()=>go(act+1));addEventListener('hashchange',named);
 start();run();
 window.__obGuide={set(t,i){held=true;cancelAnimationFrame(raf);raf=0;clock=t;since=0;if(i!=null)choose(i),since=0;cam=null;run()},get act(){return act}};
 })();

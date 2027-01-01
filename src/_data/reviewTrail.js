@@ -1,4 +1,4 @@
-/* The figures a visitor can follow under "How research is reviewed" on /partners/#review (src/_includes/review-trail.html).
+/* The figures a visitor can follow under "How a number earns its place" on /research/#follow (src/_includes/review-trail.html).
    Nothing is written here that the records don't say: every value, source, note, date and reason is taken from src/js/data.js, and
    each quoted sentence is looked up there. If a record changes or goes, the build stops and names what to update. */
 const fs = require('fs');

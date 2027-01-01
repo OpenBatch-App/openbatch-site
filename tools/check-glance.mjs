@@ -35,7 +35,9 @@ async function page(b, o) {
   const c = await b.newContext({ viewport: { width: o.w, height: 900 }, javaScriptEnabled: o.js !== false, reducedMotion: o.rm || 'no-preference', colorScheme: o.dark ? 'dark' : 'light' });
   if (o.js !== false) await c.addInitScript(() => { try { sessionStorage.obOpening = 1 } catch (e) { } });
   const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(base + '/', { waitUntil: 'load' }); return { c, p, errs };
+  await p.goto(base + '/', { waitUntil: 'load' });
+  // the other results sit in a fold, so open it the way a visitor does; this also works without JavaScript
+  await p.click('.gl-more>summary'); return { c, p, errs };
 }
 const dataCheck = async (p, tag) => {
   const got = await p.evaluate(() => [...document.querySelectorAll('#homeKpis [aria-describedby]')].map(b => {
@@ -92,7 +94,7 @@ await (async () => {
   }
   // 3. keyboard: Tab reaches every link in the section in document order, with a visible focus ring
   for (const w of [1440, 390]) {
-    const { c, p } = await page(b, { w }); const want = await p.evaluate(() => [...document.querySelectorAll('#homeKpis a, #homeKpis ~ .cta a, #homeKpis ~ .cta button')].map(a => a.textContent.trim()));
+    const { c, p } = await page(b, { w }); const want = await p.evaluate(() => [...document.querySelectorAll('#homeKpis :is(a, summary), #homeKpis ~ .cta a, #homeKpis ~ .cta button')].map(a => a.textContent.trim()));
     await p.focus('#projects .proj a, #projects a'); const seen = [];
     for (let i = 0; i < 60 && seen.length < want.length; i++) {
       await p.keyboard.press('Tab');

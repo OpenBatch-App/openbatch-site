@@ -4,7 +4,7 @@ section: "field"
 title: "Sulfated Slag Cement Pavement: Point Edwards Field Results"
 description: "Field results from sulfated slag cement pavement placed October 2, 2026 in Woodway, Washington: strength, shrinkage, working time and open questions."
 image: "/img/pe-completed.jpg"
-scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js", "home-scene/motion.js", "field-photos/job.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "explain-scene/scene.js", "home-scene/scene.js", "learn-scene/scene.js", "cold-scene/scene.js", "home-scene/motion.js", "field-photos/job.js", "page-parts/vendor/scrollama.min.js", "page-parts/story.js", "page-parts/pick.js"]
 ---
 <section class="hero" aria-labelledby="h-field">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
@@ -20,7 +20,7 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
  </div></div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/field/#film">Watch the pour</a><a href="/field/#learned">What we learned</a><a href="/field/#record">Phase I record</a><a href="/field/#specimens">Fiber-free specimens</a><a href="/field/#worktime">Working time</a><a href="/field/#onthejob">On the job</a><a href="/field/#monitoring">Monitoring</a><a href="/field/#carbon">Carbon</a><a href="/field/#phase2">Phase II</a></div></nav>
+<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="/field/#film">Watch the pour</a><a href="/field/#onthejob">On the job</a><a href="/field/#learned">What we learned</a><a href="/field/#results">Results</a><a href="/field/#phase2">Phase II</a></div></nav>
 <section class="band film-band" id="film" aria-labelledby="h-fl">
  <div class="in">
   <div class="head"><h2 id="h-fl">Watch the pour</h2><p class="lede">Could this crew finish sulfated slag cement concrete with familiar tools? See Phase I in 75 seconds.</p></div>
@@ -38,9 +38,30 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
  </div>
 </section>
 
+<section class="band" id="onthejob" style="background:var(--sf2)" aria-labelledby="h-ph">
+ <div class="in">
+  <div class="head"><h2 id="h-ph">On the job</h2><p class="lede">Follow the pour from the mobile plant to the finished slab. Times are the crew’s, counted from the start of placement.</p></div>
+  {# field-photos/job.js moves these a little: data-depth has a depth map in field-photos/depth/, data-loop has a short silent clip in media/loops/ #}
+  <div class="story" data-job data-story>
+   <div class="st-stage" hidden></div>
+   <ol>
+   <li><figure class="photo" data-depth=".5"><img src="/img/pe-blendplant.jpg" alt="A lift holds a white supersack of material over the BlendPlants mobile plant, which discharges into a tracked buggy" loading="lazy" width="1600" height="1205" style="object-position:62% 30%"><figcaption></figcaption></figure><div><b class="st-n">1</b><h3>Mixed beside the pour</h3><p>Bulk sacks fed a mobile plant, which added the water on site.</p></div></li>
+   <li><figure class="photo" data-loop="/media/loops/pe-tipping.mp4"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" loading="lazy" width="1100" height="588"><i class="ob-mark" aria-hidden="true"></i><figcaption></figcaption></figure><div><b class="st-n">2</b><h3>A buggy tips its load</h3><p>Tracked buggies carried the concrete from the plant to the leading edge.</p></div></li>
+   <li><figure class="photo" data-depth=".5"><img src="/img/pe-screeding.jpg" alt="Crew screeding and edging the fresh pavement" loading="lazy" width="1333" height="1000" style="object-position:50% 60%"><figcaption></figcaption></figure><div><b class="st-n">3</b><h3>Screeding and edging</h3><p>The crew reported the first screeding pass by 0:15 after placement began, and the second by 1:00.</p></div></li>
+   <li><figure class="photo" data-depth=".45"><img src="/img/pe-jointing.jpg" alt="A mason in a hard hat works a long-handled tool across the fresh slab, along a straightedge" loading="lazy" width="1080" height="930" style="object-position:40% 60%"><figcaption></figcaption></figure><div><b class="st-n">4</b><h3>Working a joint</h3><p>A mason runs a long-handled tool along a straightedge. The crew reported floating from about 1:30 to 2:00, and edging at 2:15.</p></div></li>
+   <li><figure class="photo" data-depth=".45"><img src="/img/pe-finishing.jpg" alt="The finished slab runs back between a hedge and bulk sacks toward the mobile plant, with a mason holding a long-handled tool at its edge" loading="lazy" width="1200" height="900" style="object-position:60% 50%"><figcaption></figcaption></figure><div><b class="st-n">5</b><h3>The finished slab</h3><p>The crew reported broom finishing about 2½ hours after placement began. This view looks back to the plant.</p></div></li>
+   </ol>
+   <button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button>
+  </div>
+  <h3 style="margin:44px 0 14px">What the crew observed</h3>
+  <div class="reported" id="reportedObs"></div>
+  <p class="xs mut" style="margin-top:14px">Field observations reported by the project team, not ratings. Constructability scoring is proposed for Phase II.</p>
+ </div>
+</section>
+
 <section class="band" id="learned" aria-labelledby="h-learn">
  <div class="in">
-  <dl class="fkey"><div><dt>Phase I <span>Placed October 2, 2026</span></dt><dd>The sections from the record through <a href="/field/#carbon">carbon</a> cover this placement. An asterisk marks a figure we’re still checking.</dd></div><div><dt>Phase II <span>Planned</span></dt><dd>A cold-weather trial with ready-mix delivery. <a href="/field/#phase2">Read the plan</a>.</dd></div></dl>
+  <dl class="fkey"><div><dt>Phase I <span>Placed October 2, 2026</span></dt><dd>Everything under <a href="/field/#results">Look through the results</a> covers this placement. An asterisk marks a figure we’re still checking.</dd></div><div><dt>Phase II <span>Planned</span></dt><dd>A cold-weather trial with ready-mix delivery. <a href="/field/#phase2">Read the plan</a>.</dd></div></dl>
   <div class="eyebrow">Point Edwards Place · Phase I summary</div>
   <h2 id="h-learn" style="margin:8px 0 16px">What we learned</h2>
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
@@ -59,6 +80,18 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
  </div>
 </section>
 
+<section class="band pk-band" id="results" aria-labelledby="h-results">
+ <div class="in">
+  <div class="head"><h2 id="h-results">Look through the results</h2><p class="lede">Choose a part of the Phase I record. Lab results, crew reports and calculations stay separate.</p></div>
+  <nav class="pk pk5" data-pick aria-label="Choose part of the record">
+ <a href="/field/#record" data-show="record"><span>Full record</span><b>Every result and its source</b></a>
+ <a href="/field/#specimens" data-show="specimens"><span>Laboratory</span><b>Strength and shrinkage</b></a>
+ <a href="/field/#worktime" data-show="worktime"><span>Crew’s clock</span><b>Working time</b></a>
+ <a href="/field/#monitoring" data-show="monitoring"><span>Proposed</span><b>Monitoring the pavement</b></a>
+ <a href="/field/#carbon" data-show="carbon"><span>Under review</span><b>Carbon accounting</b></a>
+</nav>
+ </div>
+</section>
 <section class="band" id="record" aria-labelledby="h-rec">
  <div class="in">
   <div class="head"><h2 id="h-rec">The Phase I record</h2><p class="lede">Lab results, field reports and calculations are labeled separately. When two sources disagree, we show both. Open a part to see each result with its evidence and source.</p></div>
@@ -83,24 +116,6 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
   <div class="head"><h2 id="h-win">How long the crew had to work it</h2><p class="lede">Elapsed times from the start of placement, as reported by the crew. Laboratory paste set is a different measurement on a different clock, so it is listed separately below.</p></div>
   <div class="panel"><div class="tl" id="timeline" role="img" aria-label="Crew-reported timeline from 0:00 to 3:00 after the start of placement: screeding within 1:00, visible bleeding until about 1:30, floating 1:30 to 2:00, edging at 2:15, broom finishing at about 2:30"></div></div>
   <details class="more"><summary>Laboratory paste set (Vicat), reported: initial 2:45, final 4:30 (h:mm)</summary><p class="sm mut">Standard setting time is counted from when water is added to the cement, not from the start of placement, so don’t line these times up with the crew’s. The laboratory record is still to be confirmed. Paste set is not the concrete’s set.</p></details>
- </div>
-</section>
-
-<section class="band" id="onthejob" style="background:var(--sf2)" aria-labelledby="h-ph">
- <div class="in">
-  <div class="head"><h2 id="h-ph">On the job</h2><p class="lede">The pour in order, from the mobile plant to the finished slab.</p></div>
-  {# field-photos/job.js moves these a little: data-depth has a depth map in field-photos/depth/, data-loop has a short silent clip in media/loops/ #}
-  <div class="jobg" data-job>
-   <figure class="photo" data-depth=".5"><img src="/img/pe-blendplant.jpg" alt="A lift holds a white supersack of material over the BlendPlants mobile plant, which discharges into a tracked buggy" loading="lazy" width="1600" height="1205" style="object-position:62% 30%"><figcaption><b>1</b> Mixed beside the pour</figcaption></figure>
-   <figure class="photo" data-loop="/media/loops/pe-tipping.mp4"><img src="/img/pe-tipping.jpg" alt="A tracked buggy tips fresh concrete between the forms while masons wait with shovels and rakes, with bulk sacks of sand along one side" loading="lazy" width="1100" height="588"><i class="ob-mark" aria-hidden="true"></i><figcaption><b>2</b> A buggy tips its load at the leading edge</figcaption></figure>
-   <figure class="photo" data-depth=".5"><img src="/img/pe-screeding.jpg" alt="Crew screeding and edging the fresh pavement" loading="lazy" width="1333" height="1000" style="object-position:50% 60%"><figcaption><b>3</b> Screeding and edging</figcaption></figure>
-   <figure class="photo" data-depth=".45"><img src="/img/pe-jointing.jpg" alt="A mason in a hard hat works a long-handled tool across the fresh slab, along a straightedge" loading="lazy" width="1080" height="930" style="object-position:40% 60%"><figcaption><b>4</b> Working a joint along a straightedge</figcaption></figure>
-   <figure class="photo" data-depth=".45"><img src="/img/pe-finishing.jpg" alt="The finished slab runs back between a hedge and bulk sacks toward the mobile plant, with a mason holding a long-handled tool at its edge" loading="lazy" width="1200" height="900" style="object-position:60% 50%"><figcaption><b>5</b> The finished slab, looking back to the plant</figcaption></figure>
-   <button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button>
-  </div>
-  <h3 style="margin:36px 0 14px">What the crew observed</h3>
-  <div class="reported" id="reportedObs"></div>
-  <p class="xs mut" style="margin-top:14px">Field observations reported by the project team, not ratings. Constructability scoring is proposed for Phase II.</p>
  </div>
 </section>
 
@@ -132,6 +147,9 @@ scripts: ["scene-kit/kit.js", "explain-scene/scene.js", "home-scene/scene.js", "
 <section class="band" id="phase2" aria-labelledby="h-p2">
  <div class="in">
   <div class="head"><div><div class="eyebrow">Phase II · planned, not results</div><h2 id="h-p2" style="margin-top:8px">Phase II: a planned cold-weather trial</h2></div><p class="lede">Phase I is the baseline. Phase II changes how the concrete is delivered and protected, measures each change, and keeps what worked. The criteria below are proposed and will be confirmed before they are published as definitive.</p></div>
+  <div class="p2-cold"><div><h3>Help test concrete in cold weather</h3><p>Fresh concrete has to be kept from freezing while it gains strength. Crews can cover it with insulated blankets.</p><p><b>Looking for</b> crews, concrete producers, contractors, engineers, owners, testing laboratories, material suppliers and researchers.</p><div class="cta"><a class="btn dark" href="/get-involved/?for=phase2#join">Join Phase II</a></div></div>
+   <figure class="cw-fig" id="coldScene" hidden><div class="cw-view"><svg role="img" aria-label="Animated illustration of masons working in the cold. One floats fresh concrete while their breath shows in the air. Two unroll an insulated blanket over the slab. Snow then falls on the covered slab as they warm their hands." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button><i class="ob-mark" aria-hidden="true"></i></div>
+   <figcaption><span class="cw-line">Curing under protection</span><small>Phase II is planned.</small></figcaption></figure></div>
   <p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p>
   <div class="phase2">
    <div class="panel"><h3>Laboratory curing trials</h3><ul><li>50°F</li><li>60°F</li><li>70°F</li></ul><p class="sm mut">Practical cold-weather cure and strength curves.</p></div>
