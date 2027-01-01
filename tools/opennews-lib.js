@@ -8,12 +8,14 @@ const KINDS = { official: 'Official record', research: 'Research report', compan
 /* what a filing is, in the words a reader sees. Only a granted patent may say so */
 const FILINGS = { patent: 'Patent granted', application: 'Patent application, not granted', trademark: 'Trademark application, not registered', challenge: 'Challenge to a granted patent, not decided', settlement: 'Proposed settlement, not yet approved by the court' };
 const FILING_DAYS = { filed: 'Filed', published: 'Published', granted: 'Granted' };
-const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'early', 'confirmed', 'related', 'disclosure', 'filing', 'outlook', 'approved', 'published', 'updated', 'corrections', 'terms'];
+const UPDATES = { update: 'OpenBatch update', correction: 'OpenBatch correction' };
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'early', 'confirmed', 'related', 'disclosure', 'filing', 'outlook', 'approved', 'published', 'updates', 'terms'];
 const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
 const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
 const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
 const isTime = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(s) && !isNaN(new Date(s));
 const day = s => s.length === 7 ? new Date(s + '-15T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' }) : new Date(s.length === 10 ? s + 'T12:00Z' : s).toLocaleDateString('en-US', { timeZone: s.length === 10 ? 'UTC' : 'America/Los_Angeles', month: 'long', day: 'numeric', year: 'numeric' });
+const clock = s => `${day(s)}, ${new Date(s).toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' })} Pacific time`;
 /* a headline as HTML, with words like "ready-mix" and "222-foot" kept on one line */
 const headline = s => s.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`).replace(/ready-mix|low(?:er)?-carbon|[\d,]+-(?:ton|foot)/gi, '<span class="keep">$&</span>');
 /* a story counts as breaking for four hours from the time its source announced it */
@@ -92,20 +94,25 @@ function problems(list, { drafts = false, now = new Date(), places = {} } = {}) 
     if (a.confirmed !== undefined && (!isDay(a.confirmed) || new Date(a.confirmed) > now)) say('needs the day it was confirmed');
     for (const id of [].concat(a.map || [])) if (!Object.hasOwn(places, id)) say(`names a project that isn't on OpenMap: ${id}`);
     termProblems(a, KNOWN).forEach(say);
-    for (const c of a.corrections || []) if (!isDay(c.date) || !c.what) say('has a correction without a date or what changed');
     if (drafts) continue;
     if (!a.approved?.by || !isTime(a.approved?.at)) say('has not been approved by a named person');
     if (!isTime(a.published)) say('needs the time OpenNews published it');
     else if (isTime(a.approved?.at) && new Date(a.published) < new Date(a.approved.at)) say('was published before it was approved');
-    if (a.updated && (!isTime(a.updated) || new Date(a.updated) < new Date(a.published))) say('was updated before it was published');
+    /* every change to a published story carries a note with its time, so readers see what OpenBatch changed and when */
+    if (a.updates !== undefined && !(Array.isArray(a.updates) && a.updates.length)) say('has an empty "updates" list. Leave it out instead');
+    for (const u of Array.isArray(a.updates) ? a.updates : []) {
+      if (!UPDATES[u.kind] || !u.what?.trim?.() || Object.keys(u).some(k => !['at', 'kind', 'what'].includes(k))) say('has an update note without a kind ("update" or "correction") and what changed');
+      if (!isTime(u.at) || new Date(u.at) < new Date(a.published) || new Date(u.at) > now) say('has an update note without its real time, after publication');
+    }
   }
   return bad;
 }
 
 function view(list, { drafts = false, now = new Date(), places = {} } = {}) {
+  const notes = a => [...a.updates || []].sort((x, y) => new Date(y.at) - new Date(x.at)).map(u => ({ ...u, name: UPDATES[u.kind], when: clock(u.at) })); /* newest first */
   const all = list.map(a => ({
-    ...a, headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, spot: `${a.place?.hq ? 'Headquarters: ' : ''}${a.place?.name}`, confirmedDay: a.confirmed ? day(a.confirmed) : '', places: (a.map || []).map(id => ({ name: places[id], url: `/map/#${id}` })), deskName: DESKS[a.desk], filingRows: a.filing ? [['Status', FILINGS[a.filing.kind]], ['Record', a.filing.number], [a.filing.kind === 'patent' ? 'Owner' : 'Filed by', a.filing.owner], ...Object.entries(FILING_DAYS).filter(([k]) => a.filing[k]).map(([k, n]) => [n, day(a.filing[k])])] : [], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
-    publishedDay: a.published ? day(a.published) : '', updatedDay: a.updated ? day(a.updated) : '', rssDate: a.published ? new Date(a.published).toUTCString() : '',
+    ...a, updates: notes(a), updated: notes(a)[0]?.at || '', headline: headline(a.title), url: `/opennews/${a.slug}/`, share: `/opennews/share/${a.slug}.png`, draft: drafts, spot: `${a.place?.hq ? 'Headquarters: ' : ''}${a.place?.name}`, confirmedDay: a.confirmed ? day(a.confirmed) : '', places: (a.map || []).map(id => ({ name: places[id], url: `/map/#${id}` })), deskName: DESKS[a.desk], filingRows: a.filing ? [['Status', FILINGS[a.filing.kind]], ['Record', a.filing.number], [a.filing.kind === 'patent' ? 'Owner' : 'Filed by', a.filing.owner], ...Object.entries(FILING_DAYS).filter(([k]) => a.filing[k]).map(([k, n]) => [n, day(a.filing[k])])] : [], regionNames: a.regions.map(r => REGIONS[r]), day: day(a.date), label: KINDS[a.sources[0].kind], from: a.sources[0].publisher,
+    publishedDay: a.published ? day(a.published) : '', updatedDay: a.updates?.length ? day(notes(a)[0].at) : '', rssDate: a.published ? new Date(a.published).toUTCString() : '',
     sources: a.sources.map(s => ({ ...s, kindName: KINDS[s.kind], day: s.published ? day(s.published) : 'No date given', checkedDay: day(s.checked) }))
   })).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
   const used = (names, has) => Object.entries(names).filter(([k]) => all.some(a => has(a, k)));
@@ -114,7 +121,7 @@ function view(list, { drafts = false, now = new Date(), places = {} } = {}) {
   /* the ticker leaves out early news: its figures aren't confirmed */
   const tape = all.filter(a => !a.early).flatMap(a => (a.tape || []).map(t => ({ ...t, url: a.url }))).slice(0, 12);
   const globe = all.slice(0, 40); /* the newest stories for the globe */
-  return { all, breaking, tape, globe, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), corrected: all.filter(a => a.corrections?.length) };
+  return { all, breaking, tape, globe, lead: top[0] || null, front: top.slice(1, 4), drafts, desks: used(DESKS, (a, k) => a.desk === k), regions: used(REGIONS, (a, k) => a.regions.includes(k)), updated: all.flatMap(a => a.updates.map(u => ({ ...u, title: a.title, url: a.url }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 12) };
 }
 /* what the map shows under a project: { project ID: [{ title, url }] } */
 function onMap(all) {

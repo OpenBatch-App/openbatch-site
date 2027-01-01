@@ -1142,8 +1142,8 @@
   "title": "McCall weighs a pick-up concrete plant for small jobs",
   "summary": "You Haul Concrete would fill mixing trailers that customers tow to the job, in loads of up to 3 yards.",
   "early": {
-   "from": "Valley Lookout, a McCall newsroom",
-   "confirming": "what the city’s planning commission decided after its June meeting"
+   "from": "Valley Lookout, a McCall newsroom, and the city’s own meeting minutes",
+   "confirming": "what the city’s planning commission decides"
   },
   "desk": "readymix",
   "regions": [
@@ -1152,7 +1152,7 @@
   "date": "2026-06-10",
   "happened": "You Haul Concrete asked McCall, Idaho, for permission to open a seasonal plant on Industrial Loop, Valley Lookout reported in June. Customers would tow away 1.75 to 3 cubic yards in a mixing trailer, for patios, sidewalks and fence posts. The company runs a similar site in Ontario, Oregon. The planning commission made no decision at that meeting. It asked for more detail on the water used to rinse trailers, and for landscaping along the street.",
   "matters": "One local contractor told the commission that the county has just two concrete plants. Small loads are hard to get in mountain towns, and a tow-it-yourself plant is one answer.",
-  "unknown": "The commission was due to take the plan up again on July 7. We haven’t found a record of the result.",
+  "unknown": "City minutes show the commission put the plan off twice in the summer at the applicant’s request, from July to August and then to September 1. We haven’t found a record of a decision.",
   "watch": "The applicant hoped to open by spring 2027.",
   "sources": [
    {
@@ -1162,13 +1162,28 @@
     "kind": "reporting",
     "published": "2026-06-10",
     "checked": "2026-12-31"
+   },
+   {
+    "publisher": "City of McCall",
+    "title": "City Council packet with planning commission minutes, June to August 2026",
+    "url": "https://www.mccall.id.us/AgendaCenter/ViewFile/Item/965?fileID=4919",
+    "kind": "official",
+    "published": "2026-09",
+    "checked": "2027-01-01"
    }
   ],
   "approved": {
    "by": "Kevin",
    "at": "2026-12-31T17:22:04-08:00"
   },
-  "published": "2026-12-31T17:25:00-08:00"
+  "published": "2026-12-31T17:25:00-08:00",
+  "updates": [
+   {
+    "at": "2027-01-01T09:39:00-08:00",
+    "kind": "update",
+    "what": "OpenBatch has updated this story with the city’s meeting minutes. The planning commission put the plan off twice at the applicant’s request, first to August and then to September 1, 2026. We haven’t found a record of a decision, so this stays early news."
+   }
+  ]
  },
  {
   "id": "ON-2027-013",
@@ -1213,7 +1228,13 @@
   },
   "published": "2026-12-31T17:25:00-08:00",
   "disclosure": "Amrize developed the cement technology used in OpenBatch’s Phase I pavement at Point Edwards Place.",
-  "updated": "2026-12-31T22:20:00-08:00"
+  "updates": [
+   {
+    "at": "2026-12-31T22:20:00-08:00",
+    "kind": "update",
+    "what": "OpenBatch added a note on its own connection to Amrize. The rest of the story is unchanged."
+   }
+  ]
  },
  {
   "id": "ON-2027-014",
