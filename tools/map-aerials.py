@@ -18,7 +18,7 @@ PHOTOS = 'https://planetarycomputer.microsoft.com/api/'
 HEIGHT = 'https://epqs.nationalmap.gov/v1/json?'
 SIZE = (720, 480)
 WIDE = {'exact': 360, 'approximate': 900}  # meters across the picture
-WIDER = {'Highway paving': 1500}
+WIDER = {'Highway paving': 1500, 'Industrial building': 700}
 
 
 def get(url, **q):
