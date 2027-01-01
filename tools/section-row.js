@@ -1,7 +1,8 @@
 /* The row of pills under the menu: every page in a section shows the section's other pages, with its own marked.
    Each section's row is its "row" in src/_data/menu.json. A page belongs to the row with the longest matching address,
-   so a record such as /research/questions/OB-RQ-004/ marks OpenQuestions. The home page, search and 404 have no row. */
-const menu = require('../src/_data/menu.json');
+   so a record such as /research/questions/OB-RQ-004/ marks OpenQuestions. The home page, search and 404 have no row.
+   Share stays at the right end of the row, outside the part that scrolls (share-kit/share.js). */
+const menu = require('../src/_data/menu.json'), { ICONS } = require('../share-kit/share.js');
 const esc = s => s.replace(/&/g, '&amp;');
 /* pages that sit under one in the row but have an address of their own */
 const UNDER = { '/site-reach/': '/widgets/' };
@@ -20,5 +21,5 @@ module.exports = (url, cls = 'rsub') => {
   const hit = find(UNDER[url] || url);
   if (!hit) return '';
   const links = hit.m.row.map(([name, to]) => `<a href="${to}"${to === hit.at ? ` aria-current="${to === url ? 'page' : 'true'}"` : ''}>${esc(name)}</a>`).join('');
-  return `<nav class="${cls}" aria-label="${esc(hit.m.name)} pages"><div class="in">${links}</div></nav>`;
+  return `<div class="${cls}"><nav class="in" aria-label="${esc(hit.m.name)} pages">${links}</nav><button class="shb" type="button" data-share aria-haspopup="dialog" aria-label="Share this page">${ICONS.share}<span>Share</span></button></div>`;
 };
