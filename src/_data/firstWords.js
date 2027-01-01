@@ -5,7 +5,7 @@
    ask   the practice question: a moment on the job with the word left out ("___"). Don't repeat "hear".
    not   two other words from this list that a new person could pick by mistake. Each must be wrong in "ask".
    say   other names for the same thing.
-   slug  the word's address in OpenTerms, when it has one. The picture is onboarding/words/<id>.jpg, drawn by tools/onboarding-words.mjs.
+   slug  the word's address in OpenTerms, when it has one. The picture is onboarding/words/<id>.jpg, made with Nano Banana 3 (Google, through ElevenLabs); see "First Words" in README.md.
    Safety wording follows the sources listed with the lessons; don't loosen it. */
 const { lessons } = require('./onboarding.js');
 const terms = new Set(require('./openTerms.json').map(t => t.slug)), paged = new Set(require('./openTermsPilot.json').map(t => t.slug));

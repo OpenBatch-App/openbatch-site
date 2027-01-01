@@ -31,7 +31,7 @@ scripts: ["page-parts/pick.js", "onboarding/course.js", "onboarding/words.js"]
   <div class="head"><h2 id="h-ow-{{ s.id }}">{{ s.name }}</h2><p class="lede">{{ s.lede }}</p></div>
   <div class="ow-grid">
 {%- for w in s.words %}
-   <article class="ow-w" id="{{ w.id }}"><img src="/onboarding/words/{{ w.id }}.jpg" width="720" height="450" alt="" loading="lazy">
+   <article class="ow-w" id="{{ w.id }}"><img src="/onboarding/words/{{ w.id }}.jpg" width="960" height="600" alt="" loading="lazy">
     <div><h3>{{ w.w }}</h3>{% if w.say %}<p class="ow-say">Also: {{ w.say }}</p>{% endif %}
     <p class="ow-d">{{ w.d }}</p><p>{{ w.why }}</p>
     <p class="ow-hear"><span>You might hear</span>“{{ w.hear }}”</p>
@@ -49,6 +49,7 @@ scripts: ["page-parts/pick.js", "onboarding/course.js", "onboarding/words.js"]
    <h2 id="h-ow-a">Take them to work</h2>
    <p>Print the list and keep it in your truck or lunch box. When someone uses a word that isn’t on it, write it down and ask. <a href="/terms/">OpenTerms</a> has thousands more.</p>
    <p>The safety words, such as silica and lockout, are in <a href="/onboarding/stay-safe/">lesson 3</a>. Learn those before you go on site.</p>
+   <p class="ow-say">The pictures were made with AI to show each word. They aren’t photographs of OpenBatch jobs.</p>
    <p class="btnrow"><button class="btn dark" type="button" id="owPrint" hidden>Print the thirty words</button><a class="btn line" href="/onboarding/">Go to the lessons</a></p>
   </div>
  </div>
