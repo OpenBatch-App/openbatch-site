@@ -3,7 +3,8 @@
 (() => {
   const box = document.getElementById('onGlobe'); if (!box || !window.IntersectionObserver) return;
   const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), list = document.getElementById('onPlaces'), items = [...list.children], ctl = box.querySelector('.on-turn'), hold = ctl.querySelector('[data-hold]'), count = ctl.querySelector('span');
-  const at = items.map(li => [+li.dataset.lon, +li.dataset.lat]), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const met = {}, at = items.map(li => { /* stories from one place sit side by side, so each has a dot to see and tap */
+    const k = li.dataset.lon + ',' + li.dataset.lat, n = met[k] = (met[k] ?? -1) + 1; return [+li.dataset.lon - n * 1.8, +li.dataset.lat] }), still = matchMedia('(prefers-reduced-motion: reduce)');
   let G, land, borders, grid, proj, path, W = 0, H = 0, i = 0, rot = at[0], play = !still.matches && items.length > 1, seen = false, over = false, raf = 0, timer = 0, drag = null;
   const load = () => Promise.all([new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/opennews/globe/geo.min.js'; s.onload = ok; s.onerror = no; document.head.append(s) }), fetch('/opennews/globe/world.json').then(r => { if (!r.ok) throw r.status; return r.json() })]).then(([, w]) => start(w)).catch(() => {}); /* the list stays if either file fails */
   function start(w) {

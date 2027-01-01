@@ -1,5 +1,846 @@
 [
  {
+  "id": "ON-2027-017",
+  "slug": "berkeley-plasma-cement-clinker",
+  "place": {
+   "name": "Berkeley, California",
+   "lat": 37.87,
+   "lon": -122.26
+  },
+  "title": "Berkeley and Stanford researchers make cement clinker in about 20 seconds",
+  "summary": "Heat from plasma replaces the kiln flame. So far the team has made only grams at a time.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-30",
+  "happened": "Researchers at UC Berkeley, Stanford and Berkeley Lab made clinker, the main ingredient of portland cement, in about 20 seconds. They used microwaves and carbon fiber to create a plasma at up to 2,400 °C. It worked with limestone and clay, and with old hardened cement paste made in the lab. Paste made from the new cement matched the strength of commercial cement, the university reports.",
+  "matters": "Kilns burn fuel, and limestone gives off carbon dioxide as it heats. The team estimates that recycled paste and renewable power together could cut emissions by about 90 percent. On today’s average U.S. grid, the estimate is about 40 percent of conventional cement’s emissions.",
+  "unknown": "The work has been done only in gram-size batches. The team estimates the cement would cost more than conventional cement at today’s power prices.",
+  "watch": "A reactor for batches up to 100 kilograms has been built. The team plans to make kilograms first, then work up to 100.",
+  "sources": [
+   {
+    "publisher": "UC Berkeley",
+    "title": "Researchers develop faster, more sustainable way to make cement",
+    "url": "https://vcresearch.berkeley.edu/news/researchers-develop-faster-more-sustainable-way-make-cement",
+    "kind": "university",
+    "published": "2026-11-30",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-018",
+  "slug": "rice-old-cement-second-life",
+  "place": {
+   "name": "Houston, Texas",
+   "lat": 29.72,
+   "lon": -95.4
+  },
+  "title": "Rice University gives old cement a second life with 60 seconds of heat",
+  "summary": "Flash heating made hardened cement paste reactive again. A startup is being explored.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-15",
+  "happened": "Rice University researchers used a burst of electric current to heat cement paste that had been hardened for more than a year. It reached 1,800 °C in 10 seconds, and a 60-second treatment made it reactive again. Mortar made with it was about as strong as mortar made with portland cement under the test conditions, the university says.",
+  "matters": "Sand and gravel can be recovered from old concrete, but the cement-rich leftovers often go to landfill. The team’s model shows 40 percent less energy, 60 percent less greenhouse gas and 35 percent lower cost than new cement.",
+  "unknown": "Those savings come from a model, not a working plant. Real demolition concrete also has to be separated from its sand and stone first.",
+  "watch": "Whether the startup goes ahead, and a test on paste recovered from a demolished structure. Research at Berkeley reported in November also turns old paste into new cement.",
+  "sources": [
+   {
+    "publisher": "Rice University",
+    "title": "Rice researchers give old cement a second life in 60 seconds",
+    "url": "https://news.rice.edu/news/2026/rice-researchers-give-old-cement-second-life-60-seconds",
+    "kind": "university",
+    "published": "2026-12-15",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-019",
+  "slug": "mit-fabric-mold-concrete-beam",
+  "place": {
+   "name": "Cambridge, Massachusetts",
+   "lat": 42.36,
+   "lon": -71.09
+  },
+  "title": "MIT casts a 10-foot beam in sewn fabric with one-third of the concrete",
+  "summary": "The curved beam also uses half the steel. Cost depends heavily on local wages.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-06",
+  "happened": "MIT researchers, working with Boston University, cast a 3-meter concrete beam, about 10 feet long, in a mold sewn from fabric. The shaped beam uses one-third of the concrete and half the steel of a standard one, MIT reports. Loaded to about 30 percent of its design load, it bent within about 2 percent of what the team’s model predicted.",
+  "matters": "A beam needs material only where the forces are, but curved forms are expensive to build. Fabric could make them cheap to ship and quick to set up. The team estimates savings of 10 to 20 percent in the Global South.",
+  "unknown": "The beam hasn’t been loaded to failure. In the Global North, where labor costs more, the team estimates it would cost 16 to 55 percent more than a standard beam.",
+  "watch": "The test to failure, and a precast or forming company willing to try the method.",
+  "sources": [
+   {
+    "publisher": "MIT News",
+    "title": "Fabric molds could bring material-saving concrete beams within reach",
+    "url": "https://news.mit.edu/2026/fabric-molds-could-bring-material-saving-concrete-beams-within-reach-1106",
+    "kind": "university",
+    "published": "2026-11-06",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-020",
+  "slug": "illinois-cement-particle-shape-microscope",
+  "place": {
+   "name": "Urbana, Illinois",
+   "lat": 40.11,
+   "lon": -88.23
+  },
+  "title": "Illinois measures cement particles with a $500 microscope",
+  "summary": "Particle shape helps explain why two cements that look alike on paper can flow differently.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-12",
+  "happened": "A University of Illinois lab showed that a $500 microscope can measure the size and shape of cement particles, a job usually done with laser equipment costing about $50,000. The lab combined the two into one number and linked it to how cement paste flows. It has shared about 7,200 images for others to use.",
+  "matters": "Water demand and flow decide how a mix pumps and finishes. A low-cost shape check could help a producer see why a new cement or blend behaves differently before it reaches a truck.",
+  "unknown": "The method is still done by hand, and it doesn’t account for chemistry, which also changes how cement flows.",
+  "watch": "Automation of the image step. The same lab has a spinout working on a five-minute test of how reactive a material is.",
+  "sources": [
+   {
+    "publisher": "University of Illinois",
+    "title": "Study links cement particle shape and construction costs",
+    "url": "https://news.illinois.edu/study-links-cement-particle-shape-and-construction-costs",
+    "kind": "university",
+    "published": "2026-11-12",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-021",
+  "slug": "missouri-st-underwater-concrete-printing",
+  "place": {
+   "name": "Rolla, Missouri",
+   "lat": 37.95,
+   "lon": -91.77
+  },
+  "title": "Missouri S&T and partners print high-strength concrete underwater",
+  "summary": "The federal goal is to fix and build ports using mostly sand, clay and seawater.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-07",
+  "happened": "Missouri University of Science and Technology has finished leading a project to 3D print concrete underwater, with test prints on its campus. The Defense Advanced Research Projects Agency wants a way to fix and build port structures using mainly sand, clay and ocean water. Purdue, Johns Hopkins, Clarkson and the company Sperra worked on it too.",
+  "matters": "Underwater work relies on prefabricated parts and a lot of transport. The team says printing could repair seawalls, build artificial reefs and protect cables near the shore.",
+  "unknown": "The university’s story doesn’t give strength results or the share of cement in the mix. Seawater also speeds up corrosion of ordinary steel reinforcement.",
+  "watch": "A follow-up project in open water, and any mix data the team publishes.",
+  "sources": [
+   {
+    "publisher": "Missouri S&T",
+    "title": "Missouri S&T-led team advances underwater 3D concrete printing",
+    "url": "https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing",
+    "kind": "university",
+    "published": "2026-12-07",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-022",
+  "slug": "wisconsin-steel-fiber-earthquake-walls",
+  "place": {
+   "name": "Madison, Wisconsin",
+   "lat": 43.07,
+   "lon": -89.41
+  },
+  "title": "Steel fibers help 16-foot test walls pass an earthquake benchmark",
+  "summary": "The University of Wisconsin-Madison walls drifted 3.5 percent, past the 3 percent benchmark.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-03",
+  "happened": "The University of Wisconsin-Madison tested four concrete walls reinforced with steel fibers, each 16 feet tall and 10 inches thick. They consistently reached 3.5 percent drift, the sideways movement a wall can take. The benchmark is 3 percent, tied to an earthquake expected about once in 2,500 years. Some of the mixes can be pumped at least 200 feet up.",
+  "matters": "Walls built for earthquakes carry a dense grid of steel bars. Fibers mixed into the concrete could take over part of that job and make the walls faster to build.",
+  "unknown": "The team spaced the crosswise bars farther apart in its walls, but the story doesn’t say by how much or what the fibers would cost.",
+  "watch": "Design rules. The American Concrete Institute and company partners supported the research.",
+  "sources": [
+   {
+    "publisher": "University of Wisconsin-Madison",
+    "title": "Tiny steel fibers help concrete high-rises stand up to earthquakes",
+    "url": "https://engineering.wisc.edu/news/tiny-steel-fibers-help-concrete-high-rises-stand-up-to-earthquakes",
+    "kind": "university",
+    "published": "2026-11-03",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-023",
+  "slug": "idaho-state-bridge-deck-overlays",
+  "place": {
+   "name": "Pocatello, Idaho",
+   "lat": 42.86,
+   "lon": -112.43
+  },
+  "title": "Idaho State starts a three-year test of bridge deck overlays",
+  "summary": "Ultra-high performance, latex and fiber concretes will be compared with Idaho’s current overlay.",
+  "desk": "campus",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-09-10",
+  "happened": "Idaho State University is leading a three-year study to help the Idaho Transportation Department protect its bridge decks. It will compare the state’s current overlay, polyester polymer concrete, with ultra-high performance concrete, latex-modified concrete and fiber-reinforced overlays. East Texas A&M, Boise State, Kennesaw State and the firm Marx & Arndt Engineering are partners. The department is paying $183,139.",
+  "matters": "The results will become a guide to which overlay suits which bridge, by location, traffic and climate. Suppliers and contractors in the Northwest will see which materials the state is weighing.",
+  "unknown": "The university hasn’t named the products to be tested or said how suppliers can offer one.",
+  "watch": "First results for bond, freezing and thawing, salt and traffic wear from the lab in Pocatello.",
+  "sources": [
+   {
+    "publisher": "Idaho State University",
+    "title": "Civil Engineering Leading Multi-University Study to Strengthen Idaho’s Bridges",
+    "url": "https://www.isu.edu/news/2026-fall/civil-engineering-leading-multi-university-study-to-strengthen-idahos-bridges.html",
+    "kind": "university",
+    "published": "2026-09-10",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-024",
+  "slug": "colorado-bacteria-concrete-crack-repair",
+  "place": {
+   "name": "Boulder, Colorado",
+   "lat": 40.01,
+   "lon": -105.27
+  },
+  "title": "Colorado team gets $1.2 million to repair cracks with bacteria-made fiber",
+  "summary": "The three-year federal award helps move a University of Colorado Boulder repair material toward sale.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-08-25",
+  "happened": "The University of Colorado Boulder reported a National Science Foundation award of $1,199,341 over three years for concrete crack repair. The material uses nanocellulose, a very fine fiber made by bacteria. The team says it can repair both cracks that are still moving and cracks that have stopped. A university startup, RipaLith, is taking it to market. The team will also put QR codes on city sidewalks that explain the science.",
+  "matters": "Small cracks let in water and salt, which lead to bigger repairs. A material that seals them early would interest cities, campuses and repair contractors.",
+  "unknown": "The announcement doesn’t give bond strength, cost or how long a repair lasts.",
+  "watch": "Results from real repairs, and any call for test sites.",
+  "sources": [
+   {
+    "publisher": "University of Colorado Boulder",
+    "title": "$1.2M National Science Foundation award backs self-healing concrete repair technology",
+    "url": "https://www.colorado.edu/venturepartners/2026/08/25/internal-news/12m-national-science-foundation-award-backs-self-healing-concrete-repair-technology",
+    "kind": "university",
+    "published": "2026-08-25",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-025",
+  "slug": "federal-cement-concrete-center-opens-lab",
+  "place": {
+   "name": "Golden, Colorado",
+   "lat": 39.74,
+   "lon": -105.17
+  },
+  "title": "New federal cement center plans to share its test kiln with industry",
+  "summary": "Companies will be able to test new cement and concrete at a larger scale than most labs allow.",
+  "desk": "research",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-18",
+  "happened": "Two national laboratories, NLR in Colorado and Oak Ridge in Tennessee, lead a new cement and concrete center called ACCENT, funded by the U.S. Department of Energy. NLR says it will give industry access to a pilot-scale cement kiln, durability testing and pilot-scale mixing at the two labs. NLR has also opened a cement and concrete laboratory in Golden, Colorado, with mixers, 3D printers and test space.",
+  "matters": "Trying a new cement takes equipment that few small companies own. Shared equipment could help a supplier get from a lab sample to a batch large enough for a producer to test. About 21 percent of U.S. cement is imported, the lab says.",
+  "unknown": "The announcement doesn’t give prices, waiting times or how projects are chosen.",
+  "watch": "How companies apply, and the first industry projects.",
+  "sources": [
+   {
+    "publisher": "NLR",
+    "title": "Cement and concrete center of excellence to lay foundation for “flour in world’s infrastructure cookie”",
+    "url": "https://www.nlr.gov/news/detail/program/2026/cement-and-concrete-center-of-excellence-to-lay-foundation-for-flour-in-worlds-infrastructure-cookie",
+    "kind": "official",
+    "published": "2026-11-18",
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-026",
+  "slug": "campus-concrete-classes-early-2027",
+  "place": {
+   "name": "Houghton, Michigan",
+   "lat": 47.12,
+   "lon": -88.55,
+   "hq": "Michigan Technological University"
+  },
+  "title": "Five campus concrete events to put on the calendar in early 2027",
+  "summary": "Two free webinars, a conference, a bridge materials class and a precast workshop, all open to industry.",
+  "desk": "campus",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-09",
+  "happened": "Michigan Tech’s training center has two free webinars, each from noon to 1 p.m. Eastern: mix design submittals on January 12 and joint layout on February 2. The Minnesota Concrete Conference is January 14 at the University of St. Thomas in St. Paul. The University of Texas at Austin teaches concrete materials for bridges April 13 and 14. A precast workshop led by the University of Illinois is April 16 in Rosemont, Illinois.",
+  "matters": "These are practical topics taught by people who do the research, and they’re a way to meet the labs looking for field partners.",
+  "unknown": "Online registration for the Minnesota conference has closed. It will sell a small number of places at the door for $400. Registration for the precast workshop isn’t open yet.",
+  "watch": "Sign up for the joint layout webinar by February 1. The Austin class lists a fee of $1,800, with discounts for members of several industry groups.",
+  "sources": [
+   {
+    "publisher": "Michigan Tech Center for Technology & Training",
+    "title": "2027 Concrete Joint Layout",
+    "url": "https://www.ctt.mtu.edu/sites/default/files/flyers/2027concretejoint.pdf",
+    "kind": "university",
+    "published": "2026-12-09",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Michigan Tech Center for Technology & Training",
+    "title": "2027 Concrete Mix Design Submittals and Approvals",
+    "url": "https://ctt.secure.nonprofitsoapbox.com/upcoming-events",
+    "kind": "university",
+    "published": null,
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "University of St. Thomas",
+    "title": "Minnesota Concrete Conference",
+    "url": "https://engineering.stthomas.edu/news-events/concrete-conference",
+    "kind": "university",
+    "published": null,
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "University of Texas at Austin",
+    "title": "Concrete Materials for Bridges Training",
+    "url": "https://cvent.utexas.edu/event/CBEI_CMB1001/details",
+    "kind": "university",
+    "published": null,
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "University of Illinois, TRANS-IPIC",
+    "title": "Transportation Infrastructure Precast Workshop",
+    "url": "https://trans-ipic.illinois.edu/UTC-Workshop",
+    "kind": "university",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "related": [
+   {
+    "name": "OpenCalendar: more concrete events",
+    "url": "/calendar/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-027",
+  "slug": "brimstone-caltech-rock-to-cement-patent",
+  "place": {
+   "name": "Oakland, California",
+   "lat": 37.8,
+   "lon": -122.27,
+   "hq": "Brimstone"
+  },
+  "title": "Brimstone and Caltech win a patent on making cement ingredients from ordinary rock",
+  "summary": "The method dissolves calcium out of rocks such as basalt, so limestone is no longer the only source.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-11-10",
+  "happened": "The U.S. patent office granted a patent to Brimstone and the California Institute of Technology on November 10. It covers reacting a rock that contains calcium and silicon with a liquid such as acid, separating the leftover solids, and turning the calcium into lime, the base of portland cement. Basalt is one of many rocks it names. The patent continues applications that go back to 2019.",
+  "matters": "Limestone releases carbon dioxide when it’s heated, whatever the fuel. Calcium from silicate rock doesn’t carry that carbon.",
+  "unknown": "A patent shows that an idea is new enough to protect, not that it works at scale or at a good price. It doesn’t report performance from a plant.",
+  "watch": "Brimstone’s planned first plant near Reno, Nevada, which the company says will be nearly complete in late 2028.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 12,790,266 B2: Process to make calcium oxide or ordinary portland cement from calcium bearing rocks and minerals",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12790266",
+    "kind": "official",
+    "published": "2026-11-10",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "patent",
+   "number": "US 12,790,266 B2",
+   "owner": "California Institute of Technology and Brimstone Energy",
+   "filed": "2023-06-14",
+   "granted": "2026-11-10"
+  },
+  "outlook": {
+   "means": "If the process works at plant scale, cement could be made in places with the right rock but little good limestone. The product would be ordinary portland cement, so producers might not need new mix designs or new standards. The patent may also mean that others who want to make lime this way would need a license or a different route.",
+   "chances": "Quarries with basalt or similar rock could find a new customer. The leftover silica-rich solids might be useful in concrete too. Ready-mix producers could ask for early samples, and equipment makers could look at acid-resistant handling."
+  },
+  "related": [
+   {
+    "name": "Brimstone’s federal award and first plant",
+    "url": "/opennews/brimstone-doe-award-restored/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-028",
+  "slug": "eco-material-perlite-cement-patent",
+  "place": {
+   "name": "South Jordan, Utah",
+   "lat": 40.56,
+   "lon": -111.93,
+   "hq": "Eco Material Technologies"
+  },
+  "title": "Eco Material patents a cement replacement made from volcanic perlite",
+  "summary": "In one test in the patent, concrete with half its portland cement replaced averaged 3,706 psi at 28 days.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-22",
+  "happened": "Eco Material Technologies received a U.S. patent on December 22 for grinding raw perlite, a volcanic glass, together with two additives to make a cement replacement. The patent says perlite normally needs too much water and gains strength slowly. In one of its tests, cylinders with about half the portland cement replaced averaged 1,204 psi after one day and 3,706 psi at 28 days.",
+  "matters": "Fly ash is getting harder to find in many places. Perlite is mined in the western United States, so a treated version could add another local source.",
+  "unknown": "The results are the applicant’s own, from small batches, and other batches in the patent came out lower. It doesn’t give a price or say whether a product is for sale.",
+  "watch": "A product announcement, and independent tests against the standard for natural pozzolans.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 12,836,940 B2: Perlite-based cementitious materials, concrete, and related techniques",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12836940",
+    "kind": "official",
+    "published": "2026-12-22",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "patent",
+   "number": "US 12,836,940 B2",
+   "owner": "Eco Material Technologies IP",
+   "filed": "2022-02-15",
+   "granted": "2026-12-22"
+  },
+  "outlook": {
+   "means": "Natural pozzolans are often held back by water demand and slow early strength. If treated perlite solves both, producers could replace more cement without losing a day on form removal. The grinding step matters: this is a processing method, so the value sits with whoever runs the mill.",
+   "chances": "Perlite mines and processors could find a use for material they now sell cheaply or discard, since the patent also covers fine waste from making expanded perlite. Western producers short of fly ash could ask for trial material. Testing labs could compare it with fly ash and slag in local mixes."
+  },
+  "related": [
+   {
+    "name": "OpenSCM: what replaces part of the cement",
+    "url": "/open-scm/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-029",
+  "slug": "cr-minerals-mine-waste-patent",
+  "place": {
+   "name": "Fort Worth, Texas",
+   "lat": 32.76,
+   "lon": -97.33,
+   "hq": "CR Minerals"
+  },
+  "title": "CR Minerals patents a way to turn mine waste into a cement replacement",
+  "summary": "The process crushes, heats and grinds waste rock so it reacts with cement.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-08",
+  "happened": "CR Minerals of Fort Worth received a U.S. patent on December 8 for making supplementary cementitious material from mine waste. The waste is crushed, heated to between 600 and 1,600 °C, ground fine, and blended with waste that hasn’t been heated. The patent lists waste from borax, lithium, gold, copper, iron and many other mines. In one example, leftover rock from lithium processing was certified as meeting the national standard for natural pozzolans, the patent says.",
+  "matters": "Mines already store huge piles of fine rock. Turning some of it into a concrete ingredient would answer two problems at once: waste and the shrinking supply of fly ash.",
+  "unknown": "The patent’s tests are the company’s own. It doesn’t name a mine, a plant or a price, and each waste would need checks for metals that could wash out.",
+  "watch": "A first site, and results from full-size concrete batches.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 12,822,260 B2: Conversion of mine waste materials into supplementary cementitious materials",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12822260",
+    "kind": "official",
+    "published": "2026-12-08",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "patent",
+   "number": "US 12,822,260 B2",
+   "owner": "CR Minerals Company",
+   "filed": "2024-01-30",
+   "granted": "2026-12-08"
+  },
+  "outlook": {
+   "means": "Supply of cement replacements could start to follow mines instead of coal plants, which would suit parts of the West and Southwest. Consistency would be the hard part, since waste changes from pile to pile. Heating it also uses energy, so the carbon saving would depend on temperature and fuel.",
+   "chances": "Mine owners could look at waste as a product and not only a cleanup cost. Producers near mining districts could ask for samples. Labs could offer screening for reactivity and for metals. Grinding and kiln operators with spare capacity could process it."
+  },
+  "related": [
+   {
+    "name": "OpenSCM: what replaces part of the cement",
+    "url": "/open-scm/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-030",
+  "slug": "vinci-low-cement-concrete-patent",
+  "place": {
+   "name": "Nanterre, France",
+   "lat": 48.89,
+   "lon": 2.21,
+   "hq": "Vinci Construction France"
+  },
+  "title": "Vinci gets a U.S. patent on concrete whose binder is mostly filler, not cement",
+  "summary": "The French builder’s recipe keeps clinker to 20 to 40 percent of the binder.",
+  "desk": "patents",
+  "regions": [
+   "world",
+   "us"
+  ],
+  "date": "2026-12-15",
+  "happened": "Vinci Construction France received a U.S. patent on December 15 for a structural concrete whose binder is only 20 to 40 percent portland clinker. Most of the rest, 45 to 75 percent, is fine filler such as limestone. Another 5 to 15 percent is a very fine reactive material such as metakaolin or silica fume. Five lab concretes reached 30.5 to 40.4 megapascals at 28 days, about 4,400 to 5,900 psi.",
+  "matters": "Clinker causes most of concrete’s carbon emissions. Limestone filler needs grinding but no kiln.",
+  "unknown": "The strengths come from the company’s lab tests. Strength after one day was low, at 3.3 to 11.6 megapascals. The patent doesn’t report tests for freezing or road salt.",
+  "watch": "Whether Vinci uses or licenses the recipe in the United States.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 12,829,507 B2: Concrete having a low cement content",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12829507",
+    "kind": "official",
+    "published": "2026-12-15",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "patent",
+   "number": "US 12,829,507 B2",
+   "owner": "Vinci Construction France",
+   "filed": "2022-12-08",
+   "granted": "2026-12-15"
+  },
+  "outlook": {
+   "means": "This is a contractor’s patent, not a cement maker’s, and it points to builders designing their own low-clinker mixes. The ingredients are familiar. The skill is in particle sizes, low water and a strong dose of water reducer, which calls for tight batching and moisture control. U.S. specifications that set a minimum cement content would block it.",
+   "chances": "Limestone quarries could sell finely ground filler. Admixture suppliers could help with flow. Producers could explore similar ideas with their own lab, and check the patent’s limits with a patent lawyer before selling a mix that falls inside them. Engineers could open the door with performance-based specifications."
+  },
+  "related": [
+   {
+    "name": "OpenSpecs: write a performance-based specification",
+    "url": "/open-specs/"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-031",
+  "slug": "ash-grove-challenges-amrize-calcined-clay-patent",
+  "place": {
+   "name": "Alexandria, Virginia",
+   "lat": 38.8,
+   "lon": -77.06,
+   "hq": "U.S. Patent and Trademark Office"
+  },
+  "title": "Ash Grove asks the patent office to cancel Amrize’s calcined clay patent",
+  "summary": "The challenge targets all 18 claims of a patent on shaping clay into granules before it’s heated.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-28",
+  "happened": "Ash Grove Cement asked the U.S. patent office on December 28 to cancel an Amrize patent on making calcined clay, Patent Litigator reports. The patent, granted April 7, covers forming raw clay into granules 25 to 80 millimeters across, heating them and grinding the result for use in concrete. Ash Grove argues that earlier documents, including a Japanese filing from 2000, already described the idea.",
+  "matters": "Calcined clay can replace a large share of the cement in concrete, and clay is found in most regions. Two of the biggest U.S. cement makers are now disputing who may use one way of making it.",
+  "unknown": "We’ve read the patent itself, but not the petition. These are Ash Grove’s arguments, and the office hasn’t ruled on them.",
+  "watch": "Amrize’s first reply, then the patent board’s decision on whether to take up the case.",
+  "sources": [
+   {
+    "publisher": "Patent Litigator",
+    "title": "Ash Grove Petitions for Post-Grant Review of Amrize Calcined Clay Patent",
+    "url": "https://patentlitigator.com/analysis/ash-grove-v-amrize-pgr2027-00015-calcined-clay-patent",
+    "kind": "reporting",
+    "published": "2026-12-29",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 12,595,206 B2: Method of calcining a clay material",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12595206",
+    "kind": "official",
+    "published": "2026-04-07",
+    "checked": "2026-12-31"
+   }
+  ],
+  "early": {
+   "from": "Patent Litigator, a site that follows patent cases",
+   "confirming": "the details of the petition against the patent office’s own case file"
+  },
+  "filing": {
+   "kind": "challenge",
+   "number": "PGR2027-00015, against US 12,595,206 B2",
+   "owner": "Ash Grove Cement Company",
+   "filed": "2026-12-28"
+  },
+  "outlook": {
+   "means": "A dispute like this suggests that both companies see calcined clay as worth fighting over in North America. If the patent stands, others may need a license or another way to prepare the clay. If it’s canceled or narrowed, that route opens to more makers. Either way, other methods, such as heating clay as a fine powder, are a separate question.",
+   "chances": "Clay owners and kiln operators could use the time to test local clays. Producers could ask suppliers which process they use and whether supply is secure. Equipment makers with a different preparation method may find new interest."
+  },
+  "disclosure": "Amrize developed the cement technology used in OpenBatch’s Phase I pavement at Point Edwards Place.",
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-032",
+  "slug": "post-tensioning-anchor-patents-settlement",
+  "place": {
+   "name": "Stafford, Texas",
+   "lat": 29.62,
+   "lon": -95.56,
+   "hq": "General Technologies Inc."
+  },
+  "title": "Settlement would free patents on anchors used in concrete high-rises",
+  "summary": "The Justice Department and Texas say one company bought its rivals. A court still has to approve the deal.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-28",
+  "happened": "The U.S. Justice Department and Texas sued General Technologies Inc. on December 1, and filed a proposed settlement the same day. They say the company gained a monopoly in encapsulated anchors, parts that hold the tensioned steel in concrete slabs, by buying two rivals. The settlement would make it give up U.S. patents it got from one of them, Precision-Hayes. It also bars punishing customers who buy elsewhere, with a monitor for five years.",
+  "matters": "Nearly all concrete high-rises in the country use post-tensioning, the department says. More anchor makers could mean more choice for slab contractors.",
+  "unknown": "The claims are allegations, not findings by a court. The notice doesn’t say when a new maker could be selling anchors.",
+  "watch": "Public comments are open for 60 days from the December 28 notice, to about February 26. Then the court decides.",
+  "sources": [
+   {
+    "publisher": "Federal Register",
+    "title": "United States et al. v. General Technologies, Inc., et al.; Proposed Final Judgment and Competitive Impact Statement",
+    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26337/united-states-et-al-v-general-technologies-inc-et-al-proposed-final-judgment-and-competitive-impact",
+    "kind": "official",
+    "published": "2026-12-28",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Department of Justice",
+    "title": "Justice Department Obtains Remedies to Restore Competition in Critical Construction Products",
+    "url": "https://www.justice.gov/opa/pr/justice-department-obtains-remedies-restore-competition-critical-construction-products",
+    "kind": "official",
+    "published": "2026-12-01",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "settlement",
+   "number": "U.S. and Texas v. General Technologies, 1:26-cv-4215",
+   "owner": "U.S. Justice Department and the State of Texas",
+   "filed": "2026-12-01",
+   "published": "2026-12-28"
+  },
+  "outlook": {
+   "means": "When a patent is given up this way, anyone may use what it covers. That could make it easier for another company to design and sell encapsulated anchors. New suppliers would still have to test their parts and win approval from engineers, so a change in price or choice would likely take time.",
+   "chances": "Metal and plastics manufacturers could study the released designs. Post-tensioning contractors and suppliers could tell the department how the market works for them while comments are open. Engineers could review whether their specifications name one maker’s anchor when several could do."
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-033",
+  "slug": "university-concrete-patent-applications",
+  "place": {
+   "name": "Alexandria, Virginia",
+   "lat": 38.8,
+   "lon": -77.06,
+   "hq": "U.S. Patent and Trademark Office"
+  },
+  "title": "Three universities seek patents on self-healing and carbon-storing concrete",
+  "summary": "MIT, Virginia and Texas State have applications newly made public. None has been granted.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-12-31",
+  "happened": "MIT’s application, published December 3, covers mixing small lumps of quicklime into concrete. When a crack lets water in, the lime is meant to react and seal it. The University of Virginia’s, published the same day, uses electricity to help cement minerals react with carbonates. Texas State’s, published December 31, mixes wood-based biochar and diatomaceous earth into mortar that insulates better and keeps at least 20 megapascals, about 2,900 psi.",
+  "matters": "Patent applications show what campus labs think is worth protecting, often before a product exists.",
+  "unknown": "An application is a request. The office can reject it or narrow it, and publication says nothing about whether the idea works.",
+  "watch": "The examiner’s decisions, and any company that licenses one of the three.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 2026/0420548 A1: Carbon-sequestering cementitious composites with biochar and diatomaceous earth integration",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20260420548",
+    "kind": "official",
+    "published": "2026-12-31",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 2026/0384351 A1: Self-healing and durable cement paste, mortars, and concretes",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20260384351",
+    "kind": "official",
+    "published": "2026-12-03",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "US 2026/0384342 A1: Making treated cementitious material",
+    "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20260384342",
+    "kind": "official",
+    "published": "2026-12-03",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "application",
+   "number": "US 2026/0420548 A1, US 2026/0384351 A1 and US 2026/0384342 A1",
+   "owner": "Texas State University, MIT and the University of Virginia Patent Foundation",
+   "published": "2026-12-31"
+  },
+  "outlook": {
+   "means": "Self-healing lime could stretch the life of tanks, walls and marine work where small cracks start the damage. Biochar mortar could store carbon in block or panels that also insulate. Virginia’s method needs electricity and curing at 100 to 150 °C, so it seems better suited to precast products than to a jobsite. Hot quicklime in a mix would need care with heat, setting time and worker safety.",
+   "chances": "Universities usually look for companies to license and test their inventions, so this is an early moment to call. Lime producers, precasters, block makers and biochar suppliers fit these three best. A small field trial would answer what an application can’t."
+  },
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
+  "id": "ON-2027-034",
+  "slug": "amrize-tect-trademark-filings",
+  "place": {
+   "name": "Zug, Switzerland",
+   "lat": 47.17,
+   "lon": 8.52,
+   "hq": "Amrize Technology Switzerland"
+  },
+  "title": "Amrize files to protect new “TECT” names for cement and concrete",
+  "summary": "Hypertect is the newest application. Ecotect and Nextect are further along, and none is registered yet.",
+  "desk": "patents",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-09-25",
+  "happened": "Amrize applied on September 25 to register Hypertect as a U.S. trademark for cement, ready-to-use concrete and other cementitious building materials. It applied for Ecotect on January 13 and Nextect on January 14, for the same goods. The office has allowed Nextect, which means Amrize must now show the name in use. Ecotect is still being examined. All three were filed on a plan to use the name, not on sales.",
+  "matters": "Trademark filings are often the first public sign of a product family. They show a name, not what’s in the bag or the truck.",
+  "unknown": "The records don’t describe the products, their carbon footprint or a launch date. Companies also file for names they never use.",
+  "watch": "Amrize’s next step on Nextect, due within six months of August 11, and any product sheet that uses one of the names.",
+  "sources": [
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "Hypertect, serial number 50129437",
+    "url": "https://tsdr.uspto.gov/statusview/sn50129437",
+    "kind": "official",
+    "published": "2026-09-25",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "Nextect, serial number 99594026",
+    "url": "https://tsdr.uspto.gov/statusview/sn99594026",
+    "kind": "official",
+    "published": "2026-08-11",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "U.S. Patent and Trademark Office",
+    "title": "Ecotect, serial number 99592225",
+    "url": "https://tsdr.uspto.gov/statusview/sn99592225",
+    "kind": "official",
+    "published": "2026-11-18",
+    "checked": "2026-12-31"
+   }
+  ],
+  "filing": {
+   "kind": "trademark",
+   "number": "Serial numbers 50129437, 99594026 and 99592225",
+   "owner": "Amrize Technology Switzerland",
+   "filed": "2026-09-25"
+  },
+  "outlook": {
+   "means": "A shared ending across several names suggests a branded range, sold on what each product does instead of on its type of cement. That could make products easier to ask for, and harder to compare. Specifiers would still need the cement type, the strength data and the environmental product declaration behind each name.",
+   "chances": "Producers and contractors who buy from Amrize could ask what is planned and offer to take part in trials. Competitors could look at their own naming. Engineers could write specifications around performance, so that a brand name doesn’t decide the mix."
+  },
+  "disclosure": "Amrize developed the cement technology used in OpenBatch’s Phase I pavement at Point Edwards Place.",
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T22:18:03-08:00"
+  },
+  "published": "2026-12-31T22:20:00-08:00"
+ },
+ {
   "id": "ON-2027-004",
   "place": {
    "name": "San José, California",
@@ -265,7 +1106,7 @@
   },
   "title": "Utah State tests the state’s waste glass as a stand-in for cement",
   "summary": "With 10 percent ground glass, student researchers measured stronger concrete than the plain mix at 90 days.",
-  "desk": "research",
+  "desk": "campus",
   "regions": [
    "us"
   ],
@@ -370,7 +1211,9 @@
    "by": "Kevin",
    "at": "2026-12-31T17:22:04-08:00"
   },
-  "published": "2026-12-31T17:25:00-08:00"
+  "published": "2026-12-31T17:25:00-08:00",
+  "disclosure": "Amrize developed the cement technology used in OpenBatch’s Phase I pavement at Point Edwards Place.",
+  "updated": "2026-12-31T22:20:00-08:00"
  },
  {
   "id": "ON-2027-014",
@@ -385,7 +1228,7 @@
   ],
   "title": "Oregon State engineer wants ocean plankton to grow cement",
   "summary": "A $50,000 grant will help move the seawater idea from concept toward the lab. Seawalls are the first target.",
-  "desk": "research",
+  "desk": "campus",
   "regions": [
    "northwest"
   ],
@@ -1125,7 +1968,7 @@
   "slug": "sdsu-concrete-degree-lab-gifts",
   "title": "Producers put money behind a concrete degree in South Dakota",
   "summary": "Cemstone gave $250,000 toward lab space for a South Dakota State program that has grown from two students to more than 60.",
-  "desk": "people",
+  "desk": "campus",
   "regions": [
    "us"
   ],
