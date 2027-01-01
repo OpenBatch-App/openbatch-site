@@ -1,0 +1,79 @@
+---
+permalink: "/field-conversations/"
+section: "interviews"
+title: "Field Conversations: What Happens When Innovation Meets the Jobsite"
+description: "Interviews with the people who make, specify, place and test concrete. What works, what doesn’t, and what we’re still learning."
+image: "/img/pe-screeding.jpg"
+scripts: ["scene-kit/kit.js", "home-scene/scene.js", "yard/load.js"]
+---
+{# The name is OpenBatch Field Conversations; the byline carries "OpenBatch". #}
+{% set latest = interviews[0] %}
+<section class="hero" aria-labelledby="h-iv">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(36px,4.5vw,60px)">
+  <div class="fhero as-hero">
+   <div>
+    <p class="prog">Field Conversations{% if not latest %} <span class="fr-soon" style="margin-left:0">Coming soon</span>{% endif %} <small class="by-ob">by OpenBatch</small></p>
+    <h1 id="h-iv" tabindex="-1" style="margin-top:12px;max-width:18ch">What happens when innovation meets the jobsite?</h1>
+    <p class="lede">Conversations with the people who make, specify, place and test concrete. What works, what doesn’t, and what we’re still learning.</p>
+    {% if not latest %}<p class="lede"><b>The series is coming soon.</b> Help us choose the first guests.</p>{% endif %}
+    <div class="cta">{% if latest %}<a class="btn lime" href="#episodes">Latest episode</a><a class="btn line" href="/get-involved/?for=interview#join">Suggest a guest</a>{% else %}<a class="btn lime" href="/get-involved/?for=interview#join">Suggest a guest</a><a class="btn line" href="#guests">See who we’re looking for</a>{% endif %}</div>
+   </div>
+   <!-- The picture is yard/talk.js, loaded by yard/load.js. -->
+   <figure class="as-fig" data-yard="talk"><div class="as-view yd-talk"><svg role="img" aria-label="Animated illustration of an interview beside a new slab. A host and a cement mason in a hard hat stand on either side of a microphone and take turns to speak. Small pictures above them show a question, a trowel on a slab, a test cylinder with its report, and a new way forward after a wrong turn." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg></button><i class="ob-mark" aria-hidden="true"></i></div></figure>
+  </div>
+ </div></div>
+</section>
+
+{% if latest %}<section class="band" id="episodes" aria-labelledby="h-iv-ep">
+ <div class="in">
+  <div class="head"><h2 id="h-iv-ep">Latest episode</h2></div>
+  <ul class="gi-grid iv-eps">{% for e in interviews %}{% if loop.index0 == 1 %}</ul>
+  <h2 class="iv-more">Earlier episodes</h2>
+  <ul class="gi-grid">{% endif %}<li class="gi-card">{% if e.sample %}<p class="gi-for">Made-up example</p>{% endif %}<h3>{{ e.title }}</h3><p>{{ e.guest }}, {{ e.role }}</p><p>{{ e.summary }}</p><a href="{{ e.url }}">Episode {{ e.n }}, {{ e.minutes }} minutes<span aria-hidden="true"> →</span></a></li>{% endfor %}</ul>
+  {% if site.podcast %}<p class="tlink">{% for s in site.podcast %}<a href="{{ s[1] }}" target="_blank" rel="noopener">{{ s[0] }}</a> {% endfor %}</p>{% endif %}
+ </div>
+</section>{% endif %}
+
+<section class="band" style="background:var(--sf2)" id="guests" aria-labelledby="h-iv-g">
+ <div class="in">
+  <div class="head"><h2 id="h-iv-g">Six seats, one real pour</h2><p class="lede">A new mix passes through many hands. We’d like to hear from each of them, starting at the trowel.</p></div>
+  <ul class="gi-grid">
+   {% for g in [
+    ["A cement mason or finisher", "What makes a new mix usable, or difficult, at the end of the float?"],
+    ["A ready-mix producer", "What has to change at the plant to deliver something new, load after load?"],
+    ["A structural engineer", "What evidence would make you comfortable allowing a new concrete option?"],
+    ["A binder company", "What does the evidence support, and what still has to be shown on a jobsite?"],
+    ["A materials researcher", "How should we test what we still don’t know about performance and durability?"],
+    ["An owner or DOT representative", "What would it take to authorize something new on your project?"]
+   ] %}<li class="gi-card"><h3>{{ g[0] }}</h3><p>{{ g[1] }}</p><a href="/get-involved/?for=interview#join">Suggest someone<span class="sr">: {{ g[0] | lower }}</span><span aria-hidden="true"> →</span></a></li>
+   {% endfor %}</ul>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-iv-how">
+ <div class="in two">
+  <div>
+   <h2 id="h-iv-how">“What did you try that didn’t work?”</h2>
+   <p class="lede">Every guest gets this question, so the next crew can start from what they learned.</p>
+   <ol class="ob-process">
+    <li><h3>You see the questions first</h3><p>We send them ahead, with the guest rules and a release to read and sign.</p></li>
+    <li><h3>We talk for about 25 minutes</h3><p>By video, or in person at your plant, office or jobsite.</p></li>
+    <li><h3>You check the facts</h3><p>You see the episode before it’s published, and we correct anything that’s wrong.</p></li>
+    <li><h3>We publish it</h3><p>Video, audio and a transcript, free for everyone.</p></li>
+   </ol>
+  </div>
+  <div class="ob-boxes">
+   <div class="ob-summary"><div><h3>Nothing to buy or endorse</h3><p>Guests aren’t paid and can’t pay to appear. Taking part doesn’t endorse OpenBatch, and we don’t endorse a guest’s product.</p></div></div>
+   <div class="ob-summary"><div><h3>Disagree with us</h3><p>Different views are the point, including views about OpenBatch.</p></div></div>
+   <div class="ob-summary"><div><h3>Ties said out loud</h3><p>If a guest works with us or one of our partners, we say so at the start and on the episode page.</p></div></div>
+   <div class="ob-summary"><div><h3>Measured, modeled or planned</h3><p>When a figure comes up, we say which kind it is and link the source where we can.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sf2)" id="suggest" aria-labelledby="h-iv-s">
+ <div class="in">
+  <div class="head"><h2 id="h-iv-s">Who should we talk to?</h2><p class="lede">From the boardroom to the batch plant. From the laboratory to the trowel.</p></div>
+  <div class="cta"><a class="btn dark" href="/get-involved/?for=interview#join">Suggest a guest or a question</a></div>
+ </div>
+</section>
