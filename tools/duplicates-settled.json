@@ -18,5 +18,6 @@
  {"list": "calendar", "a": "icri-kickoff-2027", "b": "world-of-concrete-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"},
  {"list": "calendar", "a": "pci-convention-2027", "b": "precast-show-2027", "is": "different", "why": "An association event held at the trade show, by another organizer"},
  {"list": "calendar", "a": "trb-2027", "b": "acpa-trb-reception-2027", "is": "different", "why": "An association’s evening reception held during the TRB meeting"},
- {"list": "calendar", "a": "pci-convention-2028", "b": "precast-show-2028", "is": "different", "why": "An association event held at the trade show, by another organizer"}
+ {"list": "calendar", "a": "pci-convention-2028", "b": "precast-show-2028", "is": "different", "why": "An association event held at the trade show, by another organizer"},
+ {"list": "map", "a": "add-0d0b3e9b00", "b": "add-68919722b4", "is": "different", "why": "A cement terminal and a ready-mix plant that share one address"}
 ]
