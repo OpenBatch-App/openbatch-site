@@ -1,0 +1,41 @@
+{
+ "roles": [
+  {
+   "id": "build",
+   "name": "Contractors"
+  },
+  {
+   "id": "crew",
+   "name": "Crews"
+  },
+  {
+   "id": "plant",
+   "name": "Ready-mix producers"
+  },
+  {
+   "id": "test",
+   "name": "Testers and inspectors"
+  },
+  {
+   "id": "design",
+   "name": "Engineers and architects"
+  }
+ ],
+ "stages": [
+  {
+   "id": "plan",
+   "name": "Before you order",
+   "say": "Size the pour, the haul and the joints while they’re still easy to change."
+  },
+  {
+   "id": "place",
+   "name": "While you place",
+   "say": "Quick checks for the truck, the surface and the crew."
+  },
+  {
+   "id": "test",
+   "name": "After it hardens",
+   "say": "Read the lab results the way the code does."
+  }
+ ]
+}

@@ -1,36 +1,59 @@
 ---
 permalink: "/widgets/"
 section: "widgets"
-title: "OpenWidgets: Small Concrete Tools for Your Phone"
-description: "Free concrete tools you can keep on your phone’s home screen. See what each one does and how to add it on iPhone, iPad, Android or a computer."
+title: "OpenWidgets: Concrete Calculators for the Jobsite"
+description: "Free concrete calculators for yards, haul time, joints, surface drying, ticket water and strength tests. Use them on a phone, even without a signal."
 image: "/img/pe-screeding.jpg"
-scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js"]
+scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "widget-kit/list.js"]
 ---
 <section class="hero" aria-labelledby="h-wg">
  <div class="pad"><div class="in" style="padding-bottom:clamp(28px,3.5vw,44px)">
   <div class="eyebrow">OpenTools</div>
   <h1 id="h-wg" tabindex="-1" style="margin-top:12px">OpenWidgets</h1><p class="by-ob">by OpenBatch</p>
-  <p class="lede">Small tools that each answer one question. Use them here, or keep them on your phone’s home screen.</p>
-  <div class="cta"><a class="btn lime" href="#widgets">See the widgets</a><a class="btn line" href="#install">How to install one</a><a class="btn line" href="#safety">Is it safe?</a></div>
+  <p class="lede">Working answers for the questions that come up on a concrete job, from the first takeoff to the last cylinder break. Free, with no account.</p>
+  <div class="cta"><a class="btn lime" href="#widgets">Pick a question</a><a class="btn line" href="#install">Put one on your phone</a></div>
  </div></div>
 </section>
 
-<section class="band" id="widgets" aria-label="The widgets">
+<section class="band" id="widgets" aria-label="The widgets" style="padding-top:clamp(32px,4vw,52px)">
  <div class="in">
-  {% for w in widgets %}
-  <article class="wg" id="{{ w.id }}" aria-labelledby="wg-{{ w.id }}">
-   <div>
-    <div class="wg-top"><img src="/{{ w.id }}/icon-192.png" width="72" height="72" alt=""><div><h2 id="wg-{{ w.id }}">{{ w.name | replace("OpenBatch ", "") }}</h2><p class="by-ob">by OpenBatch</p><p>{{ w.task }}</p></div></div>
-    <p class="wg-what">{{ w.what }}</p>
-    <h3>Who it’s for</h3>
-    <ul>{% for f in w.for %}<li>{{ f }}</li>{% endfor %}</ul>
-    <h3>Before you rely on it</h3>
-    <p>{{ w.limits }}</p>
-    <div class="cta"><a class="btn dark" href="/{{ w.id }}/">Open {{ w.short }}</a><a class="btn line" href="#install">Put it on your phone</a></div>
-   </div>
-   <div class="wg-phone"><img src="{{ w.picture }}" width="390" height="760" alt="{{ w.alt }}" loading="lazy"></div>
-  </article>
-  {% endfor %}
+  <div class="wl-bar"><div class="wl-pick" hidden role="group" aria-label="Show widgets for"><button type="button" data-role="" aria-pressed="true">Everyone</button>{% for r in widgetGroups.roles %}<button type="button" data-role="{{ r.id }}" aria-pressed="false">{{ r.name }}</button>{% endfor %}</div></div>
+  <div class="wl-last" id="wlLast" hidden><h2>Pick up where you left off</h2><ul></ul><p>Saved in this browser only. <button type="button">Clear these</button></p></div>
+  {% for s in widgetGroups.stages %}<div class="wl-stage" id="{{ s.id }}">
+   <div><h2>{{ s.name }}</h2><p>{{ s.say }}</p></div>
+   <ul class="wl">{% for w in widgets %}{% if w.stage == s.id %}
+    <li id="{{ w.id }}" data-roles="{{ w.roles | join(' ') }}" data-name="{{ w.short }}">
+     <div class="wl-pic" aria-hidden="true">{% widgetPicture w.id %}</div>
+     <div><p class="wl-n"><img src="/{{ w.id }}/icon-192.png" width="32" height="32" alt=""><span>{{ w.name | replace("OpenBatch ", "") }} <small class="by-ob">by OpenBatch</small></span></p>
+      <h3><a href="/{{ w.id }}/">{{ w.q }}</a></h3><p class="wl-t">{{ w.does }}</p><p class="wl-h">Have ready: {{ w.have }}.</p></div>
+     <span class="btn dark wl-go" aria-hidden="true">Open</span>
+    </li>{% endif %}{% endfor %}
+   </ul>
+  </div>{% endfor %}
+  <p class="vh" id="wlSay" role="status"></p>
+ </div>
+</section>
+
+<section class="band" id="trust" style="background:var(--sf2)" aria-labelledby="h-wg-t">
+ <div class="in">
+  <div class="head"><h2 id="h-wg-t">Check our math</h2><p class="lede">Every calculator shows its formula, a worked example and where its limits come from.</p></div>
+  <div class="ob-boxes wg-notes" style="margin-top:0">
+   <div class="ob-summary"><div><h3>Send the numbers, not a screenshot</h3><p>The newer calculators give you a link that opens with your numbers filled in. Use it in an email, a daily report or an RFI. Most also switch between US units and metric.</p></div></div>
+   <div class="ob-summary"><div><h3>Put one on your website</h3><p>Producers, associations and schools can show a widget on their own pages. Open PourCount, JointPlan, SurfaceWatch, TicketWater or BreakCheck and copy the code at the bottom.</p></div></div>
+   <div class="ob-summary"><div><h3>Your judgment comes first</h3><p>These are for planning and quick checks. Your specification, your producer and the engineer of record decide.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="bigger" aria-labelledby="h-wg-b">
+ <div class="in">
+  <div class="head"><h2 id="h-wg-b">When the question is bigger</h2></div>
+  <ul class="wl-big">
+   <li><a href="/open-specs/">Is this specification holding the mix back?</a><p>OpenSpecs reviews a concrete specification, or starts one.</p></li>
+   <li><a href="/carbonlab/#compare">Which way of delivering it has less carbon?</a><p>CarbonLab compares ready-mix with mixing on site.</p></li>
+   <li><a href="/epd-assist/">Can I compare these two EPDs?</a><p>EPD Assist reads carbon declarations side by side.</p></li>
+   <li><a href="/map/">Who supplies concrete near the job?</a><p>OpenMap lists plants, suppliers and labs.</p></li>
+  </ul>
  </div>
 </section>
 
@@ -44,7 +67,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js"]
   </div>
   <div class="ob-boxes wg-notes">
    <div class="ob-summary"><div><h3>What you get</h3><p>An icon that opens the widget in its own window. It’s free, with no account. It doesn’t come from the App Store or Google Play.</p></div></div>
-   <div class="ob-summary"><div><h3>What to expect</h3><p>You tap the icon to open the widget. Nothing shows on the home screen itself. SiteReach needs an internet connection. OpenFieldVoice opens without one after the first time.</p></div></div>
+   <div class="ob-summary"><div><h3>What to expect</h3><p>You tap the icon to open the widget. After the first time, it opens without a signal. Only the forecast in SurfaceWatch needs one.</p></div></div>
    <div class="ob-summary"><div><h3>To remove it</h3><p>Take it off the way you’d remove any other app on your device.</p></div></div>
   </div>
   <p class="gi-note">Menus change between versions. If yours looks different, see the help from <a href="https://support.apple.com/en-tj/guide/iphone/open-as-web-app-iphea86e5236/ios">Apple</a> or <a href="https://support.google.com/chrome/answer/9658361?hl=en">Google</a>.</p>
@@ -74,7 +97,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js"]
    </div>
    <div class="wq-card" data-w="mic">
     <div class="wq-pic" aria-hidden="true"><svg viewBox="0 0 380 250" preserveAspectRatio="xMidYMid slice"></svg></div>
-    <div class="wq-txt"><h3>You control what it can use</h3><p>A widget runs inside your browser’s protections. It can use your microphone only if you allow it. What you enter in these widgets stays on your device.</p></div>
+    <div class="wq-txt"><h3>You control what it can use</h3><p>A widget runs inside your browser’s protections. It can use your microphone only if you allow it. What you enter stays on your device. If you ask SurfaceWatch for a forecast, your rough location goes to the National Weather Service.</p></div>
     <div class="wq-try">
      <div class="wq-do"><button type="button" role="switch" aria-checked="false">Microphone: <i>Blocked</i></button><button type="button" data-a="tap">Tap a note</button></div>
      <p class="wq-say" role="status">The microphone stays blocked until you allow it.</p>
