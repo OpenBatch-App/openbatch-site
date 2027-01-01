@@ -167,11 +167,11 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
 
 <section class="band" id="next" aria-labelledby="h-os-n">
  <div class="in">
-  <div class="head"><h2 id="h-os-n">Go further</h2></div>
-  <ul class="gi-grid">
-   <li class="gi-card"><h3>Learn about a newer binder</h3><p>What’s in it, which standard it falls under and what has been tried so far.</p><a href="/research/binders/">Open OpenBinder<span aria-hidden="true"> →</span></a></li>
-   <li class="gi-card"><h3>Check a supplier’s EPD</h3><p>See what to look for, and whether two of them can be compared.</p><a href="/epd-assist/">Open EPD Assist<span aria-hidden="true"> →</span></a></li>
-   <li class="gi-card"><h3>Working for the State of Washington?</h3><p>State law asks for performance-based concrete specifications where practicable.</p><a href="/washington-public-projects/">Read about the rules<span aria-hidden="true"> →</span></a></li>
+  <div class="head"><h2 id="h-os-n">Three more checks before you specify</h2></div>
+  <!-- Pictures and words: src/_data/specNext.js -->
+  <ul class="gi-grid os-next">
+   {% for c in specNext %}<li class="gi-card"><div class="os-pic os-pv"><img src="/open-specs/pictures/{{ c.img }}.webp" width="1440" height="810" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{{ c.art | safe }}</svg>{% if c.mark %}<i class="ob-mark" aria-hidden="true"></i>{% endif %}</div><h3>{{ c.title }}</h3><p>{{ c.text }}</p><p class="os-nn">{{ c.note }}</p><a href="{{ c.url }}">{{ c.link }}<span aria-hidden="true"> →</span></a></li>
+   {% endfor %}
   </ul>
  </div>
 </section>
