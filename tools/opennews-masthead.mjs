@@ -14,9 +14,9 @@ for (const p of JSON.parse(fs.readFileSync('src/_data/opennewsPhotos.json', 'utf
   const photo = path.join(folder, `${p.id}.jpg`), { width, height } = await sharp(photo).metadata(), [l, t, w, h] = p.crop;
   const cut = sharp(await sharp(photo).extract({ left: Math.round(width * l), top: Math.round(height * t), width: Math.round(width * w), height: Math.round(height * h) }).resize({ width: W, height: H, fit: 'cover', kernel: 'lanczos3' }).removeAlpha().png().toBuffer());
   const d = await cut.clone().raw().toBuffer(), soft = await cut.clone().blur(45).raw().toBuffer(), px = Buffer.alloc(d.length);
-  /* pull each photo toward the same middle brightness, so the six sit together */
+  /* pull each photo toward the same middle brightness, so the six sit together; a photo with a white sky can set its own "power" (lower is brighter) */
   let sum = 0; for (let i = 0; i < d.length; i += 3) sum += light(d, i);
-  const power = Math.min(1.5, Math.max(.8, Math.log(.4) / Math.log(sum / (W * H))));
+  const power = p.power || Math.min(1.5, Math.max(.8, Math.log(.4) / Math.log(sum / (W * H))));
   for (let i = 0; i < d.length; i += 3) {
     const was = light(d, i); let y = Math.pow(clamp(was + (was - light(soft, i)) * .3), power); y = mix(y, y * y * (3 - 2 * y), .6); // local depth, then contrast
     const c = [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255], hi = Math.max(...c), strength = 1.3 + .35 * (hi ? Math.min(...c) / hi : 1), lift = y / (was + .004); // quiet colors gain more than loud ones
