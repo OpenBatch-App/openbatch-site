@@ -1,26 +1,110 @@
 [
  {
+  "id": "pour-count",
+  "name": "PourCount",
+  "short": "PourCount",
+  "stage": "plan",
+  "q": "How much concrete do I order?",
+  "roles": [
+   "build",
+   "plant",
+   "crew"
+  ],
+  "does": "Add up slabs, footings, walls and round columns in one order. You get yards, truckloads, the size of the last load and bags.",
+  "have": "the sizes from your plan",
+  "description": "Add up slabs, footings, walls and columns to get yards, truckloads and bags."
+ },
+ {
   "id": "site-reach",
   "name": "OpenBatch SiteReach",
   "short": "SiteReach",
-  "task": "Can ready-mix reach the job in time?",
-  "what": "Enter the distance, the size of the pour and how fast you’ll place it. SiteReach works out the travel time, the truckloads and the fewest trucks that would keep the pour going. Add your project’s time limit and it tells you whether the haul fits.",
-  "for": ["Contractors and project teams planning a remote pour", "Producers checking a long haul", "Owners asking when mixing on site is worth a look"],
-  "limits": "It’s for early planning. It doesn’t know your traffic, weather or mix, so confirm the details with your producer and engineer.",
-  "description": "Work out ready-mix travel time, truckloads and trucks needed for a project.",
-  "picture": "/site-reach/phone.webp",
-  "alt": "SiteReach on a phone, showing a haul that is over the entered time limit, how the time is spent, and the number of trucks and truckloads needed."
+  "stage": "plan",
+  "q": "Can ready-mix reach the job in time?",
+  "roles": [
+   "build",
+   "plant",
+   "design"
+  ],
+  "does": "See the haul time against your project’s limit, and the fewest trucks that would keep the pour going.",
+  "have": "the distance to the plant, and how fast you’ll place",
+  "description": "Work out ready-mix travel time, truckloads and trucks needed for a project."
+ },
+ {
+  "id": "joint-plan",
+  "name": "JointPlan",
+  "short": "JointPlan",
+  "stage": "plan",
+  "q": "Where do the joints go?",
+  "roles": [
+   "build",
+   "crew",
+   "design"
+  ],
+  "does": "Get a to-scale joint layout for a slab, with panel sizes, feet of sawing, cut depth and the hours to cut.",
+  "have": "the slab’s length, width and thickness",
+  "description": "Lay out contraction joints for a slab, with cut depth and timing."
+ },
+ {
+  "id": "surface-watch",
+  "name": "SurfaceWatch",
+  "short": "SurfaceWatch",
+  "stage": "place",
+  "q": "Will the surface dry too fast?",
+  "roles": [
+   "build",
+   "crew",
+   "test",
+   "plant"
+  ],
+  "does": "See the drying rate now and for the next two days, from the National Weather Service forecast, and find the calmer hours to place.",
+  "have": "your location, or the weather on site",
+  "description": "Check how fast a fresh concrete surface could dry, hour by hour."
+ },
+ {
+  "id": "ticket-water",
+  "name": "TicketWater",
+  "short": "TicketWater",
+  "stage": "place",
+  "q": "Can I add water to this load?",
+  "roles": [
+   "test",
+   "plant",
+   "build"
+  ],
+  "does": "Turn a delivery ticket into a water-cementitious ratio, counting the water on the sand and stone, and see how many gallons are left.",
+  "have": "the delivery ticket and the ratio limit",
+  "description": "Work out a load’s water-cementitious ratio and the water it has room for."
  },
  {
   "id": "field-voice",
   "name": "OpenFieldVoice",
   "short": "FieldVoice",
-  "task": "How did the concrete handle?",
-  "what": "Tap to say how a load handled and how it finished, log pour times, and add a photo or a voice note. At the end of the day, answer three short questions about the pour. It works without a signal once you’ve opened it.",
-  "for": ["Finishers, laborers and pump operators", "Ready-mix drivers, technicians and superintendents", "Researchers who want to see what crew feedback could look like"],
-  "limits": "This is an early version with made-up trials. Your notes stay on your phone, and there’s nowhere to send them yet. If you want it on your home screen, add it before you write any notes, because notes made in the browser may not move across.",
+  "stage": "place",
+  "q": "How did the concrete handle?",
+  "roles": [
+   "crew",
+   "plant",
+   "test"
+  ],
+  "does": "Tap to record how a load handled and finished, log pour times, and add a photo or a voice note.",
+  "have": "your phone, and ten seconds between loads",
   "description": "Note how the concrete handled. Your notes stay on your phone.",
-  "picture": "/field-voice/phone.webp",
-  "alt": "OpenFieldVoice on a phone, with buttons for finishing, the load, the pour clock, photos or voice notes and an end-of-pour review."
+  "own": true
+ },
+ {
+  "id": "break-check",
+  "name": "BreakCheck",
+  "short": "BreakCheck",
+  "stage": "test",
+  "q": "Do the cylinder breaks pass?",
+  "roles": [
+   "test",
+   "design",
+   "plant",
+   "build"
+  ],
+  "does": "Paste the strength results and check them against both ACI 318 rules, with a chart of every test and every average of three.",
+  "have": "the strength results, in order",
+  "description": "Check concrete strength tests against the two ACI 318 acceptance rules."
  }
 ]

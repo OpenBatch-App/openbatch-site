@@ -5,7 +5,7 @@ section: "open-specs"
 title: "OpenSpecs: Concrete Specifications for Owners, Architects and Engineers"
 description: "Review a concrete specification clause by clause, with the reason and source behind each finding. Aligned with NRMCA, NCSEA, ACI and LEED guidance, and independent."
 image: "/img/pe-screeding.jpg"
-scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js"]
+scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js", "open-specs/open.js"]
 ---
 <section class="hero uh" aria-labelledby="h-os">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -33,6 +33,45 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div></div>
 </section>
 
+<section class="band" id="master" aria-labelledby="h-os-m">
+ <div class="in">
+  <div class="head"><h2 id="h-os-m">Review your specification</h2><p class="lede">Choose a file and the review starts by itself. You get the reason and source for each finding, and you decide what happens to each clause.</p></div>
+  <form id="osCheck" class="ob-panel os-check" novalidate autocomplete="off" action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.specs.key }}">
+   <!-- The file box follows the U.S. Web Design System's file input: the browser's own control covers the whole box, so clicking, the keyboard and dropping a file all work without a library. -->
+   <div class="os-drop" id="osDrop"><input id="os-file" type="file" aria-describedby="os-file-h" accept=".docx,.pdf,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M25 35V22m-6 6 6-6 6 6"/></svg>
+    <label for="os-file" id="osDropT"><span class="os-dt">Drag your specification here, or </span><u>choose a file</u></label>
+    <p id="os-file-h">Word (.docx), PDF or text, up to 25 MB</p></div>
+   <p class="os-safe"><b>Private by default.</b> Your file is read in your browser and never sent to us.</p>
+   <div class="os-other">
+    <button class="btn line" type="button" id="osPaste" aria-expanded="false" aria-controls="osPasteBox">Paste the text instead</button><button class="btn line" type="button" id="osSample">Try an example</button>
+   </div>
+   <div id="osPasteBox" class="form" hidden><label class="full">Your specification text<textarea id="os-text" rows="8" spellcheck="false"></textarea></label><div class="btnrow full"><button class="btn dark" type="submit">Review the text</button></div></div>
+   <details class="os-more" id="os-about"><summary><b>Customize your review</b><span>Optional. Type, governing code and sustainability goals</span></summary>
+    <p class="sm">Skip this, or come back after you see the findings. The review updates as you answer.</p>
+    <div class="form">
+     <label>What type of specification is it?<select id="os-type"><option value="">Not stated</option><option value="master">A firm’s master specification</option><option value="project">A project specification</option></select></label>
+     <label>Which structural code does it follow?<select id="os-edition" aria-describedby="os-ed-h"><option value="">Not sure yet</option><option value="19">ACI 318-19, as in the 2021 and 2024 IBC</option><option value="25">ACI 318-25</option><option value="other">Another code or edition</option></select><span class="os-hint" id="os-ed-h">Look in the structural general notes, or ask the engineer.</span></label>
+     <label class="full" id="osPlaceRow" hidden>Location, owner or agency<input id="os-place" maxlength="120" aria-describedby="os-pl-h"><span class="os-hint" id="os-pl-h">It goes in your report, because local codes and agency rules differ.</span></label>
+    </div>
+    <div class="os-prog">{% for g in specs.programGroups %}<fieldset><legend>{{ g.name }}</legend><p class="os-hint">{{ g.hint }}</p>{% for x in g.programs %}<label class="os-tick"><input type="checkbox" name="program" value="{{ x.id }}"><span>{{ x.name }}</span></label>{% endfor %}</fieldset>{% endfor %}</div>
+    <p class="os-hint">Requirements not settled yet? Leave these blank and add them later.</p>
+    <p id="osScope" class="os-scope" role="status"></p>
+   </details>
+   <noscript><p>The review needs JavaScript. The list below covers the main points.</p></noscript>
+  </form>
+  <p class="os-basis">Each finding names its source, from published guidance by NRMCA, NCSEA, ACI, ASTM, USGBC and others. OpenSpecs is independent of all of them. <a href="#method">See every rule and source</a></p>
+  <div id="osFound" class="ob-panel os-results" tabindex="-1" role="region" aria-label="Your review" hidden></div>
+  <div class="os-private" id="private"><h3>What you share stays private</h3>
+   <ul><li>The review runs in your browser. Nothing is sent unless you choose to send it afterward.</li>
+   <li>You see the whole report and message first. Your original file is never part of it.</li>
+   <li>A report you send goes to <span data-osaddr="t">our technical inbox</span> and <span data-osaddr="g">our main inbox</span>, and is used to answer you. We don’t publish it, pass it on or use it in our research unless you agree in writing.</li>
+   <li>{% if inquiry.specs.key %}Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers the report and stores a copy for a limited time. The report also stays in the email inboxes it’s sent to.{% else %}You send it from your own email, so it passes only through your email service and ours.{% endif %}</li>
+   <li>Need a nondisclosure agreement? We can sign one before you send anything.</li></ul>
+   <button class="btn line" type="button" data-mail="t" data-subj="NDA before a specification review">Ask for an NDA first</button></div>
+ </div>
+</section>
+
 <section class="band" id="aligned" style="background:var(--sf2)" aria-labelledby="h-os-a">
  <div class="in">
   <div class="head"><h2 id="h-os-a">Aligned with industry guidance, independent by design</h2><p class="lede">Good guidance already exists. OpenSpecs puts it to work on the clauses in front of you, and shows its source every time.</p></div>
@@ -42,53 +81,14 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
   </ul>
   <div class="os-open">
    <h3>That’s the Open in OpenSpecs</h3>
-   <ul><li><b>Open sources.</b> Every finding names the publication behind it and its edition.</li><li><b>Open rules.</b> You can see what we look for, why, and what to check first.</li><li><b>Open to correction.</b> If a rule can be better, <a href="/get-involved/?for=spec-help#join">tell us</a>. Engineers, specifiers and producers are all welcome.</li></ul>
+   <!-- The pictures are drawn in src/_data/specOpen.js and moved by open-specs/open.js. Without it, or with reduced motion, they stay still. -->
+   <ul id="osOpen"><li><div class="os-op" data-open="sources"><svg viewBox="0 0 360 216" aria-hidden="true">{{ specs.open.sources | safe }}</svg><i class="ob-mark" aria-hidden="true"></i></div><b>Open sources.</b> Every finding names the publication behind it and its edition.</li><li><div class="os-op" data-open="rules"><svg viewBox="0 0 360 216" aria-hidden="true">{{ specs.open.rules | safe }}</svg></div><b>Open rules.</b> You can see what we look for, why, and what to check first.</li><li><div class="os-op" data-open="correction"><svg viewBox="0 0 360 216" aria-hidden="true">{{ specs.open.correction | safe }}</svg></div><b>Open to correction.</b> If a rule can be better, <a href="/get-involved/?for=spec-help#join">tell us</a>. Engineers, specifiers and producers are all welcome.</li></ul>
    <p class="os-ind">{{ specs.independent }}</p>
   </div>
  </div>
 </section>
 
-<section class="band" id="master" aria-labelledby="h-os-m">
- <div class="in">
-  <div class="head"><h2 id="h-os-m">Review your specification</h2><p class="lede">Choose a file and the review starts by itself. You get the reason and source for each finding, and you decide what happens to each clause.</p></div>
-  <form id="osCheck" class="ob-panel os-check" novalidate autocomplete="off" action="{{ inquiry.endpoint }}" method="post" data-key="{{ inquiry.specs.key }}">
-   <fieldset class="form" id="os-about">
-    <legend>1. About it (optional)</legend>
-    <label>What is it?<select id="os-type"><option value="">Choose one</option><option value="master">A firm’s master specification</option><option value="project">A project specification</option></select></label>
-    <label>Structural code<select id="os-edition"><option value="">Not sure yet</option><option value="19">ACI 318-19, as in the 2021 and 2024 IBC</option><option value="25">ACI 318-25</option><option value="other">Another code or edition</option></select></label>
-    <label class="full">Location, owner or agency<input id="os-place" maxlength="120"></label>
-    <div class="full os-prog" role="group" aria-labelledby="os-prog-h"><b id="os-prog-h">Is the project using any of these?</b><div>{% for g in specs.programs %}<label class="ot-ok"><input type="checkbox" name="program" value="{{ g.id }}"><span>{{ g.name }}</span></label>{% endfor %}</div></div>
-   </fieldset>
-   <fieldset>
-    <legend>2. Who sees the review?</legend>
-    <div class="os-see form"><label class="ot-ok"><input type="radio" name="see" value="me" checked><span><b>Just me.</b> The review runs in your browser. Nothing is sent to us.</span></label>
-    <label class="ot-ok"><input type="radio" name="see" value="team"><span><b>Me and OpenBatch’s technical team.</b> {% if inquiry.specs.key %}The report goes to our technical inbox, with copies to our main inbox and to you.{% else %}When the review is ready, your email app opens with a message to our team.{% endif %}</span></label></div>
-    {% if inquiry.specs.key %}<div id="os-contact" class="form" hidden>
-     <label>Your name<input id="os-name" autocomplete="name" maxlength="100"></label><label>Your email<input id="os-mail" type="email" autocomplete="email" maxlength="160"></label>
-     <label>Firm (optional)<input id="os-firm" autocomplete="organization" maxlength="120"></label><label>What would you like help with? (optional)<input id="os-say" maxlength="400"></label>
-     <label class="full ot-ok"><input type="checkbox" id="os-agree"><span>I may share this, and I agree that OpenSpecs emails the report to <span data-osaddr="t">OpenBatch’s technical inbox</span> and <span data-osaddr="g">OpenBatch’s main inbox</span> as soon as the review is done. The report quotes the clauses it flags.</span></label>
-    </div>{% endif %}
-    <input type="checkbox" name="botcheck" tabindex="-1" aria-label="Leave this empty" hidden>
-   </fieldset>
-   <fieldset class="form">
-    <legend>3. Your specification</legend>
-    <label class="full">Choose a Word (.docx), PDF or text file<input id="os-file" type="file" accept=".docx,.pdf,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
-    <label class="full">Or paste the text<textarea id="os-text" rows="6" spellcheck="false"></textarea></label>
-    <div class="btnrow full"><button class="btn dark" type="submit">Review the text</button><button class="btn line" type="button" id="osSample">Try an example</button><button class="btn line" type="reset">Clear</button></div>
-   </fieldset>
-   <div class="os-private" id="private"><h3>What you share stays private</h3>
-    <ul><li>Your original file is read in your browser and never sent.</li>
-    <li>A report you send goes to <span data-osaddr="t">our technical inbox</span> and <span data-osaddr="g">our main inbox</span>, and is used to answer you. We don’t publish it, pass it on or use it in our research unless you agree in writing.</li>
-    <li>{% if inquiry.specs.key %}Our form service, <a href="https://web3forms.com/privacy">Web3Forms</a>, delivers the report and stores a copy for a limited time. The report also stays in the email inboxes it’s sent to.{% else %}You send it from your own email, so it passes only through your email service and ours.{% endif %}</li>
-    <li>Need a nondisclosure agreement? We can sign one before you send anything.</li></ul>
-    <button class="btn line" type="button" data-mail="t" data-subj="NDA before a specification review">Ask for an NDA first</button></div>
-   <noscript><p>The review needs JavaScript. The list below covers the main points.</p></noscript>
-  </form>
-  <div id="osFound" class="ob-panel os-results" tabindex="-1" role="region" aria-label="Your review" hidden></div>
- </div>
-</section>
-
-<section class="band" id="wording" style="background:var(--sf2)" aria-labelledby="h-os-w">
+<section class="band" id="wording" aria-labelledby="h-os-w">
  <div class="in">
   <div class="head"><h2 id="h-os-w">{{ specs.rules.length | specWord }} lines worth a second look</h2><p class="lede">Many master specifications carry these. Some protect the concrete and stay. Others only narrow the choice of mix.</p></div>
   <ol class="os-tw12" id="osLines">{% for r in specs.rules %}
@@ -103,7 +103,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
-<section class="band" id="project" aria-labelledby="h-os-p">
+<section class="band" id="project" style="background:var(--sf2)" aria-labelledby="h-os-p">
  <div class="in">
   <div class="head"><h2 id="h-os-p">Start a project specification</h2><p class="lede">Answer what you can. You get a draft section to edit in Word, with a list of what’s still to decide and who decides it.</p></div>
   <form id="osBuild" class="ob-panel os-build" novalidate autocomplete="off">
@@ -141,7 +141,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
-<section class="band" id="roles" style="background:var(--sf2)" aria-labelledby="h-os-r">
+<section class="band" id="roles" aria-labelledby="h-os-r">
  <div class="in">
   <div class="head"><h2 id="h-os-r">Who brings what</h2><p class="lede">A good concrete specification takes three kinds of decisions. Make them together, and early.</p></div>
   <ul class="gi-grid os-roles">
@@ -156,7 +156,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
-<section class="band" id="next" aria-labelledby="h-os-n">
+<section class="band" id="next" style="background:var(--sf2)" aria-labelledby="h-os-n">
  <div class="in">
   <div class="head"><h2 id="h-os-n">Go further</h2></div>
   <ul class="gi-grid">
@@ -167,7 +167,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
-<section class="band" id="method" style="background:var(--sf2)" aria-labelledby="h-os-s">
+<section class="band" id="method" aria-labelledby="h-os-s">
  <div class="in">
   <div class="head"><h2 id="h-os-s">How we review</h2><p class="lede">The review follows a published list of rules, version {{ specs.version }}. It doesn’t use AI, so the same text always gives the same findings.</p></div>
   <ul class="os-how"><li><b>It never approves a clause.</b> {{ specs.limit }}</li><li><b>It keeps the limits that protect concrete.</b> Exposure, air, water and early strength stay as written until the responsible engineer changes them.</li><li><b>It’s written for buildings.</b> For roads and bridges, start with the agency’s own specification.</li></ul>
@@ -177,7 +177,7 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
  </div>
 </section>
 
-<section class="band" id="help" aria-labelledby="h-os-h">
+<section class="band" id="help" style="background:var(--sf2)" aria-labelledby="h-os-h">
  <div class="in">
   <div class="head"><h2 id="h-os-h">Want a second pair of eyes?</h2><p class="lede">Tell us about the project or the master you’re updating, and where you’re stuck. We can sign an NDA first.</p></div>
   <div class="cta"><a class="btn dark" href="/get-involved/?for=spec-help#join">Ask about a specification</a><a class="btn line" href="/get-involved/?for=placement#join">Offer a project for a field trial</a></div>

@@ -1,0 +1,62 @@
+---
+permalink: "/surface-watch/"
+section: "surface-watch"
+widget: "surface-watch"
+title: "OpenBatch SurfaceWatch: Concrete Evaporation Rate Forecast"
+description: "Check how fast a fresh concrete surface could dry, now and hour by hour for two days, using the National Weather Service forecast for your site."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "surface-watch/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share %}
+{{ hero("SurfaceWatch", "Will the surface dry before it sets? Check the weather now, or the next two days, before you place a slab.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Drying rate">
+ <div class="in">
+  {{ units("The starting weather is an example.") }}
+  <div class="sr-grid">
+   <div class="ob-panel">
+    <div class="sw-cast"><h2>Use the forecast for your site</h2><p>Covers the United States. Your location, rounded to about a mile, goes straight to the National Weather Service. We don’t receive it.</p>
+     <button type="button" class="btn dark" id="swGo">Use my location</button>
+     <form id="swAt"><label for="swCo">Or enter latitude and longitude</label><input id="swCo" type="text" autocomplete="off" placeholder="47.79, -122.37"><button type="submit" class="btn line">Get the forecast</button></form>
+     <p role="status" id="swSay"></p></div>
+    <form id="wkForm" novalidate autocomplete="off">
+     <fieldset class="form"><legend>At the slab</legend>
+      {{ field("ta", "Air temperature", "f", 80, 1, 'data-lo="-40" data-hi="140"') }}
+      {{ field("rh", "Humidity", "", 50, 5, 'data-hi="100"', "%") }}
+      {{ field("wind", "Wind", "mph", 12, 1, 'data-hi="150"') }}
+      {{ field("tc", "Concrete temperature", "f", 87, 1, 'data-lo="32" data-hi="140"') }}
+      <label for="sw-lim" class="full"><span>Your limit</span><select id="sw-lim" data-k="lim"><option value="0.2" selected data-note=", the usual limit">0.2 lb/ft² an hour, the usual limit</option><option value="0.15" data-note="">0.15 lb/ft² an hour</option><option value="0.1" data-note=", for mixes that bleed less">0.1 lb/ft² an hour, for mixes that bleed less</option><option value="0.05" data-note=", the most careful">0.05 lb/ft² an hour, the most careful</option></select></label>
+     </fieldset>
+     <p class="wk-help">Mixes with silica fume, slag, pozzolans or little water can bleed less, so they may need a lower limit. Use the one in your specification.</p>
+    </form>
+   </div>
+   <div class="sr-out">
+    {{ status("Protect the surface", "It could dry at 0.24 lb/ft² an hour, over your limit of 0.2.") }}
+    <div><div class="sw-meter" aria-hidden="true"><i id="swBar"></i><b></b></div><p>The mark is your limit. This is <b id="swShare">119%</b> of it.</p></div>
+    <dl class="sr-kpi">
+     <div><dt>Drying rate, <span id="swUnit">lb/ft² an hour</span></dt><dd id="swRate">0.24</dd></div>
+     <div><dt>Within the limit at this wind</dt><dd id="swWind">Up to 9 mph</dd></div>
+     <div><dt>Or at this concrete temperature</dt><dd id="swCool">Up to 83°F</dd></div>
+    </dl>
+    <div class="wk-pic" id="swCast" hidden><h3>The next 48 hours</h3><p id="swWhere"></p><div id="swPic"></div><ul class="wk-key"><li style="--c:light-dark(#2F665C,#5F958B)"><i></i>Within the limit</li><li style="--c:#E0A64E"><i></i>Over the limit</li><li style="--c:var(--ink)"><i class="l"></i>Your limit</li></ul><p><b id="swRuns"></b></p>
+     <details><summary>See the hours as a table</summary><div class="wk-tab" tabindex="0" role="region" aria-label="Hourly drying rates"><table><thead><tr id="swHead"></tr></thead><tbody id="swRows"></tbody></table></div></details></div>
+    {{ actions() }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Plastic shrinkage cracks form when water leaves the surface faster than bleed water can replace it. This estimates how fast it could leave, from the temperatures, humidity and wind.</p>
+    <p class="wk-f">E = (Tc<sup>2.5</sup> − r × Ta<sup>2.5</sup>) × (1 + 0.4V) × 10<sup>−6</sup><br>E: lb/ft² an hour. Tc: concrete, °F. Ta: air, °F.<br>r: humidity ÷ 100. V: wind, mph.</p>
+    <h3>Worked example</h3><p>With 80°F air, 50% humidity, a 12 mph wind and 87°F concrete, the answer is 0.24 lb/ft² an hour. Concrete International printed the same example with the same result.</p></div>
+   <div><h2>What to check at the slab</h2>
+    <ul><li>Measure at the slab on the day. Sun, shade, walls and wind breaks all change it.</li><li>The forecast’s wind is for open ground well above the slab, so the chart leans to the careful side on sheltered sites.</li><li>The chart holds your concrete temperature steady. Change it to match the time of day.</li><li>Bleeding and setting decide whether cracks form, and no formula sees them. Slower-setting mixes stay at risk for longer.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.sefindia.org/forum/files/Evaporation_rates_to_prevent_Plastic_shrinkage_cracking_322.pdf">Concrete International, March 2007</a>: the equation and the example</li><li><a href="https://www.concrete.org/publications/internationalconcreteabstractsportal.aspx?id=379&amp;m=details">Paul Uno, ACI Materials Journal, 1998</a>: where the equation comes from</li><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/05pr.pdf">NRMCA, Plastic Shrinkage Cracking (CIP 5)</a></li><li><a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a>: the forecast</li></ul></div>
+  </div>
+  {{ share("surface-watch", "SurfaceWatch") }}
+ </div>
+</section>

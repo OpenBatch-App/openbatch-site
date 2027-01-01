@@ -103,6 +103,12 @@ test('every line worth a second look has a picture with both states', () => {
   assert.deepEqual(Object.keys(L).sort(), R.CHECKS.filter(c => c.shown).map(c => c.id).sort());
   for (const [id, l] of Object.entries(L)) assert.ok(l.now && l.ask && l.img.every(p => fs.existsSync(new URL(`../open-specs/pictures/${p}.webp`, import.meta.url))) && /class="go"/.test(l.art) && /data-pen="M[^"]*"/.test(l.art) && !/NaN|undefined/.test(l.art), id);
 });
+test('the three "Open" pictures name a real source, and every part their script moves is drawn', () => {
+  const O = need('../src/_data/specOpen.js'), js = fs.readFileSync(new URL('../open-specs/open.js', import.meta.url), 'utf8');
+  for (const [id, art] of Object.entries(O)) { assert.ok(!/NaN|undefined/.test(art), id); for (const [, n] of art.matchAll(/href="\/([^"]+)"/g)) assert.ok(fs.existsSync(new URL('../' + n, import.meta.url)), n); }
+  const drawn = Object.values(O).join(''); for (const [, k] of js.matchAll(/\$\.([a-z]+)\b/g)) assert.ok(drawn.includes(`data-k="${k}"`), k);
+  assert.ok(O.sources.includes(R.SOURCES.nrmca.edition) && R.CHECKS.find(c => c.id === 'age').src.includes('nrmca'));
+});
 test('the sample sheet on the page shows what the review really says', async () => {
   const { default: specs } = await import('../src/_data/specs.js');
   const found = R.review('2.2 CONCRETE MIXTURES\n' + specs.sample.map(c => `${c.letter}. ${c.text.join('')}`).join('\n')).found;
