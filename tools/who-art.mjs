@@ -7,7 +7,7 @@
      node tools/who-art.mjs [name ...] */
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
-import { f, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, mottle, stones, saver } from './art-kit.mjs';
+import { f, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, mottle, stones, writingHand, saver } from './art-kit.mjs';
 
 const W = 600, H = 400, ALL = [0, 0, W, H], INK = '#123B32', LIME = '#BDEB73', SH = '#1C2A24';
 const C = (x, y, r, c, o = '') => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}" ${o}/>`, ring = (x, y, r, c, w, o = '') => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`;
@@ -31,12 +31,8 @@ const fist = (c, cuff, arm) => {
   ${P('M-62 140Q10 156 82 140L90 192Q12 210 -72 192z', cuff[0])}${P('M46 151Q68 148 82 140L90 192Q70 200 50 202z', cuff[1])}
   ${fin(-82, 40, -42, 82)}${fin(-42, 42, -50, 90)}${fin(0, 42, -48, 88)}${fin(42, 40, -38, 78)}${P('M-80 78C-104 74 -122 50 -128 26Q-130 8 -114 8Q-102 8 -96 22C-90 38 -76 44 -66 50z', c[0])}${P('M-80 78C-104 74 -122 50 -128 26C-114 46 -92 60 -68 64z', c[1])}`;
 };
-/* a hand writing; the tip of the pen is at 0 0 and the arm leaves to the right */
-const writing = (c, sleeve, pen) => `<g transform="translate(-8 -66.500)">${P('M62 70C110 40 170 40 330 80L640 120V330C200 200 130 190 84 156z', SH, 'opacity=".24" transform="translate(8 16)"')}
- ${P('M168 38C240 30 330 40 700 110V330C320 214 240 186 160 160z', sleeve[0])}${P('M160 160C240 186 320 214 700 330V262C320 172 240 150 164 124z', sleeve[1])}${P('M160 36L184 34L176 166L152 158z', sleeve[2])}
- <g transform="rotate(-38 28 66)">${R(26, 57, 124, 19, pen[0], 4)}${R(26, 69, 124, 7, pen[1], 3)}${P('M28 58L14 62V71L28 75z', INK)}${P('M14 62.500L7 65V69L14 70.500z', pen[0])}${R(120, 57, 30, 19, INK, 4)}</g>
- ${P('M156 48C130 40 104 44 92 56C78 70 84 84 74 100C70 112 82 118 92 110L104 98C108 120 122 142 154 150z', c[0])}${P('M154 150C122 142 108 120 104 98C120 118 140 124 156 124z', c[1])}
- ${P('M156 50C128 32 92 26 66 46Q54 56 62 64Q70 70 82 62C94 56 104 62 112 72z', c[2])}${P('M66 46Q54 56 62 64Q66 66 70 60Q66 54 74 47z', c[3])}${L('M82 62C94 56 104 62 112 72M92 110Q98 104 104 98', c[1], 2.2)}${P('M112 116C96 122 82 126 76 138Q74 150 88 148C108 146 126 148 142 146z', c[1])}</g>`;
+/* a hand writing with a pen; the tip of the pen is at 0 0 and the arm leaves to the right */
+const writing = (c, sleeve, pen) => `<g transform="scale(.92)">${writingHand(c, sleeve, `${P('M20 -9L6 -4V4L20 9z', INK)}${P('M6 -4L0 -1.600V1.600L6 4z', pen[0])}${R(18, -9, 150, 18, pen[0], 4)}${R(18, 2, 150, 7, pen[1], 3)}${R(138, -9, 30, 18, INK, 4)}`)}</g>`;
 /* a right hand from above, resting its fingertips on something round; the middle of the thing is at 0 0 with radius 52.
    Drawn with the arm leaving to the right, then turned toward the lower right. Each finger is a curve that narrows to its tip */
 const holding = (c, cuff, arm) => {
@@ -94,8 +90,8 @@ function owners() {
   const clip = `<clipPath id="site"><path d="M6 10H474V322H6z"/></clipPath>`, TILT = [40, 44, 1, -4];
   const base = `${clip}${planks}${ruler}${mug}${at(...TILT, paper)}${tag(50, 92, 1.1, 12, 'M58 34Q64 48 57 60')}${at(62, 32, 1, -4, shade(box(-14, -12, 28, 26, 4), 3, 4) + R(-14, -12, 28, 26, 'url(#steel)', 4) + L('M-10 -8H10', '#fff', 2, 'opacity=".7"'))}`;
   const lane = L(LANE, '#6F9A3A', 24) + L(LANE, LIME, 20) + L(LANE, '#fff', 2, 'stroke-dasharray="9 8"');
-  const hand = writing(SKINS.deep, ['#C96B3C', '#A04F28', '#DE8A5C'], [LIME, '#8FBF4B']);
-  return { still: base + at(...TILT, lane) + at(402, 203, .92, 6, hand) + GLOW, layers: { base: [base, ALL, 1040], hand: [hand, [-10, -80, 440, 360], 680] } };
+  const hand = writing([...SKINS.deep.slice(0, 2), '#4A2C1A', '#C99B77', '#A9744F'], ['#C96B3C', '#A04F28', '#DE8A5C'], [LIME, '#8FBF4B']);
+  return { still: base + at(...TILT, lane) + at(413.9, 202.3, .92, 6, hand) + GLOW, layers: { base: [base, ALL, 1040], hand: [hand, [-10, -80, 640, 440], 960] } };
 }
 
 /* ---------- 3. Ready-mix producers: their own truck, with a pallet of the new material beside the silos ---------- */

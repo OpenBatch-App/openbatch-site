@@ -36,6 +36,32 @@ const stones = (w, h, gap, keep) => {
   }).join('');
 };
 
+/* a right hand writing; the tip of the pencil is at 0 0 and the arm leaves to the lower right.
+   The pencil lies back across the hand. The first finger bends down onto it, the thumb presses from below and the other
+   fingers curl underneath, seen through the gap. c = [skin, shade, line, nail, light]; sleeve = [cloth, shade, cuff];
+   pencil is drawn along the x axis from its tip, 170 long */
+const WRITE_TURN = -12;
+const writingHand = (c, sleeve, pencil) => {
+  const line = (d, w = 1.9, o = .85) => L(d, c[2], w, `opacity="${o}"`);
+  const backEdge = 'M150 88C142 70 138 50 136 28C135 14 131 7 122 2', top = 'M122 2C105 -8 88 -17 72 -25Q66 -28 59 -26C46 -22 32 -17 22 -12C13 -8 12 1 19 6C26 11 42 8 53 5C60 3 65 3 70 4';
+  const thumbOut = 'M27 16C28 28 31 38 37 49C45 64 56 80 70 92C82 102 97 107 112 122', thumbIn = 'M27 16C25 6 37 3 41 11C44 19 48 27 54 34C61 43 70 51 81 50C89 49 93 44 95 38';
+  return `<g transform="rotate(${WRITE_TURN})">${P('M20 30C40 60 70 100 112 128L520 560L700 470L152 84L130 20L60 10z', '#2E3A36', 'opacity=".24" transform="translate(2 15)"')}
+   ${P('M156 78C240 150 420 270 700 440V640H560C400 460 230 270 114 126z', sleeve[0])}${P('M136 104C230 220 400 400 610 640H560C400 460 230 270 114 126z', sleeve[1])}
+   ${P('M36 18C22 16 13 24 17 32C21 40 34 40 46 36z', c[1])}${line('M29 19C18 19 13 26 17 32C20 38 28 39 35 38')}
+   ${P(backEdge + top.replace('M122 2', '') + 'L88 30L95 38L81 50L54 34L27 16C28 28 31 38 37 49C45 64 56 80 70 92C82 102 97 107 112 122L122 130L156 94z', c[0])}
+   ${P('M122 2C131 7 135 14 136 28C138 50 142 70 150 88L156 94L146 106C136 92 126 66 126 42C126 24 128 12 122 2z', c[1], 'opacity=".65"')}
+   ${P('M70 4C78 10 84 18 90 25Q97 32 95 38C93 44 89 49 81 50C70 51 61 43 54 34L36 14L50 4z', c[1])}
+   ${P('M70 4C78 10 84 18 90 25L80 34L52 24L46 8z', c[2], 'opacity=".28"')}${line('M61 8Q56 16 58 36M76 10Q68 24 71 46M88 24Q82 36 84 49', 1.7, .8)}
+   ${line('M70 4C78 10 84 18 90 25Q97 32 95 38')}${line(backEdge)}
+   <g transform="rotate(18)">${P('M52 5H143L142 11H52z', c[2], 'opacity=".3"')}${pencil}</g>
+   ${P('M96 -12L72 -25Q66 -28 59 -26C46 -22 32 -17 22 -12C13 -8 12 1 19 6C26 11 42 8 53 5C60 3 65 3 70 4L88 6z', c[0])}
+   ${P('M16 3C24 5 40 2 52 -2C60 -4 66 -3 70 4C65 3 60 3 53 5C42 8 26 11 19 6z', c[1], 'opacity=".7"')}
+   ${L('M27 -9C38 -14 48 -17 58 -20', c[4], 3, 'opacity=".55"')}${L('M78 -17C92 -10 104 -4 114 2', c[4], 3, 'opacity=".45"')}${line(top)}${line('M63 -20Q67 -15 66 -9M44 -17Q47 -13 46 -9', 1.5, .6)}
+   ${P(thumbIn + 'L100 84L80 98L70 92C56 80 45 64 37 49C31 38 28 28 27 16z', c[0])}${P('M28 24C30 32 32 40 37 49C45 64 56 80 70 92C82 102 97 107 112 122L122 118C108 104 92 98 80 88C62 74 48 56 40 40C36 32 32 27 28 24z', c[1], 'opacity=".6"')}
+   ${line(thumbIn)}${line(thumbOut)}${L('M46 33C54 46 64 56 76 62', c[4], 3, 'opacity=".5"')}<g transform="translate(34.500 14.500) rotate(66)">${R(-6, -4.500, 13, 9, c[3], 4.500)}</g>${line('M40 33Q44 33 47 30M43 39Q48 38 51 35M78 72Q84 68 91 69M112 14Q118 18 119 26', 1.5, .6)}
+   ${P('M151 72Q138 104 107 122L121 139Q154 122 169 87z', sleeve[2])}${P('M130 107Q120 116 107 122L121 139Q136 132 145 123z', sleeve[1], 'opacity=".6"')}</g>`;
+};
+
 /* draws SVG in the page and saves it as .webp */
 export const saver = (page, OUT, defs) => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -43,4 +69,4 @@ export const saver = (page, OUT, defs) => {
   const save = async (file, png, w, r, q) => fs.writeFileSync(`${OUT}/${file}.webp`, Buffer.from(await page.evaluate(async ([src, w, q, r]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * r); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/webp', q).split(',')[1] }, [png, w, q, r]), 'base64'));
   return { shoot, save };
 };
-export { f, clamp, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, n2, mottle, stones };
+export { f, clamp, mix, rnd, rr, pick, times, P, L, R, G, DOWN, ACROSS, scatter, n2, mottle, stones, writingHand };
