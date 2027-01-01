@@ -76,8 +76,28 @@ CATEGORY = {"aggregates": "Materials", "cement": "Materials", "readymix": "Produ
 
 
 def category(group, kind):
-    """Reinforcing steel is a material, and pumping firms bring equipment, whichever group the name matched."""
-    return {"Reinforcing steel": "Materials", "Concrete pumping": "Distributors and equipment"}.get(kind) or CATEGORY[group]
+    """Reinforcing steel is a material, whichever group the name matched. So is an asphalt plant's mix."""
+    return {"Reinforcing steel": "Materials", "Asphalt plant (not concrete)": "Materials"}.get(kind) or CATEGORY[group]
+
+
+# Types a name alone can't settle, by listing. Each is (group, type).
+RELABEL = {
+    # Regional offices, not places that store cement
+    "ov-8f8ea1084e63": ("cement", "Cement supplier"),      # Ash Grove, Boise
+    "ov-fa77995575ac": ("cement", "Cement supplier"),      # Ash Grove, Bellevue
+    "ov-203ba91f6469": ("cement", "Cement supplier"),      # Lehigh, Tacoma
+    # Named "asphalt plant", so nobody takes them for concrete plants
+    "ov-bf4337f13a9e": ("contractors", "Asphalt plant (not concrete)"),  # Poe, Grangeville
+    "ov-46bbbe7e42a8": ("contractors", "Asphalt plant (not concrete)"),  # Lakeside, Aberdeen
+    "ov-d59a50e7435e": ("contractors", "Asphalt plant (not concrete)"),  # Lakeside, Centralia
+    "ov-dfbb41fb81df": ("contractors", "Asphalt plant (not concrete)"),  # Lakeside, Fremont
+    "ov-120a37d0e8eb": ("contractors", "Asphalt plant (not concrete)"),  # Lakeside, Vancouver
+    "ov-d195336a6149": ("contractors", "Asphalt plant (not concrete)"),  # Tucci and Sons, McChord
+    "ov-d47f74ac01ee": ("contractors", "Deep foundations"),  # Pacific Pile & Marine, Seattle
+    "ov-e52835d21678": ("contractors", "Shotcrete"),         # Johnson Western Gunite, Seattle
+}
+# Types that also count in a second category.
+ALSO = {"Concrete recycling": "Materials", "Asphalt plant (not concrete)": "Builders"}
 
 
 # (group, type, test). First match wins, so the specific kinds come first.
@@ -107,7 +127,7 @@ RULES = [
     ("design", "Landscape architecture", either(cat("landscape_architect"), named(r"landscape archit"))),
     ("design", "Architecture", both(cat("architect", "architectural_designer"), named(r"archit", r"architectural (glass|metal|salvage|products|millwork|hardware|elements|supply|doors?|roof|sheet|precast|detail|stone|cast)|naval|archit.*(student|school)|information|landscape"))),
 
-    ("cement", "Cement plant or terminal", named(r"ash grove (cement|seattle)|\bcement (terminal|plant)|\blafarge (north|corp|cement)|\blafarge$|\bamrize\b|\bholcim\b|\bcement (company|corp|inc)|heidelberg.*cement|lehigh.*cement|cal ?portland.*(cement|terminal)|nevada cement|\bgcc\b.*cement|lone star northwest", r"finish|contractor|concrete (con|fin)|building$|bag|stucco|mason")),
+    ("cement", "Cement terminal", named(r"ash grove (cement|seattle)|\bcement (terminal|plant)|\blafarge (north|corp|cement)|\blafarge$|\bamrize\b|\bholcim\b|\bcement (company|corp|inc)|heidelberg.*cement|lehigh.*cement|cal ?portland.*(cement|terminal)|nevada cement|\bgcc\b.*cement|lone star northwest", r"finish|contractor|concrete (con|fin)|building$|bag|stucco|mason")),
     ("cement", "Admixtures, SCMs and fibers", named(r"\bsika (corp|usa|us)|\bsika$|master builders solutions|euclid chemical|\bchryso\b|gcp applied|fritz-?pak|\bforta\b|fly ash|eco material|\bboral (material|resource)|pozzolan|slag cement|c-?crete tech|\bfortera\b|solidia|admixture")),
 
     ("precast", "Precast concrete", named(r"pre-?cast|pre-?stress|oldcastle (infra|pre|enc)|jensen (precast|infra|water)|\bh2 pre-?cast|utility vault|\bcxt\b|concrete (vault|septic|tank)s?|(burial|concrete) vaults?|wilbert|knife river prestress|concrete tech(nology)?\b|bethlehem construction", r"software|countertop|repair|cleaning|pacific nw precast concrete")),
@@ -372,7 +392,7 @@ def build(path, floor=.6):
         found = classify(r)
         if not found:
             continue
-        r["group"], r["type"] = found
+        r["group"], r["type"] = RELABEL.get(short_id(r), found)
         r["name"] = tidy(r["name"])
         r["key"], r["site"] = key(r["name"]), website(r["name"], r["web"], r["group"] in ("agencies", "knowledge", "labs"))
         rows.append(r)
@@ -394,7 +414,7 @@ def write(rows, out=OUT):
         for r in rows:
             city = r["city"].title() if r["city"].isupper() or r["city"].islower() else r["city"]
             w.writerow([short_id(r), category(r["group"], r["type"]), r["type"], r["name"], r["addr"], city, r["state"], r["zip"][:5],
-                        f"{r['lat']:.5f}", f"{r['lon']:.5f}", r["pin"], r["site"], "Overture Maps, " + {"meta": "Meta"}.get(r["set"], str(r["set"])), CHECKED] + [""] * 7)
+                        f"{r['lat']:.5f}", f"{r['lon']:.5f}", r["pin"], r["site"], "Overture Maps, " + {"meta": "Meta"}.get(r["set"], str(r["set"])), CHECKED, "", "", "", "", ALSO.get(r["type"], ""), "", ""])
         if os.path.exists(ADDITIONS):
             w.writerows([r[k] for k in FIELDS] for r in csv.DictReader(open(ADDITIONS, encoding="utf-8")))
 
