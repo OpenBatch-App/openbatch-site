@@ -2,8 +2,8 @@
  "schema": "openbatch-public-dataset/1",
  "dataset": {
   "id": "OB-DS-PE1",
-  "revision": "1.12",
-  "date": "2026-12-29",
+  "revision": "1.13",
+  "date": "2027-01-01",
   "owner": "OpenBatch / Masons Supply (technical lead: David Landrey)",
   "note": "Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file."
  },
@@ -608,7 +608,7 @@
   [
    "OB-DS-PE1",
    "Phase I dataset and carbon accounting",
-   "Rev 1.12 · 2026-12-29",
+   "Rev 1.13 · 2027-01-01",
    "OpenBatch (this site)",
    "pub"
   ],
@@ -735,7 +735,7 @@
    ]
   },
   "OB-DS-PE1": {
-   "sum": "The single dataset behind every figure on this site: Phase I results with evidence labels, the carbon accounting framework and its reconciliation status, partners, the library and the revision history.",
+   "sum": "The single dataset behind every Phase I result on this site: results with evidence labels, the carbon accounting framework and its reconciliation status, partners, the library and the revision history.",
    "dataset": true,
    "note": "Download the full JSON below.",
    "go": [
@@ -1041,6 +1041,12 @@
   ]
  },
  "revisions": [
+  [
+   "1.13",
+   "2027-01-01",
+   "Wording: the dataset is now described as the source of every Phase I result on this site, not of every figure, because calculators, maps and published research have sources of their own. No measured value changed.",
+   "Technical language and copy audit, January 1, 2027"
+  ],
   [
    "1.12",
    "2026-12-29",
@@ -2476,12 +2482,12 @@
    "t": "Phase I dataset (JSON)",
    "ph": 0,
    "au": "OpenBatch (this site)",
-   "d": "2026-12-29",
-   "v": "1.12",
+   "d": "2027-01-01",
+   "v": "1.13",
    "ev": "reported",
    "st": "public",
    "ap": "Public",
-   "ab": "The single revision-controlled dataset behind every figure on this site, with evidence labels and revision history. The Platform shows the same number followed by its own suffix, such as +p1.1, for the extra records it adds.",
+   "ab": "The single revision-controlled dataset behind every Phase I result on this site, with evidence labels and revision history. The Platform shows the same number followed by its own suffix, such as +p1.1, for the extra records it adds.",
    "src": [
     "This site"
    ],
@@ -2493,6 +2499,10 @@
     "Download from Research"
    ],
    "hist": [
+    [
+     "2027-01-01",
+     "Revision 1.13: Wording: the dataset is now described as the source of every Phase I result on this site, not of every figure, because calculators, maps and published research have sources of their own. No measured value changed."
+    ],
     [
      "2026-12-29",
      "Revision 1.12: Stage: the strength and shrinkage questions are now marked First results reported instead of Field demonstrated, because their results come from cylinders and prisms. Withdrawn values now have their own download, each linked to the record that replaced it. No measured value changed."
@@ -4058,10 +4068,10 @@
  },
  "build": {
   "siteDataset": "OB-DS-PE1",
-  "siteRevision": "1.12",
+  "siteRevision": "1.13",
   "platformRevision": "1.2",
-  "revision": "1.12+p1.2",
-  "siteHash": "9bcf6f68d0aa9591",
+  "revision": "1.13+p1.2",
+  "siteHash": "147d8b1112418f93",
   "platformHash": "ec3613eae444c899"
  }
 }
