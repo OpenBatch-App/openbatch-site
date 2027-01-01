@@ -11,7 +11,7 @@ const inquiry = require('./src/_data/inquiry.json');
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'epd-scene', 'scene-kit', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'presentations', 'field-app', 'packets', 'people-scene',
   'assist-scene', 'binder-lab', 'binder-scene', 'capacity-scene', 'carbonlab', 'cold-scene', 'cornerstone-scene', 'epd-assist', 'explain-scene', 'field-guide', 'field-voice', 'glasses-scene', 'grant-scene', 'home-scene', 'journey-scene', 'learn-scene', 'merch-zoom', 'mission-art', 'onboarding', 'open-specs', 'opening', 'products-3d',
-  'questions-scene', 'openterms', 'openvote', 'opennews', 'opencalendar', 'film-theater', 'research-scene', 'results-scene', 'review-scene', 'road-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'who-art', 'why-scene', 'yard', 'field-photos', 'footer-menu', 'shorts-phone'];
+  'questions-scene', 'openterms', 'openvote', 'opennews', 'next-art', 'opencalendar', 'film-theater', 'research-scene', 'results-scene', 'review-scene', 'road-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'who-art', 'why-scene', 'yard', 'field-photos', 'footer-menu', 'shorts-phone'];
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
@@ -31,6 +31,7 @@ module.exports = config => {
   config.on('eleventy.after', async ({ dir }) => {
     const page = `${dir.output}/map/index.html`, hash = createHash('sha256');
     for (const f of ['map.js', 'community.js', 'locations.csv', 'directory.csv', 'reference.csv', 'community.csv', 'basemap.pmtiles']) hash.update(fs.readFileSync(`map/${f}`));
+    for (const f of fs.readdirSync('map/aerial').sort()) hash.update(fs.readFileSync(`map/aerial/${f}`));
     hash.update(fs.readFileSync('src/js/form.js'));
     /* the OpenNews briefs about each project, so the map can link to them */
     const news = JSON.stringify(onMap((await require('./src/_data/opennews.js')()).all));

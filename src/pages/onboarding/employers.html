@@ -50,6 +50,12 @@ Write down any questions and bring them with you.</textarea>
     <div><h4>Ask them</h4><p>{{ d.ask }}</p></div></li>
 {%- endfor %}
   </ol>
+  <div class="oo-later">
+   <div><h3>Then ask again</h3><p>People keep what they’ve had to remember more than once. Each set takes a few minutes, on site and without notes.</p></div>
+{%- for x in c.later %}
+   <div><h4>{{ x.when }}</h4><ul>{% for q in x.ask %}<li>{{ q }}</li>{% endfor %}</ul></div>
+{%- endfor %}
+  </div>
  </div>
 </section>
 

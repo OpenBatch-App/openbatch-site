@@ -1,4 +1,4 @@
-/* OpenSpecs: the reviewer's pen on the sample specification. Each [data-ink] phrase gets a pen mark (ring, line, tick, ask) drawn over it,
+/* OpenSpecs: the reviewer's pen on the sample specification, and the pictures beside the lines worth a second look. Each [data-ink] phrase gets a pen mark (ring, line, tick, ask) drawn over it,
    shaped by perfect-freehand (vendor/). Marks are drawn once when first seen, and at once for people who ask for less motion. They are decoration: the words carry the meaning. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg', still = matchMedia('(prefers-reduced-motion: reduce)'), lib = window.PerfectFreehand;
@@ -32,4 +32,21 @@
   const tabs = [...document.querySelectorAll('.os-sheet [aria-controls]')];
   const pick = (b, focus) => { tabs.forEach(t => { const on = t === b; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on); }); if (focus) b.focus({ preventScroll: true }); if (lib) draw(b, true); };
   tabs.forEach((b, i) => { b.addEventListener('click', () => pick(b)); b.addEventListener('keydown', e => { const to = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); pick(tabs[(to + tabs.length) % tabs.length], true); }); });
+
+  /* the lines worth a second look: one picture at a time. It opens as often written, gets its pen mark, then turns to what to ask; the two buttons go back and forth */
+  const lines = document.getElementById('osLines'), wide = matchMedia('(min-width:1001px)'); let timer, raf;
+  if (!lines) return; lines.classList.add('js');
+  const say = (fig, s) => { fig.classList.toggle('ask', s === 'ask'); fig.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === s)); };
+  const mark = fig => { cancelAnimationFrame(raf); const path = fig.querySelector('.pen'); if (!lib || !path) return;
+    path._pts ||= (() => { const g = document.createElementNS(NS, 'path'); g.setAttribute('d', path.dataset.pen); const n = g.getTotalLength(); return Array.from({ length: 70 }, (_, i) => { const q = g.getPointAtLength(n * i / 69); return [q.x, q.y]; }); })();
+    if (still.matches) return path.setAttribute('d', shape(path._pts)); path.setAttribute('d', ''); let t0; const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 800); path.setAttribute('d', shape(path._pts.slice(0, Math.max(2, Math.round(70 * k))))); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  const play = fig => { clearTimeout(timer); say(fig, 'now'); mark(fig); if (!still.matches) timer = setTimeout(() => say(fig, 'ask'), 3600); };
+  const open = li => { [...lines.children].forEach(x => { const on = x === li; x.classList.toggle('on', on); x.querySelector('.os-l').setAttribute('aria-expanded', on); }); clearTimeout(timer); if (li) play(li.querySelector('.os-pic')); };
+  lines.addEventListener('click', e => {
+    const s = e.target.closest('[data-s]'), l = e.target.closest('.os-l');
+    if (s) { clearTimeout(timer); const fig = s.closest('.os-pic'); say(fig, s.dataset.s); if (s.dataset.s === 'now') mark(fig); }
+    if (l) { const li = l.closest('li'), was = l.getBoundingClientRect().top; open(!wide.matches && li.classList.contains('on') ? null : li); if (!wide.matches) scrollBy({ top: l.getBoundingClientRect().top - was, behavior: 'instant' }); }
+  });
+  wide.addEventListener('change', () => { if (wide.matches && !lines.querySelector('.on')) open(lines.children[0]); });
+  const first = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { first.disconnect(); if (lines.children[0].classList.contains('on')) play(lines.querySelector('.os-pic')); } }, { threshold: .4 }); first.observe(lines.querySelector('.os-pic'));
 })();

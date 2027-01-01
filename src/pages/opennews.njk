@@ -4,7 +4,7 @@ section: "opennews"
 title: "OpenNews: Cement and Concrete News, Explained"
 description: "What’s changing in cement and concrete, why it matters on the job, and a link to every source. National news with a Pacific Northwest view."
 image: "/img/pe-screeding.jpg"
-scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/masthead.js", "opennews/opennews.js"]
+scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "opennews/masthead.js", "opennews/globe.js", "opennews/opennews.js"]
 ---
 {# The briefs are in src/_data/opennewsBriefs.json, approved ones only. tools/opennews-lib.js holds the subjects, regions and rules. #}
 {% macro src(a) %}<p class="on-src"><b>{{ a.label }}</b><span>{{ a.from }}</span><time datetime="{{ a.date }}">{{ a.day }}</time></p>{% endmacro %}
@@ -41,6 +41,7 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
 {% if lead %}
 <section class="on-front" aria-label="Top stories">
  <div class="in">
+  <div class="on-col">
   <article class="on-lead">
    <p class="on-k">{{ lead.deskName }}</p>
    <h2><a href="{{ lead.url }}">{{ lead.headline | safe }}</a></h2>
@@ -49,6 +50,20 @@ scripts: ["opennews/ticker/scrolling-content.min.js", "opennews/ticker.js", "ope
    <p class="on-w"><b>Why it matters.</b> {{ lead.matters }}</p>
    {{ src(lead) }}
   </article>
+  {% if opennews.globe.length %}<section class="on-world" aria-labelledby="h-on-w" data-pagefind-ignore>
+   <div class="on-globe" id="onGlobe">
+    <canvas aria-hidden="true"></canvas>
+    <h3 id="h-on-w">Map OpenNews</h3>
+    <ol id="onPlaces">
+{%- for a in opennews.globe %}
+     <li data-lat="{{ a.place.lat }}" data-lon="{{ a.place.lon }}"><b>{{ a.place.name }}</b><a href="{{ a.url }}">{{ a.headline | safe }}</a><time datetime="{{ a.date }}">{{ a.day }}</time></li>
+{%- endfor %}
+    </ol>
+    <p class="on-turn" hidden><button type="button" data-turn="-1" aria-label="Previous story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button type="button" data-hold aria-label="Pause the globe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg></button><button type="button" data-turn="1" aria-label="Next story"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><span></span></p>
+   </div>
+   {% if opennews.placeless.length %}<p class="on-nowhere"><b>No single place</b>{% for a in opennews.placeless %}<a href="{{ a.url }}">{{ a.short or a.title }}</a>{% endfor %}</p>{% endif %}
+  </section>{% endif %}
+  </div>
   {% if opennews.front.length %}<div class="on-side">
 {%- for a in opennews.front %}
    <article><p class="on-k">{{ a.deskName }}</p><h3><a href="{{ a.url }}">{{ a.headline | safe }}</a></h3><p>{{ a.summary }}</p>{{ src(a) }}</article>
