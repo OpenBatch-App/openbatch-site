@@ -37,6 +37,8 @@ const visit = async (c, url, width) => {
   await p.goto(at + url); await p.waitForTimeout(url === '/platform/' || url.startsWith('/map/') ? 2500 : 400);
   const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 0) say(`is ${wide}px wider than the screen`);
+  /* a picture with width and height in its tag needs height:auto in the CSS, or it keeps its full-size height in a narrow column */
+  for (const m of await p.evaluate(() => [...document.querySelectorAll('img[width][height]')].filter(i => { const w = i.offsetWidth, h = i.offsetHeight, aw = +i.getAttribute('width'), ah = +i.getAttribute('height'); return w && h && Math.abs(h - ah) < 2 && w < aw * .8 }).map(i => `${i.getAttribute('src')} is ${i.offsetWidth} by ${i.offsetHeight}`))) say(`a picture is stretched tall: ${m}`);
   await p.evaluate(axe);
   /* left out on purpose: the big faded numerals on Speaking are decoration, and the two calendars' "Jan 9" month buttons are read as "January 2027, 9 events" */
   const found = await p.evaluate(() => axe.run({ exclude: [['.ap-no'], ['#ocMonths'], ['#opMonths']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], resultTypes: ['violations'] }));

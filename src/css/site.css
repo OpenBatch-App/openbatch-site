@@ -667,7 +667,7 @@ section[id],[id=join]{scroll-margin-top:72px}
 .lcard p{margin:0;font-size:14.5px;color:var(--mut)}
 .lcard .lt2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto}
 .lcard .lt2 .tag{margin:0}
-.lcard img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#F7F7F2;display:block}
+.lcard img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#F7F7F2;display:block}
 .lcard .ph0{aspect-ratio:3/2;border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;font-size:13px;color:var(--mut);text-align:center;padding:10px}
 .lempty{padding:24px;border:1.5px dashed var(--line);border-radius:10px;color:var(--mut)}
 .ldet{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
