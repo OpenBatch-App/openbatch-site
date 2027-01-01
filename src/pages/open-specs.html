@@ -4,7 +4,7 @@ section: "open-specs"
 title: "OpenSpecs: Concrete Specifications for Owners, Architects and Engineers"
 description: "Review a concrete specification clause by clause, with the reason and source behind each finding. Aligned with NRMCA, NCSEA, ACI and LEED guidance, and independent."
 image: "/img/pe-screeding.jpg"
-scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js"]
+scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "open-specs/pdf.js", "open-specs/report.js", "open-specs/app.js", "open-specs/vendor/perfect-freehand.js", "open-specs/ink.js", "open-specs/open.js"]
 ---
 <section class="hero uh" aria-labelledby="h-os">
  <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,56px)">
@@ -41,7 +41,8 @@ scripts: ["open-specs/rules.js", "open-specs/draft.js", "open-specs/docx.js", "o
   </ul>
   <div class="os-open">
    <h3>That’s the Open in OpenSpecs</h3>
-   <ul><li><b>Open sources.</b> Every finding names the publication behind it and its edition.</li><li><b>Open rules.</b> You can see what we look for, why, and what to check first.</li><li><b>Open to correction.</b> If a rule can be better, <a href="/get-involved/?for=spec-help#join">tell us</a>. Engineers, specifiers and producers are all welcome.</li></ul>
+   <!-- The pictures are drawn in src/_data/specOpen.js and moved by open-specs/open.js. Without it, or with reduced motion, they stay still. -->
+   <ul id="osOpen"><li><div class="os-op" data-open="sources"><svg viewBox="0 0 360 216" aria-hidden="true">{{ specs.open.sources | safe }}</svg><i class="ob-mark" aria-hidden="true"></i></div><b>Open sources.</b> Every finding names the publication behind it and its edition.</li><li><div class="os-op" data-open="rules"><svg viewBox="0 0 360 216" aria-hidden="true">{{ specs.open.rules | safe }}</svg></div><b>Open rules.</b> You can see what we look for, why, and what to check first.</li><li><div class="os-op" data-open="correction"><svg viewBox="0 0 360 216" aria-hidden="true">{{ specs.open.correction | safe }}</svg></div><b>Open to correction.</b> If a rule can be better, <a href="/get-involved/?for=spec-help#join">tell us</a>. Engineers, specifiers and producers are all welcome.</li></ul>
    <p class="os-ind">{{ specs.independent }}</p>
   </div>
  </div>
