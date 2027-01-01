@@ -10,20 +10,20 @@ const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 4 88 96"><g fil
 const uri = (type, data) => `data:${type};base64,${Buffer.from(data).toString('base64')}`;
 const wanted = new Map();
 
-/* the address of a page's card. `tall` is an upright video's picture. */
-const shareCard = (url, title, image, tall) => {
+/* the address of a page's card. `tall` is an upright video's picture. `term` is a word from OpenTerms: its card carries the definition. */
+const shareCard = (url, title, image, tall, term) => {
   if (/^\/opennews\/share\//.test(image || '')) return image; /* OpenNews draws its own (opennews-art.js) */
   const at = `/cards/${url.replace(/^\/|\/$/g, '').replace(/[^\w-]+/g, '-').toLowerCase() || 'home'}.jpg`, was = wanted.get(at);
   if (was && was.url !== url) throw new Error(`${url} and ${was.url} would share the card ${at}`);
   if (image === '/img/pe-screeding.jpg' && url !== '/') image = null;
-  wanted.set(at, { url, title, image, tall });
+  wanted.set(at, { url, title, image, tall, term });
   return at;
 };
 
 const el = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children } });
 const pic = (src, width, height, style = {}) => ({ type: 'img', props: { src, width, height, style } });
 let fonts;
-async function draw({ title, image, tall }) {
+async function draw({ title, image, tall, term }) {
   const sharp = require('sharp'), file = image && image.slice(1);
   const jpg = s => s.jpeg({ quality: 82, mozjpeg: true }).toBuffer();
   if (file && !tall && !PHOTO.test(image) && !image.startsWith('/img/')) {
@@ -33,6 +33,14 @@ async function draw({ title, image, tall }) {
   }
   const mod = require('satori'), satori = mod.default || mod, { Resvg } = require('@resvg/resvg-js');
   fonts ||= [600, 800].map(weight => ({ name: 'Noto Sans', weight, style: 'normal', data: fs.readFileSync(require.resolve(`@fontsource/noto-sans/files/noto-sans-latin-${weight}-normal.woff2`)) }));
+  if (term) {
+    const n = term.def.length, size = n > 300 ? 30 : n > 220 ? 34 : n > 130 ? 39 : 46, name = term.term.length;
+    const svg = await satori(el('div', { flexDirection: 'column', justifyContent: 'space-between', width: W, height: H, boxSizing: 'border-box', padding: '50px 64px 46px', background: FOREST, color: '#fff', fontFamily: 'Noto Sans' },
+      el('div', { alignItems: 'center', justifyContent: 'space-between' }, el('div', { alignItems: 'center' }, pic(uri('image/svg+xml', MARK), 46, 50), el('div', { marginLeft: 16, fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em' }, 'OpenBatch')), el('div', { fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: LIME }, 'OpenTerms')),
+      el('div', { flexDirection: 'column' }, el('div', { fontSize: name > 36 ? 50 : name > 24 ? 60 : 76, lineHeight: 1.08, fontWeight: 800, letterSpacing: '-0.03em' }, term.term), el('div', { marginTop: 22, fontSize: size, lineHeight: 1.38, fontWeight: 600, color: '#E6EEEA' }, term.def)),
+      el('div', { borderTop: `4px solid ${LIME}`, paddingTop: 18, justifyContent: 'space-between', fontSize: 23, fontWeight: 600, color: '#D3DED9' }, el('div', {}, 'openbatch.app/terms'), el('div', {}, term.by.replace('OpenTerms by OpenBatch.', '').trim()))), { width: W, height: H, fonts });
+    return jpg(sharp(new Resvg(svg).render().asPng()));
+  }
   const side = file ? (tall ? 354 : 460) : 0, room = W - side - 128, n = title.length;
   const size = side ? (n > 75 ? 46 : n > 48 ? 54 : n > 26 ? 62 : 72) : (n > 75 ? 64 : n > 40 ? 76 : 92);
   const parts = [el('div', { position: 'relative', flexDirection: 'column', justifyContent: 'space-between', width: W - side, height: H, boxSizing: 'border-box', padding: '54px 64px 52px' },

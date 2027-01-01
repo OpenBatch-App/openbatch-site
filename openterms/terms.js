@@ -39,7 +39,7 @@ function shut(li){li.classList.remove('open');li.firstElementChild.setAttribute(
 function toggle(li,t){const go=!li.classList.contains('open');li.classList.toggle('open',go);li.firstElementChild.setAttribute('aria-expanded',String(go));if(!go||li.querySelector('.ot-more'))return;
  const d=document.createElement('div'),p=document.createElement('p'),a=document.createElement('button'),b=document.createElement('button');d.className='ot-more';
  p.textContent=!t.s?'Be the first to define this one. Do you use this word?':t.pub?'Did we get this right?':'Not confirmed yet. Is this how you use the word?';
- a.type=b.type='button';a.className='sbtn';a.textContent=act(t);a.addEventListener('click',()=>contribute(t));b.className='sbtn';b.textContent='More';b.setAttribute('aria-label','More about '+t.term);b.addEventListener('click',()=>open(t,b));d.append(p,a,b);li.append(d)}
+ a.type=b.type='button';a.className='sbtn';a.textContent=act(t);a.addEventListener('click',()=>contribute(t));b.className='sbtn';b.textContent='More';b.setAttribute('aria-label','More about '+t.term);b.addEventListener('click',()=>open(t,b));d.append(p,a,b);if(t.s){const c=document.createElement('button');c.type='button';c.className='sbtn';c.textContent='Share';c.setAttribute('aria-label','Share '+t.term);c.setAttribute('aria-haspopup','dialog');shares(c,t);d.append(c)}li.append(d)}
 const act=t=>t.s&&!t.pub?'Confirm or correct it':t.s?'Suggest a change':'Help define it';
 const contribute=t=>start(t.term,t.s&&!t.pub?'Confirm or correct an AI definition':t.s?'Correction':'Definition',t);
 terms.forEach(t=>t.li.firstElementChild.setAttribute('aria-expanded','false'));
@@ -73,8 +73,14 @@ function meaning(t){const d=$('otCardD'),s=document.createElement('span');d.repl
   if(t.from.length){const p=document.createElement('p');p.className='ot-aif';p.append(t.from.length>1?'Sources: ':'Source: ');t.from.forEach((a,i)=>{if(i)p.append(', ');p.append(a.cloneNode(true))});d.append(p)}}
  else if(t.s){const a=document.createElement('a');a.href='/terms/'+t.slug+'/';a.textContent='Sources and history';d.append(a)}
  $('otCardGo').textContent=act(t);if(window.OTcommunity)OTcommunity.mount($('otCom'),{id:t.id,term:t.term,def:t.def})}
-function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;if(t.s)t.marks.forEach(m=>$('otCardT').append(' ',m.cloneNode(true)));$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;$('otCardCopy').textContent='Copy link';meaning(t);
- const seen=new Set([t.id]),near=[];for(const w of cut(t.term).filter(w=>w.length>3).sort((a,b)=>b.length-a.length))for(const i of find(w).ids){if(near.length>4)break;if(!seen.has(i)){seen.add(i);near.push(byId.get(i))}}
+/* a definition is shared as itself, with its own address: a page of its own where it has one. share-kit/share.js does the rest */
+const urlOf=t=>location.origin+('u' in t.li.dataset?'/terms/'+t.slug+'/':'/terms/#term-'+t.slug),said=t=>({term:t.term,def:t.def,from:[...t.li.querySelectorAll('.ot-m.src')].map(m=>m.textContent),open:!t.pub});
+const shares=(b,t)=>{Object.assign(b.dataset,{share:'',full:'',url:urlOf(t),title:t.term,text:OTsay.text(said(t))});if('u' in t.li.dataset)b.dataset.image='/cards/terms-'+t.slug+'.jpg';else delete b.dataset.image};
+function passOn(t){const set=(id,v)=>{const b=$(id),s=b.querySelector('span');b.dataset.copyLink=v;if(b.dataset.was)s.textContent=b.dataset.was};set('otCardCopy',urlOf(t));const d=!!t.s;['otCardShare','otCardDef','otCardCite'].forEach(i=>{$(i).hidden=!d});$('otCardPage').hidden=!('u' in t.li.dataset);$('otCardPage').href='/terms/'+t.slug+'/';
+ if(d){shares($('otCardShare'),t);set('otCardDef',OTsay.copy(said(t),urlOf(t)));set('otCardCite',OTsay.cite(said(t),urlOf(t)))}}
+function open(t,from){now=t;if(from)back=from;$('otCardT').textContent=t.term;if(t.s)t.marks.forEach(m=>$('otCardT').append(' ',m.cloneNode(true)));$('otCardA').textContent=t.area;$('otCardW').textContent=t.also?'Also: '+t.also:'';$('otCardW').hidden=!t.also;passOn(t);meaning(t);
+ /* hand-picked relations where there are some, or else terms that share a word */
+ const seen=new Set([t.id]),near=(t.li.dataset.r||'').split(' ').map(s=>bySlug.get(s)).filter(Boolean);if(!near.length)for(const w of cut(t.term).filter(w=>w.length>3).sort((a,b)=>b.length-a.length))for(const i of find(w).ids){if(near.length>4)break;if(!seen.has(i)){seen.add(i);near.push(byId.get(i))}}
  const box=$('otNear');box.replaceChildren();if(near.length){const h=document.createElement('span');h.textContent='Related words';box.append(h);near.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x.term;b.addEventListener('click',()=>open(x));box.append(b)})}
  $('otPrev1').disabled=!t.n;$('otNext1').disabled=t.n===terms.length-1;history.replaceState(null,'','#term-'+t.slug);if(!dlg.open)dlg.showModal();else dlg.scrollTop=0;
  if(!reduce.matches&&dlg.animate)$('otCardT').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'})}
@@ -82,7 +88,6 @@ dlg.addEventListener('close',()=>{if(location.hash.startsWith('#term-'))history.
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});$('otCardX').addEventListener('click',()=>dlg.close());
 $('otPrev1').addEventListener('click',()=>open(terms[now.n-1]));$('otNext1').addEventListener('click',()=>open(terms[now.n+1]));
 $('otCardGo').addEventListener('click',()=>{const t=now;back=null;dlg.close();contribute(t)});
-$('otCardCopy').addEventListener('click',async()=>{const u=location.origin+location.pathname+'#term-'+now.slug;try{await navigator.clipboard.writeText(u);$('otCardCopy').textContent='Link copied'}catch(e){$('otCardCopy').textContent=u}});
 const pick=e=>{const li=e.target.closest('li'),a=e.target.closest('a');if(!li||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=byId.get(li.dataset.i);if(a?a!==li.firstElementChild:li.classList.contains('open')||!e.target.closest('.ot-pre'))return;e.preventDefault();toggle(li,t)};
 az.addEventListener('click',pick);hits.addEventListener('click',pick);
 const fromUrl=()=>{const h=location.hash,t=h.startsWith('#term-')&&bySlug.get(h.slice(6)),i=groups.findIndex(g=>'#'+g.id===h);if(t){at=groups.findIndex(g=>g.terms.includes(t));draw();open(t)}else if(i>=0){at=i;draw()}};

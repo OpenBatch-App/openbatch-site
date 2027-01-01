@@ -8,6 +8,7 @@ eleventyComputed:
   description: "{{ a.summary | safe }}"
   image: "{{ a.share }}"
 ---
+{%- set marked = a | linkTerms %}
 <article class="on-brief">
  <header class="in">
   <div>
@@ -22,11 +23,11 @@ eleventyComputed:
  </header>
  <div class="in on-body">
   <div class="on-text">
-   <h2>What happened</h2><p>{{ a.happened }}</p>
+   <h2>What happened</h2><p>{{ marked.happened | safe }}</p>
    {% if a.chart %}<figure class="on-chart"><figcaption>{{ a.chart.title }}</figcaption>{{ a.chart.svg | safe }}<p>{{ a.chart.unit }} Source: {{ a.chart.source }}.</p></figure>{% endif %}
-   <h2>Why it matters</h2><p>{{ a.matters }}</p>
-   <h2>What isn’t known yet</h2><p>{{ a.unknown }}</p>
-   <h2>What to watch</h2><p>{{ a.watch }}</p>
+   <h2>Why it matters</h2><p>{{ marked.matters | safe }}</p>
+   <h2>What isn’t known yet</h2><p>{{ marked.unknown | safe }}</p>
+   <h2>What to watch</h2><p>{{ marked.watch | safe }}</p>
    {% if a.disclosure %}<p class="on-dis"><b>Our connection.</b> {{ a.disclosure }}</p>{% endif %}
    {% if a.corrections.length %}<h2>Corrections</h2><ul>{% for c in a.corrections %}<li>{{ c.date }}: {{ c.what }}</li>{% endfor %}</ul>{% endif %}
    <p class="on-by">{% if a.draft %}<b>Draft, not yet approved.</b>{% else %}Published {{ a.publishedDay }}{% if a.updatedDay %}, updated {{ a.updatedDay }}{% endif %}.{% if a.confirmedDay %} First published as early news, confirmed {{ a.confirmedDay }}.{% endif %}{% endif %} <a href="#tell">Comment or correct this story</a></p>
@@ -50,6 +51,7 @@ eleventyComputed:
   </div>
   <aside aria-label="Sources and related pages">
    <h2>Read the original</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a><small>{{ s.publisher }}<br>{{ s.kindName }}, {{ s.day if s.published else "no date given" }}<br>We read it {{ s.checkedDay }}</small></li>{% endfor %}</ul>
+   {% if a.terms.length %}<h2>Terms in this story</h2><ul>{% for t in a.terms %}{% set w = termRefs.bySlug[t.slug] %}<li><a href="{{ w.url }}">{{ w.term }}</a><small>{{ w.area }}</small></li>{% endfor %}</ul>{% endif %}
    {% if a.places.length %}<h2>See it on OpenMap</h2><ul>{% for p in a.places %}<li><a href="{{ p.url }}">{{ p.name }}</a></li>{% endfor %}</ul>{% endif %}
    {% if a.related.length %}<h2>On OpenBatch</h2><ul>{% for r in a.related %}<li><a href="{{ r.url }}">{{ r.name }}</a></li>{% endfor %}</ul>{% endif %}
   </aside>

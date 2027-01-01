@@ -1,10 +1,11 @@
 /* OpenNews: the rules every published brief must meet, and what the pages show. The build stops on a problem.
    src/_data/opennewsBriefs.json is public, so it holds approved briefs only. Leads and drafts stay out of this repository. */
+const { termProblems } = require('./term-links.js'), KNOWN = require('../src/_data/openTermsPilot.json').map(t => t.slug);
 const DESKS = { cement: 'Cement and manufacturing', readymix: 'Ready-mix and precast', materials: 'Materials and technology', research: 'Research and field trials', carbon: 'Carbon and sustainability', standards: 'Standards and specifications', markets: 'Markets and infrastructure', people: 'People and workforce', openbatch: 'From OpenBatch' };
 const REGIONS = { northwest: 'Pacific Northwest', us: 'United States', world: 'International' };
 /* what a source is, in the words a reader sees */
 const KINDS = { official: 'Official record', research: 'Research report', company: 'Company announcement', association: 'Association announcement', university: 'University announcement', reporting: 'Independent reporting', openbatch: 'From OpenBatch' };
-const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'early', 'confirmed', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections'];
+const FIELDS = ['id', 'slug', 'title', 'summary', 'desk', 'regions', 'date', 'happened', 'matters', 'unknown', 'watch', 'chart', 'tape', 'announced', 'sources', 'map', 'place', 'early', 'confirmed', 'related', 'disclosure', 'approved', 'published', 'updated', 'corrections', 'terms'];
 const REQUIRED = ['title', 'summary', 'happened', 'matters', 'unknown', 'watch'];
 const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(new Date(s + 'T12:00Z')) && new Date(s + 'T12:00Z').toISOString().startsWith(s);
 const isDate = s => isDay(s) || (typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s)); /* a month alone, when a source gives no day */
@@ -74,6 +75,7 @@ function problems(list, { drafts = false, now = new Date(), places = {} } = {}) 
     if (a.early && a.confirmed) say('can’t be early news and confirmed at once');
     if (a.confirmed !== undefined && (!isDay(a.confirmed) || new Date(a.confirmed) > now)) say('needs the day it was confirmed');
     for (const id of [].concat(a.map || [])) if (!Object.hasOwn(places, id)) say(`names a project that isn't on OpenMap: ${id}`);
+    termProblems(a, KNOWN).forEach(say);
     for (const c of a.corrections || []) if (!isDay(c.date) || !c.what) say('has a correction without a date or what changed');
     if (drafts) continue;
     if (!a.approved?.by || !isTime(a.approved?.at)) say('has not been approved by a named person');

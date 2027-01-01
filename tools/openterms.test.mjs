@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const need = createRequire(import.meta.url), { linkTerms, termProblems } = need('./term-links.js'), refs = need('../src/_data/termRefs.js'), say = need('../openterms/say.js'), { links } = need('../share-kit/share.js');
+const spec = need('../src/_data/specTerms.json'), briefs = need('../src/_data/opennewsBriefs.json'), rules = fs.readFileSync(new URL('../open-specs/rules.js', import.meta.url), 'utf8');
+const brief = (happened, terms, more = {}) => ({ happened, matters: '', unknown: '', watch: '', terms, ...more }), plain = h => h.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(n));
+
+test('only the exact words are marked, once, as a link to the term', () => {
+  const got = linkTerms(brief('Fly ashes and fly ash, then fly ash.', [{ slug: 'fly-ash', words: 'fly ash' }]));
+  assert.equal(got.happened, 'Fly ashes and <a class="otd" href="/terms/fly-ash/" data-term="fly-ash">fly ash</a>, then fly ash.');
+  assert.ok(!linkTerms(brief('A non-slag cement', [{ slug: 'slag-cement', words: 'slag' }])).happened.includes('<a'));
+});
+test('longer words win where two overlap, and the text is escaped', () => {
+  const got = linkTerms(brief('A <b> & blended cement', [{ slug: 'portland-cement', words: 'cement' }, { slug: 'blended-cement', words: 'blended cement' }])).happened;
+  assert.ok(got.includes('data-term="blended-cement">blended cement</a>') && !got.includes('portland-cement') && !got.includes('<b>'));
+});
+test('marking terms never changes a word of a published brief', () => { for (const a of briefs) for (const [k, html] of Object.entries(linkTerms(a))) assert.equal(plain(html), a[k], a.id) });
+test('a brief can’t explain an unknown, missing or repeated term', () => {
+  const says = (terms, re) => assert.match(termProblems(brief('fly ash', terms), ['fly-ash']).join('\n'), re);
+  says([{ slug: 'nope', words: 'fly ash' }], /isn't in openTermsPilot/); says([{ slug: 'fly-ash', words: 'slag' }], /isn't in its text/); says([{ slug: 'fly-ash', words: 'fly ash' }, { slug: 'fly-ash', words: 'fly ash' }], /twice/); says([], /empty/);
+});
+test('every picked term has a definition, a page address and its status in what is shared', () => {
+  for (const t of Object.values(refs.bySlug)) { assert.ok(t.def && t.url === `/terms/${t.slug}/`, t.slug); if (t.open) for (const s of [t.text, t.copy, t.cite]) assert.match(s, /Not confirmed yet/); for (const b of t.from) assert.ok(t.text.includes(b) && t.cite.includes(b)) }
+});
+test('every OpenSpecs finding that names terms exists', () => { for (const k of Object.keys(spec)) assert.ok(rules.includes(`id: '${k}'`) || (k.startsWith('f-') && rules.includes(`${k.slice(2)}: {`)), k) });
+test('a shared definition carries the meaning and its own address, with marks like w/cm kept', () => {
+  const t = { term: 'w/cm & “ratio”', def: 'CO₂ 50% less.', from: ['ACI'], open: true }, url = 'https://openbatch.app/terms/#term-w-cm', to = links({ url, title: t.term, text: say.text(t), full: true });
+  for (const k of ['email', 'text', 'whatsapp']) for (const w of [t.term, t.def, url, 'Not confirmed yet.']) assert.ok(decodeURIComponent(to[k]).includes(w), `${k} ${w}`);
+  assert.equal(new URL(to.linkedin).searchParams.get('url'), url);
+});
