@@ -1,5 +1,7 @@
 /* OpenOnboarding: the interactive picture at the top of every lesson. The lesson's drawing is in scenes/; this file draws it, moves the camera,
    places the buttons on the picture and builds the panel beside it. Nothing is scored or sent anywhere.
+   A lesson with its own shot list has cam(i, p, s), which gives [x, y, width] at p seconds into stop i, and names its distant layer in far.
+   A lesson with scene.ride also has a narrated ride: the recording's own clock sets the stop and the moment, so the picture keeps to the words.
    Without this script the same words are in the page as a plain list. */
 (()=>{
 const C=window.__obCourse,stage=document.querySelector('.oo-stage'),data=document.getElementById('ooData');if(!C||!stage||!data)return;
@@ -17,19 +19,19 @@ let ctx=null,cv=null;if(A.draw){cv=h('canvas');pic.after(cv);ctx=cv.getContext('
 C.wire(pic);const $=id=>document.getElementById(id),one=q=>pic.querySelector(q),all=q=>[...pic.querySelectorAll(q)];
 const s={on:D.kind==='steps'||D.kind==='pick'||D.kind==='sort'||D.kind==='match'?0:-1,p:0,dt:0,still:calm.matches,jump:true,has:[0,0,0,0],p0:[9,9,9,9],v:0,dry:false,placed:{},fix:{},done:false,strokes:[]};
 const FULL=[(A.W>900?450:A.W/2),260,900],camOf=i=>i<0||!A.cams?(A.cams&&A.W>900?A.cams[0]:FULL):A.cams[i];
-let cam=[...camOf(s.on)],from=cam,to=cam,cq=1;const go=i=>{from=[...cam];to=camOf(i);cq=s.still?1:0;if(s.still)cam=[...to]};
+let cam=[...camOf(s.on)],from=cam,to=cam,cq=1;const far=A.far&&document.getElementById(A.far);const go=i=>{from=[...cam];to=camOf(i);cq=s.still?1:0;if(s.still)cam=[...to]};
 const spots=[];
-function place(){const w=cam[2],hh=w*520/900,x0=clamp(cam[0]-w/2,0,Math.max(0,A.W-w)),y0=clamp(cam[1]-hh/2,0,520-hh);pic.setAttribute('viewBox',`${f(x0)} ${f(y0)} ${f(w)} ${f(hh)}`);spots.forEach((b,i)=>{const [x,y]=A.spots[i],px=(x-x0)/w,py=(y-y0)/hh;b.style.left=px*100+'%';b.style.top=py*100+'%';b.hidden=px<.02||px>.98||py<.02||py>.98})}
-function frame(t){if(cq<1){cq=Math.min(1,cq+s.dt/.95);const e=ease(cq);cam=from.map((v,i)=>mix(v,to[i],e))}
+function place(){const w=cam[2],hh=w*520/900,x0=clamp(cam[0]-w/2,0,Math.max(0,A.W-w)),y0=clamp(cam[1]-hh/2,0,520-hh);pic.setAttribute('viewBox',`${x0.toFixed(2)} ${y0.toFixed(2)} ${w.toFixed(2)} ${hh.toFixed(2)}`);if(far){const x=x0+w/2,k=Math.pow(w/560,.45);far.setAttribute('transform',`translate(${x.toFixed(2)} 302) scale(${k.toFixed(4)}) translate(${(-.6*x-336).toFixed(2)} -302)`)}spots.forEach((b,i)=>{const [x,y]=A.spots[i],px=(x-x0)/w,py=(y-y0)/hh;b.style.left=px*100+'%';b.style.top=py*100+'%';b.hidden=px<.02||px>.98||py<.02||py>.98})}
+function frame(t){if(A.cam&&!s.still)to=A.cam(s.on,s.p,s);if(cq<1){cq=Math.min(1,cq+s.dt/(A.cam?1.5:.95));const e=ease(cq);cam=from.map((v,i)=>mix(v,to[i],e))}else if(A.cam&&!s.still)cam=A.cam(s.on,s.p,s)
  if(A.tick)A.tick(t,s,$,one,all);place();if(ctx){const k=cv.width/900;ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,900,520);A.draw(ctx,t,s)}s.jump=false}
 function size(){if(!cv)return;const w=Math.round(view.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*520/900);if(!playing)still()}}
-let raf=0,last=0,clock=2.2,seen=false,paused=false,playing=false;
-function step(now){raf=0;s.dt=Math.min(.05,(now-last)/1000||.016);last=now;clock+=s.dt;s.p+=s.dt;for(let i=0;i<4;i++)s.p0[i]+=s.dt;for(const m of [s.placed,s.fix])for(const k in m)m[k]+=s.dt;if(s.play){s.v=Math.min(1,s.v+s.dt/11);s.onv?.();if(s.v>=1)s.play=false}frame(clock);if(playing)raf=requestAnimationFrame(step)}
+let ride=null,raf=0,last=0,clock=2.2,seen=false,paused=false,playing=false;
+function step(now){raf=0;s.dt=Math.min(.05,(now-last)/1000||.016);last=now;clock+=s.dt;if(ride)ride.tick();else s.p+=s.dt;for(let i=0;i<4;i++)s.p0[i]+=s.dt;for(const m of [s.placed,s.fix])for(const k in m)m[k]+=s.dt;if(s.play){s.v=Math.min(1,s.v+s.dt/11);s.onv?.();if(s.v>=1)s.play=false}frame(clock);if(playing)raf=requestAnimationFrame(step)}
 const still=()=>{const w=s.still;s.still=true;s.dt=.016;s.p=Math.max(s.p,20);if(cq<1){cq=1;cam=[...to]}frame(clock);s.still=w};
 const run=()=>{const on=seen&&!paused&&!s.still&&!document.hidden;if(on===playing)return;playing=on;if(on){last=performance.now();raf=requestAnimationFrame(step)}else cancelAnimationFrame(raf)};
-const moved=()=>{s.p=0;if(!playing)still()};
+const moved=()=>{if(!ride?.on)s.p=0;if(!playing)still()};
 const btn=view.querySelector('.pausebtn'),draw=()=>{btn.innerHTML=`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="${paused?'M3 1.5v11l9-5.5z':'M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z'}"/></svg><span>${paused?'Play motion':'Pause motion'}</span>`};
-btn.onclick=()=>{paused=!paused;draw();run()};draw();btn.hidden=s.still;calm.addEventListener('change',()=>{s.still=calm.matches;btn.hidden=s.still;run();if(s.still)still()});
+btn.onclick=()=>{if(ride?.on){ride.toggle();return}paused=!paused;draw();run()};draw();btn.hidden=s.still;calm.addEventListener('change',()=>{s.still=calm.matches;btn.hidden=s.still;run();if(s.still)still()});
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()},{rootMargin:'60px'}).observe(view);document.addEventListener('visibilitychange',run);new ResizeObserver(size).observe(view);
 
 /* ---------- the panel ---------- */
@@ -48,7 +50,7 @@ const KIND={
   view.classList.add('seek');spotButtons(()=>'Something here. Select to look closer',i=>select(i));l.li.forEach(x=>x.r.hidden=true);
   select=i=>{if(i>=0){found.add(i);const b=spots[i];b.classList.remove('pulse');b.classList.add('got');b.setAttribute('aria-label',items[i][0]);l.li[i].r.hidden=false}s.on=i;l.open(i);spots.forEach((b,j)=>b.classList.toggle('on',j===i));go(i);back.hidden=i<0;hint.hidden=i>=0||found.size===n;said(found.size===n?`<b>That’s all ${n}.</b>`:`<b>${found.size} of ${n}</b> found`);moved()};
   box.append(status,l.ul,hint,back);back.hidden=true;said(`<b>0 of ${n}</b> found`)},
- steps(){const n=items.length,l=list(items.map(x=>x[0]),items.map(x=>`<p>${x[1]}</p>`),i=>select(i),{ol:1}),nx=go2('Next stop',()=>select((s.on+1)%n));select=i=>{s.on=i;l.open(i);go(i);nx.textContent=i===n-1?'Back to the start':'Next stop';moved()};box.append(l.ul,nx);l.open(0)},
+ steps(){const n=items.length,l=list(items.map(x=>x[0]),items.map(x=>`<p>${x[1]}</p>`),i=>select(i),{ol:1}),nx=go2('Next stop',()=>select((s.on+1)%n));select=i=>{if(ride?.seek(i))return;show(i);moved()};const show=i=>{s.on=i;l.open(i);go(i);nx.textContent=i===n-1?'Back to the start':'Next stop'};box.append(l.ul,nx);l.open(0);if(D.ride&&A.cam)ride=rider(show)},
  pick(){const l=list(items.map(x=>x[0]),items.map(x=>`<p>${x[1]}</p><dl class="oo-dl"><dt>Tells you</dt><dd>${x[2]}</dd><dt>Can’t tell you</dt><dd>${x[3]}</dd></dl>`),i=>select(i)),ag=go2('Run it again',()=>moved(),'line');select=i=>{s.on=i;l.open(i);go(i);moved()};box.append(l.ul,ag);l.open(0)},
  explore(){const l=list(items.map(x=>x[0]),items.map(x=>`<p>${x[1]}</p><p class="oo-need"><b>Needs:</b> ${x[2]}</p>`),i=>select(i),{shut:1});spotButtons(i=>items[i][0],i=>select(i));view.classList.add('ring');select=i=>{s.on=i;l.open(i);spots.forEach((b,j)=>b.classList.toggle('on',j===i));go(i);back.hidden=i<0;view.classList.toggle('zoom',i>=0);moved()};box.append(l.ul,back);back.hidden=true},
  mix(){const ready=Promise.resolve(A.init(s)),res=h('div',{className:'oo-res',role:'status'}),show=()=>{const [a,b,win]=A.names(s.has);res.innerHTML=`<b>${a}</b><p>${b}</p>`;res.classList.toggle('win',!!win)};
@@ -71,6 +73,22 @@ const KIND={
   inp.oninput=()=>{const w=[...inp.value.toUpperCase()].filter(c=>F[c]),n=w.length,cw=.15,x0=.5-(n*cw+(n-1)*.05)/2;s.strokes=w.flatMap((c,i)=>F[c].split('|').map(q=>q.split(' ').map(v=>{const [a,b]=v.split(',').map(Number);return[x0+i*(cw+.05)+a/4*cw+(b-3)*-.004,.18+b/6*.62]})));store();moved()};
   box.append(res,h('label',{className:'oo-rl',htmlFor:'ooIni',textContent:'Or type your initials'}),inp,clr);said2()}
 };
+/* ---------- the narrated ride ---------- */
+function rider(show){const {file,starts,caps}=D.ride,au=new Audio(),cap=()=>h('p',{className:'oo-cap','aria-hidden':'true',hidden:true}),c1=cap(),c2=cap(),go=h('button',{type:'button',className:'oo-ride'}),mm=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;c2.classList.add('under');au.preload='none';au.src=file;
+ let at=-1,line=-1;const R={on:false,au,label(){go.innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2v14l12-7z"/></svg><span>${R.on?'Keep going':au.ended?'Play it again':'Play the ride'}</span>${R.on?'':`<small>${mm(D.ride.seconds)}</small>`}`},
+  /* stop 0 begins with its lead-in, so its clock starts below zero */
+  put(t){let i=0;while(i<starts.length-1&&t>=starts[i+1])i++;if(i!==at){at=i;show(i)}s.p=t-starts[i];let k=-1;while(k<caps.length-1&&t>=caps[k+1][0])k++;if(k!==line){line=k;for(const c of [c1,c2]){c.textContent=k<0?'':caps[k][1];c.hidden=k<0}}},
+  tick(){if(!R.on){s.p+=s.dt;return}if(au.paused)return;const t=au.currentTime;R.v=Math.abs(t-R.v)>.25?t:Math.max(R.v,R.v+s.dt+(t-R.v-s.dt)*.12);R.put(R.v)},v:0,
+  seek(i){if(!R.on)return false;R.v=au.currentTime=i?starts[i]+.01:0;at=-1;R.put(R.v);if(au.paused)au.play().catch(stop);return true},
+  toggle(){au.paused?au.play().catch(stop):au.pause()}};
+ const stop=()=>{R.on=false;at=line=-1;c1.hidden=c2.hidden=true;stage.classList.remove('riding');go.hidden=false;R.label();draw()};
+ const sync=()=>{if(!R.on)return;paused=au.paused;go.hidden=!au.paused;stage.classList.toggle('riding',!au.paused);R.label();draw();btn.hidden=false;run()};
+ go.onclick=()=>{if(R.on){R.toggle();return}document.querySelectorAll('.oo-play audio').forEach(a=>a.pause());R.on=true;R.v=0;at=line=-1;au.currentTime=0;const q=au.play();R.put(0);q.catch(()=>{stop();go.querySelector('span').textContent='The sound didn’t load. Try again'})};
+ for(const e of ['play','pause'])au.addEventListener(e,sync);au.addEventListener('ended',()=>{R.on=false;paused=false;stop();btn.hidden=s.still;run()});
+ /* with reduced motion the pictures change from stop to stop, without the movement between */
+ au.addEventListener('timeupdate',()=>{if(R.on&&!playing&&!au.paused){R.v=au.currentTime;const w=at;R.put(R.v);if(w!==at)still()}});
+ document.querySelector('.oo-play audio')?.addEventListener('play',()=>{if(R.on)au.pause()});
+ R.label();view.append(c1,go);box.before(c2);return R}
 KIND[D.kind]();stage.classList.add('live');size();still();s.p=0;run();
-window.__ooStage={s,select:i=>select(i),still};
+window.__ooStage={s,get ride(){return ride},at(t){if(playing){cancelAnimationFrame(raf);playing=false}const d=t-(s.tt??t-1/30);s.tt=t;s.dt=clamp(d,.001,.05);clock+=s.dt;ride.put(t);frame(clock)},select:i=>select(i),still};
 })();
