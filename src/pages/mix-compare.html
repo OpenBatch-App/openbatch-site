@@ -1,0 +1,60 @@
+---
+permalink: "/mix-compare/"
+section: "mix-compare"
+widget: "mix-compare"
+title: "OpenBatch MixCompare: What Changed Between Two Concrete Mixes"
+description: "Set two concrete mixes side by side to see what changed in cement, SCMs, water and aggregate, with the water-cementitious ratio of each. Private and free."
+image: "/img/pe-mixing.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "mix-compare/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("MixCompare", "What changed between these two mixes? Enter the weights and see each difference, side by side.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Mix comparison">
+ <div class="in">
+  {{ units("The starting mixes are made up. Metric weights are for a cubic meter.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="mc"><legend>Weight in each cubic yard</legend>
+     <div class="mc-row mc-names"><span>Name</span><input type="text" maxlength="30" data-k="na" value="Control" aria-label="Name of the first mix"><input type="text" maxlength="30" data-k="nb" value="Trial" aria-label="Name of the second mix"></div>
+     <div class="mc-row" data-mat="ce" data-kind="cement" data-name="Cement"><span>Cement</span>{{ field("cea", "Cement, first mix", "lbyd", "500", 10, "data-opt") }}{{ field("ceb", "Cement, second mix", "lbyd", "350", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="sl" data-kind="scm" data-name="Slag cement"><span>Slag cement</span>{{ field("sla", "Slag cement, first mix", "lbyd", "100", 10, "data-opt") }}{{ field("slb", "Slag cement, second mix", "lbyd", "250", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="fa" data-kind="scm" data-name="Fly ash"><span>Fly ash</span>{{ field("faa", "Fly ash, first mix", "lbyd", "", 10, "data-opt") }}{{ field("fab", "Fly ash, second mix", "lbyd", "", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="xs" data-kind="scm" data-name="Another SCM"><input type="text" maxlength="40" data-k="xst" placeholder="Other SCM" aria-label="Name of another SCM">{{ field("xsa", "Another SCM, first mix", "lbyd", "", 10, "data-opt") }}{{ field("xsb", "Another SCM, second mix", "lbyd", "", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="fi" data-kind="filler" data-name="Limestone or other filler"><span>Limestone or other filler</span>{{ field("fia", "Limestone or other filler, first mix", "lbyd", "", 10, "data-opt") }}{{ field("fib", "Limestone or other filler, second mix", "lbyd", "", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="wa" data-kind="water" data-name="Mixing water"><span>Mixing water</span>{{ field("waa", "Mixing water, first mix", "lbyd", "270", 10, "data-opt") }}{{ field("wab", "Mixing water, second mix", "lbyd", "270", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="sa" data-kind="agg" data-name="Sand"><span>Sand</span>{{ field("saa", "Sand, first mix", "lbyd", "", 10, "data-opt") }}{{ field("sab", "Sand, second mix", "lbyd", "", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="st" data-kind="agg" data-name="Stone"><span>Stone</span>{{ field("sta", "Stone, first mix", "lbyd", "", 10, "data-opt") }}{{ field("stb", "Stone, second mix", "lbyd", "", 10, "data-opt") }}</div>
+     <div class="mc-row" data-mat="xo" data-kind="other" data-name="Another material"><input type="text" maxlength="40" data-k="xot" placeholder="Other" aria-label="Name of another material">{{ field("xoa", "Another material, first mix", "lbyd", "", 10, "data-opt") }}{{ field("xob", "Another material, second mix", "lbyd", "", 10, "data-opt") }}</div>
+    </fieldset>
+    <p class="wk-help">Leave a box blank when you don’t know the number. Enter 0 when the mix has none. Use the same basis for both mixes, such as saturated surface-dry aggregate and total mixing water.</p>
+   </form>
+   <div class="sr-out">
+    {{ status("2 materials change", "Cement goes down 150 lb/yd³. Slag cement goes up 150 lb/yd³. The water-cementitious ratio stays at 0.45.") }}
+    <div class="wk-pic"><h3>Each material, on one scale</h3><ul class="wk-key mc-key" id="mcKey"></ul><div id="mcPic"></div></div>
+    <div class="wk-tab mc-tab"><table><thead><tr id="mcHead"></tr></thead><tbody id="mcRows"></tbody></table></div>
+    <div class="wk-tab"><table><thead><tr><th scope="col">In each mix</th><th scope="col" id="mcNA">Control</th><th scope="col" id="mcNB">Trial</th></tr></thead><tbody>
+     <tr><th scope="row">Cement and SCMs</th><td id="mcCmA"></td><td id="mcCmB"></td></tr>
+     <tr><th scope="row">SCM share of those</th><td id="mcSA"></td><td id="mcSB"></td></tr>
+     <tr><th scope="row">Water-cementitious ratio</th><td id="mcRA"></td><td id="mcRB"></td></tr>
+     <tr><th scope="row">All the weights entered</th><td id="mcTA"></td><td id="mcTB"></td></tr></tbody></table></div>
+    {{ actions(true, "Copy the comparison") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2>
+    <p>Each change is the second mix less the first. If a weight is missing from one mix, its change and any total that needs it show as unknown, not as zero.</p>
+    <p class="wk-f">change: second − first<br>SCM share: SCMs ÷ (cement + SCMs)<br>ratio: mixing water ÷ (cement + SCMs)</p>
+    <h3>Worked example</h3><p>Both mixes have 600 lb of cement and slag, and 270 lb of water. The ratio is 0.45 in each. Slag goes from 16.7% of the cementitious materials to 41.7%.</p></div>
+   <div><h2>What weights can’t tell you</h2>
+    <ul><li>Two mixes with the same ratio can set, finish and gain strength differently. Trial batches and tests answer that.</li><li>Less cement often means less carbon, but how much depends on the source of every material. Use matching EPDs to find out.</li><li>Blended cements already hold slag, pozzolan or limestone. Enter them as cement, and look up what’s inside them.</li><li>Filler entered on its own line stays out of the ratio. Follow your specification if it counts it.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/Guide-to-Spec-2026-final.pdf">NRMCA, Guide to Improving Specifications, 2026</a>: what counts as mixing water</li><li><a href="/research/binders/">OpenBinder</a> and <a href="/open-scm/">OpenSCM</a>: what’s in each binder and SCM</li></ul></div>
+  </div>
+  {{ next([["/trial-ready/", "Is the trial ready to plan?", "TrialReady lists what to write down first."], ["/epd-assist/", "Which one has less carbon?", "EPD Assist checks whether two declarations can be compared."], ["/dose-convert/", "How much admixture does each get?", "DoseConvert turns an established rate into an amount."], ["/workability-track/", "How did each one handle?", "WorkabilityTrack keeps the slump, air and crew notes together."]]) }}
+ </div>
+</section>

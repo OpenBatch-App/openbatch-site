@@ -1,0 +1,50 @@
+---
+permalink: "/workability-track/"
+section: "workability-track"
+widget: "workability-track"
+title: "OpenBatch WorkabilityTrack: Slump, Air and Temperature Over Time"
+description: "Log slump, slump flow, air and concrete temperature as a load ages, with what was added and what the crew said. See it on one timeline. Private and free."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "workability-track/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("WorkabilityTrack", "How did the concrete change from the truck to the trowel? Log each reading and see them on one timeline.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Workability log">
+ <div class="in">
+  {{ units("The starting log is made up. Press Start a blank log to begin yours.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The load</legend>
+     <label for="wk-load"><span>Load or mix name</span><input id="wk-load" type="text" maxlength="60" data-k="load" value="Example load"></label>
+     <label for="wk-start"><span>Batch time on the ticket</span><input id="wk-start" type="time" data-k="start" value="08:00"></label>
+    </fieldset>
+    <div class="pc-add"><button type="button" id="wtBlank">Start a blank log</button></div>
+    <ul class="pc-list" id="wtRows" aria-label="Readings"></ul>
+    <div class="pc-add"><button type="button" id="wtAdd">Add a reading now</button></div>
+   </form>
+   <div class="sr-out">
+    {{ status("5 readings", "Every reading is counted from the batch time.") }}
+    <div class="wk-pic"><h3>Readings since batching</h3><div id="wtPic"></div><p class="wt-key">A dashed line marks an addition or a crew note.</p></div>
+    <div class="wk-tab wt-tab"><table id="wtTab"></table></div>
+    {{ actions(true, "Copy the log") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How to read it</h2>
+    <p>Each test has its own lane, because slump and slump flow are different tests on different scales. The dots are your readings. Nothing is drawn or estimated between them.</p>
+    <p class="wk-f">time: reading − batch time<br>change: last reading − first reading</p>
+    <h3>Worked example</h3><p>Slump reads 6 in. at 20 minutes and 4.5 in. at 45. A water reducer goes in, and it reads 6.5 in. ten minutes later. The dashed line keeps that rise from looking like the mix held its slump.</p></div>
+   <div><h2>Getting readings you can compare</h2>
+    <ul><li>Read on a schedule. NRMCA’s slump retention check takes one every 20 to 30 minutes.</li><li>Log anything added, how much, and how long it mixed.</li><li>Above about 9 inches, slump says little. Use slump flow for concrete that spreads by itself.</li><li>Record the crew’s words as they say them. Sticky, creamy and setting fast tell you things a cone can’t.</li></ul>
+    <p>WorkabilityTrack keeps a record. It doesn’t predict setting or say when to finish.</p>
+    <h3>Sources</h3><ul><li><a href="https://www.cptechcenter.org/wp-content/uploads/sites/7/2026/10/NRMCA_TIP26h-Evaluation-of-Cementitious-Materials.pdf">NRMCA, Evaluation of Cementitious Materials (TIP 26)</a>: slump retention</li><li><a href="https://store.astm.org/c0143_c0143m-26.html">ASTM C143/C143M</a>: where the slump test stops being useful</li></ul></div>
+  </div>
+  {{ next([["/field-voice/", "How did it finish?", "OpenFieldVoice records the crew’s side with a tap or a voice note."], ["/surface-watch/", "Was the surface drying fast?", "SurfaceWatch works out the drying rate from the weather."], ["/trial-ready/", "Is this part of a trial?", "TrialReady keeps the plan these readings belong to."]]) }}
+ </div>
+</section>

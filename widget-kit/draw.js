@@ -62,5 +62,25 @@
     const sum = sizes.reduce((a, b) => a + b, 0) || 1, shade = [GREEN, '#9DB7A6', BLUE, GOLD, '#C9BE9F']; let x = 0;
     return svg(w, h, sizes.map((v, i) => { const a = v / sum * w, s = rect(x, 0, a, h, i === sizes.length - 1 ? '#BDEB73' : shade[i % shade.length], 'stroke="var(--sf)" stroke-width="2"'); x += a; return s; }).join(''));
   };
-  return { plan, bars, chart, gauge, stack };
+  /* one bar split into named parts, [amount, color]; mark draws a line at that amount */
+  const split = (parts, { w, h, mark }) => {
+    const top = Math.max(mark || 0, parts.reduce((a, p) => a + p[0], 0)) * (mark ? 1.02 : 1) || 1, y = mark ? h * .14 : 0, bh = h - 2 * y; let x = 0, s = '';
+    for (const [v, c] of parts) { s += rect(x, y, v / top * w, bh, c, 'stroke="var(--sf)" stroke-width="2"'); x += v / top * w; }
+    return svg(w, h, s + (mark ? line(mark / top * w, 0, mark / top * w, h, INK, 4) : ''));
+  };
+
+  /* readings over time, a lane for each kind so different tests never share a scale. Dots only: nothing is drawn between readings. */
+  const lanes = (t, { w, labels, names = {}, unit = (k, v) => v }) => {
+    const m = labels ? [8, 26, 34, 14] : [14, 18, 14, 18], lane = labels ? 92 : (200 - 28) / t.series.length, h = m[0] + lane * t.series.length + m[2], end = Math.max(30, ...t.list.map(r => r.min)), x = v => m[3] + 8 + v / end * (w - m[3] - m[1] - 16), COLOR = { slump: GREEN, flow: BLUE, air: GOLD, temp: RUST };
+    const halo = s => s.replace('<text ', '<text paint-order="stroke" stroke="var(--sf)" stroke-width="5" stroke-linejoin="round" ');
+    let s = t.added.map(r => line(x(r.min), m[0], x(r.min), h - m[2], INK, 1.5, '5 4')).join('');
+    t.series.forEach(({ k, pts }, i) => {
+      const y0 = m[0] + i * lane, v = pts.map(p => p[k]), lo = Math.min(...v), hi = Math.max(...v), top = y0 + (labels ? 46 : 16), low = y0 + lane - (labels ? 14 : 16), y = n => hi === lo ? (top + low) / 2 : low - (n - lo) / (hi - lo) * (low - top);
+      s += line(m[3], y0 + lane, w - m[1] + 12, y0 + lane, LINE); if (labels) s += text(m[3], y0 + 18, names[k], { c: INK, bold: 700 });
+      let was = -99; pts.forEach(p => { const px = x(p.min), py = y(p[k]); s += `<circle cx="${f(px)}" cy="${f(py)}" r="${labels ? 6 : 9}" style="fill:${COLOR[k]}" stroke="var(--ink)" stroke-width="1.5"/>`; if (labels && px - was > 44) { s += halo(text(px, py - 11, unit(k, p[k]), { at: px < 40 ? 'start' : px > w - 50 ? 'end' : 'middle', c: INK, bold: 700 })); was = px; } });
+    });
+    if (labels) { const step = [5, 10, 15, 30, 60, 120, 240, 480].find(n => end / n * 46 < w - 60) || 480; for (let n = 0; n <= end; n += step) s += text(x(n), h - 12, n === 0 ? '0' : n, { at: 'middle' }); s += text(w, h - 12, 'min', { at: 'end' }); }
+    return svg(w, h, s);
+  };
+  return { plan, bars, chart, gauge, stack, split, lanes };
 });

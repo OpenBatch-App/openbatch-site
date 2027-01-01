@@ -49,3 +49,29 @@ test('BreakCheck: both ACI 318 rules, on each side of 5,000 psi', () => {
 test('BreakCheck: pasted numbers', () => {
   assert.deepEqual(M.numbers('4,520\n4310, 4480;4,600 abc').good, [4520, 4310, 4480, 4600]); assert.deepEqual(M.numbers('4520,4310').good, [4520, 4310]); assert.deepEqual(M.numbers('40.5 x').bad, ['x']);
 });
+test('YieldCheck: NRMCA CIP 8’s example is 7.9 yards, in US units and metric', () => {
+  const r = M.made({ mats: [3620, 920, 14400, 11200, 2080], dens: [151], want: 8, cm: 4540 });
+  is(r.total, 32220); is(r.yd3, 7.9029); is(r.diff, -.0971); is(r.pct, -1.2141); is(r.cm, 574.47, .01);
+  is(M.made({ mats: [14640 / .45359237], dens: [2430 / 16.018463374] }).yd3 / M.YD3_PER_M3, 6.0247);
+  const b = M.made({ mats: [29000], dens: [145] }); is(b.ft3, 200); is(b.yd3, 7.4074); assert.equal(b.diff, null); is(M.made({ mats: [29000], dens: [144, 145, 146] }).density, 145);
+});
+test('DoseConvert: every way of writing a rate agrees, and nothing crosses from volume to weight without a density', () => {
+  const d = (rate, unit, against, more = {}) => M.dose({ rate, unit, against, dens: null, water: null, ...more });
+  is(d(2, 'floz', 600).gal * 128, 12); assert.equal(d(2, 'floz', 600).lb, null); assert.equal(d(1, 'pct', 600).gal, null); is(d(1, 'pct', 600).lb, 6); is(d(16, 'ozw', 100).lb, 1); is(d(10, 'g', 100).lb, .01, 1e-9);
+  is(d(65.1984, 'ml', 600).gal, d(1, 'floz', 600).gal, 1e-6); is(d(128, 'flozyd', 10).gal, d(1, 'galyd', 10).gal); is(d(4.951132, 'lm3', 10).gal, 10, 1e-4); is(d(.593276421, 'kgm3', 10).lb, 10, 1e-6);
+  const w = d(1, 'galyd', 10, { dens: 9, water: 60 }); is(w.lb, 90); is(w.water, 54); assert.equal(d(1, 'galyd', 10, { dens: 9 }).water, null); assert.equal(d(1, 'galyd', 10, { water: 60 }).water, null);
+});
+test('WasteWatch: a gap stays a gap, and parts that add up to too much are caught', () => {
+  const r = M.where({ delivered: 100, placed: 92, returned: 5, other: 0 }); assert.equal(r.left, 3); assert.equal(r.state, 'open'); is(r.share(r.left), 3);
+  assert.equal(M.where({ delivered: 100, placed: 95, returned: 5, other: 0 }).state, 'closed'); assert.equal(M.where({ delivered: 100, placed: 97, returned: 5, other: 0 }).state, 'over'); assert.equal(M.where({ delivered: .3, placed: .1, returned: .2, other: 0 }).left, 0);
+});
+test('MixCompare: the brief’s two mixes, and an unknown never counts as zero', () => {
+  const row = (kind, a, b) => ({ kind, a, b }), r = M.mixes([row('cement', 500, 350), row('scm', 100, 250), row('scm', null, null), row('water', 270, 270)]);
+  assert.equal(r.rows.length, 3); is(r.a.scm, 16.6667); is(r.b.scm, 41.6667); is(r.a.ratio, .45); is(r.b.ratio, .45); assert.equal(r.rows[0].diff, -150); is(r.rows[0].pct, -30); is(r.b.total, 870);
+  const u = M.mixes([row('cement', 500, 350), row('scm', null, 250), row('water', 270, 270)]); assert.deepEqual([u.a.cm, u.a.ratio, u.a.scm, u.a.total], [null, null, null, null]); is(u.b.ratio, .45); assert.equal(u.rows[1].diff, null);
+  const z = M.mixes([row('cement', 500, 350), row('scm', 0, 250), row('water', null, 270)]); is(z.a.cm, 500); assert.equal(z.rows[1].pct, null); assert.equal(z.rows[1].diff, 250); assert.equal(z.a.ratio, null);
+});
+test('WorkabilityTrack: readings sort by time since batching, across midnight, and slump flow stays apart from slump', () => {
+  const t = M.track({ start: '23:40', keys: ['slump', 'flow'], rows: [{ time: '00:20', slump: 4, flow: null }, { time: '23:55', slump: 6, flow: null }, { time: '', slump: 9, flow: null }, { time: '00:05', slump: null, flow: null, added: 'water' }] });
+  assert.deepEqual(t.list.map(r => r.min), [15, 25, 40]); assert.deepEqual(t.series.map(s => s.k), ['slump']); assert.equal(t.series[0].change, -2); assert.equal(t.added.length, 1); assert.equal(M.clock('x'), null);
+});

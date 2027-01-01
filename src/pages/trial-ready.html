@@ -1,0 +1,84 @@
+---
+permalink: "/trial-ready/"
+section: "trial-ready"
+widget: "trial-ready"
+title: "OpenBatch TrialReady: Plan a Field Trial of a New Material"
+description: "Nine things to write down before a new cement, SCM or additive goes into a field trial. See what’s documented, what’s missing, and print the plan."
+image: "/img/pe-mixing.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "trial-ready/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("TrialReady", "What do you still need to know before trying a new material in the field? Work through nine items and leave with a plan.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Trial planning checklist">
+ <div class="in">
+  <div class="wk-bar"><p class="wk-note" style="margin:0">Open an item to see what to write down. It saves as you go, in this browser.</p></div>
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The idea</legend>
+     <label class="full" for="wk-what"><span>What are you proposing?</span><input id="wk-what" type="text" maxlength="200" data-k="what" placeholder="A material, a product or a method"></label>
+     <label class="full" for="wk-why"><span>What do you want to find out?</span><textarea id="wk-why" rows="2" maxlength="600" data-k="why"></textarea></label>
+    </fieldset>
+    <div class="tr-items">
+     <details data-item="id" data-ask="What is it, who makes it, and which lot?"><summary><span>Material identity and source</span><em>Not yet</em></summary><div class="form"><p class="wk-help">The exact material, its supplier, its form, and the product or lot number.</p>
+      <label class="full" for="wk-id"><span>Is it written down?</span><select id="wk-id" data-k="id"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-idn"><span>Where it is, or why it’s not needed</span><textarea id="wk-idn" rows="2" maxlength="600" data-k="idn"></textarea></label></div></details>
+     <details data-item="use" data-ask="Where would it be used, and what should the trial show?"><summary><span>Intended application</span><em>Not yet</em></summary><div class="form"><p class="wk-help">The end use, what the trial should demonstrate, and any limits on where the material belongs.</p>
+      <label class="full" for="wk-use"><span>Is it written down?</span><select id="wk-use" data-k="use"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-usen"><span>Where it is, or why it’s not needed</span><textarea id="wk-usen" rows="2" maxlength="600" data-k="usen"></textarea></label></div></details>
+     <details data-item="req" data-ask="Which standards and project documents apply?"><summary><span>Standards and project requirements</span><em>Not yet</em></summary><div class="form"><p class="wk-help">The documents that govern, what acceptance depends on, and any condition still unresolved.</p>
+      <label class="full" for="wk-req"><span>Is it written down?</span><select id="wk-req" data-k="req"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-reqn"><span>Where it is, or why it’s not needed</span><textarea id="wk-reqn" rows="2" maxlength="600" data-k="reqn"></textarea></label></div></details>
+     <details data-item="ctl" data-ask="What will it be compared with?"><summary><span>Control mixture</span><em>Not yet</em></summary><div class="form"><p class="wk-help">A mix the crew knows, made with the same aggregates and placed the same day if possible.</p>
+      <label class="full" for="wk-ctl"><span>Is it written down?</span><select id="wk-ctl" data-k="ctl"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-ctln"><span>Where it is, or why it’s not needed</span><textarea id="wk-ctln" rows="2" maxlength="600" data-k="ctln"></textarea></label></div></details>
+     <details data-item="cmp" data-ask="Has it been tried with these cements and admixtures?"><summary><span>Compatibility</span><em>Not yet</em></summary><div class="form"><p class="wk-help">What’s already known with the actual products, and the questions still open with each manufacturer.</p>
+      <label class="full" for="wk-cmp"><span>Is it written down?</span><select id="wk-cmp" data-k="cmp"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-cmpn"><span>Where it is, or why it’s not needed</span><textarea id="wk-cmpn" rows="2" maxlength="600" data-k="cmpn"></textarea></label></div></details>
+     <details data-item="frs" data-ask="Who measures what, and when?"><summary><span>Fresh concrete tests</span><em>Not yet</em></summary><div class="form"><p class="wk-help">Slump or slump flow, air, temperature, density and setting time, with the timing and the person for each.</p>
+      <label class="full" for="wk-frs"><span>Is it written down?</span><select id="wk-frs" data-k="frs"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-frsn"><span>Where it is, or why it’s not needed</span><textarea id="wk-frsn" rows="2" maxlength="600" data-k="frsn"></textarea></label></div></details>
+     <details data-item="crw" data-ask="How will the finishers’ experience be recorded?"><summary><span>Crew feedback</span><em>Not yet</em></summary><div class="form"><p class="wk-help">What to ask about discharge, placing, screeding, working time and finishing, and who writes it down.</p>
+      <label class="full" for="wk-crw"><span>Is it written down?</span><select id="wk-crw" data-k="crw"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-crwn"><span>Where it is, or why it’s not needed</span><textarea id="wk-crwn" rows="2" maxlength="600" data-k="crwn"></textarea></label></div></details>
+     <details data-item="hrd" data-ask="Which tests, at which ages?"><summary><span>Hardened concrete tests</span><em>Not yet</em></summary><div class="form"><p class="wk-help">Strength ages that suit the binder, how specimens are traced, and any durability test the use calls for.</p>
+      <label class="full" for="wk-hrd"><span>Is it written down?</span><select id="wk-hrd" data-k="hrd"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-hrdn"><span>Where it is, or why it’s not needed</span><textarea id="wk-hrdn" rows="2" maxlength="600" data-k="hrdn"></textarea></label></div></details>
+     <details data-item="co2" data-ask="What would a carbon number be based on?"><summary><span>Carbon basis</span><em>Not yet</em></summary><div class="form"><p class="wk-help">The declared unit, the source of each factor, and what’s inside and outside the count.</p>
+      <label class="full" for="wk-co2"><span>Is it written down?</span><select id="wk-co2" data-k="co2"><option value="">Not yet</option><option value="yes">Documented</option><option value="na">Not needed for this trial</option></select></label>
+      <label class="full" for="wk-co2n"><span>Where it is, or why it’s not needed</span><textarea id="wk-co2n" rows="2" maxlength="600" data-k="co2n"></textarea></label></div></details>
+    </div>
+    <details class="tr-more"><summary><span>More to settle before the day</span></summary><div class="form">
+     <label class="full" for="wk-wx"><span>Weather and temperature. The range you’ll place in, and what would call it off.</span><textarea id="wk-wx" rows="2" maxlength="600" data-k="wx" data-more="Weather and temperature"></textarea></label>
+     <label class="full" for="wk-cur"><span>Curing and protection. How the concrete is cured, for how long, and by whom.</span><textarea id="wk-cur" rows="2" maxlength="600" data-k="cur" data-more="Curing and protection"></textarea></label>
+     <label class="full" for="wk-mxg"><span>Equipment and mixing. The mixer, the order of materials and the mixing time.</span><textarea id="wk-mxg" rows="2" maxlength="600" data-k="mxg" data-more="Equipment and mixing"></textarea></label>
+     <label class="full" for="wk-ppl"><span>Roles and approvals. Who runs the trial, who can stop it, and who has to approve it first.</span><textarea id="wk-ppl" rows="2" maxlength="600" data-k="ppl" data-more="Roles and approvals"></textarea></label>
+     <label class="full" for="wk-saf"><span>Safety and handling. Data sheets, protective equipment and storage.</span><textarea id="wk-saf" rows="2" maxlength="600" data-k="saf" data-more="Safety and handling"></textarea></label>
+     <label class="full" for="wk-pho"><span>Photos and permission. Who takes pictures, and whether they can be shared.</span><textarea id="wk-pho" rows="2" maxlength="600" data-k="pho" data-more="Photos and permission"></textarea></label>
+    </div></details>
+   </form>
+   <div class="sr-out">
+    {{ status("0 of 9 items documented", "Open an item to start.") }}
+    <div class="tr-bar" id="trBar" aria-hidden="true"></div>
+    <div class="wk-pic"><h3>Questions still open</h3><ul class="tr-left" id="trLeft"></ul></div>
+    {{ actions(true, "Copy the plan") }}
+    <div class="wk-pic" id="trAll" hidden><h3>The plan so far</h3><div class="wk-tab tr-tab"><table><thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead><tbody id="trPlan"></tbody></table></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">What the count means</h2>
+    <p>TrialReady counts the items you’ve marked as documented. It isn’t a score, a prediction or an approval. A full list means the questions have been asked and the answers can be found.</p>
+    <p class="wk-f">documented: items with a record someone else could read</p>
+    <h3>After nine of nine</h3><p>The engineer, the producer and the owner still decide whether the trial goes ahead. Give them the plan, and keep their approvals with it.</p></div>
+   <div><h2>Getting more from a trial</h2>
+    <ul><li>Change one thing at a time. If the cement and the admixture both change, you can’t tell which one made the difference.</li><li>Try it in the lab, then in a small batch through the real mixer. A lab mixer and a truck don’t mix alike.</li><li>Test placements show the crew what will change in handling, finishing and curing.</li><li>Agree on later strength ages before the pour. Many lower-carbon binders gain strength more slowly.</li></ul>
+    <h3>Sources</h3><ul><li><a href="https://www.cement.org/wp-content/uploads/2024/11/PCA_Voluntary_Guidelines_10-31-24_v1_FINAL.pdf">Portland Cement Association, lower-carbon concrete guidelines</a>: trial batches and mock-ups</li><li><a href="https://www.concrete.org/Portals/0/Files/PDF/fE4-12.pdf">American Concrete Institute, Chemical Admixtures for Concrete (E4)</a>: compatibility and field tests</li></ul></div>
+  </div>
+  {{ next([["/mix-compare/", "How does it differ from the control?", "MixCompare sets the two mixes side by side."], ["/workability-track/", "How will you log the fresh tests?", "WorkabilityTrack keeps readings and crew notes on one timeline."], ["/open-materials/", "Do you want others to weigh in?", "OpenMaterials takes ideas for new materials."], ["/field-voice/", "What does the crew say?", "OpenFieldVoice records how the concrete handled."]]) }}
+ </div>
+</section>
