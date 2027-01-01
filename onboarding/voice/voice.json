@@ -195,5 +195,79 @@
    73.81,
    87.34
   ]
+ },
+ "one-load-ride": {
+  "file": "one-load-ride-a2646bf5.mp3",
+  "seconds": 65,
+  "starts": [
+   3.35,
+   14.28,
+   21.17,
+   28.16,
+   45.44,
+   53.36
+  ],
+  "caps": [
+   [
+    0.65,
+    "Let’s ride along with one truckload of concrete."
+   ],
+   [
+    3.89,
+    "It starts with a phone call."
+   ],
+   [
+    6.12,
+    "“Some concrete, tomorrow” won’t do."
+   ],
+   [
+    8.96,
+    "The plant needs the mixture, the amount, the time, and how the truck gets in."
+   ],
+   [
+    14.84,
+    "At the plant, each ingredient is weighed out for this load, and the amounts are recorded."
+   ],
+   [
+    21.76,
+    "Now the clock is running."
+   ],
+   [
+    23.43,
+    "The drum keeps turning, and the driver is thinking about traffic."
+   ],
+   [
+    28.63,
+    "Before anything comes out, somebody reads the ticket, to make sure it’s the right mixture."
+   ],
+   [
+    33.92,
+    "A technician may take a sample."
+   ],
+   [
+    37.16,
+    "And if it looks stiff, don’t reach for the hose."
+   ],
+   [
+    40.2,
+    "Water only goes in if the mix allows it, and the right person says so."
+   ],
+   [
+    45.99,
+    "Then the crew puts it where it belongs, shakes out the trapped air, levels it, and finishes the surface."
+   ],
+   [
+    53.68,
+    "Now it’s covered and kept damp."
+   ],
+   [
+    56.45,
+    "The cylinders go to the lab, and the paperwork gets filed."
+   ],
+   [
+    60.74,
+    "The load isn’t done when the truck leaves."
+   ]
+  ]
  }
 }

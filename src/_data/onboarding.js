@@ -427,6 +427,7 @@ module.exports = (() => {
       say: [l.lede, ...l.read.flatMap(([h, ps]) => [h, ...ps.map(strip)]), l.remember],
       words: words.map(([w, slug, d]) => ({ w, slug, d, link: terms.has(slug) ? `/terms/#term-${slug}` : '' })),
       src: l.src.map(k => S[k]), voice: voice[l.id] || null,
+      scene: voice[l.id + '-ride'] ? { ...l.scene, ride: { ...voice[l.id + '-ride'], file: `/onboarding/voice/${voice[l.id + '-ride'].file}` } } : l.scene,
       description: DESC[i] };
   });
   return { reviewed: null, jobs, parts, next, week, employerQuestions, lessons: out, count: out.length, minutes: out.length * 5 };
