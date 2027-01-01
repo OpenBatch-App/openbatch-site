@@ -1,0 +1,45 @@
+---
+permalink: "/mix-cost/"
+section: "mix-cost"
+widget: "mix-cost"
+title: "OpenBatch MixCost: Compare the Material Cost of Two Mixes"
+description: "Compare the material cost of two concrete mixes with your own prices, by the ton, pound, gallon or liter. Your prices stay in your browser. Free."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "mix-cost/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("MixCost", "What does the new mix cost in materials? Use your own prices and see where the money goes.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Material cost">
+ <div class="in">
+  {{ units("Prices start blank, because yours are the ones that count.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <div class="pc-add"><button type="button" id="cmTry">Try an example</button></div>
+    <fieldset class="form"><legend>The mixes</legend>
+     <label for="wk-na"><span>First mix</span><input id="wk-na" type="text" maxlength="60" data-k="na" value="Current mix"></label>
+     <label for="wk-nb"><span>Second mix</span><input id="wk-nb" type="text" maxlength="60" data-k="nb" value="Trial mix"></label>
+    </fieldset>
+    <ul class="pc-list" id="cmRows" aria-label="Materials"></ul>
+    <div class="pc-add"><button type="button" id="cmAdd">Add a material</button></div>
+    <p class="wk-help">A price by weight takes amounts by weight. A price by the gallon or liter takes them by volume. Enter 0 when a mix has none.</p>
+   </form>
+   <div class="sr-out">
+    {{ status("Enter your materials", "Each one needs your price and its amount in both mixes.") }}
+    <div class="wk-pic"><h3>Each material, on one scale</h3><ul class="wk-key mc-key" id="cmKey"></ul><div id="cmPic"></div></div>
+    <div class="wk-tab" tabindex="0" role="region" aria-label="Material costs"><table><thead><tr><th scope="col">Material</th><th scope="col"><span id="cmA">First mix</span></th><th scope="col"><span id="cmB">Second mix</span></th><th scope="col">Change</th></tr></thead><tbody id="cmTab"></tbody></table></div>
+    {{ actions(true, "Copy the comparison") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>Each amount is turned into the unit its price uses, then multiplied by the price. A material with a missing price stays missing, so the total never looks lower than it is.</p><p class="wk-f">cost: amount ÷ unit size × price<br>change: second mix − first mix</p><h3>Worked example</h3><p>600 lb of cement in a cubic yard, at $160 for a 2,000 lb ton, is 600 ÷ 2,000 × $160 = $48.00.</p></div>
+   <div><h2>Before you decide on price</h2><ul><li>Use prices for the same date and the same delivery terms.</li><li>Ask whether a ton is 2,000 lb or a metric ton.</li><li>A new material can need its own silo, testing and trial batches. MixCost leaves those out.</li><li>A change in finishing time or schedule can outweigh a small change in materials.</li></ul><h3>Where the numbers come from</h3><p>You. MixCost never fills in a price, and the example’s prices are made up.</p></div>
+  </div>
+  {{ next([["/mix-compare/", "What changed by weight?", "MixCompare shows every material and the water ratio."], ["/dose-convert/", "How much admixture is that?", "DoseConvert turns a rate into an amount."], ["/trial-ready/", "Is the trial ready?", "TrialReady lists what to write down first."]]) }}
+ </div>
+</section>

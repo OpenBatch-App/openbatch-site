@@ -1,0 +1,46 @@
+---
+permalink: "/test-clock/"
+section: "test-clock"
+widget: "test-clock"
+title: "OpenBatch TestClock: When to Break Concrete Cylinders"
+description: "Work out when each concrete cylinder is due to be tested, and the window ASTM C39 allows around it. Save the tests to your calendar. Free and private."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "test-clock/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("TestClock", "When are these cylinders due? Enter the cast time and see each test’s window.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Cylinder test times">
+ <div class="in">
+  <p class="wk-note wk-lead">Times are in this device’s time zone. The starting cylinders are an example.</p>
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The cylinders</legend>
+     <label class="full" for="wk-name"><span>Sample or set</span><input id="wk-name" type="text" maxlength="60" data-k="name" value="" placeholder="Set 12, north footing"></label>
+     <label class="full" for="wk-cast"><span>When they were cast</span><input id="wk-cast" type="datetime-local" data-k="cast"></label>
+     <label class="full" for="wk-cure"><span>Curing</span><select id="wk-cure" data-k="cure"><option value="std">Standard, in the lab</option><option value="field">Field, with the structure</option></select></label>
+    </fieldset>
+    <ul class="pc-list" id="tcRows" aria-label="Tests"></ul>
+    <div class="pc-add"><button type="button" id="tcAdd">Add a test</button></div>
+   </form>
+   <div class="sr-out">
+    {{ status("Next: the 7-day test", "Each test has its own window.") }}
+    <div class="wk-pic"><h3>How far along they are</h3><ul class="wk-rows" id="tcPic"></ul></div>
+    <div class="wk-tab" tabindex="0" role="region" aria-label="Test times"><table><thead><tr><th scope="col">Age</th><th scope="col">Due</th><th scope="col">Allowed</th><th scope="col">Now</th></tr></thead><tbody id="tcTab"></tbody></table></div>
+    <ul class="wk-notes" id="tcNotes" hidden></ul>
+    <div class="wk-do"><button type="button" id="tcCal">Save to my calendar</button></div>
+    {{ actions(true, "Copy the schedule") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>A cylinder’s age starts when it’s cast. ASTM C39 gives each test age a window on either side, and the window is tighter for early tests because young concrete gains strength quickly.</p><p class="wk-f">24 hours: ± 30 minutes<br>3 days: ± 2 hours<br>7 days: ± 6 hours<br>28 days: ± 20 hours<br>90 days: ± 2 days<br>any other age: ± 2% of it</p><h3>Worked example</h3><p>Cylinders are cast Monday at 10 AM. The 7-day test is due the next Monday at 10 AM, and the window runs from 4 AM to 4 PM.</p></div>
+   <div><h2>Before test day</h2><ul><li>Check that the lab is open on the day. Cast a day later and a 28-day test may miss the weekend.</li><li>Plan at least two cylinders for each strength test. One break on its own isn’t a test result.</li><li>If a window is missed, report the real age. Never write down the planned one.</li><li>A specification can set its own ages and windows. Those come first.</li></ul><h3>Sources</h3><ul><li><a href="https://store.astm.org/c0039_c0039m-26.html">ASTM C39/C39M</a>: compressive strength of cylinders</li><li><a href="https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=39043064">Minnesota DOT, 2026 concrete study guide</a>: the windows, written out</li><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/35pr.pdf">NRMCA, Testing Compressive Strength (CIP 35)</a>: what counts as a test</li></ul></div>
+  </div>
+  {{ next([["/break-check/", "Did they pass?", "BreakCheck looks at the results with both ACI 318 rules."], ["/maturity-track/", "Was the concrete warm enough?", "MaturityTrack shows what a temperature sensor recorded."], ["/trial-ready/", "Is this part of a trial?", "TrialReady keeps the plan the tests belong to."]]) }}
+ </div>
+</section>

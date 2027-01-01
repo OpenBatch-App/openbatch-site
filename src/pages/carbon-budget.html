@@ -1,0 +1,50 @@
+---
+permalink: "/carbon-budget/"
+section: "carbon-budget"
+widget: "carbon-budget"
+title: "OpenBatch CarbonBudget: Add Up a Project’s Concrete Carbon"
+description: "Add up the GWP of every concrete mix on a project, by volume, and see how much of the carbon budget is left. Missing EPDs are named, never counted as zero."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "carbon-budget/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("CarbonBudget", "Will these mixes fit the carbon budget? Add each mix’s volume and the GWP from its EPD.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Concrete carbon budget">
+ <div class="in">
+  {{ units("The starting mixes are an example.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The budget</legend>
+     <label class="full" for="wk-kind"><span>How it’s written</span><select id="wk-kind" data-k="kind"><option value="total">A total for the project</option><option value="avg">An average for the concrete</option></select></label>
+     {{ field('total', "Budget", '', 270000, 1000, 'data-opt data-above', "kg CO₂e") }}
+     {{ field('avg', "Average limit", 'gwp', '270', 10, 'data-opt data-above') }}
+    </fieldset>
+    <ul class="pc-list" id="cbRows" aria-label="Mixes"></ul>
+    <div class="pc-add"><button type="button" id="cbAdd">Add a mix</button><button type="button" id="cbBlank">Start with my own</button></div>
+    <p class="wk-help">Use the GWP for stages A1 to A3, and check whether the EPD gives it for a cubic yard or a cubic meter.</p>
+   </form>
+   <div class="sr-out">
+    {{ status("10,000 kg CO₂e under budget", "The mixes add up to 260,000 kg CO₂e, or 260 kg/yd³ on average.") }}
+    <dl class="sr-kpi">
+     <div><dt>All the mixes</dt><dd id="cbTotal"></dd></div>
+     <div><dt>Average, by volume</dt><dd id="cbAvg"></dd></div>
+     <div><dt>Budget</dt><dd id="cbCap"></dd></div>
+    </dl>
+    <div class="wk-pic"><h3>What each mix adds</h3><div id="cbPic"></div><div class="wk-tab ww-tab" tabindex="0" role="region" aria-label="Mixes"><table><thead><tr id="cbHead"></tr></thead><tbody id="cbTab"></tbody></table></div></div>
+    <ul class="wk-notes" id="cbNotes" hidden></ul>
+    {{ actions(true, "Copy the budget") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>Each mix’s volume is multiplied by its GWP, and the results are added. The average is weighted by volume, so a small pour with a high GWP may matter less than a large one with a modest GWP.</p><p class="wk-f">mix: volume × GWP<br>total: every mix added<br>average: total ÷ all the volume</p><h3>Worked example</h3><p>100 yd³ at 350 is 35,000 kg. 900 yd³ at 250 is 225,000 kg. Together that’s 260,000 kg, or 260 kg/yd³, which leaves 10,000 kg of a 270,000 kg budget.</p></div>
+   <div><h2>Keeping the total honest</h2><ul><li>A mix with no GWP, a withdrawn EPD or a different scope stays out of the total, and the total stays open until you fix it.</li><li>Averages and estimates are fine for early planning. Replace them with the supplier’s EPD before you report.</li><li>A budget for the whole project lets a high-early mix stay where it’s needed while the larger pours bring the average down.</li><li>CarbonBudget doesn’t state a percentage saved. That needs a baseline everyone has agreed to.</li></ul><h3>Sources</h3><ul><li><a href="https://www.climateearth.com/webinar/2026-concrete-policy-trends">Climate Earth, 2026 concrete policy trends</a>: project budgets weighted by volume</li><li><a href="https://www.nrmca.org/wp-content/uploads/Guide-to-Spec-2026-final.pdf">NRMCA, Guide to Improving Specifications, 2026</a>: carbon budgets in specifications</li></ul></div>
+  </div>
+  {{ next([["/epd-assist/", "Can these EPDs be compared?", "EPD Assist checks dates, scope and rules side by side."], ["/mix-cost/", "What would the change cost?", "MixCost compares the materials in two mixes at your prices."], ["/carbonlab/", "What does it add up to on a real job?", "CarbonLab works from project records."]]) }}
+ </div>
+</section>

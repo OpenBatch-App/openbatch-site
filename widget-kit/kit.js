@@ -7,8 +7,8 @@
   /* to metric: multiply, after taking off an offset; digits shown in US and in metric */
   const Q = {
     ft: ['ft', 'm', .3048, 2, 2], in: ['in', 'mm', 25.4, 2, 0], lb: ['lb', 'kg', .45359237, 0, 0], gal: ['gal', 'L', 3.785411784, 1, 0], galyd: ['gal/yd³', 'L/m³', 4.951132, 1, 0], yd3: ['yd³', 'm³', .764554857984, 2, 2], ft3: ['ft³', 'L', 28.316846592, 2, 1],
-    f: ['°F', '°C', 5 / 9, 0, 1, 32], mph: ['mph', 'km/h', 1.609344, 0, 0], psi: ['psi', 'MPa', 1 / 145.0377377, 0, 1], rate: ['lb/ft²', 'kg/m²', 4.882427636, 2, 2],
-    den: ['lb/ft³', 'kg/m³', 16.018463374, 1, 0], lbyd: ['lb/yd³', 'kg/m³', .593276421, 0, 0], pgal: ['lb/gal', 'kg/L', .119826427, 2, 3]
+    f: ['°F', '°C', 5 / 9, 0, 1, 32], mph: ['mph', 'km/h', 1.609344, 0, 0], psi: ['psi', 'MPa', 1 / 145.0377377, 0, 1], rate: ['lb/ft²', 'kg/m²', 4.882427636, 2, 2], gwp: ['kg/yd³', 'kg/m³', 1.307950619, 0, 0],
+    den: ['lb/ft³', 'kg/m³', 16.018463374, 1, 0], lbyd: ['lb/yd³', 'kg/m³', .593276421, 0, 0], pgal: ['lb/gal', 'kg/L', .119826427, 2, 3], flozyd: ['fl oz/yd³', 'mL/m³', 38.6807, 1, 0]
   };
   const num = (n, d = 0) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d }).format(Math.abs(n) < 10 ** -d / 2 ? 0 : n);
   const solo = document.documentElement.classList.contains('obw-solo'), id = document.querySelector('[data-widget]')?.dataset.widget;
@@ -51,7 +51,7 @@
       const mine = priv && (location.hash === '#last' || (first && resume && !solo)) ? saved() : '', hash = priv ? mine : location.hash; if (location.hash === '#last') history.replaceState(null, '', location.pathname + location.search);
       const p = new URLSearchParams(hash.slice(1)); if (!/[=]/.test(hash)) return;
       metric = p.get('u') === 'si'; extra?.load(p);
-      for (const el of all()) { const x = p.get(el.dataset.k); fresh(el); if (x === null || el.closest('[data-free]')) continue; if (el.matches('input[type=number]')) el._us = x.trim() === '' ? ('opt' in el.dataset ? NaN : el._us) : Number.isFinite(Number(x)) ? Number(x) : el._us; else if (!el.matches('select') || [...el.options].some(o => o.value === x)) el.value = x.slice(0, 4000); }
+      for (const el of all()) { const x = p.get(el.dataset.k); fresh(el); if (x === null || el.closest('[data-free]')) continue; if (el.matches('input[type=number]')) el._us = x.trim() === '' ? ('opt' in el.dataset ? NaN : el._us) : Number.isFinite(Number(x)) ? Number(x) : el._us; else if (!el.matches('select') || [...el.options].some(o => o.value === x)) el.value = x.slice(0, +el.dataset.max || 4000); }
       all().forEach(put); press();
     };
     const units = si => { metric = si; all().forEach(el => { fresh(el); put(el); }); extra?.units?.(ctx); press(); draw(); };
@@ -90,5 +90,34 @@
   }
   /* anything a visitor typed, before it goes into the page */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  window.OBW = { start, num, esc };
+  /* A list of things with the same boxes, such as loads, mixes or readings: one folded row each. It gives start() its extra.save and extra.load.
+     fields: [{ k, label, type: number | text | time | date | datetime-local | select, q, unit, step, more, options: [[value, name]], full, now }].
+     sum(row, ctx) is the line shown while a row is folded. read(v) gives the rows as plain objects, with null for a number left blank. */
+  const rows = ({ list, add, one, fields, sum, max = 60, on, more: also = {} }) => {
+    let ids = [], next = 1; const pre = list.id, self = { tool: null }, el = (n, k) => document.getElementById(`${pre}-${n}-${k}`);
+    const order = () => [...list.children].forEach((li, i) => { li.querySelector('summary b').textContent = `${one} ${i + 1}`; li.querySelector('.pc-x').setAttribute('aria-label', `Remove ${one.toLowerCase()} ${i + 1}`); });
+    const box = (n, f, r) => {
+      const a = `id="${pre}-${n}-${f.k}" data-k="${pre}${n}${f.k}"`, v = r[f.k] ?? f.start ?? '', lab = `<span>${f.label}</span>`, full = f.full ? ' class="full"' : '', wrap = b => `<label${full} for="${pre}-${n}-${f.k}">${lab}${b}</label>`;
+      if (f.type === 'select') return wrap(`<select ${a}>${f.options.map(([x, t]) => `<option value="${x}"${x === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`);
+      if (f.type === 'number') return wrap(`<span class="sr-in"><input ${a} type="number" inputmode="decimal" step="any" data-opt ${f.q ? `data-q="${f.q}"` : ''} data-step="${f.step || 1}" value="${v}" ${f.more || ''}>${f.q || f.unit ? `<i ${f.q ? 'data-u' : ''}>${f.unit || ''}</i>` : ''}</span>`);
+      return wrap(`<input ${a} type="${f.type || 'text'}" ${f.type ? '' : 'maxlength="80"'} value="${esc(v)}">`) + (f.now ? `<button type="button" class="wk-now" data-now="${f.k}">${f.now}</button>` : '');
+    };
+    const put = (r = {}, open) => {
+      const n = next++, li = document.createElement('li'); li.className = 'pc-part'; li.dataset.free = '';
+      li.innerHTML = `<details class="wt-one"${open ? ' open' : ''}><summary><b></b><span></span></summary><div class="form">${fields.map(f => box(n, f, r)).join('')}<button type="button" class="pc-x">Remove</button></div></details>`;
+      li.querySelector('.pc-x').addEventListener('click', () => { ids = ids.filter(x => x !== n); li.remove(); order(); self.tool?.draw(); self.tool?.keep(); add?.focus(); });
+      li.querySelectorAll('[data-now]').forEach(b => b.addEventListener('click', () => { const i = el(n, b.dataset.now), d = new Date(), p = x => String(x).padStart(2, '0'), hm = `${p(d.getHours())}:${p(d.getMinutes())}`; i.value = i.type === 'time' ? hm : `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${hm}`; i.dispatchEvent(new Event('change', { bubbles: true })); }));
+      ids.push(n); list.append(li); order(); on?.(li, n); if (self.tool) { self.tool.draw(); if (open) li.querySelector('input,select').focus(); } return li;
+    };
+    const read = v => ids.map(n => Object.fromEntries(fields.map(f => { const x = v[`${pre}${n}${f.k}`]; return [f.k, typeof x === 'string' ? x.trim() : x]; })));
+    add?.addEventListener('click', () => { if (ids.length < max) put(typeof self.blank === 'function' ? self.blank() : {}, true); });
+    return Object.assign(self, {
+      put, read, clear: () => { ids = []; list.innerHTML = ''; }, get size() { return ids.length; }, el: (i, k) => el(ids[i], k),
+      say: (v, c) => read(v).forEach((r, i) => { list.children[i].querySelector('summary span').textContent = sum(r, c, i); }),
+      extra: { ...also,
+        save: p => p.set('rows', JSON.stringify(ids.map(n => Object.fromEntries(fields.map(f => { const e = el(n, f.k); return [f.k, f.type === 'number' ? (Number.isFinite(e._us) ? +e._us.toFixed(4) : null) : e.value]; }))))),
+        load: p => { let a; try { a = JSON.parse(p.get('rows')); } catch { return; } if (!Array.isArray(a)) return; self.clear(); a.slice(0, max).forEach(r => { const x = {}; fields.forEach(f => { const y = r?.[f.k]; if (y === null || y === undefined) return; if (f.type === 'number') { if (Number.isFinite(Number(y))) x[f.k] = Number(y); } else if (f.type === 'select') { if (f.options.some(o => o[0] === y)) x[f.k] = y; } else x[f.k] = String(y).slice(0, 80); }); put(x); }); } }
+    });
+  };
+  window.OBW = { start, num, esc, rows };
 })();
