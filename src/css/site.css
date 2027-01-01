@@ -2833,3 +2833,5 @@ ul.wh{list-style:none;margin:clamp(28px,3vw,40px) 0 0;padding:0;display:grid;gri
 /* OpenSpecs: no lone last words in the form, and captions that fit one line */
 :root[data-type=shared] :is(.os-pic figcaption,.os-ft){font-size:17px}
 :root[data-type=shared] #start :is(p,label,summary,button,small,span){text-wrap:pretty}
+/* ---------- /field-conversations/ ---------- */
+.iv-eps:has(>:only-child){grid-template-columns:minmax(0,620px)}.iv-more{margin:40px 0 20px;font-size:24px}
