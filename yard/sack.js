@@ -97,7 +97,7 @@ export function start(root){
  const c=clock(view,d=>{S.T+=d;return!!run||S.p<1},draw);
  const stop=()=>{run?.pause?.();run=null};
  /* play from here to there at a steady pace */
- const play=(to,sec)=>{stop();if(reduce.matches){S.p=to;draw();return}let a=tween(S,{p:to},{duration:1000*(sec??Math.max(1.2,Math.abs(to-S.p)*19)),ease:'linear',onComplete(){if(run===a)run=null}});if(a)run=a;else{run=null}c.wake()};
+ const play=(to,sec)=>{stop();if(reduce.matches){S.p=to;draw();return}let a=null;a=tween(S,{p:to},{duration:1000*(sec??Math.max(1.2,Math.abs(to-S.p)*19)),ease:'linear',onComplete(){if(run===a)run=null}});if(a)run=a;else{run=null}c.wake()};
  const set=v=>{touched=true;stop();S.p=clamp(v);draw();c.wake()};
  bar.disabled=false;bar.addEventListener('input',()=>set(bar.value/100));
  const FROM=[0,.3,.63];cards.forEach((e,i)=>{const b=e.querySelector('button');b.disabled=false;b.addEventListener('click',()=>{touched=true;c.hold(false);S.p=FROM[i];play(HOLD[i])})});

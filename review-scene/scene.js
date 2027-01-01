@@ -1,4 +1,4 @@
-/* "How research is reviewed" on /partners/#review. Choosing a figure shows its source, label and check, and opens its entries in the core.
+/* "How a number earns its place" on /research/#follow. Choosing a figure shows its source, label and check, and opens its entries in the core.
    Words and figures are in the page (src/_includes/review-trail.html) and are never animated or counted up; only the core, the
    lines and the pen strokes through withdrawn figures move. core.js and Rough Notation (people-scene/vendor/) load when the section
    comes near. With reduced motion everything is shown in place at once. Without 3D the dates still open every entry. */
