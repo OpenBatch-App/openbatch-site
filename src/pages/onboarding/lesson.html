@@ -9,7 +9,7 @@ eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe
 {%- endfor %}{% endmacro %}{% set n = onboarding.count %}{% set next = onboarding.lessons[l.n] %}{% set prev = onboarding.lessons[l.n - 2] if l.n > 1 else null %}
 <section class="hero oo-hero" aria-labelledby="h-oo">
  <div class="pad"><div class="in">
-  <p class="oo-crumb"><a href="/onboarding/">Onboarding</a><span>Lesson {{ l.n }} of {{ n }}</span></p>
+  <p class="oo-crumb"><span class="oo-c"><a href="/onboarding/">Onboarding</a> <span class="fr-soon">Coming soon</span></span><span>Lesson {{ l.n }} of {{ n }}</span></p>
   <nav class="oo-strip" aria-label="Lessons">{% for x in onboarding.lessons %}<a href="{{ x.url }}" data-id="{{ x.id }}"{% if x.n == l.n %} aria-current="page"{% endif %} title="{{ x.n }}. {{ x.title }}"><span class="sr">Lesson {{ x.n }}: {{ x.title }}</span></a>{% endfor %}</nav>
   <h1 id="h-oo" tabindex="-1">{{ l.title }}</h1>
   <p class="lede" data-say="0">{{ l.lede }}</p>
