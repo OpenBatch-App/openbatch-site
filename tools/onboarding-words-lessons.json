@@ -1,0 +1,10 @@
+{
+  "batch-plant": ["one-load", 1, 2],
+  "ready-mix": ["one-load", 2, 2],
+  "ticket": ["one-load", 3, 5],
+  "bull-float": ["one-load", 4, 5, 2522, 296, 290],
+  "cure": ["one-load", 5, 2, 2755, 268, 345],
+  "slump": ["proving-it", 0, 7.3, 185, 330, 262],
+  "air": ["proving-it", 2, 7.6, 1175, 226, 290],
+  "break": ["proving-it", 3, 13, 1640, 240, 370]
+}
