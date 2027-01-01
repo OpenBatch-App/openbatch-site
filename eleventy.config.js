@@ -8,6 +8,7 @@ const { shareAll } = require('./tools/opennews-art.js');
 const { onMap } = require('./tools/opennews-lib.js');
 const { shareCard, drawCards } = require('./tools/share-cards.js');
 const { links: shareLinks, ICONS } = require('./share-kit/share.js');
+const { linkTerms } = require('./tools/term-links.js');
 const inquiry = require('./src/_data/inquiry.json');
 
 /* folders and files served exactly as they are in the repository */
@@ -30,6 +31,10 @@ module.exports = config => {
   config.addFilter('shareCard', shareCard);
   config.addFilter('shareLinks', (url, title, text) => shareLinks({ url, title, text }));
   config.addFilter('shareIcon', name => ICONS[name]);
+  /* OpenTerms on other pages: a brief's text with its terms marked, the definitions it carries, and a description under 165 characters */
+  config.addFilter('linkTerms', linkTerms);
+  config.addFilter('termPack', terms => require('./src/_data/termRefs.js').pack(terms.map(t => t.slug)));
+  config.addFilter('termLine', s => s.length <= 160 ? s : s.slice(0, 159).replace(/\s+\S*$/, '') + '…');
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;

@@ -695,7 +695,25 @@
    "by": "Kevin",
    "at": "2026-12-31T16:53:27-08:00"
   },
-  "published": "2026-12-31T17:05:00-08:00"
+  "published": "2026-12-31T17:05:00-08:00",
+  "terms": [
+   {
+    "slug": "blended-cement",
+    "words": "blended"
+   },
+   {
+    "slug": "portland-limestone-cement",
+    "words": "Type IL"
+   },
+   {
+    "slug": "performance-based-specification",
+    "words": "performance-based specifications"
+   },
+   {
+    "slug": "fly-ash",
+    "words": "fly ash"
+   }
+  ]
  },
  {
   "id": "ON-2026-001",
@@ -767,6 +785,12 @@
     "label": "Brimstone’s federal cement award",
     "value": "$189 million",
     "change": "reinstated"
+   }
+  ],
+  "terms": [
+   {
+    "slug": "supplementary-cementitious-material",
+    "words": "supplementary cementitious materials"
    }
   ]
  },
@@ -875,6 +899,12 @@
     "value": "close January 15",
     "until": "2027-01-15"
    }
+  ],
+  "terms": [
+   {
+    "slug": "kiln-dust",
+    "words": "Cement kiln dust"
+   }
   ]
  },
  {
@@ -950,7 +980,13 @@
    "lat": 40.58,
    "lon": -111.9,
    "hq": "American Coal Ash Association"
-  }
+  },
+  "terms": [
+   {
+    "slug": "fly-ash",
+    "words": "Fly ash"
+   }
+  ]
  },
  {
   "id": "ON-2026-005",
@@ -1067,7 +1103,17 @@
    "lat": 38.93,
    "lon": -94.72,
    "hq": "Ash Grove Cement"
-  }
+  },
+  "terms": [
+   {
+    "slug": "diatomaceous-earth",
+    "words": "diatomaceous earth"
+   },
+   {
+    "slug": "pozzolan",
+    "words": "natural pozzolan"
+   }
+  ]
  },
  {
   "id": "ON-2026-007",
@@ -1201,7 +1247,17 @@
    "lat": 38.95,
    "lon": -77.37,
    "hq": "U.S. Geological Survey"
-  }
+  },
+  "terms": [
+   {
+    "slug": "blended-cement",
+    "words": "blended cement"
+   },
+   {
+    "slug": "portland-limestone-cement",
+    "words": "portland-limestone cement"
+   }
+  ]
  },
  {
   "id": "ON-2026-009",
@@ -1247,7 +1303,17 @@
    "by": "Kevin",
    "at": "2026-12-31T14:45:23-08:00"
   },
-  "published": "2026-12-31T14:50:00-08:00"
+  "published": "2026-12-31T14:50:00-08:00",
+  "terms": [
+   {
+    "slug": "portland-limestone-cement",
+    "words": "portland limestone cement"
+   },
+   {
+    "slug": "embodied-carbon",
+    "words": "embodied carbon"
+   }
+  ]
  },
  {
   "id": "ON-2026-010",
@@ -1301,7 +1367,21 @@
    "by": "Kevin",
    "at": "2026-12-31T14:45:23-08:00"
   },
-  "published": "2026-12-31T14:50:00-08:00"
+  "published": "2026-12-31T14:50:00-08:00",
+  "terms": [
+   {
+    "slug": "fly-ash",
+    "words": "fly ash"
+   },
+   {
+    "slug": "slag-cement",
+    "words": "slag"
+   },
+   {
+    "slug": "pervious-concrete",
+    "words": "pervious concrete"
+   }
+  ]
  },
  {
   "id": "ON-2026-011",

@@ -1,5 +1,6 @@
 /* Sharing, on every page. Any <button data-share> opens the share panel for this page, or for the item named by its data-url,
-   data-title, data-text and data-image. Any [data-copy-link] copies an address. Nothing is loaded from LinkedIn, Facebook or
+   data-title, data-text and data-image. With data-full, a text message and the device's own share sheet carry data-text too, not only
+   the title. Any [data-copy-link] copies an address, or any other words it holds. Nothing is loaded from LinkedIn, Facebook or
    anyone else, and nobody is counted or followed: each choice is a plain link the reader opens.
    The build uses the same addresses (links) and icons for the bar on each OpenNews brief, so that bar works without JavaScript. */
 (() => {
@@ -22,7 +23,7 @@
   };
   const message = it => [it.title, it.text, it.url].filter(Boolean).join('\n\n');
   const links = it => {
-    const e = encodeURIComponent, u = e(it.url), line = e(`${it.title}\n${it.url}`);
+    const e = encodeURIComponent, u = e(it.url), line = e(it.full ? message(it) : `${it.title}\n${it.url}`);
     return {
       email: `mailto:?subject=${e(it.title)}&body=${e(message(it).replace(/\n/g, '\r\n'))}`,
       text: `sms:?&body=${line}`,
@@ -38,7 +39,7 @@
   const here = new URL('.', document.currentScript.src), $ = (s, d = document) => d.querySelector(s), meta = n => $(`meta[property="og:${n}"]`)?.content || '';
   /* a page that isn't meant to be found, such as a private preview, still shares the address it is at */
   const page = () => ({ url: $('link[rel=canonical]')?.href || location.href.split('#')[0], title: meta('title') || document.title, text: $('meta[name=description]')?.content || '', image: meta('image') });
-  const itemOf = b => b.dataset.url ? { url: new URL(b.dataset.url, location.href).href, title: b.dataset.title, text: b.dataset.text || '', image: b.dataset.image || meta('image') } : page();
+  const itemOf = b => b.dataset.url ? { url: new URL(b.dataset.url, location.href).href, title: b.dataset.title, text: b.dataset.text || '', image: b.dataset.image || meta('image'), full: 'full' in b.dataset } : page();
   const copy = async words => {
     try { await navigator.clipboard.writeText(words); return true } catch { /* older browsers, and pages without permission */ }
     const t = document.createElement('textarea'); t.value = words; t.style.cssText = 'position:fixed;opacity:0'; ($('dialog[open]') || document.body).append(t); t.select();
@@ -76,7 +77,7 @@
       if (on('[data-copy]')) { const ok = await copy(item.url), b = $('[data-copy]', box); if (ok) { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link' }, 2200) } else $('#shkU').select(); return say(ok ? 'Link copied.' : 'Press Ctrl+C or Command+C to copy the link.') }
       if (on('[data-qr]')) return code('Point a phone’s camera at the code to open this page. It works on a printed sheet or a slide too.');
       if (on('[data-back]')) { reset(); return $('[data-qr]', box).focus() }
-      if (on('[data-device]')) return navigator.share({ title: item.title, text: item.title, url: item.url }).then(() => box.close(), () => {});
+      if (on('[data-device]')) return navigator.share({ title: item.title, text: item.full ? `${item.title}\n\n${item.text}` : item.title, url: item.url }).then(() => box.close(), () => {});
       const way = on('[data-way]')?.dataset.way;
       if (way === 'text' && !texts) { e.preventDefault(); return code('Point your phone’s camera at the code to open this page, then text it from there.') }
       if (way === 'email') { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy the message'; b.addEventListener('click', async () => say(await copy(message(item)) ? 'Message copied. Paste it into an email.' : 'Copying didn’t work. Copy the link above instead.')); say('No email opened?', b) }
@@ -98,7 +99,7 @@
   document.addEventListener('click', async e => {
     const b = e.target.closest?.('[data-share]'); if (b) { e.preventDefault(); return open(b) }
     const c = e.target.closest?.('[data-copy-link]'); if (c) {
-      const name = $('span', c), was = c.dataset.was ||= name.textContent, ok = await copy(c.dataset.copyLink);
+      const name = $('span', c), was = c.dataset.was ||= name.textContent, ok = await copy(c.dataset.copyLink + ('cite' in c.dataset ? ` Accessed ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.` : ''));
       if (!ok) return open(c.parentElement.querySelector('[data-share]')); name.textContent = 'Copied'; setTimeout(() => { name.textContent = was }, 2200);
     }
     /* on a computer that can't send texts, the bar's Text link opens the panel, which explains how */
