@@ -147,6 +147,12 @@ To remove the platform, delete `platform/`, `data/` and `tools/`, and the `/plat
 - A review needs the date the reviewer gave permission. A call insight needs an approval date. This repository is public, so call notes, callers' names and unapproved drafts must never be added to it.
 - After checking the entries against the site, update `checked` and `recheckBy`.
 
+## Nothing listed twice
+
+`tools/duplicates.js` compares everything on OpenCalendar, OpenMap and OpenNews at the start of every build, and the build stops on a match nobody has looked at. It reads spelling with fuzzball 2.2.6 (MIT, https://github.com/nol13/fuzzball.js), then compares what makes the records different: place and dates for an event, address and phone for a listing, source, names and date for a story. The rules are in `tools/duplicates-lib.js` and its tests in `tools/duplicates.test.mjs`. `tools/check-events.mjs` asks the same rules before it adds an event from a feed, and leaves a match out with a note in its report.
+
+When the build names a pair, look at both. If they are one thing, take the second copy out: for a listing from `map/directory.csv`, add a `remove` row to `map/community.csv`, so a rebuild can't bring it back. If they are two things, add the pair to `tools/duplicates-settled.json` as `different`, with the reason. `waiting` is for a pair Kevin still has to decide. Companies that share an address are fine, and so is one company with two addresses in a town. `npm run check:duplicates` lists the waiting pairs and those second addresses. `node tools/duplicates.js --news <file>` checks a private file of drafts.
+
 ## OpenMap (`/map/`)
 
 OpenMap is the map's name, written as one word. `map/index.html` maps the concrete industry in Washington, Oregon and Idaho, with first listings in Montana, Utah, Nevada, California and Alaska, served at https://openbatch.app/map/. It uses MapLibre GL JS and PMTiles (both BSD-3-Clause, vendored in `map/vendor/`) and runs entirely from this repository, with no map account, key or usage bill. The one exception is the Aerial switch, which loads public domain photos from nationalmap.gov and geoplatform.gov, and only once a visitor turns it on.
