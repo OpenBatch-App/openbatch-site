@@ -35,12 +35,16 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "w
 
 <section class="band" id="trust" style="background:var(--sf2)" aria-labelledby="h-wg-t">
  <div class="in">
-  <div class="head"><h2 id="h-wg-t">Check our math</h2><p class="lede">Every calculator shows its formula, a worked example and where its limits come from.</p></div>
-  <div class="ob-boxes wg-notes" style="margin-top:0">
-   <div class="ob-summary"><div><h3>Send the numbers, not a screenshot</h3><p>The newer calculators give you a link that opens with your numbers filled in. Use it in an email, a daily report or an RFI. Mixes, admixture rates and trial plans stay private: they never go in a link.</p></div></div>
-   <div class="ob-summary"><div><h3>Put one on your website</h3><p>Producers, associations and schools can show most of the calculators on their own pages. Open one and copy the code at the bottom.</p></div></div>
-   <div class="ob-summary"><div><h3>Your judgment comes first</h3><p>These are for planning and quick checks. Your specification, your producer and the engineer of record decide.</p></div></div>
+  <!-- Still pictures, drawn by tools/check-art.mjs. The sums on the pad are the worked example on /pour-count/. -->
+  <div class="ck">
+   <div><h2 id="h-wg-t">Check our math</h2><p class="lede">Every calculator shows its formula, a worked example and where its limits come from.</p><a class="btn dark" href="/pour-count/">Try this slab in PourCount</a></div>
+   <picture><source media="(max-width:760px)" srcset="/check-art/sheet-s-720.webp" width="720" height="691"><img src="/check-art/sheet-900.webp" srcset="/check-art/sheet-900.webp 900w, /check-art/sheet-1800.webp 1800w" sizes="(min-width:1400px) 800px, 62vw" width="900" height="640" alt="A slab worked out by hand on a pad: 30 by 20 feet and 4 inches thick is 200 cubic feet, or 7.41 cubic yards. With 8% for waste it comes to 8 cubic yards. PourCount gives the same order." loading="lazy" decoding="async"></picture>
   </div>
+  <ul class="ck-3">
+   <li><img src="/check-art/link-600.webp" srcset="/check-art/link-600.webp 600w, /check-art/link-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:761px) 30vw, 92vw" width="1040" height="693" alt="A phone on a sheet of plywood and a tablet on an office desk show the same slab and the same order, joined by a link." loading="lazy" decoding="async"><h3>Send the numbers, not a screenshot</h3><p>The newer calculators give you a link that opens with your numbers filled in. Use it in an email, a daily report or an RFI. Mixes, prices, logs and project numbers stay private: they never go in a link.</p></li>
+   <li><img src="/check-art/site-600.webp" srcset="/check-art/site-600.webp 600w, /check-art/site-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:761px) 30vw, 92vw" width="1040" height="693" alt="A laptop shows a company’s own web page with the PourCount calculator set into it." loading="lazy" decoding="async"><h3>Put one on your website</h3><p>Producers, associations and schools can show many of the calculators on their own pages. Open one and copy the code at the bottom.</p></li>
+   <li><img src="/check-art/judge-600.webp" srcset="/check-art/judge-600.webp 600w, /check-art/judge-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:761px) 30vw, 92vw" width="1040" height="693" alt="A hand circles a joint on a slab plan in green pencil and writes “Ask the engineer”. A specification and a phone with the calculator lie beside it." loading="lazy" decoding="async"><h3>Your judgment comes first</h3><p>These are for planning and quick checks. Your specification, your producer and the engineer of record decide.</p></li>
+  </ul>
  </div>
 </section>
 
@@ -66,7 +70,7 @@ scripts: ["scene-kit/kit.js", "home-scene/scene.js", "widget-scene/scene.js", "w
   </div>
   <div class="ob-boxes wg-notes">
    <div class="ob-summary"><div><h3>What you get</h3><p>An icon that opens the widget in its own window. It’s free, with no account. It doesn’t come from the App Store or Google Play.</p></div></div>
-   <div class="ob-summary"><div><h3>What to expect</h3><p>You tap the icon to open the widget. After the first time, it opens without a signal. Only the forecast in SurfaceWatch needs one.</p></div></div>
+   <div class="ob-summary"><div><h3>What to expect</h3><p>You tap the icon to open the widget. After the first time, it opens without a signal. Only the forecasts in SurfaceWatch and ColdWatch need one.</p></div></div>
    <div class="ob-summary"><div><h3>To remove it</h3><p>Take it off the way you’d remove any other app on your device.</p></div></div>
   </div>
   <p class="gi-note">Menus change between versions. If yours looks different, see the help from <a href="https://support.apple.com/en-tj/guide/iphone/open-as-web-app-iphea86e5236/ios">Apple</a> or <a href="https://support.google.com/chrome/answer/9658361?hl=en">Google</a>.</p>

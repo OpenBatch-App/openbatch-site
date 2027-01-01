@@ -25,7 +25,14 @@ eleventyComputed:
   <div class="on-text">
    <h2>What happened</h2><p>{{ marked.happened | safe }}</p>
    {% if a.chart %}<figure class="on-chart"><figcaption>{{ a.chart.title }}</figcaption>{{ a.chart.svg | safe }}<p>{{ a.chart.unit }} Source: {{ a.chart.source }}.</p></figure>{% endif %}
+   {% if a.filingRows.length %}<h2>The filing</h2><dl class="on-filing">{% for k, v in a.filingRows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>{% endif %}
    <h2>Why it matters</h2><p>{{ marked.matters | safe }}</p>
+   {% if a.outlook %}<section class="on-outlook" aria-labelledby="h-outlook">
+    <h2 id="h-outlook">What it could mean for the industry</h2>
+    <p class="on-view">This section is our view of what’s possible, from the concrete and cement industry’s side. It’s based on the public filing, not on firsthand experience with the invention or product.</p>
+    <p>{{ a.outlook.means }}</p>
+    <h3>Possible opportunities</h3><p>{{ a.outlook.chances }}</p>
+   </section>{% endif %}
    <h2>What isn’t known yet</h2><p>{{ marked.unknown | safe }}</p>
    <h2>What to watch</h2><p>{{ marked.watch | safe }}</p>
    {% if a.disclosure %}<p class="on-dis"><b>Our connection.</b> {{ a.disclosure }}</p>{% endif %}

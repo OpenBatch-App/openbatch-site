@@ -1,0 +1,51 @@
+---
+permalink: "/pour-pulse/"
+section: "pour-pulse"
+widget: "pour-pulse"
+title: "OpenBatch PourPulse: Track Concrete Loads During a Pour"
+description: "Log each concrete truck as it arrives, starts and finishes, and see what’s placed, the gaps between loads and the rate so far. Works on a phone. Free."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "pour-pulse/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("PourPulse", "How is the pour going? Mark each truck as it arrives, starts and finishes.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Pour log">
+ <div class="in">
+  {{ units("The starting loads are an example.") }}
+  <div class="sr-grid">
+   <form id="wkForm" class="ob-panel" novalidate autocomplete="off">
+    <fieldset class="form"><legend>The pour</legend>
+     {{ field('plan', "Planned amount", 'yd3', 60, 1, 'data-opt data-above') }}
+    </fieldset>
+    <div class="pc-add"><button type="button" id="ppBlank">Start a blank log</button></div>
+    <ul class="pc-list" id="ppRows" aria-label="Loads"></ul>
+    <div class="pc-add"><button type="button" id="ppAdd">Add a load</button></div>
+   </form>
+   <div class="sr-out">
+    {{ status("30 yd³ placed of 60 yd³", "The longest gap between loads was 25 min.") }}
+    <div class="wk-pic"><h3>Placed so far</h3><div id="ppPic"></div><ul class="wk-key"><li style="--c:light-dark(#2F665C,#5F958B)"><i class="l"></i>Concrete placed</li><li style="--c:color-mix(in srgb,#E0A64E 50%,transparent)"><i></i>No placing</li><li style="--c:var(--ink)"><i class="l"></i>Planned</li></ul></div>
+    <dl class="sr-kpi">
+     <div><dt>Placed</dt><dd id="ppPlaced"></dd></div>
+     <div><dt>Loads finished</dt><dd id="ppLoads"></dd></div>
+     <div><dt>Rate so far</dt><dd id="ppRate"></dd></div>
+     <div><dt>Longest gap</dt><dd id="ppGap"></dd></div>
+     <div><dt>Longest wait to start</dt><dd id="ppWait"></dd></div>
+     <div><dt>Left to place</dt><dd id="ppLeft"></dd></div>
+    </dl>
+    <div class="wk-tab" tabindex="0" role="region" aria-label="Loads"><table><thead><tr><th scope="col">Load</th><th scope="col">Amount</th><th scope="col">Arrived</th><th scope="col">Started</th><th scope="col">Finished</th><th scope="col">Waited</th></tr></thead><tbody id="ppTab"></tbody></table></div>
+    {{ actions(true, "Copy the pour log") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>The rate covers the whole stretch from the first start to the last finish, gaps included. The time left is what it would take at that same rate, and the next truck can change it.</p><p class="wk-f">wait: started − arrived<br>gap: next start − last finish<br>rate: placed ÷ time from first start to last finish</p><h3>Worked example</h3><p>Three loads of 10 yd³ go in between 7:10 and 8:55. That’s 30 yd³ in 1 hour 45 minutes, or 17.1 yd³ an hour. Another 30 would take about the same again.</p></div>
+   <div><h2>Using it on the day</h2><ul><li>Give one person the log. The button on each load fills in the time now.</li><li>Call the plant when waits grow. Slow the trucks before they stack up and the concrete ages in the drum.</li><li>Watch gaps where fresh concrete has to knit into the last load. Ask the engineer what gap is too long.</li><li>Leave the amount blank when the ticket isn’t in hand. The total then says “or more”.</li></ul></div>
+  </div>
+  {{ next([["/site-reach/", "How long is the haul?", "SiteReach works out how far a load can travel."], ["/ticket-water/", "Can this load take more water?", "TicketWater works it out from the ticket."], ["/waste-watch/", "Where did it all go?", "WasteWatch sets delivered against placed."]]) }}
+ </div>
+</section>

@@ -75,3 +75,42 @@ test('WorkabilityTrack: readings sort by time since batching, across midnight, a
   const t = M.track({ start: '23:40', keys: ['slump', 'flow'], rows: [{ time: '00:20', slump: 4, flow: null }, { time: '23:55', slump: 6, flow: null }, { time: '', slump: 9, flow: null }, { time: '00:05', slump: null, flow: null, added: 'water' }] });
   assert.deepEqual(t.list.map(r => r.min), [15, 25, 40]); assert.deepEqual(t.series.map(s => s.k), ['slump']); assert.equal(t.series[0].change, -2); assert.equal(t.added.length, 1); assert.equal(M.clock('x'), null);
 });
+test('CarbonBudget: the worked example, and nothing unknown gets added', () => {
+  const row = (vol, gwp, more = {}) => ({ vol, gwp, per: 'yd3', scope: 'a1a3', source: 'prod', ...more }), b = (rows, limit = 270000, kind = 'total') => M.budget({ rows, limit, kind });
+  const r = b([row(100, 350), row(900, 250)]); is(r.total, 260000); is(r.avg, 260); is(r.room, 10000); assert.equal(r.state, 'in');
+  assert.equal(b([row(100, 350), row(900, 250)], 250, 'avg').state, 'over'); is(b([row(100, 350), row(900, 250)], 270, 'avg').cap, 270000);
+  for (const bad of [{ gwp: null }, { source: 'gone' }, { scope: '' }, { vol: null }]) { const x = b([row(100, 350), row(900, 250, bad)]); assert.equal(x.total, null); assert.equal(x.avg, null); assert.equal(x.state, 'open'); assert.equal(x.open.length, 1); }
+  assert.equal(b([row(1000, 350), row(900, null)]).state, 'over'); assert.equal(b([row(100, 350)], null).state, 'sum'); is(b([row(M.YD3_PER_M3, 300, { per: 'm3' })]).total, 300, .01);
+});
+test('TestClock: the ASTM C39 windows, and both of their edges', () => {
+  const H = 36e5, D = 24 * H, one = (days, done, now = 0) => M.ages({ cast: 0, now, rows: [{ days, done }] })[0];
+  assert.deepEqual([1, 3, 7, 28, 90].map(d => one(d, null).allow), [.5, 2, 6, 20, 48]); is(one(56, null).allow, 56 * 24 * .02);
+  assert.equal(one(7, 7 * D + 6 * H).state, 'done'); assert.equal(one(7, 7 * D + 6.1 * H).state, 'late'); assert.equal(one(7, 7 * D - 6.1 * H).state, 'early'); assert.equal(one(7, -H).state, 'before');
+  assert.equal(one(7, null, 6 * D).state, 'ahead'); assert.equal(one(7, null, 7 * D).state, 'open'); assert.equal(one(7, null, 8 * D).state, 'missed');
+});
+test('BinderBalance: blended cement opens only on a stated amount', () => {
+  const r = M.binder([{ cls: 'blend', lb: 400, scm: 0, lime: 10 }, { cls: 'scm', lb: 200 }, { cls: 'filler', lb: 50 }, { cls: 'other', lb: 30 }]); assert.equal(r.cm, 600); is(r.added, 33.3333); is(r.all, 33.3333); is(r.inLime, 40); assert.equal(r.filler, 50); assert.equal(r.loose, 30);
+  const p = M.binder([{ cls: 'blend', lb: 400, scm: 25, lime: null }, { cls: 'scm', lb: 200 }]); is(p.all, 50); assert.equal(p.inLime, null); assert.equal(M.binder([{ cls: 'blend', lb: 400, scm: null, lime: null }, { cls: 'scm', lb: 200 }]).all, null);
+});
+test('SlopeCheck: every way of writing a slope agrees', () => {
+  const s = (know, value, more = {}) => M.slope({ length: 10, know, value, ...more });
+  is(s('pct', 2).fall * 12, 2.4); is(s('inft', .24).pct, 2); is(s('ratio', 50).pct, 2); is(s('drop', 2.4).pct, 2); is(s('inft', .25).pct, 2.0833); is(s('pct', 2).ratio, 50); assert.equal(s('pct', 0).ratio, null);
+  const a = s('drop', 72, { along: true }); is(a.run, 8); is(a.pct, 75); assert.equal(s('drop', 130, { along: true }), null);
+});
+test('MixCost: prices meet their own units, and a missing one stays missing', () => {
+  const r = M.cost([{ price: 160, unit: 'ton', a: 600, b: 400 }, { price: 130, unit: 'ton', a: 0, b: 200 }]); is(r.a, 48); is(r.b, 45); is(r.diff, -3);
+  is(M.cost([{ price: 12.8, unit: 'gal', a: 10, b: 20 }]).b, 2); is(M.cost([{ price: 1000, unit: 'tonne', a: 1 / .45359237, b: 0 }]).a, 1); is(M.cost([{ price: 1, unit: 'l', a: 128, b: 0 }]).a, 3.7854);
+  const u = M.cost([{ price: 160, unit: 'ton', a: 600, b: 400 }, { price: null, unit: 'ton', a: 0, b: 200 }]); assert.equal(u.b, null); assert.equal(u.diff, null); assert.equal(u.open.length, 1);
+});
+test('ColdWatch: hours under the plan, in runs, with the plan itself not counted', () => {
+  const r = M.cold([41, 40, 39, 30, 42, 38].map(ta => ({ ta })), 40); assert.equal(r.under, 3); assert.deepEqual(r.runs, [[2, 3], [5, 5]]); assert.equal(r.low, 3); assert.equal(M.cold([{ ta: 45 }], 40).under, 0);
+  const t = M.temps([{ startTime: '2027-01-05T06:00:00-08:00', temperature: 0, temperatureUnit: 'C' }]); is(t[0].ta, 32); assert.equal(t[0].hour, 6);
+});
+test('MaturityTrack: a log is read as written, and a gap stays a gap', () => {
+  const r = M.readings('Time, Concrete\n1/5/2027 8:00 AM, 62, 41\n1/5/2027 10:00 AM, 66\nno idea\n1/5/2027 12:00 PM, 73\n1/6/2027 12:00 AM, 60'); assert.equal(r.list.length, 4); assert.deepEqual(r.bad, [5 - 1]); assert.equal(r.kind, 'date');
+  const g = M.log(r.list); assert.equal(g.hours, 16); assert.equal(g.high.t, 73); assert.equal(g.low.t, 60); assert.deepEqual(g.gaps, [[4, 16]]); assert.equal(M.readings('0, 60\n0.5, 62\n1, 65').kind, 'hours');
+});
+test('PourPulse: a pour past midnight, and an unknown load stops the rate', () => {
+  const p = M.pulse({ planned: 40, loads: [{ arr: '23:20', start: '23:30', end: '23:45', qty: 10 }, { arr: '23:50', start: '00:00', end: '00:15', qty: 10 }] }); assert.equal(p.placed, 20); assert.equal(p.list[1].wait, 10); assert.equal(p.gaps[0].min, 15); is(p.rate, 26.6667); assert.equal(p.left, 20); is(p.more, .75);
+  const u = M.pulse({ planned: 40, loads: [{ arr: '', start: '7:00', end: '7:30', qty: null }, { arr: '', start: '7:30', end: '8:00', qty: 10 }] }); assert.equal(u.unknown, 1); assert.equal(u.rate, null); assert.equal(u.more, null);
+});

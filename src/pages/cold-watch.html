@@ -1,0 +1,57 @@
+---
+permalink: "/cold-watch/"
+section: "cold-watch"
+widget: "cold-watch"
+title: "OpenBatch ColdWatch: Cold Hours Ahead for a Concrete Pour"
+description: "See which of the next 72 hours run colder than the temperature you’re planning a concrete pour for, from the National Weather Service forecast for your site."
+image: "/img/pe-screeding.jpg"
+scripts: ["widget-kit/math.js", "widget-kit/draw.js", "widget-kit/kit.js", "widget-kit/forecast.js", "cold-watch/tool.js"]
+---
+{% from "widget-parts.njk" import hero, units, field, status, actions, share, next %}
+{{ hero("ColdWatch", "How cold will it get while the concrete is young? See the cold hours ahead, before you place.") }}
+
+<section class="band sr-band" id="calculator" style="background:var(--sf2)" aria-label="Cold hours">
+ <div class="in">
+  {{ units("Your plan and location stay with you.") }}
+  <div class="sr-grid">
+   <div class="ob-panel">
+    <div class="sw-cast"><h2>Use the forecast for your site</h2><p>Covers the United States. Your location, rounded to about a mile, goes straight to the National Weather Service. We don’t receive it.</p>
+     <button type="button" class="btn dark" id="cwGo">Use my location</button>
+     <form id="cwAt"><label for="cwCo">Or enter latitude and longitude</label><input id="cwCo" type="text" autocomplete="off" placeholder="47.79, -122.37"><button type="submit" class="btn line">Get the forecast</button></form>
+     <p role="status" id="cwSay"></p></div>
+    <form id="wkForm" novalidate autocomplete="off">
+     <fieldset class="form"><legend>Your plan</legend>
+      <label class="full" for="wk-plan"><span>Air temperature you’re planning for</span><span class="sr-in"><input id="wk-plan" type="number" inputmode="decimal" step="any" data-k="plan" data-q="f" data-step="1" value="" data-opt data-lo="-40" data-hi="120"><i data-u></i></span></label>
+      <p class="wk-help">Take it from your specification or your cold weather plan. ColdWatch shows the hours that run colder.</p>
+     </fieldset>
+     <fieldset class="form"><legend>Without a forecast</legend>
+      {{ field('lo', "Expected low", 'f', '', 1, 'data-opt data-lo="-60" data-hi="120"') }}
+      {{ field('hi', "Expected high", 'f', '', 1, 'data-opt data-lo="-60" data-hi="120"') }}
+     </fieldset>
+     <fieldset class="form"><legend>Measured at the site</legend>
+      {{ field('conc', "Concrete", 'f', '', 1, 'data-opt data-lo="0" data-hi="150"') }}
+      {{ field('ground', "Ground or forms", 'f', '', 1, 'data-opt data-lo="-60" data-hi="150"') }}
+     </fieldset>
+    </form>
+   </div>
+   <div class="sr-out">
+    {{ status("Enter your planning temperature", "Use the one from your specification, your cold weather plan or the producer.") }}
+    <div class="wk-pic" id="cwCast" hidden><h3>The next three days</h3><p id="cwWhere"></p><div id="cwPic"></div><ul class="wk-key"><li style="--c:#7FB2C9"><i class="l"></i>Air temperature</li><li style="--c:color-mix(in srgb,#7FB2C9 40%,transparent)"><i></i>Colder than your plan</li><li style="--c:var(--ink)"><i class="l"></i>Your plan</li></ul><p><b id="cwRuns"></b></p>
+     <details><summary>See the hours as a table</summary><div class="wk-tab" tabindex="0" role="region" aria-label="Hourly temperatures"><table><thead><tr><th scope="col">Hour</th><th scope="col">Air</th></tr></thead><tbody id="cwTab"></tbody></table></div></details></div>
+    <ul class="wk-notes" id="cwSeen" hidden></ul>
+    <div class="wk-pic cw-ask"><h3>Settle these before the truck leaves</h3><ul><li>What temperature does the concrete need to arrive at?</li><li>Who checks that the ground and forms are free of frost?</li><li>What covers the slab, its edges and its corners, and for how long?</li><li>Who reads the concrete’s temperature overnight?</li><li>What strength ends the protection, and how will you know?</li></ul></div>
+    {{ actions(true, "Copy the cold hours") }}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="h-how">
+ <div class="in">
+  <div class="wk-two">
+   <div><h2 id="h-how">How it’s worked out</h2><p>ColdWatch takes the hourly air temperatures from the forecast and counts those under the one you’re planning for. It doesn’t choose that temperature, and it doesn’t say whether to place.</p><h3>Worked example</h3><p>You plan for 40°F. The forecast drops under 40°F at 9 PM and climbs back at 8 AM. That’s 11 hours to cover, and the coldest hour shows how much protection to plan.</p></div>
+   <div><h2>Why the cold matters</h2><ul><li>Fresh concrete can freeze at about 25°F, and freezing early can cost it strength for good.</li><li>NRMCA’s guide says to protect it until it reaches 500 psi. That usually takes about two days.</li><li>Concrete that’s 20°F cooler takes about twice as long to set. Mixes with more SCMs can take longer still.</li><li>Cool it slowly when protection comes off. A difference of more than about 35°F between the inside and the surface can crack it.</li><li>Air temperature isn’t concrete temperature. Put a sensor or thermometer in the concrete.</li></ul><h3>Sources</h3><ul><li><a href="https://www.nrmca.org/wp-content/uploads/2021/01/27pr.pdf">NRMCA, Cold Weather Concreting (CIP 27)</a></li><li><a href="https://www.weather.gov/documentation/services-web-api">National Weather Service</a>: the forecast</li></ul></div>
+  </div>
+  {{ next([["/maturity-track/", "How warm did it stay?", "MaturityTrack shows what a sensor in the concrete recorded."], ["/surface-watch/", "Will the surface dry too fast?", "SurfaceWatch works out the drying rate. It happens in winter too."], ["/test-clock/", "When do we break the cylinders?", "TestClock gives each test its window."]]) }}
+ </div>
+</section>

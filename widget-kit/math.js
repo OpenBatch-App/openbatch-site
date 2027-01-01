@@ -104,5 +104,77 @@
     return { list, series: keys.flatMap(k => { const pts = list.filter(r => r[k] !== null && r[k] !== undefined); return pts.length ? [{ k, pts, first: pts[0], last: pts[pts.length - 1], change: pts.length > 1 ? pts[pts.length - 1][k] - pts[0][k] : null }] : []; }), added: list.filter(r => r.added) };
   };
 
-  return { made, dose, RATES, where, mixes, clock, track, pour, joints, free, water, drying, relief, hourly, calm, breaks, numbers, LB_PER_GAL, KG_M2, YD3_PER_M3 };
+  /* CarbonBudget. Each row: vol in yd³, gwp as the EPD gives it (kg CO₂e per yd³, or per m³ when per is 'm3'), scope and source. A row without
+     a volume, without a GWP, with a scope other than A1 to A3, or from a withdrawn EPD can't be added, so the total stays open until it's fixed. */
+  const budget = ({ rows, limit, kind }) => {
+    const each = rows.map(r => { const gwp = r.gwp === null ? null : r.per === 'm3' ? r.gwp / YD3_PER_M3 : r.gwp, why = r.source === 'gone' ? 'gone' : r.scope !== 'a1a3' ? 'scope' : gwp === null ? 'gwp' : r.vol === null ? 'vol' : ''; return { ...r, gwp, why, kg: why ? null : gwp * r.vol }; });
+    const open = each.filter(r => r.why), known = each.reduce((a, r) => a + (r.kg ?? 0), 0), vol = each.some(r => r.vol === null) ? null : each.reduce((a, r) => a + r.vol, 0), cap = limit === null ? null : kind === 'total' ? limit : vol === null ? null : limit * vol, near = 1e-6;
+    const state = !each.length ? 'empty' : cap !== null && known > cap * (1 + near) ? 'over' : open.length ? 'open' : cap === null ? 'sum' : 'in';
+    return { each, open, known, vol, cap, total: open.length ? null : known, avg: open.length || !vol ? null : known / vol, room: cap === null ? null : cap - known, state };
+  };
+
+  /* TestClock. The age window ASTM C39 allows, in hours either side: a few listed ages, and 2% of any other. Times are in milliseconds. */
+  const HR = 36e5, LISTED = { 1: .5, 3: 2, 7: 6, 28: 20, 90: 48 }, allow = days => LISTED[days] ?? days * 24 * .02;
+  const ages = ({ cast, rows, now }) => rows.map(r => {
+    const due = cast + r.days * 24 * HR, w = allow(r.days) * HR, lo = due - w, hi = due + w, at = r.done ?? null;
+    return { ...r, due, lo, hi, allow: w / HR, age: at === null ? null : (at - cast) / HR, state: at !== null ? (at < cast ? 'before' : at < lo - 1 ? 'early' : at > hi + 1 ? 'late' : 'done') : now > hi ? 'missed' : now >= lo ? 'open' : 'ahead' };
+  });
+
+  /* BinderBalance. Binder is cement, blended cement and SCMs. Fillers and anything unclassified stay outside it. What is inside a blended
+     cement counts only when its SCM or limestone percent is given; null means not stated, never zero. */
+  const binder = rows => {
+    const used = rows.filter(r => r.lb !== null), missing = rows.length - used.length, sum = (...c) => used.filter(r => c.includes(r.cls)).reduce((a, r) => a + r.lb, 0), blends = used.filter(r => r.cls === 'blend'), part = k => blends.some(r => r[k] === null) ? null : blends.reduce((a, r) => a + r.lb * r[k] / 100, 0);
+    const cement = sum('cement'), blend = sum('blend'), scm = sum('scm'), cm = cement + blend + scm, inScm = part('scm'), inLime = part('lime');
+    return { cement, blend, scm, cm, missing, filler: sum('filler'), loose: sum('other'), inScm, inLime, added: cm ? scm / cm * 100 : null, all: cm && inScm !== null ? (scm + inScm) / cm * 100 : null, share: r => cm && ['cement', 'blend', 'scm'].includes(r.cls) ? r.lb / cm * 100 : null };
+  };
+
+  /* SlopeCheck. Everything in feet. A run taped along the slope is a little longer than the level distance. */
+  const slope = ({ length, along, know, value }) => {
+    const p = know === 'pct' ? value / 100 : know === 'inft' ? value / 12 : know === 'ratio' ? 1 / value : null, drop = p === null ? value / 12 : null;
+    if (drop !== null && along && drop >= length) return null;
+    const run = !along ? length : p === null ? Math.sqrt(length ** 2 - drop ** 2) : length / Math.sqrt(1 + p * p), fall = p === null ? drop : run * p;
+    return { run, fall, pct: fall / run * 100, inft: fall / run * 12, ratio: fall > 0 ? run / fall : null, surface: Math.hypot(run, fall) };
+  };
+
+  /* MixCost. Prices by weight go with lb/yd³ and prices by volume with fl oz/yd³. Result in dollars a cubic yard. null when a price or an amount is missing. */
+  const PRICES = { ton: ['lb', 1 / 2000], tonne: ['lb', LB_KG / 1000], lb: ['lb', 1], kg: ['lb', LB_KG], gal: ['floz', 1 / 128], l: ['floz', GAL_L / 128] };
+  const cost = rows => {
+    const used = rows.filter(r => r.a !== null || r.b !== null).map(r => { const k = PRICES[r.unit][1], c = n => n === 0 ? 0 : n === null || r.price === null ? null : n * k * r.price, a = c(r.a), b = c(r.b); return { ...r, ca: a, cb: b, diff: a === null || b === null ? null : b - a }; });
+    const sum = k => !used.length || used.some(r => r[k] === null) ? null : used.reduce((t, r) => t + r[k], 0), a = sum('ca'), b = sum('cb');
+    return { rows: used, a, b, diff: a === null || b === null ? null : b - a, open: used.filter(r => r.ca === null || r.cb === null) };
+  };
+
+  /* ColdWatch. The hourly forecast as temperatures, and the stretches colder than the planning temperature. */
+  const temps = periods => periods.flatMap(p => { const t = p.temperature && typeof p.temperature === 'object' ? p.temperature.value : p.temperature, c = p.temperatureUnit === 'C' || /degC/.test(p.temperature?.unitCode || ''); return Number.isFinite(t) ? [{ date: p.startTime.slice(0, 10), hour: +p.startTime.slice(11, 13), ta: c ? t * 1.8 + 32 : t }] : []; });
+  const cold = (hours, plan) => ({ under: hours.filter(h => h.ta < plan - EPS).length, runs: calm(hours.map(h => ({ rate: h.ta < plan - EPS ? 0 : 1 })), 0), low: hours.reduce((a, h, i) => a === null || h.ta < hours[a].ta ? i : a, null) });
+
+  /* MaturityTrack. Lines of time, concrete temperature and, if it was logged, air temperature. Times are a date with a clock time, or hours
+     since the start. Nothing between readings is filled in: a gap is a step more than twice the usual one. */
+  const stamp = s => {
+    let m = /^(\d{4})-(\d{1,2})-(\d{1,2})[T\s,]+(\d{1,2}):(\d{2})(?::\d{2})?/.exec(s); if (m) return [Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) / HR, m[0].length, 'date'];
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})[\s,]+(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]m)?/i.exec(s); if (m) { const h = m[6] ? +m[4] % 12 + (/p/i.test(m[6]) ? 12 : 0) : +m[4]; return [Date.UTC(+m[3] < 100 ? 2000 + +m[3] : +m[3], m[1] - 1, +m[2], h, +m[5]) / HR, m[0].length, 'date']; }
+    m = /^(\d+(?:\.\d+)?)(?=[\s,;])/.exec(s); return m ? [+m[1], m[0].length, 'hours'] : null;
+  };
+  const readings = text => {
+    const list = [], bad = []; let kind = null;
+    text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach((l, i) => { const t = stamp(l), n = t ? l.slice(t[1]).split(/[,;\s]+/).filter(Boolean).map(Number) : []; if (!t || !n.length || n.length > 2 || n.some(x => !Number.isFinite(x)) || (kind && kind !== t[2])) { if (i || t) bad.push(i + 1); return; } kind = t[2]; list.push({ at: t[0], t: n[0], air: n[1] ?? null }); });
+    list.sort((a, b) => a.at - b.at); return { list, bad, kind };
+  };
+  const log = list => {
+    const t0 = list[0].at, pts = list.map(r => ({ ...r, h: r.at - t0 })), steps = pts.slice(1).map((r, i) => r.h - pts[i].h), mid = [...steps].sort((a, b) => a - b)[Math.floor((steps.length - 1) / 2)] ?? 0, pickBy = f => pts.reduce((a, r) => f(r, a) ? r : a), both = pts.filter(r => r.air !== null);
+    return { pts, hours: pts[pts.length - 1].h, step: mid, high: pickBy((r, a) => r.t > a.t), low: pickBy((r, a) => r.t < a.t), gaps: steps.flatMap((s, i) => mid > 0 && s > 2 * mid + 1e-6 ? [[pts[i].h, pts[i + 1].h]] : []), twice: steps.filter(s => s < 1e-9).length, spread: both.length ? both.reduce((a, r) => Math.abs(r.t - r.air) > Math.abs(a.t - a.air) ? r : a) : null };
+  };
+
+  /* PourPulse. Loads in the order they started. Clock times count on past midnight. A quantity nobody wrote down stays unknown. */
+  const pulse = ({ loads, planned }) => {
+    const first = loads.map(l => clock(l.arr) ?? clock(l.start)).filter(x => x !== null); if (!first.length) return { list: [], placed: 0, unknown: 0, gaps: [], rate: null, left: null, more: null, hours: null, end: null };
+    const t0 = first[0], go = x => x === null ? null : ((x - t0 + 1440 + 720) % 1440) - 720, fix = (x, after) => x !== null && after !== null && x < after - 1e-9 ? x + 1440 : x;
+    const list = loads.map(l => { const arr = go(clock(l.arr)), start = fix(go(clock(l.start)), arr), end = fix(go(clock(l.end)), start ?? arr); return { ...l, arr, start, end, wait: arr === null || start === null ? null : start - arr, took: start === null || end === null ? null : end - start }; }).sort((a, b) => (a.start ?? a.arr ?? 1e9) - (b.start ?? b.arr ?? 1e9));
+    const done = list.filter(l => l.end !== null), placed = done.reduce((a, l) => a + (l.qty ?? 0), 0), unknown = done.filter(l => l.qty === null).length, gaps = []; let end = null;
+    list.filter(l => l.start !== null).forEach(l => { if (end !== null && l.start > end) gaps.push({ from: end, to: l.start, min: l.start - end }); if (l.end !== null) end = Math.max(end ?? -1e9, l.end); });
+    const begun = Math.min(...list.filter(l => l.start !== null && l.end !== null).map(l => l.start)), hours = end === null || !Number.isFinite(begun) ? null : (end - begun) / 60, rate = hours > 0 && !unknown && placed > 0 ? placed / hours : null, left = planned === null || unknown ? null : Math.max(0, planned - placed);
+    return { list, t0, placed, unknown, gaps, hours, end, rate, left, more: rate && left !== null ? left / rate : null };
+  };
+
+  return { budget, ages, allow, binder, slope, cost, PRICES, temps, cold, readings, log, pulse, made, dose, RATES, where, mixes, clock, track, pour, joints, free, water, drying, relief, hourly, calm, breaks, numbers, LB_PER_GAL, KG_M2, YD3_PER_M3 };
 });

@@ -195,5 +195,139 @@
   "does": "Log slump, air and temperature as the load ages, with what was added and what the crew said.",
   "have": "the batch time, and a reading or two",
   "description": "Log slump, air and temperature over time, with crew notes."
+ },
+ {
+  "id": "cold-watch",
+  "name": "ColdWatch",
+  "short": "ColdWatch",
+  "stage": "place",
+  "q": "How cold will it get while the concrete is young?",
+  "roles": [
+   "crew",
+   "build",
+   "test"
+  ],
+  "does": "See which of the next 72 hours run colder than the temperature you’re planning for.",
+  "have": "your planning temperature and the location",
+  "description": "See the hours ahead that run colder than your concrete pour is planned for."
+ },
+ {
+  "id": "pour-pulse",
+  "name": "PourPulse",
+  "short": "PourPulse",
+  "stage": "place",
+  "q": "How is the pour going?",
+  "roles": [
+   "build",
+   "crew",
+   "plant"
+  ],
+  "does": "Mark each truck as it arrives, starts and finishes, and see the gaps, the rate and what’s left.",
+  "have": "the planned amount and the tickets",
+  "description": "Track concrete loads during a pour: placed, gaps, waits and rate."
+ },
+ {
+  "id": "carbon-budget",
+  "name": "CarbonBudget",
+  "short": "CarbonBudget",
+  "stage": "plan",
+  "q": "Will these mixes fit the carbon budget?",
+  "roles": [
+   "design",
+   "build",
+   "plant"
+  ],
+  "does": "Add up each mix’s volume and GWP, and see how much of the budget is left.",
+  "have": "each mix’s volume and its EPD",
+  "description": "Add up the carbon of every concrete mix on a project against a budget."
+ },
+ {
+  "id": "spec-lens",
+  "name": "SpecLens",
+  "short": "SpecLens",
+  "stage": "plan",
+  "q": "Why does this spec clause raise questions?",
+  "roles": [
+   "design",
+   "build",
+   "plant"
+  ],
+  "does": "Paste one clause and get what to confirm, and who to ask.",
+  "have": "the clause",
+  "description": "See what a concrete specification clause asks for, and what to ask about it."
+ },
+ {
+  "id": "slope-check",
+  "name": "SlopeCheck",
+  "short": "SlopeCheck",
+  "stage": "plan",
+  "q": "How much does this slab need to fall?",
+  "roles": [
+   "crew",
+   "build",
+   "design"
+  ],
+  "does": "Turn a percent, a ratio or inches per foot into the fall over any length.",
+  "have": "the length and the slope",
+  "description": "Turn a slab’s slope into fall, percent or ratio over any length."
+ },
+ {
+  "id": "test-clock",
+  "name": "TestClock",
+  "short": "TestClock",
+  "stage": "test",
+  "q": "When are the cylinders due?",
+  "roles": [
+   "test",
+   "build",
+   "design"
+  ],
+  "does": "See the day and window for each cylinder test, and save them to your calendar.",
+  "have": "the cast time and the test ages",
+  "description": "Work out when concrete cylinders are due, and the window for each test."
+ },
+ {
+  "id": "maturity-track",
+  "name": "MaturityTrack",
+  "short": "MaturityTrack",
+  "stage": "test",
+  "q": "What did the concrete’s temperature do?",
+  "roles": [
+   "test",
+   "build",
+   "plant"
+  ],
+  "does": "Paste a sensor’s readings and see the high, the low and any gaps.",
+  "have": "the sensor’s log",
+  "description": "Chart a concrete temperature log, with its high, low and gaps."
+ },
+ {
+  "id": "binder-balance",
+  "name": "BinderBalance",
+  "short": "BinderBalance",
+  "stage": "mix",
+  "q": "How much of this binder is really cement?",
+  "roles": [
+   "plant",
+   "design",
+   "test"
+  ],
+  "does": "Sort cement, blended cement, SCMs and fillers, and see the share of each.",
+  "have": "the weights, and what’s in any blended cement",
+  "description": "See what the binder in a concrete mix is made of."
+ },
+ {
+  "id": "mix-cost",
+  "name": "MixCost",
+  "short": "MixCost",
+  "stage": "mix",
+  "q": "What does the new mix cost in materials?",
+  "roles": [
+   "plant",
+   "build"
+  ],
+  "does": "Compare two mixes at your own prices, material by material.",
+  "have": "your prices and both mixes’ weights",
+  "description": "Compare the material cost of two concrete mixes at your own prices."
  }
 ]
