@@ -4,7 +4,7 @@
 (()=>{
 const C=window.__obCourse;if(!C)return;const {K,INK,LIME,f,mix,clamp,ease,times,rnd,rr,at,words,say,fine:F}=C,{P,Ln,R,U,lin,fir,tree,shrub,tuft,rock}=F;
 const B=window.__obBreak,Z=window.__obCam,span=(t,a,b)=>clamp((t-a)/(b-a)),pop=q=>q<=0?0:q>=1?1:1+2.4*Math.pow(q-1,3)+1.4*Math.pow(q-1,2),S=560,X=i=>280+i*S,W=S*6,Q=.95,GY=424,TX=[640,742,1200,1846,2436,2436];
-const CUE={ask:2.500,fix:5.500,weigh:1.700,record:4.600,clock:.7,driver:3.900,read:1.300,sample:5.600,hose:9.200,no:10.900,air:2.800,level:4.500,finish:5.600,damp:.3,lab:3.200,end:7.400};
+const CUE={ask:2.2,fix:5.81,weigh:1.7,record:4.6,clock:0.7,driver:4.19,read:1.3,sample:6.17,hose:10.03,no:11.96,air:2.8,level:4.5,finish:5.6,damp:0.52,lab:3.39,end:7.94};
 /* [seconds, x, y, zoom, ease]: zoom 1 is 560 units across. A close shot holds a whole head or nobody at all. On the road the x is measured from the back of the truck. */
 const SHOTS=()=>[
  [[-3.300,620,266,.64],[-1.700,600,266,.65,'lin'],[.4,282,288,1.02],[CUE.ask-.9,282,287,1.03,'lin'],[CUE.ask+.5,296,250,1.42],[CUE.fix+.4,300,250,1.45,'lin'],[CUE.fix+1.800,326,252,1.49],[CUE.fix+4,328,253,1.52,'lin'],[CUE.fix+5.600,280,294,1]],
