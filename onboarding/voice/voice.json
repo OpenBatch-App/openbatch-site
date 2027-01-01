@@ -269,5 +269,105 @@
     "The load isn’t done when the truck leaves."
    ]
   ]
+ },
+ "proving-it-ride": {
+  "file": "proving-it-ride-0592f5eb.mp3",
+  "seconds": 74,
+  "starts": [
+   6.34,
+   20.41,
+   33.45,
+   47.29
+  ],
+  "caps": [
+   [
+    0.77,
+    "How do we know a load of concrete is good?"
+   ],
+   [
+    3.52,
+    "You can’t see strength."
+   ],
+   [
+    5.03,
+    "So we test it."
+   ],
+   [
+    6.94,
+    "First, slump."
+   ],
+   [
+    8.24,
+    "Fill a metal cone, lift it straight off, and measure how far the concrete sinks."
+   ],
+   [
+    14.3,
+    "That tells you how stiff or runny this load is."
+   ],
+   [
+    17.5,
+    "It does not tell you how strong it will be."
+   ],
+   [
+    20.83,
+    "Next, temperature."
+   ],
+   [
+    22.29,
+    "Put a thermometer in the fresh concrete, and wait for a steady reading."
+   ],
+   [
+    26.81,
+    "It’s a clue to how fast the concrete is likely to set, and whether it’s inside the project’s limits."
+   ],
+   [
+    33.87,
+    "Then, air."
+   ],
+   [
+    35.33,
+    "Seal a sample in a pressure meter, and read the gauge."
+   ],
+   [
+    39.47,
+    "The amount of air matters where concrete freezes."
+   ],
+   [
+    42.87,
+    "But the gauge can’t tell you whether the bubbles are the right size."
+   ],
+   [
+    47.92,
+    "Strength takes longer."
+   ],
+   [
+    49.91,
+    "Fill a mold, cure it properly, then crush it at a set age, often twenty-eight days."
+   ],
+   [
+    57.85,
+    "That’s how much load this sample took."
+   ],
+   [
+    60.58,
+    "It is not the exact strength of the building."
+   ],
+   [
+    64.08,
+    "So when somebody hands you a number, ask three things."
+   ],
+   [
+    67.82,
+    "How old was it?"
+   ],
+   [
+    69.16,
+    "How was it tested?"
+   ],
+   [
+    70.62,
+    "And who did the test?"
+   ]
+  ]
  }
 }
