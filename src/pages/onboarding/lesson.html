@@ -59,6 +59,7 @@ eleventyComputed: { title: "{{ l.title | safe }}", fullTitle: "{{ l.title | safe
    <section class="oo-words" aria-labelledby="h-oo-w">
     <h2 id="h-oo-w">Words to know</h2>
     <dl>{% for w in l.words %}<div id="w-{{ w.slug or loop.index }}"><dt>{{ w.w }}</dt><dd>{{ w.d }}{% if w.link %} <a href="{{ w.link }}">More<span class="sr"> about {{ w.w | lower }}</span> in OpenTerms</a>{% endif %}</dd></div>{% endfor %}</dl>
+    <p class="ow-more"><a href="/onboarding/words/">Practice the first thirty words</a></p>
    </section>
   </aside>
  </div>

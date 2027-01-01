@@ -1,0 +1,57 @@
+---
+permalink: "/onboarding/words/"
+section: "open-onboarding"
+title: "First Words: 30 Concrete Terms for New Hires"
+description: "Mud, slump, screed, cold joint. Thirty words you’ll hear in your first weeks in concrete, each with a picture, a plain meaning and quick practice."
+image: "/onboarding/words/slump.jpg"
+scripts: ["page-parts/pick.js", "onboarding/course.js", "onboarding/words.js"]
+---
+{% set f = firstWords %}
+<section class="hero oo-hero" aria-labelledby="h-ow">
+ <div class="pad"><div class="in">
+  <p class="oo-crumb"><a href="/onboarding/">Onboarding</a><span>First words</span></p>
+  <h1 id="h-ow" tabindex="-1">Thirty words you’ll hear first</h1>
+  <p class="lede">Nobody stops a pour to explain what a screed is. Learn these, and your first weeks on the job will make a lot more sense.</p>
+ </div></div>
+</section>
+
+<section class="band pk-band ow-pick" aria-labelledby="h-ow-p">
+ <div class="in">
+  <h2 class="sr" id="h-ow-p">Choose five words</h2>
+  <nav class="pk" data-pick aria-label="Choose five words">
+{%- for s in f.sets %}
+   <a href="/onboarding/words/#{{ s.id }}" data-show="{{ s.id }}"><span>{{ s.name }}</span><b>{{ s.ask }}</b><small data-got="{{ s.id }}">{{ s.words.length }} words</small></a>
+{%- endfor %}
+  </nav>
+ </div>
+</section>
+{% for s in f.sets %}
+<section class="band ow-set" id="{{ s.id }}" aria-labelledby="h-ow-{{ s.id }}">
+ <div class="in">
+  <div class="head"><h2 id="h-ow-{{ s.id }}">{{ s.name }}</h2><p class="lede">{{ s.lede }}</p></div>
+  <div class="ow-grid">
+{%- for w in s.words %}
+   <article class="ow-w" id="{{ w.id }}"><img src="/onboarding/words/{{ w.id }}.jpg" width="960" height="600" alt="" loading="lazy">
+    <div><h3>{{ w.w }}</h3>{% if w.say %}<p class="ow-say">Also: {{ w.say }}</p>{% endif %}
+    <p class="ow-d">{{ w.d }}</p><p>{{ w.why }}</p>
+    <p class="ow-hear"><span>You might hear</span>“{{ w.hear }}”</p>
+    {% if w.link %}<a class="ow-a" href="{{ w.link }}">More<span class="sr"> about {{ w.w | lower }}</span> in OpenTerms</a>{% endif %}</div></article>
+{%- endfor %}
+   <section class="ow-try" data-set="{{ s.id }}" aria-labelledby="h-ow-t{{ loop.index }}" hidden><h3 id="h-ow-t{{ loop.index }}">Try these five</h3><div class="ow-box"></div></section>
+  </div>
+ </div>
+</section>
+{% endfor %}
+<section class="band ow-all" style="background:var(--sf2)" aria-labelledby="h-ow-a">
+ <div class="in">
+  <section class="ow-try" data-set="all" aria-labelledby="h-ow-ta" hidden><h2 id="h-ow-ta">Mix them all up</h2><div class="ow-box"></div></section>
+  <div>
+   <h2 id="h-ow-a">Take them to work</h2>
+   <p>Print the list and keep it in your truck or lunch box. When someone uses a word that isn’t on it, write it down and ask. <a href="/terms/">OpenTerms</a> has thousands more.</p>
+   <p>The safety words, such as silica and lockout, are in <a href="/onboarding/stay-safe/">lesson 3</a>. Learn those before you go on site.</p>
+   <p class="ow-say">The pictures were made with AI to show each word. They aren’t photographs of OpenBatch jobs.</p>
+   <p class="btnrow"><button class="btn dark" type="button" id="owPrint" hidden>Print the thirty words</button><a class="btn line" href="/onboarding/">Go to the lessons</a></p>
+  </div>
+ </div>
+</section>
+<script type="application/json" id="owData">{{ f.pack | safe }}</script>

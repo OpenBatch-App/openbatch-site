@@ -2,7 +2,7 @@
    this browser only (localStorage "ob-onboard"); nothing is sent to OpenBatch or to an employer. The pages work without this script. */
 (()=>{
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],KEY='ob-onboard';
-let S={done:{},job:'',name:'',team:''};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!S.done||typeof S.done!=='object')S.done={}}catch(e){}
+let S={done:{},words:{},job:'',name:'',team:''};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!S.done||typeof S.done!=='object')S.done={};if(!S.words||typeof S.words!=='object')S.words={}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const day=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')},nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
 /* an employer's link can open the course with a job already chosen */
