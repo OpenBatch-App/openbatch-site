@@ -35,6 +35,7 @@ async function turn(){
  el.setAttribute('aria-label',`T-shirt on ${NAME[who]}, turning all the way around. The front reads The lab said yes. The back reads The finisher has questions.`);
  box.replaceChildren(el);
  window.CI360.init(el,{folder:`/img/merch/models/spin/`,filenameX:`${who}-{index}.webp`,amountX:N[who],keys:true,keysReverse:true,dragSpeed:32,zoomMax:3,hints:['drag'],initialIconShown:false,bottomCircle:false,aspectRatio:'4/5',lazyload:false,theme:'light'});
+ const inner=el.querySelector('.cloudimage-360-inner-box');if(inner){inner.removeAttribute('role');inner.removeAttribute('aria-label')}/* the outer element carries the description; this one holds buttons */
  tools.hidden=false;
 }
 tools.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{const v=view();if(v)b.dataset.turn<0?v.moveLeft(false,1):v.moveRight(false,1)});
