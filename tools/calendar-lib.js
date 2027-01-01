@@ -28,7 +28,9 @@ const SHORT = {
   'Structural Engineers Association of Washington': 'SEAW', 'Washington Aggregates & Concrete Association': 'WACA', 'Informa': 'World of Concrete, Greenbuild',
   'Building Industry Association of Washington': 'BIAW', 'Home Building Association of Greater Portland': 'HBA', 'Master Builders Association of King and Snohomish Counties': 'MBAKS', 'Portland Building Enclosure Council': 'Portland BEC',
   'Seattle Building Enclosure Council': 'SeaBEC', 'Specification Consultants in Independent Practice': 'SCIP', 'Spokane Home Builders Association': 'SHBA', 'Structural Engineers Association of California': 'SEAOC',
-  'Structural Engineers Association of Northern California': 'SEAONC', 'Urban Land Institute': 'ULI'
+  'Structural Engineers Association of Northern California': 'SEAONC', 'Urban Land Institute': 'ULI',
+  'Concrete Masonry & Hardscapes Association': 'CMHA', 'Concrete Paving Association of Minnesota': 'CPAM', 'Design-Build Institute of America': 'DBIA', 'National Association of Home Builders': 'NAHB',
+  'National Concrete Bridge Council': 'NCBC', 'Transportation Research Board': 'TRB'
 };
 const JOINT = { 'IEEE-IAS and American Cement Association': ['IEEE-IAS', 'American Cement Association'], 'SEAOC Central California and ACI Northern California': ['Structural Engineers Association of California', 'ACI Northern California Chapter'] };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
