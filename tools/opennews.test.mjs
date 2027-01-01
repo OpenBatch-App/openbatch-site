@@ -36,6 +36,15 @@ test('early news says who reported it, stays out of the ticker, and is confirmed
   says({ early: { from: 'A group' } }, /early news, so it needs/); says({ early, confirmed: '2027-01-08' }, /at once/); says({ confirmed: '2027-02-08' }, /day it was confirmed/);
   assert.equal(view([brief({ confirmed: '2027-01-08' })], { now }).all[0].confirmedDay, 'January 8, 2027');
 });
+test('a filing says what it is, and our view stays apart from the record', () => {
+  const filing = { kind: 'patent', number: 'US 1 B2', owner: 'A Co.', filed: '2024-01-02', granted: '2027-01-05' }, outlook = { means: 'x', chances: 'x' }, a = { desk: 'patents', filing, outlook };
+  assert.deepEqual(problems([brief(a)], { now }), []);
+  says({ desk: 'patents', filing }, /together/); says({ filing, outlook }, /together/);
+  says({ ...a, filing: { ...filing, kind: 'application' } }, /grant date only/); says({ ...a, filing: { ...filing, granted: undefined } }, /grant date only/); says({ ...a, filing: { ...filing, filed: '2024-02-31' } }, /real dates/);
+  says({ ...a, outlook: { means: 'x' } }, /"means" and "chances"/);
+  const { granted, ...asked } = filing, row = f => view([brief({ ...a, filing: f })], { now }).all[0].filingRows[0][1];
+  assert.deepEqual([row(filing), row({ ...asked, kind: 'application' })], ['Patent granted', 'Patent application, not granted']);
+});
 test('the small map puts the pin in the right state and names it', async () => { const { placeMap } = createRequire(import.meta.url)('./opennews-place.js'); const svg = await placeMap({ lat: 40.58, lon: -111.9 }); assert.match(svg, />Utah</); assert.match(svg, />Nevada</); assert.doesNotMatch(svg, /NaN|>Ohio</); assert.ok(svg.length < 40000) });
 test('a brief and its project on OpenMap link to each other', () => {
   const places = { bridge: 'A bridge' }, a = brief({ map: ['bridge'] });

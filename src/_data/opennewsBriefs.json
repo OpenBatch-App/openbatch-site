@@ -265,7 +265,7 @@
   },
   "title": "Utah State tests the state’s waste glass as a stand-in for cement",
   "summary": "With 10 percent ground glass, student researchers measured stronger concrete than the plain mix at 90 days.",
-  "desk": "research",
+  "desk": "campus",
   "regions": [
    "us"
   ],
@@ -370,7 +370,8 @@
    "by": "Kevin",
    "at": "2026-12-31T17:22:04-08:00"
   },
-  "published": "2026-12-31T17:25:00-08:00"
+  "published": "2026-12-31T17:25:00-08:00",
+  "disclosure": "Amrize developed the cement technology used in OpenBatch’s Phase I pavement at Point Edwards Place."
  },
  {
   "id": "ON-2027-014",
@@ -385,7 +386,7 @@
   ],
   "title": "Oregon State engineer wants ocean plankton to grow cement",
   "summary": "A $50,000 grant will help move the seawater idea from concept toward the lab. Seawalls are the first target.",
-  "desk": "research",
+  "desk": "campus",
   "regions": [
    "northwest"
   ],
@@ -1125,7 +1126,7 @@
   "slug": "sdsu-concrete-degree-lab-gifts",
   "title": "Producers put money behind a concrete degree in South Dakota",
   "summary": "Cemstone gave $250,000 toward lab space for a South Dakota State program that has grown from two students to more than 60.",
-  "desk": "people",
+  "desk": "campus",
   "regions": [
    "us"
   ],
