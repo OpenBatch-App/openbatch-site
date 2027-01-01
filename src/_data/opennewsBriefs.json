@@ -1,7 +1,214 @@
 [
  {
+  "id": "ON-2027-001",
+  "place": {
+   "name": "Seattle",
+   "lat": 47.61,
+   "lon": -122.33
+  },
+  "slug": "apprentices-test-three-low-carbon-mixes-seattle",
+  "title": "Seattle apprentices put three low-carbon mixes to the finishing test",
+  "summary": "Cement mason apprentices placed 54 cubic yards on a training floor that will be used for decades.",
+  "desk": "people",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-10-08",
+  "happened": "Apprentices with Cement Masons and Plasterers Local 528 placed and finished several paving slabs at the union’s Seattle training center on September 30. They used 54 cubic yards of concrete in three low-carbon mixes, donated by Glacier Northwest, Heidelberg Materials and Stoneway Concrete. The slabs were judged on how they placed, how they finished and the final surface. The Washington chapter of the American Concrete Institute and the Washington Aggregates & Concrete Association hosted the day with the union and Climate Jobs Washington.",
+  "matters": "Lab strength doesn’t show whether a crew can get a good surface on a mix. Here the finishers gave that feedback directly to the producers who made it. Apprentices also learned the newer materials before meeting them on a paying job.",
+  "unknown": "We found no published mix designs, carbon figures or finishing scores for the three mixes.",
+  "watch": "Any written results from the day, and how the slabs wear as training floors. The union says they will be used for decades.",
+  "sources": [
+   {
+    "publisher": "Cement Masons & Plasterers Local 528",
+    "title": "Post on 2026 Placer Day",
+    "url": "https://www.instagram.com/p/DeO80d4m7iI",
+    "kind": "association",
+    "published": "2026-10-08",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Washington Aggregates & Concrete Association",
+    "title": "2026 Placer Day flyer",
+    "url": "https://waca.memberclicks.net/assets/docs/WACA/2026_Placer_Day_Flyer.pdf",
+    "kind": "association",
+    "published": "2026-09-25",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Climate Jobs Washington",
+    "title": "Member highlight: OPCMIA Local 528",
+    "url": "https://www.climatejobswa.org/initiatives/member-highlight-opcmia-local-528-concrete-masons-building-the-green-future",
+    "kind": "association",
+    "published": "2026-07-01",
+    "checked": "2026-12-31"
+   }
+  ],
+  "disclosure": "David Landrey, who works with OpenBatch, is quoted in one of the sources and took part in a later trial with Local 528.",
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T16:53:27-08:00"
+  },
+  "published": "2026-12-31T17:05:00-08:00"
+ },
+ {
+  "id": "ON-2027-002",
+  "place": {
+   "name": "Tacoma",
+   "lat": 47.26,
+   "lon": -122.4
+  },
+  "slug": "tacoma-girder-maker-75-years-sr-167",
+  "title": "Tacoma’s girder maker turns 75 as its 222-foot beams open to traffic",
+  "summary": "The new State Route 167 bridge crosses all of I-5 in one span, on concrete beams cast a few miles away.",
+  "desk": "readymix",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-09-13",
+  "happened": "The first two miles of the State Route 167 Expressway opened near the Port of Tacoma on September 13. Its bridge over I-5 rests on 15 precast girders, each 222 feet 9 inches long and 270,000 pounds. Washington’s transportation department calls them the second longest precast concrete girders in the world. Concrete Technology Corporation cast them in Tacoma. The company, founded in 1951, turned 75 in 2026. It says its own 2019 girder, just over 223 feet, holds the national record, and it told The News Tribune that a 225-foot one is coming.",
+  "matters": "A span that long leaves no column in the middle of the freeway. It also shows what a nearby plant makes possible: beams this size are hard to move far.",
+  "unknown": "We found no published date or project for the 225-foot girder.",
+  "watch": "The record attempt, and the company’s next big orders: 875 precast pieces for the Port of Alaska and 440 girders for Honolulu’s rail line.",
+  "sources": [
+   {
+    "publisher": "Washington State Department of Transportation",
+    "title": "Opening Sept. 13: First section of SR 167 Expressway",
+    "url": "https://wsdot.wa.gov/about/news/2026/opening-sept-13-first-section-sr-167-expressway-north-pierce-county-0",
+    "kind": "official",
+    "published": "2026-09-08",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Washington State Department of Transportation",
+    "title": "Four overnight weekend closures of I-5 in Fife",
+    "url": "https://wsdot.wa.gov/about/news/2024/prepare-now-four-overnight-weekend-closures-i-5-fife-planned-september-and-october",
+    "kind": "official",
+    "published": "2024-09-24",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "The News Tribune",
+    "title": "75 years of concrete: inside a record-breaking Tacoma powerhouse",
+    "url": "https://www.thenewstribune.com/news/local/article316418461.html",
+    "kind": "reporting",
+    "published": "2026-07-16",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Concrete Technology Corporation",
+    "title": "Portland Ave. to Port of Tacoma Rd. southbound HOV",
+    "url": "https://www.concretetech.com/project/portland-ave-to-port-of-tacoma-rd-southbound-hov/",
+    "kind": "company",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T16:53:27-08:00"
+  },
+  "published": "2026-12-31T17:05:00-08:00"
+ },
+ {
+  "id": "ON-2027-003",
+  "place": {
+   "name": "King Salmon, Alaska",
+   "lat": 58.69,
+   "lon": -156.66
+  },
+  "slug": "king-salmon-alaska-batch-plant-by-barge",
+  "title": "With no road in, an Alaska crew barged in its own concrete plant",
+  "summary": "Crews made 7,800 cubic yards of concrete beside the airfield at King Salmon, then placed it there.",
+  "desk": "markets",
+  "regions": [
+   "us"
+  ],
+  "date": "2026-10-29",
+  "happened": "HC Contractors has finished repairing the military taxiway, apron and hardstand at King Salmon Airport in Alaska. No road connects the town to the rest of the state, so the company shipped in a concrete batch plant, an asphalt plant, a rock crusher and a wash plant. Crews crushed rock, batched concrete and made asphalt on site. They placed 7,800 cubic yards of concrete and 11,400 tons of asphalt. The equipment arrived by barge in 2025, and the work was done in the 2026 season before freeze-up.",
+  "matters": "When ready-mix trucks can’t reach a job, the plant goes to the job. This one shows the trade: a year of lead time and a barge, in return for concrete made on the same site where it’s placed.",
+  "unknown": "The company’s account gives no mix designs, strengths or test results, and doesn’t say where the cement came from.",
+  "watch": "The state’s own plan to repave other aprons and taxiways at the same airport, and how that concrete and asphalt will be supplied.",
+  "sources": [
+   {
+    "publisher": "Ukpeaġvik Iñupiat Corporation",
+    "title": "HC Contractors completes King Salmon Airport project",
+    "url": "https://uicalaska.com/2026/10/29/hc-contractors-completes-king-salmon-airport-project/",
+    "kind": "company",
+    "published": "2026-10-29",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Alaska Department of Transportation and Public Facilities",
+    "title": "King Salmon Airport apron and taxiway rehabilitation",
+    "url": "https://dot.alaska.gov/sereg/projects/king-salmon-airport-apron-taxiway",
+    "kind": "official",
+    "published": null,
+    "checked": "2026-12-31"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T16:53:27-08:00"
+  },
+  "published": "2026-12-31T17:05:00-08:00"
+ },
+ {
+  "id": "ON-2027-005",
+  "place": {
+   "name": "Washington State",
+   "lat": 47.4,
+   "lon": -120.5
+  },
+  "slug": "washington-blended-cement-report-2026",
+  "title": "Nine in ten tons of cement used in Washington are now blended",
+  "summary": "A University of Washington report says the next step is harder: storage, supply and specifications.",
+  "desk": "cement",
+  "regions": [
+   "northwest"
+  ],
+  "date": "2026-06-15",
+  "happened": "About 90% of the cement used in Washington in 2025 was blended, and 88% was Type IL, which has more ground limestone than older portland cement. The figures are in a University of Washington and Carbon Leadership Forum report prepared for a state work group. It puts the carbon saving from the switch at about 7%. It also says roughly 70% of the state’s cement is imported. The authors recommend statewide targets, performance-based specifications and more local materials that can replace cement.",
+  "matters": "The easy change is mostly done. Going further means slag, fly ash or other materials, and those need storage. The report notes that small and rural plants may have only one silo.",
+  "unknown": "The state hasn’t set the targets the report recommends. Import figures are estimates, and the report gives a wide range for recent years.",
+  "watch": "Whether lawmakers act on the state’s October report on low-carbon materials, which drew on this research.",
+  "sources": [
+   {
+    "publisher": "University of Washington",
+    "title": "Increasing Blended Cement Use in Washington State",
+    "url": "https://digital.lib.washington.edu/researchworks/items/04b00959-a4e7-4857-8548-8f07e7636982",
+    "kind": "research",
+    "published": "2026-06-15",
+    "checked": "2026-12-31"
+   },
+   {
+    "publisher": "Washington State Department of Commerce",
+    "title": "Advancing low-carbon materials in Washington state",
+    "url": "https://app.leg.wa.gov/ReportsToTheLegislature/Home/GetPDF?fileName=Commerce%20Reports%20-%20Energy%20-%202026%20-%20Advancing%20LCM%20in%20WA%20BCBF%20-%20FINAL%2010-16-2026_44304a4d-750b-4d08-9511-9169cf8cd3a7.pdf",
+    "kind": "official",
+    "published": "2026-10-16",
+    "checked": "2026-12-31"
+   }
+  ],
+  "tape": [
+   {
+    "label": "Blended cement in Washington, 2025",
+    "value": "90%"
+   }
+  ],
+  "approved": {
+   "by": "Kevin",
+   "at": "2026-12-31T16:53:27-08:00"
+  },
+  "published": "2026-12-31T17:05:00-08:00"
+ },
+ {
   "id": "ON-2026-001",
-  "place": {"name": "Near Reno, Nevada", "lat": 39.53, "lon": -119.81},
+  "place": {
+   "name": "Near Reno, Nevada",
+   "lat": 39.53,
+   "lon": -119.81
+  },
   "slug": "brimstone-doe-award-restored",
   "title": "Brimstone says its $189 million federal cement award is back",
   "summary": "The Energy Department award now supports a first plant near Reno making about 2,000 metric tons a year, far smaller than the 2024 plan.",
@@ -70,7 +277,11 @@
  },
  {
   "id": "ON-2026-002",
-  "place": {"name": "London", "lat": 51.51, "lon": -0.12},
+  "place": {
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.12
+  },
   "slug": "recycled-cement-site-trial",
   "title": "Recycled cement goes through an ordinary ready-mix plant in a UK trial",
   "summary": "Four companies pumped and finished structural concrete made partly with cement recovered from demolition waste and reheated in a steel furnace.",
@@ -125,7 +336,11 @@
  },
  {
   "id": "ON-2026-003",
-  "place": {"name": "Metaline Falls, Washington", "lat": 48.86, "lon": -117.37},
+  "place": {
+   "name": "Metaline Falls, Washington",
+   "lat": 48.86,
+   "lon": -117.37
+  },
   "slug": "metaline-falls-cement-permit-comments",
   "title": "Washington seeks comments on a permit at a closed cement kiln dust site",
   "summary": "Ecology is taking comments through January 15, 2027 on a water discharge permit for Heidelberg Materials’ site in Metaline Falls.",
@@ -239,7 +454,11 @@
  },
  {
   "id": "ON-2026-005",
-  "place": {"name": "Boulder, Colorado", "lat": 40.01, "lon": -105.27},
+  "place": {
+   "name": "Boulder, Colorado",
+   "lat": 40.01,
+   "lon": -105.27
+  },
   "slug": "code-changes-embodied-carbon-phase-two",
   "title": "Study of lower-carbon building codes moves to a second phase",
   "summary": "A $280,000 grant follows a report naming 11 changes to concrete, steel and loading standards. Live loads come first.",
@@ -347,7 +566,11 @@
  },
  {
   "id": "ON-2026-007",
-  "place": {"name": "Brookings, South Dakota", "lat": 44.31, "lon": -96.79},
+  "place": {
+   "name": "Brookings, South Dakota",
+   "lat": 44.31,
+   "lon": -96.79
+  },
   "slug": "sdsu-concrete-degree-lab-gifts",
   "title": "Producers put money behind a concrete degree in South Dakota",
   "summary": "Cemstone gave $250,000 toward lab space for a South Dakota State program that has grown from two students to more than 60.",
@@ -472,7 +695,11 @@
  },
  {
   "id": "ON-2026-009",
-  "place": {"name": "Agoura Hills, California", "lat": 34.14, "lon": -118.73},
+  "place": {
+   "name": "Agoura Hills, California",
+   "lat": 34.14,
+   "lon": -118.73
+  },
   "slug": "wildlife-crossing-lower-carbon-concrete",
   "title": "The world’s largest wildlife crossing opens, built with lower-carbon concrete",
   "summary": "First-phase concrete for the bridge over US 101 used limestone cement and came in 23% below regional carbon benchmarks, its industry association says.",
@@ -514,7 +741,11 @@
  },
  {
   "id": "ON-2026-010",
-  "place": {"name": "San Francisco", "lat": 37.78, "lon": -122.43},
+  "place": {
+   "name": "San Francisco",
+   "lat": 37.78,
+   "lon": -122.43
+  },
   "slug": "san-francisco-low-carbon-concrete-park",
   "title": "San Francisco starts reopening its first low-carbon concrete park",
   "summary": "The city estimates 20 to 30% less carbon at the five-block Buchanan Street Mall, and says it will measure the result.",
@@ -564,7 +795,11 @@
  },
  {
   "id": "ON-2026-011",
-  "place": {"name": "Burley, Idaho", "lat": 42.53, "lon": -113.84},
+  "place": {
+   "name": "Burley, Idaho",
+   "lat": 42.53,
+   "lon": -113.84
+  },
   "slug": "sweetcrete-sugar-beet-concrete-idaho",
   "title": "Idaho tests concrete made with sugar beet leftovers under real trucks",
   "summary": "Idaho State University’s Sweetcrete is now in a truck pad in Burley and in pavers and a table in Pocatello.",
@@ -608,7 +843,11 @@
  },
  {
   "id": "ON-2026-012",
-  "place": {"name": "San Diego", "lat": 32.72, "lon": -117.2},
+  "place": {
+   "name": "San Diego",
+   "lat": 32.72,
+   "lon": -117.2
+  },
   "slug": "san-diego-living-shoreline-concrete",
   "title": "San Diego swaps shoreline rock for concrete tide pools at two sites",
   "summary": "After a 2021 pilot drew more than 60 marine species, the Port of San Diego awarded $2.9 million to install more.",
