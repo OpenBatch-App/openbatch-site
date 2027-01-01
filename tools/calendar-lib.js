@@ -96,4 +96,4 @@ function problems(events) {
   }
   return bad;
 }
-module.exports = { LEVELS, TOPICS, PLACES, KINDS, NORTHWEST, FEEDS, orgs, orgList, last, today, day, fmt, clock, moment, when, days, problems };
+module.exports = { LEVELS, TOPICS, PLACES, KINDS, NORTHWEST, FEEDS, SHORT, orgs, orgList, last, today, day, fmt, clock, moment, when, days, problems };

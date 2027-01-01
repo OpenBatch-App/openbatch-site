@@ -7,11 +7,12 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "build": "eleventy && pagefind --site _site && node tools/check-site.js && node tools/type-sizes.js --check && node --test tools/type-sizes.test.mjs tools/carbonlab.test.mjs tools/openvote.test.mjs tools/opennews.test.mjs tools/openspecs.test.mjs tools/share.test.mjs tools/widgets.test.mjs tools/openterms.test.mjs",
+    "build": "node tools/duplicates.js && eleventy && pagefind --site _site && node tools/check-site.js && node tools/type-sizes.js --check && node --test tools/type-sizes.test.mjs tools/carbonlab.test.mjs tools/openvote.test.mjs tools/opennews.test.mjs tools/openspecs.test.mjs tools/share.test.mjs tools/widgets.test.mjs tools/openterms.test.mjs tools/duplicates.test.mjs",
     "start": "eleventy --serve --port=8000",
     "check": "node tools/check-pages.mjs",
     "check:glance": "node tools/check-glance.mjs",
-    "check:c101": "node tools/check-c101.mjs"
+    "check:c101": "node tools/check-c101.mjs",
+    "check:duplicates": "node tools/duplicates.js --all"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
@@ -20,6 +21,7 @@
     "@observablehq/plot": "0.6.19",
     "@resvg/resvg-js": "2.6.2",
     "axe-core": "4.14.1",
+    "fuzzball": "2.2.6",
     "ical-generator": "11.1.5",
     "jsdom": "31.3.0",
     "node-ical": "0.28.0",
