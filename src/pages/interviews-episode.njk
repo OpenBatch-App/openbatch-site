@@ -1,0 +1,37 @@
+---
+pagination: { data: interviews, size: 1, alias: e, addAllPagesToCollections: true }
+permalink: "{{ e.url }}"
+section: "interviews-episode"
+image: "/img/pe-screeding.jpg"
+eleventyComputed:
+  title: "{{ e.title | safe }}, With {{ e.guest | safe }}"
+  description: "Episode {{ e.n }}: {{ e.summary | safe }}"
+---
+<section class="hero" aria-labelledby="h-ive">
+ <div class="pad"><div class="in" style="padding-bottom:clamp(32px,4vw,52px)">
+  <p class="rcrumb"><a href="/field-conversations/">Field Conversations</a> / Episode {{ e.n }}</p>
+  <h1 id="h-ive" tabindex="-1" style="margin-top:12px;max-width:24ch">{{ e.title }}</h1>
+  <p class="lede">{{ e.summary }}</p>
+  <p class="ov-now"><b>{{ e.guest }}</b>, {{ e.role }}{% if e.sample %} <span class="ov-ex">Made-up example</span>{% endif %}</p>
+ </div></div>
+</section>
+<section class="band" aria-labelledby="h-ive-w">
+ <div class="in two ov-rep">
+  <div>
+   <h2 id="h-ive-w">Watch or listen</h2>
+   {% if e.video %}<div class="film" style="aspect-ratio:16/9;margin-top:16px"><video controls playsinline preload="none" poster="{{ e.poster }}" aria-label="{{ e.title }}"><source src="{{ e.video }}" type="video/mp4"><track kind="captions" src="{{ e.captions }}" srclang="en" label="English" default></video></div>
+   <p>Audio only</p><audio controls preload="none" src="{{ e.audio }}" aria-label="{{ e.title }}, audio only" style="width:100%"></audio>{% else %}<p>The video and the audio player go here.</p>{% endif %}
+   <h2 class="ov-h" id="transcript">Transcript</h2>
+   <p class="sm">Edited lightly for reading.</p>
+   {% for t in e.transcript %}<p><b>{{ t[0] }}:</b> {{ t[1] }}</p>{% endfor %}
+   {% if e.corrections.length %}<h2 class="ov-h">Corrections</h2><ul class="ov-th">{% for c in e.corrections %}<li><b>{{ c.date }}:</b> {{ c.what }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  <div class="ob-boxes">
+   <div class="ob-summary"><div><h3>About the guest</h3><p>{{ e.about }}</p></div></div>
+   <div class="ob-summary"><div><h3>Ties to OpenBatch</h3><p>{{ e.disclosure }}</p></div></div>
+   {% if e.sources.length %}<div class="ob-summary"><div><h3>Sources</h3><ul>{% for s in e.sources %}<li><a href="{{ s[1] }}">{{ s[0] }}</a></li>{% endfor %}</ul></div></div>{% endif %}
+   {% if e.vote %}<div class="ob-summary"><div><h3>The question for OpenVote</h3><p>{{ e.vote }}</p><p><a href="/get-involved/?for=openvote#join">Answer it, or suggest a better one</a></p></div></div>{% endif %}
+   <div class="ob-summary"><div><h3>What this is</h3><p>One person’s experience and opinions, not an endorsement or a test result.</p></div></div>
+  </div>
+ </div>
+</section>
