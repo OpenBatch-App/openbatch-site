@@ -4,14 +4,14 @@ section: "videos"
 title: "OpenVideo: Concrete Films and Field Projects"
 description: "Watch OpenBatch: the introduction film, 30-second Shorts on concrete, low-carbon roadways, and how we judge a concrete mix on a real jobsite."
 image: "/media/film/openbatch-introduction-7-poster.jpg"
-scripts: ["shorts-phone/phone.js"]
+scripts: ["shorts-phone/phone.js", "shorts-phone/subjects.js"]
 ---
 {# The categories and videos are in src/_data/videos.json. A category shows once it has a video. #}
 <section class="hero" aria-labelledby="h-videos">
  <div class="pad"><div class="in vd-top">
   <p class="prog">OpenVideo <small class="by-ob">by OpenBatch</small></p>
   <h1 id="h-videos" tabindex="-1">Watch OpenBatch</h1>
-  <p class="lede">Our films and short videos in one place, grouped by subject.</p>
+  <p class="lede">Our films and short videos in one place, sorted by subject.</p>
   <div class="cta"><a class="btn line" href="{{ site.youtube }}">OpenBatch on YouTube</a></div>
  </div></div>
 </section>
@@ -23,6 +23,7 @@ scripts: ["shorts-phone/phone.js"]
   <div><p class="vd-tag">Introduction<span>Narrated, with captions</span></p><h3>{{ site.film.name }}</h3><p>{{ site.film.description }}</p><p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p></div></div>{% endif %}
  {% set wide = 0 %}{% set tall = 0 %}{% for v in c.videos %}{% if v.height > v.width %}{% set tall = tall + 1 %}{% else %}{% set wide = wide + 1 %}{% endif %}{% endfor %}
  {% if wide %}<ul class="vd-grid">{% for v in c.videos %}{% if v.height <= v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% endif %}
- {% if tall %}{% if c.id == "shorts" %}<div class="sp" data-shorts>{% include "shorts-phone.html" %}{% endif %}<ul class="vd-grid vd-tall">{% for v in c.videos %}{% if v.height > v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% if c.id == "shorts" %}</div>{% endif %}{% endif %}
+ {% if tall %}{% if c.id == "shorts" %}<div class="sf" role="group" aria-label="Choose a subject" hidden><button type="button" aria-pressed="true" data-first="{{ shortSubjects.first | join(" ") }}">Start with six</button>{% for g in shortSubjects.list %}<button type="button" aria-pressed="false" data-tags="{{ g.tags | join("|") }}">{{ g.name }}</button>{% endfor %}<button type="button" aria-pressed="false" data-all>All {{ tall }}</button><p role="status"></p></div>
+ <div class="sp" data-shorts>{% include "shorts-phone.html" %}{% endif %}<ul class="vd-grid vd-tall">{% for v in c.videos %}{% if v.height > v.width %}{% include "video-card.html" %}{% endif %}{% endfor %}</ul>{% if c.id == "shorts" %}</div>{% endif %}{% endif %}
  {% if c.more %}<p class="tlink"><a href="{{ c.more[1] }}">{{ c.more[0] }} →</a></p>{% endif %}
 </div></section>{% endif %}{% endfor %}

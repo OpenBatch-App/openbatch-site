@@ -5,7 +5,7 @@ fullTitle: "CarbonLab | Concrete production, embodied carbon and LEED v5"
 title: "CarbonLab: Concrete production, embodied carbon and LEED v5"
 description: "Find where on-site mixing and ready-mix have equal modeled carbon. Compare delivery routes, weigh mixing water and check what LEED v5 asks for."
 image: "/img/pe-blendplant.jpg"
-scripts: ["carbonlab/carbonlab.js", "carbonlab/model.js", "carbonlab/compare.js"]
+scripts: ["page-parts/pick.js", "carbonlab/carbonlab.js", "carbonlab/model.js", "carbonlab/compare.js"]
 methodChecked: "December 28, 2026"
 leedChecked: "December 28, 2026"
 credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercial-interiors/v5/mrpc182"
@@ -25,15 +25,25 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
   <h1 id="h-cl" tabindex="-1">Carbon<span>Lab</span></h1><p class="by-ob">by OpenBatch</p>
   <p class="cl-line">What goes into concrete matters. <span>Where it’s made matters, too.</span></p>
   <p class="lede">Could mixing beside the pour lower concrete’s carbon footprint? Follow the materials, the miles and the energy it takes to place one cubic yard.</p>
-  <div class="cta"><a class="btn lime" href="#routes">Compare the routes</a><a class="btn line" href="#break-even">Find the break-even</a></div>
+  <div class="cta"><a class="btn lime" href="#compare">Compare the routes</a><a class="btn line" href="#break-even">Find the break-even</a></div>
  </div></div></div>
 </section>
 
-<nav class="jump" aria-label="On this page"><div class="in scroll"><a href="#routes">Production routes</a><a href="#water">Water calculator</a><a href="#point-edwards">Point Edwards</a><a href="#ledger">Carbon Ledger</a><a href="#compare">Route comparison</a><a href="#break-even">Break-even</a><a href="#leed">LEED v5 guide</a><a href="#sources">Methods and sources</a></div></nav>
+<section class="band pk-band" id="choose" aria-labelledby="h-choose">
+ <div class="in">
+  <div class="head"><h2 id="h-choose">What do you want to work out?</h2><p class="lede">Pick one to start. Your numbers stay in each tool while you look at another.</p></div>
+  <nav class="pk pk4" data-pick aria-label="Choose a question">
+ <a href="#water" data-show="routes water"><span>Water</span><b>Where does the water go in, and how much could stay off the road?</b></a>
+ <a href="#compare" data-show="compare ledger"><span>Routes</span><b>What changes between ready-mix and mixing on site?</b></a>
+ <a href="#break-even" data-show="break-even"><span>Break-even</span><b>How far can ready-mix travel before the answer changes?</b></a>
+ <a href="#leed" data-show="leed"><span>LEED v5</span><b>How does concrete fit into a LEED project?</b></a>
+</nav>
+ </div>
+</section>
 
 <section class="band" id="routes" aria-labelledby="h-cl-routes">
  <div class="in">
-  <div class="head"><div class="eyebrow">01 / CarbonCompare</div><h2 id="h-cl-routes">Where does the water go in?</h2><p class="lede">Picture two crews placing the same pavement. One receives fresh concrete. The other receives materials and mixes beside the forms.</p></div>
+  <div class="head"><div class="eyebrow">CarbonCompare</div><h2 id="h-cl-routes">Where does the water go in?</h2><p class="lede">Picture two crews placing the same pavement. One receives fresh concrete. The other receives materials and mixes beside the forms.</p></div>
   <div class="cl-two">
    <article class="panel"><p class="cl-tag">Route A · Central mixing</p><h3>Fresh concrete travels</h3>
     <svg class="cl-route" viewBox="0 0 350 130" aria-hidden="true"><g stroke="#1b4f40" stroke-width="1.6" stroke-linejoin="round">{{ road | safe }}{{ plant() }}{{ cab() }}<path fill="#f5f7f0" d="M115 41L135 29L177 44L187 60L177 75L134 69L111 51Z"/><path fill="#89b768" d="M139 31L156 37L144 70L129 65Z"/>{{ wheels() }}<path d="M255 87L288 68H340L318 87Z" fill="#b8cfc0"/><path d="M272 71V51L295 34L318 51V68H287Z" fill="#f7f9ed"/>{{ water(27) }}{{ labels("Plant + water", "Mixer truck", "Placement") }}</g></svg>
@@ -50,7 +60,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
 
 <section class="band dk cl-dark" id="water" aria-labelledby="h-cl-water">
  <div class="in">
-  <div class="head"><div class="eyebrow">02 / Water calculator</div><h2 id="h-cl-water">How much water could stay off the road?</h2><p class="lede">Suppose suitable water is already available on site. How much could move from the mixer truck’s payload to the site supply?</p></div>
+  <div class="head"><div class="eyebrow">Water calculator</div><h2 id="h-cl-water">How much water could stay off the road?</h2><p class="lede">Suppose suitable water is already available on site. How much could move from the mixer truck’s payload to the site supply?</p></div>
   <div class="cl-two cl-calc">
    <form class="ob-panel" id="clCalc" novalidate autocomplete="off">
     <noscript><p class="formnote">The calculator needs JavaScript. The worked example beside it uses 1,000 yd³, 30 gallons per yd³ and a 100% local share.</p></noscript>
@@ -72,41 +82,9 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
  </div>
 </section>
 
-<section class="band" id="point-edwards" aria-labelledby="h-cl-pe">
- <div class="in">
-  <div class="cl-two cl-pe">
-   <figure class="photo"><img loading="lazy" src="/img/pe-screeding.jpg" alt="The Point Edwards crew screeding and edging the pavement" width="1333" height="1000"><figcaption>Screeding and edging, Point Edwards Place</figcaption></figure>
-   <div><div class="eyebrow">03 / Field study</div><h2 id="h-cl-pe">What happened at Point Edwards?</h2>
-    <p class="sm mut">Phase I · {{ records.phase1.location }} · {{ records.phase1.date }}</p>
-    <p>The crew mixed concrete made with sulfated slag cement beside the pour. The project team reported <b>{{ records.phase1.area }} of pavement</b>. The crew reported broom finishing {{ records.phase1.broom | lower }} after placement began.</p>
-    <div class="corr"><b>Carbon comparison under review*</b>*The earlier estimate was withdrawn. {{ records.phase1.carbonStatus }}</div>
-    <p class="tlink"><a href="/field/#carbon">Read the Phase I carbon record →</a></p></div>
-  </div>
-  <div class="cl-three">
-   <article><p class="cl-tag">Observed</p><h3>On-site production</h3><p>The crew placed and finished this pavement. The finishing observation is what the crew saw, not a setting-time test.</p></article>
-   <article><p class="cl-tag">Planned</p><h3>Cold-weather delivery</h3><p>Phase II proposes conventional ready-mix in cooler conditions. Weather and protection change too, so that trial alone can’t isolate the effect of delivery.</p><p><a href="/field/#phase2">See the trial plan →</a></p></article>
-   <article><p class="cl-tag">Proposed research</p><h3>A matched comparison</h3><p>Hold the mixture, specification, exposure and placement conditions as close as possible. Measure energy, waste, yield and performance for each route.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="band cl-tint" id="ledger" aria-labelledby="h-cl-ledger">
- <div class="in">
-  <div class="head"><div class="eyebrow">04 / Carbon Ledger</div><h2 id="h-cl-ledger">Build a record someone else can check</h2><p class="lede">Start with the binder, trace the whole mixture and follow it through placement. Keep each result tied to its source and unit.</p></div>
-  <div class="cl-three">
-   <article><p class="cl-tag">Cement</p><h3>What went into it?</h3><p>Record the binder, supplier, plant and environmental product declaration (EPD). Track kg CO₂e per metric ton of binder.</p></article>
-   <article><p class="cl-tag">Concrete</p><h3>What did we produce?</h3><p>Record all ingredients, inbound freight, batching energy and actual yield. Report A1–A3 in kg CO₂e per yd³ of concrete produced.</p></article>
-   <article><p class="cl-tag">Placement</p><h3>What reached the forms?</h3><p>Include applicable delivery and construction impacts. Report A1–A5 per yd³ placed and the total for the defined scope.</p></article>
-  </div>
-  <div class="panel cl-gap"><h3>Start a two-route field record</h3><p>Download a blank inventory for both routes. Record actual quantities, emission factors and evidence before drawing conclusions. Leave unknowns blank, and don’t add the rows up: some overlap.</p>
-   <div class="btnrow"><a class="btn dark" href="/carbonlab/OpenBatch-CarbonLedger.csv" download>Download the ledger (.csv)</a><a class="btn line" href="/epd-assist/">Compare concrete EPDs</a></div>
-   <details><summary>When is a comparison fair?</summary><p>Use the same functional requirements, including strength at the specified age, exposure, finish, thickness and service life. Document test methods, specimen type, fiber content and curing. Reconcile declared units, product category rules, geography, data year and boundaries.</p><p>These three views overlap. Never add a binder result to a whole-mix result that already includes it. Map transport to the actual production location and count mobile production once. Keep modeled assumptions distinct from measured quantities.</p></details></div>
- </div>
-</section>
-
 <section class="band" id="compare" aria-labelledby="h-cl-cmp">
  <div class="in">
-  <div class="head"><div class="eyebrow">05 / Route comparison</div><h2 id="h-cl-cmp">What changes between production and delivery?</h2><p class="lede">Compare ready-mix with on-site batching for the same pour. The answer can change with where you stop counting.</p></div>
+  <div class="head"><div class="eyebrow">Route comparison</div><h2 id="h-cl-cmp">What changes between production and delivery?</h2><p class="lede">Compare ready-mix with on-site batching for the same pour. The answer can change with where you stop counting.</p></div>
   <noscript><p class="formnote">The comparison needs JavaScript. With its starting numbers, ready-mix comes to 188.7 kg CO₂e per yd³ through production and 196.4 through delivery. On-site batching comes to 212.1 for both. Those numbers are illustrative.</p></noscript>
   <form id="clCmp" novalidate autocomplete="off" hidden>
    <div class="cl-presets cm-cases" role="group" aria-labelledby="cmTry"><span id="cmTry">Try an example. It replaces every number and record you’ve entered.</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button><button type="button" data-case="small" aria-pressed="false">30 yd³ pour</button><button type="button" data-case="large" aria-pressed="false">Large placement, 1,000 yd³</button><button type="button" data-case="same" class="cm-reset">Reset</button></div>
@@ -193,9 +171,23 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
  </div>
 </section>
 
+<section class="band cl-tint" id="ledger" aria-labelledby="h-cl-ledger">
+ <div class="in">
+  <div class="head"><div class="eyebrow">Carbon Ledger</div><h2 id="h-cl-ledger">Build a record someone else can check</h2><p class="lede">Start with the binder, trace the whole mixture and follow it through placement. Keep each result tied to its source and unit.</p></div>
+  <div class="cl-three">
+   <article><p class="cl-tag">Cement</p><h3>What went into it?</h3><p>Record the binder, supplier, plant and environmental product declaration (EPD). Track kg CO₂e per metric ton of binder.</p></article>
+   <article><p class="cl-tag">Concrete</p><h3>What did we produce?</h3><p>Record all ingredients, inbound freight, batching energy and actual yield. Report A1–A3 in kg CO₂e per yd³ of concrete produced.</p></article>
+   <article><p class="cl-tag">Placement</p><h3>What reached the forms?</h3><p>Include applicable delivery and construction impacts. Report A1–A5 per yd³ placed and the total for the defined scope.</p></article>
+  </div>
+  <div class="panel cl-gap"><h3>Start a two-route field record</h3><p>Download a blank inventory for both routes. Record actual quantities, emission factors and evidence before drawing conclusions. Leave unknowns blank, and don’t add the rows up: some overlap.</p>
+   <div class="btnrow"><a class="btn dark" href="/carbonlab/OpenBatch-CarbonLedger.csv" download>Download the ledger (.csv)</a><a class="btn line" href="/epd-assist/">Compare concrete EPDs</a></div>
+   <details><summary>When is a comparison fair?</summary><p>Use the same functional requirements, including strength at the specified age, exposure, finish, thickness and service life. Document test methods, specimen type, fiber content and curing. Reconcile declared units, product category rules, geography, data year and boundaries.</p><p>These three views overlap. Never add a binder result to a whole-mix result that already includes it. Map transport to the actual production location and count mobile production once. Keep modeled assumptions distinct from measured quantities.</p></details></div>
+ </div>
+</section>
+
 <section class="band cl-tint" id="break-even" aria-labelledby="h-cl-be">
  <div class="in">
-  <div class="head"><div class="eyebrow">06 / Transportation</div><h2 id="h-cl-be">Carbon Break-Even Calculator</h2><p class="lede">How far would ready-mix have to travel before mixing on site has a lower carbon footprint? Change the haul distance or pour size to see where the lower-carbon route changes.</p></div>
+  <div class="head"><div class="eyebrow">Transportation</div><h2 id="h-cl-be">Carbon Break-Even Calculator</h2><p class="lede">How far would ready-mix have to travel before mixing on site has a lower carbon footprint? Change the haul distance or pour size to see where the lower-carbon route changes.</p></div>
   <noscript><p class="formnote">The calculator needs JavaScript. With its starting numbers, the two routes have equal modeled emissions when the ready-mix plant is about 36.5 miles away, one way. Closer than that, ready-mix is lower. Farther away, on-site batching is lower. Those numbers are illustrative.</p></noscript>
   <form id="clBe" novalidate autocomplete="off" hidden>
    <div class="cl-presets cm-cases" role="group" aria-labelledby="beTry"><span id="beTry">Try an example. It replaces every number and record you’ve entered.</span><button type="button" data-case="same" aria-pressed="true">Same recipe, both routes</button><button type="button" data-case="far" aria-pressed="false">Materials travel 300 miles</button><button type="button" data-case="plant" aria-pressed="false">Ready-mix plant is 60 miles away</button><button type="button" data-case="binder" aria-pressed="false">Local plant can’t get the binder</button><button type="button" data-case="small" aria-pressed="false">30 yd³ pour</button><button type="button" data-case="large" aria-pressed="false">Large placement, 1,000 yd³</button><button type="button" data-case="same" class="cm-reset">Reset</button></div>
@@ -227,7 +219,7 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
 
 <section class="band" id="leed" aria-labelledby="h-cl-leed">
  <div class="in">
-  <div class="head"><div class="eyebrow">07 / Project team guide</div><h2 id="h-cl-leed">How does concrete fit into LEED® v5?</h2><p class="lede">LEED v5 Building Design and Construction asks teams to quantify the upfront carbon of structure, enclosure and hardscape, and names concrete. On-site mixing alone earns no points.</p></div>
+  <div class="head"><div class="eyebrow">Project team guide</div><h2 id="h-cl-leed">How does concrete fit into LEED® v5?</h2><p class="lede">LEED v5 Building Design and Construction asks teams to quantify the upfront carbon of structure, enclosure and hardscape, and names concrete. On-site mixing alone earns no points.</p></div>
   <div class="cl-two cl-leed">
    <div><p class="cl-tag">Optional pilot credit · MRpc182 · 1 possible point</p>
     <h3>Procurement of Innovative <span>Low-Embodied</span> Carbon Concrete</h3>
@@ -256,9 +248,27 @@ credit: "https://www.usgbc.org/credits/new-construction-core-and-shell-commercia
  </div>
 </section>
 
+<section class="band" id="point-edwards" aria-labelledby="h-cl-pe">
+ <div class="in">
+  <div class="cl-two cl-pe">
+   <figure class="photo"><img loading="lazy" src="/img/pe-screeding.jpg" alt="The Point Edwards crew screeding and edging the pavement" width="1333" height="1000"><figcaption>Screeding and edging, Point Edwards Place</figcaption></figure>
+   <div><div class="eyebrow">Field study</div><h2 id="h-cl-pe">What happened at Point Edwards?</h2>
+    <p class="sm mut">Phase I · {{ records.phase1.location }} · {{ records.phase1.date }}</p>
+    <p>The crew mixed concrete made with sulfated slag cement beside the pour. The project team reported <b>{{ records.phase1.area }} of pavement</b>. The crew reported broom finishing {{ records.phase1.broom | lower }} after placement began.</p>
+    <div class="corr"><b>Carbon comparison under review*</b>*The earlier estimate was withdrawn. {{ records.phase1.carbonStatus }}</div>
+    <p class="tlink"><a href="/field/#carbon">Read the Phase I carbon record →</a></p></div>
+  </div>
+  <div class="cl-three">
+   <article><p class="cl-tag">Observed</p><h3>On-site production</h3><p>The crew placed and finished this pavement. The finishing observation is what the crew saw, not a setting-time test.</p></article>
+   <article><p class="cl-tag">Planned</p><h3>Cold-weather delivery</h3><p>Phase II proposes conventional ready-mix in cooler conditions. Weather and protection change too, so that trial alone can’t isolate the effect of delivery.</p><p><a href="/field/#phase2">See the trial plan →</a></p></article>
+   <article><p class="cl-tag">Proposed research</p><h3>A matched comparison</h3><p>Hold the mixture, specification, exposure and placement conditions as close as possible. Measure energy, waste, yield and performance for each route.</p></article>
+  </div>
+ </div>
+</section>
+
 <section class="band cl-tint" id="sources" aria-labelledby="h-cl-src">
  <div class="in">
-  <div class="head"><div class="eyebrow">08 / Methods and sources</div><h2 id="h-cl-src">Trace the evidence</h2></div>
+  <div class="head"><div class="eyebrow">Methods and sources</div><h2 id="h-cl-src">Trace the evidence</h2></div>
   <details open><summary>Research and reference documents</summary><ul>
    <li><a href="/field/">Point Edwards Phase I record</a>: field observations and outstanding documentation</li>
    <li><a href="https://www.usgbc.org/sites/default/files/2026-03/LEED%20v5%20BD%2BC%20Rating%20System_February%202026.pdf">USGBC, LEED v5 BD+C, February 2026 (PDF)</a>: Materials and Resources, “Quantify and Assess Embodied Carbon”</li>

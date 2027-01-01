@@ -31,8 +31,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Set up the pour before the first truck</h3>
     <p class="g-lead">The crew lead opens the pour, names each placement area and records what is arriving. Weather goes in before placement, because temperature, humidity and wind change how fast the surface dries and how long the crew can work it.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Pour ID, site, producer, testing lab and crew size</li><li>Mix ID and revision, and the comparison mix the crew will rate against</li><li>Size, thickness and planned finish of each area</li><li>Base condition and equipment on site</li><li>Air temperature, humidity, wind and surface temperature, with the instrument used</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Pour ID, site, producer, testing lab and crew size</li><li>Mix ID and revision, and the comparison mix the crew will rate against</li><li>Size, thickness and planned finish of each area</li><li>Base condition and equipment on site</li><li>Air temperature, humidity, wind and surface temperature, with the instrument used</li></ul></details>
     <div class="g-rule"><b>Every later entry traces back to an ID</b><p>Truck 3 on its first trip is batch 3-1. Its first sample is 3-1A, and the first specimen from that sample is 3-1A-1. The numbering is proposed and still to be confirmed with the testing lab.</p></div>
     <p class="g-who"><b>Recorded by</b> Crew lead<a href="/field-app/?demo=1#/rec">Open this screen in the demo</a></p>
    </article>
@@ -41,8 +40,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Start the clock when water meets cement</h3>
     <p class="g-lead">Hydration begins the moment water touches cement. With ready-mix delivery that happens at the plant, so the drive to the site uses part of the working time. The app counts from that moment, for each truck separately.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Truck, trip number, ticket and batch record</li><li>Ticketed volume</li><li>Time of first water contact</li><li>How that time is known: a witness, the ticket or an estimate</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Truck, trip number, ticket and batch record</li><li>Ticketed volume</li><li>Time of first water contact</li><li>How that time is known: a witness, the ticket or an estimate</li></ul></details>
     <div class="g-rule"><b>An unknown time stays unknown</b><p>If nobody can confirm when water went in, the field stays blank and the app shows “Water contact unconfirmed”. The record can’t be released until that is settled. An estimated time carries an E and goes to review.</p></div>
     <p class="g-who"><b>Recorded by</b> Plant staff, crew lead or field technician<a href="/field-app/?demo=1#/clock">Open this screen in the demo</a></p>
    </article>
@@ -51,8 +49,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Stamp each truck as it arrives and discharges</h3>
     <p class="g-lead">One tap saves the time of each event, and the app shows how long it has been since water contact. Anything added at the site gets its own line, because it changes the concrete that follows.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Truck arrival, discharge start and end</li><li>Placement start and end, linked to an area</li><li>Water, admixture or fiber added on site: amount, time, drum revolutions and who approved it</li><li>Rejected loads with the reason, and concrete sent back</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Truck arrival, discharge start and end</li><li>Placement start and end, linked to an area</li><li>Water, admixture or fiber added on site: amount, time, drum revolutions and who approved it</li><li>Rejected loads with the reason, and concrete sent back</li></ul></details>
     <div class="g-rule"><b>Corrections never erase the original</b><p>A stamp out of sequence needs a reason. An entry made more than 10 minutes late is marked L and also needs one. Undo adds a linked correction, so the first entry stays in the record.</p></div>
     <p class="g-who"><b>Recorded by</b> Plant staff, crew lead, finisher or field technician<a href="/field-app/?demo=1#/clock">Open this screen in the demo</a></p>
    </article>
@@ -61,8 +58,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Test the fresh concrete and keep every reading</h3>
     <p class="g-lead">Each collection of concrete gets a sample ID that records where in the discharge it was taken, and whether that was before or after something was added. Every reading is saved with its method, time, unit and the person who took it.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Slump (ASTM C143) or slump flow (C1611)</li><li>Air content (C231) and concrete temperature (C1064)</li><li>Fresh density and yield (C138)</li><li>Sampling point, and the site addition it followed</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Slump (ASTM C143) or slump flow (C1611)</li><li>Air content (C231) and concrete temperature (C1064)</li><li>Fresh density and yield (C138)</li><li>Sampling point, and the site addition it followed</li></ul></details>
     <div class="g-rule"><b>Two different readings are both kept</b><p>In the sample pour, the crew lead read 5.5 in of slump and the technician read 6.0 in four minutes later. The app keeps both, never averages them, and lists the difference for a reviewer.</p></div>
     <p class="g-who"><b>Recorded by</b> Crew lead, field technician, plant staff or lab<a href="/field-app/?demo=1#/read">Open this screen in the demo</a></p>
    </article>
@@ -71,8 +67,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Log the finishing by area</h3>
     <p class="g-lead">Concrete from two trucks can meet in the same slab, so finishing belongs to the area and links back to every truck placed there. The timeline shows what the crew did and how long they had to wait.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Screeding</li><li>Bleeding first seen and bleeding ended</li><li>First and last finishing pass</li><li>Floating, edging, troweling and broom finish</li><li>Joint forming, start of curing and protection on</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Screeding</li><li>Bleeding first seen and bleeding ended</li><li>First and last finishing pass</li><li>Floating, edging, troweling and broom finish</li><li>Joint forming, start of curing and protection on</li></ul></details>
     <div class="g-rule"><b>The app checks that the step makes sense</b><p>Finishing can’t be stamped for a truck that is still on the road. If no placement has been recorded in the area, the app asks for a reason before it saves the time.</p></div>
     <p class="g-who"><b>Recorded by</b> Crew lead, finisher or field technician<a href="/field-app/?demo=1#/clock">Open this screen in the demo</a></p>
    </article>
@@ -81,8 +76,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Give every specimen its own identity</h3>
     <p class="g-lead">Cylinders, beams and shrinkage prisms are each logged one at a time, with a printed label that can be scanned. The label ties the lab result back to the sample, the truck and the area it represents.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Type, size, cast time and test method</li><li>Sample, batch and placement area</li><li>Curing: standard, field or a named protocol</li><li>Planned test age, storage and high and low temperatures</li><li>Whether it contains fibers, and the dose</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Type, size, cast time and test method</li><li>Sample, batch and placement area</li><li>Curing: standard, field or a named protocol</li><li>Planned test age, storage and high and low temperatures</li><li>Whether it contains fibers, and the dose</li></ul></details>
     <div class="g-rule"><b>Missing fiber information stops the release</b><p>A result can’t be compared fairly until we know whether the specimen held fibers. “Unknown” is an accepted answer on the day, but it blocks release until someone confirms it.</p></div>
     <p class="g-who"><b>Recorded by</b> Field technician or lab<a href="/field-app/?demo=1#/spec">Open this screen in the demo</a></p>
    </article>
@@ -91,8 +85,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Cure, measure and close out</h3>
     <p class="g-lead">Before leaving, the crew records how the slab is curing, measures what was placed and accounts for the concrete that was ordered. An eight-item checklist covers tickets, photos, specimens, protection and open issues.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Curing method, start and end, and high and low temperatures</li><li>Measured area and thickness</li><li>Volume ticketed, returned, wasted and used for tests</li><li>Crew size, labor hours and equipment</li><li>Photos, which stay private until they are released</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Curing method, start and end, and high and low temperatures</li><li>Measured area and thickness</li><li>Volume ticketed, returned, wasted and used for tests</li><li>Crew size, labor hours and equipment</li><li>Photos, which stay private until they are released</li></ul></details>
     <div class="g-rule"><b>The volumes have to be explained</b><p>Square feet × inches ÷ 324 gives cubic yards. The sample area, 1,900 ft² at 5 in, works out to 29.32 yd³ against 30.00 yd³ ticketed. The app asks for an explanation of the 0.68 yd³ and never counts it as waste automatically.</p></div>
     <p class="g-who"><b>Recorded by</b> Crew lead or field technician<a href="/field-app/?demo=1#/read">Open this screen in the demo</a></p>
    </article>
@@ -101,8 +94,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Let the crew rate the mix</h3>
     <p class="g-lead">The people who worked the concrete score it from 1 to 5 against a named comparison mix, where 3 means normal effort. Each person rates alone and can’t see the other answers.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Batch consistency and placeability</li><li>Screedability and finishability</li><li>Bleeding, timing and working window</li><li>Joints and surface quality</li><li>Crew productivity</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Batch consistency and placeability</li><li>Screedability and finishability</li><li>Bleeding, timing and working window</li><li>Joints and surface quality</li><li>Crew productivity</li></ul></details>
     <div class="g-rule"><b>The crew rates the material, never each other</b><p>Every score except 3 needs a reason, and “not applicable” is different from unanswered. The scorecard, OB-FCI-001 v0.1, is proposed and available for pilot evaluation, so the app does not calculate an overall score.</p></div>
     <p class="g-who"><b>Recorded by</b> Crew lead, finisher or field technician<a href="/field-app/?demo=1#/rate">Open this screen in the demo</a></p>
    </article>
@@ -111,8 +103,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Follow each specimen to its result</h3>
     <p class="g-lead">Each hand-off is logged from casting to the lab bench. When the result arrives it is attached to the specimen, not just to the project, along with the report ID and anything that departed from the plan.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>Transfer, lab receipt, test and disposal</li><li>Test date, method, result, unit and report ID</li><li>Exceptions, such as a late test</li><li>Return visits: inspection date, area covered and whether each defect has changed</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>Transfer, lab receipt, test and disposal</li><li>Test date, method, result, unit and report ID</li><li>Exceptions, such as a late test</li><li>Return visits: inspection date, area covered and whether each defect has changed</li></ul></details>
     <div class="g-rule"><b>Planned and actual ages are both shown</b><p>A 56-day beam in the sample data was tested at 59 days. The app stores both ages and adds a note, so the result is never presented as a 56-day test.</p></div>
     <p class="g-who"><b>Recorded by</b> Lab, with field staff for return visits<a href="/field-app/?demo=1#/spec">Open this screen in the demo</a></p>
    </article>
@@ -121,11 +112,11 @@ scripts: ["scene-kit/kit.js", "scene-kit/break.js", "field-guide/scene.js", "fie
     <h3 tabindex="-1">Review, approve and release</h3>
     <p class="g-lead">The app gathers everything unresolved into one list, sorted by what blocks release, what needs a decision and what is only a note. A technical reviewer works through it, then a separate approver decides whether the record can be released.</p>
     <div class="g-slot"></div>
-    <h4>What gets recorded</h4>
-    <ul><li>The original value, the competing value and their sources</li><li>The verified value and the evidence behind it</li><li>Who owns each open issue, and when it is due</li><li>Export as CSV or JSON, or print in the order of the paper form</li></ul>
+    <details class="g-rec"><summary>What gets recorded</summary><ul><li>The original value, the competing value and their sources</li><li>The verified value and the evidence behind it</li><li>Who owns each open issue, and when it is due</li><li>Export as CSV or JSON, or print in the order of the paper form</li></ul></details>
     <div class="g-rule"><b>Approved does not mean published</b><p>Submitting, approving and releasing are three separate steps. Nothing marked “Blocks” can be released. Public exports leave out names, labor rates and unreleased photos.</p></div>
     <p class="g-who"><b>Recorded by</b> Technical reviewer, then release approver<a href="/field-app/?demo=1#/rec">Open this screen in the demo</a></p>
    </article>
+   <div class="g-nav" hidden><button type="button" class="btn line" data-go="-1">Back</button><p aria-live="polite"></p><button type="button" class="btn dark" data-go="1">Next step</button></div>
    </div>
   </div>
  </div>
