@@ -5,7 +5,7 @@ fullTitle: "OpenBatch | Bringing new concrete materials to the jobsite"
 description: "OpenBatch is a proving ground for sustainable concrete mixes. We help take them from the lab to a mock-up to a full pour, and publish what happens."
 image: "/img/pe-screeding.jpg"
 cardTitle: "Bringing new concrete materials to the jobsite"
-scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cold-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "field-photos/scene.js", "field-photos/job.js", "yard/load.js", "journey-scene/scene.js", "opennews/ticker/scrolling-content.min.js", "opennews/ticker.js"]
+scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-scene/scene.js", "capacity-scene/scene.js", "cornerstone-scene/scene.js", "scene-fx/load.js", "home-scene/motion.js", "home-scene/photo.js", "film-theater/theater.js", "home-scene/finder.js", "home-scene/explore.js", "field-photos/scene.js", "field-photos/job.js", "yard/load.js", "opennews/ticker/scrolling-content.min.js", "opennews/ticker.js"]
 ---
 <section class="hero" aria-labelledby="h-home">
  <div class="pad fp fp-on hp" id="fieldPhotos" data-shots="home">
@@ -44,23 +44,107 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
 {# The idea OpenBatch is built on: a mix goes up in steps. The bench and drum photographs are from the Point Edwards film. #}
 <section class="band mv" id="on-site" aria-labelledby="h-mv">
  <div class="in">
-  <div class="head"><div class="eyebrow">A proving ground for concrete</div><h2 id="h-mv">Will it still work when it leaves the lab?</h2><p class="lede">A mix that behaves in a small bowl can surprise you in a full pour. So we take new mixes up in steps, and record what changes at each one.</p></div>
+  <div class="head"><div class="eyebrow">A proving ground for concrete</div><h2 id="h-mv">Will it still work when it leaves the lab?</h2><p class="lede">A mix that behaves in a small bowl can surprise you in a full pour. So we take new mixes up in steps.</p></div>
   <div class="mvs mvs-ph">
    <ol>
     <li><div class="mvs-view photo"><img src="/img/pe-bench.jpg" alt="A bench mixer with a paddle and a steel bowl, used for the first small batches" width="499" height="612" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i></div><h3>Small batch</h3><p>Mix a little and learn how it flows, sets and gains strength.</p></li>
     <li><div class="mvs-view photo"><img src="/img/pe-drum.jpg" alt="Concrete with coarse stone in an orange drum mixer" width="499" height="612" loading="lazy" decoding="async"></div><h3>Mock-up</h3><p>Make enough to place and finish, and let masons try it.</p></li>
     <li><div class="mvs-view photo"><img src="/img/pe-screeding.jpg" alt="Masons strike off fresh concrete between wooden forms at Point Edwards Place" width="1600" height="1205" loading="lazy" decoding="async"></div><h3>Full pour</h3><p>Place it on a real job, test it and publish what happened.</p></li>
    </ol>
-  </div>
-  <div class="mv-proof">
-   {# Real footage from the pour: field-photos/job.js plays the clip over its first frame #}
-   <div data-job><figure class="photo" data-loop="/media/loops/pe-placing.mp4"><img src="/img/pe-placing.jpg" alt="An operator stands on a tracked buggy at the edge of the fresh concrete, with masons on both sides and bulk sacks of sand beside the forms" width="1280" height="800" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></figure></div>
-   <div><span class="evi done">Demonstrated</span><h3>We’ve done this on a working jobsite</h3><p>On October 2, 2026, at Point Edwards Place in Woodway, Washington, a sulfated slag cement went from bulk sacks, through a mobile plant, into a roadway.</p><p>The team went from small trial mixes to 1,860 square feet of pavement. Next, we plan to try it with ready-mix delivery in colder weather.</p><p class="tlink"><a href="/field/">See the Point Edwards record →</a></p></div>
+   <p class="mvs-by">Photos: David Landrey / OpenBatch</p>
   </div>
   {# Old links to /#why land here. #}
-  <div class="mv-more" id="why"><div><h3>Why we used a mobile plant</h3><p>It made the jump to a full pour easier to watch, because the crew sees the concrete as it comes out. This kind of plant can also be fitted with a moisture probe that adjusts the water automatically.</p></div><a class="btn line" href="/why-openbatch/#scale">See how it lowers the risk</a></div>
-  <p class="mv-note">Have a mix that did well in the lab, or a job that could try one? <a href="/get-involved/#offer">Tell us about it</a>.</p>
-  <div class="cta"><a class="btn dark" href="/get-involved/?for=materials#join">Bring a material to the field</a><a class="btn line" href="/why-openbatch/">Why OpenBatch?</a></div>
+  <p class="tlink" id="why"><a href="/why-openbatch/">Why we work this way →</a></p>
+ </div>
+</section>
+
+<section class="band" id="projects" aria-labelledby="h-proj">
+ <div class="in">
+  <div class="head"><h2 id="h-proj">What happens when a new concrete reaches a real jobsite?</h2><p class="lede">Start with Point Edwards Place. Then choose what you’d like to know.</p></div>
+  <!-- One <article class="proj"> per completed project. When Phase II is placed, copy the article. -->
+  <article class="proj">
+   <div class="pj-ph">
+    <figure class="photo" id="pjPhoto"><div class="pj-shot"><img src="/img/pe-onsite.jpg" srcset="/img/pe-onsite-800.jpg 800w, /img/pe-onsite.jpg 1420w" sizes="(max-width:1200px) 94vw, 830px" data-full="/img/pe-blendplant.jpg" alt="A telehandler holds a white supersack of material over the hopper of a BlendPlants EO15 mobile plant. The plant’s discharge belt drops fresh concrete through a black chute into a tracked Canycom buggy." width="1420" height="1010" loading="lazy">
+     {# Callout positions are in pixels of the 1420 x 1010 photograph. If the photograph is cropped again, move them. #}
+     <svg class="pj-lines" viewBox="0 0 1420 1010" aria-hidden="true"><g><path d="M690 230H935"/><circle cx="935" cy="230" r="8"/></g><g><path d="M520 350H760V600"/><circle cx="760" cy="600" r="8"/></g><g><path d="M425 470V650"/><circle cx="425" cy="650" r="8"/></g></svg>
+     <span class="pj-mk" aria-hidden="true" style="--lx:690;--ly:230;--tx:965;--ty:300"><i>1</i><b>Bulk sack feed</b></span>
+     <span class="pj-mk" aria-hidden="true" style="--lx:520;--ly:350;--tx:760;--ty:560"><i>2</i><b>On-site mixing</b></span>
+     <span class="pj-mk" aria-hidden="true" style="--lx:520;--ly:470;--tx:420;--ty:655"><i>3</i><b>Discharge to the buggy</b></span></div>
+     <figcaption>Mixing beside the pour at Point Edwards</figcaption></figure>
+    <ol class="pj-key">
+     <li><i aria-hidden="true">1</i><p><b>Bulk sack feed</b>A JLG material handler loads a bulk sack into the Blend Plant EO15.</p></li>
+     <li><i aria-hidden="true">2</i><p><b>On-site mixing</b>The BlendPlants mobile plant mixes the concrete beside the pour.</p></li>
+     <li><i aria-hidden="true">3</i><p><b>Discharge to the buggy</b>A belt carries the fresh concrete up and drops it into a tracked buggy.</p></li>
+    </ol>
+   </div>
+   <div class="pj-tx">
+    <div class="pj-top"><p class="pj-eye">Phase I · Field placement</p><h3>Point Edwards Place</h3><p class="pj-loc"><span>Woodway, Washington</span> <span>October 2, 2026</span></p></div>
+    <div class="pj-in">
+     <p class="pj-story">Sulfated slag cement concrete, mixed on site beside the pour and placed as roadway pavement. This first placement provides the baseline for later trials.</p>
+     {# Icons: Lucide (lucide.dev), ISC License #}
+     <dl class="pj-facts">
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4" /><path d="M12 5V3" /><path d="M12 9v3" /><path d="M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z" /></svg><dt>Application</dt><dd>Roadway pavement</dd></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></svg><dt>Cement technology</dt><dd>Sulfated slag cement</dd></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 10.27 7 3.34" /><path d="m11 13.73-4 6.93" /><path d="M12 22v-2" /><path d="M12 2v2" /><path d="M14 12h8" /><path d="m17 20.66-1-1.73" /><path d="m17 3.34-1 1.73" /><path d="M2 12h2" /><path d="m20.66 17-1.73-1" /><path d="m20.66 7-1.73 1" /><path d="m3.34 17 1.73-1" /><path d="m3.34 7 1.73 1" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="8" /></svg><dt>Production</dt><dd>Mixed on site</dd></div>
+     </dl>
+     <a class="btn dark" href="/field/">Explore the project record<span aria-hidden="true">→</span></a>
+    </div>
+   </div>
+   <div class="pj-foot">
+    <dl><div><dt>Testing</dt><dd>Results are reported, and several figures are still under review.</dd></div><div><dt>Carbon accounting</dt><dd>Reconciliation is in progress.</dd></div></dl>
+    <p class="pj-credit">Cement technology from Amrize. Made by BlendPlants, placed by GLY Construction, finished by Local 528 and tested by MTC Inc.</p>
+   </div>
+  </article>
+  {# One question at a time: home-scene/explore.js. Without JavaScript the four answers are listed one after another. #}
+  <div class="dx" id="explore">
+   <h3 class="dx-t" id="dxT">Choose what you want to explore</h3>
+   <div class="dx-tabs" role="tablist" aria-labelledby="dxT" hidden><button type="button" role="tab" id="dxt1" aria-controls="dx1" aria-selected="true">What happened in the field?</button><button type="button" role="tab" id="dxt2" aria-controls="dx2" aria-selected="false" tabindex="-1">What’s in the mixture?</button><button type="button" role="tab" id="dxt3" aria-controls="dx3" aria-selected="false" tabindex="-1">Could I specify it?</button><button type="button" role="tab" id="dxt4" aria-controls="dx4" aria-selected="false" tabindex="-1">What does the finisher think?</button></div>
+   <div class="dx-p" id="dx1"><h3 class="dx-h">What happened in the field?</h3>
+     <div class="gl-top"><h3 class="glance">Phase I at a glance</h3><p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p></div>
+     {# site.js moves this chart into the strength card #}
+     {% set chartNote = "Fiber-free cylinders, reported as MTC series 8843. The study target was 4,000 psi. The hollow marker is the 14-day result, 2,220 psi*. The lab’s cylinder report stays private until MTC approves publication. Straight lines imply no values between tests." %}
+     <div id="rzChart">{% include "strength-chart.html" %}</div>
+     <div class="rz" id="homeKpis"></div>
+     <div class="cta"><a class="btn dark" href="/field/data/">See every result in one table</a><a class="btn line" href="/platform/">Explore the data</a></div>
+   </div>
+   <div class="dx-p" id="dx2"><h3 class="dx-h">What’s in the mixture?</h3>
+    <div class="dx-two"><figure class="photo"><img src="/img/pe-sacks-to-forms.jpg" alt="A lift holds a white bulk sack of material over the hopper of the mobile plant at Point Edwards" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Bulk sacks feed the mobile plant, Point Edwards Place</figcaption></figure><div><p class="dx-a">A sulfated slag cement, with no chemical admixtures added in the field, as reported.</p><p>The project team reported fiber in the later panels but not the first. We’re still waiting for the cement’s exact makeup from the supplier.</p><p class="dx-go"><a href="/field/#mixture">See the mixture record<span aria-hidden="true"> →</span></a><a href="/research/binders/sulfated-slag/">Meet this binder in OpenBinder<span aria-hidden="true"> →</span></a><a href="/open-scm/">Compare cement replacements in OpenSCM<span aria-hidden="true"> →</span></a></p></div></div>
+   </div>
+   <div class="dx-p" id="dx3"><h3 class="dx-h">Could I specify it?</h3>
+    <div class="dx-two"><figure class="dx-art"><img src="/open-specs/pictures/type-open.webp" alt="Illustration: a cement silo beside a clipboard holding a blank specification" width="1440" height="810" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i></figure><div><p class="dx-a">That’s your engineer’s decision, and the wording of the specification matters.</p><p>One placement does not qualify the mixture for every use. OpenSpecs helps you find wording that may shut out a lower-carbon mix, so you can ask about it early.</p><p class="dx-go"><a href="/open-specs/">Review a specification in OpenSpecs<span aria-hidden="true"> →</span></a><a href="/start/#engineers">See what engineers check first<span aria-hidden="true"> →</span></a></p></div></div>
+   </div>
+   <div class="dx-p" id="dx4"><h3 class="dx-h">What does the finisher think?</h3>
+    <div class="dx-two"><figure class="photo"><img src="/img/pe-jointing.jpg" alt="A mason bends over the edge of the new pavement with a long-handled tool" width="1080" height="930" loading="lazy" decoding="async"><figcaption>Working the pavement edge, Point Edwards Place</figcaption></figure><div><p class="dx-a">The crew reported familiar finishing and a longer time to work it.</p><p>These are field observations from the people who did the work, not ratings. Crew scoring is proposed for Phase II.</p><p class="dx-go"><a href="/field/#worktime">Follow the crew’s clock<span aria-hidden="true"> →</span></a><a href="/openvote/">Add your voice in OpenVote<span aria-hidden="true"> →</span></a></p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="hero cs-band" aria-labelledby="h-cs">
+ <div class="cornerstone">
+  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Foundational organizations</h2><p class="lede">Four organizations took Phase I at Point Edwards from cement to finished pavement.</p></div></div>
+  <div id="csScene">
+   <div class="cs-view"><svg role="img" aria-label="Animated illustration of one concrete pour at sunrise. A lift carries a sack of cement to a mobile plant. The plant mixes concrete into a tracked buggy, the buggy tips it into the forms, a crew levels it, and two finishers smooth the surface while an instructor looks on." preserveAspectRatio="xMidYMax slice"></svg>
+   <i class="ob-mark" aria-hidden="true"></i>
+   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
+   <ul class="stones" id="csStrip"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="paths" aria-labelledby="h-what">
+ <div class="in">
+  <div class="head"><h2 id="h-what">Where do you come in?</h2><p class="lede">Choose the work you do. Each path starts with what’s most useful to you.</p></div>
+  <!-- The pictures are drawn by tools/who-art.mjs and moved by yard/who.js. Without it, or with reduced motion, they stay still. -->
+  <ul class="wh wh-pics" data-yard="who" aria-label="Who OpenBatch works with">
+   <li><div class="wh-p" data-who="makers"><img src="/who-art/makers-600.webp" srcset="/who-art/makers-600.webp 600w, /who-art/makers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a gloved hand scoops a new powder from an open sack onto a balance, beside a tray of fibers" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i></div><h3>Material makers</h3><p>Take a cement, fiber or admixture out of the lab.</p><a href="/get-involved/?for=materials#join">Bring a material<span aria-hidden="true"> →</span></a></li>
+   <li><div class="wh-p" data-who="owners"><img src="/who-art/owners-600.webp" srcset="/who-art/owners-600.webp 600w, /who-art/owners-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a hand marks a new lane in green on a site plan with buildings and trees" loading="lazy" decoding="async"></div><h3>Owners and road builders</h3><p>Offer a lane, a yard or a slab.</p><a href="/get-involved/#site-steps">See how it would work<span aria-hidden="true"> →</span></a></li>
+   <li><div class="wh-p" data-who="producers"><img src="/who-art/producers-600.webp" srcset="/who-art/producers-600.webp 600w, /who-art/producers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a ready-mix truck pulls in between silos and a pallet of sacks holding a new material" loading="lazy" decoding="async"></div><h3>Ready-mix producers</h3><p>Try a mix before you give it a silo.</p><a href="/products/#producers">See where you fit<span aria-hidden="true"> →</span></a></li>
+   <li><div class="wh-p" data-who="engineers"><img src="/who-art/engineers-600.webp" srcset="/who-art/engineers-600.webp 600w, /who-art/engineers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a hand moves a magnifying glass down a test record, checking it line by line" loading="lazy" decoding="async"></div><h3>Engineers and specifiers</h3><p>Check each result, its age and its source.</p><a href="/start/#engineers">Check the evidence<span aria-hidden="true"> →</span></a></li>
+   <li><div class="wh-p" data-who="finishers"><img src="/who-art/finishers-600.webp" srcset="/who-art/finishers-600.webp 600w, /who-art/finishers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a gloved hand pulls a broom across fresh concrete, leaving fine lines" loading="lazy" decoding="async"></div><h3>Contractors and finishers</h3><p>See what one crew found, and add what you know.</p><a href="/start/#finishers">See what the crew found<span aria-hidden="true"> →</span></a></li>
+   <li><div class="wh-p" data-who="researchers"><img src="/who-art/researchers-600.webp" srcset="/who-art/researchers-600.webp 600w, /who-art/researchers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a gloved hand sets a cut concrete core in a tray. One place in the tray is still empty." loading="lazy" decoding="async"></div><h3>Researchers and laboratories</h3><p>Find out where more data would help.</p><a href="/start/#researchers">Find an open question<span aria-hidden="true"> →</span></a></li>
+  </ul>
+  <p class="tlink wh-all"><a href="/start/">See every starting point, by the work you do →</a></p>
  </div>
 </section>
 
@@ -161,6 +245,31 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
  </div></div>
 </section>
 
+<section class="band rw-home" id="roadways" aria-labelledby="h-rw-home">
+ <div class="in rw-two">
+  <div>
+   <div class="eyebrow">Roadways</div>
+   <h2 id="h-rw-home" style="margin-top:8px">Low-carbon concrete for roads</h2>
+   <p class="lede">Our first project was a roadway. Now we’re looking for road builders and owners to help place the next ones and put the results on record.</p>
+   <div class="cta"><a class="btn dark" href="/roadways/">Explore roadways</a><a class="btn line" href="/roadways/#film">Watch the one-minute film</a></div>
+  </div>
+  <div data-job><figure class="photo rw-ph" data-loop="/media/loops/pe-placing.mp4"><img src="/img/pe-placing.jpg" alt="An operator stands on a tracked buggy at the edge of the fresh concrete, with masons on both sides and bulk sacks of sand beside the forms" width="1280" height="800" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i><figcaption>Placing our first roadway, Point Edwards Place</figcaption><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></figure></div>
+ </div>
+</section>
+
+{# One card for each part of the site that had a section of its own here. The full version is on the page it links to. #}
+<section class="band" aria-labelledby="h-dc">
+ <div class="in">
+  <div class="head"><h2 id="h-dc">Follow your curiosity</h2></div>
+  <ul class="xc">
+   <li id="carbonlab"><a href="/carbonlab/"><span class="xc-p"><img src="/open-specs/pictures/truck-through.webp" alt="" width="1440" height="810" loading="lazy" decoding="async"></span><span class="xc-n">CarbonLab</span><b>Does it matter where concrete is mixed?</b><span class="xc-t">Weigh the mixing water, compare two routes and see what LEED v5 asks for.</span></a></li>
+   <li id="materials"><a href="/research/binders/"><span class="xc-p"><img src="/binder-lab/still-lc3.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="xc-n">OpenBinder</span><b>What holds concrete together?</b><span class="xc-t">Eleven binders, how each one hardens and what still needs a jobsite test.</span></a></li>
+   <li id="tools"><a href="/tools/"><span class="xc-p"><img src="/open-specs/pictures/guide-signs.webp" alt="" width="1440" height="810" loading="lazy" decoding="async"></span><span class="xc-n">OpenTools</span><b>Who’s working near you?</b><span class="xc-t">Find a company, an event, a term or a carbon declaration. Free, with no account.</span></a></li>
+   <li id="onboarding"><a href="/onboarding/"><span class="xc-p"><img src="/onboarding/stills/one-load.jpg" alt="" width="1200" height="694" loading="lazy" decoding="async"></span><span class="xc-n">Onboarding</span><b>New to concrete?</b><span class="xc-t">Twelve short lessons, from the plant to the finished slab.</span></a></li>
+  </ul>
+ </div>
+</section>
+
 {# What a visitor can use today and what is still planned. When something is released, move its line from the second list to the first,
    and its drawing in yard/ready.js, which draws the road across both lists. The lists read on their own without it. #}
 <section class="band av" id="available" aria-labelledby="h-av">
@@ -175,7 +284,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
     <li><a href="/speaking/#invite"><b>Talks for your team</b><span>Invite David Landrey to share what the crew learned.</span></a></li>
    </ul></div>
    <div class="av-plan"><h3>Planned</h3><div class="yn-view" aria-hidden="true"><svg preserveAspectRatio="xMidYMax slice" focusable="false"></svg></div><ul>
-    <li><a href="/field/#phase2"><b>Phase II, a cold-weather trial</b><i>Planned</i><span>Ready-mix delivery and protected curing, to learn how the concrete handles in the cold.</span></a></li>
+    <li id="join-phase-2"><a href="/field/#phase2"><b>Phase II, a cold-weather trial</b><i>Planned</i><span>Ready-mix delivery and protected curing, to learn how the concrete handles in the cold.</span></a></li>
     <li><a href="/roadways/#next"><b>The next low-carbon roadway</b><i>Seeking partners</i><span>We’re looking for owners and road builders to help place it.</span></a></li>
     <li><a href="/in-development/#field-record"><b>Field Record app</b><i>Demo open</i><span>A demo with sample data is open to try. The app is still being built.</span></a></li>
     <li><a href="/in-development/#premix"><b>Premix pails and supersacks</b><i>Concept</i><span>Pre-proportioned concrete in two sizes, for small repairs or larger pours.</span></a></li>
@@ -185,156 +294,9 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
  </div>
 </section>
 
-<section class="band" id="projects" aria-labelledby="h-proj">
- <div class="in">
-  <div class="head"><h2 id="h-proj">Field projects</h2><p class="lede">Each entry lists the mix, who made and placed it, and where testing stands.</p></div>
-  <!-- One <article class="proj"> per completed project. When Phase II is placed, copy the article. -->
-  <article class="proj">
-   <div class="pj-ph">
-    <figure class="photo" id="pjPhoto"><div class="pj-shot"><img src="/img/pe-onsite.jpg" srcset="/img/pe-onsite-800.jpg 800w, /img/pe-onsite.jpg 1420w" sizes="(max-width:1200px) 94vw, 830px" data-full="/img/pe-blendplant.jpg" alt="A telehandler holds a white supersack of material over the hopper of a BlendPlants EO15 mobile plant. The plant’s discharge belt drops fresh concrete through a black chute into a tracked Canycom buggy." width="1420" height="1010" loading="lazy">
-     {# Callout positions are in pixels of the 1420 x 1010 photograph. If the photograph is cropped again, move them. #}
-     <svg class="pj-lines" viewBox="0 0 1420 1010" aria-hidden="true"><g><path d="M690 230H935"/><circle cx="935" cy="230" r="8"/></g><g><path d="M520 350H760V600"/><circle cx="760" cy="600" r="8"/></g><g><path d="M425 470V650"/><circle cx="425" cy="650" r="8"/></g></svg>
-     <span class="pj-mk" aria-hidden="true" style="--lx:690;--ly:230;--tx:965;--ty:300"><i>1</i><b>Bulk sack feed</b></span>
-     <span class="pj-mk" aria-hidden="true" style="--lx:520;--ly:350;--tx:760;--ty:560"><i>2</i><b>On-site mixing</b></span>
-     <span class="pj-mk" aria-hidden="true" style="--lx:520;--ly:470;--tx:420;--ty:655"><i>3</i><b>Discharge to the buggy</b></span></div>
-     <figcaption>Mixing beside the pour at Point Edwards</figcaption></figure>
-    <ol class="pj-key">
-     <li><i aria-hidden="true">1</i><p><b>Bulk sack feed</b>A JLG material handler loads a bulk sack into the Blend Plant EO15.</p></li>
-     <li><i aria-hidden="true">2</i><p><b>On-site mixing</b>The BlendPlants mobile plant mixes the concrete beside the pour.</p></li>
-     <li><i aria-hidden="true">3</i><p><b>Discharge to the buggy</b>A belt carries the fresh concrete up and drops it into a tracked buggy.</p></li>
-    </ol>
-   </div>
-   <div class="pj-tx">
-    <div class="pj-top"><p class="pj-eye">Phase I · Field placement</p><h3>Point Edwards Place</h3><p class="pj-loc"><span>Woodway, Washington</span> <span>October 2, 2026</span></p></div>
-    <div class="pj-in">
-     <p class="pj-story">Sulfated slag cement concrete, mixed on site beside the pour and placed as roadway pavement. This first placement provides the baseline for later trials.</p>
-     {# Icons: Lucide (lucide.dev), ISC License #}
-     <dl class="pj-facts">
-      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v4" /><path d="M12 5V3" /><path d="M12 9v3" /><path d="M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z" /></svg><dt>Application</dt><dd>Roadway pavement</dd></div>
-      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></svg><dt>Cement technology</dt><dd>Sulfated slag cement</dd></div>
-      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 10.27 7 3.34" /><path d="m11 13.73-4 6.93" /><path d="M12 22v-2" /><path d="M12 2v2" /><path d="M14 12h8" /><path d="m17 20.66-1-1.73" /><path d="m17 3.34-1 1.73" /><path d="M2 12h2" /><path d="m20.66 17-1.73-1" /><path d="m20.66 7-1.73 1" /><path d="m3.34 17 1.73-1" /><path d="m3.34 7 1.73 1" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="8" /></svg><dt>Production</dt><dd>Mixed on site</dd></div>
-     </dl>
-     <a class="btn dark" href="/field/">Explore the project record<span aria-hidden="true">→</span></a>
-    </div>
-   </div>
-   <div class="pj-foot">
-    <dl><div><dt>Testing</dt><dd>Results are reported, and several figures are still under review.</dd></div><div><dt>Carbon accounting</dt><dd>Reconciliation is in progress.</dd></div></dl>
-    <p class="pj-credit">Cement technology from Amrize. Made by BlendPlants, placed by GLY Construction, finished by Local 528 and tested by MTC Inc.</p>
-   </div>
-  </article>
-  <div class="gl-top"><h3 class="glance">Phase I at a glance</h3><p class="flegend"><span class="fl" aria-hidden="true">*</span>Under review. The note beside the figure explains what we’re checking.</p></div>
-  {# site.js moves this chart into the strength card #}
-  {% set chartNote = "Fiber-free cylinders, reported as MTC series 8843. The study target was 4,000 psi. The hollow marker is the 14-day result, 2,220 psi*. The lab’s cylinder report stays private until MTC approves publication. Straight lines imply no values between tests." %}
-  <div id="rzChart">{% include "strength-chart.html" %}</div>
-  <div class="rz" id="homeKpis"></div>
-  <div class="cta" style="margin-top:28px"><a class="btn dark" href="/field/data/">See every result in one table</a><a class="btn line" href="/platform/">Explore the data</a></div>
- </div>
-</section>
-
-<section class="band jny" aria-labelledby="h-what">
- <div class="in">
-  <div class="jny-head"><div><div class="eyebrow">What is OpenBatch?</div><h2 id="h-what">We help new concrete materials reach real jobs</h2></div><div><p class="lede">OpenBatch connects the people who develop concrete materials with the people who make and place concrete. The aim is to try new materials on working jobsites, mixed on site or delivered by a ready-mix producer, and to publish what happens.</p><p class="tlink"><a href="/partners/#about">About OpenBatch and our partners →</a></p></div></div>
-  <!-- The pictures are drawn by tools/who-art.mjs and moved by yard/who.js. Without it, or with reduced motion, they stay still. -->
-  <ul class="wh wh-pics" data-yard="who" aria-label="Who OpenBatch works with">
-   <li><div class="wh-p" data-who="makers"><img src="/who-art/makers-600.webp" srcset="/who-art/makers-600.webp 600w, /who-art/makers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a gloved hand scoops a new powder from an open sack onto a balance, beside a tray of fibers" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i></div><h3>Material makers</h3><p>You have a promising cement, fiber or admixture, and no local plant that stocks it. A small trial shows how it handles outside the lab.</p><a href="/get-involved/?for=materials#join">Bring a material<span aria-hidden="true"> →</span></a></li>
-   <li><div class="wh-p" data-who="owners"><img src="/who-art/owners-600.webp" srcset="/who-art/owners-600.webp 600w, /who-art/owners-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a hand marks a new lane in green on a site plan with buildings and trees" loading="lazy" decoding="async"></div><h3>Owners and road builders</h3><p>You have a lane, a yard or a slab where a new material could be tried, with the tests agreed before anyone pours.</p><a href="/get-involved/#site-steps">See how it would work<span aria-hidden="true"> →</span></a></li>
-   <li><div class="wh-p" data-who="producers"><img src="/who-art/producers-600.webp" srcset="/who-art/producers-600.webp 600w, /who-art/producers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a ready-mix truck pulls in between silos and a pallet of sacks holding a new material" loading="lazy" decoding="async"></div><h3>Ready-mix producers</h3><p>You’re a partner in this. Try a new mix before you give it a silo, then supply it from your own trucks.</p><a href="/products/#producers">See where you fit<span aria-hidden="true"> →</span></a></li>
-   <li><div class="wh-p" data-who="engineers"><img src="/who-art/engineers-600.webp" srcset="/who-art/engineers-600.webp 600w, /who-art/engineers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a hand moves a magnifying glass down a test record, checking it line by line" loading="lazy" decoding="async"></div><h3>Engineers and specifiers</h3><p>You’re asked to approve mixes you haven’t seen placed. Check each result, its test age and where it came from.</p><a href="/start/#engineers">Check the evidence<span aria-hidden="true"> →</span></a></li>
-   <li><div class="wh-p" data-who="finishers"><img src="/who-art/finishers-600.webp" srcset="/who-art/finishers-600.webp 600w, /who-art/finishers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a gloved hand pulls a broom across fresh concrete, leaving fine lines" loading="lazy" decoding="async"></div><h3>Contractors and finishers</h3><p>You find out how a mix behaves when it’s already in the forms. See what one crew reported, then add what you know.</p><a href="/start/#finishers">See what the crew found<span aria-hidden="true"> →</span></a></li>
-   <li><div class="wh-p" data-who="researchers"><img src="/who-art/researchers-600.webp" srcset="/who-art/researchers-600.webp 600w, /who-art/researchers-1040.webp 1040w" sizes="(min-width:1400px) 400px, (min-width:1001px) 30vw, (min-width:761px) 46vw, 92vw" width="1040" height="693" alt="Seen from above, a gloved hand sets a cut concrete core in a tray. One place in the tray is still empty." loading="lazy" decoding="async"></div><h3>Researchers and laboratories</h3><p>You have questions a lab can’t settle alone. See what’s been measured and where more data would help.</p><a href="/start/#researchers">Find an open question<span aria-hidden="true"> →</span></a></li>
-  </ul>
-  <p class="tlink wh-all"><a href="/start/">See every starting point, by the work you do →</a></p>
-  <h3 class="wh-how">A good lab result is where our work starts</h3>
-  <p class="wh-t">Testing is how we find out whether a material is ready for real work. We put what the crew sees beside the laboratory results, so others can judge the evidence for themselves.</p>
-  <p class="tk"><b>Takeaway</b> <span>At Point Edwards, a crew placed the concrete, an outside laboratory tested it, and the results went online with the gaps marked. <a href="/field/#onthejob">See photographs of the pour</a></span></p>
-  {% include "journey.html" %}
-  <p class="what-q">Every project is judged on four questions, and each result is reported separately: <b>constructability</b>, <b>performance</b>, <b>economics</b> and <b>carbon</b>. <a href="/constructability/">How the methodology works</a></p>
- </div>
-</section>
-
-<section class="band rw-home" id="roadways" aria-labelledby="h-rw-home">
- <div class="in rw-two">
-  <div>
-   <div class="eyebrow">Roadways</div>
-   <h2 id="h-rw-home" style="margin-top:8px">Low-carbon concrete for roads</h2>
-   <p class="lede">Our first project was a roadway. Now we’re looking for road builders and owners to help place the next ones and put the results on record.</p>
-   <div class="cta"><a class="btn dark" href="/roadways/">Explore roadways</a><a class="btn line" href="/get-involved/?for=roadway#join">Propose a roadway</a></div>
-  </div>
-  <div data-job><figure class="photo rw-ph" data-loop="/media/loops/pe-spreading.mp4"><img src="/img/pe-spreading.jpg" alt="Masons with shovels and rakes spread fresh concrete between wooden forms, beside a tall hedge" width="1280" height="800" loading="lazy" decoding="async"><i class="ob-mark" aria-hidden="true"></i><figcaption>Placing our first roadway, Point Edwards Place</figcaption><button class="pausebtn" type="button" hidden aria-label="Pause the moving pictures"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" fill="currentColor"/></svg></button></figure></div>
-  {% include "road-film.html" %}
- </div>
-</section>
-
-<section class="band join" id="join-phase-2" aria-labelledby="h-next">
- <div class="in cw">
-  <div><div class="eyebrow">Phase II · planned</div><h2 id="h-next" style="margin-top:8px;max-width:none">Help test concrete in cold weather</h2>
-   <p class="cw-text">Phase II will examine how a revised mixture performs through ready-mix delivery, placement, finishing and protected curing in colder weather.</p><p class="cw-who"><b>Looking for</b> crews, concrete producers, contractors, engineers, owners, testing laboratories, material suppliers and researchers</p><div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn dark" href="/get-involved/?for=phase2#join">Join Phase II</a><a class="btn line" href="/field/#phase2">Read the Phase II plan</a></div></div>
-  <div class="cw-side"><p class="tk"><b>Takeaway</b> <span>Fresh concrete has to be kept from freezing while it gains strength. Crews can cover it with insulated blankets.</span></p><figure class="cw-fig" id="coldScene" hidden><div class="cw-view"><svg role="img" aria-label="Animated illustration of masons working in the cold. One floats fresh concrete while their breath shows in the air. Two unroll an insulated blanket over the slab. Snow then falls on the covered slab as they warm their hands." preserveAspectRatio="xMidYMax slice"></svg><button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button><i class="ob-mark" aria-hidden="true"></i></div>
-   <figcaption><span class="cw-line">Curing under protection</span><small>Phase II is planned.</small></figcaption></figure></div>
- </div>
-</section>
-
-<section class="cl-home" id="carbonlab" aria-labelledby="h-cl-home">
- <div class="cl-home-t">
-  <p class="prog">CarbonLab <small class="by-ob">by OpenBatch</small></p>
-  <h2 id="h-cl-home">What goes into concrete matters. <span>Where it’s made matters, too.</span></h2>
-  <p class="lede">Could mixing beside the pour lower concrete’s carbon footprint? Compare two production routes, calculate the weight of mixing water and see what project teams need to document for LEED® v5.</p>
-  <div class="btnrow"><a class="btn dark" href="/carbonlab/">Explore CarbonLab<span aria-hidden="true">→</span></a><a class="btn line" href="/carbonlab/#leed">See the project checklist<span aria-hidden="true">→</span></a></div>
-  <div class="corr"><b>Point Edwards carbon comparison under review*</b>*{{ records.phase1.carbonStatus }} <a href="/field/#carbon">Read the carbon record</a></div>
- </div>
- <figure class="photo"><img src="/img/pe-hauling.jpg" alt="A mason drives a tracked buggy of fresh concrete along the gravel base while the crew spreads concrete ahead" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Hauling from the plant to the pour, Point Edwards Place</figcaption></figure>
-</section>
-
-<section class="hero cs-band" aria-labelledby="h-cs">
- <div class="cornerstone">
-  <div class="cs-pad"><div class="cs-head"><h2 id="h-cs">Foundational organizations</h2><p class="lede">Four organizations took Phase I at Point Edwards from cement to finished pavement.</p><p class="tk"><b>Takeaway</b> <span>Amrize developed the cement technology, BlendPlants produced the concrete on site, GLY Construction placed it and Local 528 finished it.</span></p></div></div>
-  <div id="csScene">
-   <div class="cs-view"><svg role="img" aria-label="Animated illustration of one concrete pour at sunrise. A lift carries a sack of cement to a mobile plant. The plant mixes concrete into a tracked buggy, the buggy tips it into the forms, a crew levels it, and two finishers smooth the surface while an instructor looks on." preserveAspectRatio="xMidYMax slice"></svg>
-   <i class="ob-mark" aria-hidden="true"></i>
-   <button class="pausebtn" type="button" hidden aria-label="Pause animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor"/></svg></button></div>
-   <ul class="stones" id="csStrip"></ul>
-  </div>
- </div>
-</section>
-
-<section class="band" id="materials" aria-labelledby="h-mats">
- <div class="in">
-  <div class="head"><div class="eyebrow">Materials &amp; Technology</div><h2 id="h-mats" style="margin-top:8px">From a new material to a working slab</h2><p class="lede">Read what the published research says about a material, then bring yours forward for a field trial.</p></div>
-  <p class="tk"><b>Takeaway</b> <span>A material moves from published research to a small trial, then to a slab placed by a working crew.</span></p>
-  <!-- The picture is yard/sack.js, loaded by yard/load.js when this section comes near. -->
-  <div class="pp yd" data-yard="sack">
-   <div class="yd-top">
-    <figure class="yd-view" role="img" aria-label="Illustration, left to right: a researcher reads about a binder in a shed, a worker empties a sack of powder into a small mixer, and a crew places and finishes a slab whose cut edge shows aggregate and fiber"><svg viewBox="0 20 1320 436" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><i class="ob-mark" aria-hidden="true"></i><button class="pausebtn" type="button" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor"/></svg></button></figure>
-    <div class="yd-drag"><label for="sackAt">Drag the sack</label><input type="range" id="sackAt" min="0" max="100" step="0.5" value="0" disabled><p aria-hidden="true"><span>Read</span><span>Try</span><span>Place</span></p></div>
-   </div>
-   <ul class="pp-who">
-    <li><h3><button type="button" aria-pressed="false" disabled>Understand a binder</button></h3><p class="tl-n">OpenBinder <small class="by-ob">by OpenBatch</small></p><p>Eleven binder profiles: what goes in, how each one hardens and what still needs a jobsite test.</p><p class="gi-for">For engineers, producers and students</p><a href="/research/binders/">Explore the binders<span aria-hidden="true"> →</span></a></li>
-    <li><h3><button type="button" aria-pressed="false" disabled>Take an SCM to the field</button></h3><p class="tl-n">OpenSCM <small class="by-ob">by OpenBatch</small></p><p>Eight kinds of cement replacement, and a path from lab results to a trial with a working crew.</p><p class="gi-for">For makers of supplementary cementitious materials</p><a href="/open-scm/">See how a trial works<span aria-hidden="true"> →</span></a></li>
-    <li><h3><button type="button" aria-pressed="false" disabled>Propose any other material</button></h3><p class="tl-n">OpenMaterials <small class="by-ob">by OpenBatch</small></p><p>Recycled aggregate, fiber, admixtures, new binders and more. See what has to be known before a crew can place it.</p><p class="gi-for">For material suppliers and developers</p><a href="/open-materials/">See the steps<span aria-hidden="true"> →</span></a></li>
-   </ul>
-  </div>
-  <p class="gi-note">These pages sum up published research. They are kept apart from <a href="/field/">our own test results</a>, and a proposal isn’t a promise of a placement. Making the concrete is covered under <a href="/products/">Production technology</a>.</p>
- </div>
-</section>
-
-<section class="band" id="tools" style="background:var(--sf2)" aria-labelledby="h-tools">
- <div class="in">
-  <div class="head"><p class="prog">OpenTools <small class="by-ob">by OpenBatch</small></p><h2 id="h-tools" style="margin-top:8px">Look it up before you pour</h2><p class="lede">Free tools for anyone who works with concrete. No account needed.</p></div>
-  {% set cardTag = "h3" %}{% include "tool-cards.html" %}
- </div>
-</section>
-
-<section class="oo-emp oo-onhome" id="onboarding" aria-labelledby="h-oo-home">
- <div class="in">
-  <div><p class="oo-name">Onboarding <small class="by-ob">by OpenBatch</small></p><h2 id="h-oo-home">New to concrete? Start here.</h2><p>Twelve short lessons for people starting out in ready-mix, precast, placing, testing or sales. Each has something to try, a short read you can listen to and a few questions to check yourself. It’s free, with no account.</p><div class="cta"><a class="btn lime" href="/onboarding/">See the lessons</a><a class="btn line" href="/onboarding/employers/">Employer Resources</a></div></div>
-  <a href="/onboarding/" tabindex="-1" aria-hidden="true"><img src="/onboarding/stills/one-load.jpg" width="1200" height="693" alt="" loading="lazy"></a>
- </div>
-</section>
-
 <section class="band film-band" id="film" aria-labelledby="h-film-home">
  <div class="in">
   <div class="head"><div><div class="eyebrow">Watch the film</div><h2 id="h-film-home" style="margin-top:8px">See the whole idea in 90 seconds</h2></div><p class="lede">Why time matters for fresh concrete, how concrete can be mixed beside the pour, and what the first field project did.</p></div>
-  <p class="tk"><b>Takeaway</b> <span>Fresh concrete runs on a clock. Mixing it at the project may give the crew more time, and we’re testing where that holds up.</span></p>
   {% include "film.html" %}
   <p class="tlink"><a href="/film/">Read the script and what each scene shows →</a></p>
   <p class="hp-open"><button type="button" id="obPlay">Watch the 10-second opening</button></p>
@@ -343,8 +305,7 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
 
 <section class="band gi" id="take-part" aria-labelledby="h-gi-home">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">Get Involved</div><h2 id="h-gi-home" style="margin-top:8px">Help shape the future of concrete</h2></div><p class="lede">OpenBatch brings together the people who design, produce, place, finish, test and specify concrete. If you have a project, a material, a research question or field experience to share, there’s a place for you in the research.</p></div>
-  <p class="tk"><b>Takeaway</b> <span>You don’t have to be a researcher. There are six ways to take part, from offering a project to bringing your finishing experience.</span></p>
+  <div class="head"><div><div class="eyebrow">Get Involved</div><h2 id="h-gi-home" style="margin-top:8px">Help shape the future of concrete</h2></div><p class="lede">Bring a project, a material, a research question or what you’ve learned on the job.</p></div>
   <!-- Card icons: Lucide (lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors -->
   <!-- The picture is yard/crew.js, loaded by yard/load.js when this section comes near. Without it, all six cards stay open. -->
   <div class="yc" data-yard="crew">
@@ -358,7 +319,6 @@ scripts: ["scene-kit/kit.js", "scene-kit/lens.js", "scene-kit/first.js", "home-s
     <li><h3><button type="button" aria-expanded="true" aria-controls="yc5" disabled><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span>Invite a speaker</span></button></h3><div class="yc-more" id="yc5"><div><p>Bring OpenBatch research and jobsite lessons to your association, company, university or industry event.</p><p class="gi-for">Associations, companies and event organizers</p><a href="/speaking/#invite">Request a presentation<span aria-hidden="true"> →</span></a></div></div></li>
    </ul>
   </div>
-  <div class="gi-now"><div><p class="prog">OpenGrants <small class="by-ob">by OpenBatch</small></p><h3>Help us win funding for low-carbon concrete</h3><p>We’re looking for volunteers to find grants, write applications and review them. You don’t need to know concrete.</p></div><div class="gi-act"><a class="btn lime" href="/get-involved/?for=grants#join">Volunteer</a><a class="btn line" href="/open-grants/">About OpenGrants</a></div></div>
   <p class="gi-note">Participation in an OpenBatch research project does not constitute product approval, certification or endorsement. Results are reported according to their supporting evidence and verification status.</p>
   <div class="gi-end"><p class="gi-say">The next breakthrough in concrete could come from a laboratory, a batch plant, a jobsite or the person holding the finishing tool. We want all of them at the table.</p><p>Have another idea? <a href="/get-involved/?for=general#join">Contact us</a></p></div>
  </div>
