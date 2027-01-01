@@ -31,7 +31,7 @@ async function turn(){
  if(shown===who)return;
  if(shown)window.CI360.destroyAll();
  shown=who;
- const el=document.createElement('div');el.id='mcTurnView';el.tabIndex=0;el.setAttribute('role','img');el.setAttribute('aria-describedby','mcTurnHelp');
+ const el=document.createElement('div');el.id='mcTurnView';el.tabIndex=0;el.setAttribute('role','group');el.setAttribute('aria-describedby','mcTurnHelp');
  el.setAttribute('aria-label',`T-shirt on ${NAME[who]}, turning all the way around. The front reads The lab said yes. The back reads The finisher has questions.`);
  box.replaceChildren(el);
  window.CI360.init(el,{folder:`/img/merch/models/spin/`,filenameX:`${who}-{index}.webp`,amountX:N[who],keys:true,keysReverse:true,dragSpeed:32,zoomMax:3,hints:['drag'],initialIconShown:false,bottomCircle:false,aspectRatio:'4/5',lazyload:false,theme:'light'});
