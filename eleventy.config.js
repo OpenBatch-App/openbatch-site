@@ -6,12 +6,14 @@ const siteMenu = require('./tools/site-menu.js');
 const sectionRow = require('./tools/section-row.js');
 const { shareAll } = require('./tools/opennews-art.js');
 const { onMap } = require('./tools/opennews-lib.js');
+const { shareCard, drawCards } = require('./tools/share-cards.js');
+const { links: shareLinks, ICONS } = require('./share-kit/share.js');
 const inquiry = require('./src/_data/inquiry.json');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'epd-scene', 'scene-kit', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'presentations', 'field-app', 'packets', 'people-scene',
   'assist-scene', 'binder-lab', 'binder-scene', 'capacity-scene', 'carbonlab', 'cold-scene', 'cornerstone-scene', 'epd-assist', 'explain-scene', 'field-guide', 'field-voice', 'glasses-scene', 'grant-scene', 'home-scene', 'journey-scene', 'learn-scene', 'merch-zoom', 'mission-art', 'onboarding', 'open-specs', 'opening', 'products-3d',
-  'questions-scene', 'openterms', 'openvote', 'opennews', 'next-art', 'opencalendar', 'film-theater', 'research-scene', 'results-scene', 'review-scene', 'road-scene', 'route-scene', 'scene-fx', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'who-art', 'why-scene', 'yard', 'field-photos', 'footer-menu', 'shorts-phone'];
+  'questions-scene', 'openterms', 'openvote', 'opennews', 'next-art', 'opencalendar', 'film-theater', 'research-scene', 'results-scene', 'review-scene', 'road-scene', 'route-scene', 'scene-fx', 'share-kit', 'scm-lens', 'scm-scene', 'scm-story', 'site-reach', 'site-scene', 'site-search', 'stages-scene', 'start-scene', 'status-scene', 'talk-scene', 'trial-scene', 'widget-scene', 'who-art', 'why-scene', 'yard', 'field-photos', 'footer-menu', 'shorts-phone'];
 
 module.exports = config => {
   for (const f of AS_IS) config.addPassthroughCopy({ [f]: f });
@@ -23,6 +25,9 @@ module.exports = config => {
   config.addAsyncShortcode('goalChart', () => require('./tools/goal-chart.js')());
   config.addFilter('specWord', n => ({ 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen' })[n] || String(n));
   config.addFilter('sectionRow', url => sectionRow(url));
+  config.addFilter('shareCard', shareCard);
+  config.addFilter('shareLinks', (url, title, text) => shareLinks({ url, title, text }));
+  config.addFilter('shareIcon', name => ICONS[name]);
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;
@@ -45,6 +50,8 @@ module.exports = config => {
     fs.writeFileSync(page, html);
     /* pages with a layout of their own still get the site's menu */
     for (const app of ['map', 'platform', 'catalog']) siteMenu(`${dir.output}/${app}/index.html`, `/${app}/`);
+    /* the picture shown when any page but a news brief is shared, now that every page has asked for its own */
+    if (dir.output === '_site' || dir.output === './_site') await drawCards(dir.output);
   });
   /* The presentation gets the same treatment, so nobody opens a saved old PDF, or new slides with old styles. */
   config.on('eleventy.after', ({ dir }) => {

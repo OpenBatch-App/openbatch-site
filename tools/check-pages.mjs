@@ -24,7 +24,7 @@ const at = `http://localhost:${server.address().port}`;
 const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.links.map(l => l[1].split('#')[0])]),
   '/presentations/why-on-site/', '/map/#help', '/map/#hiring', '/map/#add', '/map/#bellevue-600', '/calendar/past/', '/site-reach/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
 /* and one news brief, once there is one */
-for (const d of fs.readdirSync(path.join(OUT, 'opennews'), { withFileTypes: true })) if (fs.existsSync(path.join(OUT, 'opennews', d.name, 'index.html'))) { pages.push(`/opennews/${d.name}/`); break }
+for (const d of fs.readdirSync(path.join(OUT, 'opennews'), { withFileTypes: true })) if (fs.existsSync(path.join(OUT, 'opennews', d.name, 'index.html'))) { pages.push(`/opennews/${d.name}/`, '/videos/slump/'); break }
 const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
 const context = async (width, height) => {
   const c = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
@@ -62,6 +62,16 @@ for (const url of ['/', '/roadways/', '/field/', '/products/'])
   await step(`Every jobsite clip plays exactly over its photograph on ${url}`, 1440, url, async p => { await p.emulateMedia({ reducedMotion: 'no-preference' }); const clips = await p.$$('[data-loop]');
     for (const f of clips) { await f.scrollIntoViewIfNeeded(); await p.waitForFunction(f => { const v = f.querySelector('video'), a = v?.getBoundingClientRect(), b = f.getBoundingClientRect(); return v && !v.paused && v.currentTime > .2 && ['left', 'top', 'width', 'height'].every(k => Math.abs(a[k] - b[k]) < 3) }, f, { timeout: 8000 }) }
     return clips.length > 0 });
+const brief = pages.find(u => /^\/opennews\/./.test(u));
+for (const w of [390, 1440]) await step(`The share panel opens on a news brief, passes the accessibility rules, copies the link and gives the focus back (${w}px)`, w, brief, async p => {
+  await p.click('.shl [data-share]'); await p.waitForSelector('.shk[open]'); await p.evaluate(axe);
+  const found = await p.evaluate(() => axe.run('.shk', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }).then(r => r.violations.map(v => v.id))); if (found.length) throw new Error(found.join(', '));
+  const url = 'https://openbatch.app' + brief, to = await p.$$eval('.shk [data-way]', a => a.map(x => decodeURIComponent(x.href))); if (to.length !== 7 || !to.every(t => t.includes(url))) return false;
+  await p.click('.shk [data-copy]'); await p.waitForFunction(() => document.querySelector('.shk-say').textContent === 'Link copied.');
+  await p.click('.shk [data-qr]'); await p.waitForSelector('.shk-qr svg'); await p.keyboard.press('Escape');
+  return p.evaluate(() => !document.querySelector('.shk').open && document.activeElement.matches('.shl [data-share]')) });
+for (const [url, open, has] of [['/map/#bellevue-600', '#detail [data-share]', '/map/#bellevue-600'], ['/map/', '.smr .shb', '/map/'], ['/platform/', '.smr .shb', '/platform/'], ['/calendar/', '.oc-e:not([hidden]) .oc-sh', '/calendar/#event-'], ['/videos/', '.vd-sh button', '/videos/'], ['/field/', '.rsub .shb', '/field/'], ['/', '.futil [data-share]', '/']])
+  await step(`Share on ${url} gives the right link (${open})`, 1440, url, async p => { await p.locator(open).first().click(); await p.waitForSelector('.shk[open]'); return (await p.inputValue('#shkU')).startsWith('https://openbatch.app' + has) });
 await step('The skip link moves to the page', 1440, '/research/', async p => { await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'main') });
 for (const cat of await (async () => { const p = await browser.newPage(); await p.goto(at + '/get-involved/'); const v = await p.$$eval('#f-cat option', o => o.map(x => x.value).filter(Boolean)); await p.close(); return v })())
   await step(`The form opens on "${cat}" from a link`, 1440, `/get-involved/?for=${cat}#join`, p => p.evaluate(c => document.getElementById('f-cat').value === c, cat));

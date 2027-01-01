@@ -248,6 +248,7 @@ function drawDetail(p) {
     ${p.work ? `<a class="go${first ? ' second' : ''}" href="${esc(jobsPage(p.work, p.state))}" target="_blank" rel="noopener">Careers<span class="vh"> at ${esc(p.work.company)}</span></a>` : ''}
     ${pinned ? `<a class="go${first || p.work ? ' second' : ''}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
     ${pinned && p.layer === 'projects' ? `<a class="go second" href="${esc(earth(p))}" target="_blank" rel="noopener">Open in Google Earth</a>` : ''}
+    <button type="button" class="go second" data-share aria-haspopup="dialog" data-url="https://openbatch.app/map/#${esc(p.id)}" data-title="${esc(p.name)} on OpenMap" data-text="${esc(where)}">Share this listing</button>
     ${p.hiring?.length ? `<p class="jobs"><b>Open jobs in ${esc(jobsIn(p.hiring, p.state))}</b>Seen on ${esc(p.work.company)}’s jobs page on ${day(p.work.seen)}.</p>` : ''}
     <section class="ask" aria-labelledby="ask-h">
       <h3 id="ask-h">${p.listing || (!pinned && !p.confirmed) ? 'Is this listing right?' : 'Did we get this right?'}</h3>
