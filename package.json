@@ -7,7 +7,7 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "build": "eleventy && pagefind --site _site && node tools/check-site.js && node --test tools/carbonlab.test.mjs tools/openvote.test.mjs tools/opennews.test.mjs tools/openspecs.test.mjs tools/share.test.mjs tools/widgets.test.mjs tools/openterms.test.mjs",
+    "build": "eleventy && pagefind --site _site && node tools/check-site.js && node tools/type-sizes.js --check && node --test tools/type-sizes.test.mjs tools/carbonlab.test.mjs tools/openvote.test.mjs tools/opennews.test.mjs tools/openspecs.test.mjs tools/share.test.mjs tools/widgets.test.mjs tools/openterms.test.mjs",
     "start": "eleventy --serve --port=8000",
     "check": "node tools/check-pages.mjs",
     "check:glance": "node tools/check-glance.mjs",
