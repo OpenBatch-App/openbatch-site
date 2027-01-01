@@ -8,8 +8,9 @@ const { shareAll } = require('./tools/opennews-art.js');
 const { onMap } = require('./tools/opennews-lib.js');
 const { shareCard, drawCards } = require('./tools/share-cards.js');
 const { links: shareLinks, ICONS } = require('./share-kit/share.js');
-const { linkTerms } = require('./tools/term-links.js');
+const { linkTerms, markPage } = require('./tools/term-links.js');
 const inquiry = require('./src/_data/inquiry.json');
+const pageTerms = require('./src/_data/pageTerms.json');
 
 /* folders and files served exactly as they are in the repository */
 const AS_IS = ['CNAME', '.nojekyll', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-512.png', 'data', 'epd-scene', 'scene-kit', 'img', 'media', 'catalog', 'map', 'material-lab', 'platform', 'presentations', 'field-app', 'packets', 'people-scene',
@@ -38,6 +39,12 @@ module.exports = config => {
   config.addFilter('clock', s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
   config.addTransform('prerender', function (html) {
     return (this.page.outputPath || '').endsWith('.html') ? prerender(html, this.page.url) : html;
+  });
+  /* marks the words listed for this page in pageTerms.json and adds their definitions */
+  config.addTransform('pageTerms', function (html) {
+    const mine = pageTerms[this.page.url]; if (!mine || !(this.page.outputPath || '').endsWith('.html')) return html;
+    const { pack } = require('./src/_data/termRefs.js'), v = createHash('sha256').update(fs.readFileSync('openterms/define.js')).digest('hex').slice(0, 10);
+    return markPage(html, mine.terms, this.page.url).replace(/<\/body>/, () => `<script type="application/json" id="otTerms">${pack(Object.keys(mine.terms))}</script>\n<script src="/openterms/define.js?v=${v}" defer></script>\n</body>`);
   });
   /* The map's script and data get an address that changes with their contents, so a browser never runs a saved old one with the new page. */
   config.on('eleventy.after', async ({ dir }) => {
