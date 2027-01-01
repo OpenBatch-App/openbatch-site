@@ -22,7 +22,7 @@ await new Promise(r => server.once('listening', r));
 const at = `http://localhost:${server.address().port}`;
 /* every page in the menu, and one of each kind that is made from records */
 const pages = [...new Set(['/', '/search/', ...menu.flatMap(m => [m.url, ...m.links.map(l => l[1].split('#')[0])]),
-  '/presentations/why-on-site/', '/map/#help', '/map/#add', '/map/#bellevue-600', '/calendar/past/', '/site-reach/', '/pour-count/', '/joint-plan/', '/ticket-water/', '/surface-watch/', '/break-check/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
+  '/presentations/why-on-site/', '/map/#help', '/map/#hiring', '/map/#add', '/map/#bellevue-600', '/calendar/past/', '/site-reach/', '/pour-count/', '/joint-plan/', '/ticket-water/', '/surface-watch/', '/break-check/', '/widgets/', '/research/questions/OB-RQ-004/', '/research/library/OB-DS-PE1/', '/research/binders/lc3/', '/research/binders/sulfated-slag/', '/research/programs/alternative-binders/', '/research/opportunities/OB-RO-001/', '/open-scm/coal-ash/', '/onboarding/record/', '/onboarding/stay-safe/', '/onboarding/why-it-hardens/', '/onboarding/the-mix/', '/onboarding/whats-next/'])];
 /* and one news brief, once there is one */
 for (const d of fs.readdirSync(path.join(OUT, 'opennews'), { withFileTypes: true })) if (fs.existsSync(path.join(OUT, 'opennews', d.name, 'index.html'))) { pages.push(`/opennews/${d.name}/`, '/videos/slump/'); break }
 const bad = [], browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
@@ -175,6 +175,19 @@ await step('OpenMap shows a project from above, and links to Google Earth', 390,
   await p.click('.view [value=map]'); return await p.evaluate(() => OpenMap.map.getLayoutProperty('aerial-far', 'visibility')) === 'none' });
 { const { check } = need('./map-community.js'), head = fs.readFileSync(path.join(OUT, 'map/community.csv'), 'utf8').split('\n')[0], row = r => check(`${head}\n${r}\n`, ['a-1']).length;
   if (part !== 'pages' && (row('confirm,a-1,,,,,,,,,,,,,,,,,,2026-12-28') || !row('confirm,gone,,,,,,,,,,,,,,,,,,2026-12-28') || !row('confirm,a-1,,,,,,,,,,,,,,,,,,') || !row('change,a-1,,,,,,,,,,,,,pat@example.com,,,,,2026-12-28'))) bad.push('tools/map-community.js  lets a bad row through, or stops a good one') }
+/* openings count for 30 days after the page was read, so the clock stands on the newest reading, then 31 days later */
+await step('OpenMap lists who is hiring, nearest first, and drops old openings', 390, '/map/', async p => {
+  const day = d => new Date(Date.parse(d + 'T18:00:00Z')), rows = fs.readFileSync(path.join(OUT, 'map/careers.csv'), 'utf8').trim().split('\n').slice(1).map(r => r.split(',')), last = rows.map(r => r.at(-1).trim()).sort().at(-1);
+  const load = async date => { await p.clock.setFixedTime(date); await p.goto('about:blank'); await p.goto(at + '/map/#hiring'); await p.waitForFunction(() => document.querySelector('#near-said')?.textContent, null, { timeout: 15000 }) };
+  await load(day(last)); if (!await p.locator('#hiring-list li').count()) return false;
+  await p.fill('#near-q', '98402'); await p.click('#near .go'); await p.waitForFunction(() => document.querySelector('#near-said').textContent.includes('nearest to 98402'));
+  const miles = (await p.locator('#hiring-list .when').allTextContents()).map(t => t.startsWith('Within') ? 0 : +t.match(/About ([\d,]+)/)[1].replace(',', ''));
+  if (miles.some((m, i) => i && m < miles[i - 1])) return false;
+  await p.locator('#hiring-list [data-id]').first().click(); if (!await p.isVisible('#detail .jobs') || !(await p.textContent('#detail')).includes('Careers at ')) return false;
+  await load(new Date(+day(last) + 31 * 864e5)); if (await p.locator('#hiring-list li').count() || !await p.locator('#hiring-more-list li').count()) return false;
+  await p.evaluate(() => OpenMap.select(OpenMap.careers.find(c => c.places.length).places[0].id)); return !await p.locator('#detail .jobs').count() && (await p.textContent('#detail')).includes('Careers at ') });
+{ const { check } = need('./map-careers.js'), one = { company: 'A', listings: 'A Mix', careers: 'https://example.com/jobs', jobs: 'Seattle WA', seen: '2026-12-31' }, row = r => check([{ ...one, ...r }], [{ name: 'A Mix, Seattle', state: 'WA' }], { WA: { Seattle: [47.6, -122.3, 1] }, OR: {} }).length;
+  if (part !== 'pages' && (row({}) || row({ jobs: '' }) || !row({ seen: '' }) || !row({ careers: 'example.com' }) || !row({ listings: 'B Mix' }) || !row({ jobs: 'Nowhere WA' }) || !row({ jobs: 'OR' }))) bad.push('tools/map-careers.js  lets a bad row through, or stops a good one') }
 /* the platform's evidence rules, in the running page */
 const plat = async (p, to, sel = '#pageh') => { await p.goto(at + '/platform/#' + to); await p.waitForSelector(sel, { timeout: 15000 }) };
 await step('The skip link on the platform moves to its heading', 1440, '/platform/#lab', async p => { await p.waitForSelector('#pageh'); await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); return p.evaluate(() => document.activeElement.id === 'pageh' && location.hash === '#lab') });
