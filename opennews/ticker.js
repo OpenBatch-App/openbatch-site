@@ -9,7 +9,20 @@ document.querySelectorAll('.on-tape').forEach(box => {
   const set = () => { strip.paused = off || held };
   const calm = () => { button.hidden = still.matches };
   button.addEventListener('click', () => { off = !off; button.textContent = off ? 'Play' : 'Pause'; set() });
-  strip.addEventListener('focusin', e => { held = e.target.matches(':focus-visible'); set() });
-  strip.addEventListener('focusout', () => { held = false; if (!still.matches) strip.scrollLeft = 0; set() });
+  /* A link reached by keyboard is scrolled fully into view: whole when it fits, from its first word when it is wider than the strip.
+     While moving or paused, the track is laid out at its start for that (the strip is still meanwhile) and put back when the keyboard leaves. */
+  const track = strip.querySelector('scrolling-track'); let was = null;
+  const reveal = a => {
+    if (!still.matches && was === null) { was = track.style.transform; track.style.transform = 'none'; strip.scrollLeft = 0 }
+    const s = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
+    const d = r.width > s.width || r.left < s.left ? r.left - s.left : r.right > s.right ? r.right - s.right : 0;
+    if (d) strip.scrollLeft += d;
+  };
+  strip.addEventListener('focusin', e => { held = e.target.matches(':focus-visible'); set(); if (held && !e.target.closest('[data-clone]')) { reveal(e.target); requestAnimationFrame(() => reveal(e.target)) } });
+  strip.addEventListener('focusout', e => {
+    if (strip.contains(e.relatedTarget)) return;
+    held = false; if (was !== null) { track.style.transform = was; was = null }
+    if (!still.matches) strip.scrollLeft = 0; set();
+  });
   still.addEventListener('change', calm); calm();
 });
