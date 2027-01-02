@@ -52,8 +52,8 @@
       const d = b.perM3 - a.perM3, line = e => `${e.name}: ${num.format(e.perM3)} kg CO₂e per m³ (${num.format(e.perM3 * YD3)} per yd³)`;
       const same = num.format(Math.abs(d)) === '0';
       const pct = a.perM3 > 0 ? ` than the first, a difference of ${num.format(Math.abs(d) / a.perM3 * 100)}%` : ' than the first';
-      show('yes', same ? 'The two carbon figures are the same' : `The second is ${num.format(Math.abs(d))} kg CO₂e per m³ ${d < 0 ? 'lower' : 'higher'}${pct}`,
-        ['From what you entered:', 'This covers making the concrete, up to the plant gate. It leaves out delivery, placing and how long the concrete lasts, and it relies on the details you typed in.'], [line(a), line(b)]);
+      show('yes', same ? (d === 0 ? 'The two carbon figures are the same' : 'No difference at the displayed precision') : `The second is ${num.format(Math.abs(d))} kg CO₂e per m³ ${d < 0 ? 'lower' : 'higher'}${pct}`,
+        ['Based on your entries · A1–A3 only', 'This covers making the concrete, up to the plant gate. It leaves out delivery, placing and how long the concrete lasts, and it relies on the details you typed in.'], [line(a), line(b)]);
     });
   }
 
