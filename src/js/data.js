@@ -3,7 +3,7 @@
    figure on this site. Portable: move to /data/ob-dataset.json when hosted.
    ===================================================================== */
 const OB={
- dataset:{id:'OB-DS-PE1',revision:'1.12',date:'2026-12-29',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
+ dataset:{id:'OB-DS-PE1',revision:'1.13',date:'2027-01-01',owner:'OpenBatch / Masons Supply (technical lead: David Landrey)',
   note:'Phase I values as supplied by the project lead. Calculated values are derived by the functions in this file.'},
  tags:{prim:['prim','Primary report','Original laboratory record, reviewed'],epd:['epd','Verified EPD','Independently verified for the declared product'],
   rep:['rep','Reported','Stated by the project team; original record not yet reviewed here'],tp:['rep','Third-party test, reported','Independent laboratory result reported by the project lead; report link to be added'],
@@ -108,7 +108,7 @@ const OB={
    facts:[['Author','David Landrey, CDT, LEED AP, Masons Supply',''],['Issued as','OC-TN-001; now OB-TN-001',''],['Volume as issued','≈30 yd³; now reported as 26–28 yd³','open'],['Role of Phase I','Baseline control for later phases, not a side-by-side trial','']],
    note:'The full note will be posted here once it is released.',go:['/field/','See the Phase I record']},
   'OB-PE1-ES':{sum:'Partner-facing summary of the Phase I placement, results and next steps, prepared by the technical lead.',facts:[['Author','David Landrey, Masons Supply',''],['Revision','Updated December 2026','']],note:'Contents will be summarized here once released.',go:['/','Home page summary']},
-  'OB-DS-PE1':{sum:'The single dataset behind every figure on this site: Phase I results with evidence labels, the carbon accounting framework and its reconciliation status, partners, the library and the revision history.',dataset:true,note:'Download the full JSON below.',go:['/field/','Where the figures appear']},
+  'OB-DS-PE1':{sum:'The single dataset behind every Phase I result on this site: results with evidence labels, the carbon accounting framework and its reconciliation status, partners, the library and the revision history.',dataset:true,note:'Download the full JSON below.',go:['/field/','Where the figures appear']},
   'MTC 26B168-MOR':{sum:'Third-party flexural strength test of a field-sampled beam, ASTM C78.',
    facts:[['Modulus of rupture','430 psi at 14 days','prim'],['Specimen','8846; 6.05 × 6.15 in; 18 in span',''],['Maximum load','5,461 lb','prim'],['Check','Recomputed from load and dimensions: 429.58 psi','calc'],['Field sample','7 in slump · 1.3% air · 65°F concrete','prim']],
    note:'The original report stays private until MTC approves publication. The values above are already published in the Phase I record.',go:['/field/','In the Phase I record']},
@@ -129,6 +129,7 @@ const OB={
   'OB-FCI-001':{sum:'Field Constructability Index: experienced evaluators rate eight categories, 1 to 5, against a named reference mix, alongside measured clocks, fresh properties and labor.',facts:[['Final FCI','All applicable categories rated, at least 6, with a named reference',''],['Not applicable','Excluded, never imputed',''],['Requirements','A rating never overrides a failed or pending project requirement',''],['Phase I','Not rated after the fact','']],note:'Proposed pilot protocol for Local 528 and GLY review. Not an ASTM or ACI standard.',go:['/constructability/','Open the field scorecard']}},
  releases:{pub:['pub','Public · download'],pub3:['pub','Public · from program operator'],rev:['rev','Coming soon'],res:['res','Available on request'],pen:['pen','Coming soon']},
  revisions:[
+  ['1.13','2027-01-01','Wording: the dataset is now described as the source of every Phase I result on this site, not of every figure, because calculators, maps and published research have sources of their own. No measured value changed.','Technical language and copy audit, January 1, 2027'],
   ['1.12','2026-12-29','Stage: the strength and shrinkage questions are now marked First results reported instead of Field demonstrated, because their results come from cylinders and prisms. Withdrawn values now have their own download, each linked to the record that replaced it. No measured value changed.','Outside platform audit, December 29, 2026'],
   ['1.11','2026-12-29','Wording: seven research questions now open with what is planned or still to be done, in place of “not yet known”. No measured value or status changed.','Site wording review, December 29, 2026'],
   ['1.10','2026-12-26','Corrected: the note under the carbon inventory said a 5 in. pavement gives 26 to 28 yd³. The nominal dimensions give 28.7 yd³; 26 to 28 yd³ is the reported production volume. The field water/cement ratio is now marked as under review, because its basis is unconfirmed. No measured value changed.','Evidence packet review, December 26, 2026'],

@@ -40,7 +40,7 @@
    "crew",
    "design"
   ],
-  "does": "Get a to-scale joint layout, with panel sizes, cut depth and the hours to cut.",
+  "does": "Get a to-scale joint layout, with panel sizes, cut depth and the usual time to saw.",
   "have": "the slab’s length, width and thickness",
   "description": "Lay out contraction joints for a slab, with cut depth and timing."
  },
